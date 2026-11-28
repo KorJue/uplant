@@ -184,6 +184,56 @@ async function kelvin(page) {
 
 // ════════════════ 3. Übergänge ════════════════
 
+// Die Übergänge als Diagramm: je Paar ein Pfeil hin und einer zurück, Begriff und Energierichtung wie im Lehrbuch.
+const UEBERGAENGE = {
+  "fest>fluessig": ["Schmelzen", "zu"], "fluessig>fest": ["Erstarren", "ab"],
+  "fluessig>gas": ["Verdampfen", "zu"], "gas>fluessig": ["Kondensieren", "ab"],
+  "fest>gas": ["Sublimieren", "zu"], "gas>fest": ["Resublimieren", "ab"],
+};
+async function liesSchema(page) {
+  return page.evaluate(() => {
+    const zahl = (e, a) => Number(e.getAttribute(a));
+    return {
+      knoten: [...document.querySelectorAll('#ue-schema g[data-rolle="zustand"]')].map((g) => { const r = g.querySelector("rect"); return { key: g.dataset.zustand, x: zahl(r, "x") + zahl(r, "width") / 2, y: zahl(r, "y") + zahl(r, "height") / 2 }; }),
+      pfeile: [...document.querySelectorAll('#ue-schema line[data-rolle="uebergang"]')].map((l) => ({
+        von: l.dataset.von, nach: l.dataset.nach, begriff: l.dataset.begriff, energie: l.classList.contains("zu") ? "zu" : l.classList.contains("ab") ? "ab" : "?",
+        aktiv: l.classList.contains("aktiv"), x1: zahl(l, "x1"), y1: zahl(l, "y1"), spitze: l.dataset.spitze.split(",").map(Number),
+      })),
+      texte: [...document.querySelectorAll('#ue-schema text[data-rolle="begriff"]')].map((t) => ({ von: t.dataset.von, nach: t.dataset.nach, text: t.textContent, x: zahl(t, "x"), y: zahl(t, "y"), energie: t.classList.contains("zu") ? "zu" : "ab" })),
+      // Nur der Kasten mit dem Diagramm — die Energie je Kilogramm steht weiter in einer Tabelle.
+      tabelle: !!document.getElementById("ue-schema").closest(".wissen-box").querySelector("table"),
+    };
+  });
+}
+// Abstand eines Punktes von einer Strecke.
+function abstand([px, py], [ax, ay], [bx, by]) {
+  const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+async function pruefeSchema(page, art, wo) {
+  const sc = await liesSchema(page);
+  const k = Object.fromEntries(sc.knoten.map((n) => [n.key, n]));
+  pruefe(sc.knoten.length === 3 && k.fest && k.fluessig && k.gas, `${wo}: das Diagramm hat nicht die drei Zustände`);
+  pruefe(sc.pfeile.length === 6 && new Set(sc.pfeile.map((p) => `${p.von}>${p.nach}`)).size === 6, `${wo}: nicht genau ein Pfeil je Richtung`);
+  for (const p of sc.pfeile) {
+    const soll = UEBERGAENGE[`${p.von}>${p.nach}`];
+    pruefe(!!soll && p.begriff === soll[0] && p.energie === soll[1], `${wo}: der Pfeil ${p.von} → ${p.nach} heißt „${p.begriff}“ (${p.energie}), richtig ist „${soll && soll[0]}“ (${soll && soll[1]})`);
+    // Die Spitze zeigt zum Zielzustand, der Anfang liegt beim Ausgangszustand.
+    const d = (pt, n) => Math.hypot(pt[0] - n.x, pt[1] - n.y);
+    if (k[p.von] && k[p.nach]) pruefe(d(p.spitze, k[p.nach]) < d(p.spitze, k[p.von]) && d([p.x1, p.y1], k[p.von]) < d([p.x1, p.y1], k[p.nach]), `${wo}: der Pfeil „${p.begriff}“ zeigt in die falsche Richtung`);
+  }
+  // Jeder Begriff steht an seinem eigenen Pfeil — näher an ihm als an jedem anderen.
+  for (const t of sc.texte) {
+    const naechster = sc.pfeile.map((p) => [p, abstand([t.x, t.y], [p.x1, p.y1], p.spitze)]).sort((a, b) => a[1] - b[1])[0][0];
+    pruefe(t.text === UEBERGAENGE[`${t.von}>${t.nach}`][0] && naechster.von === t.von && naechster.nach === t.nach && t.energie === naechster.energie, `${wo}: „${t.text}“ steht nicht am Pfeil ${t.von} → ${t.nach}`);
+  }
+  pruefe(sc.texte.length === 6, `${wo}: ${sc.texte.length} Begriffe statt 6`);
+  const aktiv = sc.pfeile.filter((p) => p.aktiv).map((p) => p.begriff);
+  const soll = art === "schmelzen" ? ["Schmelzen"] : art === "verdampfen" ? ["Verdampfen"] : [];
+  pruefe(JSON.stringify(aktiv) === JSON.stringify(soll), `${wo}: hervorgehoben ist ${aktiv.join(", ") || "nichts"}, gerade geschieht ${soll.join("") || "kein Übergang"}`);
+  pruefe(!sc.tabelle, `${wo}: im Kasten „Die Übergänge“ steht noch eine Tabelle`);
+}
+
 async function uebergaenge(page) {
   const knick = [[0, -20], [42, 0], [376, 0], [795, 100], [3051, 100], [3091, 120]];
   for (const Q of [0, 21, 42, 200, 376, 500, 795, 1500, 3051, 3071, 3091]) {
@@ -207,6 +257,7 @@ async function uebergaenge(page) {
     pruefe(trifft(await rolle(page, "#ue-bilanz", "theta"), s.theta, 1) && trifft(await rolle(page, "#ue-bilanz", "eis"), 100 * s.eis, 1)
       && trifft(await rolle(page, "#ue-bilanz", "wasser"), 100 * s.wasser, 1) && trifft(await rolle(page, "#ue-bilanz", "dampf"), 100 * s.dampf, 1), `${wo}: die Bilanz stimmt nicht`);
     const plateau = s.art === "schmelzen" || s.art === "verdampfen";
+    await pruefeSchema(page, s.art, wo);
     pruefe(/bleibt bei/.test(await text(page, "#ue-text")) === plateau, `${wo}: der Text beurteilt das Plateau falsch`);
   }
   // Die Zahlen im Beispiel-Kasten.
@@ -216,7 +267,7 @@ async function uebergaenge(page) {
   }
   pruefe(2256 / 419 > 5 && 2256 / 419 < 6 && b.includes("mehr als fünfmal"), "Übergänge: „mehr als fünfmal“ stimmt nicht");
   // Die Tabelle „Energie je Kilogramm“: Werte wie im Lehrbuch, in der Reihenfolge der Erwärmungskurve.
-  const tab = await page.evaluate(() => { const t = document.querySelectorAll("#sec-uebergaenge .wissen-box table.ta-tabelle")[1]; return [...t.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => c.innerText.trim())); });
+  const tab = await page.evaluate(() => { const t = [...document.querySelectorAll("#sec-uebergaenge .wissen-box table.ta-tabelle")].pop(); return [...t.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => c.innerText.trim())); });
   const de = (x, st) => x.toFixed(st).replace(".", ",");
   const soll = [`${de(C_EIS, 1)} kJ je K`, `${Q_S} kJ`, `${de(C_W, 2)} kJ je K`, `${Q_V} kJ`, `${de(C_D, 1)} kJ je K`];
   pruefe(JSON.stringify(tab[1].slice(1)) === JSON.stringify(soll), `Übergänge: die Tabelle der Energie je Kilogramm nennt ${tab[1].slice(1).join(" | ")}`);
@@ -358,12 +409,16 @@ async function aufgaben(page) {
 
 const ABSCHNITTE = ["sec-teilchen", "sec-kelvin", "sec-uebergaenge", "sec-bindung"];
 async function geruest(page) {
+  // Die Übergänge der Formelsammlung rechnet ta-svgs.py: alle sechs Begriffe in der Liste, aus der die Figur entsteht.
+  const skript = require("fs").readFileSync(require("path").join(__dirname, "..", "..", "tools", "formelsammlung", "ta-svgs.py"), "utf8");
+  const liste = (skript.match(/UEBERGAENGE = \[([\s\S]*?)\n\]/) || ["", ""])[1];
+  pruefe(Object.values(UEBERGAENGE).every(([b]) => liste.includes(`"${b}"`)), "Formelsammlung: in der Figur der Übergänge fehlt ein Begriff");
   await pruefeGeruest(page, pruefe, {
     seite: SEITE, abschnitte: ABSCHNITTE, ziele: 4, brot: "1. Aggregatzustände",
     karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "aggregatzustaende.html", "1. Aggregatzustände"]],
     // Kein Vorgriff: Die absolute Temperatur entsteht in Abschnitt 2 aus dem Teilchenmodell — davor kommt sie nicht vor.
     ohneAbsolut: ["sec-teilchen"],
-    formeln: ["T = ϑ + 273,15 K", "Absoluter Nullpunkt und Kelvin-Skala", "Bindungsenergie", "Schmelzen", "Resublimieren", "Die Energie ist proportional zur Masse", "Q = 2 · (334 + 4,19 · 20) = 835,6 kJ"],
+    formeln: ["T = ϑ + 273,15 K", "Absoluter Nullpunkt und Kelvin-Skala", "Bindungsenergie", "jeder Übergang hat seine Gegenrichtung", "Die Energie ist proportional zur Masse", "Q = 2 · (334 + 4,19 · 20) = 835,6 kJ"],
   });
 }
 

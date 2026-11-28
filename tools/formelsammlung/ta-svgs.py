@@ -170,6 +170,77 @@ def fig_erwaermung():
     return svg(B_, H_, t)
 
 
+# ---------- Übergänge: die drei Zustände nebeneinander, je ein Pfeil hin und zurück ----------
+
+UEBERGAENGE = [  # (von, nach, Begriff, Energie zugeführt?)
+    ("fest", "flüssig", "Schmelzen", True), ("flüssig", "fest", "Erstarren", False),
+    ("flüssig", "gasförmig", "Verdampfen", True), ("gasförmig", "flüssig", "Kondensieren", False),
+    ("fest", "gasförmig", "Sublimieren", True), ("gasförmig", "fest", "Resublimieren", False),
+]
+
+
+def spitze(p, richtung, farbe):
+    """Ein gefülltes Pfeildreieck mit der Spitze in p, ausgerichtet nach richtung (Einheitsvektor)."""
+    ux, uy = richtung
+    a = (p[0] - 5 * ux - 2.2 * uy, p[1] - 5 * uy + 2.2 * ux)
+    b = (p[0] - 5 * ux + 2.2 * uy, p[1] - 5 * uy - 2.2 * ux)
+    for q in (p, a, b):
+        pruefe_im_bild(q[0], q[1], "Pfeilspitze")
+    return f'<path d="M {f(p[0])} {f(p[1])} L {f(a[0])} {f(a[1])} L {f(b[0])} {f(b[1])} Z" fill="{farbe}"/>'
+
+
+def fig_uebergaenge():
+    # Jeder Zustand hat zu jedem anderen genau einen Hin- und einen Rückweg; hin heißt Energie zuführen.
+    paare = {(v, n) for v, n, _, _ in UEBERGAENGE}
+    assert len(UEBERGAENGE) == 6 and all((n, v) in paare for v, n in paare), "Jeder Übergang braucht seine Gegenrichtung"
+    stufe = {"fest": 0, "flüssig": 1, "gasförmig": 2}
+    assert all(zu == (stufe[n] > stufe[v]) for v, n, _, zu in UEBERGAENGE), "Energie zuführen heißt: zum Zustand mit mehr Bewegung"
+    B_, H_ = 300.0, 96.0
+    setze_flaeche(B_, H_)
+    X = {"fest": 40.0, "flüssig": 150.0, "gasförmig": 260.0}
+    Y, HW, HH = 50.0, 30.0, 12.0
+    t = []
+    farbe = lambda zu: ORANGE if zu else BLAU
+    for v, n, begriff, zu in UEBERGAENGE:
+        if {v, n} != {"fest", "gasförmig"}:
+            # Nachbarn: waagerecht, hin oben, zurück unten.
+            dy = -4 if zu else 4
+            x1 = X[v] + (HW + 3) * (1 if X[n] > X[v] else -1)
+            x2 = X[n] - (HW + 3) * (1 if X[n] > X[v] else -1)
+            r = (1.0 if x2 > x1 else -1.0, 0.0)
+            t.append(lin((x1, Y + dy), (x2 - 4 * r[0], Y + dy), farbe(zu), 1.0))
+            t.append(spitze((x2, Y + dy), r, farbe(zu)))
+            t.append(txt((x1 + x2) / 2, Y + dy + (-3 if zu else 8), begriff, farbe(zu), 5.4, 700))
+        else:
+            # fest ↔ gasförmig: im Bogen über (hin) und unter (zurück) dem flüssigen Zustand.
+            oben = zu
+            ya = Y - HH - 2 if oben else Y + HH + 2
+            yb = ya - 26 if oben else ya + 26
+            xa, xb = (X[v], X[n])
+            pts = []
+            for i in range(41):
+                u = i / 40
+                x = xa + (xb - xa) * u
+                y = ya + (yb - ya) * 4 * u * (1 - u)
+                pts.append((x, y))
+            ende = pts[-1]
+            vor = pts[-3]
+            l = ((ende[0] - vor[0]) ** 2 + (ende[1] - vor[1]) ** 2) ** 0.5
+            richtung = ((ende[0] - vor[0]) / l, (ende[1] - vor[1]) / l)
+            # Der Bogen endet genau am Fuß der Pfeilspitze, damit kein Spalt bleibt.
+            fuss = (ende[0] - 4.5 * richtung[0], ende[1] - 4.5 * richtung[1])
+            t.append(polyline(pts[:-1] + [fuss], farbe(zu), 1.0))
+            t.append(spitze(ende, richtung, farbe(zu)))
+            # Oben über dem Bogen; unten innerhalb des Bogens — darunter wäre kein Platz mehr im Bild.
+            yt = (yb - 3) if oben else (yb - 5)
+            pruefe_im_bild(150, yt, begriff)
+            t.append(txt(150, yt, begriff, farbe(zu), 5.4, 700))
+    for name, x in X.items():
+        t.append(rect(x - HW, Y - HH, 2 * HW, 2 * HH, "#c9d0d8", "#f6f8fa", 0.6, 1.0, 3))
+        t.append(txt(x, Y + 2.2, name, SCHWARZ, 6.0, 700))
+    return svg(B_, H_, t)
+
+
 def tabelle_energie():
     """Energie je Kilogramm — dieselben Werte wie die Erwärmungskurve; die Summe ist das Ende der Kurve."""
     schritte = [("Eis erwärmen", f"{de(C_EIS, 1)} kJ je K", C_EIS * 20), ("schmelzen", f"{de(Q_S, 0)} kJ", Q_S),
@@ -424,7 +495,7 @@ def pruefe_quelle():
     return len(RECHNUNGEN)
 
 
-FIGUREN = [fig_teilchen, fig_kelvin, fig_erwaermung, tabelle_energie, fig_mulde, fig_messreihe, tabelle_alpha, fig_bimetall, tabelle_gamma,
+FIGUREN = [fig_teilchen, fig_kelvin, fig_uebergaenge, fig_erwaermung, tabelle_energie, fig_mulde, fig_messreihe, tabelle_alpha, fig_bimetall, tabelle_gamma,
            fig_gay_lussac, fig_boyle, fig_amontons, fig_gasgleichung]
 
 if __name__ == "__main__":
