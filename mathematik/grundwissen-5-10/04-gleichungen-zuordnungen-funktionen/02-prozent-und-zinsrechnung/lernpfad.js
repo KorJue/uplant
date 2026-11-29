@@ -755,8 +755,8 @@ const A2_KONTEXTE = [
     frage: "Wie viel Prozent der Plätze sind besetzt?",
   },
   {
-    satz: (G, W) => `Eine Klassenarbeit umfasst <strong>${num(G)}</strong> Punkte. Jona erreicht davon <strong>${num(W)}</strong> Punkte.`,
-    frage: "Wie viel Prozent der Punkte hat Jona erreicht?",
+    satz: (G, W) => `Eine Klassenarbeit umfasst <strong>${num(G)}</strong> Punkte. Johannes erreicht davon <strong>${num(W)}</strong> Punkte.`,
+    frage: "Wie viel Prozent der Punkte hat Johannes erreicht?",
   },
   {
     satz: (G, W) => `Ein Verein hat <strong>${num(G)}</strong> Mitglieder, davon sind <strong>${num(W)}</strong> jünger als 14 Jahre.`,
@@ -1231,7 +1231,7 @@ function initQuizzes() {
     explain: "Die 20 % beziehen sich auf den alten Preis — er ist deshalb der Grundwert und entspricht 100 %. Die 48 € sind der verminderte Grundwert, nämlich 80 % davon. Wer die 48 € als 100 % nimmt, rechnet die ganze Aufgabe falsch.",
   });
   mountQuiz(document.getElementById("quiz-grundaufgaben"), {
-    q: "In einer Klassenarbeit sind 45 Punkte erreichbar. Mia erreicht 36 Punkte. Wie viel Prozent sind das?",
+    q: "In einer Klassenarbeit sind 45 Punkte erreichbar. Petra erreicht 36 Punkte. Wie viel Prozent sind das?",
     options: ["80 %", "125 %", "9 %", "62,5 %"],
     correct: 0,
     explain: "Gesucht ist der Prozentsatz: p = W · 100 : G = 36 · 100 : 45 = 80 %. Die 125 % entstehen, wenn man den Bruch verkehrt herum bildet (45 : 36), die 9 sind die Differenz der beiden Zahlen — beides sind keine Anteile.",

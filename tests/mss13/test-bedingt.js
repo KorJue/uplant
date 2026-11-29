@@ -6,7 +6,7 @@
 //   * die Vierfeldertafel: Zeile und Spalte als Bedingung, für jede Zelle;
 //   * das Flächenmodell: Flächen aus dem SVG gemessen, der Quotient in der Bilanz stimmt, und
 //     die Bedingung markiert genau die richtigen Rechtecke;
-//   * Leons Baum: die Äste des falschen Baums ergeben nicht 1, die des richtigen schon;
+//   * Michaels Baum: die Äste des falschen Baums ergeben nicht 1, die des richtigen schon;
 //   * die Aufgaben von beiden Seiten.
 
 "use strict";
@@ -132,7 +132,7 @@ async function stolperstelle(page) {
     return [l[2] + l[3], l[4] + l[5]];
   }, id);
   const falsch = await summen("tree-leon-wrong-mount"), richtig = await summen("tree-leon-correct-mount");
-  pruefe(falsch.every((s) => Math.abs(s - 1) > 0.05), `Stolperstelle: Leons Baum ergibt an den Knoten ${falsch.join(" / ")} — der Fehler wäre nicht sichtbar`);
+  pruefe(falsch.every((s) => Math.abs(s - 1) > 0.05), `Stolperstelle: Michaels Baum ergibt an den Knoten ${falsch.join(" / ")} — der Fehler wäre nicht sichtbar`);
   pruefe(richtig.every((s) => Math.abs(s - 1) < 1e-3), `Stolperstelle: der richtige Baum ergibt an den Knoten ${richtig.join(" / ")}`);
 }
 

@@ -6,7 +6,7 @@
 //   * das Flächenmodell: Flächen aus dem SVG gemessen, genau die positiven Rechtecke umrandet,
 //     und die Bilanz nennt denselben Quotienten;
 //   * die Formel-Probe im Ausblick auf Bayes stimmt mit dem Rechner überein;
-//   * Tims Baum: die Äste an der Wurzel ergeben nicht 1, die des richtigen Baums an jedem Knoten 1;
+//   * Thomas’ Baum: die Äste an der Wurzel ergeben nicht 1, die des richtigen Baums an jedem Knoten 1;
 //   * die Aufgaben von beiden Seiten.
 
 "use strict";
@@ -116,7 +116,7 @@ async function stolperstelle(page) {
   const werte = async (id) => page.evaluate((i) =>
     [...document.querySelectorAll(`#${i} .tree-edge-label`)].map((t) => parseFloat(t.textContent.match(/\(([\d,]+)\)/)[1].replace(",", "."))), id);
   const falsch = await werte("tree-tim-wrong-mount"), richtig = await werte("tree-tim-correct-mount");
-  pruefe(Math.abs(falsch[0] + falsch[1] - 1) > 0.05, `Stolperstelle: Tims Wurzel ergibt ${falsch[0] + falsch[1]} — der Fehler wäre nicht sichtbar`);
+  pruefe(Math.abs(falsch[0] + falsch[1] - 1) > 0.05, `Stolperstelle: Thomas’ Wurzel ergibt ${falsch[0] + falsch[1]} — der Fehler wäre nicht sichtbar`);
   const knoten = [richtig[0] + richtig[1], richtig[2] + richtig[3], richtig[4] + richtig[5]];
   pruefe(knoten.every((s) => Math.abs(s - 1) < 2e-3), `Stolperstelle: der richtige Baum ergibt an den Knoten ${knoten.join(" / ")}`);
   // Unabhängig: P(defekt) = 0,3 · 0,05 + 0,7 · 0,02 = 0,029; P_defekt(A) = 0,015 : 0,029.
@@ -185,7 +185,7 @@ async function aufgaben(page) {
     if (!m) return null;
     const [a, x, y] = m.slice(1).map(zahl);
     const b = a * x + (1 - a) * y;
-    return { richtig: (a * x) / b, toleranz: T, falsch: [[x, "Tims Fehler"], [a * x, "Noch durch die Spaltensumme"], [a, "ohne Information"], [(a * x) / (x + y), "Pfade, nicht Äste"]] };
+    return { richtig: (a * x) / b, toleranz: T, falsch: [[x, "Thomas’ Fehler"], [a * x, "Noch durch die Spaltensumme"], [a, "ohne Information"], [(a * x) / (x + y), "Pfade, nicht Äste"]] };
   });
   await A(6, "A6 positive Tests", (f) => {
     const m = f.match(/([\d.]+) Personen werden getestet; (\d+) % davon sind infiziert\. Der Test erkennt (\d+) % der Infizierten \(Sensitivität\) und (\d+) %/);
@@ -221,7 +221,7 @@ async function aufgaben(page) {
     const ab = a * x;
     return { richtig: ab / (ab + (1 - a) * y), toleranz: T, falsch: [[a, "allen"], [x, "Richtung vertauscht"], [ab, "Zelle"]] };
   });
-  await A(11, "A11 Tims Fehler in Zahlen", (f) => {
+  await A(11, "A11 Thomas’ Fehler in Zahlen", (f) => {
     const m = f.match(/Fabrik A fertigt ([\d,]+) % .* defekt sind ([\d,]+) % aus A und ([\d,]+) % aus B/);
     if (!m) return null;
     const [a, x, y] = m.slice(1).map((z) => zahl(z) / 100);

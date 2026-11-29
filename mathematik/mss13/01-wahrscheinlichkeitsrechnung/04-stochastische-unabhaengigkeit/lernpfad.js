@@ -7,7 +7,7 @@
 "use strict";
 
 import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-unabhaengig.js?v=1";
+import { AUFGABEN, parseZahl } from "./aufgaben-unabhaengig.js?v=2";
 
 // ---------- Helfer ----------
 
@@ -750,7 +750,7 @@ const QUIZZE = {
     explain: "Korrelation heißt: stochastisch abhängig. Die Ursache kann ein drittes Merkmal sein — Schal und Erkältung hängen beide vom kalten Wetter ab. Um Kausalität zu zeigen, braucht man mehr als eine Vierfeldertafel, etwa ein Experiment.",
   },
   "quiz-stolperstelle": {
-    q: "Was ist der Fehler in Eriks Argumentation?",
+    q: "Was ist der Fehler in Thomas’ Argumentation?",
     options: [
       "Die Prozentzahlen 47 % und 61 % sind falsch umgerechnet.",
       "Man darf Prozentwerte grundsätzlich nicht multiplizieren.",

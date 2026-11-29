@@ -453,7 +453,7 @@ const wanderung = {
   titel: "Hin und zurück auf dem Rheinsteig",
   behauptung: "„Wenn du einen Weg am Samstag hinaufgehst und am Sonntag denselben Weg wieder hinunter, gibt es garantiert eine Stelle, an der du an beiden Tagen zur selben Uhrzeit warst — egal, wie schnell du gehst.“",
   herkunft: "Rätsel aus einem Wander-Forum",
-  hintergrund: `<p>Lena wandert am Samstag um 8:00 Uhr vom Parkplatz zur Hütte, 9 km bergauf, und kommt um 12:00 Uhr an. Am Sonntag geht sie um 8:00 Uhr denselben Weg zurück und ist schon um 11:00 Uhr am Parkplatz. Ihre Wander-App hat beide Tage aufgezeichnet. Das Rätsel ist alt — es wird dem Psychologen Karl Duncker zugeschrieben, der damit untersuchte, wie Menschen Probleme lösen.</p>`,
+  hintergrund: `<p>Simone wandert am Samstag um 8:00 Uhr vom Parkplatz zur Hütte, 9 km bergauf, und kommt um 12:00 Uhr an. Am Sonntag geht sie um 8:00 Uhr denselben Weg zurück und ist schon um 11:00 Uhr am Parkplatz. Ihre Wander-App hat beide Tage aufgezeichnet. Das Rätsel ist alt — es wird dem Psychologen Karl Duncker zugeschrieben, der damit untersuchte, wie Menschen Probleme lösen.</p>`,
   modell: `<p>Weg vom Parkplatz in km, t in Stunden nach 8:00 Uhr:</p>
     <ul>
       <li>Samstag: s<sub>1</sub>(t) = 2,25t + 0,3t · (t − 2) · (t − 4), 0 ≤ t ≤ 4 (bergauf, in der Mitte langsamer)</li>
@@ -481,7 +481,7 @@ const wanderung = {
       phase: 2,
       frage: "Berechne d(0) und d(3).",
       felder: [
-        { id: "d0", label: "d(0) =", einheit: "km", soll: d(0), tol: 0.01, stellen: 2, falsch: [{ wert: 9, id: "d0-plus", text: "d(t) = s₁(t) − s₂(t). Um 8 Uhr ist Lena samstags am Parkplatz (0 km) und sonntags an der Hütte (9 km): 0 − 9." }] },
+        { id: "d0", label: "d(0) =", einheit: "km", soll: d(0), tol: 0.01, stellen: 2, falsch: [{ wert: 9, id: "d0-plus", text: "d(t) = s₁(t) − s₂(t). Um 8 Uhr ist Simone samstags am Parkplatz (0 km) und sonntags an der Hütte (9 km): 0 − 9." }] },
         { id: "d3", label: "d(3) =", einheit: "km", soll: d(3), tol: 0.01, stellen: 2, falsch: [] },
       ],
       tipps: ["s₁(0) = 0 und s₂(0) = 9.", "s₁(3) = 6,75 + 0,3 · 3 · 1 · (−1), s₂(3) = 0."],
@@ -514,28 +514,28 @@ const wanderung = {
     {
       phase: 4,
       kern: true,
-      frage: "Führe die Intervallhalbierung zu Ende (oder lies am Graphen ab und prüfe mit d). Um wie viel Uhr war Lena an beiden Tagen an derselben Stelle? Gib die Minuten nach 8:00 Uhr an.",
+      frage: "Führe die Intervallhalbierung zu Ende (oder lies am Graphen ab und prüfe mit d). Um wie viel Uhr war Simone an beiden Tagen an derselben Stelle? Gib die Minuten nach 8:00 Uhr an.",
       felder: [{
         id: "min", label: "Minuten nach 8:00 Uhr:", einheit: "min", soll: tStern * 60, tol: 1, stellen: 0,
-        falsch: [{ wert: 90, id: "mitte", text: "Bei 90 Minuten (t = 1,5) ist d(1,5) noch negativ: Lena war samstags noch nicht so weit wie sonntags. Die Nullstelle liegt etwas später." }],
+        falsch: [{ wert: 90, id: "mitte", text: "Bei 90 Minuten (t = 1,5) ist d(1,5) noch negativ: Simone war samstags noch nicht so weit wie sonntags. Die Nullstelle liegt etwas später." }],
       }],
       tipps: ["Nach [1,5; 1,75] kommt d(1,625) ≈ −0,035 — die Nullstelle liegt in [1,625; 1,75].", "Weiter halbieren: d(1,6875)?"],
       loesung: `Die Nullstelle liegt bei t ≈ ${n(tStern, 3)} h, also etwa ${n(tStern * 60, 0)} Minuten nach 8 Uhr: um ${uhr(tStern)} Uhr, bei Kilometer ${n(9 - 3 * tStern, 1)}.`,
-      deutung: `Um ${uhr(tStern)} Uhr war Lena an beiden Tagen bei Kilometer ${n(9 - 3 * tStern, 1)}.`,
+      deutung: `Um ${uhr(tStern)} Uhr war Simone an beiden Tagen bei Kilometer ${n(9 - 3 * tStern, 1)}.`,
     },
   ],
   urteil: {
     optionen: [
-      { text: "Stimmt nur, wenn Lena an beiden Tagen gleich schnell geht.", erklaerung: "Die Geschwindigkeiten spielen keine Rolle: Hier ist Lena sonntags deutlich schneller, und trotzdem gibt es die Stelle." },
+      { text: "Stimmt nur, wenn Simone an beiden Tagen gleich schnell geht.", erklaerung: "Die Geschwindigkeiten spielen keine Rolle: Hier ist Simone sonntags deutlich schneller, und trotzdem gibt es die Stelle." },
       { text: "Stimmt — für jeden stetigen Verlauf: d = s₁ − s₂ ist zuerst negativ und später positiv, also hat d nach dem Zwischenwertsatz eine Nullstelle.", richtig: true, erklaerung: `Richtig. Das Modell liefert ${uhr(tStern)} Uhr, aber das Argument braucht gar kein Modell: Es genügt, dass beide Wege stetig sind (niemand wird teleportiert) und sich die Reihenfolge der beiden Positionen umkehrt. Stellt man sich zwei Wanderer am selben Tag vor, die sich entgegenkommen, ist es sogar offensichtlich — sie müssen sich treffen.` },
-      { text: "Stimmt nicht: Weil Lena sonntags schneller ist, kann sie nie zur selben Zeit an derselben Stelle gewesen sein.", erklaerung: `Doch: Die Rechnung zeigt den Zeitpunkt ${uhr(tStern)} Uhr. Gerade weil sie sonntags von oben kommt, kreuzen sich die beiden Wege.` },
-      { text: "Stimmt nur, wenn Lena unterwegs keine Pause macht.", erklaerung: "Pausen schaden nicht: Eine Pause ist ein waagerechtes Stück des Graphen, die Funktion bleibt stetig. Nur Sprünge würden das Argument zerstören." },
+      { text: "Stimmt nicht: Weil Simone sonntags schneller ist, kann sie nie zur selben Zeit an derselben Stelle gewesen sein.", erklaerung: `Doch: Die Rechnung zeigt den Zeitpunkt ${uhr(tStern)} Uhr. Gerade weil sie sonntags von oben kommt, kreuzen sich die beiden Wege.` },
+      { text: "Stimmt nur, wenn Simone unterwegs keine Pause macht.", erklaerung: "Pausen schaden nicht: Eine Pause ist ein waagerechtes Stück des Graphen, die Funktion bleibt stetig. Nur Sprünge würden das Argument zerstören." },
     ],
   },
   merksatz: `<p>Zwischenwertsatz: Wechselt eine stetige Funktion d auf [a; b] das Vorzeichen, hat sie dort eine Nullstelle. Die Intervallhalbierung findet sie: Jeder Schritt halbiert die Unsicherheit — nach k Schritten ist das Intervall 2<sup>k</sup>-mal kürzer.</p>`,
   denkfrage: "Warum braucht der Beweis die Stetigkeit? Erfinde eine Situation, in der die Behauptung falsch wäre.",
-  musterantwort: "<p>Würde Lena am Samstag einen Teil des Weges mit der Seilbahn fahren, „springt“ s₁ — und die beiden Graphen könnten sich genau während dieses Sprungs kreuzen, ohne dass es einen gemeinsamen Punkt gibt. Bei Fußwegen ist die Position stetig: Wer von 2 km nach 5 km kommt, war zwischendurch an jeder Stelle dazwischen.</p>",
-  knobel: "Lena macht am Sonntag um 9 Uhr eine halbe Stunde Pause. Gibt es dann immer noch eine solche Stelle — und kann es sogar mehrere geben?",
+  musterantwort: "<p>Würde Simone am Samstag einen Teil des Weges mit der Seilbahn fahren, „springt“ s₁ — und die beiden Graphen könnten sich genau während dieses Sprungs kreuzen, ohne dass es einen gemeinsamen Punkt gibt. Bei Fußwegen ist die Position stetig: Wer von 2 km nach 5 km kommt, war zwischendurch an jeder Stelle dazwischen.</p>",
+  knobel: "Simone macht am Sonntag um 9 Uhr eine halbe Stunde Pause. Gibt es dann immer noch eine solche Stelle — und kann es sogar mehrere geben?",
   knobelFelder: [
     {
       id: "pause", typ: "wahl", label: "Mit der Pause gibt es", soll: "mindestens",
@@ -546,13 +546,13 @@ const wanderung = {
         { wert: "lage", text: "nur dann eine, wenn die Pause nach der alten Stelle liegt" },
       ],
       falsch: [
-        { wert: "keine", id: "unstetig", text: "Während der Pause steht Lena still: Ihr Ort ändert sich nicht, er springt aber auch nicht. Im Graphen ist die Pause ein waagerechtes Stück, kein Sprung — d bleibt stetig." },
-        { wert: "genau", id: "genau", text: "Der Zwischenwertsatz garantiert eine Stelle, aber nicht, dass es nur eine ist. Kreuzen sich die beiden Graphen mehrmals — etwa, wenn Lena ein Stück zurückgeht —, gibt es mehrere." },
+        { wert: "keine", id: "unstetig", text: "Während der Pause steht Simone still: Ihr Ort ändert sich nicht, er springt aber auch nicht. Im Graphen ist die Pause ein waagerechtes Stück, kein Sprung — d bleibt stetig." },
+        { wert: "genau", id: "genau", text: "Der Zwischenwertsatz garantiert eine Stelle, aber nicht, dass es nur eine ist. Kreuzen sich die beiden Graphen mehrmals — etwa, wenn Simone ein Stück zurückgeht —, gibt es mehrere." },
         { wert: "lage", id: "lage", text: "Wo die Pause liegt, verschiebt die Stelle, verhindert sie aber nicht. Der Zwischenwertsatz braucht nur zwei Dinge: d ist stetig, und d wechselt das Vorzeichen." },
       ],
     },
   ],
-  knobelAntwort: "<p>Es gibt sie immer noch: d bleibt stetig, und das Vorzeichen wechselt weiterhin von negativ nach positiv. Mehrere solche Stellen sind möglich, wenn die Graphen sich mehrmals kreuzen — etwa, wenn Lena am Sonntag ein Stück zurückgeht, weil sie etwas vergessen hat. Garantiert ist nur mindestens eine.</p>",
+  knobelAntwort: "<p>Es gibt sie immer noch: d bleibt stetig, und das Vorzeichen wechselt weiterhin von negativ nach positiv. Mehrere solche Stellen sind möglich, wenn die Graphen sich mehrmals kreuzen — etwa, wenn Simone am Sonntag ein Stück zurückgeht, weil sie etwas vergessen hat. Garantiert ist nur mindestens eine.</p>",
   partner: "Erklärt einem Mitschüler, der das Rätsel nicht kennt, in zwei Sätzen, warum es diese Stelle geben muss — ohne eine einzige Rechnung.",
 };
 

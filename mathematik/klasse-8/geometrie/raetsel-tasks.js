@@ -247,7 +247,7 @@ const eulerModell = {
     if (!a.line) {
       return {
         ok: false,
-        msg: "Alle drei Punkte stehen — jetzt fehlt nur noch Anton Winkels Peilstrahl: Wähle das Lineal und verbinde M mit H. Schau dabei genau hin, wo S liegt.",
+        msg: "Alle drei Punkte stehen — jetzt fehlt nur noch Thomas Winkels Peilstrahl: Wähle das Lineal und verbinde M mit H. Schau dabei genau hin, wo S liegt.",
       };
     }
     return {
@@ -298,7 +298,7 @@ export const FAELLE = [
         "Konstruiere die Stelle des Messpfahls. Begründe zusätzlich, warum der kürzeste Weg von einer Ecke zum Feldrand ausgerechnet der senkrechte ist.",
     },
     knobel:
-      "Anton Winkels Acker war spitzwinklig, deshalb lag der Messpfahl mitten im Feld. Öffne die Seite „Alle besonderen Linien“ und finde dort selbst heraus, welches Häkchen zu diesem Fall gehört. Zieh dann eine Ecke so weit, bis ein Winkel stumpf wird — wo liegt der Messpfahl dann? Und was passiert bei genau 90°?",
+      "Thomas Winkels Acker war spitzwinklig, deshalb lag der Messpfahl mitten im Feld. Öffne die Seite „Alle besonderen Linien“ und finde dort selbst heraus, welches Häkchen zu diesem Fall gehört. Zieh dann eine Ecke so weit, bis ein Winkel stumpf wird — wo liegt der Messpfahl dann? Und was passiert bei genau 90°?",
     hilfe: [
       "Der Kreis um die Ecke muss die Gegenseite an <em>zwei</em> Stellen treffen — ist der Radius zu klein, passiert nichts.",
       "Die beiden Treffer auf der Seite werden als rote Kreuze markiert und rasten beim Anklicken ein.",
@@ -338,9 +338,9 @@ export const FAELLE = [
       1:
         "Konstruiere die Mittelsenkrechte der Seite AB: zwei gleich große Kreise um A und um B (Radius größer als die halbe Seitenlänge), dann die beiden Schnittpunkte mit dem Lineal verbinden. Wiederhole das für BC und CA. Die drei Linien treffen sich in einem Punkt — das ist der Brunnen M. Stich zuletzt mit dem Zirkel in M ein und stelle den Radius bis zu einem Hof ein: Das ist die Hecke (der Umkreis).",
       2:
-        "Finde die Stelle für den Brunnen, die von allen drei Höfen gleich weit entfernt ist, und zeichne anschließend Anton Winkels Hecke — den Kreis durch alle drei Höfe.",
+        "Finde die Stelle für den Brunnen, die von allen drei Höfen gleich weit entfernt ist, und zeichne anschließend Thomas Winkels Hecke — den Kreis durch alle drei Höfe.",
       3:
-        "Anton Winkel behauptet, es gebe <em>genau eine</em> solche Stelle. Konstruiere sie und die Hecke dazu.",
+        "Thomas Winkel behauptet, es gebe <em>genau eine</em> solche Stelle. Konstruiere sie und die Hecke dazu.",
     },
     knobel:
       "Warum treffen sich alle drei Konstruktionslinien in <em>einem</em> Punkt — obwohl du für jede Seite eine eigene zeichnest? Und warum genügen schon zwei davon, um den Brunnen zu finden?",
@@ -451,7 +451,7 @@ export const FAELLE = [
   {
     key: "peilstrahl",
     nr: 5,
-    titel: "Finale: Anton Winkels Peilstrahl",
+    titel: "Finale: Thomas Winkels Peilstrahl",
     kurz: "Finale · Peilstrahl",
     linie: "alle drei zusammen",
     ergebnis: "Eulersche Gerade durch M, S und H",
@@ -468,7 +468,7 @@ export const FAELLE = [
       1:
         "Konstruiere nacheinander: <strong>(a)</strong> zwei Mittelsenkrechte → ihr Schnittpunkt ist M, <strong>(b)</strong> zwei Seitenhalbierende → ihr Schnittpunkt ist S, <strong>(c)</strong> zwei Höhen → ihr Schnittpunkt ist H. Verbinde zuletzt M und H mit dem Lineal und schau nach, wo S liegt.",
       2:
-        "Konstruiere M, S und H (je zwei Linien genügen) und prüfe Anton Winkels Behauptung: Liegen die drei Punkte wirklich auf einer Geraden?",
+        "Konstruiere M, S und H (je zwei Linien genügen) und prüfe Thomas Winkels Behauptung: Liegen die drei Punkte wirklich auf einer Geraden?",
       3:
         "Sage zuerst <em>ohne</em> zu konstruieren voraus, in welcher Reihenfolge M, S und H auf der Geraden liegen. Konstruiere dann und überprüfe deine Vorhersage. Schätze außerdem, in welchem Verhältnis S die Strecke MH teilt.",
     },

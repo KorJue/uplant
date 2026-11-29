@@ -13,7 +13,7 @@
 // Die Übungsaufgaben stehen in terme-aufstellen-aufgaben.js.
 
 import { svgEl, svgText, el, flaeche, zeige, num, eingesetzt, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { AUFGABEN } from "./terme-aufstellen-aufgaben.js?v=1";
+import { AUFGABEN } from "./terme-aufstellen-aufgaben.js?v=2";
 
 // ================= 1. Streichholzmuster =================
 //
@@ -309,7 +309,7 @@ function renderGleichwertig() {
 
 const QUIZZE = {
   "quiz-muster": {
-    q: "Jonas zählt die Hölzchen der Quadratreihe so: oben n, unten n und dazu n + 1 senkrechte. Welcher Term passt zu seiner Zählweise?",
+    q: "Johannes zählt die Hölzchen der Quadratreihe so: oben n, unten n und dazu n + 1 senkrechte. Welcher Term passt zu seiner Zählweise?",
     options: ["n + n + (n + 1)", "3 · n", "n + n + n", "4 · n"],
     correct: 0,
     explain: "Jede Gruppe wird ein Summand: oben n, unten n, senkrecht n + 1. Zusammen n + n + (n + 1) — gleichwertig mit 1 + 3 · n. 3 · n und n + n + n vergessen das letzte senkrechte Hölzchen, 4 · n zählt jede gemeinsame Seite doppelt (bei 1 Quadrat stimmt es zufällig).",

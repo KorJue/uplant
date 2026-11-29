@@ -688,7 +688,7 @@ function renderRotation() {
 }
 
 // ================= 10. Stolperstelle =================
-// Mias Kurve ½x² · eˣ gegen die Stammfunktion (x − 1) · eˣ aus dem Ansatz.
+// Petras Kurve ½x² · eˣ gegen die Stammfunktion (x − 1) · eˣ aus dem Ansatz.
 function renderStolperstelle() {
   const x0 = reglerRaster("st-x");
   setzeAnzeige("st-x-anzeige", num(x0));
@@ -711,8 +711,8 @@ function renderStolperstelle() {
     `Grün: F′(x) = ${eh("x")} + (x − 1) · ${eh("x")} = x · ${eh("x")} — Steigung bei x₀ <span class="wa">${num(f(x0))}</span> = f(x₀) ✓<br>` +
     `Rot: (${bruch("x²", "2")} · ${eh("x")})′ = x · ${eh("x")} + ${bruch("x²", "2")} · ${eh("x")} — Steigung bei x₀ <span class="wg">${num(miaAbl(x0))}</span>, um ${bruch("x₀²", "2")} · ${eh("x₀")} ${gleich(diff)} zu groß`);
   setzeText("st-text", Math.abs(x0) < 1e-12
-    ? "x₀ = 0: Beide Steigungen sind 0 — an dieser einen Stelle fällt Mias Fehler nicht auf. An jeder anderen schon."
-    : "Mias Kurve hat an jeder Stelle außer 0 eine größere Steigung, als f verlangt: Der zweite Summand der Produktregel, ½x² · eˣ, ist nie negativ.");
+    ? "x₀ = 0: Beide Steigungen sind 0 — an dieser einen Stelle fällt Petras Fehler nicht auf. An jeder anderen schon."
+    : "Petras Kurve hat an jeder Stelle außer 0 eine größere Steigung, als f verlangt: Der zweite Summand der Produktregel, ½x² · eˣ, ist nie negativ.");
 }
 
 // ================= Kontrollfragen =================

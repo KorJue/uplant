@@ -121,8 +121,8 @@ def blatt1():
             f'<table class="breit"><tr><th class="l">Häuser n</th>{zellen}</tr><tr><th class="l">Hölzchen</th>{{}}</tr></table></div></div>'
             + teile(["Ergänze die Tabelle — die letzte Spalte mit deinem Term aus b).",
                      "Stelle einen Term für die Anzahl der Hölzchen bei n Häusern auf. Beschreibe, wie du gezählt hast.",
-                     "Mia zählt: erst ein ganzes Haus, dann für jedes weitere Haus fünf Hölzchen. Schreibe ihren Term auf.",
-                     "Tom rechnet 6 · n. Warum stimmt das nicht? Gib ein n an, bei dem man es sieht."], spalten=1))
+                     "Petra zählt: erst ein ganzes Haus, dann für jedes weitere Haus fünf Hölzchen. Schreibe ihren Term auf.",
+                     "Thomas rechnet 6 · n. Warum stimmt das nicht? Gib ein n an, bei dem man es sieht."], spalten=1))
     A.append(aufgabe(1, "Ein Muster beschreiben", "sec-muster", ab(1, "Variable und Term"), aufg.format(leer), 14, 2))
     verschieden("6n", "5n + 1")
     L.append(aufgabe(1, "Ein Muster beschreiben", "sec-muster", ab(1, "Variable und Term"),
@@ -535,7 +535,7 @@ def blatt3():
     assert not vollstaendig(["6x", "−4"])
     A.append(aufgabe(4, "Vollständig ausklammern", "sec-vollstaendig", ab(4, "Vollständig ausklammern"),
         teile(["Klammere vollständig aus: " + " &nbsp; ".join(term(t_) for t_, _, _ in voll),
-               "Lena schreibt " + term("12x² − 8x = 2x · (6x − 4)") + ". Ist das richtig? Ist es vollständig? Begründe und verbessere."], spalten=1), 12, 2))
+               "Simone schreibt " + term("12x² − 8x = 2x · (6x − 4)") + ". Ist das richtig? Ist es vollständig? Begründe und verbessere."], spalten=1), 12, 2))
     L.append(aufgabe(4, "Vollständig ausklammern", "sec-vollstaendig", ab(4, "Vollständig ausklammern"),
         teile([" &nbsp; ".join(gl(f"{t_} = {p}") for t_, p, _ in voll),
                f"Richtig ({gl('12x² − 8x = 2x · (6x − 4)')}), aber nicht vollständig: 6 und 4 haben noch den Teiler 2. "

@@ -693,7 +693,7 @@ function renderStolperstelle() {
   const A = 2 * (1 / e - 1);
   setzeHtml("st-bilanz",
     `Fläche über [−1; −${num(e)}] und [${num(e)}; 1]: 2 · (${bruch("1", num(e))} − 1) = <span class="wo">${num(A)}</span><br>` +
-    `Lenas Rechnung ${klammer("−1/x", "−1", "1")} = −2 ist <span class="wg">negativ</span> — eine positive Funktion kann keine negative Fläche haben.`);
+    `Simones Rechnung ${klammer("−1/x", "−1", "1")} = −2 ist <span class="wg">negativ</span> — eine positive Funktion kann keine negative Fläche haben.`);
   setzeText("st-text", e >= 0.1
     ? "Die beiden Flächen außerhalb des Streifens sind schon jetzt positiv — und es kommt noch der Streifen um 0 dazu."
     : `Bei ε = ${num(e)} sind es schon ${num(A)} Flächeneinheiten. Für ε → 0 wächst die Fläche über jede Grenze: Das Integral existiert nicht.`);

@@ -405,7 +405,7 @@ function generateB7() {
 }
 
 // ---------- B8: Den Fehler in einer Rechnung finden ----------
-// Tims Rechenweg für a x − (b x − c) + 2x · d − e in vier Schritten. Genau ein Schritt ist falsch
+// Thomas’ Rechenweg für a x − (b x − c) + 2x · d − e in vier Schritten. Genau ein Schritt ist falsch
 // (k = 1 … 4); die Schritte danach rechnen richtig mit dem falschen Zwischenergebnis weiter.
 function b8Rechnung({ a, b, c, d, e, k }) {
   // Die richtigen Bausteine und je Schritt die mögliche Verfälschung.
@@ -438,7 +438,7 @@ function generateB8() {
   const richtig = b8Rechnung({ a, b, c, d, e, k: 0 });
   return {
     promptHtml:
-      `Tim vereinfacht <strong>${start}</strong> so:<br>` +
+      `Thomas vereinfacht <strong>${start}</strong> so:<br>` +
       schritte.map((s, i) => `<span class="tm-tim-schritt">(${i + 1}) = ${s}</span>`).join("<br>") +
       `<br><strong>In welchem Schritt steckt der erste Fehler? Wie lautet das richtige Ergebnis?</strong>` + T.EINGABE_HINWEIS,
     felder: [
@@ -452,7 +452,7 @@ function generateB8() {
       },
       T.termFeld({
         name: "richtiges Ergebnis", soll, variablen: ["x"], form: "normal", platzhalter: "vereinfachter Term",
-        falsch: [[tim, "Das ist Tims Ergebnis — wegen seines Fehlers stimmt es nicht. Rechne selbst von vorn."]],
+        falsch: [[tim, "Das ist Thomas’ Ergebnis — wegen seines Fehlers stimmt es nicht. Rechne selbst von vorn."]],
       }),
     ],
     tipps: [
@@ -466,7 +466,7 @@ function generateB8() {
       `(2) Minusklammer: ${richtig.schritte[1]}<br>` +
       `(3) Ordnen: ${richtig.schritte[2]}<br>` +
       `(4) Zusammenfassen: <strong>${fertig(soll)}</strong><br>` +
-      `<strong>Tims Fehler steckt in Schritt ${k}:</strong> ${[
+      `<strong>Thomas’ Fehler steckt in Schritt ${k}:</strong> ${[
         `2x · ${num(d)} ist ${S([2 * d, "x"])}, nicht ${S([2 + d, "x"])} — die Zahlen werden multipliziert.`,
         `Die Minusklammer dreht jedes Vorzeichen um: aus −${num(c)} wird +${num(c)}.`,
         `Beim Ordnen nimmt jedes Glied sein Vorzeichen mit: +${num(c)} bleibt +${num(c)}.`,

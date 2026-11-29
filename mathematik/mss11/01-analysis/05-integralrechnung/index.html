@@ -393,7 +393,7 @@
   <!-- 10. Stolperstelle -->
   <section class="card" id="sec-stolperstelle">
     <h2>10. Stolperstelle: Der Hauptsatz braucht Stetigkeit</h2>
-    <p>Lena rechnet: „<span class="integral"><span class="zeichen">∫</span><span class="grenzen"><span class="o">1</span><span class="u">−1</span></span></span> <span class="bruch"><span class="z">1</span><span class="n">x²</span></span> dx = <span class="integral">[−<span class="bruch"><span class="z">1</span><span class="n">x</span></span>]<span class="grenzen"><span class="o">1</span><span class="u">−1</span></span></span> = −1 − 1 = −2.“ Tim stutzt: „<span class="bruch"><span class="z">1</span><span class="n">x²</span></span> ist überall positiv — wie kann die Fläche negativ sein?“ Das Widget lässt um die Polstelle 0 einen Streifen der Breite 2ε frei. Mache ε kleiner und beobachte die Fläche, die übrig bleibt.</p>
+    <p>Simone rechnet: „<span class="integral"><span class="zeichen">∫</span><span class="grenzen"><span class="o">1</span><span class="u">−1</span></span></span> <span class="bruch"><span class="z">1</span><span class="n">x²</span></span> dx = <span class="integral">[−<span class="bruch"><span class="z">1</span><span class="n">x</span></span>]<span class="grenzen"><span class="o">1</span><span class="u">−1</span></span></span> = −1 − 1 = −2.“ Thomas stutzt: „<span class="bruch"><span class="z">1</span><span class="n">x²</span></span> ist überall positiv — wie kann die Fläche negativ sein?“ Das Widget lässt um die Polstelle 0 einen Streifen der Breite 2ε frei. Mache ε kleiner und beobachte die Fläche, die übrig bleibt.</p>
     <div class="widget">
       <div class="btn-row">
         <label>ε: <input type="range" id="st-k" min="0" max="5" step="1" value="0" style="vertical-align:middle;width:11rem"> <span id="st-k-anzeige" class="wert farbe-rot"></span></label>
@@ -404,7 +404,7 @@
     </div>
     <div class="achtung-box">
       <span class="box-label">Achtung — erst die Voraussetzungen, dann die Formel</span>
-      Der Hauptsatz verlangt, dass f auf dem <em>ganzen</em> Intervall [a; b] stetig ist. <span class="bruch"><span class="z">1</span><span class="n">x²</span></span> hat bei 0 eine Polstelle; Lenas Rechnung ist deshalb sinnlos. Was bleibt, zeigt das Widget: Über [ε; 1] ist die Fläche <span class="bruch"><span class="z">1</span><span class="n">ε</span></span> − 1, und sie wächst über jede Grenze, je näher ε an 0 rückt. Tim hat recht — eine Zahl als Flächeninhalt gibt es hier nicht, und schon gar nicht −2. (Der Leistungskurs nennt so etwas ein divergentes <a href="../05b-weitere-funktionen-integrieren/index.html#sec-uneigentlich">uneigentliches Integral</a>, Thema 4.2.)
+      Der Hauptsatz verlangt, dass f auf dem <em>ganzen</em> Intervall [a; b] stetig ist. <span class="bruch"><span class="z">1</span><span class="n">x²</span></span> hat bei 0 eine Polstelle; Simones Rechnung ist deshalb sinnlos. Was bleibt, zeigt das Widget: Über [ε; 1] ist die Fläche <span class="bruch"><span class="z">1</span><span class="n">ε</span></span> − 1, und sie wächst über jede Grenze, je näher ε an 0 rückt. Thomas hat recht — eine Zahl als Flächeninhalt gibt es hier nicht, und schon gar nicht −2. (Der Leistungskurs nennt so etwas ein divergentes <a href="../05b-weitere-funktionen-integrieren/index.html#sec-uneigentlich">uneigentliches Integral</a>, Thema 4.2.)
     </div>
     <p class="hinweis-box">💡 Vor jeder Integration lohnt ein Blick auf die Definitionslücken des Integranden im Intervall (Thema 1.2). Eine Formel für F, die „funktioniert“, garantiert nichts — F(x) = −<span class="bruch"><span class="z">1</span><span class="n">x</span></span> ist bei 0 selbst nicht definiert, und das ist das Warnsignal.</p>
     <div class="quiz" id="quiz-stolperstelle"></div>
@@ -470,6 +470,6 @@
 
 <script src="../../../../assets/lehrkraft.js"></script>
 <script src="../../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="lernpfad.js?v=9"></script>
+<script type="module" src="lernpfad.js?v=10"></script>
 </body>
 </html>

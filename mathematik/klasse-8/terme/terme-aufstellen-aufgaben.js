@@ -482,7 +482,7 @@ function generateA8() {
   return {
     promptHtml:
       `Ein Zahlentrick: <em>„Denke dir eine Zahl. Addiere ${a}. ${mal[0].toUpperCase() + mal.slice(1)} das Ergebnis. Ziehe ${b} ab.“</em> ` +
-      `<strong>Stelle einen Term für das Ergebnis auf</strong> (die gedachte Zahl heißt x). Anna sagt am Ende <strong>${R}</strong>. <strong>Welche Zahl hat sie sich gedacht?</strong>` + T.EINGABE_HINWEIS,
+      `<strong>Stelle einen Term für das Ergebnis auf</strong> (die gedachte Zahl heißt x). Caroline sagt am Ende <strong>${R}</strong>. <strong>Welche Zahl hat sie sich gedacht?</strong>` + T.EINGABE_HINWEIS,
     felder: [
       T.termFeld({
         name: "Term für das Ergebnis", soll, variablen: ["x"], form: "beliebig", platzhalter: "Term",

@@ -4,7 +4,7 @@
 //               Spalte der Tafel, ein umgedrehter Ast aus der Tafel.
 //   mittel    — der ganze Weg: vom Baum über die Tafel zum umgedrehten Ast; mit natürlichen
 //               Häufigkeiten; beide Äste eines Knotens.
-//   schwierig — negativer Vorhersagewert, Fabriken und Ausschuss, Tims Stolperstelle, rückwärts.
+//   schwierig — negativer Vorhersagewert, Fabriken und Ausschuss, Thomas’ Stolperstelle, rückwärts.
 //   komplex   — Prävalenz ändert alles, zwei Tests hintereinander, die nötige Falschpositiv-Rate,
 //               drei Fabriken.
 //
@@ -241,7 +241,7 @@ function generateM1() {
     tolerance: TOL,
     placeholder: "P_B(A)",
     hinweis: (roh, v) => {
-      if (nahe(v, x, TOL)) return `Das ist ${P_("A", "B")} — der Baum ist nicht umgedreht. Genau diese Verwechslung ist Tims Fehler.`;
+      if (nahe(v, x, TOL)) return `Das ist ${P_("A", "B")} — der Baum ist nicht umgedreht. Genau diese Verwechslung ist Thomas’ Fehler.`;
       if (nahe(v, u.ab, TOL)) return "Das ist die Zelle P(A ∩ B). Noch durch die Spaltensumme P(B) teilen.";
       if (nahe(v, a, TOL)) return "P(A) ist die Wahrscheinlichkeit ohne Information. Die Information B verändert sie.";
       if (nahe(v, (a * x) / (x + y), TOL)) return "Im Nenner stehen Pfade, nicht Äste: P(B) = P(A) · P_A(B) + P(Ā) · P_Ā(B).";
@@ -406,7 +406,7 @@ function generateS2() {
   };
 }
 
-// ---------- S3: Tims Fehler beziffern ----------
+// ---------- S3: Thomas’ Fehler beziffern ----------
 function generateS3() {
   const k = ohneKollision(S2_KANDIDATEN(), (v) => { const u = umgedreht(v.a, v.x, v.y); return [u.bA - v.x, u.bA, v.x, -(u.bA - v.x)]; }, EPS);
   const { a, x, y } = k;
@@ -414,20 +414,20 @@ function generateS3() {
   const diff = u.bA - x;
   return {
     promptHtml: `Fabrik A fertigt ${num(a * 100)} % der Geräte, Fabrik B den Rest; defekt sind ${num(x * 100)} % aus A und ${num(y * 100)} % aus B. ` +
-      `Tim dreht den Baum um, indem er nur die Stufen vertauscht, und schreibt an den Ast „defekt → A“ den Wert ${num(x, 2)}.<br>` +
-      `<strong>Um wie viel liegt Tim daneben? Berechne P<sub>defekt</sub>(A) − ${num(x, 2)}.</strong>` +
+      `Thomas dreht den Baum um, indem er nur die Stufen vertauscht, und schreibt an den Ast „defekt → A“ den Wert ${num(x, 2)}.<br>` +
+      `<strong>Um wie viel liegt Thomas daneben? Berechne P<sub>defekt</sub>(A) − ${num(x, 2)}.</strong>` +
       `<br><span class="progress-note">Das Ergebnis kann negativ sein. Vier Nachkommastellen.</span>`,
     correct: diff,
     tolerance: TOL,
     placeholder: "Differenz",
     hinweis: (roh, v) => {
-      if (nahe(v, u.bA, TOL)) return "Das ist der richtige Wert selbst. Gefragt ist die Abweichung von Tims Wert.";
-      if (nahe(v, -diff, TOL)) return "Vorzeichen vertauscht: richtiger Wert minus Tims Wert.";
+      if (nahe(v, u.bA, TOL)) return "Das ist der richtige Wert selbst. Gefragt ist die Abweichung von Thomas’ Wert.";
+      if (nahe(v, -diff, TOL)) return "Vorzeichen vertauscht: richtiger Wert minus Thomas’ Wert.";
       return "Erst den richtigen Wert P_defekt(A) berechnen.";
     },
     tipps: ["Richtiger Wert: P(A ∩ defekt) : P(defekt)."],
     musterloesungHtml: `P<sub>d</sub>(A) = ${bruch(num(u.ab), num(u.b))} = ${num(u.bA)}<br>Abweichung: ${num(u.bA)} − ${num(x, 2)} = <strong>${num(diff)}</strong><br>` +
-      `Tims Baum hat noch einen zweiten Fehler: An seinem Knoten „defekt“ ergeben die Äste ${num(x, 2)} + ${num(y, 2)} = ${num(x + y, 2)} statt 1.`,
+      `Thomas’ Baum hat noch einen zweiten Fehler: An seinem Knoten „defekt“ ergeben die Äste ${num(x, 2)} + ${num(y, 2)} = ${num(x + y, 2)} statt 1.`,
   };
 }
 
@@ -601,7 +601,7 @@ export const AUFGABEN = [
   { schwierigkeit: "mittel", titel: "Beide Äste am neuen Knoten", abschnitt: "sec-tafel-umkehr", generate: generateM4 },
   { schwierigkeit: "schwierig", titel: "Negativer Vorhersagewert", abschnitt: "sec-formeln", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Aus welcher Fabrik?", abschnitt: "sec-formeln", generate: generateS2 },
-  { schwierigkeit: "schwierig", titel: "Tims Fehler in Zahlen", abschnitt: "sec-stolperstelle", generate: generateS3 },
+  { schwierigkeit: "schwierig", titel: "Thomas’ Fehler in Zahlen", abschnitt: "sec-stolperstelle", generate: generateS3 },
   { schwierigkeit: "schwierig", titel: "Rückwärts umdrehen", abschnitt: "sec-tafel-umkehr", generate: generateS4 },
   { schwierigkeit: "komplex", titel: "Prävalenz ändert alles", abschnitt: "sec-formeln", generate: generateK1 },
   { schwierigkeit: "komplex", titel: "Zwei Tests hintereinander", abschnitt: "sec-formeln", generate: generateK2 },

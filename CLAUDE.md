@@ -764,6 +764,14 @@ Alle Inhalte auf Deutsch, auch Code-Kommentare, Commit-Nachrichten und
 Prüfmeldungen. Typografisch sauber: echtes Minuszeichen `−`, Malpunkt `·`,
 Anführungszeichen „…", Dezimalkomma, Tausenderpunkt.
 
+**Personennamen** (Vorgabe des Projektinhabers): Ausgedachte Personen — in Aufgaben, Beispielen,
+Kontrollfragen, Streitgesprächen, Hinweisen für Lehrkräfte, Formelsammlungen und Arbeitsblättern — heißen
+nur **Michael, Thomas, Johannes** oder **Simone, Caroline, Petra**. Beim Ersetzen bleibt das Geschlecht
+(sie/er, ihr/sein), und zwei Personen auf derselben Seite heißen verschieden. Genitiv: Thomas’, Johannes’,
+Michaels. Echte Personen (Carl Friedrich Gauß) und Literaturangaben bleiben, wie sie sind.
+`tests/test-namen.js` sucht in Seiten, Skripten, Quellen und PDFs nach gängigen anderen Vornamen; taucht
+ein neuer auf, gehört er in die Liste `VERBOTEN`.
+
 `tests/lib/notation.js` lehnt Schreibweisen ab, die beim Aufbereiten von Zahlen
 entstehen: `−−`, `+ −`, `NaN`, `undefined`, `Infinity`, `= =`, `· ·`, `[object`,
 und `−0`. Sie sind der zuverlässigste Anzeiger für einen Fehler in der

@@ -450,13 +450,13 @@ function renderStolperstelle() {
   zeige("sp-mount", K.svg);
   if (x0 === 0) {
     document.getElementById("sp-bilanz").innerHTML = `x₀ = 0: <span class="wg">0 gehört nicht zur Definitionsmenge</span> D = ℝ \\ {0}. Dort ist f weder stetig noch unstetig — die Frage stellt sich nicht.`;
-    document.getElementById("sp-text").textContent = "Ben schaut auf die Stelle 0. Aber Stetigkeit ist nur für Stellen der Definitionsmenge erklärt — und 0 gehört nicht dazu. Prüfe eine andere Stelle.";
+    document.getElementById("sp-text").textContent = "Michael schaut auf die Stelle 0. Aber Stetigkeit ist nur für Stellen der Definitionsmenge erklärt — und 0 gehört nicht dazu. Prüfe eine andere Stelle.";
     return;
   }
   const w = 1 / x0;
   document.getElementById("sp-bilanz").innerHTML =
     `x₀ = ${num(x0)} ∈ D. Links: lim 1/x = ${num(w)}, rechts: lim 1/x = ${num(w)}, f(${num(x0)}) = ${num(w)} — <span class="wa">stetig an der Stelle ${num(x0)}</span>.`;
-  document.getElementById("sp-text").textContent = `An x₀ = ${num(x0)} passt alles zusammen — und das gilt für jede Stelle x₀ ≠ 0, weil 1/x dort ein Quotient stetiger Funktionen mit Nenner ≠ 0 ist. Also hat Lea recht: f ist eine stetige Funktion.`;
+  document.getElementById("sp-text").textContent = `An x₀ = ${num(x0)} passt alles zusammen — und das gilt für jede Stelle x₀ ≠ 0, weil 1/x dort ein Quotient stetiger Funktionen mit Nenner ≠ 0 ist. Also hat Caroline recht: f ist eine stetige Funktion.`;
 }
 
 // ================= Kontrollfragen =================

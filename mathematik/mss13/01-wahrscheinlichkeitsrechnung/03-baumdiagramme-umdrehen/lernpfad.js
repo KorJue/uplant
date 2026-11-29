@@ -6,7 +6,7 @@
 "use strict";
 
 import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-umdrehen.js?v=1";
+import { AUFGABEN, parseZahl } from "./aufgaben-umdrehen.js?v=2";
 
 // ---------- Helfer ----------
 
@@ -604,7 +604,7 @@ function initTafelUmkehr() {
 
 function initStolperstelle() {
   // Ursprünglich: Fabrik zuerst (A 30 %, B 70 %), dann Zustand (defekt/ok).
-  // Tim (falsch): vertauscht nur Reihenfolge/Beschriftung, lässt die Werte unverändert — dadurch
+  // Thomas (falsch): vertauscht nur Reihenfolge/Beschriftung, lässt die Werte unverändert — dadurch
   // ergeben die Äste an jedem Knoten nicht mehr 100 % (0,05 + 0,02 = 0,07 bzw. 0,3 + 0,7 = 1,0
   // sieht witzigerweise richtig aus, aber die 0,05/0,02-Äste sind eindeutig falsch: sie stammen
   // unverändert aus der zweiten Stufe des Originalbaums und wurden nie neu berechnet).
@@ -770,11 +770,11 @@ function initExercises() {
   // Aufgabe 5 (am schwersten) — Kapitelabschluss: knüpft an die Stolperstelle oben an, jetzt mit
   // neuen Fabriken/Zahlen und der vollständigen, richtigen Umkehrung.
   mountTreeFillExercise(mount, {
-    title: "Aufgabe 5 — Genau wie bei Tim: nur richtig",
+    title: "Aufgabe 5 — Genau wie bei Thomas: nur richtig",
     prompt:
       "Wie in der Stolperstelle oben, aber mit zwei anderen Fabriken: Fabrik C produziert 55&nbsp;% der Handys, Fabrik D 45&nbsp;%. Ausschussquote " +
       "Fabrik C: 3&nbsp;%, Fabrik D: 6&nbsp;%. Vervollständige das <strong>vollständig richtig</strong> umgedrehte Baumdiagramm — zuerst " +
-      "defekt/ok, dann Fabrik C/D. (Erst multiplizieren, Gesamtsummen bilden, dann durch die neue Zeilensumme teilen — nicht wie bei Tim einfach die Werte übernehmen!)",
+      "defekt/ok, dann Fabrik C/D. (Erst multiplizieren, Gesamtsummen bilden, dann durch die neue Zeilensumme teilen — nicht wie bei Thomas einfach die Werte übernehmen!)",
     stage1: [
       { key: "def", label: "defekt", p: 0.0435 },
       { key: "ok", label: "ok", p: 0.9565 },
@@ -915,7 +915,7 @@ const QUIZZE = {
     explain: "c_A = P₁(A) = P(A ∩ 1) : P(1) = a · a₁ : c — der Zellenwert geteilt durch die Spaltensumme c. Mit d im Nenner bekäme man den Ast nach der anderen Spalte; a₁ : a vermischt zwei Stufen des alten Baums.",
   },
   "quiz-stolperstelle": {
-    q: "Was hat Tim falsch gemacht?",
+    q: "Was hat Thomas falsch gemacht?",
     options: [
       "Er hat die Prozentwerte falsch gerundet.",
       "Er hat beim Umdrehen nur die Reihenfolge der Stufen vertauscht, aber die Wahrscheinlichkeiten unverändert übernommen, statt sie neu zu berechnen.",
@@ -923,7 +923,7 @@ const QUIZZE = {
       "Ein Baumdiagramm mit Fabriken kann man grundsätzlich nicht umdrehen.",
     ],
     correct: 1,
-    explain: "Beim Umdrehen ändern sich fast immer alle Werte: erst multiplizieren (Tafel), dann in der neuen Richtung teilen. Tims Baum verrät sich schon an der Probe — an der Wurzel ergeben seine Äste 5 % + 2 % = 7 % statt 100 %. Richtig ist P(defekt) = 0,3 · 0,05 + 0,7 · 0,02 = 0,029.",
+    explain: "Beim Umdrehen ändern sich fast immer alle Werte: erst multiplizieren (Tafel), dann in der neuen Richtung teilen. Thomas’ Baum verrät sich schon an der Probe — an der Wurzel ergeben seine Äste 5 % + 2 % = 7 % statt 100 %. Richtig ist P(defekt) = 0,3 · 0,05 + 0,7 · 0,02 = 0,029.",
   },
 };
 
