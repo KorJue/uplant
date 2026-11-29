@@ -187,11 +187,11 @@ def blatt1():
     kopfz = '<tr><th class="l">Terme</th><th>gleichwertig</th><th>nicht gleichwertig</th><th>Gegenbeispiel</th></tr>'
     A.append(aufgabe(4, "Gleichwertig oder nicht?", "sec-gleichwertig", ab(4, "Gleichwertige Terme"),
         f'<p><b>a)</b> Kreuze an. Gib bei „nicht gleichwertig“ ein Gegenbeispiel an.</p><table class="breit">{kopfz}{"".join(zeilen_a)}</table>'
-        + teile(["Ben sagt: „x² und 4x sind gleichwertig, denn für x = 0 und x = 4 kommt bei beiden dasselbe heraus.“ Hat Ben recht? "
+        + teile(["Johannes sagt: „x² und 4x sind gleichwertig, denn für x = 0 und x = 4 kommt bei beiden dasselbe heraus.“ Hat Johannes recht? "
                  "Begründe — und erkläre, warum auch eine lange Tabelle mit lauter gleichen Werten kein Beweis ist."],
                 spalten=1, ab="b"), 12, 2))
-    gleich(wert("x²", {"x": 0}), wert("4x", {"x": 0}), "Ben, x = 0")
-    gleich(wert("x²", {"x": 4}), wert("4x", {"x": 4}), "Ben, x = 4")
+    gleich(wert("x²", {"x": 0}), wert("4x", {"x": 0}), "Johannes, x = 0")
+    gleich(wert("x²", {"x": 4}), wert("4x", {"x": 4}), "Johannes, x = 4")
     L.append(aufgabe(4, "Gleichwertig oder nicht?", "sec-gleichwertig", ab(4, "Gleichwertige Terme"),
         f'<table class="breit">{"".join(zeilen_l)}</table>'
         + f"<p><b>b)</b> Nein. Schon x = 1 widerlegt es: {gl('1² = 1')}, aber {gl('4 · 1 = 4')} — ein Gegenbeispiel genügt. "

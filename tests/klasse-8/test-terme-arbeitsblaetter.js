@@ -223,6 +223,8 @@ const zeichen = (s) => [...s.replace(/[\s\u00a0-]/g, "")].sort().join("");
       for (const id of genannt) pruefe(ids.includes(id), `${wo}: Aufgabe gehört zu „${id}“ — das ist kein Erarbeitungsabschnitt der Seite`);
       ids.forEach((id, i) => pruefe(A.aufgaben[i] && A.aufgaben[i].abschnitt[0] === id && A.aufgaben[i].nr === String(i + 1), `${wo}: Aufgabe ${i + 1} gehört nicht zu Abschnitt ${i + 1} (${id})`));
       pruefe(JSON.stringify(A.aufgaben.map((a) => [a.nr, a.abschnitt])) === JSON.stringify(L.aufgaben.map((a) => [a.nr, a.abschnitt])), `${wo}: Arbeits- und Lösungsblatt haben nicht dieselben Aufgaben`);
+      // Vorgabe des Projektinhabers: kein „Ben“ in den Aufgaben (stattdessen z. B. Michael, Thomas, Johannes).
+      pruefe(!/\bBen\b/.test(A.text + L.text), `${wo}: nennt den Namen „Ben“`);
       const fehler = A.aufgaben.find((a) => /Finde den Fehler/.test(a.text));
       // Mindestens drei Fehlerbeispiele sind Gleichungen (nachrechenbar); ein viertes darf ein Satz sein („heißt 2x − 5“).
       pruefe(!!fehler && fehler.falsch.length >= 3 && /d\)/.test(fehler.text), `${wo}: keine Aufgabe „Finde den Fehler“ mit vier Fehlerbeispielen`);
