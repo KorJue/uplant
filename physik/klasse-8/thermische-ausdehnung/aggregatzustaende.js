@@ -202,6 +202,69 @@ function zustandBei(Q) {
   if (Q <= q4) { const a = (Q - q3) / Q_VERDAMPF; return { theta: 100, eis: 0, wasser: 1 - a, dampf: a, phase: "Wasser verdampft" }; }
   return { theta: 100 + (Q - q4) / C_DAMPF, eis: 0, wasser: 0, dampf: 1, phase: "Dampf wird erwärmt" };
 }
+// Die sechs Übergänge als Dreieck: je zwei Zustände, ein Pfeil in jede Richtung. In Richtung „mehr Energie“
+// (fest → flüssig → gasförmig, fest → gasförmig) orange, zurück blau. Jeder Pfeil trägt data-von, data-nach und
+// data-begriff — so liest die Prüfung nach, dass jeder Begriff am richtigen Pfeil in der richtigen Richtung steht.
+const SCHEMA_KNOTEN = {
+  gas: { x: 280, y: 50, name: "gasförmig" },
+  fest: { x: 76, y: 258, name: "fest" },
+  fluessig: { x: 484, y: 258, name: "flüssig" },
+};
+const SCHEMA_PAARE = [
+  // [von, nach] in Richtung „Energie zuführen“, Begriff hin, Begriff zurück
+  ["fest", "fluessig", "Schmelzen", "Erstarren"],
+  ["fluessig", "gas", "Verdampfen", "Kondensieren"],
+  ["fest", "gas", "Sublimieren", "Resublimieren"],
+];
+function renderSchema(aktiv) {
+  const svg = flaeche(560, 330, "Übergänge zwischen den Aggregatzuständen");
+  const HW = 66, HH = 30, VERSATZ = 7, RAND = 6;
+  const mitte = { x: (SCHEMA_KNOTEN.gas.x + SCHEMA_KNOTEN.fest.x + SCHEMA_KNOTEN.fluessig.x) / 3, y: (SCHEMA_KNOTEN.gas.y + SCHEMA_KNOTEN.fest.y + SCHEMA_KNOTEN.fluessig.y) / 3 };
+  // Punkt am Rand des Kastens um c in Richtung (dx, dy), plus Abstand.
+  const rand = (c, dx, dy) => { const t = Math.min(HW / Math.abs(dx || 1e-9), HH / Math.abs(dy || 1e-9)); const l = Math.hypot(dx, dy); return [c.x + dx * t + (dx / l) * RAND, c.y + dy * t + (dy / l) * RAND]; };
+  const pfeil = (von, nach, begriff, energie, n, seite) => {
+    const a = SCHEMA_KNOTEN[von], b = SCHEMA_KNOTEN[nach];
+    const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy);
+    const ox = n.x * VERSATZ * seite, oy = n.y * VERSATZ * seite;
+    const [x1, y1] = rand(a, dx, dy), [x2, y2] = rand(b, -dx, -dy);
+    const klasse = `ta-uebergang ${energie}${aktiv === begriff ? " aktiv" : ""}`;
+    const sx = x2 + ox, sy = y2 + oy, ux = dx / l, uy = dy / l;
+    svg.appendChild(svgEl("line", { x1: (x1 + ox).toFixed(2), y1: (y1 + oy).toFixed(2), x2: (sx - 8 * ux).toFixed(2), y2: (sy - 8 * uy).toFixed(2), class: klasse, "data-rolle": "uebergang", "data-von": von, "data-nach": nach, "data-begriff": begriff, "data-spitze": `${sx.toFixed(2)},${sy.toFixed(2)}` }));
+    svg.appendChild(svgEl("path", { d: `M ${sx.toFixed(2)} ${sy.toFixed(2)} L ${(sx - 11 * ux - 5 * uy).toFixed(2)} ${(sy - 11 * uy + 5 * ux).toFixed(2)} L ${(sx - 11 * ux + 5 * uy).toFixed(2)} ${(sy - 11 * uy - 5 * ux).toFixed(2)} Z`, class: `ta-spitze ${energie}` }));
+    // Beschriftung auf der Seite des eigenen Pfeils: außen der Hinweg, innen der Rückweg. Seitlich ausgerichtet,
+    // damit schräge Beschriftungen nicht über den Pfeil laufen.
+    // Innen auf den schrägen Seiten rückt die Beschriftung zum unteren Zustand hin: In der Mitte des Dreiecks
+    // stießen „Resublimieren“ und „Kondensieren“ sonst aneinander.
+    const unten = a.y > b.y ? a : b, oben = a.y > b.y ? b : a;
+    const t = seite < 0 && Math.abs(dy) > 1 ? 0.38 : 0.5;
+    const mx = unten.x + (oben.x - unten.x) * t + n.x * 26 * seite, my = unten.y + (oben.y - unten.y) * t + n.y * 26 * seite;
+    const hx = n.x * seite, anker = hx > 0.3 ? "start" : hx < -0.3 ? "end" : "middle";
+    svg.appendChild(svgText(mx, my + 4 + (Math.abs(hx) <= 0.3 ? 2 * n.y * seite : 0), begriff, { class: `ta-begriff ${energie}`, "text-anchor": anker, "data-rolle": "begriff", "data-von": von, "data-nach": nach }));
+  };
+  for (const [a, b, hin, zurueck] of SCHEMA_PAARE) {
+    const A = SCHEMA_KNOTEN[a], B = SCHEMA_KNOTEN[b];
+    const dx = B.x - A.x, dy = B.y - A.y, l = Math.hypot(dx, dy);
+    let n = { x: -dy / l, y: dx / l };
+    // Die Normale zeigt nach außen, weg von der Mitte des Dreiecks.
+    if (n.x * ((A.x + B.x) / 2 - mitte.x) + n.y * ((A.y + B.y) / 2 - mitte.y) < 0) n = { x: -n.x, y: -n.y };
+    pfeil(a, b, hin, "zu", n, 1);
+    pfeil(b, a, zurueck, "ab", n, -1);
+  }
+  const TEILCHEN_SCHEMA = {
+    fest: Array.from({ length: 10 }, (_, i) => [-28 + 14 * (i % 5), 4 + 12 * Math.floor(i / 5)]),
+    fluessig: [[-30, 6], [-18, 14], [-6, 5], [6, 15], [17, 6], [29, 13], [-25, 19], [12, 20]],
+    gas: [[-32, 6], [4, 18], [30, 9]],
+  };
+  for (const [key, k] of Object.entries(SCHEMA_KNOTEN)) {
+    const g = svgEl("g", { "data-rolle": "zustand", "data-zustand": key });
+    g.appendChild(svgEl("rect", { x: k.x - HW, y: k.y - HH, width: 2 * HW, height: 2 * HH, rx: 8, class: "ta-feld" }));
+    g.appendChild(svgText(k.x, k.y - 10, k.name, { class: "ta-titel" }));
+    for (const [px, py] of TEILCHEN_SCHEMA[key]) g.appendChild(svgEl("circle", { cx: k.x + px, cy: k.y + py, r: 4, class: `ta-teilchen ${key}` }));
+    svg.appendChild(g);
+  }
+  svg.appendChild(svgText(280, 322, "orange: Energie zuführen · blau: Energie abgeben", { class: "ta-klein" }));
+  zeige("ue-schema", svg);
+}
 function renderUebergaenge() {
   const Q = reglerZahl("ue-q");
   setzeText("ue-q-anzeige", `${num(Q)} kJ`);
@@ -230,6 +293,7 @@ function renderUebergaenge() {
     `Temperatur: ϑ ${zeichen(z.theta, 1)} <strong data-rolle="theta">${num(z.theta, 1)}</strong> °C &nbsp; ` +
     `Eis <span data-rolle="eis">${pr(z.eis)}</span> %, Wasser <span data-rolle="wasser">${pr(z.wasser)}</span> %, Dampf <span data-rolle="dampf">${pr(z.dampf)}</span> %`);
   const plateau = z.phase === "Eis schmilzt" || z.phase === "Wasser verdampft";
+  renderSchema(z.phase === "Eis schmilzt" ? "Schmelzen" : z.phase === "Wasser verdampft" ? "Verdampfen" : null);
   setzeText("ue-text", plateau
     ? `${z.phase}: Die Temperatur bleibt bei ${num(z.theta)} °C, obwohl Energie zugeführt wird — sie löst die Teilchen voneinander.`
     : `${z.phase}: Die zugeführte Energie macht die Teilchen schneller, die Temperatur steigt.`);

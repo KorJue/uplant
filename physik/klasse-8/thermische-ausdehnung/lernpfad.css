@@ -426,6 +426,16 @@
 .ta-kontakt { fill: #157347; stroke: #1f2328; stroke-width: 1; }
 .ta-kontakt.offen { fill: #b3261e; }
 .ta-warn { fill: #b3261e; }
+/* Übergänge zwischen den Aggregatzuständen: Energie zuführen orange, abgeben blau */
+.ta-uebergang { stroke-width: 2.2; }
+.ta-uebergang.zu { stroke: #b3500a; }
+.ta-uebergang.ab { stroke: #1d4ed8; }
+.ta-uebergang.aktiv { stroke-width: 4.5; }
+.ta-spitze.zu { fill: #b3500a; }
+.ta-spitze.ab { fill: #1d4ed8; }
+.ta-begriff { font-size: 13px; font-weight: 700; }
+.ta-begriff.zu, .ta-zu-text { fill: #b3500a; color: #b3500a; font-weight: 700; }
+.ta-begriff.ab, .ta-ab-text { fill: #1d4ed8; color: #1d4ed8; font-weight: 700; }
 
 :root[data-theme="dark"] .ta-feld { fill: #161b22; stroke: #3a424d; }
 :root[data-theme="dark"] .ta-titel, :root[data-theme="dark"] .ta-text { fill: #e6e8eb; }
@@ -465,3 +475,9 @@
 :root[data-theme="dark"] .ta-kontakt { fill: #6fd68f; stroke: #e6e8eb; }
 :root[data-theme="dark"] .ta-kontakt.offen { fill: #ff8a8a; }
 :root[data-theme="dark"] .ta-warn { fill: #ff8a8a; }
+:root[data-theme="dark"] .ta-uebergang.zu { stroke: #ffbf6e; }
+:root[data-theme="dark"] .ta-uebergang.ab { stroke: #8ab4ff; }
+:root[data-theme="dark"] .ta-spitze.zu { fill: #ffbf6e; }
+:root[data-theme="dark"] .ta-spitze.ab { fill: #8ab4ff; }
+:root[data-theme="dark"] .ta-begriff.zu, :root[data-theme="dark"] .ta-zu-text { fill: #ffbf6e; color: #ffbf6e; }
+:root[data-theme="dark"] .ta-begriff.ab, :root[data-theme="dark"] .ta-ab-text { fill: #8ab4ff; color: #8ab4ff; }
