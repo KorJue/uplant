@@ -52,7 +52,10 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   **Ausgenommen ist der Kasten mit den Schreibweisen** (`notation-box`): Dort darf das Buch neben
   „Fundamente“ und „auch üblich“ stehen (Entscheidung des Projektinhabers). Die Themen 1–5 der
   Wahrscheinlichkeitsrechnung tun das mit dem Spaltenkopf „Bigalke/Köhler“, und ihre Prüfungen
-  verlangen den Namen dort — diese Kästen sind kein Verstoß und werden nicht „aufgeräumt“.
+  verlangen den Namen dort — diese Kästen sind kein Verstoß und werden nicht „aufgeräumt“. Überall
+  sonst — Fließtext, Hinweise, Musterlösungen, Formelsammlung samt Überschrift — steht der Name nicht;
+  `tests/mss13/test-buchname.js` liest dafür jede MSS-13-Seite ohne den Kasten, jedes Skript ohne
+  Kommentare und jede MSS-13-Formelsammlung als Quelle und als PDF.
 * **Regeln werden begründet, nicht gesetzt.** Eine Bedingung wie die Laplace-Bedingung σ > 3 bekommt
   ihren eigenen beweglichen Abschnitt, der zeigt, *warum* sie gilt (Normalverteilung, Abschnitt 4:
   μ ± 3σ muss zwischen 0 und n passen, umgeformt σ ≥ 3 · p und σ ≥ 3 · (1 − p)) — und die Prüfung
