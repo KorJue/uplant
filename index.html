@@ -123,10 +123,12 @@
   "use strict";
   var STORAGE_KEY = "uplant-access";
 
-  // Bereiche und ihre Menüpunkt-Zahl für die Code-Berechnung (siehe berechneCode unten).
-  // "office-tools" ist bewusst 0, weil es keiner Jahrgangs-/Fachstufe entspricht; die vier
-  // Hauptfächer tragen ihre Menü-Nummer (1-4), "mss11"/"mss12"/"mss13" die 11/12/13 schon im eigenen Namen.
-  // Hier anpassen/ergänzen, wenn ein Bereich dazukommt.
+  // Bereiche mit Fach und Klasse für die Code-Berechnung (siehe berechneCode unten). Das Fach ist die
+  // Menü-Nummer auf dieser Startseite (Mathematik 1, Physik 2, NaWi 3, MINT 4); die Klasse fehlt bei einem
+  // ganzen Fach. Daraus die Kennzahl: Klasse × Fach, ohne Klasse das Fach allein. Mathematik Klasse 8 ist also
+  // 8 × 1 = 8, Physik Klasse 8 ist 8 × 2 = 16. Grundwissen 5–10 trägt die Klasse 510. "office-tools" ist
+  // bewusst 0, weil es keinem Fach und keiner Klasse entspricht. Hier anpassen/ergänzen, wenn ein Bereich
+  // dazukommt — tests/test-zugangscodes.js rechnet die Kennzahlen nach und lehnt doppelte ab.
   //
   // "bundle": Wird der Code eines Eintrags eingegeben, schalten sich alle dort genannten
   // Bereiche gemeinsam frei — nicht nur der Eintrag selbst. Der Mathematik-Code schaltet so auch
@@ -139,18 +141,21 @@
   // z. B. des Klasse-8-Codes gar keinen Klick-Weg mehr dorthin, der Code würde scheinbar "ins
   // Leere laufen".
   var SECTIONS = [
-    { key: "mathematik", label: "Mathematik", nummer: 1, bundle: ["mathematik", "klasse-8", "klasse-10", "mss11", "mss12", "mss13", "grundwissen510"] },
-    { key: "physik", label: "Physik", nummer: 2 },
-    { key: "nawi", label: "NaWi", nummer: 3 },
-    { key: "mint", label: "MINT", nummer: 4 },
-    { key: "office-tools", label: "Office-Tools", nummer: 0 },
-    { key: "klasse-8", label: "Klasse 8", nummer: 8, bundle: ["klasse-8", "mathematik"] },
-    { key: "klasse-10", label: "Klasse 10", nummer: 10, bundle: ["klasse-10", "mathematik"] },
-    { key: "mss11", label: "MSS 11", nummer: 11, bundle: ["mss11", "mathematik"] },
-    { key: "mss12", label: "MSS 12", nummer: 12, bundle: ["mss12", "mathematik"] },
-    { key: "mss13", label: "MSS 13", nummer: 13, bundle: ["mss13", "mathematik"] },
-    { key: "grundwissen510", label: "Grundwissen Klasse 5-10", nummer: 510, bundle: ["grundwissen510", "mathematik"] },
+    { key: "mathematik", label: "Mathematik", fach: 1, bundle: ["mathematik", "klasse-8", "klasse-10", "mss11", "mss12", "mss13", "grundwissen510"] },
+    { key: "physik", label: "Physik", fach: 2, bundle: ["physik", "physik-klasse-8"] },
+    { key: "nawi", label: "NaWi", fach: 3 },
+    { key: "mint", label: "MINT", fach: 4 },
+    { key: "office-tools", label: "Office-Tools", fach: 0 },
+    { key: "klasse-8", label: "Mathematik Klasse 8", fach: 1, klasse: 8, bundle: ["klasse-8", "mathematik"] },
+    { key: "klasse-10", label: "Mathematik Klasse 10", fach: 1, klasse: 10, bundle: ["klasse-10", "mathematik"] },
+    { key: "mss11", label: "MSS 11", fach: 1, klasse: 11, bundle: ["mss11", "mathematik"] },
+    { key: "mss12", label: "MSS 12", fach: 1, klasse: 12, bundle: ["mss12", "mathematik"] },
+    { key: "mss13", label: "MSS 13", fach: 1, klasse: 13, bundle: ["mss13", "mathematik"] },
+    { key: "grundwissen510", label: "Grundwissen Klasse 5-10", fach: 1, klasse: 510, bundle: ["grundwissen510", "mathematik"] },
+    { key: "physik-klasse-8", label: "Physik Klasse 8", fach: 2, klasse: 8, bundle: ["physik-klasse-8", "physik"] },
   ];
+  // Kennzahl eines Bereichs: Klasse × Fach, bei einem ganzen Fach das Fach allein.
+  SECTIONS.forEach(function (s) { s.nummer = s.klasse ? s.klasse * s.fach : s.fach; });
 
   // Sonder-Menüpunkt-Zahl 15: schaltet, wenn ihr Code eingegeben wird, wirklich alle Bereiche auf
   // einmal frei (siehe "alles" im Formular unten) — der Nachfolger des früheren festen
@@ -163,15 +168,17 @@
   var LEHRKRAFT = "lehrkraft";
 
   // Der Code eines Bereichs wechselt automatisch jeden Monat, ohne dass hier jemals etwas von
-  // Hand nachgetragen werden müsste: (Jahr + Menüpunkt-Zahl) * Monat, davon die letzten vier
-  // Ziffern. Wer die Menüpunkt-Zahl eines Bereichs kennt, kann den aktuellen Code jederzeit selbst
-  // im Kopf oder mit einem Taschenrechner ausrechnen.
+  // Hand nachgetragen werden müsste: (Jahr + Klasse × Fach) × Monat, davon die letzten vier
+  // Ziffern — für ein ganzes Fach (Jahr + Fach) × Monat. Beispiel: Physik Klasse 8 im November 2026
+  // ist (2026 + 8 × 2) × 11 = 22462, Code 2462. Wer Fach und Klasse kennt, kann den aktuellen Code
+  // jederzeit selbst im Kopf oder mit einem Taschenrechner ausrechnen.
   //
-  // Die verwendeten Menüpunkt-Zahlen (0, 1, 2, 3, 4, 8, 10, 11, 12, 13, 15, 510) unterscheiden sich
-  // paarweise um höchstens 510 (510 minus 0), der Monat ist höchstens 12 — zwei Bereiche können
-  // sich im selben Monat also um höchstens 510 * 12 = 6120 unterscheiden. Das ist immer kleiner
+  // Die verwendeten Kennzahlen (0, 1, 2, 3, 4, 8, 10, 11, 12, 13, 15, 16, 510) sind paarweise verschieden
+  // und unterscheiden sich um höchstens 510 (510 minus 0), der Monat ist höchstens 12 — zwei Bereiche
+  // können sich im selben Monat also um höchstens 510 × 12 = 6120 unterscheiden. Das ist immer kleiner
   // als 10000, weshalb die Kürzung auf vier Ziffern zwei verschiedene Bereiche im selben Monat nie
-  // zufällig auf denselben Code fallen lässt.
+  // zufällig auf denselben Code fallen lässt. Eine neue Kombination darf deshalb keine schon vergebene
+  // Kennzahl ergeben (Physik Klasse 6 wäre 6 × 2 = 12 wie MSS 12) — dann bekommt sie eine andere.
   //
   // Wie überall auf dieser Seite ist das keine echte Zugriffskontrolle (siehe Hinweistext), nur
   // eine sich monatlich ändernde Navigationshilfe.

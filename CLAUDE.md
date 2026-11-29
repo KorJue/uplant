@@ -198,6 +198,36 @@ nur die Karten ein, deren Bereich auf der Startseite freigeschaltet wurde. Fehlt
 schon vor der Freischaltung zu sehen. (Das ist eine Navigationshilfe, kein
 Zugriffsschutz — jede Seite bleibt über ihre Adresse erreichbar.)
 
+### Zugangscodes
+
+Freigeschaltet wird auf der Startseite mit einem vierstelligen Code, der jeden Monat wechselt
+(Vorgabe des Projektinhabers). Er enthält das **Fach** und die **Klasse**:
+
+> **Code = letzte vier Ziffern von (Jahr + Klasse × Fach) × Monat**
+>
+> Beispiel: Physik Klasse 8 im November 2026 → (2026 + 8 × 2) × 11 = 22462, Code **2462**.
+
+* **Fach** ist die Menü-Nummer auf der Startseite: Mathematik 1, Physik 2, NaWi 3, MINT 4.
+  Für ein **ganzes Fach** fällt die Klasse weg: (Jahr + Fach) × Monat. Der Fach-Code schaltet
+  alle Klassen des Fachs mit frei (`bundle`), ein Klassen-Code seine Klasse und die Fach-Karte
+  der Startseite, damit es einen Klickweg gibt.
+* **Klasse** ist die Jahrgangsstufe: 8, 10, MSS 11/12/13 als 11/12/13, Grundwissen 5–10 als 510.
+  Mathematik hat die Fachnummer 1, ihre Klassen-Codes sind deshalb dieselben wie vor der
+  Einführung des Fachs ((Jahr + 8 × 1) × Monat für Klasse 8).
+* **Sonderzahlen:** 15 schaltet alles frei und als einziger Code die Hinweise für Lehrkräfte;
+  0 sind die Office-Tools.
+* **Eine neue Klasse eines Fachs** bekommt auf der Startseite einen Eintrag in `SECTIONS` mit
+  `fach` und `klasse` (die Kennzahl Klasse × Fach rechnet die Seite daraus) und einen eigenen
+  Bereich: `<fach>-klasse-<n>` (bisher `physik-klasse-8`; die Mathematik-Bereiche heißen aus
+  Altbestand `klasse-8`, `mss11` …). Alle Menükarten **unterhalb** der Fach-Karte tragen dann
+  diesen Bereich in `data-section`; die Fach-Karte auf der Startseite behält den Fach-Bereich.
+* **Keine Kennzahl doppelt:** Zwei Bereiche mit derselben Kennzahl hätten jeden Monat denselben
+  Code. Physik Klasse 6 ergäbe 6 × 2 = 12 wie MSS 12, NaWi Klasse 5 ergäbe 15 wie „alles“ — dann
+  bekommt die neue Kombination eine andere, freie Kennzahl, und der Kommentar über `SECTIONS`
+  sagt, warum. `tests/test-zugangscodes.js` rechnet die Codes unabhängig nach, lehnt doppelte
+  Kennzahlen ab und prüft im Browser, dass jeder Code genau seine Bereiche freischaltet und der
+  Weg bis zu den Seiten sichtbar wird.
+
 ### Hinweise für Lehrkräfte
 
 Was nur Lehrkräfte sehen sollen — Konzept, Didaktik, Zeitbedarf, vor allem aber alles, was einen
@@ -417,7 +447,7 @@ Die **Physikseiten** (`physik/`, bisher Klasse 8: die Einheit Thermische Ausdehn
 Bauplan und derselben Arbeitsanweisung wie die Mathematikseiten: Kontrollfrage je Abschnitt, Vernetzung,
 Formelsammlung als gerechnetes PDF, acht Übungsaufgaben über `mountUebungsaufgaben()`, Selbsteinschätzung,
 Hinweise für Lehrkräfte (dort mit dem Lehrplan Physik und den Bildungsstandards Physik), Menükarten mit
-`data-section="physik"`. Eine Einheit steht in einem eigenen Ordner mit Menü (`thermische-ausdehnung/index.html`)
+`data-section="physik-klasse-8"` unterhalb der Fach-Karte (Code (Jahr + 8 × 2) × Monat, siehe „Zugangscodes“). Eine Einheit steht in einem eigenen Ordner mit Menü (`thermische-ausdehnung/index.html`)
 und teilt sich `seite.js` (eine Kopie von `koerper/seite.js` mit Einheiten der Wärmelehre in `parseZahl()`:
 °C, K, bar, l, mm³, kg, min, mm/(m·K) …), `gemeinsam.js` (Konstanten, Diagramme mit `data-wert`/`data-wert-x`,
 Zylinder), `lernpfad.css` und die Formelsammlung (`formelsammlung.pdf`, Präfix `ta`). Die Seiten bauen der

@@ -1,0 +1,106 @@
+// Prüfung der Zugangscodes auf der Startseite (index.html, siehe CLAUDE.md, „Zugangscodes“).
+//
+// Der Code eines Bereichs: die letzten vier Ziffern von (Jahr + Klasse × Fach) × Monat, für ein ganzes Fach
+// (Jahr + Fach) × Monat. Fächer: Mathematik 1, Physik 2, NaWi 3, MINT 4. Hier wird das unabhängig von der
+// Startseite nachgerechnet:
+//
+//   * Quelltext: Die Bereiche der Startseite tragen Fach und Klasse; ihre Kennzahlen (Klasse × Fach) sind
+//     paarweise verschieden, auch von der Sonderzahl 15 (alle Bereiche) — sonst fielen zwei Bereiche im
+//     selben Monat auf denselben Code. Und keine zwei Kennzahlen liegen so weit auseinander, dass die Kürzung
+//     auf vier Ziffern sie doch zusammenfallen ließe.
+//   * Das Beispiel aus CLAUDE.md: Physik Klasse 8 im November 2026 → (2026 + 8 × 2) × 11 = 22462, Code 2462.
+//   * Browser: Jeder Code schaltet genau seine Bereiche frei, nicht mehr. Der Code für Physik Klasse 8 zeigt
+//     den Weg Startseite → Physik → Klasse 8 → Thermische Ausdehnung → Themen; der Code für Mathematik
+//     Klasse 8 zeigt davon nichts.
+
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const { neuerBericht } = require("./lib/pruefen");
+const { starteBrowser, neueSeite, oeffne } = require("./lib/seite");
+
+const bericht = neuerBericht();
+const { pruefe } = bericht;
+const WURZEL = path.resolve(__dirname, "..");
+
+// Eigene Fachnummern — gegen die Startseite gehalten, nicht von ihr übernommen.
+const FACH = { Mathematik: 1, Physik: 2, NaWi: 3, MINT: 4 };
+const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + kennzahl) * (datum.getMonth() + 1)) % 10000).padStart(4, "0");
+
+(async () => {
+  // ---- Quelltext der Startseite ----
+  const roh = fs.readFileSync(path.join(WURZEL, "index.html"), "utf8");
+  const bereiche = [...roh.matchAll(/\{ key: "([^"]+)", label: "([^"]+)", fach: (\d+)(?:, klasse: (\d+))?(?:, bundle: \[([^\]]*)\])? \}/g)].map((m) => ({
+    key: m[1], label: m[2], fach: Number(m[3]), klasse: m[4] ? Number(m[4]) : null,
+    bundle: m[5] ? [...m[5].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [m[1]],
+  }));
+  const alles = Number((roh.match(/var ALLES_NUMMER = (\d+);/) || [])[1]);
+  pruefe(bereiche.length >= 12, `Startseite: nur ${bereiche.length} Bereiche mit Fach und Klasse gefunden`);
+  pruefe(alles === 15, `Startseite: Sonderzahl für alle Bereiche ist ${alles}, nicht 15`);
+  for (const b of bereiche) {
+    b.kennzahl = b.klasse ? b.klasse * b.fach : b.fach;
+    const fachName = Object.keys(FACH).find((n) => b.label.startsWith(n) || (b.fach === FACH[n] && b.klasse === null && b.label === n));
+    if (b.klasse === null && b.fach > 0) pruefe(b.label === Object.keys(FACH).find((n) => FACH[n] === b.fach), `Startseite: „${b.label}“ hat die Fachnummer ${b.fach}`);
+    if (b.klasse !== null && fachName) pruefe(FACH[fachName] === b.fach, `Startseite: „${b.label}“ hat die Fachnummer ${b.fach}, ${fachName} ist ${FACH[fachName]}`);
+  }
+  const kennzahlen = bereiche.map((b) => b.kennzahl).concat([alles]);
+  const doppelt = kennzahlen.filter((k, i) => kennzahlen.indexOf(k) !== i);
+  pruefe(doppelt.length === 0, `Startseite: die Kennzahl ${doppelt.join(", ")} ist doppelt vergeben — zwei Bereiche hätten jeden Monat denselben Code`);
+  const spanne = Math.max(...kennzahlen) - Math.min(...kennzahlen);
+  pruefe(spanne * 12 < 10000, `Startseite: Kennzahlen liegen ${spanne} auseinander — die Kürzung auf vier Ziffern könnte zwei Bereiche zusammenfallen lassen`);
+  const pk8 = bereiche.find((b) => b.key === "physik-klasse-8");
+  pruefe(!!pk8 && pk8.fach === FACH.Physik && pk8.klasse === 8 && pk8.kennzahl === 16, "Startseite: der Bereich Physik Klasse 8 fehlt oder rechnet nicht mit 8 × 2");
+  const mk8 = bereiche.find((b) => b.key === "klasse-8");
+  pruefe(!!mk8 && mk8.fach === FACH.Mathematik && mk8.klasse === 8, "Startseite: Mathematik Klasse 8 rechnet nicht mit 8 × 1");
+  // Das Beispiel aus CLAUDE.md.
+  pruefe(code(8 * 2, new Date(2026, 10, 15)) === "2462" && (2026 + 8 * 2) * 11 === 22462, "Beispiel: Physik Klasse 8 im November 2026 ergibt nicht 2462");
+  const handbuch = fs.readFileSync(path.join(WURZEL, "CLAUDE.md"), "utf8");
+  pruefe(handbuch.includes("(Jahr + Klasse × Fach) × Monat") && handbuch.includes("(2026 + 8 × 2) × 11"), "CLAUDE.md: die Formel für die Zugangscodes fehlt");
+
+  // ---- Browser ----
+  const browser = await starteBrowser();
+  const page = await neueSeite(browser, {});
+  async function gibEin(wert) {
+    await oeffne(page, "/index.html");
+    await page.evaluate(() => localStorage.removeItem("uplant-access"));
+    await oeffne(page, "/index.html");
+    await page.fill("#access-code", wert);
+    await page.click('#access-form button[type="submit"]');
+    return page.evaluate(() => ({ liste: JSON.parse(localStorage.getItem("uplant-access") || "[]"), fehler: !document.getElementById("access-error").hidden }));
+  }
+  async function sichtbar(seite) {
+    await oeffne(page, seite);
+    return page.evaluate(() => [...document.querySelectorAll(".menu-card")].filter((k) => !k.hidden).map((k) => k.getAttribute("href")));
+  }
+  const gleich = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+
+  // Jeder Code schaltet genau seine Bereiche frei.
+  for (const b of bereiche) {
+    const r = await gibEin(code(b.kennzahl));
+    pruefe(!r.fehler && gleich(r.liste, b.bundle), `${b.label}: Code ${code(b.kennzahl)} schaltet ${r.liste.join(", ") || "nichts"} frei statt ${b.bundle.join(", ")}`);
+  }
+  const r15 = await gibEin(code(alles));
+  pruefe(bereiche.every((b) => r15.liste.includes(b.key)) && r15.liste.includes("lehrkraft"), "Code 15: schaltet nicht alle Bereiche und die Hinweise für Lehrkräfte frei");
+
+  // Physik Klasse 8: der ganze Weg bis zu den Themen ist sichtbar, Mathematik nicht.
+  await gibEin(code(8 * FACH.Physik));
+  pruefe(gleich(await sichtbar("/index.html"), ["physik/index.html"]), "Physik Klasse 8: auf der Startseite ist nicht genau die Physik-Karte zu sehen");
+  pruefe((await sichtbar("/physik/index.html")).includes("klasse-8/index.html"), "Physik Klasse 8: die Karte „Klasse 8“ unter Physik bleibt verborgen");
+  pruefe((await sichtbar("/physik/klasse-8/index.html")).includes("thermische-ausdehnung/index.html"), "Physik Klasse 8: die Karte „Thermische Ausdehnung“ bleibt verborgen");
+  pruefe(gleich(await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html"), ["aggregatzustaende.html", "laengenausdehnung.html", "gasgesetze.html"]), "Physik Klasse 8: die drei Themen sind nicht alle zu sehen");
+  pruefe((await sichtbar("/mathematik/index.html")).length === 0, "Physik Klasse 8: Mathematik ist mit freigeschaltet");
+
+  // Mathematik Klasse 8 (8 × 1) zeigt keine Physik.
+  await gibEin(code(8 * FACH.Mathematik));
+  pruefe((await sichtbar("/physik/index.html")).length === 0 && (await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 0, "Mathematik Klasse 8: Physik ist mit freigeschaltet");
+  pruefe((await sichtbar("/mathematik/index.html")).includes("klasse-8/index.html"), "Mathematik Klasse 8: die Karte „Klasse 8“ unter Mathematik bleibt verborgen");
+
+  // Das ganze Fach Physik schaltet auch Physik Klasse 8 frei.
+  await gibEin(code(FACH.Physik));
+  pruefe((await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 3, "Physik: der Fach-Code zeigt die Themen der Klasse 8 nicht");
+
+  for (const s of page.stoerungen) pruefe(false, s);
+  await browser.close();
+  bericht.abschluss();
+})();

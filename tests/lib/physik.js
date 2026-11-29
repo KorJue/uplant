@@ -151,13 +151,16 @@ async function pruefeGeruest(page, pruefe, o) {
     pruefe(antwort.ok(), `Gerüst: der Verweis „${href}“ führt ins Leere (${antwort.status()})`);
     if (ziel.hash) pruefe((await antwort.text()).includes(`id="${ziel.hash.slice(1)}"`), `Gerüst: die Sprungmarke in „${href}“ gibt es nicht`);
   }
-  // Menükarten: Physik → Klasse 8 → Einheit → Thema, jede mit hidden und data-section="physik", nur Titel.
-  const karten = [["physik/index.html", "klasse-8/index.html", "Klasse 8"], ["physik/klasse-8/index.html", "thermische-ausdehnung/index.html", "1. Thermische Ausdehnung"], ...o.karten];
-  for (const [datei, href, titel] of karten) {
+  // Menükarten: Startseite → Physik → Klasse 8 → Einheit → Thema, jede mit hidden und data-section, nur Titel.
+  // Unterhalb der Physik-Karte gehört alles zum Bereich „Physik Klasse 8“ — sein Code ist (Jahr + 8 × 2) × Monat.
+  const karten = [["index.html", "physik/index.html", "2 Physik", "physik"], ["physik/index.html", "klasse-8/index.html", "Klasse 8"],
+    ["physik/klasse-8/index.html", "thermische-ausdehnung/index.html", "1. Thermische Ausdehnung"], ...o.karten];
+  for (const [datei, href, titel, bereich = "physik-klasse-8"] of karten) {
     const menue = fs.readFileSync(path.join(WURZEL, datei), "utf8");
     const karte = menue.match(new RegExp(`<a class="menu-card"[^>]*href="${href.replace(/[.]/g, "\\.")}"[^>]*>([\\s\\S]*?)<\\/a>`));
-    pruefe(!!karte && /\bhidden\b/.test(karte[0]) && /data-section="physik"/.test(karte[0]) && karte[1].includes(`<h2>${titel}</h2>`), `Gerüst: die Menükarte „${titel}“ in ${datei} fehlt oder ist unvollständig`);
-    pruefe(/assets\/access-gate\.js/.test(menue), `Gerüst: ${datei} bindet access-gate.js nicht ein — die Karte bliebe unsichtbar`);
+    pruefe(!!karte && /\bhidden\b/.test(karte[0]) && karte[0].includes(`data-section="${bereich}"`) && karte[1].includes(`<h2>${titel}</h2>`), `Gerüst: die Menükarte „${titel}“ in ${datei} fehlt, ist unvollständig oder gehört nicht zum Bereich ${bereich}`);
+    // Die Startseite schaltet ihre Karten selbst frei; jede Menüseite darunter braucht access-gate.js.
+    if (datei !== "index.html") pruefe(/assets\/access-gate\.js/.test(menue), `Gerüst: ${datei} bindet access-gate.js nicht ein — die Karte bliebe unsichtbar`);
   }
   // Formelsammlung: Verweis, zwei Seiten quer, die Formeln der Seite in der Quelle.
   const verweis = await page.evaluate(() => { const a = document.querySelector("#sec-formelsammlung a[download]"); return a && a.getAttribute("href"); });
