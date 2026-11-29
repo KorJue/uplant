@@ -304,7 +304,11 @@ async function quizze(page) {
 const T = 0.0001;
 // Gemessen mit UPLANT_ZUEGE=25 tests/werkzeug-streuung.js (200 Würfe je Aufgabe, 10⁻⁴-Quantil für 0,8 · n):
 //   UPLANT_ZUEGE=25 node tests/werkzeug-streuung.js /mathematik/mss11/01-analysis/02-grenzwerte-und-stetigkeit/index.html
-const SCHRANKE = {1: 20, 2: 19, 3: 13, 4: 12, 5: 21, 6: 18, 7: 16, 8: 13, 9: 14, 10: 13, 11: 15, 12: 16, 13: 11, 14: 13, 15: 10, 16: 10};
+// A5 und A14 wählen erst die Fassung, dann den Kandidaten — die Aufgaben sind dann nicht gleich verteilt, und das
+// Werkzeug (es rechnet gleichverteilt) setzt die Schranke zu hoch: A14 fiel mit 13 in einem Gesamtlauf durch (12
+// verschiedene). Nachgerechnet durch Simulation des Generators, 20 000-mal je 25 Züge: A14 P(≤ 12) = 1,0 · 10⁻³,
+// P(≤ 11) = 5 · 10⁻⁵ → 12; A5 P(< 21) = 2,5 · 10⁻⁴, 10⁻⁴-Quantil 20 → 20. Alle anderen Schranken: kein Fehlalarm.
+const SCHRANKE = {1: 20, 2: 19, 3: 13, 4: 12, 5: 20, 6: 18, 7: 16, 8: 13, 9: 14, 10: 13, 11: 15, 12: 16, 13: 11, 14: 12, 15: 10, 16: 10};
 const vz = (zeichen, betrag) => (zeichen === "−" ? -1 : 1) * zahl(betrag);
 const koeff = (s) => (s === "" ? 1 : s === "−" ? -1 : zahl(s));
 
