@@ -267,6 +267,25 @@ gilt der oberste Grundsatz: Schreibt ein Bruchstück „Achtung-Kasten in Abschn
 Stolperstelle“ oder „die Selbsteinschätzung“, prüft `test-lehrkraft.js`, dass die Seite genau das
 hat. Wer eine Seite umbaut oder Abschnitte umnummeriert, zieht die Hinweise mit.
 
+**Arbeitsblatt zur Lernkontrolle** (bisher die fünf Termseiten der Klasse 8, Vorgabe des
+Projektinhabers): Unter „Diagnose und Rückmeldung“ bieten die Hinweise ein Arbeitsblatt
+(`<seite>-arbeitsblatt.pdf`) und ein Lösungsblatt (`<seite>-arbeitsblatt-loesung.pdf`) zum
+Herunterladen an. Das Arbeitsblatt prüft, ob die Inhalte und Methoden der Seite bearbeitet und verstanden
+wurden:
+* **Format:** DIN A4 hoch, genau eine Seite. Die Kopfzeile ist schmal und klein und nennt nur Thema und
+  Titel der Seite und einen Platz für das Datum.
+* **Platz:** Er ist ganz genutzt. Jede Aufgabe endet in einem Kästchenfeld, das den Rest der Seite nach
+  Gewicht aufnimmt.
+* **Aufgaben:** Aufgabe k gehört zu Abschnitt k und benutzt dessen Darstellung (Muster, Rechenbaum,
+  Kacheln, Rechteck, Flächenmodell …). Dazu kommt „Finde den Fehler“ mit den typischen Fehlern aus den
+  Achtung-Kästen.
+* **Lösungsblatt:** Es nennt zu jeder Aufgabe den typischen Fehler und den Abschnitt (und Achtung-Kasten),
+  der zu wiederholen ist.
+
+Gebaut wird wie eine Formelsammlung, gerechnet und selbst geprüft (`tools/arbeitsblatt/README.md`);
+`tests/klasse-8/test-terme-arbeitsblaetter.js` rechnet unabhängig nach, liest die Figuren zurück, misst
+das Layout und verlangt, dass die PDFs auf dem Stand des Skripts sind.
+
 ### Selbsteinschätzung
 
 Als **letzter Abschnitt, nach den Übungsaufgaben,** steht auf jedem Lernpfad (Grundwissen,
@@ -432,7 +451,9 @@ alle fünf Seiten — danach gehören alle fünf Prüfungen in den Lauf. Die Pr�
 krummen Stellen, dazu `istVereinfacht()` und `istProdukt()`). Die Seiten bauen der Reihe nach
 aufeinander auf; jede Prüfung wacht darüber, dass ihre Seite nicht vorgreift (vor Thema 3 kein
 Faktor vor einer Klammer, vor Thema 4 kein Produkt zweier Summen, vor Thema 5 keine binomische
-Formel). Gemeinsam ist auch die Formelsammlung (`formelsammlung.pdf`, Präfix `tm`).
+Formel). Gemeinsam ist auch die Formelsammlung (`formelsammlung.pdf`, Präfix `tm`); je Seite gibt es ein
+Arbeitsblatt zur Lernkontrolle mit Lösungsblatt (`tools/arbeitsblatt/tm-arbeitsblaetter.py`, siehe „Hinweise
+für Lehrkräfte“) — eine Änderung an einer Termseite zieht das Blatt mit.
 
 Ebenso teilen die fünf **Körperseiten** der Klasse 8 (`mathematik/klasse-8/koerper/`: Prismen in
 Netz und Schrägbild, Oberfläche und Volumen von Prismen, Oberfläche und Volumen von Zylindern)
