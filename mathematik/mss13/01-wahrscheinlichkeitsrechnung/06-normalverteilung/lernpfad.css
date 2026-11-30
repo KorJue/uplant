@@ -536,3 +536,21 @@
 :root[data-theme="dark"] .nv-ende-text.eng { fill: #ff8a8a; }
 :root[data-theme="dark"] .nv-abw-kurve { stroke: #ffbf6e; }
 :root[data-theme="dark"] .nv-schwelle { stroke: #9aa4b1; }
+
+/* Abschnitt 4: Lesehilfe zu den beiden Bildern, Erkundungsschritte, Tabelle „Ab welchem n?“. */
+.nv-lesehilfe { margin: 0.3rem 0 0.6rem; padding-left: 1.2rem; }
+.nv-lesehilfe li { margin-bottom: 0.35rem; }
+.nv-erkunden { margin: 0.4rem 0 0; padding-left: 1.4rem; }
+.nv-erkunden li { margin-bottom: 0.3rem; }
+.nv-ab-n { margin: 0.6rem auto; }
+.nv-ab-n th, .nv-ab-n td { padding: 0.25rem 0.7rem; }
+
+/* Abschnitt 6: der Aufgabentext über dem Regler, die schon addierten Säulen kräftiger. */
+.nv-aufgabentext { margin: 0.5rem 0; padding: 0.5rem 0.7rem; border-left: 4px solid #1d4ed8; background: var(--card-bg); }
+.bk-saeule.aktiv.summiert { fill-opacity: 0.9; stroke-width: 1.4; }
+/* Abschnitt 6, Weg 2: Säulen blass, darüber die Fläche unter der Glocke in Blau (die Farbe von Weg 2 in der Bilanz). */
+.bk-saeule.blass { fill-opacity: 0.18; }
+.nv-flaeche.glocke { fill: #1d4ed8; fill-opacity: 0.3; }
+:root[data-theme="dark"] .nv-aufgabentext { border-left-color: #8ab4ff; }
+:root[data-theme="dark"] .bk-saeule.aktiv.summiert { fill-opacity: 0.85; }
+:root[data-theme="dark"] .nv-flaeche.glocke { fill: #8ab4ff; fill-opacity: 0.3; }

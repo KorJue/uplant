@@ -12,6 +12,10 @@
 //     verglichen, Flächen über die Gaußsche Trapezformel ausgemessen.
 //   * Die Bilanzen müssen die nachgerechneten Zahlen nennen; Regler, die begrenzt werden, müssen
 //     den begrenzten Wert auch zeigen.
+//   * Die Anwendung in Abschnitt 6 wird für jede Aufgabe Schritt für Schritt durchfahren: Säulen, Ausgangslage,
+//     Einfärbung, Glocke, Fläche und Grenzen aus dem SVG, jede Zahl der Bilanz mit eigenen Tabellenwerten.
+//   * Die Schwellen der Laplace-Bedingung (Abschnitt 4) werden ganzzahlig nachgerechnet — ohne Rundungsfehler
+//     genau an der Grenze, wo μ − 3σ = 0 oder σ = 3 ist.
 //   * Jede der sechzehn Aufgaben wird über viele Runden gewürfelt, nachgerechnet und mit jedem
 //     vorgesehenen Fehlerwert geprüft.
 //
@@ -26,6 +30,7 @@ const { pruefeKontrast, pruefeStrichKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe } = require("../lib/aufgaben");
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 const bericht = neuerBericht();
 const { pruefe } = bericht;
@@ -266,49 +271,81 @@ async function glocke(page) {
 
 // ════════════════ 4. Laplace-Bedingung ════════════════
 
-// Größte Abweichung einer standardisierten Säule von φ — mit der eigenen Binomialverteilung.
+// Größte Abweichung einer standardisierten Säule von φ und höchste standardisierte Säule — mit der eigenen
+// Binomialverteilung, einmal je Kette gerechnet (die Kurve rechts braucht alle 491 n je p).
+const ABW = new Map();
 function abweichung(n, p) {
+  const schluessel = `${n}|${p}`;
+  if (ABW.has(schluessel)) return ABW.get(schluessel);
   const mu = n * p, s = Math.sqrt(n * p * (1 - p));
-  let d = 0, kd = 0;
-  for (let k = 0; k <= n; k++) { const a = Math.abs(s * Bb(n, p, k) - phi((k - mu) / s)); if (a > d) { d = a; kd = k; } }
-  return { d, kd };
+  let d = 0, kd = 0, hmax = 0;
+  for (let k = 0; k <= n; k++) {
+    const h = s * Bb(n, p, k), a = Math.abs(h - phi((k - mu) / s));
+    if (a > d) { d = a; kd = k; }
+    hmax = Math.max(hmax, h);
+  }
+  const erg = { d, kd, hmax };
+  ABW.set(schluessel, erg);
+  return erg;
 }
+// Die Grenzen ganzzahlig, für p = i/20 — so entscheidet kein Rundungsfehler genau an der Grenze:
+//   μ − 3σ ≥ 0  ⇔  n · p ≥ 9 · (1 − p)  ⇔  n · i ≥ 9 · (20 − i)
+//   μ + 3σ ≤ n  ⇔  n · (1 − p) ≥ 9 · p  ⇔  n · (20 − i) ≥ 9 · i
+//   σ > 3       ⇔  n · p · (1 − p) > 9  ⇔  n · i · (20 − i) > 3600
+const platzLinks = (n, i) => n * i >= 9 * (20 - i);
+const platzRechts = (n, i) => n * (20 - i) >= 9 * i;
+const sigmaUeber3 = (n, i) => n * i * (20 - i) > 3600;
+const abLinks = (i) => Math.ceil((9 * (20 - i)) / i);
+const abRechts = (i) => Math.ceil((9 * i) / (20 - i));
+const abSigma = (i) => Math.floor(3600 / (i * (20 - i))) + 1;
 async function laplaceTeil(page) {
-  const LA_N = Array.from({ length: 50 }, (_, i) => 10 + 10 * i);
+  // Der Regler für n geht in Einerschritten (Vorgabe des Projektinhabers: sonst springt die Marke k = 0 zu schnell
+  // durch den Streifen), und die Kurve rechts hat einen Punkt für jedes einstellbare n.
+  const LA_N = Array.from({ length: 491 }, (_, i) => 10 + i);
   // Die Reglergrenzen: genau die Ketten, über die der Text „für alle Ketten der Regler“ spricht.
   const grenzen = await page.evaluate(() => ["la-n", "la-p"].map((id) => { const e = document.getElementById(id); return [Number(e.min), Number(e.max), Number(e.step)]; }));
-  pruefe(JSON.stringify(grenzen) === "[[10,500,10],[0.05,0.95,0.05]]", `Laplace: die Regler reichen anders als die nachgerechneten Ketten — ${JSON.stringify(grenzen)}`);
+  pruefe(JSON.stringify(grenzen) === "[[10,500,1],[0.05,0.95,0.05]]", `Laplace: die Regler reichen anders als die nachgerechneten Ketten — ${JSON.stringify(grenzen)}`);
   // Die Behauptungen des Abschnitts, für alle Reglerwerte nachgerechnet:
-  //   σ > 3 ⇒ μ − 3σ ≥ 0 und μ + 3σ ≤ n;  Platz ⇔ σ ≥ 3 · max(p; 1 − p);  σ > 3 ⇒ Abweichung < 0,03.
+  //   σ > 3 ⇒ μ − 3σ ≥ 0 und μ + 3σ ≤ n;  Platz ⇔ σ ≥ 3 · max(p; 1 − p);  σ > 3 ⇒ Abweichung < 0,03;
+  //   und die Tabelle „Ab welchem n“: σ > 3 verlangt in jeder Zeile mehr als der Platz.
   let platzFehler = 0, aequiFehler = 0, schwelleFehler = 0, dMax = 0, hMax = 0;
   for (let i = 1; i <= 19; i++) {
     const p = i / 20;
     for (const n of LA_N) {
-      const mu = n * p, s = Math.sqrt(n * p * (1 - p));
-      const platz = mu - 3 * s >= -1e-12 && mu + 3 * s <= n + 1e-12;
-      if (s > 3 && !platz) platzFehler++;
-      if (platz !== (s >= 3 * Math.max(p, 1 - p) - 1e-12)) aequiFehler++;
-      const { d } = abweichung(n, p);
+      const s = Math.sqrt(n * p * (1 - p));
+      const platz = platzLinks(n, i) && platzRechts(n, i);
+      if (sigmaUeber3(n, i) && !platz) platzFehler++;
+      if (Math.abs(s - 3 * Math.max(p, 1 - p)) > 1e-9 && platz !== s > 3 * Math.max(p, 1 - p)) aequiFehler++;
+      const { d, hmax } = abweichung(n, p);
       dMax = Math.max(dMax, d);
-      for (let k = 0; k <= n; k++) hMax = Math.max(hMax, s * Bb(n, p, k));
-      if (s > 3 && d >= 0.03) schwelleFehler++;
+      hMax = Math.max(hMax, hmax);
+      if (sigmaUeber3(n, i) && d >= 0.03) schwelleFehler++;
     }
+    pruefe(abSigma(i) > Math.max(abLinks(i), abRechts(i)), `Laplace: bei p = ${p} verlangt σ > 3 nicht mehr als der Platz`);
   }
   pruefe(platzFehler === 0, `Laplace: bei ${platzFehler} Ketten mit σ > 3 passt μ ± 3σ nicht zwischen 0 und n`);
   pruefe(aequiFehler === 0, `Laplace: bei ${aequiFehler} Ketten stimmt „Platz ⇔ σ ≥ 3 · max(p; 1 − p)“ nicht`);
   pruefe(schwelleFehler === 0, `Laplace: bei ${schwelleFehler} Ketten mit σ > 3 ist die Abweichung nicht unter 0,03`);
   pruefe(0.03 / phi(0) < 0.08, "Laplace: 0,03 ist nicht unter 8 % von φ(0)");
-  pruefe(dMax < 0.12 && hMax < 0.5, `Laplace: die Rahmen sind zu klein (Abweichung bis ${dMax.toFixed(4)}, Säulen bis ${hMax.toFixed(4)})`);
+  pruefe(hMax < 0.5, `Laplace: der linke Rahmen ist zu klein (Säulen bis ${hMax.toFixed(4)})`);
 
-  // n = 80, p = 0,1 und 0,9 liegen knapp an der Grenze (μ − 3σ ≈ −0,05, μ + 3σ ≈ n + 0,05): Nur dort
-  // fällt auf, wenn der Platz zu großzügig oder zu streng beurteilt wird.
-  for (const [n, p] of [[50, 0.1], [10, 0.05], [500, 0.05], [20, 0.5], [200, 0.1], [10, 0.95], [500, 0.5], [100, 0.1], [60, 0.85], [80, 0.1], [80, 0.9]]) {
+  // Je p: die Schwellen in der Bilanz, ganzzahlig nachgerechnet.
+  for (let i = 1; i <= 19; i++) {
+    await setzeRegler(page, "la-p", i / 20);
+    const platz = Number(await rolle(page, "#la-bilanz", "n-platz")), sig = Number(await rolle(page, "#la-bilanz", "n-sigma"));
+    pruefe(platz === Math.max(abLinks(i), abRechts(i)) && sig === abSigma(i), `Laplace p = ${i / 20}: die Bilanz nennt Platz ab n = ${platz} und σ > 3 ab n = ${sig}, nachgerechnet ${Math.max(abLinks(i), abRechts(i))} und ${abSigma(i)}`);
+  }
+
+  // Grenzfälle: Bei (81; 0,1), (36; 0,2), (21; 0,3), (171; 0,05) ist μ − 3σ genau 0, bei (81; 0,9) μ + 3σ genau n; ein
+  // n weniger fehlt Platz. Bei (100; 0,1) und (36; 0,5) ist σ genau 3 — die Laplace-Bedingung σ > 3 gerade nicht erfüllt.
+  for (const [n, p] of [[50, 0.1], [10, 0.05], [500, 0.05], [20, 0.5], [200, 0.1], [10, 0.95], [500, 0.5], [100, 0.1], [101, 0.1], [60, 0.85], [80, 0.1], [80, 0.9],
+    [81, 0.1], [81, 0.9], [36, 0.2], [35, 0.2], [21, 0.3], [171, 0.05], [170, 0.05], [36, 0.5], [37, 0.5]]) {
     await setzeRegler(page, "la-n", n);
     await setzeRegler(page, "la-p", p);
     const wo = `Laplace n = ${n}, p = ${p}`;
-    const mu = n * p, s = Math.sqrt(n * p * (1 - p));
+    const mu = n * p, s = Math.sqrt(n * p * (1 - p)), i20 = Math.round(p * 20);
     const z0 = -mu / s, zn = (n - mu) / s, links = mu - 3 * s, rechts = mu + 3 * s;
-    const okL = links >= 0, okR = rechts <= n;
+    const okL = platzLinks(n, i20), okR = platzRechts(n, i20), ueber3 = sigmaUeber3(n, i20);
     // Links: das standardisierte Histogramm, φ, der Bereich −3 … 3 und die Enden.
     const sv = await liesSvg(page, "la-mount"), w = welt(sv);
     const sl = saeulen(sv, w, (r) => r.k !== undefined);
@@ -330,6 +367,9 @@ async function laplaceTeil(page) {
     }
     // Rechts: größte Abweichung für jedes n des Reglers, über σ aufgetragen.
     const q = await liesSvg(page, "la-abw"), wq = welt(q);
+    // Der Rahmen rechts fasst die ganze Kurve: Die oberste Gitterlinie liegt über der größten Abweichung (bei n = 10
+    // bis 19 und p = 0,05 oder 0,95 sind es 0,122).
+    pruefe(Math.max(...q.gitter.map((g) => g.wert)) >= dMax, `${wo}: die Abweichung reicht bis ${dMax.toFixed(4)}, der Rahmen nur bis ${Math.max(...q.gitter.map((g) => g.wert))}`);
     const pts = pfadPunkte(q.pfade.find((x) => x.rolle === "abw-kurve"), wq);
     const falsch = pts.filter(([x, y], i) => { const m = LA_N[i]; return !nahe(x, Math.sqrt(m * p * (1 - p)), 0.01) || !nahe(y, abweichung(m, p).d, 3e-4); });
     pruefe(pts.length === LA_N.length && falsch.length === 0, `${wo}: ${falsch.length} von ${pts.length} Punkten der Abweichungskurve stimmen nicht`);
@@ -346,12 +386,38 @@ async function laplaceTeil(page) {
     pruefe(Number(await B_("kabw")) === dJ.kd, `${wo}: die größte Abweichung liegt bei k = ${dJ.kd}, nicht bei ${await B_("kabw")}`);
     const bil = await page.evaluate(() => document.getElementById("la-bilanz").innerText);
     pruefe((okL ? /≥ 0 ✓/ : /< 0 ✗/).test(bil) && (okR ? new RegExp(`≤ ${n} ✓`) : new RegExp(`> ${n} ✗`)).test(bil), `${wo}: der Platz ist in der Bilanz falsch beurteilt`);
-    pruefe(s > 3 ? /σ > 3 ✓/.test(bil) : /nicht erfüllt/.test(bil), `${wo}: die Laplace-Bedingung ist falsch beurteilt (σ = ${s.toFixed(3)})`);
+    pruefe(ueber3 ? /σ > 3 ✓/.test(bil) : /nicht erfüllt/.test(bil), `${wo}: die Laplace-Bedingung ist falsch beurteilt (σ = ${s.toFixed(3)})`);
     const t = await text(page, "#la-text");
-    const fall = !okL || !okR ? /^Zu wenig Platz (links|rechts)/ : s <= 3 ? /^Platz ist genug/ : /^σ ≈ .* > 3: Beide Enden/;
+    const fall = !okL || !okR ? /^Zu wenig Platz (links|rechts)/ : !ueber3 ? /^Platz ist genug/ : /^σ ≈ .* > 3: Beide Enden/;
     pruefe(fall.test(t), `${wo}: der Text beschreibt den falschen Fall — „${t.slice(0, 80)}“`);
-    if (!okL || !okR) pruefe(t.includes(!okL ? "links" : "rechts") && t.includes(de(!okL ? z0 : zn, 2)), `${wo}: der Text nennt die falsche Seite oder Stelle`);
-    if (okL && okR && s <= 3) pruefe(/trotzdem schon klein/.test(t) === (dJ.d < 0.03), `${wo}: der Text beurteilt die Abweichung ${dJ.d.toFixed(4)} falsch`);
+    const nPlatz = Math.max(abLinks(i20), abRechts(i20));
+    if (!okL || !okR) pruefe(t.includes(!okL ? "links" : "rechts") && t.includes(de(!okL ? z0 : zn, 2)) && t.includes(`also n ≥ ${nPlatz}.`), `${wo}: der Text nennt die falsche Seite, Stelle oder Schwelle (n ≥ ${nPlatz})`);
+    if (okL && okR && !ueber3) {
+      pruefe(/trotzdem schon klein/.test(t) === (dJ.d < 0.03), `${wo}: der Text beurteilt die Abweichung ${dJ.d.toFixed(4)} falsch`);
+      pruefe(t.includes(`erst ab n = ${abSigma(i20)};`), `${wo}: der Text nennt nicht, ab welchem n σ > 3 ist (${abSigma(i20)})`);
+    }
+  }
+
+  // Erkunden: die Zahlen der fünf Schritte bei p = 0,1, und die Tabelle „Ab welchem n passt die Glocke?“.
+  const ek = (await text(page, "#la-erkunden"));
+  const s50 = Math.sqrt(50 * 0.1 * 0.9), s81 = Math.sqrt(81 * 0.1 * 0.9), s101 = Math.sqrt(101 * 0.1 * 0.9);
+  pruefe(ek.includes(`n = 50 ist μ = ${de(5)} und σ = √${de(50 * 0.1 * 0.9)} ≈ ${de(s50, 2)}`) && ek.includes(`≈ ${de(-5 / s50, 2)} — mitten im Streifen`) && Math.abs(-5 / s50) < 3,
+    "Laplace, Erkunden: Schritt 1 (n = 50) rechnet falsch");
+  pruefe(nahe(s81, 2.7, 1e-12) && ek.includes(`n = 81 ist μ = ${de(8.1)} und σ = √${de(81 * 0.1 * 0.9)} = ${de(2.7)}`) && ek.includes("μ − 3σ = 8,1 − 8,1 = 0") && platzLinks(81, 2) && !platzLinks(80, 2) && abLinks(2) === 81,
+    "Laplace, Erkunden: Schritt 3 (n = 81, genau Platz) rechnet falsch");
+  pruefe(ek.includes(`(81 − 8,1) : 2,7 = ${de((81 - 8.1) / 2.7, 2)}`), "Laplace, Erkunden: Schritt 4 (k = n) rechnet falsch");
+  pruefe(ek.includes(`erst ab n = ${abSigma(2)} erfüllt (σ = √${de(101 * 0.1 * 0.9)} ≈ ${de(s101, 3)})`) && ek.includes(`Zwischen n = ${abLinks(2)} und n = ${abSigma(2) - 1}`),
+    "Laplace, Erkunden: Schritt 5 (σ > 3 ab n = 101) rechnet falsch");
+  // Schritt 2: z = (0 − μ) : σ = −√(n · p : (1 − p)) — an allen n nachgerechnet, und es fällt mit n.
+  let zFehler = 0;
+  for (const n of LA_N) if (!nahe(-(n * 0.1) / Math.sqrt(n * 0.1 * 0.9), -Math.sqrt((n * 0.1) / 0.9), 1e-9) || (n > 10 && -Math.sqrt((n * 0.1) / 0.9) >= -Math.sqrt(((n - 1) * 0.1) / 0.9))) zFehler++;
+  pruefe(zFehler === 0 && ek.includes("z = (0 − μ) : σ = −√(n · p : (1 − p))"), "Laplace, Erkunden: Schritt 2 (z = −√(n · p : (1 − p))) stimmt nicht");
+  const zeilen = await page.evaluate(() => [...document.querySelectorAll("#la-tabelle tr")].slice(1).map((tr) => [...tr.cells].map((c) => c.textContent.trim())));
+  pruefe(zeilen.length >= 4, `Laplace: die Tabelle hat ${zeilen.length} Zeilen`);
+  for (const [pt, l, r, sg] of zeilen) {
+    const i = Math.round(zahl(pt) * 20);
+    pruefe(nahe(zahl(pt) * 20, i, 1e-9) && l === `n = ${abLinks(i)}` && r === `n = ${abRechts(i)}` && sg === `n = ${abSigma(i)}`,
+      `Laplace, Tabelle p = ${pt}: ${l} / ${r} / ${sg}, nachgerechnet n = ${abLinks(i)} / n = ${abRechts(i)} / n = ${abSigma(i)}`);
   }
   // Die Zahlen im Text des Abschnitts.
   const tl = await page.evaluate(() => document.getElementById("sec-laplace").innerText);
@@ -362,7 +428,7 @@ async function laplaceTeil(page) {
   pruefe(tl.includes(`σ = √${de(100 * 0.05 * 0.95)} ≈ ${de(s05, 2)}`) && tl.includes(`μ − 3σ ≈ 5 − ${de(3 * s05, 2)} = ${de(5 - Number((3 * s05).toFixed(2)), 2)}`) && tl.includes("n = 100 und p = 0,5 ist σ = " + de(Math.sqrt(25))), "Laplace: das Achtung-Beispiel rechnet falsch");
 }
 
-// ════════════════ 4. Lokale Näherung ════════════════
+// ════════════════ 5a. Lokale Näherung ════════════════
 
 async function lokal(page) {
   for (const [n, p, kWunsch] of [[100, 0.5, 55], [500, 0.1, 40], [30, 0.3, 2], [200, 0.7, 200], [100, 0.5, 500]]) {
@@ -391,7 +457,7 @@ async function lokal(page) {
   }
 }
 
-// ════════════════ 5. Globale Näherung ════════════════
+// ════════════════ 5b. Globale Näherung ════════════════
 
 async function global(page) {
   for (const [n, p, art, a, b, korr] of [[100, 0.5, "le", 45, 55, true], [100, 0.5, "zw", 45, 55, true], [100, 0.5, "zw", 45, 55, false],
@@ -449,7 +515,158 @@ async function global(page) {
   }
 }
 
-// ════════════════ 6. Normalverteilung ════════════════
+// ════════════════ 6. Anwendung Schritt für Schritt ════════════════
+
+// Die drei Aufgaben, unabhängig von der Seite notiert; der Aufgabentext muss genau diese Zahlen nennen.
+const ANW = {
+  shop: { n: 625, p: 0.2, lo: 120, hi: 140, art: "zw", text: [/20 % der Besucher/, /625 Besucher/, /zwischen 120 und 140/], ereignis: "P(120 ≤ X ≤ 140)" },
+  wuerfel: { n: 180, p: 1 / 6, lo: 0, hi: 35, art: "le", text: [/180-mal/, /höchstens 35 Sechsen/], ereignis: "P(X ≤ 35)" },
+  umfrage: { n: 400, p: 0.5, lo: 215, hi: 400, art: "ge", text: [/Hälfte/, /400 zufällig/, /mindestens 215/], ereignis: "P(X ≥ 215)" },
+};
+// Φ wie aus der Tabelle: vier Stellen, und für z < 0 über Φ(−z) = 1 − Φ(z) aus dem Tabellenwert von −z.
+const tab4 = (z) => Math.round(Phi(z) * 1e4) / 1e4;
+const tabelle4 = (z) => (z < 0 ? Math.round((1 - tab4(-z)) * 1e4) / 1e4 : tab4(z));
+const AN_LEISTE = ["Aufgabe", "μ, σ", "Verschieben", "Stauchen", "Lupe", "Strecken", "Weg 1", "Weg 2", "Vergleich"];
+
+async function anwendung(page) {
+  const leiste = await page.evaluate(() => [...document.querySelectorAll("#an-schritte li")].map((li) => li.textContent.trim()));
+  pruefe(leiste.length === 9 && AN_LEISTE.every((w, j) => leiste[j] && leiste[j].startsWith(w)), `Anwendung: die Schrittleiste lautet ${leiste.join(" / ")}`);
+  const grenzen = await page.evaluate(() => { const e = document.getElementById("an-t"); return [Number(e.min), Number(e.max), Number(e.step)]; });
+  pruefe(JSON.stringify(grenzen) === "[0,900,5]", `Anwendung: der Regler „Schritt“ reicht ${JSON.stringify(grenzen)}`);
+  for (const [name, A] of Object.entries(ANW)) {
+    await waehle(page, "an-aufgabe", name);
+    const { n, p, lo, hi, art } = A;
+    const mu = n * p, s = Math.sqrt(n * p * (1 - p));
+    const aufg = await text(page, "#an-aufgabentext");
+    pruefe(A.text.every((re) => re.test(aufg)), `Anwendung ${name}: der Aufgabentext nennt andere Zahlen — „${aufg}“`);
+    const ereignis = [];
+    for (let k = lo; k <= hi; k++) ereignis.push(k);
+    let genau = 0;
+    for (const k of ereignis) genau += Bb(n, p, k);
+    const za = art === "le" ? -Infinity : (lo - 0.5 - mu) / s, zb = art === "ge" ? Infinity : (hi + 0.5 - mu) / s;
+    // Die Zahlen sind so gewählt, dass Tabelle und Rechner übereinstimmen: z mit höchstens zwei Stellen.
+    for (const z of [za, zb]) if (Number.isFinite(z)) pruefe(nahe(z * 100, Math.round(z * 100), 1e-9), `Anwendung ${name}: z = ${z} hat mehr als zwei Nachkommastellen`);
+    pruefe(s > 3, `Anwendung ${name}: σ = ${s} — die Laplace-Bedingung ist nicht erfüllt`);
+    const phiA = Number.isFinite(za) ? tabelle4(za) : 0, phiB = Number.isFinite(zb) ? tabelle4(zb) : 1;
+    const nae = Math.round((phiB - phiA) * 1e4) / 1e4;
+    pruefe(nahe(nae, Phi(zb) - Phi(za), 1e-4) && Math.abs(nae - genau) < 0.005, `Anwendung ${name}: Näherung ${nae}, genau ${genau.toFixed(5)} — zu weit auseinander`);
+    const kVon = Math.max(0, Math.floor(mu - 6 * s)), kBis = Math.min(n, Math.ceil(mu + 6 * s));
+    for (const v of [0, 50, 100, 150, 200, 230, 250, 290, 300, 330, 350, 380, 400, 420, 450, 480, 500, 530, 550, 590, 600, 615, 650, 695, 700, 740, 750, 795, 800, 850, 900]) {
+      const T = (await setzeRegler(page, "an-t", v)) / 100;
+      const i = T >= 9 ? 8 : Math.floor(T + 1e-9), t = T >= 9 ? 1 : T - i;
+      const wo = `Anwendung ${name}, Schritt ${i + 1} (${Math.round(t * 100)} %)`;
+      const shift = i > 2 ? mu : i === 2 ? t * mu : 0;
+      const fx = i > 3 ? 1 / s : i === 3 ? 1 + t * (1 / s - 1) : 1;
+      const fy = i > 5 ? s : i === 5 ? 1 + t * (s - 1) : 1;
+      const sv = await liesSvg(page, "an-mount"), w = welt(sv);
+      const xLinks = w.X(sv.marken[0].x), xRechts = w.X(sv.marken[sv.marken.length - 1].x);
+      // Die Achsenmarken stehen auf 0,01 Bildpunkte gerundet. Im weiten Ausschnitt der ersten Schritte (über 200
+      // Einheiten) sind das bis zu 0,002 Einheiten — die Lage wird deshalb auf 0,04 Bildpunkte genau verlangt.
+      const tx = Math.max(2e-3, 0.04 / w.sx);
+      // Die Säulen: an ihrem Ort, so breit und so hoch, wie der Schritt verlangt; richtig eingefärbt.
+      const sl = saeulen(sv, w, (r) => r.k !== undefined && /bk-saeule/.test(r.klasse));
+      const anzahl = i === 6 ? Math.round(t * ereignis.length) : 0;
+      let falsch = 0, farbe = 0, flaecheEreignis = 0, beispiel = "";
+      for (const r of sl) {
+        const k = Number(r.k), m = (k - shift) * fx;
+        if (!nahe(r.x0, m - fx / 2, tx) || !nahe(r.x1, m + fx / 2, tx) || !nahe(r.hoehe, Bb(n, p, k) * fy, 3e-4)) {
+          if (!falsch++) beispiel = ` — etwa k = ${k}: ${r.x0.toFixed(3)} … ${r.x1.toFixed(3)}, Höhe ${r.hoehe.toFixed(5)}; verlangt ${(m - fx / 2).toFixed(3)} … ${(m + fx / 2).toFixed(3)}, Höhe ${(Bb(n, p, k) * fy).toFixed(5)}`;
+        }
+        const drin = k >= lo && k <= hi;
+        if (drin) flaecheEreignis += (r.x1 - r.x0) * r.hoehe;
+        const sollSumm = i === 6 && drin && k - lo < anzahl;
+        if (/aktiv/.test(r.klasse) !== drin || /summiert/.test(r.klasse) !== sollSumm || /blass/.test(r.klasse) !== (i >= 7)) farbe++;
+      }
+      pruefe(sl.length > 0 && falsch === 0, `${wo}: ${falsch} von ${sl.length} Säulen sind nicht an ihrem Ort, nicht so breit oder nicht so hoch, wie der Schritt verlangt${beispiel}`);
+      pruefe(farbe === 0, `${wo}: ${farbe} Säulen sind falsch eingefärbt (grün = Ereignis${i === 6 ? `, kräftig = die ersten ${anzahl} addierten` : ""}${i >= 7 ? ", blass ab Weg 2" : ""})`);
+      const fehlen = [];
+      for (let k = kVon; k <= kBis; k++) {
+        const m = (k - shift) * fx;
+        if (Math.abs(k - mu) <= 4 * s && m - fx / 2 >= xLinks && m + fx / 2 <= xRechts && !sl.some((r) => Number(r.k) === k)) fehlen.push(k);
+      }
+      pruefe(fehlen.length === 0, `${wo}: die Säulen ${fehlen.slice(0, 5).join(", ")} fehlen`);
+      const sollFlaeche = fx * fy * genau;
+      pruefe(nahe(flaecheEreignis, sollFlaeche, 2e-3), `${wo}: die grünen Säulen haben zusammen die Fläche ${flaecheEreignis.toFixed(4)}, erwartet ${sollFlaeche.toFixed(4)}`);
+      // Die Ausgangslage des laufenden Schritts, gestrichelt — nur in den drei Bewegungen.
+      const geister = saeulen(sv, w, (r) => r.geist !== undefined);
+      const geist = t > 0 && i === 2 ? (k) => [k - 0.5, k + 0.5] : t > 0 && i === 3 ? (k) => [k - mu - 0.5, k - mu + 0.5] : t > 0 && i === 5 ? (k) => [(k - mu - 0.5) / s, (k - mu + 0.5) / s] : null;
+      if (!geist) pruefe(geister.length === 0, `${wo}: hier darf keine Ausgangslage eingezeichnet sein`);
+      else {
+        const schief = geister.filter((g) => { const [a, b] = geist(Number(g.geist)); return !nahe(g.x0, a, tx) || !nahe(g.x1, b, tx) || !nahe(g.hoehe, Bb(n, p, Number(g.geist)), 3e-4); });
+        pruefe(geister.length > 0 && schief.length === 0, `${wo}: die gestrichelte Ausgangslage stimmt nicht (${schief.length} von ${geister.length})`);
+      }
+      // Nach der Lupe ist der Ausschnitt −4,5 … 4,5 (Achsenmarken −4 bis 4).
+      if (i >= 5) pruefe(nahe(xLinks, -4, 1e-6) && nahe(xRechts, 4, 1e-6), `${wo}: der Ausschnitt reicht von ${xLinks} bis ${xRechts}`);
+      // Glocke ab Schritt 6, μ-Linie bis Schritt 4, Grenzen ab Weg 1, Fläche ab Weg 2.
+      const glocke = sv.pfade.find((x) => x.rolle === "phi");
+      pruefe(!!glocke === (i >= 5), `${wo}: die Glocke ist ${glocke ? "" : "nicht "}eingezeichnet`);
+      if (glocke) pruefeKurve(pfadPunkte(glocke, w), phi, wo, "φ");
+      const muL = sv.linien.find((l) => /bk-mu/.test(l.klasse));
+      pruefe(i < 4 ? !!muL && nahe(w.X(muL.x), (mu - shift) * fx, tx) : !muL, `${wo}: die μ-Linie ${i < 4 ? `steht nicht bei ${((mu - shift) * fx).toFixed(3)}` : "ist noch da"}`);
+      for (const [r, z] of [["grenze-a", za], ["grenze-b", zb]]) {
+        const l = sv.linien.find((x) => x.rolle === r);
+        if (i >= 6 && Number.isFinite(z)) pruefe(!!l && nahe(w.X(l.x), z, 3e-3), `${wo}: die Grenze ${r} steht nicht bei z = ${z}`);
+        else pruefe(!l, `${wo}: die Grenze ${r} ist eingezeichnet, obwohl es sie ${i < 6 ? "hier noch" : ""} nicht gibt`);
+      }
+      const von = Math.max(za, -4.5), bis = Math.min(zb, 4.5), zt = i === 7 ? von + t * (bis - von) : bis;
+      const fl = sv.pfade.find((x) => x.rolle === "flaeche");
+      // Am Anfang von Weg 2 hat die Fläche noch die Breite 0 — dann gibt es nichts zu zeichnen.
+      pruefe(!!fl === (i >= 7 && zt - von > 1e-9), `${wo}: die Fläche unter der Glocke ist ${fl ? "" : "nicht "}eingezeichnet`);
+      if (fl) {
+        const pts = pfadPunkte(fl, w), xs = pts.map((q) => q[0]);
+        pruefe(/glocke/.test(fl.klasse), `${wo}: die Fläche unter der Glocke ist nicht als solche gekennzeichnet (blau)`);
+        pruefe(nahe(Math.min(...xs), von, 3e-3) && nahe(Math.max(...xs), zt, 3e-3), `${wo}: die Fläche reicht von ${Math.min(...xs).toFixed(3)} bis ${Math.max(...xs).toFixed(3)} statt von ${von.toFixed(3)} bis ${zt.toFixed(3)}`);
+        if (zt - von > 0.01) pruefe(nahe(flaecheVieleck(pts), Phi(zt) - Phi(von), 2e-3), `${wo}: die Fläche misst ${flaecheVieleck(pts).toFixed(4)}, Φ ergibt ${(Phi(zt) - Phi(von)).toFixed(4)}`);
+      }
+      // Die Bilanz.
+      const B_ = (r) => rolle(page, "#an-bilanz", r);
+      const bil = await text(page, "#an-bilanz");
+      pruefe(bil.includes(`Gesucht: ${A.ereignis}`), `${wo}: die Bilanz nennt nicht ${A.ereignis}`);
+      if (i >= 1) pruefe(trifft(await B_("mu"), mu) && trifft(await B_("sigma"), s) && /σ > 3 ✓/.test(bil), `${wo}: μ, σ oder die Laplace-Bedingung stimmen nicht`);
+      else pruefe(await B_("mu") === null, `${wo}: μ steht schon im ersten Schritt da`);
+      if (i >= 2 && i <= 5) {
+        if (art !== "le") pruefe(trifft(await B_("rand-a"), (lo - 0.5 - shift) * fx), `${wo}: der linke Rand ist ${await B_("rand-a")}, nachgerechnet ${((lo - 0.5 - shift) * fx).toFixed(4)}`);
+        if (art !== "ge") pruefe(trifft(await B_("rand-b"), (hi + 0.5 - shift) * fx), `${wo}: der rechte Rand ist ${await B_("rand-b")}, nachgerechnet ${((hi + 0.5 - shift) * fx).toFixed(4)}`);
+        pruefe(trifft(await B_("breite"), fx) && trifft(await B_("ereignis-flaeche"), sollFlaeche), `${wo}: Breite oder Fläche der grünen Säulen stimmen nicht`);
+      }
+      if (i >= 6) {
+        if (i === 6 && anzahl < ereignis.length) {
+          let teil = 0;
+          for (let j = 0; j < anzahl; j++) teil += Bb(n, p, ereignis[j]);
+          pruefe(anzahl === 0 ? /noch keine Säule addiert/.test(bil) : trifft(await B_("teilsumme"), teil) && bil.includes(`(${anzahl} von ${ereignis.length} Säulen)`), `${wo}: die Teilsumme nach ${anzahl} Säulen stimmt nicht`);
+        } else pruefe(trifft(await B_("summe"), genau) && bil.includes(`alle ${ereignis.length} Säulen`), `${wo}: die Summe aller ${ereignis.length} Säulen ist ${await B_("summe")}, nachgerechnet ${genau.toFixed(5)}`);
+      }
+      if (i >= 7) {
+        if (Number.isFinite(za)) pruefe(trifft(await B_("za"), za), `${wo}: z_a ist falsch`);
+        if (Number.isFinite(zb)) pruefe(trifft(await B_("zb"), zb), `${wo}: z_b ist falsch`);
+        if (i === 7 && t < 1) pruefe(trifft(await B_("teilflaeche"), Phi(zt) - Phi(za)), `${wo}: die Teilfläche bis z = ${zt.toFixed(2)} stimmt nicht`);
+        else {
+          if (Number.isFinite(zb)) pruefe(trifft(await B_("phi-b"), phiB), `${wo}: Φ(z_b) ist ${await B_("phi-b")}, der Tabellenwert ${phiB}`);
+          if (art === "zw") pruefe(trifft(await B_("phi-a"), phiA), `${wo}: Φ(z_a) ist ${await B_("phi-a")}, aus der Tabelle ${phiA}`);
+          if (art === "ge") pruefe(trifft(await B_("phi-a"), tab4(za)), `${wo}: Φ(z_a) ist ${await B_("phi-a")}, der Tabellenwert ${tab4(za)}`);
+          // Ein negatives z steht nicht in der Tabelle: Der Weg über 1 − Φ(−z) gehört in die Bilanz.
+          if (Number.isFinite(za) && za < 0) pruefe(trifft(await B_("phi-tab"), tab4(-za)) && bil.includes(`Φ(${de(za)}) = 1 − Φ(${de(-za)}) ≈ 1 − ${de(tab4(-za))} = ${de(phiA)}`), `${wo}: der Schritt Φ(${de(za)}) = 1 − Φ(${de(-za)}) fehlt oder rechnet falsch`);
+          pruefe(trifft(await B_("naeherung"), nae), `${wo}: die Näherung ist ${await B_("naeherung")}, nachgerechnet ${nae}`);
+        }
+      }
+      if (i === 8) {
+        const d = Math.abs(genau - nae);
+        pruefe(d < 0.00005 ? await B_("abw") === "unter 0,0001" : trifft(await B_("abw"), d), `${wo}: der Unterschied ist ${await B_("abw")}, nachgerechnet ${d.toFixed(5)}`);
+        const antwort = await text(page, "#an-text");
+        pruefe(antwort.includes(`genau ${de(genau)}`) && antwort.includes(`Glocke ${de(nae)}`) && antwort.includes(`etwa ${de(Math.round(nae * 1000) / 10, 1)} %`), `${wo}: die Antwort nennt andere Zahlen — „${antwort}“`);
+      }
+      // Schrittleiste und Anzeige.
+      const klassen = await page.evaluate(() => [...document.querySelectorAll("#an-schritte li")].map((li) => li.className));
+      pruefe(T >= 9 ? klassen.every((c) => c === "fertig") : klassen.every((c, j) => c === (j < i ? "fertig" : j === i ? "aktiv" : "")), `${wo}: die Schrittleiste zeigt ${klassen.join("/")}`);
+      pruefe((await text(page, "#an-t-anzeige")).startsWith(`Schritt ${i + 1} von 9`), `${wo}: die Anzeige nennt einen anderen Schritt`);
+      const was = await text(page, "#an-text");
+      if (i === 2) pruefe(was.includes(`um μ = ${de(mu)} nach links`), `${wo}: der Text nennt nicht die Verschiebung um μ`);
+      if (i === 3 || i === 5) pruefe(was.includes(`σ = ${de(s)}`), `${wo}: der Text nennt σ nicht`);
+    }
+  }
+}
+
+// ════════════════ 7. Normalverteilung ════════════════
 
 async function normal(page) {
   for (const [mu, s, art, a, b, regeln] of [[172, 8, "zw", 165, 180, false], [172, 4, "zw", 165, 180, true], [150, 12, "ge", 160, 0, true],
@@ -490,7 +707,7 @@ async function normal(page) {
   }
 }
 
-// ════════════════ 7. Rückwärts ════════════════
+// ════════════════ 8. Rückwärts ════════════════
 
 async function umkehr(page) {
   // γ auf beiden Seiten von 0,5: Bei γ = 0,5 sind γ und 1 − γ gleich, und eine Verwechslung fiele nicht auf.
@@ -525,7 +742,7 @@ async function umkehr(page) {
 
 async function quizze(page) {
   const ids = await page.evaluate(() => [...document.querySelectorAll(".quiz[id]")].map((q) => q.id));
-  pruefe(ids.length === 8, `Kontrollfragen: ${ids.length} statt 8`);
+  pruefe(ids.length === 9, `Kontrollfragen: ${ids.length} statt 9`);
   const ohne = await page.evaluate(() => [...document.querySelectorAll("main section.card[id]")].filter((s) => s.querySelector(".widget") && !s.querySelector(".quiz")).map((s) => s.id));
   pruefe(ohne.length === 0, `Kontrollfragen: Abschnitte ohne Kontrollfrage — ${ohne.join(", ")}`);
   // Was richtig ist, wird hier nachgerechnet — nicht aus der Seite übernommen.
@@ -537,6 +754,8 @@ async function quizze(page) {
     "quiz-laplace": (o) => Math.sqrt(400 * 0.02 * 0.98) <= 3 && 8 - 3 * 2.8 < 0 && o.startsWith("Links") && o.includes(de(-8 / Math.sqrt(400 * 0.02 * 0.98), 2)),
     "quiz-lokal": (o) => nahe(zahl(o), phi(1) / 10, 5e-5),
     "quiz-global": (o) => o === `Φ(${de((55.5 - 50) / 5)})`,
+    // μ = 125, σ = 10, P(120 ≤ X ≤ 140): Ränder 119,5 und 140,5.
+    "quiz-anwendung": (o) => o === `z = ${de((119.5 - 125) / 10, 2)} bis z = ${de((140.5 - 125) / 10, 2)}`,
     "quiz-normalverteilung": (o) => nahe(zahl(o.replace(/[^\d,]/g, "")) / 100, Phi(1) - Phi(-1), 6e-4),
     "quiz-umkehr": (o) => nahe(zahl(o.replace(/[^\d,]/g, "")), 500 + PhiInv(0.05) * 5, 0.06),
   };
@@ -563,11 +782,17 @@ async function selbsteinschaetzung(page) {
   await page.reload({ waitUntil: "networkidle" });
   const zeilen = await page.locator("#se-liste .se-zeile").count();
   pruefe(zeilen === 8, `Selbsteinschätzung: ${zeilen} Punkte statt 8 (einer je Abschnitt)`);
-  await page.locator("#se-liste .se-zeile").nth(5).locator("button").nth(2).click();
-  const ziel = await page.evaluate(() => { const a = document.querySelector("#se-auswertung a"); return a && a.getAttribute("href"); });
-  pruefe(ziel === "#sec-global", `Selbsteinschätzung: der Verweis führt nach ${ziel} statt #sec-global`);
-  await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (/^uplant-(selbsteinschaetzung|lernstand):/.test(k)) localStorage.removeItem(k); });
-  await page.reload({ waitUntil: "networkidle" });
+  // Die Punkte stehen in der Reihenfolge der Abschnitte; der fünfte führt zu den Näherungsformeln, der sechste zur Anwendung.
+  const abschnitte = await page.evaluate(() => [...document.querySelectorAll("#se-liste .se-zeile, .se-liste li")].map((z) => z.dataset.abschnitt).filter(Boolean));
+  pruefe(JSON.stringify(abschnitte) === JSON.stringify(["sec-wachsen", "sec-standardisieren", "sec-glockenkurve", "sec-laplace", "sec-global", "sec-anwendung", "sec-normalverteilung", "sec-umkehr"]),
+    `Selbsteinschätzung: die Punkte gehören zu ${abschnitte.join(", ")}`);
+  for (const [nr, soll] of [[4, "#sec-global"], [5, "#sec-anwendung"]]) {
+    await page.locator("#se-liste .se-zeile").nth(nr).locator("button").nth(2).click();
+    const ziel = await page.evaluate(() => { const a = document.querySelector("#se-auswertung a"); return a && a.getAttribute("href"); });
+    pruefe(ziel === soll, `Selbsteinschätzung: der Verweis des ${nr + 1}. Punkts führt nach ${ziel} statt ${soll}`);
+    await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (/^uplant-(selbsteinschaetzung|lernstand):/.test(k)) localStorage.removeItem(k); });
+    await page.reload({ waitUntil: "networkidle" });
+  }
 }
 
 // ════════════════ Übungsaufgaben ════════════════
@@ -781,7 +1006,7 @@ async function aufgaben(page) {
 
 async function geruest(page) {
   const folge = await page.evaluate(() => [...document.querySelectorAll("main section[id]")].map((s) => s.id));
-  const soll = ["sec-wachsen", "sec-standardisieren", "sec-glockenkurve", "sec-laplace", "sec-lokal", "sec-global", "sec-normalverteilung", "sec-umkehr",
+  const soll = ["sec-wachsen", "sec-standardisieren", "sec-glockenkurve", "sec-laplace", "sec-global", "sec-anwendung", "sec-normalverteilung", "sec-umkehr",
     "sec-vernetzung", "sec-formelsammlung", "sec-uebungen", "sec-selbsteinschaetzung"];
   pruefe(JSON.stringify(folge) === JSON.stringify(soll), `Gerüst: die Abschnitte stehen in der Reihenfolge ${folge.join(", ")}`);
   // Nummern der Überschriften 1 bis 8, in der Reihenfolge der Seite.
@@ -808,8 +1033,37 @@ async function geruest(page) {
   pruefe(aussage(/5 · B\(100; 0,5; 55\) ≈ (\d,\d+)/) === de(H), "Gerüst: Beispiel Abschnitt 2 — Höhe nach Schritt 3 falsch");
   pruefe(aussage(/Fläche wieder 0,2 · (\d,\d+)/) === de(H) && aussage(/Fläche wieder 0,2 · \d,\d+ ≈ (\d,\d+)/) === de(0.2 * zahl(de(H))), "Gerüst: Beispiel Abschnitt 2 — Fläche nach Schritt 3 falsch");
   pruefe(aussage(/Also: z = (\d+), Höhe/) === "1" && aussage(/Höhe ≈ (\d,\d+)/) === de(H), "Gerüst: Beispiel Abschnitt 2 — Ergebnis falsch");
-  const b4 = await page.evaluate(() => document.querySelector("#sec-lokal .beispiel-box").innerText);
-  pruefe(b4.includes(de(phi(1))) && b4.includes(de(Math.round(phi(1) * 1e4) / 1e4 / 5)) && b4.includes(de(B55)), "Gerüst: das Beispiel in Abschnitt 5 rechnet falsch");
+  // Abschnitt 5 hat zwei Teile (Vorgabe des Projektinhabers: die lokale Formel steht nicht allein): erst eine Säule,
+  // dann viele Säulen — jeder mit seiner Darstellung und seiner Kontrollfrage.
+  const teile = await page.evaluate(() => {
+    const kinder = [...document.getElementById("sec-global").children];
+    const iL = kinder.findIndex((e) => e.id === "teil-lokal"), iG = kinder.findIndex((e) => e.id === "teil-global");
+    const ids = (von, bis) => kinder.slice(von, bis).flatMap((e) => [e, ...e.querySelectorAll("[id]")]).map((e) => e.id).filter(Boolean);
+    const b = kinder.slice(iL + 1, iG).find((e) => e.classList.contains("beispiel-box"));
+    return { iL, iG, tagL: iL >= 0 && kinder[iL].tagName, tagG: iG >= 0 && kinder[iG].tagName, lokal: ids(iL + 1, iG), global: ids(iG + 1, kinder.length), b4: b ? b.innerText : "" };
+  });
+  pruefe(teile.iL > 0 && teile.iG > teile.iL && teile.tagL === "H3" && teile.tagG === "H3", "Gerüst: Abschnitt 5 hat nicht erst den Teil „Eine Säule“ und dann „Viele Säulen“ (h3)");
+  pruefe(["lo-mount", "lo-bilanz", "quiz-lokal"].every((x) => teile.lokal.includes(x)) && !teile.lokal.includes("gb-mount"), `Gerüst: der Teil „Eine Säule“ enthält ${teile.lokal.join(", ")}`);
+  pruefe(["gb-mount", "gb-bilanz", "quiz-global"].every((x) => teile.global.includes(x)) && !teile.global.includes("lo-mount"), `Gerüst: der Teil „Viele Säulen“ enthält ${teile.global.join(", ")}`);
+  const b4 = teile.b4;
+  pruefe(b4.includes(de(phi(1))) && b4.includes(de(Math.round(phi(1) * 1e4) / 1e4 / 5)) && b4.includes(de(B55)), "Gerüst: das Beispiel der lokalen Näherung in Abschnitt 5 rechnet falsch");
+  // Abschnitt 6: das durchgerechnete Beispiel und der Achtung-Kasten, mit eigenen Tabellenwerten.
+  const tb = (z) => Math.round(Phi(z) * 1e4) / 1e4;
+  let shop = 0;
+  for (let k = 120; k <= 140; k++) shop += Bb(625, 0.2, k);
+  const phiM055 = Math.round((1 - tb(0.55)) * 1e4) / 1e4, naeShop = Math.round((tb(1.55) - phiM055) * 1e4) / 1e4;
+  const b6 = await text(page, "#an-beispiel");
+  for (const [was, teil] of [["μ und σ", `μ = 125, σ = √${de(625 * 0.2 * 0.8)} = 10 > 3 ✓`], ["Ränder", "120 − 0,5 = 119,5 und 140 + 0,5 = 140,5"],
+    ["z_a", `(119,5 − 125) : 10 = ${de((119.5 - 125) / 10, 2)}`], ["z_b", `(140,5 − 125) : 10 = ${de((140.5 - 125) / 10, 2)}`],
+    ["Weg 1", `B(625; 0,2; 140) ≈ ${de(shop)} — genau, aber ${140 - 120 + 1} Summanden`],
+    ["Φ(−0,55)", `Φ(−0,55) = 1 − Φ(0,55) ≈ 1 − ${de(tb(0.55))} = ${de(phiM055)}`],
+    ["Weg 2", `Φ(1,55) − Φ(−0,55) ≈ ${de(tb(1.55))} − ${de(phiM055)} = ${de(naeShop)} — um ${de(Math.abs(naeShop - shop))} neben`]]) {
+    pruefe(b6.includes(teil), `Gerüst: das Beispiel in Abschnitt 6 rechnet ${was} falsch — erwartet „${teil}“`);
+  }
+  const a6 = await page.evaluate(() => document.querySelector("#sec-anwendung .achtung-box").innerText);
+  const ohneKorr = Math.round((tb(1.5) - tb(-0.5)) * 1e4) / 1e4;
+  pruefe(a6.includes(`Φ(1,5) − Φ(−0,5) ≈ ${de(tb(1.5))} − ${de(tb(-0.5))} = ${de(ohneKorr)}`) && a6.includes("um 0,02 zu klein") && nahe(shop - ohneKorr, 0.02, 0.005),
+    "Gerüst: der Achtung-Kasten in Abschnitt 6 rechnet falsch");
   // Die σ-Regeln und Φ-Werte im Text.
   const t6 = await page.evaluate(() => document.getElementById("sec-normalverteilung").innerText);
   for (const m of [1, 2, 3]) pruefe(t6.includes(de((Phi(m) - Phi(-m)) * 100, 1) + " %"), `Gerüst: die σ-Regel für ${m}σ ist falsch angegeben`);
@@ -849,6 +1103,49 @@ async function geruest(page) {
     pruefe(quelle.includes(f), `Formelsammlung: „${f}“ fehlt in der Quelle des PDFs`);
   }
   pruefe(!/Bigalke|Köhler/.test(quelle), "Formelsammlung: die Quelle nennt Bigalke/Köhler");
+  formelsammlungStandardisieren(pdf);
+}
+
+// Die Figur „Standardisieren in drei Schritten“ der Formelsammlung, aus dem SVG zurückgelesen. Vorgabe des
+// Projektinhabers: Man muss sehen, dass Schritt 3 die Säulen streckt — also haben alle drei Bilder dieselbe
+// Höhenskala, Schritt 1 und 2 lassen die höchste Säule bei B(40; 0,5; 20), Schritt 3 macht sie σ-mal so hoch.
+function formelsammlungStandardisieren(pdf) {
+  const ordner = path.join(WURZEL, "tools/formelsammlung");
+  try { execFileSync("python3", ["nv-svgs.py"], { cwd: ordner, stdio: "pipe" }); } catch (e) { pruefe(false, `Formelsammlung: nv-svgs.py bricht ab — ${String(e.stderr || e.message).trim().split("\n").pop()}`); return; }
+  const fig = fs.readFileSync(path.join(ordner, "nv-figuren.txt"), "utf8").split("\n")[0];
+  const attr = (tag, a) => Number((tag.match(new RegExp(`\\s${a}="([^"]+)"`)) || [])[1]);
+  const n = 40, p = 0.5, s = Math.sqrt(n * p * (1 - p));
+  let bmax = 0;
+  for (let k = 0; k <= n; k++) bmax = Math.max(bmax, Bb(n, p, k));
+  const soll = [bmax, bmax, s * bmax];
+  const skalen = [];
+  for (let i = 0; i < 3; i++) {
+    const x0 = 18 + 196 * i, x1 = x0 + 170, im = (x) => x >= x0 - 0.5 && x <= x1 + 0.5;
+    // Gitterlinien mit ihrer Beschriftung: Daraus kommt der Maßstab der Höhe, je Bild für sich.
+    const gitter = [...fig.matchAll(/<line [^>]*stroke="#d5dae0"[^>]*\/><text [^>]*>([\d,]+)<\/text>/g)]
+      .map((m) => ({ x: attr(m[0], "x1"), y: attr(m[0], "y1"), wert: zahl(m[1]) })).filter((g) => im(g.x));
+    pruefe(gitter.length >= 2, `Formelsammlung, Standardisieren Bild ${i + 1}: keine beschriftete Höhenskala`);
+    if (gitter.length < 2) return;
+    const a = gitter[0], b = gitter[gitter.length - 1], sy = (a.y - b.y) / (b.wert - a.wert), y0 = a.y + a.wert * sy;
+    skalen.push({ sy, y0 });
+    const rects = [...fig.matchAll(/<rect [^>]*\/>/g)].map((m) => m[0]).filter((r) => im(attr(r, "x")) && attr(r, "height") >= 0);
+    const hoehe = (r) => attr(r, "height") / sy;
+    const saeulen = rects.filter((r) => !/stroke-dasharray/.test(r) && !/fill="none"/.test(r));
+    const geister = rects.filter((r) => /stroke-dasharray/.test(r));
+    const hmax = Math.max(...saeulen.map(hoehe)), gmax = Math.max(...geister.map(hoehe));
+    pruefe(nahe(hmax, soll[i], 2e-3), `Formelsammlung, Standardisieren Bild ${i + 1}: die höchste Säule ist ${hmax.toFixed(4)} hoch, verlangt ${soll[i].toFixed(4)}`);
+    pruefe(nahe(gmax, bmax, 2e-3), `Formelsammlung, Standardisieren Bild ${i + 1}: die gestrichelte Ausgangslage ist ${gmax.toFixed(4)} hoch, verlangt ${bmax.toFixed(4)}`);
+    pruefe(saeulen.every((r) => nahe(attr(r, "y") + attr(r, "height"), y0, 0.02)), `Formelsammlung, Standardisieren Bild ${i + 1}: Säulen stehen nicht auf der Achse`);
+    pruefe(fig.includes(`höchste Säule ${de(soll[i], 3)}`), `Formelsammlung, Standardisieren Bild ${i + 1}: „höchste Säule ${de(soll[i], 3)}“ fehlt`);
+  }
+  pruefe(skalen.length === 3 && skalen.every((k) => nahe(k.sy, skalen[0].sy, 0.01) && nahe(k.y0, skalen[0].y0, 0.02)),
+    `Formelsammlung, Standardisieren: die drei Bilder haben verschiedene Höhenskalen (${skalen.map((k) => k.sy.toFixed(2)).join(" / ")} Bildpunkte je Einheit)`);
+  pruefe(fig.includes(`· σ ≈ ${de(s, 2)}`), `Formelsammlung, Standardisieren: der Pfeil „· σ ≈ ${de(s, 2)}“ fehlt`);
+  // Das PDF ist auf diesem Stand: Es nennt dieselben Höhen und die gemeinsame Skala.
+  let text = "";
+  try { text = execFileSync("pdftotext", [pdf, "-"], { encoding: "utf8" }).replace(/\s+/g, " "); } catch (e) { text = ""; }
+  pruefe(text.includes(`höchste Säule ${de(s * bmax, 3)}`) && (text.match(new RegExp(`höchste Säule ${de(bmax, 3)}`, "g")) || []).length === 2 && text.includes("Gleiche Höhenskala in allen drei Bildern"),
+    "Formelsammlung: das PDF ist nicht auf dem Stand von nv-svgs.py (höchste Säulen, gemeinsame Höhenskala)");
 }
 
 // ════════════════ Ablauf ════════════════
@@ -872,6 +1169,7 @@ async function teil(name, fn, page) {
       await teil("laplace", laplaceTeil, page);
       await teil("lokal", lokal, page);
       await teil("global", global, page);
+      await teil("anwendung", anwendung, page);
       await teil("normal", normal, page);
       await teil("umkehr", umkehr, page);
       await teil("quizze", quizze, page);

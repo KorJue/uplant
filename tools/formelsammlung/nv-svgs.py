@@ -86,33 +86,58 @@ class Rahmen:
 def fig_standardisieren():
     n, p, kb = 40, 0.5, 23
     mu, s = n * p, math.sqrt(n * p * (1 - p))
-    B_, H_ = 600.0, 96.0
+    B_, H_ = 600.0, 94.0
     setze_flaeche(B_, H_)
     t = []
+    # Alle drei Bilder haben DIESELBE Höhenskala: Schritt 1 und 2 lassen die Höhen, wie sie sind, erst Schritt 3
+    # streckt sie mit σ. Mit eigener Skala je Bild (früher 0,15 / 0,15 / 0,45) sahen die Säulen in allen drei
+    # Bildern gleich hoch aus, und das Strecken war nicht zu sehen.
+    YMAX, YMARKEN = 0.45, [0.1, 0.2, 0.3, 0.4]
     stufen = [
-        ("Schritt 1: verschieben um μ", lambda k: (k - mu - 0.5, k - mu + 0.5, B(n, p, k)), lambda k: (k - 0.5, k + 0.5, B(n, p, k)), (-14.0, 34.0, 0.15), [-10, 0, 10, 20, 30]),
-        ("Schritt 2: stauchen mit 1/σ", lambda k: ((k - mu - 0.5) / s, (k - mu + 0.5) / s, B(n, p, k)), lambda k: (k - mu - 0.5, k - mu + 0.5, B(n, p, k)), (-14.0, 14.0, 0.15), [-10, -5, 0, 5, 10]),
-        ("Schritt 3: strecken mit σ", lambda k: ((k - mu - 0.5) / s, (k - mu + 0.5) / s, s * B(n, p, k)), lambda k: ((k - mu - 0.5) / s, (k - mu + 0.5) / s, B(n, p, k)), (-4.0, 4.0, 0.45), [-3, -2, -1, 0, 1, 2, 3]),
+        ("Schritt 1: verschieben um μ", lambda k: (k - mu - 0.5, k - mu + 0.5, B(n, p, k)), lambda k: (k - 0.5, k + 0.5, B(n, p, k)), (-14.0, 34.0), [-10, 0, 10, 20, 30]),
+        ("Schritt 2: stauchen mit 1/σ", lambda k: ((k - mu - 0.5) / s, (k - mu + 0.5) / s, B(n, p, k)), lambda k: (k - mu - 0.5, k - mu + 0.5, B(n, p, k)), (-14.0, 14.0), [-10, -5, 0, 5, 10]),
+        ("Schritt 3: strecken mit σ", lambda k: ((k - mu - 0.5) / s, (k - mu + 0.5) / s, s * B(n, p, k)), lambda k: ((k - mu - 0.5) / s, (k - mu + 0.5) / s, B(n, p, k)), (-4.0, 4.0), [-3, -2, -1, 0, 1, 2, 3]),
     ]
-    flaechen = []
-    for i, (titel, neu, alt, (xmin, xmax, ymax), marken) in enumerate(stufen):
-        r = Rahmen(18 + i * 196.0, 16.0, 170.0, 62.0, xmin, xmax, ymax)
-        summe = 0.0
+    flaechen, hoechste = [], []
+    for i, (titel, neu, alt, (xmin, xmax), marken) in enumerate(stufen):
+        r = Rahmen(18 + i * 196.0, 13.0, 170.0, 64.0, xmin, xmax, YMAX)
+        t += r.achsen(marken, "z" if i else "x", y_marken=YMARKEN)
+        summe, hmax = 0.0, 0.0
         for k in range(n + 1):
             a, b, h = alt(k)
             t.append(r.saeule(a, b, h, GRAU, "none", 0.0, "1.6 1.2"))
         for k in range(n + 1):
             a, b, h = neu(k)
             summe += (b - a) * h
+            hmax = max(hmax, h)
             farbe = GRUEN if k == kb else BLAU
             t.append(r.saeule(a, b, h, farbe, farbe, 0.45 if k == kb else 0.18))
         flaechen.append(summe)
-        t += r.achsen(marken, "z" if i else "x")
-        t.append(txt(r.x0 + r.b / 2, 9.0, titel, SCHWARZ, 6.8, 700))
+        hoechste.append(hmax)
+        t.append(txt(r.x0 + r.b / 2, 7.5, titel, SCHWARZ, 6.8, 700))
         t.append(txt(r.x0 + r.b - 2, r.y0 + 8, f"Fläche {de(summe, 3)}", VIOLETT, 6.0, 700, "end"))
+        if i < 2:
+            t.append(txt(r.x0 + r.b - 2, r.y0 + 16, f"höchste Säule {de(hmax, 3)}", GRAU, 5.6, 400, "end"))
+        else:
+            # Der Pfeil links neben den Säulen: von der alten Höhe (gestrichelt) zur neuen, σ-mal so hoch. Die
+            # Hilfslinien führen von der höchsten Säule herüber, damit klar ist, welche Höhen gemeint sind.
+            alt_h, neu_h = B(n, p, round(mu)), s * B(n, p, round(mu))
+            gleich(neu_h / alt_h, s, "Standardisieren: der Pfeil streckt nicht mit σ", 1e-12)
+            gleich(neu_h, hmax, "Standardisieren: der Pfeil endet nicht an der höchsten Säule", 1e-12)
+            xp = -3.35
+            for h in (alt_h, neu_h):
+                t.append(lin((r.X(xp - 0.1), r.Y(h)), (r.X(-0.5 / s), r.Y(h)), GRAU, 0.5, "1.2 1.2"))
+            t.append(lin((r.X(xp), r.Y(alt_h)), (r.X(xp), r.Y(neu_h) + 3.2), VIOLETT, 0.9))
+            t.append(flaechenzug([(r.X(xp), r.Y(neu_h)), (r.X(xp) - 2.0, r.Y(neu_h) + 3.6), (r.X(xp) + 2.0, r.Y(neu_h) + 3.6)], VIOLETT, 1.0))
+            t.append(txt(r.X(xp) + 3.0, (r.Y(alt_h) + r.Y(neu_h)) / 2 + 2, f"· σ ≈ {de(s, 2)}", VIOLETT, 6.0, 700, "start"))
+            t.append(txt(r.x0 + r.b - 2, r.y0 + 16, f"höchste Säule {de(hmax, 3)}", GRAU, 5.6, 400, "end"))
     gleich(flaechen[0], 1.0, "Standardisieren: Fläche nach Schritt 1", 1e-12)
     gleich(flaechen[1], 1 / s, "Standardisieren: Fläche nach Schritt 2 ist 1/σ", 1e-12)
     gleich(flaechen[2], 1.0, "Standardisieren: Fläche nach Schritt 3", 1e-12)
+    # Verschieben und Stauchen ändern keine Höhe, Strecken macht jede Säule σ-mal so hoch — auf derselben Skala.
+    gleich(hoechste[1], hoechste[0], "Standardisieren: Schritt 2 ändert die Höhe", 1e-12)
+    gleich(hoechste[2], s * hoechste[1], "Standardisieren: Schritt 3 streckt nicht mit σ", 1e-12)
+    assert hoechste[2] < YMAX, "Standardisieren: die gestreckten Säulen ragen aus dem Bild"
     return svg(B_, H_, t)
 
 

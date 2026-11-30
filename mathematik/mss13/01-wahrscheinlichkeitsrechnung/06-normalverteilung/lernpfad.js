@@ -6,8 +6,10 @@
 //   2. Standardisieren in drei Schritten                     (braucht nur μ und σ aus 1)
 //   3. Die Glockenkurve φ als gemeinsame Grenzkurve           (vergleicht die Ergebnisse von 2)
 //   4. Laplace-Bedingung: Platz für μ ± 3σ, schmale Säulen    (Enden k = 0, k = n aus 2; φ aus 3)
-//   5. Lokale Näherungsformel                                 (macht Schritt 3 aus 2 rückgängig)
-//   6. Globale Näherungsformel mit Φ                          (Säulenflächen aus 2 als Integral)
+//   5. Näherungsformeln: erst lokal (eine Säule; macht Schritt 3 aus 2 rückgängig), dann global
+//      mit Φ (viele Säulen; Säulenflächen aus 2 als Integral) — ein Abschnitt, zwei Teile
+//   6. Anwendung Schritt für Schritt: eine Aufgabe mit den Bildern aus 2, 3 und 5, die
+//      Wahrscheinlichkeit auf zwei Wegen — Säulen addieren und Fläche unter der Glocke
 //   7. Normalverteilung, σ-Regeln                             (2 rückwärts auf eine stetige Größe)
 //   8. Φ rückwärts: Grenze, μ oder σ gesucht                  (Umkehrung von 7)
 //
@@ -25,7 +27,7 @@
 // μ violett, σ und Grenzen rot, Ausgangslage grau gestrichelt.
 
 import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-normal.js?v=2";
+import { AUFGABEN, parseZahl } from "./aufgaben-normal.js?v=3";
 
 // ---------- Helfer ----------
 
@@ -265,6 +267,18 @@ function renderWachsen() {
 
 // ================= 2. Standardisieren =================
 
+// Die Lupe zoomt gleichmäßig: Breite und Höhe des Ausschnitts ändern sich bei jedem Reglerschritt um denselben
+// Faktor (geometrisch), und die Stelle 0 rückt linear an ihren Platz in der Mitte. Linear zwischen den Rahmen
+// gemittelt, wäre das Histogramm auf halbem Weg noch winzig und spränge erst am Ende ins Bild — bei μ = 125 und
+// σ = 10 schrumpft die Breite auf ein Vierundzwanzigstel.
+function lupenRahmen(F1, F3, u) {
+  const b1 = F1.xmax - F1.xmin, b3 = F3.xmax - F3.xmin;
+  const breite = b1 * Math.pow(b3 / b1, u);
+  const lage = -F1.xmin / b1 + u * (-F3.xmin / b3 + F1.xmin / b1);
+  const xmin = -lage * breite;
+  return { xmin, xmax: xmin + breite, ymax: F1.ymax * Math.pow(F3.ymax / F1.ymax, u) };
+}
+
 // Phasen des Reglers „Fortschritt“ (0 … 400): Schritt 1, Schritt 2, Lupe, Schritt 3.
 function stPhase(T) {
   if (T <= 1) return { name: "1", t: T };
@@ -310,8 +324,7 @@ function renderStandardisieren() {
   for (let i = 0; i <= n; i++) bmax = Math.max(bmax, B(n, p, i));
   const F1 = { xmin: -4 * s - 1, xmax: mu + 4 * s + 1, ymax: yOben(bmax).ymax };
   const F3 = { xmin: -4.5, xmax: 4.5, ymax: 0.5 };
-  const lerp = (a, b) => a + (b - a) * u;
-  const F = ph.name === "3" || T >= 3 ? F3 : ph.name === "lupe" ? { xmin: lerp(F1.xmin, F3.xmin), xmax: lerp(F1.xmax, F3.xmax), ymax: lerp(F1.ymax, F3.ymax) } : F1;
+  const F = ph.name === "3" || T >= 3 ? F3 : ph.name === "lupe" ? lupenRahmen(F1, F3, u) : F1;
   const r = rahmen({ ...F, nullachse: true, xName: T >= 2 ? "z" : "x", yName: T >= 3 ? "σ · P(X = k)" : "P(X = k)" });
 
   // Grau gestrichelt: die Lage am Anfang des laufenden Schritts — zum Vergleich.
@@ -386,7 +399,9 @@ function renderGlocke() {
 // Glocke deutlich über der Achse liegt, und die Stellen der Säulen k = 0 und k = n. Rechts die größte
 // Abweichung einer Säule von der Glocke für jedes n des Reglers beim eingestellten p — gerechnet.
 
-const LA_N = Array.from({ length: 50 }, (_, i) => 10 + 10 * i);   // die Rasterwerte des Reglers la-n
+// Der Regler la-n geht in Einerschritten (Vorgabe des Projektinhabers): Nur so lässt sich verfolgen, wann die Marke
+// k = 0 oder k = n den Bereich −3 … 3 verlässt — bei Zehnerschritten sprang sie darüber hinweg.
+const LA_N = Array.from({ length: 491 }, (_, i) => 10 + i);   // alle Werte des Reglers la-n
 const LA_SCHWELLE = 0.03;   // bei σ > 3 für alle Reglerwerte darunter (die Prüfung rechnet es nach)
 function abweichung(n, p) {
   const mu = n * p, s = Math.sqrt(n * p * (1 - p));
@@ -417,7 +432,13 @@ function renderLaplace() {
   const { mu, s, text } = kenn(n, p);
   const z0 = (0 - mu) / s, zn = (n - mu) / s;
   const links = mu - 3 * s, rechts = mu + 3 * s;
-  const okL = links >= 0, okR = rechts <= n;
+  // Mit Einerschritten lassen sich Ketten einstellen, bei denen μ − 3σ genau 0 ist (p = 0,1 und n = 81): Gerechnet
+  // kommt dort −1,8 · 10⁻¹⁵ heraus, und ohne Spielraum hieße es „zu wenig Platz“.
+  const okL = links >= -1e-9, okR = rechts <= n + 1e-9;
+  // Ab welchem n reicht der Platz, ab welchem gilt σ > 3? Aus σ ≥ 3 · (1 − p) und σ ≥ 3 · p, quadriert und durch
+  // p · (1 − p) geteilt: n ≥ 9 · (1 − p) : p und n ≥ 9 · p : (1 − p); σ > 3 heißt n > 9 : (p · (1 − p)).
+  const nPlatz = Math.max(Math.ceil(9 * (1 - p) / p - 1e-9), Math.ceil(9 * p / (1 - p) - 1e-9));
+  const nSigma = Math.floor(9 / (p * (1 - p)) + 1e-9) + 1;
   const r = rahmen({ xmin: -4.5, xmax: 4.5, ymax: 0.5, ySchritt: 0.1, xSchritt: 1, nullachse: true, breite: 460, hoehe: 270, xName: "z", yName: "σ · P(X = k), φ(z)" });
   sigmaBand(r, -3, 3, { class: "nv-laplace-band", "data-rolle": "band" });
   for (let k = 0; k <= n; k++) {
@@ -430,7 +451,8 @@ function renderLaplace() {
   zeige("la-mount", r.svg);
 
   // Rechts: größte Abweichung über σ, für alle n des Reglers.
-  const q = rahmen({ xmin: 0, xmax: 12, ymax: 0.12, ySchritt: 0.02, xSchritt: 2, breite: 300, hoehe: 270, xName: "σ", yName: "größte Abweichung" });
+  // Bis 0,14: Bei kleinem n und p nahe 0 oder 1 erreicht die Abweichung 0,122 (n = 10 … 19, p = 0,05 oder 0,95).
+  const q = rahmen({ xmin: 0, xmax: 12, ymax: 0.14, ySchritt: 0.02, xSchritt: 2, breite: 300, hoehe: 270, xName: "σ", yName: "größte Abweichung" });
   const reihe = LA_N.map((m) => ({ m, s: Math.sqrt(m * p * (1 - p)), ...abweichung(m, p) }));
   const d = reihe.map((e, i) => `${i ? "L" : "M"} ${q.X(e.s).toFixed(2)} ${q.Y(e.d).toFixed(2)}`).join(" ");
   q.svg.appendChild(svgEl("path", { d, class: "bk-kurve nv-abw-kurve", "data-rolle": "abw-kurve" }));
@@ -449,22 +471,23 @@ function renderLaplace() {
     `Säule k = 0 bei z = ${bruch("0 − " + num(mu), num(s))} ${zeichen(z0)} <strong data-rolle="z0">${num(z0)}</strong>, &nbsp; Säule k = ${n} bei z = ${bruch(n + " − " + num(mu), num(s))} ${zeichen(zn)} <strong data-rolle="zn">${num(zn)}</strong><br>` +
     `Platz links: μ − 3σ ${zeichen(links)} <strong data-rolle="links">${num(links)}</strong> ${okL ? "≥ 0 " + ja : "&lt; 0 " + nein} &nbsp; Platz rechts: μ + 3σ ${zeichen(rechts)} <strong data-rolle="rechts">${num(rechts)}</strong> ${okR ? `≤ ${n} ` + ja : `&gt; ${n} ` + nein}<br>` +
     `Für den Platz nötig: σ ≥ 3 · ${num(Math.max(p, 1 - p), 2)} = <strong data-rolle="noetig">${num(noetig)}</strong> &nbsp; Säulenbreite ${bruch(1, "σ")} ${zeichen(breite)} <strong data-rolle="breite">${num(breite)}</strong><br>` +
+    `Bei p = ${num(p, 2)}: Platz auf beiden Seiten ab n = <strong data-rolle="n-platz">${nPlatz}</strong>, σ &gt; 3 ab n = <strong data-rolle="n-sigma">${nSigma}</strong><br>` +
     `Größte Abweichung einer Säule von der Glocke: <strong data-rolle="abw">${num(jetzt.d)}</strong> (bei k = <span data-rolle="kabw">${jetzt.kd}</span>) — ${laplace(s)}`);
   let t;
   if (!okL || !okR) {
     const seite = !okL ? "links" : "rechts", zz = !okL ? z0 : zn, kk = !okL ? 0 : n;
-    t = `Zu wenig Platz ${seite}: Die Säule k = ${kk} steht schon bei z ≈ ${num(zz, 2)}, die Glocke reicht aber bis ${!okL ? "−3" : "3"}. Dort fehlen Säulen — das Histogramm ist abgeschnitten und schief. Für den Platz bräuchte es σ ≥ ${num(noetig, 2)}.`;
+    t = `Zu wenig Platz ${seite}: Die Säule k = ${kk} steht schon bei z ≈ ${num(zz, 2)}, die Glocke reicht aber bis ${!okL ? "−3" : "3"}. Dort fehlen Säulen — das Histogramm ist abgeschnitten und schief. Für den Platz bräuchte es σ ≥ ${num(noetig, 2)}, also n ≥ ${nPlatz}. Erhöhe n und sieh zu, wie die Marke nach ${!okL ? "links" : "rechts"} wandert.`;
   } else if (s <= 3) {
-    t = `Platz ist genug, denn σ ≈ ${num(s, 2)} ≥ ${num(noetig, 2)}. Die Säulen sind aber noch ${num(breite, 2)} breit, die größte Abweichung ist ${num(jetzt.d, 3)}` +
+    t = `Platz ist genug, denn σ ${zeichen(s, 2)} ${num(s, 2)} ≥ ${num(noetig, 2)}. Die Säulen sind aber noch ${num(breite, 2)} breit, die größte Abweichung ist ${num(jetzt.d, 3)}` +
       (jetzt.d < LA_SCHWELLE ? ` — trotzdem schon klein: Bei p nahe 0,5 passt die Glocke früh.` : ` — noch deutlich.`) +
-      ` Die Laplace-Bedingung σ > 3 ist nicht erfüllt; sie ist eine Faustregel, die für jedes p genügt.`;
+      ` Die Laplace-Bedingung σ > 3 ist nicht erfüllt — erst ab n = ${nSigma}; sie ist eine Faustregel, die für jedes p genügt.`;
   } else {
     t = `σ ≈ ${num(s, 2)} > 3: Beide Enden liegen außerhalb von −3 … 3, und die Säulen sind schmaler als 1 : 3. Die größte Abweichung ist nur noch ${num(jetzt.d, 3)}.`;
   }
   setzeAnzeige("la-text", t);
 }
 
-// ================= 5. Lokale Näherungsformel =================
+// ================= 5a. Lokale Näherungsformel (eine Säule) =================
 
 function renderLokal() {
   const n = reglerZahl("lo-n"), p = reglerP("lo-p");
@@ -497,7 +520,7 @@ function renderLokal() {
     : `Bei σ ≤ 3 trifft die Kurve die Säulen noch schlecht — vor allem bei p nahe 0 oder 1. Vergrößere n.`);
 }
 
-// ================= 6. Globale Näherungsformel =================
+// ================= 5b. Globale Näherungsformel (viele Säulen) =================
 
 function renderGlobal() {
   const n = reglerZahl("gb-n"), p = reglerP("gb-p"), art = document.getElementById("gb-art").value;
@@ -555,6 +578,168 @@ function renderGlobal() {
   setzeAnzeige("gb-text", korr
     ? `Die Fläche endet genau an den äußeren Rändern der grünen Säulen. Rechts ist Φ(z) als Höhe abzulesen: die Fläche links von z.`
     : `Ohne Korrektur endet die Fläche in der Mitte der Randsäulen — je eine halbe Säule fehlt oder ist zu viel. Schalte die Korrektur wieder ein und vergleiche.`);
+}
+
+// ================= 6. Anwendung Schritt für Schritt =================
+// Eine Aufgabe von vorn bis hinten, mit den Bildern der Abschnitte 2, 3 und 5: Die Säulen des Ereignisses werden
+// standardisiert (die Schritte aus 2), legen sich an die Glocke (3), und ihre Fläche wird auf zwei Wegen bestimmt —
+// Säule für Säule addiert (genau, mit der Formel von Bernoulli) und als Fläche unter der Glocke mit Φ (die
+// globale Näherungsformel aus 5). σ ist 5 oder 10: Dann haben die Grenzen (Rand − μ) : σ höchstens zwei
+// Nachkommastellen, und die Φ-Tabelle liefert denselben Wert wie der Rechner.
+
+const ANWENDUNGEN = {
+  shop: {
+    n: 625, p: 0.2, pText: "0,2", art: "zw", a: 120, b: 140,
+    text: "Ein Online-Shop weiß aus Erfahrung: 20 % der Besucher kaufen etwas. An einem Tag kommen 625 Besucher. Wie wahrscheinlich kaufen zwischen 120 und 140 von ihnen etwas?",
+    X: "die Zahl der Käufer unter den 625 Besuchern",
+    antwort: (w) => `Mit einer Wahrscheinlichkeit von etwa ${w} kaufen zwischen 120 und 140 Besucher etwas.`,
+  },
+  wuerfel: {
+    n: 180, p: 1 / 6, pText: "1/6", art: "le", b: 35,
+    text: "Ein Würfel wird 180-mal geworfen. Wie wahrscheinlich fallen höchstens 35 Sechsen?",
+    X: "die Zahl der Sechsen bei 180 Würfen",
+    antwort: (w) => `Mit einer Wahrscheinlichkeit von etwa ${w} fallen höchstens 35 Sechsen.`,
+  },
+  umfrage: {
+    n: 400, p: 0.5, pText: "0,5", art: "ge", a: 215,
+    text: "Eine Partei wird von der Hälfte aller Wahlberechtigten gewählt. 400 zufällig ausgewählte Wahlberechtigte werden befragt. Wie wahrscheinlich nennen mindestens 215 von ihnen diese Partei?",
+    X: "die Zahl der Befragten, die die Partei nennen",
+    antwort: (w) => `Mit einer Wahrscheinlichkeit von nur etwa ${w} nennen mindestens 215 der Befragten die Partei.`,
+  },
+};
+const AN_SCHRITTE = ["aufgabe", "kenn", "s1", "s2", "lupe", "s3", "weg1", "weg2", "vergleich"];
+// Φ wie in der Tabelle: auf vier Stellen gerundet.
+const tab = (z) => Math.round(Phi(z) * 1e4) / 1e4;
+const tabelle = (z) => (z < 0 ? Math.round((1 - tab(-z)) * 1e4) / 1e4 : tab(z));
+
+function renderAnwendung() {
+  const A = ANWENDUNGEN[document.getElementById("an-aufgabe").value];
+  const { n, p, art } = A;
+  setzeAnzeige("an-aufgabentext", A.text);
+  const T = reglerZahl("an-t") / 100;
+  const i = T >= 9 ? 8 : Math.floor(T), t = T >= 9 ? 1 : T - i;
+  const schritt = AN_SCHRITTE[i];
+  setzeAnzeige("an-t-anzeige", `Schritt ${i + 1} von 9` + (["s1", "s2", "lupe", "s3", "weg1", "weg2"].includes(schritt) ? ` — ${Math.round(t * 100)} %` : ""));
+  document.querySelectorAll("#an-schritte li").forEach((li, j) => { li.className = j === i && T < 9 ? "aktiv" : j < i || T >= 9 ? "fertig" : ""; });
+
+  const mu = n * p, s = Math.sqrt(n * p * (1 - p));
+  const lo = art === "le" ? 0 : A.a, hi = art === "ge" ? n : A.b;
+  const imEreignis = (k) => k >= lo && k <= hi;
+  // Standardisieren wie in Abschnitt 2: verschieben um μ, stauchen mit 1/σ, Lupe, strecken mit σ.
+  const shift = i > 2 ? mu : i === 2 ? t * mu : 0;
+  const fx = i > 3 ? 1 / s : i === 3 ? 1 + t * (1 / s - 1) : 1;
+  const fy = i > 5 ? s : i === 5 ? 1 + t * (s - 1) : 1;
+  const F1 = { xmin: -4.5 * s, xmax: mu + 4.5 * s, ymax: yOben(phi(0) / s).ymax };
+  const F3 = { xmin: -4.5, xmax: 4.5, ymax: 0.5 };
+  const u = i === 4 ? t : i > 4 ? 1 : 0;
+  const F = lupenRahmen(F1, F3, u);
+  const r = rahmen({ ...F, ...(u === 1 ? { ySchritt: 0.1, xSchritt: 1 } : {}), nullachse: true, xName: i >= 4 ? "z" : i >= 2 ? "x" : "k",
+    yName: i >= 5 ? "σ · P(X = k), φ(z)" : "P(X = k)" });
+
+  // Grau gestrichelt: die Lage am Anfang des laufenden Schritts.
+  const geist = schritt === "s1" ? (k) => [k - 0.5, k + 0.5, B(n, p, k)]
+    : schritt === "s2" ? (k) => [k - mu - 0.5, k - mu + 0.5, B(n, p, k)]
+      : schritt === "s3" ? (k) => [(k - mu - 0.5) / s, (k - mu + 0.5) / s, B(n, p, k)] : null;
+  const kVon = Math.max(0, Math.floor(mu - 6 * s)), kBis = Math.min(n, Math.ceil(mu + 6 * s));
+  if (geist && t > 0) for (let k = kVon; k <= kBis; k++) { const [x0, x1, h] = geist(k); saeule(r, x0, x1, h, { class: "nv-geist", "data-geist": String(k) }); }
+
+  // Weg 1: die Säulen des Ereignisses, von links nach rechts addiert.
+  const ereignis = [];
+  for (let k = lo; k <= hi; k++) ereignis.push(k);
+  const anzahl = i === 6 ? Math.round(t * ereignis.length) : i > 6 ? ereignis.length : 0;
+  let teilsumme = 0;
+  for (let j = 0; j < anzahl; j++) teilsumme += B(n, p, ereignis[j]);
+  let summe = 0;
+  for (const k of ereignis) summe += B(n, p, k);
+
+  // Weg 2: die Fläche unter der Glocke zwischen den äußeren Rändern der Randsäulen.
+  const za = art === "le" ? -Infinity : (A.a - 0.5 - mu) / s, zb = art === "ge" ? Infinity : (A.b + 0.5 - mu) / s;
+  const von = Math.max(za, F3.xmin), bis = Math.min(zb, F3.xmax);
+  const zt = i === 7 ? von + t * (bis - von) : bis;
+
+  const mitte = (k) => (k - shift) * fx;
+  let ereignisFlaeche = 0;
+  for (let k = kVon; k <= kBis; k++) {
+    const h = B(n, p, k) * fy;
+    if (imEreignis(k)) ereignisFlaeche += fx * h;
+    // Weg 1 färbt die addierten Säulen kräftig; ab Weg 2 werden die Säulen blass, damit die blaue Fläche unter
+    // der Glocke darüber zu sehen ist — und an den Säulenköpfen, wo sie nicht ganz bündig liegt.
+    const dabei = i === 6 && imEreignis(k) && ereignis.indexOf(k) < anzahl;
+    saeule(r, mitte(k) - fx / 2, mitte(k) + fx / 2, h, { class: "bk-saeule" + (imEreignis(k) ? " aktiv" : "") + (dabei ? " summiert" : "") + (i >= 7 ? " blass" : ""), "data-k": String(k) });
+  }
+  if (i >= 7) flaecheUnter(r, phi, von, zt, { class: "nv-flaeche glocke", "data-rolle": "flaeche" });
+  if (i >= 5) kurve(r, phi, F3.xmin, F3.xmax, { "data-rolle": "phi" });
+  if (i < 4) muLinie(r, mitte(mu));
+  if (i >= 6) {
+    if (Number.isFinite(za)) senkrechte(r, za, "nv-grenze", { "data-rolle": "grenze-a" });
+    if (Number.isFinite(zb)) senkrechte(r, zb, "nv-grenze", { "data-rolle": "grenze-b" });
+  }
+  zeige("an-mount", r.svg);
+
+  // ---- Bilanz: was in diesem Schritt gerechnet wird ----
+  const ereignisText = art === "le" ? `P(X ≤ ${A.b})` : art === "ge" ? `P(X ≥ ${A.a})` : `P(${A.a} ≤ X ≤ ${A.b})`;
+  const saeulenText = art === "le" ? `k = 0 bis ${A.b}` : art === "ge" ? `k = ${A.a} bis ${n}` : `k = ${A.a} bis ${A.b}`;
+  const pTxt = A.pText.includes("/") ? bruch(...A.pText.split("/")) : A.pText;
+  const qTxt = A.pText.includes("/") ? bruch(Number(A.pText.split("/")[1]) - Number(A.pText.split("/")[0]), A.pText.split("/")[1]) : num(1 - p, 2);
+  const zeilen = [`X ist ${A.X}. Sie ist binomialverteilt mit n = ${n} und p = ${pTxt}. Gesucht: <strong>${ereignisText}</strong> — die Summe der grünen Säulen ${saeulenText}.`];
+  if (i >= 1) zeilen.push(`μ = n · p = ${n} · ${pTxt} = <strong data-rolle="mu">${num(mu)}</strong>, &nbsp; σ = √(${n} · ${pTxt} · ${qTxt}) = √${num(s * s)} = <strong data-rolle="sigma">${num(s)}</strong> — ${laplace(s)}`);
+  const randA = art === "le" ? null : (A.a - 0.5 - shift) * fx, randB = art === "ge" ? null : (A.b + 0.5 - shift) * fx;
+  if (i >= 2 && i <= 5) {
+    zeilen.push(`Die grünen Säulen reichen jetzt ` + (randA !== null ? `von <strong data-rolle="rand-a">${num(randA)}</strong> ` : "") + (randB !== null ? `bis <strong data-rolle="rand-b">${num(randB)}</strong>` : "nach rechts bis zum Ende") +
+      ` (am Anfang ${randA !== null ? `von ${A.a} − 0,5 = ${num(A.a - 0.5)} ` : ""}${randB !== null ? `bis ${A.b} + 0,5 = ${num(A.b + 0.5)}` : ""}). Jede ist <strong data-rolle="breite">${num(fx)}</strong> breit.`);
+    zeilen.push(`Fläche der grünen Säulen zusammen: <strong data-rolle="ereignis-flaeche">${num(ereignisFlaeche)}</strong>` +
+      (Math.abs(fx * fy - 1) < 1e-9 ? " — so groß wie am Anfang." : ` — ${num(fx * fy)}-mal so groß wie am Anfang.`));
+  }
+  if (i >= 6) {
+    const glied = (k) => `B(${n}; ${pTxt}; ${k})`;
+    const addiert = ereignis.slice(0, anzahl);
+    const glieder = addiert.length <= 3 ? addiert.map(glied).join(" + ") : `${glied(addiert[0])} + ${glied(addiert[1])} + … + ${glied(addiert[addiert.length - 1])}`;
+    zeilen.push(`<span class="wa">Weg 1 — Säulen addieren:</span> ` + (anzahl === 0 ? "noch keine Säule addiert"
+      : anzahl < ereignis.length ? `${glieder} ≈ <strong data-rolle="teilsumme">${num(teilsumme)}</strong> (${anzahl} von ${ereignis.length} Säulen)`
+        : `${glieder} ≈ <strong data-rolle="summe">${num(summe)}</strong> — alle ${ereignis.length} Säulen, also der genaue Wert`));
+  }
+  if (i >= 7) {
+    const zaT = Number.isFinite(za) ? `z<sub>a</sub> = ${bruch(`${A.a} − 0,5 − ${num(mu)}`, num(s))} = <strong data-rolle="za">${num(za)}</strong>` : "";
+    const zbT = Number.isFinite(zb) ? `z<sub>b</sub> = ${bruch(`${A.b} + 0,5 − ${num(mu)}`, num(s))} = <strong data-rolle="zb">${num(zb)}</strong>` : "";
+    // Mit den Tabellenwerten gerechnet — so, wie man es auf dem Papier tut. Die Tabelle enthält nur z ≥ 0;
+    // für negative z gilt Φ(−z) = 1 − Φ(z) (Abschnitt 5), und dieser Zwischenschritt steht in der Bilanz.
+    const phiA = Number.isFinite(za) ? tabelle(za) : 0, phiB = Number.isFinite(zb) ? tabelle(zb) : 1;
+    const nae = Math.round((phiB - phiA) * 1e4) / 1e4;
+    const negativ = [za, zb].filter((z) => Number.isFinite(z) && z < 0);
+    const formel = art === "le" ? `Φ(${num(zb)}) ≈ <strong data-rolle="phi-b">${num(phiB)}</strong>`
+      : art === "ge" ? `1 − Φ(${num(za)}) ≈ 1 − <strong data-rolle="phi-a">${num(phiA)}</strong> = <strong data-rolle="naeherung">${num(nae)}</strong>`
+        : `Φ(${num(zb)}) − Φ(${num(za)}) ≈ <strong data-rolle="phi-b">${num(phiB)}</strong> − <strong data-rolle="phi-a">${num(phiA)}</strong> = <strong data-rolle="naeherung">${num(nae)}</strong>`;
+    zeilen.push(`<span class="wc">Weg 2 — Fläche unter der Glocke: ${[zaT, zbT].filter(Boolean).join(" &nbsp; ")}</span>`);
+    const teil = Phi(zt) - (Number.isFinite(za) ? Phi(za) : 0);
+    if (i === 7 && t < 1) zeilen.push(`Die blaue Fläche reicht bis z = ${num(zt, 2)} und misst bisher <strong data-rolle="teilflaeche">${num(teil)}</strong>.`);
+    else {
+      for (const z of negativ) zeilen.push(`Φ(${num(z)}) = 1 − Φ(${num(-z)}) ≈ 1 − <strong data-rolle="phi-tab">${num(tab(-z))}</strong> = ${num(1 - tab(-z))} (Symmetrie)`);
+      zeilen.push(`${ereignisText} ≈ ${formel}${art === "le" ? ` = <strong data-rolle="naeherung">${num(nae)}</strong>` : ""}`);
+    }
+    // Gerundet auf vier Stellen hieße ein Unterschied unter 0,00005 „0“ — das wäre falsch, er ist nur klein.
+    const d = Math.abs(summe - nae);
+    if (i === 8) zeilen.push(`<span class="wr">Vergleich: genau ${num(summe)}, genähert ${num(nae)} — Unterschied <strong data-rolle="abw">${d < 0.00005 ? "unter 0,0001" : num(d)}</strong>.</span>`);
+  }
+  setzeHtml("an-bilanz", zeilen.join("<br>"));
+
+  const w = (x) => `${num(x * 100, 1)}\u00a0%`;
+  const texte = {
+    aufgabe: `Jede Säule ist eine Wahrscheinlichkeit B(${n}; ${A.pText.replace("/", " : ")}; k) — grün sind die Säulen des gesuchten Ereignisses. Gesucht ist ihre Fläche zusammen.`,
+    kenn: `Vor jeder Näherung: μ, σ und die Laplace-Bedingung. σ = ${num(s)} > 3, die Glocke passt (Abschnitt 4).`,
+    s1: `Standardisieren, Schritt 1 (Abschnitt 2): Das Histogramm rückt um μ = ${num(mu)} nach links. Breite, Höhe und Fläche jeder Säule bleiben.`,
+    s2: `Schritt 2: Alle Abstände werden durch σ = ${num(s)} geteilt. Die Säulen werden ${num(s)}-mal schmaler — ihre Fläche schrumpft vorübergehend.`,
+    lupe: "Lupe: Nur die Ansicht wird vergrößert, bis der Ausschnitt von −4,5 bis 4,5 reicht. An den Säulen ändert sich nichts.",
+    s3: `Schritt 3: Alle Höhen werden mit σ = ${num(s)} malgenommen. Jede Säule hat wieder ihre Wahrscheinlichkeit als Fläche — und alle zusammen liegen an der Glocke (Abschnitt 3).`,
+    weg1: "Weg 1: Die Flächen der grünen Säulen werden eine nach der anderen addiert — das ist genau, aber bei vielen Säulen viel Rechenarbeit (oder ein Blick in die Tabelle der kumulierten Binomialverteilung).",
+    weg2: "Weg 2: Statt der Säulen nimmt man die blaue Fläche unter der Glocke — von Rand zu Rand der grünen Säulen, mit der Stetigkeitskorrektur ± 0,5. Ihr Inhalt steht in der Φ-Tabelle (Abschnitt 5).",
+    vergleich: "",
+  };
+  if (schritt === "vergleich") {
+    const nae = Math.round(((Number.isFinite(zb) ? tabelle(zb) : 1) - (Number.isFinite(za) ? tabelle(za) : 0)) * 1e4) / 1e4;
+    texte.vergleich = `Beide Wege messen fast dieselbe Fläche: die grünen Säulen genau ${num(summe)}, die blaue Fläche unter der Glocke ${num(nae)}. ` +
+      (Math.abs(summe - nae) < 0.00005 ? "Auf vier Stellen stimmen sie sogar überein. " : "Der kleine Unterschied entsteht, weil die Glocke nicht ganz bündig auf den Säulen liegt. ") + A.antwort(w(nae));
+  }
+  setzeAnzeige("an-text", texte[schritt]);
 }
 
 // ================= 7. Die Normalverteilung =================
@@ -708,6 +893,12 @@ const QUIZZE = {
     correct: 0,
     explain: "Die Säule über 55 reicht bis 55,5. Also z = (55,5 − 50) : 5 = 1,1 und P(X ≤ 55) ≈ Φ(1,1) ≈ 0,8643 (genau: 0,8644). Φ(1) schneidet die halbe Säule ab, Φ(0,9) korrigiert in die falsche Richtung, und 1 − Φ(1,1) ist die Fläche rechts — P(X ≥ 56).",
   },
+  "quiz-anwendung": {
+    q: "X ist binomialverteilt mit μ = 125 und σ = 10. Zwischen welchen Grenzen liegt die Fläche unter der Glocke, die P(120 ≤ X ≤ 140) nähert?",
+    options: ["z = −0,5 bis z = 1,5", "z = −0,45 bis z = 1,45", "z = −0,55 bis z = 1,55", "z = −0,55 bis z = 1,45"],
+    correct: 2,
+    explain: "Die Säule über 120 beginnt bei 119,5, die über 140 endet bei 140,5 — beide Randsäulen gehören dazu. Standardisiert: (119,5 − 125) : 10 = −0,55 und (140,5 − 125) : 10 = 1,55. Mit −0,5 und 1,5 fehlen die halben Randsäulen, mit −0,45 und 1,45 sind sie ganz abgeschnitten, und −0,55 bis 1,45 behandelt die beiden Ränder verschieden.",
+  },
   "quiz-normalverteilung": {
     q: "Die Körpergröße X ist normalverteilt mit μ = 172 cm und σ = 8 cm. Wie wahrscheinlich ist eine Größe zwischen 164 cm und 180 cm?",
     options: ["≈ 95,4 %", "≈ 34,1 %", "≈ 68,3 %", "≈ 50 %"],
@@ -731,6 +922,7 @@ const REGLER = [
   [["la-n", "la-p"], renderLaplace],
   [["lo-n", "lo-p", "lo-k"], renderLokal],
   [["gb-n", "gb-p", "gb-art", "gb-a", "gb-b", "gb-korrektur"], renderGlobal],
+  [["an-aufgabe", "an-t"], renderAnwendung],
   [["nv-mu", "nv-sigma", "nv-art", "nv-a", "nv-b", "nv-regeln"], renderNormal],
   [["uk-mu", "uk-sigma", "uk-art", "uk-gamma"], renderUmkehr],
 ];
