@@ -625,7 +625,7 @@ export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Laplace-Bedingung", abschnitt: "sec-laplace", generate: generateE2 },
   { schwierigkeit: "einfach", titel: "Ein Wert der Glockenfunktion", abschnitt: "sec-glockenkurve", generate: generateE3 },
   { schwierigkeit: "einfach", titel: "Φ und die Symmetrie", abschnitt: "sec-global", generate: generateE4 },
-  { schwierigkeit: "mittel", titel: "Lokale Näherung", abschnitt: "sec-lokal", generate: generateM1 },
+  { schwierigkeit: "mittel", titel: "Lokale Näherung", abschnitt: "sec-global", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Höchstens k — global genähert", abschnitt: "sec-global", generate: generateM2 },
   { schwierigkeit: "mittel", titel: "Normalverteilt: höchstens b", abschnitt: "sec-normalverteilung", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Die σ-Regeln", abschnitt: "sec-normalverteilung", generate: generateM4 },

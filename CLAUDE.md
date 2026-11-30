@@ -14,7 +14,7 @@ nach, bevor er etwas erfindet:
 | Flächeninhalte (Klasse 8, bewegliche Herleitungen) | `mathematik/klasse-8/geometrie/flaecheninhalte.*` |
 | Terme (Klasse 8, fünf Seiten, Kachelmodell, Termeingabe) | `mathematik/klasse-8/terme/` |
 | Körper (Klasse 8, fünf Seiten, Raumpunkte, Schrägbild, Netze, Zylinder) | `mathematik/klasse-8/koerper/` |
-| Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
+| Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
 | Thermische Ausdehnung (Physik, Klasse 8, drei Seiten: Aggregatzustände mit Teilchenmodell, absolutem Nullpunkt und Kelvin-Skala und Energiemulde, Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze bis zur allgemeinen Gasgleichung in zwei Schritten) | `physik/klasse-8/thermische-ausdehnung/` |
 
 ## Arbeitsablauf für eine neue Seite

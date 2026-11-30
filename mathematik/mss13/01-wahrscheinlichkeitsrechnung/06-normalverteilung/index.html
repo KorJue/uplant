@@ -34,6 +34,7 @@
       <li>begründen, warum die Näherung die <span class="term">Laplace-Bedingung</span> σ &gt; 3 braucht, und sie prüfen</li>
       <li>B(n; p; k) mit der <span class="term">lokalen Näherungsformel</span> von de Moivre und Laplace näherungsweise berechnen</li>
       <li>F(n; p; k) und P(a ≤ X ≤ b) mit der <span class="term">globalen Näherungsformel</span> und der <span class="term">Gaußschen Integralfunktion</span> Φ berechnen — mit Stetigkeitskorrektur</li>
+      <li>eine Anwendungsaufgabe Schritt für Schritt lösen: standardisieren und die Wahrscheinlichkeit auf zwei Wegen bestimmen</li>
       <li>mit einer <span class="term">normalverteilten</span> Zufallsgröße rechnen und die <span class="term">σ-Regeln</span> anwenden</li>
       <li>zu einer vorgegebenen Wahrscheinlichkeit eine Grenze, μ oder σ bestimmen</li>
     </ul>
@@ -138,10 +139,15 @@
   <!-- 4. Die Laplace-Bedingung -->
   <section class="card" id="sec-laplace">
     <h2>4. Wann passt die Glocke? Die Laplace-Bedingung</h2>
-    <p>In Abschnitt 3 lagen manche Histogramme gut an der Kurve, andere nicht — vor allem bei kleinem n und bei p nahe 0 oder 1. Woran liegt das, und wie groß muss σ sein? Achte unten auf die beiden Marken k = 0 und k = n: Dort hört das standardisierte Histogramm auf. Rechts siehst du für dasselbe p, wie weit die Säulen bei jedem n des Reglers höchstens von der Glocke abweichen.</p>
+    <p>In Abschnitt 3 lagen manche Histogramme gut an der Kurve, andere nicht — vor allem bei kleinem n und bei p nahe 0 oder 1. Woran liegt das, und wie groß muss σ sein? Zwei Bilder helfen dabei:</p>
+    <ul class="nv-lesehilfe">
+      <li><strong>Links</strong> steht das standardisierte Histogramm mit der Glocke, immer im selben Ausschnitt von z = −4,5 bis 4,5. Der blau gestrichelte Streifen ist der Bereich von −3 bis 3: Nur dort liegt die Glocke deutlich über der Achse. Die beiden Marken zeigen, wo die erste Säule (k = 0) und die letzte Säule (k = n) stehen — weiter außen gibt es keine Säulen mehr. Eine grüne Marke liegt außerhalb des Streifens: Dort ist genug Platz. Eine rote Marke liegt im Streifen: Dort fehlen unter der Glocke Säulen.</li>
+      <li><strong>Rechts</strong> steht für dasselbe p, wie weit die Säulen bei jedem n des Reglers höchstens von der Glocke abweichen, aufgetragen über σ. Der Punkt gehört zum eingestellten n.</li>
+    </ul>
+    <p>Der Regler für n geht in Einerschritten. So siehst du genau, bei welchem n eine Marke den Streifen verlässt.</p>
     <div class="widget">
       <div class="btn-row">
-        <label>n: <input type="range" id="la-n" min="10" max="500" step="10" value="50" style="vertical-align:middle;width:10rem"> <span id="la-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>n: <input type="range" id="la-n" min="10" max="500" step="1" value="50" style="vertical-align:middle;width:10rem"> <span id="la-n-anzeige" class="wert farbe-blau"></span></label>
         <label>p: <input type="range" id="la-p" min="0.05" max="0.95" step="0.05" value="0.1" style="vertical-align:middle;width:8rem"> <span id="la-p-anzeige" class="wert farbe-orange"></span></label>
       </div>
       <div class="bk-zwei">
@@ -150,6 +156,17 @@
       </div>
       <div class="th-bilanz" id="la-bilanz"></div>
       <div id="la-text" class="event-result"></div>
+    </div>
+    <div class="beispiel-box" id="la-erkunden">
+      <span class="box-label">Erkunden — Schritt für Schritt mit dem Regler</span>
+      Stelle p = 0,1 ein.
+      <ol class="nv-erkunden">
+        <li>Bei n = 50 ist μ = 5 und σ = √4,5 ≈ 2,12. Die Säule k = 0 steht bei z = −5 : 2,12 ≈ −2,36 — mitten im Streifen. Links davon liegt die Glocke noch über der Achse, aber dort gibt es keine Säulen: Das Histogramm ist links abgeschnitten und schief.</li>
+        <li>Erhöhe n in Einerschritten. Die Marke k = 0 wandert nach links, denn <span style="white-space:nowrap">z = (0 − μ) : σ = −√(n · p : (1 − p))</span> wird mit wachsendem n immer kleiner.</li>
+        <li>Bei n = 81 ist μ = 8,1 und σ = √7,29 = 2,7. Jetzt ist μ − 3σ = 8,1 − 8,1 = 0: Die Marke steht genau bei z = −3. Ab hier ist links genug Platz.</li>
+        <li>Rechts war die ganze Zeit Platz: Die Säule k = n steht bei z = (n − μ) : σ, bei n = 81 also bei (81 − 8,1) : 2,7 = 27 — weit außerhalb des Ausschnitts.</li>
+        <li>Die Laplace-Bedingung σ &gt; 3 ist trotzdem erst ab n = 101 erfüllt (σ = √9,09 ≈ 3,015). Zwischen n = 81 und n = 100 passt der Platz, aber die Säulen sind noch breiter als <span class="bruch"><span class="z">1</span><span class="n">3</span></span> — das ist der zweite Grund weiter unten.</li>
+      </ol>
     </div>
     <div class="wissen-box">
       <span class="box-label">Erster Grund: Die Glocke braucht Platz</span>
@@ -162,6 +179,18 @@
       μ − 3σ ≥ 0 heißt n · p ≥ 3σ. Beide Seiten sind positiv, also darf man quadrieren: n² · p² ≥ 9 · n · p · (1 − p). Geteilt durch n · p: n · p ≥ 9 · (1 − p). Mal (1 − p): n · p · (1 − p) ≥ 9 · (1 − p)², also σ² ≥ 9 · (1 − p)² und <strong>σ ≥ 3 · (1 − p)</strong>.<br>
       Genauso wird aus μ + 3σ ≤ n die Bedingung <strong>σ ≥ 3 · p</strong>.<br>
       p und 1 − p sind beide kleiner als 1. Wer σ &gt; 3 hat, erfüllt deshalb beide Bedingungen — für jedes p.
+    </div>
+    <div class="wissen-box" id="la-ab-n">
+      <span class="box-label">Ab welchem n passt die Glocke?</span>
+      Aus σ ≥ 3 · (1 − p) wird quadriert n · p · (1 − p) ≥ 9 · (1 − p)², geteilt durch p · (1 − p): <strong>n ≥ 9 · (1 − p) : p</strong> (Platz links). Ebenso wird aus σ ≥ 3 · p die Bedingung <strong>n ≥ 9 · p : (1 − p)</strong> (Platz rechts), und σ &gt; 3 heißt <strong>n &gt; 9 : (p · (1 − p))</strong>.
+      <table class="bk-tabelle nv-ab-n" id="la-tabelle">
+        <tr><th>p</th><th>Platz links ab</th><th>Platz rechts ab</th><th>σ &gt; 3 ab</th></tr>
+        <tr><td>0,1</td><td>n = 81</td><td>n = 1</td><td>n = 101</td></tr>
+        <tr><td>0,2</td><td>n = 36</td><td>n = 3</td><td>n = 57</td></tr>
+        <tr><td>0,3</td><td>n = 21</td><td>n = 4</td><td>n = 43</td></tr>
+        <tr><td>0,5</td><td>n = 9</td><td>n = 9</td><td>n = 37</td></tr>
+      </table>
+      In jeder Zeile verlangt σ &gt; 3 mehr, als der Platz allein braucht. Dafür ist es eine einzige Zahl für jedes p — und sie sorgt zugleich für schmale Säulen. Bei p = 0,9 tauschen links und rechts die Rollen. Mit dem Regler lässt sich jede Zeile nachprüfen.
     </div>
     <div class="wissen-box">
       <span class="box-label">Zweiter Grund: Die Säulen müssen schmal sein</span>
@@ -180,9 +209,11 @@
     <div class="quiz" id="quiz-laplace"></div>
   </section>
 
-  <!-- 5. Lokale Näherungsformel -->
-  <section class="card" id="sec-lokal">
-    <h2>5. Die lokale Näherungsformel von de Moivre und Laplace</h2>
+  <!-- 5. Die Näherungsformeln: erst eine Säule (lokal), dann viele Säulen (global) -->
+  <section class="card" id="sec-global">
+    <h2>5. Die Näherungsformeln von de Moivre und Laplace</h2>
+    <p>Mit der Glocke lassen sich Wahrscheinlichkeiten der Binomialverteilung nähern — für eine einzelne Säule, P(X = k), und für viele Säulen zusammen, P(X ≤ k) oder P(a ≤ X ≤ b). Beides kommt aus dem standardisierten Histogramm: Eine Säule ist so hoch wie die Glocke über ihr, viele Säulen zusammen haben so viel Fläche wie die Glocke über ihnen.</p>
+    <h3 id="teil-lokal">Eine Säule: die lokale Näherungsformel</h3>
     <p>Im standardisierten Histogramm ist die Säule über z<sub>k</sub> genau σ · B(n; p; k) hoch, und sie reicht fast genau bis an die Glockenkurve: σ · B(n; p; k) ≈ φ(z<sub>k</sub>). Teilt man durch σ, macht man Schritt 3 rückgängig — und hat eine Näherung für die Wahrscheinlichkeit selbst. Unten liegt die zurückgerechnete Kurve <span class="bruch"><span class="z">1</span><span class="n">σ</span></span> · φ(<span class="bruch"><span class="z">x − μ</span><span class="n">σ</span></span>) über dem ursprünglichen Histogramm.</p>
     <div class="widget">
       <div class="btn-row">
@@ -210,11 +241,8 @@
       φ(z) ist die Höhe der Säule im <em>standardisierten</em> Histogramm — die ist σ-mal so hoch wie die Wahrscheinlichkeit. Wer φ(1) ≈ 0,2420 als Antwort nimmt, ist um den Faktor 5 daneben.
     </div>
     <div class="quiz" id="quiz-lokal"></div>
-  </section>
 
-  <!-- 6. Globale Näherungsformel -->
-  <section class="card" id="sec-global">
-    <h2>6. Die globale Näherungsformel: Fläche unter der Glockenkurve</h2>
+    <h3 id="teil-global">Viele Säulen: die globale Näherungsformel — Fläche unter der Glockenkurve</h3>
     <p>Meist ist nicht P(X = k) gesucht, sondern P(X ≤ k) oder P(a ≤ X ≤ b) — eine Summe vieler Säulen. Im standardisierten Histogramm ist das ein <strong>Flächeninhalt</strong>: Jede Säule hat die Fläche B(n; p; k). Diese Säulenfläche ist fast genau die Fläche unter der Glockenkurve — wenn man an der richtigen Stelle aufhört, nämlich am <strong>Rand</strong> der letzten Säule, bei k + 0,5.</p>
     <div class="widget">
       <div class="btn-row">
@@ -260,6 +288,65 @@
     <div class="quiz" id="quiz-global"></div>
   </section>
 
+  <!-- 6. Anwendung Schritt für Schritt -->
+  <section class="card" id="sec-anwendung">
+    <h2>6. Eine Anwendung Schritt für Schritt: zwei Wege zur Wahrscheinlichkeit</h2>
+    <p>Hier läuft eine Aufgabe von vorn bis hinten durch — mit den Bildern aus Abschnitt 2 (standardisieren), Abschnitt 3 (die Glocke) und Abschnitt 5 (die Fläche). Am Ende steht dieselbe Wahrscheinlichkeit auf zwei Wegen da: genau, indem man die Säulen addiert, und genähert als Fläche unter der Glocke. Wähle eine Aufgabe und zieh den Regler „Schritt“ langsam von links nach rechts.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Aufgabe:
+          <select id="an-aufgabe" class="eingabe" style="padding:0.4rem">
+            <option value="shop" selected>Online-Shop: zwischen 120 und 140 Käufer</option>
+            <option value="wuerfel">Würfel: höchstens 35 Sechsen</option>
+            <option value="umfrage">Umfrage: mindestens 215 Nennungen</option>
+          </select>
+        </label>
+      </div>
+      <p class="nv-aufgabentext" id="an-aufgabentext"></p>
+      <div class="btn-row">
+        <label>Schritt: <input type="range" id="an-t" min="0" max="900" step="5" value="0" style="vertical-align:middle;width:18rem"> <span id="an-t-anzeige" class="wert"></span></label>
+      </div>
+      <ol class="nv-schritte" id="an-schritte">
+        <li>Aufgabe: die Säulen des Ereignisses</li>
+        <li>μ, σ und Laplace-Bedingung</li>
+        <li>Verschieben um μ</li>
+        <li>Stauchen mit <span class="bruch"><span class="z">1</span><span class="n">σ</span></span></li>
+        <li>Lupe</li>
+        <li>Strecken mit σ: an der Glocke</li>
+        <li>Weg 1: Säulen addieren</li>
+        <li>Weg 2: Fläche mit Φ</li>
+        <li>Vergleich und Antwort</li>
+      </ol>
+      <div class="geo-wrap" id="an-mount"></div>
+      <div class="th-bilanz" id="an-bilanz"></div>
+      <div id="an-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">So geht man vor</span>
+      <ol>
+        <li><strong>Modell:</strong> Was zählt X, und ist X binomialverteilt? Welche Säulen gehören zum gesuchten Ereignis?</li>
+        <li><strong>Kennzahlen:</strong> μ = n · p und σ = √(n · p · (1 − p)); die Laplace-Bedingung σ &gt; 3 prüfen.</li>
+        <li><strong>Ränder:</strong> Die Säulen von a bis b reichen von a − 0,5 bis b + 0,5 (Stetigkeitskorrektur).</li>
+        <li><strong>Standardisieren:</strong> z = (Rand − μ) : σ — so liegen die Ränder im standardisierten Histogramm.</li>
+        <li><strong>Fläche:</strong> Weg 1 addiert die Säulen (genau, mit der Formel von Bernoulli oder der Tabelle von F(n; p; k)), Weg 2 nimmt die Fläche unter der Glocke: Φ(z<sub>b</sub>) − Φ(z<sub>a</sub>).</li>
+      </ol>
+    </div>
+    <div class="beispiel-box" id="an-beispiel">
+      <span class="box-label">Durchgerechnet — der Online-Shop</span>
+      n = 625, p = 0,2: μ = 125, σ = √100 = 10 &gt; 3 ✓.<br>
+      Ränder: 120 − 0,5 = 119,5 und 140 + 0,5 = 140,5.<br>
+      Standardisiert: z<sub>a</sub> = (119,5 − 125) : 10 = −0,55 und z<sub>b</sub> = (140,5 − 125) : 10 = 1,55.<br>
+      Weg 1: B(625; 0,2; 120) + B(625; 0,2; 121) + … + B(625; 0,2; 140) ≈ 0,6443 — genau, aber 21 Summanden.<br>
+      Weg 2: Die Tabelle enthält nur z ≥ 0, also Φ(−0,55) = 1 − Φ(0,55) ≈ 1 − 0,7088 = 0,2912. Damit<br>
+      P(120 ≤ X ≤ 140) ≈ Φ(1,55) − Φ(−0,55) ≈ 0,9394 − 0,2912 = 0,6482 — um 0,0039 neben dem genauen Wert.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — beide Randsäulen gehören dazu</span>
+      „Zwischen 120 und 140“ schließt 120 und 140 ein. Ohne Stetigkeitskorrektur käme Φ(1,5) − Φ(−0,5) ≈ 0,9332 − 0,3085 = 0,6247 heraus: Von den beiden Randsäulen fehlt je die Hälfte, und das Ergebnis ist um 0,02 zu klein.
+    </div>
+    <div class="quiz" id="quiz-anwendung"></div>
+  </section>
+
   <!-- 7. Die Normalverteilung -->
   <section class="card" id="sec-normalverteilung">
     <h2>7. Die Normalverteilung</h2>
@@ -300,7 +387,7 @@
     </div>
     <div class="achtung-box">
       <span class="box-label">Achtung — bei der Normalverteilung keine Stetigkeitskorrektur</span>
-      Die ± 0,5 aus Abschnitt 6 gehören zu den Säulen eines Histogramms. Eine normalverteilte Größe hat keine Säulen: P(X = 180) ist 0, und P(X ≤ 180) = P(X &lt; 180). Gerechnet wird mit <span class="bruch"><span class="z">180 − μ</span><span class="n">σ</span></span>, nicht mit <span class="bruch"><span class="z">180,5 − μ</span><span class="n">σ</span></span>.
+      Die ± 0,5 aus Abschnitt 5 gehören zu den Säulen eines Histogramms. Eine normalverteilte Größe hat keine Säulen: P(X = 180) ist 0, und P(X ≤ 180) = P(X &lt; 180). Gerechnet wird mit <span class="bruch"><span class="z">180 − μ</span><span class="n">σ</span></span>, nicht mit <span class="bruch"><span class="z">180,5 − μ</span><span class="n">σ</span></span>.
     </div>
     <div class="quiz" id="quiz-normalverteilung"></div>
   </section>
@@ -379,8 +466,8 @@
       <li data-abschnitt="sec-standardisieren">Ich kann die drei Schritte des Standardisierens erklären und z = (k − μ) : σ sowie die Säulenhöhe σ · B(n; p; k) angeben.</li>
       <li data-abschnitt="sec-glockenkurve">Ich kann φ(z) berechnen und Eigenschaften der Glockenkurve nennen.</li>
       <li data-abschnitt="sec-laplace">Ich kann begründen, warum die Näherung σ &gt; 3 braucht, und die Laplace-Bedingung prüfen.</li>
-      <li data-abschnitt="sec-lokal">Ich kann B(n; p; k) mit der lokalen Näherungsformel näherungsweise berechnen.</li>
-      <li data-abschnitt="sec-global">Ich kann „höchstens“, „mindestens“ und „zwischen“ mit Φ und der Stetigkeitskorrektur näherungsweise berechnen.</li>
+      <li data-abschnitt="sec-global">Ich kann B(n; p; k) mit der lokalen Näherungsformel und „höchstens“, „mindestens“ und „zwischen“ mit Φ und der Stetigkeitskorrektur näherungsweise berechnen.</li>
+      <li data-abschnitt="sec-anwendung">Ich kann eine Anwendungsaufgabe Schritt für Schritt lösen und die Wahrscheinlichkeit auf zwei Wegen bestimmen: als Summe der Säulen und als Fläche unter der Glocke.</li>
       <li data-abschnitt="sec-normalverteilung">Ich kann Wahrscheinlichkeiten einer normalverteilten Größe berechnen und die σ-Regeln anwenden.</li>
       <li data-abschnitt="sec-umkehr">Ich kann zu einer vorgegebenen Wahrscheinlichkeit eine Grenze, μ oder σ bestimmen.</li>
     </ul>
@@ -398,6 +485,6 @@
 
 <script src="../../../../assets/lehrkraft.js"></script>
 <script src="../../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="lernpfad.js?v=2"></script>
+<script type="module" src="lernpfad.js?v=3"></script>
 </body>
 </html>
