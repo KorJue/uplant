@@ -699,10 +699,10 @@ function initExercises() {
     formatFn: (v) => String(v),
   };
   mountTreeFromVftExercise(mount, {
-    title: "Aufgabe 5 — Genau wie bei Leon: nur richtig",
+    title: "Aufgabe 5 — Genau wie bei Michael: nur richtig",
     prompt:
       "In einem Sportverein wurde erfasst, wer Fußball spielt und wer sich verletzt hat (absolute Häufigkeiten von 500 Personen). Genau wie bei " +
-      "Leons Fehler oben gilt: Die zweite Stufe des Baumdiagramms braucht die <strong>bedingten</strong> Wahrscheinlichkeiten (Zellenwert ÷ " +
+      "Michaels Fehler oben gilt: Die zweite Stufe des Baumdiagramms braucht die <strong>bedingten</strong> Wahrscheinlichkeiten (Zellenwert ÷ " +
       "Zeilensumme) — nicht die Zellenwerte direkt. Rekonstruiere das vollständige, richtige Baumdiagramm.",
     vft: fussballVft,
     stage1: [
@@ -842,7 +842,7 @@ const QUIZZE = {
     explain: "P_A(B) = P(A ∩ B) : P(A) mit P(A) > 0 — die nach dem zweiten Ast aufgelöste Pfadmultiplikationsregel. P(A ∩ B) : P(B) ist ebenfalls eine bedingte Wahrscheinlichkeit, aber P_B(A): anderer Nenner, andere Bedingung.",
   },
   "quiz-stolperstelle": {
-    q: "Was hat Leon falsch gemacht?",
+    q: "Was hat Michael falsch gemacht?",
     options: [
       "Er hat absolute Häufigkeiten statt Prozent verwendet.",
       "Die erste Stufe des Baumdiagramms ist falsch.",
@@ -850,7 +850,7 @@ const QUIZZE = {
       "Man darf aus einer Vierfeldertafel gar kein Baumdiagramm erstellen.",
     ],
     correct: 2,
-    explain: "An die zweite Stufe gehört die bedingte Wahrscheinlichkeit: Zellenwert durch Zeilensumme, 40 : 50 = 80 % statt 40 %. Die Probe verrät den Fehler sofort: An jedem Knoten müssen die Äste zusammen 1 ergeben — bei Leon ergeben sie 50 %.",
+    explain: "An die zweite Stufe gehört die bedingte Wahrscheinlichkeit: Zellenwert durch Zeilensumme, 40 : 50 = 80 % statt 40 %. Die Probe verrät den Fehler sofort: An jedem Knoten müssen die Äste zusammen 1 ergeben — bei Michael ergeben sie 50 %.",
   },
 };
 

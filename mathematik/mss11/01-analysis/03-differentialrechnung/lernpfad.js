@@ -987,7 +987,7 @@ function renderStolperstelle() {
   zeige("sp-mount", K.svg);
   if (x0 === 0) {
     setzeHtml("sp-bilanz", `t(x) = −1,5x. f(x) − t(x) = 0,5x³: <span class="wg">dreifache Nullstelle 0</span> — die Tangente durchsetzt den Graphen in P selbst.`);
-    setzeText("sp-text", "Hier ist P der einzige gemeinsame Punkt — und trotzdem „berührt“ die Tangente nicht im Sinne von Ben: Sie geht durch den Graphen hindurch. Links liegt der Graph über ihr, rechts darunter. Einen solchen Punkt nennt man Wendepunkt (Thema 3.1).");
+    setzeText("sp-text", "Hier ist P der einzige gemeinsame Punkt — und trotzdem „berührt“ die Tangente nicht im Sinne von Michael: Sie geht durch den Graphen hindurch. Links liegt der Graph über ihr, rechts darunter. Einen solchen Punkt nennt man Wendepunkt (Thema 3.1).");
     return;
   }
   setzeHtml("sp-bilanz",
@@ -995,7 +995,7 @@ function renderStolperstelle() {
     // damit „=“ stimmt.
     `t(x) = ${geradeText(m, b, "x", 6)}. f(x) − t(x) = 0,5 · (x ${plusMinus(-x0)})² · (x ${plusMinus(2 * x0)})<br>` +
     `Nullstellen: x₀ = ${num(x0)} <span class="wa">doppelt — Berührpunkt</span>; −2x₀ = ${num(-2 * x0)} <span class="wg">einfach — Schnittpunkt (${num(-2 * x0)} | ${num(f(-2 * x0))})</span>.`);
-  setzeText("sp-text", `Die Tangente schmiegt sich bei P an den Graphen an und schneidet ihn bei x = ${num(-2 * x0)} ein zweites Mal. Lea hat recht: „Nur ein gemeinsamer Punkt“ gilt beim Kreis, nicht bei Funktionsgraphen.`);
+  setzeText("sp-text", `Die Tangente schmiegt sich bei P an den Graphen an und schneidet ihn bei x = ${num(-2 * x0)} ein zweites Mal. Caroline hat recht: „Nur ein gemeinsamer Punkt“ gilt beim Kreis, nicht bei Funktionsgraphen.`);
 }
 
 // ================= Kontrollfragen =================

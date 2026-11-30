@@ -68,14 +68,14 @@ def fig_tafel():
     return tafel(["Raucher", "Nichtraucher"], ["Husten", "kein Husten"], RB, fmt=lambda v: str(v), hervor={(0, 0)})
 
 
-# ---------- Figur 6/7: Leons Stolperstelle — Baum aus der Tafel, falsch und richtig ----------
+# ---------- Figur 6/7: Michaels Stolperstelle — Baum aus der Tafel, falsch und richtig ----------
 
 def leon(falsch):
     N = sum(map(sum, RB))
     zeilen = [sum(r) for r in RB]
     s1 = [("R", Q(zeilen[0], N), f"{zeilen[0]}/{N}"), ("R̄", Q(zeilen[1], N), f"{zeilen[1]}/{N}")]
     if falsch:
-        # Leon schreibt die Zellen (Anteile an allen) direkt an die Äste.
+        # Michael schreibt die Zellen (Anteile an allen) direkt an die Äste.
         s2 = {n: [("H", Q(RB[i][0], N), f"{RB[i][0]}/{N}"), ("H̄", Q(RB[i][1], N), f"{RB[i][1]}/{N}")] for i, (n, _, _) in enumerate(s1)}
     else:
         s2 = {n: [("H", Q(RB[i][0], zeilen[i]), f"{RB[i][0]}/{zeilen[i]}"), ("H̄", Q(RB[i][1], zeilen[i]), f"{RB[i][1]}/{zeilen[i]}")] for i, (n, _, _) in enumerate(s1)}

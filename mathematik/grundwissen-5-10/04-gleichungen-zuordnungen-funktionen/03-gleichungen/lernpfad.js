@@ -683,22 +683,22 @@ const AU_AUFGABEN = {
     saetze: [
       { m: 3, j: 8, k: 12 }, { m: 4, j: 6, k: 15 }, { m: 2, j: 21, k: 27 }, { m: 5, j: 4, k: 16 },
     ],
-    text: (p) => `Jonas ist heute ${num(p.k)} Jahre alt. In wie vielen Jahren ist sein Vater, der heute ${num(p.m * p.k - p.j * (p.m - 1))} ` +
-      `Jahre alt ist, genau ${num(p.m)}-mal so alt wie Jonas dann?`,
+    text: (p) => `Johannes ist heute ${num(p.k)} Jahre alt. In wie vielen Jahren ist sein Vater, der heute ${num(p.m * p.k - p.j * (p.m - 1))} ` +
+      `Jahre alt ist, genau ${num(p.m)}-mal so alt wie Johannes dann?`,
     zeilen: (p) => [
       ["die gesuchte Anzahl der Jahre", "x"],
-      [`Jonas ist dann ${num(p.k)} + x Jahre alt`, `${num(p.k)} + x`],
+      [`Johannes ist dann ${num(p.k)} + x Jahre alt`, `${num(p.k)} + x`],
       [`der Vater ist dann ${num(p.m * p.k - p.j * (p.m - 1))} + x Jahre alt`, `${num(p.m * p.k - p.j * (p.m - 1))} + x`],
-      [`„${num(p.m)}-mal so alt“ heißt: Vater = ${num(p.m)} · Jonas`, `${num(p.m * p.k - p.j * (p.m - 1))} + x = ${num(p.m)} · (${num(p.k)} + x)`],
+      [`„${num(p.m)}-mal so alt“ heißt: Vater = ${num(p.m)} · Johannes`, `${num(p.m * p.k - p.j * (p.m - 1))} + x = ${num(p.m)} · (${num(p.k)} + x)`],
     ],
     // Vater + x = m · (k + x)  ⟺  1·x + V = m·x + m·k
     g: (p) => gleichung(1, p.m * p.k - p.j * (p.m - 1), p.m, p.m * p.k),
     antwort: (p, x) => x >= 0
-      ? `In <strong>${num(x)} Jahren</strong> ist der Vater ${num(p.m)}-mal so alt wie Jonas.`
+      ? `In <strong>${num(x)} Jahren</strong> ist der Vater ${num(p.m)}-mal so alt wie Johannes.`
       : `Das war bereits vor <strong>${num(-x)} Jahren</strong> der Fall — die Lösung ist negativ.`,
     probe: (p, x) => {
       const V = p.m * p.k - p.j * (p.m - 1);
-      return `Vater: ${num(V)} + ${num(x)} = ${num(V + x)}, Jonas: ${num(p.k)} + ${num(x)} = ${num(p.k + x)}, ` +
+      return `Vater: ${num(V)} + ${num(x)} = ${num(V + x)}, Johannes: ${num(p.k)} + ${num(x)} = ${num(p.k + x)}, ` +
         `und ${faktor(`${num(p.m)} · ${num(p.k + x)}`)} = ${num(p.m * (p.k + x))} ✓`;
     },
   },

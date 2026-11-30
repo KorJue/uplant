@@ -18,7 +18,7 @@
 // Vergleich mit der Musterantwort öffnet sich erst danach), der Lösungssatz direkt unter der
 // Buchstabenleiste.
 
-import { FAELLE, LOESUNGSWORT, LOESUNGSSATZ } from "./faelle.js?v=2";
+import { FAELLE, LOESUNGSWORT, LOESUNGSSATZ } from "./faelle.js?v=3";
 import { num, leseZahlen } from "./hilfen.js?v=1";
 
 const SPEICHER = "uplant-mss11-faktencheck";

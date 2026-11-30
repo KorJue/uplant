@@ -4,7 +4,7 @@
 //               eine Zelle unter Unabhängigkeit.
 //   mittel    — Test an einer Tafel mit absoluten Zahlen, die fehlende Zelle für Unabhängigkeit,
 //               „mindestens eines“, Urne mit und ohne Zurücklegen im Vergleich.
-//   schwierig — P(B) zurückrechnen, Eriks Frage richtig beantworten, Test an einem Text, drei
+//   schwierig — P(B) zurückrechnen, Thomas’ Frage richtig beantworten, Test an einem Text, drei
 //               unabhängige Ereignisse.
 //   komplex   — Reihen- und Parallelschaltung, eine unabhängige Tafel vollständig aufbauen, die
 //               Differenz P(A ∩ B) − P(A) · P(B) als Maß für die Abhängigkeit.
@@ -333,7 +333,7 @@ function generateS1() {
   };
 }
 
-// ---------- S2: Eriks Frage richtig beantwortet ----------
+// ---------- S2: Thomas’ Frage richtig beantwortet ----------
 const S2_KANDIDATEN = spaeter(() => {
   const out = [];
   for (let w = 40; w <= 60; w++) for (let l = 30; l <= 50; l++) for (let wl = 20; wl <= Math.min(w, l) - 5; wl += 2) {
@@ -352,14 +352,14 @@ function generateS2() {
     tolerance: TOL,
     placeholder: "P(m ∩ k)",
     hinweis: (roh, v) => {
-      if (nahe(v, (1 - w) * (1 - l), TOL)) return "Das ist Eriks Fehler: Die Multiplikationsregel gilt nur bei Unabhängigkeit — und Geschlecht und Haarlänge sind hier nicht unabhängig. Rechne mit der Vierfeldertafel.";
+      if (nahe(v, (1 - w) * (1 - l), TOL)) return "Das ist Thomas’ Fehler: Die Multiplikationsregel gilt nur bei Unabhängigkeit — und Geschlecht und Haarlänge sind hier nicht unabhängig. Rechne mit der Vierfeldertafel.";
       if (nahe(v, 1 - w - l, TOL)) return "Der Anteil „weiblich mit langen Haaren“ wurde doppelt abgezogen.";
       if (nahe(v, 1 - wl, TOL)) return "Das ist der Anteil aller, die nicht weiblich-langhaarig sind.";
       return "Vierfeldertafel: Zeilen weiblich/männlich, Spalten lang/kurz.";
     },
     tipps: ["P(w ∩ k) = P(w) − P(w ∩ l)", "P(m ∩ k) = P(k) − P(w ∩ k)"],
     musterloesungHtml: `P(w ∩ k) = ${num(w, 2)} − ${num(wl, 2)} = ${num(w - wl, 2)}; P(k) = ${num(1 - l, 2)}<br>P(m ∩ k) = ${num(1 - l, 2)} − ${num(w - wl, 2)} = <strong>${num(soll, 2)}</strong><br>` +
-      `Erik hätte ${num(1 - w, 2)} · ${num(1 - l, 2)} = ${num((1 - w) * (1 - l))} gerechnet — das stimmt nur, wenn P(w ∩ l) = P(w) · P(l) = ${num(w * l)} wäre; tatsächlich ist es ${num(wl, 2)}.`,
+      `Thomas hätte ${num(1 - w, 2)} · ${num(1 - l, 2)} = ${num((1 - w) * (1 - l))} gerechnet — das stimmt nur, wenn P(w ∩ l) = P(w) · P(l) = ${num(w * l)} wäre; tatsächlich ist es ${num(wl, 2)}.`,
   };
 }
 
@@ -544,7 +544,7 @@ export const AUFGABEN = [
   { schwierigkeit: "mittel", titel: "Mindestens einer", abschnitt: "sec-multiplikationsregel", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Mit und ohne Zurücklegen", abschnitt: "sec-urne-unabhaengig", generate: generateM4 },
   { schwierigkeit: "schwierig", titel: "P(B) zurückrechnen", abschnitt: "sec-multiplikationsregel", generate: generateS1 },
-  { schwierigkeit: "schwierig", titel: "Eriks Frage richtig beantwortet", abschnitt: "sec-stolperstelle", generate: generateS2 },
+  { schwierigkeit: "schwierig", titel: "Thomas’ Frage richtig beantwortet", abschnitt: "sec-stolperstelle", generate: generateS2 },
   { schwierigkeit: "schwierig", titel: "Schal und Erkältung", abschnitt: "sec-korrelation-kausalitaet", generate: generateS3 },
   { schwierigkeit: "schwierig", titel: "Drei unabhängige Ereignisse", abschnitt: "sec-multiplikationsregel", generate: generateS4 },
   { schwierigkeit: "komplex", titel: "Reihenschaltung", abschnitt: "sec-multiplikationsregel", generate: generateK1 },

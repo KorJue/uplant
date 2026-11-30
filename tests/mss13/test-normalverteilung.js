@@ -789,8 +789,14 @@ async function geruest(page) {
   pruefe(JSON.stringify(nummern) === "[1,2,3,4,5,6,7,8]", `Gerüst: die Abschnitte sind ${nummern.join(", ")} nummeriert`);
   const haupt = await page.evaluate(() => document.querySelector("main").innerText);
   for (const s of ["B(n; p; k)", "F(n; p; k)", "Bn;p(k)", "Fundamente", "Laplace-Bedingung", "Stetigkeitskorrektur", "de Moivre"]) pruefe(haupt.includes(s), `Gerüst: „${s}“ fehlt`);
-  // Vorgabe des Projektinhabers: Die Seite nennt Bigalke/Köhler nicht im Text.
-  pruefe(!/Bigalke|Köhler/.test(haupt), "Gerüst: die Seite nennt Bigalke/Köhler im Text");
+  // Vorgabe des Projektinhabers: Die Seite nennt Bigalke/Köhler nicht im Text. Ausgenommen ist der Kasten mit den
+  // Schreibweisen (notation-box): Dort darf das Buch neben „Fundamente“ stehen (siehe CLAUDE.md, Pflichtenheft).
+  const fliesstext = await page.evaluate(() => {
+    const m = document.querySelector("main").cloneNode(true);
+    m.querySelectorAll(".notation-box").forEach((k) => k.remove());
+    return m.textContent;
+  });
+  pruefe(!/Bigalke|Köhler/.test(fliesstext), "Gerüst: die Seite nennt Bigalke/Köhler im Text außerhalb des Kastens mit den Schreibweisen");
   // Das Beispiel in Abschnitt 2 und 5 rechnet richtig: B(100; 0,5; 55), σ · B, φ(1) : 5.
   const b2 = await page.evaluate(() => document.querySelector("#sec-standardisieren .beispiel-box").innerText);
   const B55 = Bb(100, 0.5, 55);

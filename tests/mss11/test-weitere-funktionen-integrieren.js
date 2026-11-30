@@ -595,8 +595,8 @@ async function stolperstelle(page) {
     tangenteStimmt(D1, "tangente-falsch", abl(mia, x0), x0, mia(x0), wo);
     pfadAuf(D2, "graph", f, wo);
     pruefe(nahe(await spanWert(page, "#st-bilanz .wa"), f(x0), 1e-4), `${wo}: Steigung der Stammfunktion in der Bilanz falsch`);
-    pruefe(nahe(await spanWert(page, "#st-bilanz .wg"), abl(mia, x0), 1e-4), `${wo}: Steigung von Mias Kurve in der Bilanz falsch`);
-    // Mias Kurve ist keine Stammfunktion: Ihre Steigung weicht überall außer bei 0 von f ab.
+    pruefe(nahe(await spanWert(page, "#st-bilanz .wg"), abl(mia, x0), 1e-4), `${wo}: Steigung von Petras Kurve in der Bilanz falsch`);
+    // Petras Kurve ist keine Stammfunktion: Ihre Steigung weicht überall außer bei 0 von f ab.
     if (Math.abs(x0) > 0.1) pruefe(Math.abs(abl(mia, x0) - f(x0)) > 1e-3, `${wo}: Der Unterschied ist nicht zu sehen`);
   }
 }

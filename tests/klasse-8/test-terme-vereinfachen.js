@@ -331,7 +331,7 @@ async function quizze(page) {
     "quiz-gleichartig": (o) => { const [a, b] = o.split(" und "); return variablenTeil(a) === variablenTeil(b); },
     "quiz-produkte": (o) => P.gleichwertig(o, "2x * 3x", ["x"]),
     "quiz-klammern": (o) => P.gleichwertig(o, "7a − (2a − 4)", ["a"]),
-    // Lenas Fehler: Sie hat 3x + 2 zuerst gerechnet. Richtig ist die Antwort, die Punkt vor Strich
+    // Simones Fehler: Sie hat 3x + 2 zuerst gerechnet. Richtig ist die Antwort, die Punkt vor Strich
     // nennt und auf 5x kommt.
     "quiz-schritte": (o) => /Punkt vor Strich/.test(o) && /5x/.test(o) && P.gleichwertig("3x + 2 * x", "5x", ["x"]),
   };
@@ -568,22 +568,22 @@ async function aufgaben(page) {
   await pruefeAufgabe(page, bericht, {
     nr: 8, name: "B8 Fehler finden", runden: RUNDEN, mindestensVerschieden: SCHRANKE[7],
     deute: (frage) => {
-      const m = frage.match(/Tim vereinfacht (.+?) so: \(1\) = (.+?) \(2\) = (.+?) \(3\) = (.+?) \(4\) = (.+?) In welchem/);
+      const m = frage.match(/Thomas vereinfacht (.+?) so: \(1\) = (.+?) \(2\) = (.+?) \(3\) = (.+?) \(4\) = (.+?) In welchem/);
       if (!m) return null;
       ohneDistributiv(frage, "B8");
       const start = m[1], st = [m[2], m[3], m[4], m[5]];
       const kette = [start, ...st];
       const k = st.findIndex((s, i) => !P.gleichwertig(s, kette[i], ["x"])) + 1;
-      pruefe(k >= 1, `B8: Tims Rechnung hat keinen Fehler — „${frage}“`);
-      // Nach dem Fehler rechnet Tim richtig weiter.
+      pruefe(k >= 1, `B8: Thomas’ Rechnung hat keinen Fehler — „${frage}“`);
+      // Nach dem Fehler rechnet Thomas richtig weiter.
       for (let i = k; i < 4; i++) pruefe(P.gleichwertig(st[i], st[i - 1], ["x"]), `B8: nach dem Fehler in Schritt ${k} ist auch Schritt ${i + 1} falsch — „${frage}”`);
-      pruefe(P.istVereinfacht(st[3]), `B8: Tims Schluss ist nicht vereinfacht — „${frage}“`);
+      pruefe(P.istVereinfacht(st[3]), `B8: Thomas’ Schluss ist nicht vereinfacht — „${frage}“`);
       const { c1, c0 } = linear(start);
       const falschFelder = [];
       if (k < 4) falschFelder.push([0, k + 1, "weitergerechnet"]);
       if (k > 1) falschFelder.push([0, k - 1, "ist richtig"]);
-      falschFelder.push([1, st[3], "Tims Ergebnis"]);
-      return { felder: [k, bau([[c1, "x"], [c0, ""]])], falschFelder, pruefe: (f2, r) => pruefe(r.includes(`Tims Fehler steckt in Schritt ${k}`), `B8: die Musterlösung nennt nicht Schritt ${k} — „${f2}“`) };
+      falschFelder.push([1, st[3], "Thomas’ Ergebnis"]);
+      return { felder: [k, bau([[c1, "x"], [c0, ""]])], falschFelder, pruefe: (f2, r) => pruefe(r.includes(`Thomas’ Fehler steckt in Schritt ${k}`), `B8: die Musterlösung nennt nicht Schritt ${k} — „${f2}“`) };
     },
   });
 

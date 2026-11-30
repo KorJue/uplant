@@ -6,7 +6,7 @@
 //     Spalte, die richtigen Wahrscheinlichkeiten und das richtige Urteil;
 //   * das Flächenmodell: Flächen aus dem SVG gemessen, die Schnitte liegen genau dann gleich hoch,
 //     wenn P_A(B) = P_Ā(B), und die Bilanz nennt d = P(A ∩ B) − P(A) · P(B);
-//   * Eriks Stolperstelle: die genannten Grenzen 8 % und 47 % stimmen;
+//   * Thomas’ Stolperstelle: die genannten Grenzen 8 % und 47 % stimmen;
 //   * die Aufgaben von beiden Seiten.
 
 "use strict";
@@ -109,7 +109,7 @@ async function stolperstelle(page) {
   // Männer 47 %, kurze Haare 61 %: mindestens 47 + 61 − 100 = 8 %, höchstens min(47, 61) = 47 %,
   // bei Unabhängigkeit 0,47 · 0,61 = 0,2867.
   pruefe(/zwischen 8 % und 47 %/.test(t), `Stolperstelle: die Grenzen für Männer mit kurzen Haaren fehlen oder sind falsch`);
-  pruefe(/0,47 · 0,61 ≈ 0,29/.test(t) && nahe(0.47 * 0.61, 0.29, 0.005), "Stolperstelle: Eriks Rechnung ist falsch wiedergegeben");
+  pruefe(/0,47 · 0,61 ≈ 0,29/.test(t) && nahe(0.47 * 0.61, 0.29, 0.005), "Stolperstelle: Thomas’ Rechnung ist falsch wiedergegeben");
   const aus = await text(page, "#sec-stolperstelle .wissen-box");
   pruefe(/1\/4 ≠ 1\/8/.test(aus), `Stolperstelle: der Ausblick auf paarweise Unabhängigkeit fehlt — „${aus}“`);
 }
@@ -205,11 +205,11 @@ async function aufgaben(page) {
     const [a, ab] = m.slice(1).map(zahl);
     return { richtig: ab / a, toleranz: T, falsch: [[ab * a, "nicht multipliziert"], [a - ab, "P(A ∩ B̄)"], [ab, "selbst"]] };
   });
-  await A(10, "A10 Eriks Frage", (f) => {
+  await A(10, "A10 Thomas’ Frage", (f) => {
     const m = f.match(/waren ([\d,]+) % der Befragten weiblich, ([\d,]+) % hatten lange Haare, und ([\d,]+) % waren weiblich/);
     if (!m) return null;
     const [w, l, wl] = m.slice(1).map((z) => zahl(z) / 100);
-    return { richtig: 1 - w - l + wl, toleranz: T, falsch: [[(1 - w) * (1 - l), "Eriks Fehler"], [1 - w - l, "doppelt abgezogen"], [1 - wl, "nicht weiblich-langhaarig"]] };
+    return { richtig: 1 - w - l + wl, toleranz: T, falsch: [[(1 - w) * (1 - l), "Thomas’ Fehler"], [1 - w - l, "doppelt abgezogen"], [1 - wl, "nicht weiblich-langhaarig"]] };
   });
   await A(11, "A11 Schal und Erkältung", (f) => {
     const m = f.match(/100 Personen: (\d+) tragen einen Schal \(S\), (\d+) sind erkältet \(E\), (\d+) tragen/);

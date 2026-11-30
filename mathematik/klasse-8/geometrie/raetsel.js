@@ -7,7 +7,7 @@ import * as GS from "./geo-svg.js?v=24";
 import { norm, sub } from "./geo-core.js?v=24";
 import { setupCanvasZoom } from "./canvas-zoom.js?v=24";
 import { setupFreeConstruction } from "./free-ui.js?v=24";
-import { FAELLE, LOESUNGSWORT, randomCaseTriangle, W, H } from "./raetsel-tasks.js?v=25";
+import { FAELLE, LOESUNGSWORT, randomCaseTriangle, W, H } from "./raetsel-tasks.js?v=26";
 
 const STORAGE_KEY = "uplant-geo-raetsel";
 const AMPEL = [
@@ -277,7 +277,7 @@ function renderPass() {
 
     <div class="raetsel-block raetsel-auftrag">
       <strong>🔑 Das Lösungswort</strong>
-      <p>Sortiere deine Buchstaben nach ihrer Position und trage das Wort ein. Es nennt den Ort, an dem Anton Winkels goldener Zirkel liegt.</p>
+      <p>Sortiere deine Buchstaben nach ihrer Position und trage das Wort ein. Es nennt den Ort, an dem Thomas Winkels goldener Zirkel liegt.</p>
       <p class="raetsel-wort-eingabe">
         <input type="text" id="wort-eingabe" maxlength="12" placeholder="Lösungswort" autocomplete="off" spellcheck="false">
         <button type="button" class="geo-btn geo-btn-primary" id="btn-wort">Prüfen</button>
@@ -326,7 +326,7 @@ function pruefeWort() {
   }
   box.textContent =
     eingabe === LOESUNGSWORT
-      ? `🎉 Richtig! Anton Winkels goldener Zirkel liegt unter der alten ${LOESUNGSWORT[0]}${LOESUNGSWORT.slice(1).toLowerCase()} am Dorfplatz.`
+      ? `🎉 Richtig! Thomas Winkels goldener Zirkel liegt unter der alten ${LOESUNGSWORT[0]}${LOESUNGSWORT.slice(1).toLowerCase()} am Dorfplatz.`
       : "Noch nicht. Schau im Pass nach, welche Buchstaben du schon hast — und an welcher Stelle sie stehen.";
 }
 

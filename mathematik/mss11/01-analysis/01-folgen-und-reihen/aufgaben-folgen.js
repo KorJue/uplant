@@ -518,14 +518,14 @@ function generateK1() {
   const A = d / 2, B = a1 - d / 2;
   const x = (-B + Math.sqrt(B * B + 4 * A * S)) / (2 * A);
   return {
-    promptHtml: `Mia läuft am ersten Trainingstag ${num(a1)} km und an jedem weiteren Tag ${num(d)} km mehr als am Vortag.<br>` +
+    promptHtml: `Petra läuft am ersten Trainingstag ${num(a1)} km und an jedem weiteren Tag ${num(d)} km mehr als am Vortag.<br>` +
       `<strong>Nach wie vielen Tagen ist sie insgesamt mindestens ${S} km gelaufen?</strong>` + GANZ,
     correct: n,
     tolerance: 0.5,
     placeholder: "Tage",
     hinweis: (roh, v) => {
       if (nahe(v, n - 1, 0.5)) return `Nach ${n - 1} Tagen sind es erst ${num(s(n - 1))} km — noch weniger als ${S}.`;
-      if (nahe(v, Math.ceil(S / a1), 0.5)) return "Mia läuft nicht jeden Tag gleich weit — jeden Tag kommen " + num(d) + " km dazu.";
+      if (nahe(v, Math.ceil(S / a1), 0.5)) return "Petra läuft nicht jeden Tag gleich weit — jeden Tag kommen " + num(d) + " km dazu.";
       return "Gesucht ist das kleinste n mit sₙ ≥ " + S + ".";
     },
     tipps: ["sₙ = n · a₁ + n(n − 1)/2 · d", "Quadratische Ungleichung lösen und aufrunden."],

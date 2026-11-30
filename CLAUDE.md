@@ -49,6 +49,13 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   `notation-box`, z. B. B(n; p; k) neben B<sub>n;p</sub>(k)). Die Seite **nennt Bigalke/Köhler
   nicht** im Text — kein „Bigalke/Köhler legen … hin“, auch nicht in der Formelsammlung (Vorgabe
   des Projektinhabers; in den Hinweisen für Lehrkräfte steht das Buch unter „Literatur“).
+  **Ausgenommen ist der Kasten mit den Schreibweisen** (`notation-box`): Dort darf das Buch neben
+  „Fundamente“ und „auch üblich“ stehen (Entscheidung des Projektinhabers). Die Themen 1–5 der
+  Wahrscheinlichkeitsrechnung tun das mit dem Spaltenkopf „Bigalke/Köhler“, und ihre Prüfungen
+  verlangen den Namen dort — diese Kästen sind kein Verstoß und werden nicht „aufgeräumt“. Überall
+  sonst — Fließtext, Hinweise, Musterlösungen, Formelsammlung samt Überschrift — steht der Name nicht;
+  `tests/mss13/test-buchname.js` liest dafür jede MSS-13-Seite ohne den Kasten, jedes Skript ohne
+  Kommentare und jede MSS-13-Formelsammlung als Quelle und als PDF.
 * **Regeln werden begründet, nicht gesetzt.** Eine Bedingung wie die Laplace-Bedingung σ > 3 bekommt
   ihren eigenen beweglichen Abschnitt, der zeigt, *warum* sie gilt (Normalverteilung, Abschnitt 4:
   μ ± 3σ muss zwischen 0 und n passen, umgeformt σ ≥ 3 · p und σ ≥ 3 · (1 − p)) — und die Prüfung
@@ -260,6 +267,25 @@ gilt der oberste Grundsatz: Schreibt ein Bruchstück „Achtung-Kasten in Abschn
 Stolperstelle“ oder „die Selbsteinschätzung“, prüft `test-lehrkraft.js`, dass die Seite genau das
 hat. Wer eine Seite umbaut oder Abschnitte umnummeriert, zieht die Hinweise mit.
 
+**Arbeitsblatt zur Lernkontrolle** (bisher die fünf Termseiten der Klasse 8, Vorgabe des
+Projektinhabers): Unter „Diagnose und Rückmeldung“ bieten die Hinweise ein Arbeitsblatt
+(`<seite>-arbeitsblatt.pdf`) und ein Lösungsblatt (`<seite>-arbeitsblatt-loesung.pdf`) zum
+Herunterladen an. Das Arbeitsblatt prüft, ob die Inhalte und Methoden der Seite bearbeitet und verstanden
+wurden:
+* **Format:** DIN A4 hoch, genau eine Seite. Die Kopfzeile ist schmal und klein und nennt nur Thema und
+  Titel der Seite und einen Platz für das Datum.
+* **Platz:** Er ist ganz genutzt. Jede Aufgabe endet in einem Kästchenfeld, das den Rest der Seite nach
+  Gewicht aufnimmt.
+* **Aufgaben:** Aufgabe k gehört zu Abschnitt k und benutzt dessen Darstellung (Muster, Rechenbaum,
+  Kacheln, Rechteck, Flächenmodell …). Dazu kommt „Finde den Fehler“ mit den typischen Fehlern aus den
+  Achtung-Kästen.
+* **Lösungsblatt:** Es nennt zu jeder Aufgabe den typischen Fehler und den Abschnitt (und Achtung-Kasten),
+  der zu wiederholen ist.
+
+Gebaut wird wie eine Formelsammlung, gerechnet und selbst geprüft (`tools/arbeitsblatt/README.md`);
+`tests/klasse-8/test-terme-arbeitsblaetter.js` rechnet unabhängig nach, liest die Figuren zurück, misst
+das Layout und verlangt, dass die PDFs auf dem Stand des Skripts sind.
+
 ### Selbsteinschätzung
 
 Als **letzter Abschnitt, nach den Übungsaufgaben,** steht auf jedem Lernpfad (Grundwissen,
@@ -425,7 +451,9 @@ alle fünf Seiten — danach gehören alle fünf Prüfungen in den Lauf. Die Pr�
 krummen Stellen, dazu `istVereinfacht()` und `istProdukt()`). Die Seiten bauen der Reihe nach
 aufeinander auf; jede Prüfung wacht darüber, dass ihre Seite nicht vorgreift (vor Thema 3 kein
 Faktor vor einer Klammer, vor Thema 4 kein Produkt zweier Summen, vor Thema 5 keine binomische
-Formel). Gemeinsam ist auch die Formelsammlung (`formelsammlung.pdf`, Präfix `tm`).
+Formel). Gemeinsam ist auch die Formelsammlung (`formelsammlung.pdf`, Präfix `tm`); je Seite gibt es ein
+Arbeitsblatt zur Lernkontrolle mit Lösungsblatt (`tools/arbeitsblatt/tm-arbeitsblaetter.py`, siehe „Hinweise
+für Lehrkräfte“) — eine Änderung an einer Termseite zieht das Blatt mit.
 
 Ebenso teilen die fünf **Körperseiten** der Klasse 8 (`mathematik/klasse-8/koerper/`: Prismen in
 Netz und Schrägbild, Oberfläche und Volumen von Prismen, Oberfläche und Volumen von Zylindern)
@@ -735,6 +763,14 @@ zwar die Ecken zählte, aber den gezeichneten Flächeninhalt nie gemessen hat.
 Alle Inhalte auf Deutsch, auch Code-Kommentare, Commit-Nachrichten und
 Prüfmeldungen. Typografisch sauber: echtes Minuszeichen `−`, Malpunkt `·`,
 Anführungszeichen „…", Dezimalkomma, Tausenderpunkt.
+
+**Personennamen** (Vorgabe des Projektinhabers): Ausgedachte Personen — in Aufgaben, Beispielen,
+Kontrollfragen, Streitgesprächen, Hinweisen für Lehrkräfte, Formelsammlungen und Arbeitsblättern — heißen
+nur **Michael, Thomas, Johannes** oder **Simone, Caroline, Petra**. Beim Ersetzen bleibt das Geschlecht
+(sie/er, ihr/sein), und zwei Personen auf derselben Seite heißen verschieden. Genitiv: Thomas’, Johannes’,
+Michaels. Echte Personen (Carl Friedrich Gauß) und Literaturangaben bleiben, wie sie sind.
+`tests/test-namen.js` sucht in Seiten, Skripten, Quellen und PDFs nach gängigen anderen Vornamen; taucht
+ein neuer auf, gehört er in die Liste `VERBOTEN`.
 
 `tests/lib/notation.js` lehnt Schreibweisen ab, die beim Aufbereiten von Zahlen
 entstehen: `−−`, `+ −`, `NaN`, `undefined`, `Infinity`, `= =`, `· ·`, `[object`,

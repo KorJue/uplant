@@ -6,7 +6,7 @@
 "use strict";
 
 import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-grundbegriffe.js?v=1";
+import { AUFGABEN, parseZahl } from "./aufgaben-grundbegriffe.js?v=2";
 
 // ---------- Helfer ----------
 

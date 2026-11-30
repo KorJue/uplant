@@ -163,7 +163,7 @@ function generateE2() {
     },
     tipps: ["Entweder tritt E ein oder Ē — eines von beiden sicher, beide zugleich nie."],
     musterloesungHtml: `P(Ē) = 1 − P(E) = 1 − ${num(p, 2)} = <strong>${num(1 - p, 2)}</strong><br>` +
-      `<em>Schreibweise:</em> Bigalke/Köhler schreibt Ē, in Fundamente steht oft auch E̅ oder „nicht E“ — gemeint ist dasselbe.`,
+      `<em>Schreibweise:</em> Hier steht Ē, in anderen Büchern oft auch E̅ oder „nicht E“ — gemeint ist dasselbe.`,
   };
 }
 

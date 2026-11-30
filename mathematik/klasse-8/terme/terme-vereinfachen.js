@@ -16,7 +16,7 @@
 
 import { svgEl, svgText, el, flaeche, zeige, num, reglerZahl, begrenzt, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
 import * as T from "./termwerk.js?v=1";
-import { AUFGABEN } from "./terme-vereinfachen-aufgaben.js?v=1";
+import { AUFGABEN } from "./terme-vereinfachen-aufgaben.js?v=2";
 
 // ================= Kacheln =================
 //
@@ -443,7 +443,7 @@ const QUIZZE = {
     explain: "Die Minusklammer dreht jedes Vorzeichen um: 7a − 2a + 4 = 5a + 4. Bei 5a − 4 wurde nur das erste Vorzeichen umgedreht, bei 9a − 4 die Klammer einfach weggelassen. 5a + 8 verdoppelt die 4 — dafür gibt es keinen Grund.",
   },
   "quiz-schritte": {
-    q: "Lena rechnet: 3x + 2 · x = 5x · x = 5x². Was hat sie falsch gemacht?",
+    q: "Simone rechnet: 3x + 2 · x = 5x · x = 5x². Was hat sie falsch gemacht?",
     options: [
       "Nichts — das Ergebnis stimmt.",
       "Sie hätte x · x = 2x rechnen müssen, also 10x.",
@@ -451,7 +451,7 @@ const QUIZZE = {
       "Sie hätte zuerst die Zahlen addieren müssen: 3 + 2 = 5, also 5x.",
     ],
     correct: 2,
-    explain: "Lena hat zuerst 3x + 2 gerechnet — das ist Strich vor Punkt, und dabei fasst sie den x-Streifen mit einer Zahl zusammen, die gar nicht gleichartig ist. Richtig: 2 · x = 2x, dann 3x + 2x = 5x. Probe mit x = 2: 3 · 2 + 2 · 2 = 10, aber 5 · 2² = 20. Die letzte Antwort kommt zufällig auf 5x, aber mit einer falschen Begründung.",
+    explain: "Simone hat zuerst 3x + 2 gerechnet — das ist Strich vor Punkt, und dabei fasst sie den x-Streifen mit einer Zahl zusammen, die gar nicht gleichartig ist. Richtig: 2 · x = 2x, dann 3x + 2x = 5x. Probe mit x = 2: 3 · 2 + 2 · 2 = 10, aber 5 · 2² = 20. Die letzte Antwort kommt zufällig auf 5x, aber mit einer falschen Begründung.",
   },
 };
 

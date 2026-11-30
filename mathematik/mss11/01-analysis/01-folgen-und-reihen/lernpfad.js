@@ -19,7 +19,7 @@
 // Kopie und Verschiebung orange, Ausreißer rot, Hilfslinien grau.
 
 import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-folgen.js?v=1";
+import { AUFGABEN, parseZahl } from "./aufgaben-folgen.js?v=2";
 
 // ---------- Helfer ----------
 
