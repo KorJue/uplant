@@ -30,6 +30,7 @@ const { pruefeKontrast, pruefeStrichKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe } = require("../lib/aufgaben");
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 const bericht = neuerBericht();
 const { pruefe } = bericht;
@@ -1102,6 +1103,49 @@ async function geruest(page) {
     pruefe(quelle.includes(f), `Formelsammlung: „${f}“ fehlt in der Quelle des PDFs`);
   }
   pruefe(!/Bigalke|Köhler/.test(quelle), "Formelsammlung: die Quelle nennt Bigalke/Köhler");
+  formelsammlungStandardisieren(pdf);
+}
+
+// Die Figur „Standardisieren in drei Schritten“ der Formelsammlung, aus dem SVG zurückgelesen. Vorgabe des
+// Projektinhabers: Man muss sehen, dass Schritt 3 die Säulen streckt — also haben alle drei Bilder dieselbe
+// Höhenskala, Schritt 1 und 2 lassen die höchste Säule bei B(40; 0,5; 20), Schritt 3 macht sie σ-mal so hoch.
+function formelsammlungStandardisieren(pdf) {
+  const ordner = path.join(WURZEL, "tools/formelsammlung");
+  try { execFileSync("python3", ["nv-svgs.py"], { cwd: ordner, stdio: "pipe" }); } catch (e) { pruefe(false, `Formelsammlung: nv-svgs.py bricht ab — ${String(e.stderr || e.message).trim().split("\n").pop()}`); return; }
+  const fig = fs.readFileSync(path.join(ordner, "nv-figuren.txt"), "utf8").split("\n")[0];
+  const attr = (tag, a) => Number((tag.match(new RegExp(`\\s${a}="([^"]+)"`)) || [])[1]);
+  const n = 40, p = 0.5, s = Math.sqrt(n * p * (1 - p));
+  let bmax = 0;
+  for (let k = 0; k <= n; k++) bmax = Math.max(bmax, Bb(n, p, k));
+  const soll = [bmax, bmax, s * bmax];
+  const skalen = [];
+  for (let i = 0; i < 3; i++) {
+    const x0 = 18 + 196 * i, x1 = x0 + 170, im = (x) => x >= x0 - 0.5 && x <= x1 + 0.5;
+    // Gitterlinien mit ihrer Beschriftung: Daraus kommt der Maßstab der Höhe, je Bild für sich.
+    const gitter = [...fig.matchAll(/<line [^>]*stroke="#d5dae0"[^>]*\/><text [^>]*>([\d,]+)<\/text>/g)]
+      .map((m) => ({ x: attr(m[0], "x1"), y: attr(m[0], "y1"), wert: zahl(m[1]) })).filter((g) => im(g.x));
+    pruefe(gitter.length >= 2, `Formelsammlung, Standardisieren Bild ${i + 1}: keine beschriftete Höhenskala`);
+    if (gitter.length < 2) return;
+    const a = gitter[0], b = gitter[gitter.length - 1], sy = (a.y - b.y) / (b.wert - a.wert), y0 = a.y + a.wert * sy;
+    skalen.push({ sy, y0 });
+    const rects = [...fig.matchAll(/<rect [^>]*\/>/g)].map((m) => m[0]).filter((r) => im(attr(r, "x")) && attr(r, "height") >= 0);
+    const hoehe = (r) => attr(r, "height") / sy;
+    const saeulen = rects.filter((r) => !/stroke-dasharray/.test(r) && !/fill="none"/.test(r));
+    const geister = rects.filter((r) => /stroke-dasharray/.test(r));
+    const hmax = Math.max(...saeulen.map(hoehe)), gmax = Math.max(...geister.map(hoehe));
+    pruefe(nahe(hmax, soll[i], 2e-3), `Formelsammlung, Standardisieren Bild ${i + 1}: die höchste Säule ist ${hmax.toFixed(4)} hoch, verlangt ${soll[i].toFixed(4)}`);
+    pruefe(nahe(gmax, bmax, 2e-3), `Formelsammlung, Standardisieren Bild ${i + 1}: die gestrichelte Ausgangslage ist ${gmax.toFixed(4)} hoch, verlangt ${bmax.toFixed(4)}`);
+    pruefe(saeulen.every((r) => nahe(attr(r, "y") + attr(r, "height"), y0, 0.02)), `Formelsammlung, Standardisieren Bild ${i + 1}: Säulen stehen nicht auf der Achse`);
+    pruefe(fig.includes(`höchste Säule ${de(soll[i], 3)}`), `Formelsammlung, Standardisieren Bild ${i + 1}: „höchste Säule ${de(soll[i], 3)}“ fehlt`);
+  }
+  pruefe(skalen.length === 3 && skalen.every((k) => nahe(k.sy, skalen[0].sy, 0.01) && nahe(k.y0, skalen[0].y0, 0.02)),
+    `Formelsammlung, Standardisieren: die drei Bilder haben verschiedene Höhenskalen (${skalen.map((k) => k.sy.toFixed(2)).join(" / ")} Bildpunkte je Einheit)`);
+  pruefe(fig.includes(`· σ ≈ ${de(s, 2)}`), `Formelsammlung, Standardisieren: der Pfeil „· σ ≈ ${de(s, 2)}“ fehlt`);
+  // Das PDF ist auf diesem Stand: Es nennt dieselben Höhen und die gemeinsame Skala.
+  let text = "";
+  try { text = execFileSync("pdftotext", [pdf, "-"], { encoding: "utf8" }).replace(/\s+/g, " "); } catch (e) { text = ""; }
+  pruefe(text.includes(`höchste Säule ${de(s * bmax, 3)}`) && (text.match(new RegExp(`höchste Säule ${de(bmax, 3)}`, "g")) || []).length === 2 && text.includes("Gleiche Höhenskala in allen drei Bildern"),
+    "Formelsammlung: das PDF ist nicht auf dem Stand von nv-svgs.py (höchste Säulen, gemeinsame Höhenskala)");
 }
 
 // ════════════════ Ablauf ════════════════
