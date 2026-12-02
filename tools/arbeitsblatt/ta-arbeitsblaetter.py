@@ -50,9 +50,12 @@ def zahl(s):
     return float(s.replace("−", "-").replace(",", "."))
 
 
-def w(wert, anzeige, art, **gegeben):
-    """Ein gerechneter Wert der Lösung. Er trägt, woraus er entsteht — die Prüfung rechnet ihn danach nach."""
-    return (f'<span class="w" data-art="{art}" data-gegeben="{html.escape(json.dumps(gegeben))}" '
+def w(wert, anzeige, art, zwischen=(), **gegeben):
+    """Ein gerechneter Wert der Lösung. Er trägt, woraus er entsteht — die Prüfung rechnet ihn danach nach und
+    verlangt, dass jede Angabe im Aufgabentext steht. zwischen nennt Angaben, die selbst ein Zwischenergebnis der
+    Lösung sind (V* in der Gasgleichung); die stehen im Lösungsteil derselben Aufgabe."""
+    z = f' data-zwischen="{" ".join(zwischen)}"' if zwischen else ""
+    return (f'<span class="w" data-art="{art}" data-gegeben="{html.escape(json.dumps(gegeben))}"{z} '
             f'data-wert="{wert!r}">{anzeige}</span>')
 
 
@@ -1059,7 +1062,7 @@ def blatt3():
                + f"p₂ = {de_fest(luft['p1'], 1)} bar · {de_fest(luft['V1'], 1)} l : {de_fest(luft['V2'], 1)} l = " + w(p_luft, de_fest(p_luft, 1), "boyle", **luft) + " bar.</p>"
                + f"<h2>Aufgabe 7</h2><p><b>a)</b> V* = {de_fest(blase['V1'], 1)} cm³ · {de_fest(blase['p1'], 1)} bar : {de_fest(blase['p2'], 1)} bar = "
                + w(V_zw, de_fest(V_zw, 1), "boyle_volumen", V1=blase["V1"], p1=blase["p1"], p2=blase["p2"]) + " cm³. "
-               + f"<b>b)</b> V₂ = {de_fest(V_zw, 1)} cm³ · {de(K(blase['t2']), 2)} K : {de(K(blase['t1']), 2)} K ≈ " + w(V_blase, de(V_blase, 2), "gay_lussac", V1=V_zw, t1=blase["t1"], t2=blase["t2"]) + " cm³. "
+               + f"<b>b)</b> V₂ = {de_fest(V_zw, 1)} cm³ · {de(K(blase['t2']), 2)} K : {de(K(blase['t1']), 2)} K ≈ " + w(V_blase, de(V_blase, 2), "gay_lussac", zwischen=["V1"], V1=V_zw, t1=blase["t1"], t2=blase["t2"]) + " cm³. "
                + f"<b>c)</b> Mit der Gleichung p₁ · V₁ : T₁ = p₂ · V₂ : T₂ (allgemeine Gasgleichung): V₂ = V₁ · p₁ : p₂ · T₂ : T₁ = {de_fest(blase['V1'], 1)} · {de_fest(blase['p1'], 1)} : {de_fest(blase['p2'], 1)} · {de(K(blase['t2']), 2)} : {de(K(blase['t1']), 2)} cm³ ≈ "
                + w(V_blase, de(V_blase, 2), "gasgleichung", **blase) + " cm³ – dasselbe Ergebnis.</p>"
                + '<p class="quelle">Alle Temperaturen in Kelvin: T = ϑ + 273,15 K (Seite „Gasgesetze“, Abschnitt 1, und „Aggregatzustände“, Abschnitt 2).</p>')

@@ -173,10 +173,29 @@ function welt(achsen) {
         text: document.body.innerText,
         seiten,
         begriffe: JSON.parse((document.querySelector("[data-begriffe]") || { dataset: { begriffe: "[]" } }).dataset.begriffe),
-        aufgaben: [...document.querySelectorAll(".aufgabe")].map((a) => ({ nr: a.dataset.nr, abschnitt: a.dataset.abschnitt.split(" "), text: a.innerText.replace(/\s+/g, " ") })),
+        aufgaben: [...document.querySelectorAll(".aufgabe")].map((a) => ({ nr: a.dataset.nr, abschnitt: a.dataset.abschnitt.split(" "), text: a.innerText.replace(/\s+/g, " "), roh: a.innerText })),
+        // Auf dem Lösungsblatt: der Text jedes Teils „Aufgabe k“ (bis zur nächsten Überschrift).
+        loesungsteile: (() => {
+          const teile = {};
+          let nr = null;
+          for (const e of document.querySelectorAll(".loesung > *")) {
+            const m = e.tagName === "H2" && e.textContent.match(/^Aufgabe (\d+)/);
+            if (m) { nr = m[1]; teile[nr] = ""; continue; }
+            if (nr) teile[nr] += "\n" + e.innerText;
+          }
+          return teile;
+        })(),
         luecken: [...document.querySelectorAll(".lueckentext")].map((l) => ({ n: zahl(l.dataset.luecken), gesehen: l.querySelectorAll(".luecke").length })),
         antworten: [...document.querySelectorAll(".antworten")].map((a) => JSON.parse(a.dataset.antworten)),
-        werte: [...document.querySelectorAll(".w")].map((e) => ({ art: e.dataset.art, gegeben: JSON.parse(e.dataset.gegeben), wert: e.dataset.wert, anzeige: e.textContent.trim() })),
+        werte: [...document.querySelectorAll(".w")].map((e) => {
+          // Zu welcher Aufgabe gehört der Wert? Im Arbeitsblatt die umgebende Aufgabe, im Lösungsblatt die letzte Überschrift davor.
+          let nr = e.closest(".aufgabe")?.dataset.nr || null;
+          if (!nr) {
+            const vorher = [...document.querySelectorAll(".loesung > h2")].filter((h) => h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING);
+            nr = vorher.length ? (vorher[vorher.length - 1].textContent.match(/\d+/) || [])[0] : null;
+          }
+          return { art: e.dataset.art, gegeben: JSON.parse(e.dataset.gegeben), zwischen: (e.dataset.zwischen || "").split(" ").filter(Boolean), wert: e.dataset.wert, anzeige: e.textContent.trim(), nr };
+        }),
         links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
         ueberschriften: [...document.querySelectorAll(".loesung h2")].map((h) => h.textContent.trim()),
         uebergaenge: [...document.querySelectorAll("[data-uebergang]")].map((e) => ({ paar: e.dataset.uebergang, begriff: e.dataset.begriff, vz: e.dataset.vz })),
@@ -310,20 +329,27 @@ function welt(achsen) {
         const stellen = (w.anzeige.split(",")[1] || "").replace(/\D/g, "").length;
         const angezeigt = zahlAus(w.anzeige.replace(/[^\d,−-]/g, ""));
         pruefe(nahe(angezeigt, soll, 0.5 * 10 ** -stellen + 1e-9), `${wo}, ${w.wo}: ${w.art} ${JSON.stringify(w.gegeben)} ergibt ${soll.toFixed(5)}, auf dem Blatt steht „${w.anzeige}“`);
-        // Was gegeben ist, steht auf dem Blatt: die Zahlen der Aufgabe (Temperaturen, Längen, Drücke, Volumina).
+        // Was gegeben ist, steht im Text DERSELBEN Aufgabe des Arbeitsblatts — auf dem ganzen Blatt zu suchen genügt nicht,
+        // „0,8“ steht dort schon als Achsenbeschriftung. Nur ein ausdrücklich markiertes Zwischenergebnis (data-zwischen,
+        // V* in der Gasgleichung) steht stattdessen im Lösungsteil derselben Aufgabe.
+        const aufg = A.aufgaben.find((a) => a.nr === w.nr);
+        pruefe(!!aufg, `${wo}: ${w.art} = „${w.anzeige}“ gehört zu keiner Aufgabe`);
+        if (!aufg) continue;
         for (const [schl, v] of Object.entries(w.gegeben)) {
+          const quelle = w.zwischen.includes(schl) ? L.loesungsteile[w.nr] || "" : aufg.roh;
           if (typeof v !== "number" || ["m", "c", "q", "a", "b", "stellen"].includes(schl)) continue;
           // Temperaturen in Grad Celsius stehen mit ihrer Einheit da („−10 °C“) — eine bloße Zahl belegte nichts.
           // In einer Tabelle steht die Einheit im Kopf der Zeile („ϑ in °C“), die Zahl allein in ihrer Zelle.
           if (["t", "t1", "t2", "temp", "bau", "max", "min"].includes(schl)) {
-            const inTabelle = A.text.split("\n").some((z) => /^ϑ in °C\t/.test(z) && z.split("\t").map((c) => c.trim()).includes(de(v, 2)));
-            pruefe(A.text.includes(`${de(v, 2)} °C`) || inTabelle, `${wo}: die Temperatur ${schl} = ${de(v, 2)} °C (${w.art}) steht nicht auf dem Arbeitsblatt`);
+            const inTabelle = quelle.split("\n").some((z) => /^ϑ in °C\t/.test(z) && z.split("\t").map((c) => c.trim()).includes(de(v, 2)));
+            pruefe(quelle.includes(`${de(v, 2)} °C`) || inTabelle, `${wo}, Aufgabe ${w.nr}: die Temperatur ${schl} = ${de(v, 2)} °C (${w.art}) steht nicht in der Aufgabe`);
             continue;
           }
           // Als ganze Zahl im Text: „0,8“ zählt nicht, nur weil „0,85“ dasteht.
           const formen = [de(v, 3), v.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 3, useGrouping: false }).replace("-", "−")];
-          const steht = (t) => new RegExp(`(?<![\\d,])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\d]|,\\d)`).test(A.text);
-          pruefe(formen.some(steht), `${wo}: die Angabe ${schl} = ${v} (${w.art}) steht nicht auf dem Arbeitsblatt`);
+          if (["alpha", "gamma"].includes(schl)) continue;   // Tabellenwerte: unten gegen die Tabelle der Seite
+          const steht = (t) => new RegExp(`(?<![\\d,])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\d]|,\\d)`).test(quelle);
+          pruefe(formen.some(steht), `${wo}, Aufgabe ${w.nr}: die Angabe ${schl} = ${v} (${w.art}) steht nicht in der Aufgabe`);
         }
         // Tabellenwerte sind die der Seite.
         if ("alpha" in w.gegeben && w.art !== "alpha") pruefe(Object.values(W.alpha).includes(w.gegeben.alpha), `${wo}: α = ${w.gegeben.alpha} steht nicht in der Tabelle der Seite`);
