@@ -13,7 +13,7 @@
 const { neuerBericht } = require("../lib/pruefen");
 const { setzeRegler } = require("../lib/seite");
 const { pruefeAufgabe } = require("../lib/aufgaben");
-const { nahe, z, r2, trifft, NULL_K, lies, welt, pfad, pkt, rolle, kasten, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
+const { nahe, z, r2, trifft, NULL_K, ALPHA, GAMMA, lies, welt, pfad, pkt, rolle, kasten, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
 
 const bericht = neuerBericht();
 const { pruefe } = bericht;
@@ -206,7 +206,17 @@ async function geruest(page) {
     seite: SEITE, abschnitte: ABSCHNITTE, ziele: 4, brot: "3. Gasgesetze",
     karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "gasgesetze.html", "3. Gasgesetze"]],
     formeln: ["T = ϑ + 273,15 K", "p1 · V1 = p2 · V2", "Allgemeine Gasgleichung", "Boyle-Mariotte", "Amontons"],
+    // Die Volumenausdehnung (Thema 2, Abschnitt 7) und die Energiemulde (Thema 1, Abschnitt 4) sind optional: Diese
+    // Seite baut nicht auf ihnen auf und nennt sie nur mit dem Hinweis „optional“.
+    nurOptional: /Bindungsenergie|Energiemulde|Volumenausdehnung|Ethanol|γ|Kapillare/,
   });
+  // Der Vergleich in der Vernetzung rechnet richtig: 1 : 273,15 je Kelvin sind 1000 ml : 273,15 ≈ 3,7 ml je Liter;
+  // Ethanol dehnt sich um 1,1 ml je Liter und Kelvin aus, Stahl um 3 · α ml je Liter (ein Würfel in drei Richtungen).
+  const gas = 1000 / 273.15;
+  const vz = await page.evaluate(() => document.getElementById("sec-vernetzung").innerText);
+  pruefe(nahe(gas, 3.7, 0.05) && gas / GAMMA.Ethanol > 3 && gas / GAMMA.Ethanol < 4 && Math.round(gas / (3 * ALPHA.Stahl) / 100) === 1
+    && /rund 3,7 ml je Liter/.test(vz) && /mehr als dreimal so stark wie Ethanol und hundertmal so stark wie Stahl/.test(vz) && /optionalen Abschnitt 7/.test(vz),
+    "Gerüst: der Vergleich mit Flüssigkeiten und Stahl in der Vernetzung stimmt nicht oder ist nicht als optional genannt");
   // Die Kelvin-Skala kommt aus Thema 1: Abschnitt 1 verweist dorthin, rechnet mit T = ϑ + 273,15 K und erkennt den
   // absoluten Nullpunkt wieder — eine zweite Definition der Skala steht hier nicht.
   const s1 = await page.evaluate(() => ({ text: document.getElementById("sec-gay-lussac").innerText, links: [...document.querySelectorAll("#sec-gay-lussac a")].map((a) => a.getAttribute("href")), def: !!document.querySelector("#sec-gay-lussac .definition-box") }));

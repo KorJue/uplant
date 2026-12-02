@@ -91,6 +91,31 @@ async function stoff(page) {
       pruefe(trifft(await rolle(page, "#al-bilanz", `dl-${n}`), dL, 3), `${wo}: die Bilanz für ${n} stimmt nicht`);
     }
   }
+  // Die Achse springt nicht bei jeder Reglerstellung (sonst ginge das Wachsen der Balken im Neuskalieren unter):
+  // Sie hängt nicht von ΔT ab, nimmt nur die Stufen 2, 5, 10, 20, 50, 100, 200 mm an — die kleinste, in die die
+  // stärkste Ausdehnung bei der größten Erwärmung passt —, und bei der größten Erwärmung füllt der höchste Balken
+  // immer mehr als ein Drittel der Achse.
+  const STUFEN = [2, 5, 10, 20, 50, 100, 200];
+  const achse = () => page.evaluate(() => Math.max(...[...document.querySelectorAll('#al-mount g[data-diagramm="balken"] line.ta-gitter')].map((l) => Number(l.dataset.wert))));
+  const dtMax = await page.evaluate(() => Number(document.getElementById("al-dt").max));
+  const aMax = Math.max(...Object.values(ALPHA));
+  const gesehen = new Set();
+  for (let Lw = 1; Lw <= 100; Lw++) {
+    const L0 = await setzeRegler(page, "al-l", Lw);
+    const soll = STUFEN.find((m) => aMax * L0 * dtMax <= m + 1e-9);
+    const oben = [];
+    for (const dTw of Lw % 9 === 1 ? [0, 1, 17, 50, dtMax] : [dtMax]) {
+      await setzeRegler(page, "al-dt", dTw);
+      oben.push(await achse());
+    }
+    gesehen.add(oben[0]);
+    pruefe(oben.every((y) => y === soll), `Stoff ${L0} m: die Achse reicht bis ${oben.join(" / ")} mm statt immer bis ${soll} mm`);
+    pruefe((aMax * L0 * dtMax) / soll > 0.36, `Stoff ${L0} m: bei ${dtMax} K füllt der höchste Balken nur ${((aMax * L0 * dtMax) / soll * 100).toFixed(0)} % der Achse`);
+  }
+  pruefe(gesehen.size <= STUFEN.length, `Stoff: die Achse nimmt ${gesehen.size} verschiedene Höhen an`);
+  const satz = await page.evaluate(() => document.querySelector("#sec-alpha > p").innerText);
+  pruefe(satz.includes(STUFEN.slice(0, -1).join(", ") + " oder " + STUFEN[STUFEN.length - 1] + " mm") && /bleibt stehen, während du an ΔT ziehst/.test(satz), "Stoff: der Text nennt die Stufen der Achse nicht");
+
   const b = await kasten(page, "sec-alpha");
   pruefe(b.includes(`= ${de(ALPHA.Stahl * 30 * 40, 1)} mm`) && b.includes(`${de(30 + (ALPHA.Stahl * 30 * 40) / 1000, 4)} m lang`), "Stoff: das Beispiel der Stahlschiene rechnet falsch");
 }
@@ -325,6 +350,10 @@ async function geruest(page) {
     seite: SEITE, abschnitte: ABSCHNITTE, ziele: 7, brot: "2. Längenausdehnung",
     karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "laengenausdehnung.html", "2. Längenausdehnung"]],
     formeln: ["ΔL = α · L0 · ΔT", "ΔV = γ · V0 · ΔT", "s0 = α · L0 · (ϑmax − ϑBau)", "Bimetall", "Messreihe"],
+    // Abschnitt 7 ist optional (Vorgabe des Projektinhabers), ebenso die Energiemulde in Thema 1: Keine Pflichtstelle
+    // dieser Seite verlangt sie.
+    optional: ["sec-volumen"], optionalKaesten: ["Flüssigkeiten: Volumenänderung und Thermometer"],
+    nurOptional: /Bindungsenergie|Energiemulde|Mulde|Volumenausdehnung|Volumenänderung|γ|Kapillare|ΔV/,
   });
   // Kelvin kommt aus Thema 1: Abschnitt 1 verweist auf die Kelvin-Skala und braucht hier nur Unterschiede — und
   // rechnet vor, dass ein Unterschied in °C und in K dieselbe Zahl hat.

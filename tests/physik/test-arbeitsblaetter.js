@@ -18,6 +18,9 @@
 //   figuren    Erwärmungskurve, Temperaturskala, Übergänge, Messreihe, Meterstücke, Bimetall, Gay-Lussac-Gerade,
 //              Hyperbel und die drei kleinen Diagramme werden aus dem SVG zurückgelesen und nachgerechnet.
 //   vorgriff   Kein Blatt benutzt Stoff einer späteren Seite.
+//   optional   Eine Aufgabe zu einem optionalen Abschnitt der Seite ist gestrichelt und trägt die Marke „optional“
+//              (auf dem Lösungsblatt auch), sie steht hinter den Pflichtaufgaben, und keine Pflichtaufgabe verlangt
+//              Stoff eines optionalen Abschnitts.
 //
 // Teile einzeln: UPLANT_NUR=werte,figuren …
 
@@ -53,6 +56,14 @@ const SPAETER = {
   aggregatzustaende: /Längenausdehnung|Ausdehnungskoeffizient|ΔL|Gay-Lussac|Boyle|Amontons|Gasgleichung/,
   laengenausdehnung: /Gay-Lussac|Boyle|Amontons|Gasgleichung/,
   gasgesetze: null,
+};
+// Stoff der optionalen Abschnitte (Thema 1: Bindungsenergie und Energiemulde; Thema 2: Volumen und Thermometer) —
+// in keiner Pflichtaufgabe. Bindungen zwischen Teilchen sind dagegen Pflicht: Die Vorlage benutzt sie in Aufgabe 3 und
+// im Merke-Kasten, und Abschnitt 3 der Seite löst beim Schmelzen die Teilchen voneinander.
+const NUR_OPTIONAL = {
+  aggregatzustaende: /Bindungsenergie|Energiemulde|Mulde/,
+  laengenausdehnung: /Bindungsenergie|Energiemulde|Mulde|γ|Volumenausdehnung|Kapillare|Thermometer|ΔV/,
+  gasgesetze: /Bindungsenergie|Energiemulde|Volumenausdehnung|Kapillare|Thermometer|ΔV|γ/,
 };
 const NULLPUNKT = 273.15;
 
@@ -173,7 +184,12 @@ function welt(achsen) {
         text: document.body.innerText,
         seiten,
         begriffe: JSON.parse((document.querySelector("[data-begriffe]") || { dataset: { begriffe: "[]" } }).dataset.begriffe),
-        aufgaben: [...document.querySelectorAll(".aufgabe")].map((a) => ({ nr: a.dataset.nr, abschnitt: a.dataset.abschnitt.split(" "), text: a.innerText.replace(/\s+/g, " "), roh: a.innerText })),
+        aufgaben: [...document.querySelectorAll(".aufgabe")].map((a) => {
+          const marke = a.querySelector(":scope > h2 .optional-marke"), cs = getComputedStyle(a);
+          return { nr: a.dataset.nr, abschnitt: a.dataset.abschnitt.split(" "), text: a.innerText.replace(/\s+/g, " "), roh: a.innerText,
+            optional: a.classList.contains("optional"), marke: marke ? marke.textContent.trim() : "",
+            gestrichelt: ["Top", "Right", "Bottom", "Left"].every((k) => cs[`border${k}Style`] === "dashed") };
+        }),
         // Auf dem Lösungsblatt: der Text jedes Teils „Aufgabe k“ (bis zur nächsten Überschrift).
         loesungsteile: (() => {
           const teile = {};
@@ -197,7 +213,9 @@ function welt(achsen) {
           return { art: e.dataset.art, gegeben: JSON.parse(e.dataset.gegeben), zwischen: (e.dataset.zwischen || "").split(" ").filter(Boolean), wert: e.dataset.wert, anzeige: e.textContent.trim(), nr };
         }),
         links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
-        ueberschriften: [...document.querySelectorAll(".loesung h2")].map((h) => h.textContent.trim()),
+        // Ohne die Marke „optional“: Die steht für sich in optionalMarken.
+        ueberschriften: [...document.querySelectorAll(".loesung h2")].map((h) => { const k = h.cloneNode(true); k.querySelectorAll(".optional-marke").forEach((m) => m.remove()); return k.textContent.trim(); }),
+        optionalMarken: [...document.querySelectorAll(".loesung h2")].map((h) => (h.querySelector(".optional-marke") || { textContent: "" }).textContent.trim()),
         uebergaenge: [...document.querySelectorAll("[data-uebergang]")].map((e) => ({ paar: e.dataset.uebergang, begriff: e.dataset.begriff, vz: e.dataset.vz })),
         zustaende: [...document.querySelectorAll("tr[data-stoff]")].map((tr) => ({ stoff: tr.dataset.stoff, schmelz: zahl(tr.dataset.schmelz), siede: zahl(tr.dataset.siede) })),
         pruefTemp: [...document.querySelectorAll('[data-tabelle="zustaende"] th')].map((th) => th.textContent).filter((t) => /^bei /.test(t)).map((t) => Number(t.replace(/[^\d−-]/g, "").replace("−", "-"))),
@@ -216,7 +234,8 @@ function welt(achsen) {
     const ziel = { a: `physik/klasse-8/thermische-ausdehnung/${seite}-arbeitsblatt.pdf`, l: `physik/klasse-8/thermische-ausdehnung/${seite}-arbeitsblatt-loesung.pdf` };
     pruefe(eintrag.a[1] === ziel.a && eintrag.l[1] === ziel.l, `${wo}: falsches Ziel ${eintrag.a[1]} / ${eintrag.l[1]}`);
     const seiteHtml = fs.readFileSync(path.join(EINHEIT, `${seite}.html`), "utf8");
-    const abschnitte = [...seiteHtml.matchAll(/<section class="card" id="(sec-[^"]+)">/g)].map((m) => m[1]);
+    const abschnitte = [...seiteHtml.matchAll(/<section class="card[^"]*" id="(sec-[^"]+)">/g)].map((m) => m[1]);
+    const optionale = [...seiteHtml.matchAll(/<section class="card optional-teil" id="(sec-[^"]+)">/g)].map((m) => m[1]);
     const erarbeitung = abschnitte.slice(0, abschnitte.indexOf("sec-vernetzung"));
 
     const A = await lies(eintrag.a[0], false);
@@ -466,6 +485,22 @@ function welt(achsen) {
           `${wo}: die drei Diagramme im Merke-Kasten sind ${drei.map((x) => `${x.klein}: ${x.art}`).join(", ")}`);
         for (const x of drei.filter((y) => y.art === "ursprungsgerade")) pruefe(istGerade(x), `${wo}: ${x.klein} steigt nicht`);
       }
+    }
+
+    // ---------- optional ----------
+    if (teil("optional")) {
+      for (const [i, a] of A.aufgaben.entries()) {
+        const soll = a.abschnitt.some((ab) => optionale.includes(ab));
+        pruefe(a.optional === soll && (a.marke === "optional") === soll && a.gestrichelt === soll,
+          `${wo}, Aufgabe ${a.nr}: ${soll ? "fragt einen optionalen Abschnitt ab, ist aber nicht" : "ist Pflicht, aber"} gestrichelt und mit „optional“ markiert (Klasse ${a.optional}, Marke „${a.marke}“, gestrichelt ${a.gestrichelt})`);
+        pruefe((L.optionalMarken[i] === "optional") === soll, `${wo}: auf dem Lösungsblatt trägt Aufgabe ${a.nr} ${soll ? "nicht die" : "die"} Marke „optional“`);
+        if (!soll) {
+          const m = a.text.match(NUR_OPTIONAL[seite]);
+          pruefe(!m, `${wo}, Aufgabe ${a.nr}: die Pflichtaufgabe verlangt „${m && m[0]}“ aus einem optionalen Abschnitt`);
+        }
+      }
+      const ersteOptionale = A.aufgaben.findIndex((a) => a.optional);
+      pruefe(ersteOptionale < 0 || A.aufgaben.slice(ersteOptionale).every((a) => a.optional), `${wo}: nach einer optionalen Aufgabe kommt wieder eine Pflichtaufgabe`);
     }
 
     // ---------- vorgriff ----------

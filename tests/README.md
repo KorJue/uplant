@@ -41,7 +41,9 @@ das vorinstallierte Chromium unter `/opt/pw-browsers/chromium`
 `lib/` enthält die geteilten Bausteine:
 
 * `pruefen.js` — Zählwerk und Bericht
-* `seite.js` — Browser, Störungsmelder, Reglerbedienung
+* `seite.js` — Browser, Störungsmelder, Reglerbedienung; `pruefeOptionalerTeil()` prüft einen optionalen
+  Teil (gestrichelt, Überschrift mit Marke sichtbar, Rest eingeklappt, ein Klick klappt auf), `oeffneOptionale()`
+  klappt alle auf, bevor eine Prüfung an ihren Inhalt muss (Kontrast, Zeichnungen)
 * `notation.js` — verbotene Schreibweisen (`−−`, `+ −`, `NaN`, `−0`, …)
 * `kontrast.js` — Leuchtdichteabstand von Text zu seinem wirklichen Untergrund
   (`pruefeKontrast()`); dazu `pruefeStrichKontrast()` für farbige Linien und Ränder einer
@@ -87,8 +89,12 @@ Die Physikseiten haben ihre fachlichen Prüfungen in `physik/`, eine je Seite (`
 `test-laengenausdehnung.js`, `test-gasgesetze.js`). Gemeinsam ist `lib/physik.js`: eigene Konstanten und
 Tabellenwerte (α, γ), `lies()` für Linien, Pfade, Punkte, Rechtecke und Texte mit `data-rolle`, `welt()` und
 `weltY()` für den Maßstab, `messuhr()` (Zähler plus Zeigerwinkel), `pruefeQuizze()`, `pruefeGeruest()`
-(Abschnitte, Nummern, Ziele, Rahmen, Verweise, Menükarten bis zur Einheit, Formelsammlung) und `fuehreAus()`
-(hell alle Teile, dunkel der Kontrast; `UPLANT_NUR=teil1,teil2` für Gegenproben). Sie lesen die Diagramme wie
+(Abschnitte, Nummern, Ziele, Rahmen, Verweise, Menükarten bis zur Einheit, Formelsammlung; dazu `optional` —
+die optionalen Abschnitte samt Marken bei Ziel und Ich-kann-Satz —, `optionalKaesten` in der Formelsammlung,
+`nurOptional` — Stoff optionaler Abschnitte nur in Sätzen mit „optional“ — und `groessen`: Das erste Vorkommen
+jeder Größe und Einheit auf der Seite liegt in dem Satz, der sie erklärt) und `fuehreAus()` (hell alle Teile,
+dunkel der Kontrast; `UPLANT_NUR=teil1,teil2` für Gegenproben; vor jedem Teil außer dem Gerüst werden die
+optionalen Abschnitte aufgeklappt). Sie lesen die Diagramme wie
 die Mathematikseiten über `data-wert`/`data-wert-x` zurück und rechnen die Physik mit eigenen Verfahren nach
 (Boltzmann-Konstante, Molekülmasse, eigene Energiebilanz, Umkehrpunkte der Energiemulde durch Bisektion, Hub
 der Bimetallspitze durch numerische Integration).

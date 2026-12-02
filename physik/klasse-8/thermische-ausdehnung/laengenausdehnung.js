@@ -12,9 +12,9 @@
 // (§ 1: Die Zeichnung darf nicht stillschweigend übertreiben). Die Übungsaufgaben stehen in
 // laengenausdehnung-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, eingesetzt, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { bruch, diagramm, linienzug, punkt } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./laengenausdehnung-aufgaben.js?v=1";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, eingesetzt, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { bruch, diagramm, linienzug, punkt } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./laengenausdehnung-aufgaben.js?v=2";
 
 const ALPHA = { aluminium: ["Aluminium", 0.023], kupfer: ["Kupfer", 0.017], stahl: ["Stahl", 0.012], beton: ["Beton", 0.012], glas: ["Glas", 0.009] };
 const MMK = bruch("mm", "m · K");
@@ -103,17 +103,23 @@ function renderLaenge() {
 
 // ================= 3. Der Stoff entscheidet =================
 
+// Höchstwert der Achse und Abstand der Gitterlinien.
+const AL_STUFEN = [[2, 0.5], [5, 1], [10, 2], [20, 5], [50, 10], [100, 20], [200, 50]];
 function renderAlpha() {
   const L0 = reglerZahl("al-l"), dT = reglerZahl("al-dt");
   setzeText("al-l-anzeige", `${num(L0)} m`);
   setzeText("al-dt-anzeige", `${num(dT)} K`);
   const stoffe = Object.values(ALPHA);
   const werte = stoffe.map(([n, a]) => [n, a, a * L0 * dT]);
-  const maxW = Math.max(...werte.map((w) => w[2]), 1e-9);
-  const schritt = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50].find((s) => maxW / s <= 5) || 50;
-  const ymax = Math.max(schritt, Math.ceil(maxW / schritt - 1e-9) * schritt);
+  // Die Achse hängt nicht von ΔT ab: Sie reicht für die stärkste Ausdehnung bei der größten Erwärmung
+  // des Reglers. So bleibt sie stehen, während man an ΔT zieht, und man sieht die Balken wachsen —
+  // vorher sprang sie bei fast jeder Stellung, und das Wachsen ging im Neuskalieren unter. Bei L₀ springt
+  // sie nur auf den Stufen 2, 5, 10, 20, 50, 100, 200 mm.
+  const dtMax = Number(document.getElementById("al-dt").max);
+  const aMax = Math.max(...stoffe.map(([, a]) => a));
+  const [ymax, schritt] = AL_STUFEN.find(([m]) => aMax * L0 * dtMax <= m + 1e-9) || AL_STUFEN[AL_STUFEN.length - 1];
   const svg = flaeche(600, 290, "Längenänderung von fünf Stoffen");
-  const d = diagramm(svg, { name: "balken", x0: 70, y0: 26, b: 500, h: 210, xmin: 0, xmax: 5, ymin: 0, ymax, xSchritt: 1, ohneX: true, ySchritt: schritt, yStellen: schritt < 1 ? 2 : 0, xName: "", yName: "ΔL in mm" });
+  const d = diagramm(svg, { name: "balken", x0: 70, y0: 26, b: 500, h: 210, xmin: 0, xmax: 5, ymin: 0, ymax, xSchritt: 1, ohneX: true, ySchritt: schritt, yStellen: schritt < 1 ? 1 : 0, xName: "", yName: "ΔL in mm" });
   werte.forEach(([n, a, w], i) => {
     d.g.appendChild(svgEl("rect", { x: d.X(i + 0.2).toFixed(2), y: d.Y(w).toFixed(3), width: (d.X(0.6) - d.X(0)).toFixed(2), height: (d.Y(0) - d.Y(w)).toFixed(3), class: "ta-stab neu", "data-rolle": "balken", "data-stoff": n }));
     d.g.appendChild(svgText(d.X(i + 0.5), d.Y(0) + 20, n, { class: "ta-klein" }));

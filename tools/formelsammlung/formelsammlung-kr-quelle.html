@@ -35,6 +35,14 @@
   .box.warn h2 { color: #8a5b0a; }
   .box.merk { border-color: #7ec699; background: #f4fbf6; }
   .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
   p { margin: 0 0 0.9mm; }
   p:last-child { margin-bottom: 0; }
   ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
@@ -93,8 +101,8 @@
       <p class="bu">π ≈ 3,14159 — unendlich viele Nachkommastellen, die sich nie wiederholen. Rechnen mit der π-Taste, erst das Ergebnis runden.</p>
     </div>
 
-    <div class="box">
-      <h2><span class="gr">π</span> einschachteln</h2>
+    <div class="box optional">
+      <h2><span class="gr">π</span> einschachteln <span class="optional-marke">optional</span></h2>
       <p>Das <span class="al">Sechseck im Kreis</span> besteht aus sechs gleichseitigen Dreiecken (Winkel 360° : 6 = 60°, zwei Seiten sind Radien): Sein Umfang ist 6 · r = 3 · d. Das <span class="be">Quadrat um den Kreis</span> hat die Seite d, also den Umfang 4 · d.</p>
       <figure class="m88">[[FIG2]]</figure>
       <p class="zentral f gross">3 · d &lt; U &lt; 4 · d &nbsp;⟹&nbsp; 3 &lt; π &lt; 4</p>

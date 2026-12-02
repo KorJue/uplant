@@ -308,3 +308,39 @@ section[data-lehrkraft] { border-left: 4px solid #d97706; }
   margin-top: 0.7rem; font: inherit; font-size: 0.85rem; padding: 0.3rem 0.75rem; border-radius: 8px;
   border: 1px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer;
 }
+
+/* Optionale Inhalte (Vorgabe des Projektinhabers): gestrichelt umrandet, die Überschrift mit der
+   Marke „optional“ bleibt stehen, alles Weitere ist eingeklappt (<details class="optional-inhalt">).
+   So sieht jeder, dass es den Teil gibt, ohne dass er den Lernpfad verlängert. Nichts Späteres baut
+   darauf auf, und Kontrollfragen darin zählen in der Selbsteinschätzung nicht.
+   Ein ganzer Abschnitt: <section class="card optional-teil">, ein Teil eines Abschnitts:
+   <div class="optional-teil">. Die Formelsammlungen und Arbeitsblätter zeichnen optionale Kästen
+   und Aufgaben ebenso gestrichelt und mit derselben Marke. */
+.optional-teil { border: 2px dashed var(--muted); border-radius: 12px; padding: 0.9rem 1rem; margin-top: 1.4rem; }
+/* .card.optional-teil schlägt das „.card { border: 1px solid … }“ der Seiten-CSS, egal in welcher Reihenfolge sie lädt. */
+.card.optional-teil { border: 2px dashed var(--muted); padding: 1.5rem; margin-top: 0; }
+.optional-teil > h2,
+.optional-teil > h3 { margin-top: 0; }
+.optional-marke {
+  display: inline-block; vertical-align: middle; margin-left: 0.4rem; padding: 0.1rem 0.55rem;
+  border: 1px dashed var(--muted); border-radius: 999px; background: var(--bg); color: var(--muted);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.optional-hinweis { color: var(--muted); font-size: 0.93rem; }
+.optional-inhalt > summary {
+  display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; list-style: none;
+  padding: 0.3rem 0.85rem; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--accent-dark); font-weight: 600; font-size: 0.92rem;
+}
+.optional-inhalt > summary::-webkit-details-marker { display: none; }
+.optional-inhalt > summary::before { content: "▸"; }
+.optional-inhalt[open] > summary::before { content: "▾"; }
+.optional-inhalt > summary .zu,
+.optional-inhalt[open] > summary .auf { display: none; }
+.optional-inhalt[open] > summary .zu { display: inline; }
+.optional-inhalt[open] > summary { margin-bottom: 0.6rem; }
+/* Eine Übungsaufgabe zu einem optionalen Abschnitt (mathematik/aufgaben.js): gestrichelt und mit Marke,
+   aber nicht eingeklappt — wer sie über Thema und Stufe gewählt hat, will sie auch sehen. */
+.aufgabe-box.optional-aufgabe,
+.schwierigkeit-tab-panel .aufgabe-box.optional-aufgabe { border: 2px dashed var(--muted); border-radius: 10px; padding: 1rem 1.1rem; margin: 0.6rem 0; }
+.optional-aufgabe .optional-hinweis { margin: 0 0 0.5rem; }

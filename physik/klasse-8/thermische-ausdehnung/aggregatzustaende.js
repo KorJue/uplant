@@ -9,9 +9,9 @@
 // Thema 3 findet denselben absoluten Nullpunkt noch einmal mit dem Gesetz von Gay-Lussac.
 // Die Übungsaufgaben stehen in aggregatzustaende-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { T0, vMittel, kelvin, runde, bruch, diagramm, linienzug, kurvePunkte, punkt, zylinder } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./aggregatzustaende-aufgaben.js?v=3";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { T0, vMittel, kelvin, runde, bruch, diagramm, linienzug, kurvePunkte, punkt, zylinder } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./aggregatzustaende-aufgaben.js?v=4";
 
 // ================= 1. Teilchenmodell =================
 
@@ -265,12 +265,27 @@ function renderSchema(aktiv) {
   svg.appendChild(svgText(280, 322, "orange: Energie zuführen · blau: Energie abgeben", { class: "ta-klein" }));
   zeige("ue-schema", svg);
 }
+
+// Die Zeichenfläche ist breit (das Widget reicht über die Karte hinaus, lernpfad.css „.ta-breit“): Das
+// Erwärmen des Eises braucht 42 kJ, das Verdampfen 2256 kJ — auf 500 Bildpunkten war das erste Stück
+// ein Strich, und der Regler sprang mit dem ersten Zug ins Schmelzen.
+const UE = { breite: 1000, x0: 58, b: 900, xmax: 3200 };
+// Der Regler liegt genau unter der Energieachse, so dass seine Stellung der Wert Q auf der Achse ist:
+// Er beginnt bei Q = 0 und endet bei seinem Höchstwert, in Prozent der Zeichenfläche gerechnet. Der
+// Knopf ist 16 Bildpunkte breit und seine Mitte soll auf dem Wert stehen, also ragt der Regler auf
+// jeder Seite um 8 Bildpunkte über.
+function reglerUnterAchse() {
+  const r = document.getElementById("ue-q");
+  const qmax = Number(r.max);
+  r.style.marginLeft = `calc(${((UE.x0 / UE.breite) * 100).toFixed(4)}% - 8px)`;
+  r.style.width = `calc(${(((UE.b * qmax) / UE.xmax / UE.breite) * 100).toFixed(4)}% + 16px)`;
+}
 function renderUebergaenge() {
   const Q = reglerZahl("ue-q");
   setzeText("ue-q-anzeige", `${num(Q)} kJ`);
   const z = zustandBei(Q);
-  const svg = flaeche(580, 330, "Erwärmungskurve von 1 kg Wasser");
-  const d = diagramm(svg, { name: "kurve", x0: 58, y0: 24, b: 500, h: 210, xmin: 0, xmax: 3200, ymin: -30, ymax: 130, xSchritt: 500, ySchritt: 20, xStellen: 0, yStellen: 0, xName: "zugeführte Energie Q in kJ", yName: "Temperatur ϑ in °C" });
+  const svg = flaeche(UE.breite, 330, "Erwärmungskurve von 1 kg Wasser");
+  const d = diagramm(svg, { name: "kurve", x0: UE.x0, y0: 24, b: UE.b, h: 210, xmin: 0, xmax: UE.xmax, ymin: -30, ymax: 130, xSchritt: 250, ySchritt: 20, xStellen: 0, yStellen: 0, xName: "zugeführte Energie Q in kJ", yName: "Temperatur ϑ in °C" });
   linienzug(d, KNICKE, { class: "ta-kurve blass", "data-rolle": "ganze-kurve" });
   const weg = KNICKE.filter(([q]) => q < Q).concat([[Q, z.theta]]);
   linienzug(d, weg, { class: "ta-kurve", "data-rolle": "weg" });
@@ -278,7 +293,7 @@ function renderUebergaenge() {
   d.g.appendChild(svgText(d.X((KNICKE[1][0] + KNICKE[2][0]) / 2), d.Y(0) - 8, "Schmelzen", { class: "ta-klein" }));
   d.g.appendChild(svgText(d.X((KNICKE[3][0] + KNICKE[4][0]) / 2), d.Y(100) - 8, "Verdampfen (Sieden)", { class: "ta-klein" }));
   // Anteile als Balken unter dem Diagramm.
-  const by = 286, bx = 58, bb = 500;
+  const by = 286, bx = UE.x0, bb = UE.b;
   let x = bx;
   for (const [key, a, name] of [["fest", z.eis, "Eis"], ["fluessig", z.wasser, "Wasser"], ["gas", z.dampf, "Dampf"]]) {
     if (a > 0) svg.appendChild(svgEl("rect", { x: x.toFixed(2), y: by, width: (a * bb).toFixed(3), height: 16, class: `ta-anteil ${key}`, "data-rolle": "anteil", "data-stoff": name }));
@@ -398,6 +413,7 @@ const QUIZZE = {
 
 // ================= Start =================
 
+reglerUnterAchse();
 const REGLER = [
   [["tc-t"], renderTeilchen],
   [["kv-stufe"], renderKelvin],

@@ -8,9 +8,9 @@
 //   4. Allgemeine Gasgleichung aus 2 und 3 in zwei Schritten
 // Die Übungsaufgaben stehen in gasgesetze-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { T0, vMittel, kelvin, runde, bruch, diagramm, linienzug, kurvePunkte, punkt, zylinder } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./gasgesetze-aufgaben.js?v=2";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { T0, vMittel, kelvin, runde, bruch, diagramm, linienzug, kurvePunkte, punkt, zylinder } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./gasgesetze-aufgaben.js?v=3";
 
 // ================= Gemeinsam für die Gasgesetze =================
 

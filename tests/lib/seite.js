@@ -85,4 +85,75 @@ async function text(page, sel) {
   return (await page.locator(sel).innerText()).replace(/\s+/g, " ").trim();
 }
 
-module.exports = { starteBrowser, neueSeite, oeffne, reglerListe, setzeRegler, widgetText, text, HOST, WURZEL };
+// Optionale Inhalte (Vorgabe des Projektinhabers, gestaltet in assets/site.css): gestrichelt
+// umrandet, die Überschrift mit der Marke „optional“ sichtbar, dazu höchstens ein Hinweis zum
+// Überspringen — alles Weitere steht eingeklappt in <details class="optional-inhalt">. Prüft den
+// Teil `sel` so, wie ihn jemand beim Laden sieht, klappt ihn dann mit einem echten Klick auf und
+// prüft, dass jetzt alles zu sehen ist. Liefert die Mängel als Liste (leer: alles in Ordnung); der
+// Teil bleibt offen, damit die fachliche Prüfung danach an seine Zeichnungen kommt.
+async function pruefeOptionalerTeil(page, sel) {
+  const fehler = await page.evaluate((s) => {
+    const t = document.querySelector(s);
+    if (!t) return [`${s} fehlt`];
+    const f = [];
+    // checkVisibility(): Ein eingeklappter Inhalt hat in Chromium content-visibility: hidden — seine
+    // Kinder werden auf Nachfrage trotzdem vermessen, ein Rechteck allein sagte also „sichtbar“.
+    const sichtbar = (e) => { const r = e.getBoundingClientRect(); return e.checkVisibility() && r.width > 0 && r.height > 0; };
+    if (!t.classList.contains("optional-teil")) f.push("ohne Klasse optional-teil");
+    const cs = getComputedStyle(t);
+    const seiten = ["Top", "Right", "Bottom", "Left"];
+    if (!seiten.every((k) => cs[`border${k}Style`] === "dashed" && parseFloat(cs[`border${k}Width`]) >= 2)) {
+      f.push(`Rand nicht ringsum gestrichelt (${seiten.map((k) => cs[`border${k}Style`] + " " + cs[`border${k}Width`]).join(", ")})`);
+    }
+    const kinder = [...t.children];
+    const h = kinder[0];
+    if (!h || !/^H[23]$/.test(h.tagName)) f.push("die Überschrift steht nicht als Erstes da");
+    else {
+      const mk = h.querySelector(".optional-marke");
+      if (!sichtbar(h)) f.push("Überschrift unsichtbar");
+      if (!mk || mk.textContent.trim() !== "optional" || !sichtbar(mk)) f.push("Marke „optional“ fehlt in der Überschrift oder ist unsichtbar");
+    }
+    const hinweis = kinder.find((k) => k.matches("p.optional-hinweis"));
+    if (!hinweis || !sichtbar(hinweis)) f.push("kein sichtbarer Hinweis, dass man den Teil überspringen kann");
+    const det = kinder.filter((k) => k.matches("details.optional-inhalt"));
+    if (det.length !== 1) f.push(`${det.length} Aufklappteile statt einem`);
+    const fremd = kinder.slice(1).filter((k) => !k.matches("details.optional-inhalt, p.optional-hinweis"));
+    if (fremd.length) f.push("nicht eingeklappt: " + fremd.map((k) => k.tagName.toLowerCase() + (k.id ? "#" + k.id : k.className ? "." + k.className : "")).join(", "));
+    const d = det[0];
+    if (d) {
+      if (d.open) f.push("beim Laden schon aufgeklappt");
+      const inhalt = [...d.children].filter((k) => k.tagName !== "SUMMARY");
+      if (!inhalt.length) f.push("der Aufklappteil ist leer");
+      if (inhalt.some(sichtbar)) f.push("Inhalt trotz Einklappen zu sehen");
+      const sm = d.querySelector(":scope > summary");
+      if (!sm || !sichtbar(sm) || !/aufklappen/.test(sm.innerText)) f.push(`kein sichtbarer Knopf „… aufklappen“ (${sm ? sm.innerText : "ohne summary"})`);
+    }
+    return f;
+  }, sel);
+  const knopf = page.locator(`${sel} > details.optional-inhalt > summary`);
+  if (await knopf.count() !== 1) return fehler;
+  await knopf.scrollIntoViewIfNeeded();
+  await knopf.click();
+  const offen = await page.evaluate((s) => {
+    const d = document.querySelector(`${s} > details.optional-inhalt`);
+    const inhalt = [...d.children].filter((k) => k.tagName !== "SUMMARY");
+    return { open: d.open, sichtbar: inhalt.filter((k) => !k.hidden).every((k) => k.checkVisibility() && k.getBoundingClientRect().height > 0), knopf: d.querySelector(":scope > summary").innerText };
+  }, sel);
+  if (!offen.open || !offen.sichtbar) fehler.push("nach dem Klick auf den Knopf nicht aufgeklappt");
+  if (!/zuklappen/.test(offen.knopf) || /aufklappen/.test(offen.knopf)) fehler.push(`aufgeklappt heißt der Knopf „${offen.knopf}“ statt „… zuklappen“`);
+  // Offen lassen, was auch geschieht: War der Teil schon beim Laden offen, hat der Klick ihn eben zugeklappt —
+  // gemeldet ist das, und die übrigen Prüfungen sollen trotzdem an seinen Inhalt kommen statt abzustürzen.
+  await page.evaluate((s) => { document.querySelector(`${s} > details.optional-inhalt`).open = true; }, sel);
+  return fehler;
+}
+
+// Klappt alle optionalen Teile auf — für Prüfungen, die an ihren Inhalt müssen (Kontrast, Notation).
+async function oeffneOptionale(page) {
+  return page.evaluate(() => {
+    const d = [...document.querySelectorAll("details.optional-inhalt")];
+    d.forEach((x) => { x.open = true; });
+    return d.length;
+  });
+}
+
+module.exports = { starteBrowser, neueSeite, oeffne, reglerListe, setzeRegler, widgetText, text, pruefeOptionalerTeil, oeffneOptionale, HOST, WURZEL };

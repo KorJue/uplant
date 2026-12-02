@@ -22,7 +22,7 @@
 "use strict";
 
 const { neuerBericht } = require("../lib/pruefen");
-const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/seite");
+const { starteBrowser, neueSeite, oeffne, setzeRegler, text, pruefeOptionalerTeil, oeffneOptionale } = require("../lib/seite");
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe } = require("../lib/aufgaben");
@@ -963,6 +963,9 @@ async function geruest(page) {
   });
   pruefe(!!opt && opt.marke === "optional" && opt.sichtbar, "Gerüst: die Einschachtelung ist nicht sichtbar als optional markiert");
   pruefe(!!opt && opt.inhalt && opt.pflichtDavor && opt.ueberspringen, `Gerüst: der optionale Teil enthält nicht Zeichnung und Kontrollfrage der Einschachtelung, die Pflichtfrage steht nicht davor, oder der Sprung zu Abschnitt 2 fehlt — ${JSON.stringify(opt)}`);
+  // Gestaltet wie jeder optionale Inhalt: gestrichelt, Überschrift sichtbar, der Rest eingeklappt.
+  const mf = await pruefeOptionalerTeil(page, "#teil-einschachteln");
+  pruefe(mf.length === 0, `Gerüst: die Einschachtelung ist nicht wie ein optionaler Teil gestaltet — ${mf.join("; ")}`);
   for (const id of ["sec-radius", "sec-flaeche", "sec-ring", "sec-bogen", "sec-ausschnitt"]) {
     const t = await page.evaluate((i) => document.getElementById(i).innerText, id);
     pruefe(!/Sechseck|Vieleck|einschachtel|3 < π/i.test(t), `Gerüst: ${id} baut auf der optionalen Einschachtelung auf`);
@@ -1082,6 +1085,7 @@ async function geruest(page) {
       await quizze(page);
       await aufgaben(page);
     } else {
+      await oeffneOptionale(page);
       await pruefeKontrast(page, bericht, "dunkel");
     }
     await pruefeNotation(page, bericht, wo);

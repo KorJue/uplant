@@ -3,7 +3,7 @@
 // wer dort einen Helfer verbessert, sollte wissen, dass diese Kopie davon nichts mitbekommt. Geteilt
 // wird nur mountUebungsaufgaben() aus mathematik/aufgaben.js.
 
-import { mountUebungsaufgaben as mountUebungsaufgabenBasis } from "../../../mathematik/aufgaben.js?v=2";
+import { mountUebungsaufgaben as mountUebungsaufgabenBasis } from "../../../mathematik/aufgaben.js?v=7";
 
 // ---------- DOM und SVG ----------
 

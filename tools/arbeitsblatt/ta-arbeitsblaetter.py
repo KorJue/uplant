@@ -112,6 +112,10 @@ CSS = """
   .aufgabe:last-child { margin-bottom: 0; }
   .aufgabe > h2 { font-size: 10.4pt; margin: 0 0 0.9mm; display: flex; align-items: center; gap: 2mm; }
   .aufgabe > h2 .nr { background: #1f2328; color: #ffffff; border-radius: 1mm; padding: 0 1.5mm; font-size: 9.6pt; line-height: 1.35; }
+  /* Aufgaben zu optionalen Abschnitten der Seite: gestrichelt umrandet und mit der Marke „optional“, wie dort. */
+  .aufgabe.optional { border: 0.8pt dashed #59636e; border-radius: 2mm; padding: 1.1mm 2.2mm 1.4mm; }
+  .optional-marke { display: inline-block; border: 0.6pt dashed #59636e; border-radius: 3mm; padding: 0 1.4mm; color: #59636e;
+    font-size: 6.8pt; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.35; vertical-align: 0.5pt; }
   p { margin: 0 0 1mm; }
   .luecke { display: inline-block; width: var(--b, 26mm); border-bottom: 0.7pt solid #1f2328; height: 0.95em; }
   .linie { border-bottom: 0.6pt solid #8a939d; height: 6.3mm; }
@@ -173,10 +177,15 @@ def begriffe_kasten(begriffe):
     return f'<div class="begriffe" data-begriffe="{html.escape(json.dumps(begriffe))}"><b>Fachbegriffe zum Einsetzen:</b>{chips}</div>'
 
 
-def aufgabe(nr, titel, abschnitt, inhalt):
-    """Eine Aufgabe des Arbeitsblatts. data-abschnitt nennt den Abschnitt der Seite, den sie abfragt."""
-    return (f'<section class="aufgabe" data-nr="{nr}" data-abschnitt="{abschnitt}">'
-            f'<h2><span class="nr">{nr}</span>{titel}</h2>{inhalt}</section>')
+OPTIONAL = '<span class="optional-marke">optional</span>'
+
+
+def aufgabe(nr, titel, abschnitt, inhalt, optional=False):
+    """Eine Aufgabe des Arbeitsblatts. data-abschnitt nennt den Abschnitt der Seite, den sie abfragt. Fragt sie einen
+    optionalen Abschnitt ab, ist sie selbst optional: gestrichelt und mit Marke, und sie steht am Ende des Blatts."""
+    klasse = "aufgabe optional" if optional else "aufgabe"
+    return (f'<section class="{klasse}" data-nr="{nr}" data-abschnitt="{abschnitt}">'
+            f'<h2><span class="nr">{nr}</span>{titel}{" " + OPTIONAL if optional else ""}</h2>{inhalt}</section>')
 
 
 def bruch(z, n):
@@ -551,7 +560,7 @@ def blatt1():
                       " gebraucht, sondern zum Lösen der ", (22, "Bindungen"), " zwischen den Teilchen. Diese Energie heißt ",
                       (34, "Bindungsenergie"), "."], begriffe)
     l7 = Lueckentext(["Wer nass aus dem Wasser kommt, friert, auch bei warmer Luft. Erkläre das mit dem ", (22, "Verdunsten"),
-                      " des Wassers und der dafür nötigen Energie (Abb. 6)."], begriffe)
+                      " des Wassers und der dafür nötigen Energie (Abb. 5)."], begriffe)
     teile_, summen = erwaermung(E)
     verh = E["verdampfen"] / E["schmelzen"]
 
@@ -569,7 +578,7 @@ def blatt1():
           + aufgabe(1, "Teilchenmodell wiederholen", "sec-teilchen", f"<p>{l1.blatt()}</p>")
           + aufgabe(2, "Aggregatzustände im Teilchenmodell", "sec-teilchen",
                     "<p>Die Teilchenbilder A bis C zeigen jeweils einen Aggregatzustand. Ergänze die Tabelle in Stichworten.</p>" + tab2)
-          + aufgabe(3, "Aggregatzustände bei verschiedenen Temperaturen", "sec-uebergaenge sec-bindung",
+          + aufgabe(3, "Aggregatzustände bei verschiedenen Temperaturen", "sec-teilchen sec-uebergaenge",
                     teil("a", l3.blatt()) + figur(abb_temperaturen(), "Abb. 1: Wasser bei verschiedenen Temperaturen (Teilchenbilder schematisch)")
                     + teil("b", "Trage ein, ob der Stoff bei der angegebenen Temperatur fest (f), flüssig (fl) oder gasförmig (g) ist.") + tab3
                     + teil("c", "Eisen ist bei 20 °C fest, Stickstoff dagegen gasförmig. Erkläre das mit den Bindungen zwischen den Teilchen.") + linien(2))
@@ -591,15 +600,15 @@ def blatt1():
                     + '<div class="neben"><div style="flex: 0 0 92mm">' + figur(abb_erwaermung(), "Abb. 4: Koordinatensystem zum Einzeichnen") + "</div><div>"
                     + tab5 + teil("a", "Zeichne den Temperaturverlauf in Abb. 4 ein und beschrifte die Abschnitte A bis D.")
                     + teil("b", "Beschreibe die Temperatur in B und D, obwohl Energie zugeführt wird.") + linien(2) + "</div></div>")
-          + aufgabe(6, "Bindungsenergie", "sec-bindung",
-                    figur(abb_bindungen(), "Abb. 5: Bindungen zwischen den Teilchen im festen, flüssigen und gasförmigen Zustand", True)
+          + aufgabe(6, "Verdunsten", "sec-uebergaenge",
+                    '<div class="neben"><div style="flex: 0 0 72mm">' + figur(abb_verdunsten(), "Abb. 5: Wasserfilm auf der Haut") + "</div><div>"
+                    + f"<p>{l7.blatt()}</p>" + linien(2) + "</div></div>")
+          + aufgabe(7, "Bindungsenergie", "sec-bindung",
+                    figur(abb_bindungen(), "Abb. 6: Bindungen zwischen den Teilchen im festen, flüssigen und gasförmigen Zustand", True)
                     + teil("a", l6.blatt())
                     + teil("b", f"Zum Schmelzen von 1 kg Eis braucht man {de(E['schmelzen'], 0)} kJ, zum Verdampfen von 1 kg Wasser "
-                                f"{de(E['verdampfen'], 0)} kJ. Berechne, wievielmal so viel Energie das Verdampfen braucht, und erkläre den Unterschied mit Abb. 5.")
-                    + linien(2) + teil("c", "Dampf von 100 °C verbrüht stärker als Wasser von 100 °C. Begründe mit der Bindungsenergie.") + linien(1))
-          + aufgabe(7, "Verdunsten", "sec-uebergaenge sec-bindung",
-                    '<div class="neben"><div style="flex: 0 0 72mm">' + figur(abb_verdunsten(), "Abb. 6: Wasserfilm auf der Haut") + "</div><div>"
-                    + f"<p>{l7.blatt()}</p>" + linien(2) + "</div></div>")
+                                f"{de(E['verdampfen'], 0)} kJ. Berechne, wievielmal so viel Energie das Verdampfen braucht, und erkläre den Unterschied mit Abb. 6.")
+                    + linien(2) + teil("c", "Dampf von 100 °C verbrüht stärker als Wasser von 100 °C. Begründe mit der Bindungsenergie.") + linien(1), optional=True)
           + nachschlagen([
               ("LEIFIphysik – Teilchenmodell", "(mit Animation)", "https://www.leifiphysik.de/waermelehre/temperatur-und-teilchenmodell/grundwissen/teilchenmodell"),
               ("LEIFIphysik – Phasenübergänge", "(Erwärmungskurve, Bindungen)", "https://www.leifiphysik.de/waermelehre/innere-energie-waermekapazitaet/grundwissen/phasenuebergaenge"),
@@ -631,12 +640,12 @@ def blatt1():
                + "<p><b>a)</b> Kurve mit zwei waagerechten Stücken (B bei 0 °C, D bei 100 °C). Die Abschnitte sind "
                + " : ".join(de(t_[2], 1) for t_ in teile_) + f" lang. Die Energien addieren sich zu {summen_txt}.</p>"
                + "<p><b>b)</b> In B und D bleibt die Temperatur konstant: Die Energie wird gebraucht, um die Bindungen zwischen den Teilchen zu lösen (Schmelzen, Verdampfen).</p></div></div>"
-               + "<h2>Aufgabe 6</h2><p><b>a)</b> " + l6.loesung() + ". <b>b)</b> "
+               + "<h2>Aufgabe 6</h2><p>Lücke: " + l7.loesung() + ". Beim Verdunsten verlassen die schnellsten Wasserteilchen die Flüssigkeit und lösen dabei ihre Bindungen. "
+                 "Die nötige Energie wird der Haut entzogen, die Haut kühlt ab.</p>"
+               + "<h2>Aufgabe 7 " + OPTIONAL + "</h2><p><b>a)</b> " + l6.loesung() + ". <b>b)</b> "
                + f"{de(E['verdampfen'], 0)} : {de(E['schmelzen'], 0)} ≈ " + w(verh, de(verh, 1), "verhaeltnis", a=E["verdampfen"], b=E["schmelzen"], stellen=1)
                + ". Beim Schmelzen werden die Bindungen nur gelockert, beim Verdampfen ganz gelöst und die Teilchen weit voneinander entfernt. "
                  "<b>c)</b> Beim Kondensieren auf der Haut wird die gesamte Bindungsenergie wieder frei, zusätzlich zur Wärme des 100 °C heißen Wassers.</p>"
-               + "<h2>Aufgabe 7</h2><p>Lücke: " + l7.loesung() + ". Beim Verdunsten verlassen die schnellsten Wasserteilchen die Flüssigkeit und lösen dabei ihre Bindungen. "
-                 "Die nötige Energie wird der Haut entzogen, die Haut kühlt ab.</p>"
                + f'<p class="quelle">Zahlenwerte wie auf der Seite „Aggregatzustände“ (Abschnitt 3, Tabelle „Energie je Kilogramm“): Schmelzen {de(E["schmelzen"], 0)} kJ, '
                  f'Verdampfen {de(E["verdampfen"], 0)} kJ, Eis erwärmen {de(E["eis"], 1)} kJ je Kelvin, Wasser erwärmen {de(E["wasser"], 2)} kJ je Kelvin, jeweils für 1 kg. '
                  "Schmelz- und Siedetemperaturen bei normalem Luftdruck.</p>")
@@ -753,11 +762,11 @@ def blatt2():
     A = koeffizienten("α")
     G = koeffizienten("γ")
     titel = "Längenausdehnung – Messreihe, Formel, Dehnungsfuge, Bimetall und Thermometer"
-    begriffe = ["Energiemulde", "mittlere Abstand", "Längenänderung", "Temperaturänderung", "Ausgangslänge", "Kelvin",
+    begriffe = ["mittlere Abstand", "Längenänderung", "Temperaturänderung", "Ausgangslänge", "Kelvin",
                 "proportional", "Ursprungsgerade", "Längenausdehnungskoeffizient", "Dehnungsfuge", "Bimetallstreifen",
                 "Volumenausdehnungskoeffizient", "Kapillare", "Anomalie des Wassers"]
-    l1 = Lueckentext(["Beim Erwärmen schwingen die Teilchen eines Körpers stärker. Weil die ", (24, "Energiemulde"),
-                      " nicht symmetrisch ist, schwingen sie nach außen weiter als nach innen: Der ", (26, "mittlere Abstand"),
+    # Ohne Energiemulde: Die steht im optionalen Abschnitt 4 von Thema 1, und keine Pflichtaufgabe darf sie verlangen.
+    l1 = Lueckentext(["Beim Erwärmen bewegen sich die Teilchen eines Körpers heftiger und brauchen mehr Platz: Der ", (26, "mittlere Abstand"),
                       " der Teilchen wächst, der Körper dehnt sich aus. Die ", (28, "Längenänderung"), " ΔL ist proportional zur ",
                       (30, "Temperaturänderung"), " ΔT und zur ", (26, "Ausgangslänge"), " L₀. Temperaturänderungen gibt man in ",
                       (16, "Kelvin"), " an."], begriffe)
@@ -846,7 +855,7 @@ def blatt2():
                     + teil("a", f"Ein Thermometer enthält {de(t8['V0'], 1)} ml Ethanol, die Kapillare hat den Querschnitt {de(t8['A'], 1)} mm². "
                                 f"Berechne ΔV und die Höhe h, um die die Säule bei Erwärmung um {t8['dT']} K steigt (h = ΔV : A).") + linien(1)
                     + teil("b", "Wie hoch stiege die Säule, wenn die Kapillare nur den halben Querschnitt hätte?") + linien(1)
-                    + teil("c", l8.blatt()) + linien(1) + "</div></div>")
+                    + teil("c", l8.blatt()) + linien(1) + "</div></div>", optional=True)
           + nachschlagen([
               ("Lernpfad „Längenausdehnung“, Abschnitte 1 und 2", "– Messreihe mit der Messuhr, Meterstücke", None),
               ("Abschnitte 3 und 4", "– fünf Stäbe im Vergleich, den Stoff eines Stabes bestimmen", None),
@@ -881,7 +890,7 @@ def blatt2():
                + "Der Bimetallstreifen krümmt sich zur Seite des Stahls. <b>b)</b> Beim Erwärmen biegt sich das Ende vom Kontakt weg: Der Stromkreis ist unterbrochen, die Heizung schaltet ab. "
                + "Beim Abkühlen biegt es sich zurück, berührt den Kontakt wieder, und die Heizung schaltet ein.</p></div>"
                + '<div style="flex: 0 0 62mm">' + figur(abb_bimetall(True), "Beim Erwärmen (Krümmung stark übertrieben)") + "</div></div>"
-               + "<h2>Aufgabe 8</h2><p><b>a)</b> Volumenausdehnungskoeffizient von Ethanol γ = " + de(t8['gamma'], 1) + " ml/(l · K): ΔV = " + f"{de(t8['gamma'], 1)} · {de(t8['V0'], 1)} · {t8['dT']} mm³ = " + w(dV, de(dV, 1), "dV", **t8)
+               + "<h2>Aufgabe 8 " + OPTIONAL + "</h2><p><b>a)</b> Volumenausdehnungskoeffizient von Ethanol γ = " + de(t8['gamma'], 1) + " ml/(l · K): ΔV = " + f"{de(t8['gamma'], 1)} · {de(t8['V0'], 1)} · {t8['dT']} mm³ = " + w(dV, de(dV, 1), "dV", **t8)
                + " mm³; h = " + f"{de(dV, 1)} mm³ : {de(t8['A'], 1)} mm² = " + w(h8, de(h8, 1), "hoehe", **t8) + " mm. "
                + "<b>b)</b> Doppelt so hoch: " + w(2 * h8, de(2 * h8, 1), "hoehe_halber_querschnitt", **t8) + " mm – ΔV bleibt gleich, verteilt sich aber in der Kapillare auf den halben Querschnitt. "
                + "<b>c)</b> " + l8.loesung() + ": Zwischen 0 °C und 4 °C zieht sich Wasser beim Erwärmen zusammen; die Säule stünde bei zwei verschiedenen Temperaturen gleich hoch.</p>"

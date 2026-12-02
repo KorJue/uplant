@@ -372,7 +372,9 @@
 /* Farben: fest blau, flüssig türkis, gasförmig orange; Kurven blau, Energie orange, Umkehrpunkte rot,
    Mitte und Ergebnis grün, Hilfslinien grau. Alles als Klasse, damit der Dunkelmodus aufhellen kann. */
 
-.ta-tabelle { border-collapse: collapse; margin: 0.5rem 0; font-size: 0.92rem; }
+/* display: block mit eigenem Rollbalken: Auf dem Telefon war die Tabelle breiter als das Fenster und
+   schob die ganze Seite seitlich weg. */
+.ta-tabelle { border-collapse: collapse; margin: 0.5rem 0; font-size: 0.92rem; display: block; max-width: 100%; overflow-x: auto; }
 .ta-tabelle th, .ta-tabelle td { border: 1px solid var(--border); padding: 0.25rem 0.55rem; text-align: center; }
 .ta-tabelle th { background: var(--card-bg); }
 .ta-schritte { margin: 0.4rem 0 0.2rem; padding-left: 1.4rem; font-size: 0.92rem; color: var(--muted, #59636e); }
@@ -481,3 +483,14 @@
 :root[data-theme="dark"] .ta-spitze.ab { fill: #8ab4ff; }
 :root[data-theme="dark"] .ta-begriff.zu, :root[data-theme="dark"] .ta-zu-text { fill: #ffbf6e; color: #ffbf6e; }
 :root[data-theme="dark"] .ta-begriff.ab, :root[data-theme="dark"] .ta-ab-text { fill: #8ab4ff; color: #8ab4ff; }
+
+/* Breites Widget (Aggregatzustände, Erwärmungskurve): Es reicht über die Karte hinaus, bis 1240 px
+   und nie breiter als das Fenster, mittig unter der Karte. Das Verdampfen braucht über fünfzigmal so
+   viel Energie wie das Erwärmen des Eises — in der Breite der Karte war das erste Stück ein Strich. */
+.widget.ta-breit { width: min(calc(100vw - 2rem), 1240px); position: relative; left: 50%; transform: translateX(-50%); }
+/* Auf dem Telefon wird nicht weiter verkleinert (die Schrift wäre unlesbar), sondern seitlich gerollt —
+   Kurve und Regler gemeinsam, damit der Regler unter der Achse bleibt. */
+.ta-kurvenfeld { overflow-x: auto; margin: 1rem 0; }
+.ta-kurvenfeld-innen { min-width: 34rem; }
+.ta-kurvenfeld-innen .th-flaeche { width: 100%; max-width: none; }
+.ta-achsenregler { display: block; margin: 0.3rem 0 0; }

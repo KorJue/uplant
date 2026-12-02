@@ -9,7 +9,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { starteBrowser, neueSeite, oeffne, text } = require("./seite");
+const { starteBrowser, neueSeite, oeffne, text, pruefeOptionalerTeil, oeffneOptionale } = require("./seite");
 const { pruefeNotation } = require("./notation");
 const { pruefeKontrast, pruefeStrichKontrast } = require("./kontrast");
 
@@ -119,7 +119,9 @@ async function pruefeQuizze(page, pruefe, anzahl, RICHTIG) {
 
 // ---------- Gerüst ----------
 // o: { seite, abschnitte (Erarbeitung), ziele, brot (Ende der Brotkrumen), karten: [[datei, href, titel]],
-//      ohneAbsolut: [ids ohne absolute Temperatur], formeln: [Formeln, die in der Quelle der Formelsammlung stehen] }
+//      ohneAbsolut: [ids ohne absolute Temperatur], formeln: [Formeln, die in der Quelle der Formelsammlung stehen],
+//      optional: [ids der optionalen Abschnitte], optionalKaesten: [Überschriften ihrer Kästen in der Formelsammlung],
+//      nurOptional: Ausdruck für Stoff optionaler Abschnitte (auch anderer Seiten), groessen: [[Zeichen, Erklärung]] }
 const PDF = "physik/klasse-8/thermische-ausdehnung/formelsammlung.pdf";
 const QUELLE = "tools/formelsammlung/formelsammlung-ta-quelle.html";
 async function pruefeGeruest(page, pruefe, o) {
@@ -173,8 +175,72 @@ async function pruefeGeruest(page, pruefe, o) {
     const box = roh.match(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/);
     pruefe(!!box && Number(box[1]) > Number(box[2]), "Formelsammlung: nicht im Querformat");
   }
-  const quelle = fs.readFileSync(path.join(WURZEL, QUELLE), "utf8").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+  const quellRoh = fs.readFileSync(path.join(WURZEL, QUELLE), "utf8");
+  const quelle = quellRoh.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
   for (const f of o.formeln) pruefe(quelle.includes(f), `Formelsammlung: „${f}“ fehlt in der Quelle`);
+  // Die optionalen Abschnitte sind auch in der Formelsammlung gestrichelt und markiert.
+  for (const k of o.optionalKaesten || []) {
+    const m = quellRoh.match(new RegExp(`<div class="box([^"]*)">\\s*<h2>${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} (<span class="optional-marke">optional</span>)?</h2>`));
+    pruefe(!!m && /\boptional\b/.test(m[1]) && !!m[2], `Formelsammlung: der Kasten „${k}“ ist nicht als optional markiert`);
+  }
+  pruefe(/\.box\.optional \{[^}]*dashed/.test(quellRoh), "Formelsammlung: optionale Kästen sind nicht gestrichelt");
+
+  // Optionale Abschnitte: gestrichelt, Überschrift mit Marke sichtbar, der Rest eingeklappt (assets/site.css).
+  const optional = o.optional || [];
+  for (const id of optional) {
+    const mf = await pruefeOptionalerTeil(page, `#${id}`);
+    pruefe(mf.length === 0, `Gerüst: ${id} ist nicht wie ein optionaler Abschnitt gestaltet — ${mf.join("; ")}`);
+  }
+  const markiert = await page.evaluate(() => ({
+    abschnitte: [...document.querySelectorAll("main section.optional-teil[id]")].map((x) => x.id),
+    ziele: [...document.querySelectorAll(".lern-intro-list li")].map((li) => !!li.querySelector(".optional-marke")),
+    saetze: [...document.querySelectorAll("#se-liste li")].map((li) => [li.dataset.abschnitt, !!li.querySelector(".optional-marke")]),
+  }));
+  pruefe(JSON.stringify(markiert.abschnitte) === JSON.stringify(optional), `Gerüst: optional sind ${markiert.abschnitte.join(", ") || "keine Abschnitte"} statt ${optional.join(", ") || "keiner"}`);
+  // Das Ziel und der Ich-kann-Satz eines optionalen Abschnitts tragen dieselbe Marke — und nur die.
+  pruefe(markiert.saetze.every(([ab, m]) => m === optional.includes(ab)), `Gerüst: die Marke „optional“ in der Selbsteinschätzung steht bei ${markiert.saetze.filter(([, m]) => m).map(([ab]) => ab).join(", ") || "keinem Satz"}`);
+  pruefe(markiert.ziele.filter(Boolean).length === optional.length && markiert.ziele.every((m, i) => m === optional.includes(o.abschnitte[i])),
+    `Gerüst: die Ziele der optionalen Abschnitte sind nicht markiert (${markiert.ziele.join(", ")})`);
+
+  // Nichts Pflichtiges baut auf einem optionalen Abschnitt auf: Wo die Seite außerhalb der optionalen Teile Stoff eines
+  // optionalen Abschnitts nennt — auch eines anderer Seiten —, sagt derselbe Satz, dass er optional ist.
+  if (o.nurOptional) {
+    const saetze = await page.evaluate(() => {
+      const k = document.querySelector("main").cloneNode(true);
+      k.querySelectorAll(".optional-teil, #exercises-mount, section[data-lehrkraft]").forEach((x) => x.remove());
+      // Der Text jedes Blocks für sich, dann in Sätze: Ein Listenpunkt ist kein Satz mit seinem Nachbarn, und ein
+      // Kasten mit einer Formel darin bleibt ein Kasten (seine Textknoten gehören zum nächsten Block darüber).
+      const bloecke = new Map();
+      const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        const b = n.parentElement.closest("p, li, div, td, th, h2, h3, text, summary, figcaption") || k;
+        bloecke.set(b, (bloecke.get(b) || "") + n.textContent);
+      }
+      return [...bloecke.values()].flatMap((t) => t.replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ])/));
+    });
+    for (const z of saetze) {
+      const m = z.match(o.nurOptional);
+      if (m) pruefe(/optional/i.test(z), `Gerüst: „${m[0]}“ steht ohne den Hinweis „optional“ — „${z.trim().slice(0, 160)}“`);
+    }
+  }
+
+  // Jede Größe und Einheit ist erklärt, bevor sie gebraucht wird: Ihr erstes Vorkommen auf der Seite (Text, Bilanzen,
+  // Beschriftungen der Zeichnungen, in der Reihenfolge der Seite) liegt in dem Satz, der sie erklärt.
+  if (o.groessen) {
+    const t = await page.evaluate(() => {
+      const k = document.querySelector("main").cloneNode(true);
+      k.querySelectorAll("section[data-lehrkraft]").forEach((x) => x.remove());
+      return k.textContent.replace(/\s+/g, " ");
+    });
+    const rand = "A-Za-zÄÖÜäöüßα-ωΑ-Ω0-9₀-₉";
+    for (const [zeichen, erklaerung] of o.groessen) {
+      const re = new RegExp(`(?<![${rand}])${zeichen.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}(?![${rand}])`);
+      const erst = t.search(re);
+      const m = erklaerung.exec(t);
+      pruefe(erst >= 0 && !!m && m.index <= erst && erst < m.index + m[0].length,
+        `Gerüst: „${zeichen}“ kommt zuerst ${erst < 0 ? "gar nicht" : `in „…${t.slice(Math.max(0, erst - 60), erst + 30)}…“`} vor — ${m ? "die Erklärung steht erst danach" : "die Erklärung fehlt"}`);
+    }
+  }
 }
 
 // ---------- Ablauf ----------
@@ -192,9 +258,13 @@ async function fuehreAus(bericht, seite, teile, striche) {
     if (!dunkel) {
       for (const [name, fn] of teile) {
         if (!will(name)) continue;
+        // Das Gerüst klappt die optionalen Abschnitte selbst auf (und prüft dabei, dass sie zu sind); die übrigen
+        // Teile brauchen sie offen, auch wenn das Gerüst nicht mitläuft.
+        if (name !== "geruest") await oeffneOptionale(page);
         try { await fn(page); } catch (e) { pruefe(false, `${name}: Abbruch — ${String(e && e.message).split("\n")[0]}`); }
       }
     } else if (will("dunkel")) {
+      await oeffneOptionale(page);
       await pruefeKontrast(page, bericht, "dunkel");
       await pruefeStrichKontrast(page, bericht, "dunkel, Kurven und Linien", striche);
     }
