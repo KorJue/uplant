@@ -102,6 +102,7 @@ const FORMEL = {
   fuge: (g) => g.alpha * g.L0 * (g.max - g.bau) - g.alpha * g.L0 * (g.temp - g.bau),
   dV: (g) => g.gamma * g.V0 * g.dT,
   hoehe: (g) => (g.gamma * g.V0 * g.dT) / g.A,
+  hoehe_halber_querschnitt: (g) => (g.gamma * g.V0 * g.dT) / (g.A / 2),
   kelvin: (g) => K(g.t),
   celsius: (g) => g.T - NULLPUNKT,
   nullpunkt: () => -NULLPUNKT,
@@ -319,8 +320,10 @@ function welt(achsen) {
             pruefe(A.text.includes(`${de(v, 2)} °C`) || inTabelle, `${wo}: die Temperatur ${schl} = ${de(v, 2)} °C (${w.art}) steht nicht auf dem Arbeitsblatt`);
             continue;
           }
+          // Als ganze Zahl im Text: „0,8“ zählt nicht, nur weil „0,85“ dasteht.
           const formen = [de(v, 3), v.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 3, useGrouping: false }).replace("-", "−")];
-          pruefe(formen.some((t) => A.text.includes(t)), `${wo}: die Angabe ${schl} = ${v} (${w.art}) steht nicht auf dem Arbeitsblatt`);
+          const steht = (t) => new RegExp(`(?<![\\d,])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\d]|,\\d)`).test(A.text);
+          pruefe(formen.some(steht), `${wo}: die Angabe ${schl} = ${v} (${w.art}) steht nicht auf dem Arbeitsblatt`);
         }
         // Tabellenwerte sind die der Seite.
         if ("alpha" in w.gegeben && w.art !== "alpha") pruefe(Object.values(W.alpha).includes(w.gegeben.alpha), `${wo}: α = ${w.gegeben.alpha} steht nicht in der Tabelle der Seite`);

@@ -880,7 +880,7 @@ def blatt2():
                + '<div style="flex: 0 0 62mm">' + figur(abb_bimetall(True), "Beim Erwärmen (Krümmung stark übertrieben)") + "</div></div>"
                + "<h2>Aufgabe 8</h2><p><b>a)</b> Volumenausdehnungskoeffizient von Ethanol γ = " + de(t8['gamma'], 1) + " ml/(l · K): ΔV = " + f"{de(t8['gamma'], 1)} · {de(t8['V0'], 1)} · {t8['dT']} mm³ = " + w(dV, de(dV, 1), "dV", **t8)
                + " mm³; h = " + f"{de(dV, 1)} mm³ : {de(t8['A'], 1)} mm² = " + w(h8, de(h8, 1), "hoehe", **t8) + " mm. "
-               + "<b>b)</b> Doppelt so hoch: " + w(2 * h8, de(2 * h8, 1), "hoehe", **{**t8, "A": t8["A"] / 2}) + " mm – ΔV bleibt gleich, verteilt sich aber in der Kapillare auf den halben Querschnitt. "
+               + "<b>b)</b> Doppelt so hoch: " + w(2 * h8, de(2 * h8, 1), "hoehe_halber_querschnitt", **t8) + " mm – ΔV bleibt gleich, verteilt sich aber in der Kapillare auf den halben Querschnitt. "
                + "<b>c)</b> " + l8.loesung() + ": Zwischen 0 °C und 4 °C zieht sich Wasser beim Erwärmen zusammen; die Säule stünde bei zwei verschiedenen Temperaturen gleich hoch.</p>"
                + f'<p class="quelle">α- und γ-Werte wie auf der Seite „Längenausdehnung“ (Abschnitte 3 und 7).</p>')
     return {"seite": "laengenausdehnung", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
