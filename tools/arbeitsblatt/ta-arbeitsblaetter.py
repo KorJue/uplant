@@ -118,7 +118,7 @@ CSS = """
   table { border-collapse: collapse; width: 100%; margin: 0 0 1.2mm; font-variant-numeric: tabular-nums; }
   th, td { border: 0.6pt solid #59636e; padding: 0.4mm 1.6mm; text-align: left; vertical-align: middle; }
   th { background: #e8ecf1; font-weight: 700; }
-  td.leer { height: 7.4mm; }
+  td.leer { height: 6.6mm; }
   td.mitte, th.mitte { text-align: center; }
   figure { margin: 0 0 1mm; }
   figure svg { display: block; }
@@ -392,7 +392,7 @@ def zustand(schmelz, siede, temp):
 def abb_teilchen_abc():
     zellen = []
     for art in ("fest", "fluessig", "gas"):
-        zellen.append(svg(32, 21, teilchenbild(art, 1, 1, 30, 19, 1.55, 3.3)))
+        zellen.append(svg(30, 19, teilchenbild(art, 1, 1, 28, 17, 1.45, 3.1)))
     return zellen
 
 
@@ -400,12 +400,12 @@ def abb_temperaturen():
     """Wasser bei verschiedenen Temperaturen: Skala −20 … 120 °C, gestrichelt die Schmelz- und Siedetemperatur."""
     a = Achsen(12, 0, 150, 1, -20, 120, 0, 1)
     t = []
-    oben, bh = 18.5, 5.0          # Balken
+    oben, bh = 16.5, 5.0          # Balken
     # Teilchenbilder über den Bereichen, mit einem Stiel zum Balken.
     for art, mitte, b in (("fest", -10, 18), ("fluessig", 50, 34), ("gas", 110, 18)):
         x = a.X(mitte) - b / 2
-        t += teilchenbild(art, x, 1, b, 12, 1.05, 2.4 if art == "fest" else 2.4)
-        t.append(linie(a.X(mitte), 13, a.X(mitte), oben, GRAU, 0.2))
+        t += teilchenbild(art, x, 1, b, 10.5, 0.95, 2.2)
+        t.append(linie(a.X(mitte), 11.5, a.X(mitte), oben, GRAU, 0.2))
     for von, bis, name, farbe in ((-20, 0, "fest", "#c5d8f5"), (0, 100, "flüssig", "#e6eefb"), (100, 120, "gasförmig", "#f4f7fc")):
         t.append(kasten(a.X(von), oben, a.X(bis) - a.X(von), bh, GRAU, farbe, 0.2, 0, data_bereich=name))
         t.append(text((a.X(von) + a.X(bis)) / 2, oben + 3.6, name, 2.4, SCHWARZ, fett=True))
@@ -413,9 +413,9 @@ def abb_temperaturen():
         t.append(linie(a.X(v), oben + bh, a.X(v), oben + bh + 1.2, SCHWARZ, 0.2, data_wert_x=str(v)))
         t.append(text(a.X(v), oben + bh + 4.2, de(v, 0), 2.3, GRAU))
     for v, rolle in ((0, "schmelz"), (100, "siede")):
-        t.append(linie(a.X(v), 11, a.X(v), oben + bh + 1.2, BLAU, 0.3, "1 0.8", data_rolle=rolle, data_wert=str(v)))
+        t.append(linie(a.X(v), 9.5, a.X(v), oben + bh + 1.2, BLAU, 0.3, "1 0.8", data_rolle=rolle, data_wert=str(v)))
     t.append(text(a.X(50), oben + bh + 8.3, "Temperatur in °C", 2.3, GRAU))
-    return svg(174, 34, t, data_abb="temperaturen")
+    return svg(174, 32, t, data_abb="temperaturen")
 
 
 def abb_energie_wirkungen():
@@ -433,7 +433,7 @@ def abb_energie_wirkungen():
     t.append(pfeil(38, 22, 46, 22))
     t.append(pfeil(96, 6, 112, 6))
     t.append(pfeil(96, 22, 112, 22))
-    return svg(164, 28, t)
+    return svg(164, 28, t, 0.92)
 
 
 UEBERGAENGE = [  # (von, nach, Fachbegriff, Vorzeichen der Energie)
@@ -569,10 +569,13 @@ def blatt1():
           + aufgabe(1, "Teilchenmodell wiederholen", "sec-teilchen", f"<p>{l1.blatt()}</p>")
           + aufgabe(2, "Aggregatzustände im Teilchenmodell", "sec-teilchen",
                     "<p>Die Teilchenbilder A bis C zeigen jeweils einen Aggregatzustand. Ergänze die Tabelle in Stichworten.</p>" + tab2)
-          + aufgabe(3, "Aggregatzustände bei verschiedenen Temperaturen", "sec-uebergaenge sec-bindung",
+          + aufgabe(3, "Aggregatzustände bei verschiedenen Temperaturen", "sec-kelvin sec-uebergaenge sec-bindung",
                     teil("a", l3.blatt()) + figur(abb_temperaturen(), "Abb. 1: Wasser bei verschiedenen Temperaturen (Teilchenbilder schematisch)")
                     + teil("b", "Trage ein, ob der Stoff bei der angegebenen Temperatur fest (f), flüssig (fl) oder gasförmig (g) ist.") + tab3
-                    + teil("c", "Eisen ist bei 20 °C fest, Stickstoff dagegen gasförmig. Erkläre das mit den Bindungen zwischen den Teilchen.") + linien(2))
+                    + teil("c", "Eisen ist bei 20 °C fest, Stickstoff dagegen gasförmig. Erkläre das mit den Bindungen zwischen den Teilchen.") + linien(2)
+                    # Kelvin-Skala (Abschnitt 2 der Seite) — auf Wunsch des Projektinhabers ergänzt.
+                    + teil("d", f"Rechne mit T = ϑ + 273,15 K in Kelvin um: {de(STOFFE_TEMP[0][1], 0)} °C = {luecke(18)} K und {de(STOFFE_TEMP[0][2], 0)} °C = {luecke(18)} K. "
+                                f"Der absolute Nullpunkt liegt bei 0 K = {luecke(18)} °C. Was tun die Teilchen dort? {luecke(44)}"))
           + '<div class="merke"><p><b>Merke:</b> Zugeführte Energie erhöht entweder die Bewegung der Teilchen (die Temperatur steigt) oder sie '
             'löst Bindungen zwischen den Teilchen (der Aggregatzustand ändert sich, die Temperatur bleibt gleich).</p>'
           + figur(abb_energie_wirkungen(), "Abb. 2: Zwei Wirkungen zugeführter Energie") + "</div>")
@@ -625,7 +628,10 @@ def blatt1():
                + "<h2>Aufgabe 2</h2>" + lsg2
                + "<h2>Aufgabe 3</h2><p><b>a)</b> " + l3.loesung(f"Schmelztemperatur {de(STOFFE_TEMP[0][1], 0)} °C, Siedetemperatur {de(STOFFE_TEMP[0][2], 0)} °C") + ". <b>b)</b></p>" + lsg3
                + "<p><b>c)</b> Zwischen den Eisenteilchen wirken so starke Bindungen, dass die Bewegungsenergie bei 20 °C nicht zum Lösen reicht. "
-                 "Stickstoffteilchen sind nur sehr schwach gebunden. Je stärker die Bindungen, desto höher liegen Schmelz- und Siedetemperatur.</p>"
+                 "Stickstoffteilchen sind nur sehr schwach gebunden. Je stärker die Bindungen, desto höher liegen Schmelz- und Siedetemperatur. "
+               + f"<b>d)</b> {de(STOFFE_TEMP[0][1], 0)} °C = " + w(STOFFE_TEMP[0][1] + NULLPUNKT, de(STOFFE_TEMP[0][1] + NULLPUNKT, 2), "kelvin", t=STOFFE_TEMP[0][1])
+               + f" K, {de(STOFFE_TEMP[0][2], 0)} °C = " + w(STOFFE_TEMP[0][2] + NULLPUNKT, de(STOFFE_TEMP[0][2] + NULLPUNKT, 2), "kelvin", t=STOFFE_TEMP[0][2])
+               + " K, 0 K = " + w(-NULLPUNKT, de(-NULLPUNKT, 2), "celsius", T=0) + " °C. Am absoluten Nullpunkt stehen die Teilchen still; kälter geht es nicht.</p>"
                + "<h2>Aufgabe 4</h2><p>" + lsg4 + ".</p>"
                + '<h2>Aufgabe 5</h2><div class="neben"><div style="flex: 0 0 96mm">' + figur(abb_erwaermung(E, True), "Temperaturverlauf") + "</div><div>"
                + "<p><b>a)</b> Kurve mit zwei waagerechten Stücken (B bei 0 °C, D bei 100 °C). Die Abschnitte sind "

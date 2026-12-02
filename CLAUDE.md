@@ -289,7 +289,7 @@ das Layout und verlangt, dass die PDFs auf dem Stand des Skripts sind.
 **Arbeitsblätter mit Lösungen der Physik** (Einheit Thermische Ausdehnung, Vorgabe des Projektinhabers mit eigener Vorlage
 für die Aggregatzustände): Arbeitsblatt über **zwei** Seiten A4 hoch, Lösungen über eine; Fachbegriffe zum Einsetzen, nummerierte
 Aufgaben mit Abbildungen, Tabellen und Koordinatensystemen, ein Merke-Kasten und Hinweise zum Nachschlagen. Blatt 1 setzt die
-Vorlage um (Zahlenwerte wie auf der Seite, Eisen mit 1538 °C und 2862 °C), Blatt 2 und 3 folgen ihr für Längenausdehnung und
+Vorlage um (Zahlenwerte wie auf der Seite, Eisen mit 1538 °C und 2862 °C, dazu auf Wunsch die Kelvin-Teilaufgabe 3d), Blatt 2 und 3 folgen ihr für Längenausdehnung und
 Gasgesetze mit je einer Aufgabe zu jedem Abschnitt. Gebaut von `tools/arbeitsblatt/ta-arbeitsblaetter.py` (liest die Tabellenwerte
 aus den Seiten, rechnet jede Zahl), geprüft von `tests/physik/test-arbeitsblaetter.js`. Verweise nach außen nur, wenn sie geprüft
 sind (`GEPRUEFTE_LINKS`); sonst verweisen die Blätter auf die Abschnitte des Lernpfads.

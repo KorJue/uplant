@@ -38,9 +38,9 @@ const NUR = (process.env.UPLANT_NUR || "").split(",").map((t) => t.trim()).filte
 const teil = (n) => !NUR.length || NUR.includes(n);
 
 const SEITEN = ["aggregatzustaende", "laengenausdehnung", "gasgesetze"];
-// Abschnitte, zu denen ein Blatt keine Aufgabe hat — mit Grund. Die Vorlage des Projektinhabers für die
-// Aggregatzustände fragt die Kelvin-Skala nicht ab; das Blatt zu den Gasgesetzen tut es (Aufgabe 2).
-const OHNE_AUFGABE = { aggregatzustaende: ["sec-kelvin"], laengenausdehnung: [], gasgesetze: [] };
+// Abschnitte, zu denen ein Blatt keine Aufgabe hat — mit Grund. Bisher keine: Die Kelvin-Skala der Aggregatzustände,
+// die die Vorlage des Projektinhabers nicht abfragte, hat auf seinen Wunsch die Teilaufgabe 3d bekommen.
+const OHNE_AUFGABE = { aggregatzustaende: [], laengenausdehnung: [], gasgesetze: [] };
 // Verweise nach außen nur, wenn sie geprüft sind: die vier aus der Vorlage des Projektinhabers.
 const GEPRUEFTE_LINKS = new Set([
   "https://www.leifiphysik.de/waermelehre/temperatur-und-teilchenmodell/grundwissen/teilchenmodell",
