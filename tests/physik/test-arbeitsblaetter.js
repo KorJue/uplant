@@ -329,6 +329,9 @@ function welt(achsen) {
         const stellen = (w.anzeige.split(",")[1] || "").replace(/\D/g, "").length;
         const angezeigt = zahlAus(w.anzeige.replace(/[^\d,−-]/g, ""));
         pruefe(nahe(angezeigt, soll, 0.5 * 10 ** -stellen + 1e-9), `${wo}, ${w.wo}: ${w.art} ${JSON.stringify(w.gegeben)} ergibt ${soll.toFixed(5)}, auf dem Blatt steht „${w.anzeige}“`);
+        // Ein Wert mit höchstens drei Nachkommastellen steht genau da — sonst ginge „373 K“ für 373,15 K durch, und gerade
+        // 273 statt 273,15 ist ein typischer Fehler.
+        if (Math.abs(soll * 1000 - Math.round(soll * 1000)) < 1e-6) pruefe(nahe(angezeigt, soll, 1e-6), `${wo}, ${w.wo}: ${w.art} ist genau ${de(soll, 3)}, auf dem Blatt gerundet zu „${w.anzeige}“`);
         // Was gegeben ist, steht im Text DERSELBEN Aufgabe des Arbeitsblatts — auf dem ganzen Blatt zu suchen genügt nicht,
         // „0,8“ steht dort schon als Achsenbeschriftung. Nur ein ausdrücklich markiertes Zwischenergebnis (data-zwischen,
         // V* in der Gasgleichung) steht stattdessen im Lösungsteil derselben Aufgabe.
