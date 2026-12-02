@@ -9,6 +9,7 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | Präfix | Blätter | Ziel |
 | --- | --- | --- |
 | `tm` | die fünf Termseiten der Klasse 8 (`tm-arbeitsblaetter.py`) | `mathematik/klasse-8/terme/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `ta` | die drei Physikseiten „Thermische Ausdehnung“ der Klasse 8 (`ta-arbeitsblaetter.py`, eigener Bauplan, siehe unten) | `physik/klasse-8/thermische-ausdehnung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 
 ## Der Weg zum PDF
 
@@ -56,3 +57,29 @@ Für eine Seite eines vorhandenen Präfixes: eine Funktion `blatt<k>()` nach dem
 schreiben (sie liefert Titel, Aufgaben des Arbeitsblatts, Aufgaben des Lösungsblatts) und in `BLAETTER`
 eintragen. Für einen neuen Präfix: ein eigenes Skript `<praefix>-arbeitsblaetter.py`, das wie
 `tm-arbeitsblaetter.py` die Liste `<praefix>-blaetter.txt` schreibt, und eine eigene Prüfung.
+
+## Die Physik-Arbeitsblätter (`ta`)
+
+Für die Einheit „Thermische Ausdehnung“ hat der Projektinhaber eine eigene Vorlage gegeben (Aggregatzustände); Blatt 1
+setzt sie um, Blatt 2 und 3 folgen ihr für die Längenausdehnung und die Gasgesetze. Der Bauplan unterscheidet sich von den
+Blättern zur Lernkontrolle der Terme:
+
+* **Arbeitsblatt über zwei Seiten, Lösungen über eine**, DIN A4 hoch, ohne Kopfzeile mit Datum. Jede Seite ist ein eigenes
+  `.blatt`; `blatt.js` misst jede Seite für sich.
+* **Fachbegriffe zum Einsetzen** in einem Kasten oben. Lückentexte entstehen über `Lueckentext`: Die Antworten stehen mit dem
+  Text zusammen, jede muss im Kasten stehen, und das Lösungsblatt nennt genau diese Wörter in dieser Reihenfolge.
+* **Nummerierte Aufgaben** mit Abbildungen zum Beschriften, Tabellen zum Ausfüllen und Koordinatensystemen zum Einzeichnen;
+  jede Aufgabe nennt in `data-abschnitt` den Abschnitt der Seite, den sie abfragt. Ein **Merke-Kasten** mit Abbildung, am
+  Ende **Hinweise zum Nachschlagen** — Verweise nach außen nur, wenn sie geprüft sind (die Vorlage), sonst auf die Abschnitte
+  des Lernpfads.
+* **Jede Zahl wird gerechnet:** `w(wert, anzeige, art, **angaben)` setzt sie und hängt an, woraus sie entsteht; die Prüfung
+  `tests/physik/test-arbeitsblaetter.js` rechnet jede Art mit eigener Formel nach. Tabellenwerte (Energie je Kilogramm, α, γ)
+  liest das Skript aus dem HTML der Seiten — Blatt und Seite können nicht auseinanderlaufen. Lösungsgraphen entstehen aus
+  denselben Zahlen.
+
+```bash
+cd tools/arbeitsblatt
+python3 ta-arbeitsblaetter.py        # → arbeitsblatt-ta<k>[-loesung].html, ta-blaetter.txt
+node blatt.js ta                     # jede Seite messen, dann die sechs PDFs schreiben
+```
+

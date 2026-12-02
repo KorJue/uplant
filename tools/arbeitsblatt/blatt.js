@@ -1,4 +1,4 @@
-// Misst die Arbeitsblätter und schreibt sie als PDF (DIN A4 hoch, je eine Seite).
+// Misst die Arbeitsblätter und schreibt sie als PDF (DIN A4 hoch, eine oder mehrere Seiten je Blatt).
 //
 //     node blatt.js <praefix> [--nur-messen]
 //
@@ -23,19 +23,24 @@ if (!praefix) {
 const WURZEL = path.resolve(__dirname, "..", "..");
 const liste = fs.readFileSync(path.join(__dirname, `${praefix}-blaetter.txt`), "utf8").trim().split("\n").map((z) => z.split("|"));
 
+// Ein Blatt kann mehrere Seiten haben (je ein .blatt, z. B. die Arbeitsblätter der Physik über zwei Seiten). Gemessen
+// wird jede Seite für sich; zurück kommt die vollste, und was auf irgendeiner Seite seitlich hinausragt.
 async function miss(p) {
   return p.evaluate(() => {
-    const blatt = document.querySelector(".blatt");
-    const st = getComputedStyle(blatt);
-    const innenOben = blatt.getBoundingClientRect().top + parseFloat(st.paddingTop);
-    const innenUnten = blatt.getBoundingClientRect().bottom - parseFloat(st.paddingBottom);
-    const innenRechts = blatt.getBoundingClientRect().right - parseFloat(st.paddingRight);
-    const kinder = [...blatt.children];
-    const unten = (el) => el.getBoundingClientRect().bottom + parseFloat(getComputedStyle(el).marginBottom);
-    const zuBreit = [...blatt.querySelectorAll("table, figure, .teile, .neben, .f")]
-      .filter((e) => e.getBoundingClientRect().right > innenRechts + 0.5)
-      .map((e) => (e.textContent || e.tagName).trim().slice(0, 50));
-    return { verfuegbar: innenUnten - innenOben, belegt: unten(kinder[kinder.length - 1]) - innenOben, zuBreit };
+    const seiten = [...document.querySelectorAll(".blatt")].map((blatt) => {
+      const st = getComputedStyle(blatt);
+      const innenOben = blatt.getBoundingClientRect().top + parseFloat(st.paddingTop);
+      const innenUnten = blatt.getBoundingClientRect().bottom - parseFloat(st.paddingBottom);
+      const innenRechts = blatt.getBoundingClientRect().right - parseFloat(st.paddingRight);
+      const kinder = [...blatt.children];
+      const unten = (el) => el.getBoundingClientRect().bottom + parseFloat(getComputedStyle(el).marginBottom);
+      const zuBreit = [...blatt.querySelectorAll("table, figure, .teile, .neben, .f")]
+        .filter((e) => e.getBoundingClientRect().right > innenRechts + 0.5)
+        .map((e) => (e.textContent || e.tagName).trim().slice(0, 50));
+      return { verfuegbar: innenUnten - innenOben, belegt: unten(kinder[kinder.length - 1]) - innenOben, zuBreit };
+    });
+    const voll = seiten.reduce((a, b) => (b.belegt - b.verfuegbar > a.belegt - a.verfuegbar ? b : a));
+    return { ...voll, seiten: seiten.length, zuBreit: seiten.flatMap((s) => s.zuBreit) };
   });
 }
 
@@ -55,7 +60,7 @@ async function miss(p) {
     const anteil = nat.belegt / nat.verfuegbar;
     const ok = nat.belegt <= nat.verfuegbar + 0.5 && voll.belegt <= voll.verfuegbar + 0.5 && voll.zuBreit.length === 0;
     if (!ok) fehler++;
-    console.log(`${ok ? "  " : "✗ "}${datei}: Inhalt ${nat.belegt.toFixed(1)} von ${nat.verfuegbar.toFixed(1)} px (${(100 * anteil).toFixed(1)} %)` +
+    console.log(`${ok ? "  " : "✗ "}${datei}${nat.seiten > 1 ? ` (${nat.seiten} Seiten, die vollste)` : ""}: Inhalt ${nat.belegt.toFixed(1)} von ${nat.verfuegbar.toFixed(1)} px (${(100 * anteil).toFixed(1)} %)` +
       (voll.zuBreit.length ? ` — ragt seitlich hinaus: ${voll.zuBreit.join(" | ")}` : ""));
     fertig.push([datei, ziel]);
   }
