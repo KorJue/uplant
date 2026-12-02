@@ -260,6 +260,29 @@ async function uebergaenge(page) {
     await pruefeSchema(page, s.art, wo);
     pruefe(/bleibt bei/.test(await text(page, "#ue-text")) === plateau, `${wo}: der Text beurteilt das Plateau falsch`);
   }
+  // Breit genug (Vorgabe des Projektinhabers): Bei 1200 px Fensterbreite ist die Energieachse bis 3200 kJ mindestens
+  // 960 Bildpunkte lang — vorher 500, das Erwärmen des Eises (42 kJ) war ein Strich von 7 Bildpunkten. Der Regler
+  // liegt unter der Achse: Die Mitte seines Knopfs (16 Bildpunkte breit) steht an beiden Anschlägen über ihrem Wert.
+  // Auch auf dem Telefon, wo Kurve und Regler zusammen seitlich rollen; die Seite selbst rollt nie seitlich.
+  for (const breite of [1200, 390]) {
+    await page.setViewportSize({ width: breite, height: 900 });
+    await page.locator("#ue-q").scrollIntoViewIfNeeded();
+    const m = await page.evaluate(() => {
+      const svg = document.querySelector("#ue-mount svg"), ctm = svg.getScreenCTM();
+      const px = (x) => new DOMPoint(x, 0).matrixTransform(ctm).x;
+      const marken = [...svg.querySelectorAll('g[data-diagramm="kurve"] line[data-wert-x]')].map((l) => [Number(l.dataset.wertX), px(Number(l.getAttribute("x1")))]);
+      const r = document.getElementById("ue-q"), k = r.getBoundingClientRect();
+      return { marken, links: k.left, rechts: k.right, max: Number(r.max), fenster: document.documentElement.clientWidth, seite: document.documentElement.scrollWidth };
+    });
+    const [a, z] = [m.marken[0], m.marken[m.marken.length - 1]];
+    const proKJ = (z[1] - a[1]) / (z[0] - a[0]), X = (q) => a[1] + (q - a[0]) * proKJ;
+    if (breite === 1200) pruefe(proKJ * 3200 >= 960, `Übergänge: die Energieachse ist nur ${(proKJ * 3200).toFixed(0)} Bildpunkte lang`);
+    pruefe(nahe(m.links + 8, X(0), 1.5) && nahe(m.rechts - 8, X(m.max), 1.5),
+      `Übergänge (${breite} px): der Regler liegt nicht unter der Achse — Knopf links bei ${(m.links + 8).toFixed(1)} statt ${X(0).toFixed(1)}, rechts bei ${(m.rechts - 8).toFixed(1)} statt ${X(m.max).toFixed(1)}`);
+    pruefe(m.seite <= m.fenster, `Übergänge (${breite} px): die Seite rollt seitlich (${m.seite} > ${m.fenster})`);
+  }
+  await page.setViewportSize({ width: 1200, height: 900 });
+
   // Die Zahlen im Beispiel-Kasten.
   const b = await kasten(page, "sec-uebergaenge");
   for (const [txt, w] of [["−20 °C auf 0 °C: ", 2.1 * 20], ["Schmelzen: ", 334], ["0 °C auf 100 °C: ", 4.19 * 100], ["Verdampfen: ", 2256], ["100 °C auf 120 °C: ", 2.0 * 20]]) {
@@ -419,7 +442,32 @@ async function geruest(page) {
     // Kein Vorgriff: Die absolute Temperatur entsteht in Abschnitt 2 aus dem Teilchenmodell — davor kommt sie nicht vor.
     ohneAbsolut: ["sec-teilchen"],
     formeln: ["T = ϑ + 273,15 K", "Absoluter Nullpunkt und Kelvin-Skala", "Bindungsenergie", "jeder Übergang hat seine Gegenrichtung", "Die Energie ist proportional zur Masse", "Q = 2 · (334 + 4,19 · 20) = 835,6 kJ"],
+    // Abschnitt 4 ist optional (Vorgabe des Projektinhabers): Nichts Pflichtiges verlangt die Bindungsenergie.
+    optional: ["sec-bindung"], optionalKaesten: ["Bindungsenergie"], nurOptional: /Bindungsenergie|Energiemulde|Mulde/,
+    // Jede Größe und Einheit ist erklärt, bevor sie gebraucht wird (Vorgabe des Projektinhabers: „m/s erklären …,
+    // insbesondere Theta“). Die Textform von E<sub>B</sub> und r<sub>0</sub> ist „EB“ und „r0“.
+    groessen: [
+      ["m/s", /in Meter je Sekunde \(m\/s\)/],
+      ["km/h", /1 m\/s = 3,6 km\/h/],
+      ["ϑ", /Die Temperatur in Grad Celsius heißt in der Physik ϑ — der griechische Buchstabe „Theta“/],
+      ["K", /die Kelvin-Skala mit der Einheit Kelvin \(K\)/],
+      ["T", /Die Temperatur in Kelvin heißt T\./],
+      ["Q", /Die zugeführte Energie heißt Q\./],
+      ["J", /Energie misst man in Joule \(J\)/],
+      ["kJ", /Kilojoule: 1 kJ = 1000 J/],
+      ["r", /in Abhängigkeit von ihrem Abstand r —/],
+      ["r0", /beim Abstand r0\./],
+      ["EB", /Die Tiefe der Mulde heißt Bindungsenergie EB\./],
+      ["W", /sie heißt hier W und wird in Vielfachen von EB angegeben/],
+    ],
   });
+  // Die Erklärungen rechnen richtig: 1 m/s = 3600 m je Stunde = 3,6 km/h; 500 m/s = 1800 km/h, doppelt so schnell wie
+  // 900 km/h. 1 kJ erwärmt einen Liter Wasser (1 kg) um 1 : 4,19 K — knapp ein Viertel Grad.
+  const t1 = await page.evaluate(() => document.getElementById("sec-teilchen").innerText);
+  pruefe(nahe(3600 / 1000, 3.6, 1e-12) && t1.includes("1 m/s = 3,6 km/h") && t1.includes(`500 m/s sind also ${500 * 3.6} km/h`)
+    && (500 * 3.6) / 900 === 2 && /doppelt so schnell wie ein Verkehrsflugzeug mit 900 km\/h/.test(t1), "Gerüst: die Erklärung von m/s rechnet falsch");
+  const t3 = await page.evaluate(() => document.getElementById("sec-uebergaenge").innerText);
+  pruefe(1 / C_W < 0.25 && 1 / C_W > 0.2 && /Mit 1 kJ kann man zum Beispiel einen Liter Wasser um knapp ein Viertel Grad erwärmen/.test(t3), "Gerüst: „knapp ein Viertel Grad“ für 1 kJ stimmt nicht");
 }
 
 fuehreAus(bericht, SEITE, [

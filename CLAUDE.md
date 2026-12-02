@@ -15,7 +15,7 @@ nach, bevor er etwas erfindet:
 | Terme (Klasse 8, fünf Seiten, Kachelmodell, Termeingabe) | `mathematik/klasse-8/terme/` |
 | Körper (Klasse 8, fünf Seiten, Raumpunkte, Schrägbild, Netze, Zylinder) | `mathematik/klasse-8/koerper/` |
 | Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
-| Thermische Ausdehnung (Physik, Klasse 8, drei Seiten: Aggregatzustände mit Teilchenmodell, absolutem Nullpunkt und Kelvin-Skala und Energiemulde, Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze bis zur allgemeinen Gasgleichung in zwei Schritten) | `physik/klasse-8/thermische-ausdehnung/` |
+| Thermische Ausdehnung (Physik, Klasse 8, drei Seiten: Aggregatzustände mit Teilchenmodell, absolutem Nullpunkt und Kelvin-Skala und optionaler Energiemulde, Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze bis zur allgemeinen Gasgleichung in zwei Schritten) | `physik/klasse-8/thermische-ausdehnung/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -65,6 +65,12 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   was gerade geschieht. Zahlen in Bilanzen und Beschriftungen tragen **die Stellenzahl, mit der
   gerechnet wird** — „φ(−1,49) ≈ 0,1313“ war falsch, gerechnet war φ(−1,4907).
 * **Je Abschnitt eine Kontrollfrage** (§ 4), Kästen für Merksatz, Beispiel und typischen Fehler.
+* **Jede Größe und Einheit erklärt, bevor sie gebraucht wird** — auch in Reglerbeschriftungen, Bilanzen und
+  Achsen: ϑ (Theta), m/s, Q, kJ … (Vorgabe des Projektinhabers). Die Bilanz eines Widgets steht im Quelltext
+  vor dem Merkkasten darunter; wer die Größe erst dort erklärt, ist zu spät. Die Physikprüfungen verlangen das
+  über `groessen` in `pruefeGeruest()`.
+* **Optionale Inhalte** gestrichelt, Überschrift sichtbar, der Rest eingeklappt — auf der Seite, in der
+  Formelsammlung und auf dem Arbeitsblatt gleich (§ 4, „Optionale Inhalte“).
 * **Seitenende in fester Reihenfolge:** Vernetzung, Formelsammlung, Übungsaufgaben,
   Selbsteinschätzung (§ 4).
 * **Übungsaufgaben auf vier Stufen**, gleich viele je Stufe (Grundwissen und Klasse 8: zwei,
@@ -351,9 +357,40 @@ Feste Reihenfolge am Seitenende: **Vernetzung** (`sec-vernetzung`,
 `<ul class="vernetzung-liste">` mit „Baut auf" / „Führt weiter zu"), dann
 **Formelsammlung** (`sec-formelsammlung`), dann **Übungsaufgaben**
 (`sec-uebungen` mit einem leeren Mount-`div`), zuletzt die **Selbsteinschätzung**
-(`sec-selbsteinschaetzung`). Ein optionaler Teil eines Abschnitts steht in
-`<div class="optional-teil">` mit `<span class="optional-marke">optional</span>` in seiner
-Überschrift; nichts Späteres darf auf ihm aufbauen.
+(`sec-selbsteinschaetzung`).
+
+### Optionale Inhalte
+
+Was ein Zusatz für Neugierige ist, wird überall gleich gestaltet (Vorgabe des Projektinhabers, gemeinsam in
+`assets/site.css`): **gestrichelt** umrandet, die **Überschrift** mit `<span class="optional-marke">optional</span>`
+bleibt stehen, darunter ein kurzer Hinweis zum Überspringen, und **alles Weitere ist eingeklappt**:
+
+```html
+<section class="card optional-teil" id="sec-bindung">          <!-- ganzer Abschnitt; ein Teil: <div class="optional-teil"> -->
+  <h2>4. Bindungsenergie <span class="optional-marke">optional</span></h2>
+  <p class="optional-hinweis">… Du kannst ihn überspringen … — nichts Späteres baut darauf auf.</p>
+  <details class="optional-inhalt">
+    <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    … Text, Widget, Kästen, Kontrollfrage …
+  </details>
+</section>
+```
+
+* **Nichts Späteres baut darauf auf** — auch keine andere Seite. Wo Pflichtstellen (Vernetzung, „Du brauchst …“,
+  Formelsammlungstext) Stoff eines optionalen Abschnitts nennen, sagt derselbe Satz „optional“; die
+  Physikprüfungen suchen das über `nurOptional`. Eine Pflichtaufgabe gehört nie zu einem optionalen Abschnitt.
+* Das **Ziel** in „Worum geht es hier?“ und der **Ich-kann-Satz** eines optionalen Abschnitts tragen die Marke am
+  Ende; Kontrollfragen darin zählen in der Selbsteinschätzung nicht.
+* **Übungsaufgaben** zu einem optionalen Abschnitt markiert `mathematik/aufgaben.js` selbst (gestrichelt, Marke,
+  Hinweis — nicht eingeklappt, sie wurden ja über Thema und Stufe gewählt); der Sprung „Gleich üben“ steht im
+  eingeklappten Rest.
+* **Formelsammlung:** `<div class="box optional">` mit der Marke in der Überschrift (gestrichelt). **Arbeitsblatt:**
+  `aufgabe(…, optional=True)`, gestrichelt mit Marke, hinter allen Pflichtaufgaben; das Lösungsblatt trägt die Marke
+  ebenso.
+* Geprüft über `pruefeOptionalerTeil()` aus `tests/lib/seite.js` (gestrichelt ringsum, Marke sichtbar, Rest beim Laden
+  eingeklappt, ein echter Klick klappt auf); Prüfungen, die an den Inhalt müssen, öffnen ihn mit `oeffneOptionale()` —
+  auch vor dem Kontrast im Dunkelmodus. `checkVisibility()` statt eines Rechtecks: Eingeklappter Inhalt wird in
+  Chromium auf Nachfrage trotzdem vermessen.
 
 Eingebunden werden `assets/theme.js` (vor allem anderen, gegen Aufblitzen im
 Dunkelmodus), `assets/site.css`, `mathematik/aufgaben.css`, die eigene
@@ -489,7 +526,13 @@ und teilt sich `seite.js` (eine Kopie von `koerper/seite.js` mit Einheiten der W
 Zylinder), `lernpfad.css` und die Formelsammlung (`formelsammlung.pdf`, Präfix `ta`). Die Seiten bauen der
 Reihe nach aufeinander auf: 1 Aggregatzustände (Teilchenmodell, absoluter Nullpunkt und Kelvin-Skala, Übergänge, Energiemulde), 2 Längenausdehnung
 (Messreihe → ΔL ~ ΔT, Meterstücke → ΔL ~ L₀, α, rückwärts, Dehnungsfuge, Bimetall, Thermometer),
-3 Gasgesetze. `test-lehrkraft.js`, `test-aufgaben-abschnitte.js` und `test-selbsteinschaetzung.js` finden die
+3 Gasgesetze. **Optional** sind die Energiemulde (Thema 1, Abschnitt 4) und Volumen und Thermometer (Thema 2,
+Abschnitt 7) — Vorgabe des Projektinhabers; Thema 2 und 3 bauen auf dem Teilchenmodell, der Kelvin-Skala und der
+Längenausdehnung auf, nicht auf ihnen. Die Erwärmungskurve (Thema 1, Abschnitt 3) reicht über die Karte hinaus
+(`.ta-breit`), weil das Verdampfen über fünfzigmal so viel Energie braucht wie das Erwärmen des Eises; ihr Regler
+liegt genau unter der Energieachse. Das Balkendiagramm in Thema 2, Abschnitt 3, hält seine Achse fest, solange
+nur ΔT sich ändert, und springt bei L₀ nur auf den Stufen 2, 5, 10, 20, 50, 100, 200 mm — sonst ging das Wachsen
+der Balken im Neuskalieren unter. `test-lehrkraft.js`, `test-aufgaben-abschnitte.js` und `test-selbsteinschaetzung.js` finden die
 Physikseiten selbst; die fachlichen Prüfungen stehen in `tests/physik/` (eine je Seite) und teilen
 `tests/lib/physik.js` (eigene Tabellenwerte, SVG lesen, Messuhr, Kontrollfragen, Gerüst, Ablauf). Dort gilt
 besonders § 1: Modelle (Teilchenbewegung, Energiemulde) dürfen vereinfachen, aber was sie zeigen, muss stimmen

@@ -9,7 +9,7 @@
 // der Stelle NaN (siehe CLAUDE.md, „Die Kollisionsprüfung“). Gewürfelt wird aus VORHER gefilterten
 // Listen — nie durch Verwerfen.
 
-import { num, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=1";
+import { num, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=2";
 
 const T0 = 273.15;
 const K = (theta) => theta + T0;

@@ -71,10 +71,16 @@ export function parseFlexibleNumber(raw) {
 
 // Eine einzelne Aufgabe: Titel, Angabe, Eingabe(n), Prüfen, Tipp, Neu würfeln.
 function mountAufgabe(container, def, parse) {
-  const box = el("div", { class: "aufgabe-box" });
-  box.appendChild(el("h3", {}, [def.titel, el("span", { class: "schwierigkeit-badge " + def.schwierigkeit }, def.schwierigkeit)]));
-  // Zu welchem Abschnitt die Aufgabe gehört — sichtbar, mit Verweis zurück dorthin.
   const abschnitte = abschnitteVon(def);
+  // Übt die Aufgabe einen optionalen Abschnitt, ist sie selbst optional — gestrichelt und mit Marke wie
+  // der Abschnitt (assets/site.css). Erkannt wird das an der Seite, nicht an einer Angabe der Aufgabe:
+  // So kann niemand vergessen, sie zu markieren.
+  const optional = abschnitte.some((id) => { const a = document.getElementById(id); return !!(a && a.closest(".optional-teil")); });
+  const box = el("div", { class: "aufgabe-box" + (optional ? " optional-aufgabe" : "") });
+  box.appendChild(el("h3", {}, [def.titel, el("span", { class: "schwierigkeit-badge " + def.schwierigkeit }, def.schwierigkeit),
+    optional ? el("span", { class: "optional-marke" }, "optional") : null]));
+  if (optional) box.appendChild(el("p", { class: "optional-hinweis" }, "Diese Aufgabe übt einen optionalen Abschnitt — du kannst sie überspringen."));
+  // Zu welchem Abschnitt die Aufgabe gehört — sichtbar, mit Verweis zurück dorthin.
   if (abschnitte.length) {
     const zeile = el("div", { class: "aufgabe-thema" }, abschnitte.length === 1 ? "Zum Abschnitt " : "Zu den Abschnitten ");
     abschnitte.forEach((id, i) => {
@@ -321,12 +327,14 @@ export function mountUebungsaufgaben(container, defs, opt = {}) {
   // Übungsaufgaben (ohne Skript wenigstens dorthin) und wählt dabei das Thema.
   for (const id of themen) {
     const abschnitt = document.getElementById(id);
-    if (!abschnitt || abschnitt.querySelector(":scope > .uebung-sprung")) continue;
+    // In einem eingeklappten optionalen Abschnitt gehört der Sprung zum eingeklappten Rest.
+    const ziel = abschnitt && (abschnitt.querySelector(":scope > details.optional-inhalt") || abschnitt);
+    if (!ziel || ziel.querySelector(":scope > .uebung-sprung")) continue;
     const n = defs.filter((d) => themaVon(d, folge) === id).length;
     const a = el("a", { href: "#sec-uebungen", "data-thema": id },
       `✏️ Gleich üben: ${n === 1 ? "eine Aufgabe" : n + " Aufgaben"} zu diesem Abschnitt`);
     a.addEventListener("click", () => waehleThema(id));
-    abschnitt.appendChild(el("p", { class: "uebung-sprung" }, a));
+    ziel.appendChild(el("p", { class: "uebung-sprung" }, a));
   }
 
   waehleThema(null);

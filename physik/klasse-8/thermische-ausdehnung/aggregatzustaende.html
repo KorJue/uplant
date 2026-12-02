@@ -31,7 +31,7 @@
       <li>die drei <span class="term">Aggregatzustände</span> im Teilchenmodell beschreiben — und was sich ändert, wenn es wärmer wird</li>
       <li>den <span class="term">absoluten Nullpunkt</span> mit dem Teilchenmodell erklären und Temperaturen zwischen Grad Celsius und <span class="term">Kelvin</span> umrechnen</li>
       <li>die <span class="term">Übergänge</span> zwischen den Aggregatzuständen benennen, die Erwärmungskurve von Wasser lesen und mit der Energie je Kilogramm rechnen</li>
-      <li>mit der <span class="term">Bindungsenergie</span> erklären, warum die Temperatur beim Schmelzen und Sieden stehen bleibt und warum sich Stoffe ausdehnen</li>
+      <li>mit der <span class="term">Bindungsenergie</span> erklären, warum die Temperatur beim Schmelzen und Sieden stehen bleibt und warum sich Stoffe ausdehnen <span class="optional-marke">optional</span></li>
     </ul>
     <p class="hinweis-box">💡 Du brauchst <a href="../../../mathematik/grundwissen-5-10/01-groessen-und-rechnen/01-natuerliche-zahlen-und-groessen/index.html#sec-groessen">Größen und ihre Einheiten</a>, <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">proportionale Zuordnungen</a> und die Temperatur in Grad Celsius.</p>
   </section>
@@ -40,6 +40,7 @@
   <section class="card" id="sec-teilchen">
     <h2>1. Fest, flüssig, gasförmig — im Teilchenmodell</h2>
     <p>Jeder Stoff besteht aus winzigen Teilchen, die sich ständig bewegen. Unten siehst du Wasser in allen drei Aggregatzuständen, jeweils bei zwei Temperaturen: links kälter, rechts wärmer. Drück auf ▶ oder zieh am Regler „Zeit“ und vergleiche die Bewegung.</p>
+    <p>Unter dem Bild steht, wie schnell sich die Teilchen im Mittel bewegen, in <span class="term">Meter je Sekunde</span> (m/s): So viele Meter legt ein Teilchen in einer Sekunde zurück. Weil eine Stunde 3600 Sekunden hat und 1000 m ein Kilometer sind, ist 1 m/s = 3,6 km/h. 500 m/s sind also 1800 km/h — doppelt so schnell wie ein Verkehrsflugzeug mit 900 km/h. Weit kommt ein Teilchen damit trotzdem nicht: Es stößt ständig an seine Nachbarn und ändert dabei die Richtung.</p>
     <div class="widget">
       <div class="btn-row">
         <button type="button" class="btn" id="tc-play">▶ Abspielen</button>
@@ -58,7 +59,7 @@
     </div>
     <div class="achtung-box">
       <span class="box-label">Achtung — die Teilchen selbst werden nicht größer</span>
-      Wenn sich ein Körper beim Erwärmen ausdehnt, wachsen nicht die Teilchen. Sie bewegen sich heftiger und brauchen dadurch mehr Platz — ihr <em>Abstand</em> wird größer. Warum das so ist, zeigt Abschnitt 4; wie man es berechnet, Thema 2 „Längenausdehnung“.
+      Wenn sich ein Körper beim Erwärmen ausdehnt, wachsen nicht die Teilchen. Sie bewegen sich heftiger und brauchen dadurch mehr Platz — ihr <em>Abstand</em> wird größer. Warum das so ist, zeigt der optionale Abschnitt 4; wie man es berechnet, Thema 2 „Längenausdehnung“.
     </div>
     <div class="quiz" id="quiz-teilchen"></div>
   </section>
@@ -67,6 +68,7 @@
   <section class="card" id="sec-kelvin">
     <h2>2. Wie kalt kann es werden? Der absolute Nullpunkt und die Kelvin-Skala</h2>
     <p>Wärmer heißt schneller — also heißt kälter langsamer. Je weiter ein Stoff abkühlt, desto weniger Bewegungsenergie haben seine Teilchen. Wie weit geht das? Kühle mit dem Regler ab und beobachte die Pfeile: Sie zeigen, wie schnell sich die Teilchen im Mittel bewegen. Rechts steht ihre Bewegungsenergie, verglichen mit der bei 0 °C.</p>
+    <p>Die Temperatur in Grad Celsius heißt in der Physik <span class="term">ϑ</span> — der griechische Buchstabe „Theta“. Unter der Celsius-Skala entsteht beim Abkühlen eine zweite Skala: die Kelvin-Skala mit der Einheit Kelvin (K). Die Temperatur in Kelvin heißt <span class="term">T</span>. Woher diese Skala kommt, zeigt der Regler.</p>
     <div class="widget">
       <div class="btn-row">
         <label>Temperatur ϑ: <input type="range" id="kv-stufe" min="0" max="68" step="1" value="30" style="vertical-align:middle;width:16rem"> <span id="kv-stufe-anzeige" class="wert farbe-rot"></span></label>
@@ -101,12 +103,21 @@
   <!-- 3. Übergänge -->
   <section class="card" id="sec-uebergaenge">
     <h2>3. Übergänge zwischen den Aggregatzuständen</h2>
-    <p>Ein Kilogramm Eis von −20 °C wird gleichmäßig erwärmt, bis Wasserdampf von 120 °C entsteht. Mit dem Regler führst du Energie zu. Beobachte, wann die Temperatur steigt — und wann nicht.</p>
-    <div class="widget">
+    <p>Ein Kilogramm Eis von −20 °C wird gleichmäßig erwärmt, bis Wasserdampf von 120 °C entsteht. Mit dem Regler unter der Kurve führst du Energie zu. Beobachte, wann die Temperatur steigt — und wann nicht.</p>
+    <p>Die zugeführte Energie heißt <span class="term">Q</span>. Energie misst man in <span class="term">Joule</span> (J); für die großen Mengen hier nimmt man <span class="term">Kilojoule</span>: 1 kJ = 1000 J. Mit 1 kJ kann man zum Beispiel einen Liter Wasser um knapp ein Viertel Grad erwärmen.</p>
+    <!-- Breit über die Karte hinaus: Das Verdampfen braucht 2256 kJ, das Erwärmen des Eises nur 42 kJ.
+         Auf 500 Bildpunkten war das ein Strich von 7 Bildpunkten, und der Regler sprang mit dem ersten
+         Zug ins Schmelzen. Der Regler liegt genau unter der Energieachse: Seine Stellung IST der Wert Q. -->
+    <div class="widget ta-breit">
       <div class="btn-row">
-        <label>zugeführte Energie Q: <input type="range" id="ue-q" min="0" max="3091" step="1" value="0" style="vertical-align:middle;width:16rem"> <span id="ue-q-anzeige" class="wert farbe-orange"></span></label>
+        <label for="ue-q">zugeführte Energie Q:</label> <span id="ue-q-anzeige" class="wert farbe-orange"></span>
       </div>
-      <div class="th-wrap" id="ue-mount"></div>
+      <div class="ta-kurvenfeld">
+        <div class="ta-kurvenfeld-innen">
+          <div id="ue-mount"></div>
+          <input type="range" id="ue-q" class="ta-achsenregler" min="0" max="3091" step="1" value="0">
+        </div>
+      </div>
       <div class="th-bilanz" id="ue-bilanz"></div>
       <div id="ue-text" class="event-result"></div>
     </div>
@@ -137,13 +148,17 @@
     <div class="quiz" id="quiz-uebergaenge"></div>
   </section>
 
-  <!-- 4. Bindungsenergie -->
-  <section class="card" id="sec-bindung">
-    <h2>4. Bindungsenergie — warum Stoffe sich ausdehnen</h2>
-    <p>Benachbarte Teilchen ziehen sich an, kommen sie sich zu nahe, stoßen sie sich ab. Das Bild zeigt die Energie zweier Teilchen in Abhängigkeit von ihrem Abstand r — eine <span class="term">Energiemulde</span>. In Ruhe liegt Teilchen B im tiefsten Punkt, beim Abstand r<sub>0</sub>. Führst du Energie zu, schwingt es zwischen zwei Umkehrpunkten hin und her.</p>
+  <!-- 4. Bindungsenergie: optional (Vorgabe des Projektinhabers). Die Energiemulde ist ein Modell für
+       Neugierige; Thema 2 und 3 rechnen ohne sie, und keine Pflichtaufgabe verlangt sie. -->
+  <section class="card optional-teil" id="sec-bindung">
+    <h2>4. Bindungsenergie — warum Stoffe sich ausdehnen <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Dieser Abschnitt ist ein Zusatz für Neugierige: ein Modell, das erklärt, warum sich Stoffe beim Erwärmen ausdehnen. Du kannst ihn überspringen und mit <a href="laengenausdehnung.html">Thema 2 „Längenausdehnung“</a> weitermachen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+    <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Benachbarte Teilchen ziehen sich an, kommen sie sich zu nahe, stoßen sie sich ab. Das Bild zeigt die Energie zweier Teilchen in Abhängigkeit von ihrem Abstand r — eine <span class="term">Energiemulde</span>. In Ruhe liegt Teilchen B im tiefsten Punkt, beim Abstand r<sub>0</sub>. Die Tiefe der Mulde heißt <span class="term">Bindungsenergie</span> E<sub>B</sub>. Führst du Energie zu — sie heißt hier W und wird in Vielfachen von E<sub>B</sub> angegeben —, schwingt B zwischen zwei Umkehrpunkten hin und her.</p>
     <div class="widget">
       <div class="btn-row">
-        <label>zugeführte Energie: <input type="range" id="bi-w" min="0" max="1.3" step="0.01" value="0.2" style="vertical-align:middle;width:14rem"> <span id="bi-w-anzeige" class="wert farbe-orange"></span></label>
+        <label>zugeführte Energie W: <input type="range" id="bi-w" min="0" max="1.3" step="0.01" value="0.2" style="vertical-align:middle;width:14rem"> <span id="bi-w-anzeige" class="wert farbe-orange"></span></label>
       </div>
       <div class="th-wrap" id="bi-mount"></div>
       <div class="th-bilanz" id="bi-bilanz"></div>
@@ -162,13 +177,14 @@
       Die Energiemulde ist ein Modell. In Wirklichkeit wächst der Abstand der Teilchen in Stahl bei 100 K Erwärmung nur um etwa 1,2 Tausendstel (Thema 2) — im Bild sieht man stattdessen, <em>dass</em> und <em>warum</em> er wächst.
     </div>
     <div class="quiz" id="quiz-bindung"></div>
+    </details>
   </section>
 
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
     <h2>5. Zusammenhänge</h2>
     <ul class="vernetzung-liste">
-      <li><strong>Baut auf:</strong> Dem Teilchenmodell aus dem naturwissenschaftlichen Unterricht — hier um die Temperatur als Maß für die Teilchenbewegung und die Bindungsenergie erweitert.</li>
+      <li><strong>Baut auf:</strong> Dem Teilchenmodell aus dem naturwissenschaftlichen Unterricht — hier um die Temperatur als Maß für die Teilchenbewegung erweitert und, im optionalen Abschnitt 4, um die Bindungsenergie.</li>
       <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">Proportionalen Zuordnungen</a> — doppelte Masse, doppelte Energie zum Schmelzen.</li>
       <li><strong>Führt weiter zu:</strong> <a href="laengenausdehnung.html">Thema 2 „Längenausdehnung“</a> — wie stark sich ein Stab beim Erwärmen verlängert, und warum der mittlere Teilchenabstand dabei wächst. Temperaturunterschiede stehen dort in Kelvin.</li>
       <li><strong>Führt weiter zu:</strong> <a href="gasgesetze.html">Thema 3 „Gasgesetze“</a> — im gasförmigen Zustand hängen Druck, Volumen und Temperatur besonders einfach zusammen, und zwar mit der absoluten Temperatur. Das Gesetz von Gay-Lussac führt dort noch einmal auf denselben absoluten Nullpunkt.</li>
@@ -178,7 +194,7 @@
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
     <h2>6. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit: Teilchenmodell, absoluter Nullpunkt und Kelvin-Skala, Übergänge und Erwärmungskurve, Bindungsenergie, Längen- und Volumenänderung mit Tabellen, Bimetall, die drei Gasgesetze und die allgemeine Gasgleichung — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken.</p>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit: Teilchenmodell, absoluter Nullpunkt und Kelvin-Skala, Übergänge und Erwärmungskurve, Längenänderung mit Tabellen, Dehnungsfuge, Bimetall, die drei Gasgesetze und die allgemeine Gasgleichung — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Bindungsenergie und Volumenänderung stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -200,7 +216,7 @@
       <li data-abschnitt="sec-teilchen">Ich kann die drei Aggregatzustände im Teilchenmodell beschreiben und sagen, was sich beim Erwärmen ändert.</li>
       <li data-abschnitt="sec-kelvin">Ich kann den absoluten Nullpunkt mit dem Teilchenmodell erklären und Temperaturen zwischen Grad Celsius und Kelvin umrechnen.</li>
       <li data-abschnitt="sec-uebergaenge">Ich kann die Übergänge benennen, die Erwärmungskurve von Wasser lesen und mit der Energie je Kilogramm rechnen.</li>
-      <li data-abschnitt="sec-bindung">Ich kann mit der Bindungsenergie erklären, warum die Temperatur beim Schmelzen und Sieden stehen bleibt und warum sich Stoffe ausdehnen.</li>
+      <li data-abschnitt="sec-bindung">Ich kann mit der Bindungsenergie erklären, warum die Temperatur beim Schmelzen und Sieden stehen bleibt und warum sich Stoffe ausdehnen. <span class="optional-marke">optional</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -216,6 +232,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="aggregatzustaende.js?v=4"></script>
+<script type="module" src="aggregatzustaende.js?v=5"></script>
 </body>
 </html>

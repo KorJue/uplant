@@ -80,16 +80,20 @@ const FILTER = (process.env.UPLANT_SEITEN || "").split(",").filter(Boolean);
           for (const box of document.querySelectorAll("#exercises-mount .schwierigkeit-tab-panel .aufgabe-box")) {
             const zeile = box.querySelector(".aufgabe-thema");
             const ab = zeile ? [...zeile.querySelectorAll("a")].map((a) => a.getAttribute("href").slice(1)) : [];
-            aufgaben.push({ tab: i, titel: box.querySelector("h3").childNodes[0].textContent.trim(), ab });
+            aufgaben.push({ tab: i, titel: box.querySelector("h3").childNodes[0].textContent.trim(), ab,
+              optional: box.classList.contains("optional-aufgabe"), marke: !!box.querySelector("h3 .optional-marke") });
           }
         });
         tabs[0].click();
         const themen = [...document.querySelectorAll("#exercises-mount .aufgaben-themen button")].map((b) => ({ id: b.dataset.thema || null, text: b.textContent.trim() }));
+        // In einem optionalen Abschnitt steht der Sprung im eingeklappten Rest, sonst am Ende des Abschnitts.
         const spruenge = [...document.querySelectorAll(".uebung-sprung a")].map((a) => ({
           abschnitt: a.closest("section[id]").id, thema: a.dataset.thema, href: a.getAttribute("href"), text: a.textContent.trim(),
-          zuletzt: a.closest("section[id]").lastElementChild === a.closest(".uebung-sprung"),
+          zuletzt: (a.closest("details.optional-inhalt") || a.closest("section[id]")).lastElementChild === a.closest(".uebung-sprung"),
+          optional: !!a.closest("section.optional-teil"), eingeklappt: !!a.closest("details.optional-inhalt"),
         }));
-        return { folge, ue, tabs: tabs.length, aufgaben, themen, spruenge, keinThema };
+        const optionale = [...document.querySelectorAll("main section.optional-teil[id]")].map((x) => x.id);
+        return { folge, ue, tabs: tabs.length, aufgaben, themen, spruenge, keinThema, optionale };
       }, KEIN_THEMA);
       aufgabenGesamt += bestand.aufgaben.length;
       const pos = (id) => bestand.folge.indexOf(id);
@@ -101,6 +105,9 @@ const FILTER = (process.env.UPLANT_SEITEN || "").split(",").filter(Boolean);
           pruefe(pos(id) >= 0 && pos(id) < bestand.ue && !KEIN_THEMA.includes(id), `${wo}: „${a.titel}“ verweist auf ${id} — kein Erarbeitungsabschnitt vor den Übungsaufgaben`);
         }
         pruefe(new Set(a.ab).size === a.ab.length, `${wo}: „${a.titel}“ nennt einen Abschnitt doppelt`);
+        // Eine Aufgabe zu einem optionalen Abschnitt ist selbst optional: gestrichelt und mit Marke (mathematik/aufgaben.js).
+        const optional = a.ab.some((id) => bestand.optionale.includes(id));
+        pruefe(a.optional === optional && a.marke === optional, `${wo}: „${a.titel}“ ${optional ? "übt einen optionalen Abschnitt, ist aber nicht" : "ist Pflicht, aber"} als optional markiert`);
       }
 
       // ---- Themenleiste ----
@@ -156,12 +163,13 @@ const FILTER = (process.env.UPLANT_SEITEN || "").split(",").filter(Boolean);
       pruefe(JSON.stringify(sprungAn) === JSON.stringify(sollThemen), `${wo}: Sprünge in ${sprungAn.join(", ")} statt ${sollThemen.join(", ")}`);
       for (const s of bestand.spruenge) {
         const n = bestand.aufgaben.filter((a) => thema(a) === s.abschnitt).length;
-        pruefe(s.thema === s.abschnitt && s.href === "#sec-uebungen" && s.zuletzt, `${wo}: der Sprung in ${s.abschnitt} ist falsch gebaut — ${JSON.stringify(s)}`);
+        pruefe(s.thema === s.abschnitt && s.href === "#sec-uebungen" && s.zuletzt && s.optional === s.eingeklappt, `${wo}: der Sprung in ${s.abschnitt} ist falsch gebaut — ${JSON.stringify(s)}`);
         pruefe(s.text.includes(n === 1 ? "eine Aufgabe" : `${n} Aufgaben`), `${wo}: der Sprung in ${s.abschnitt} nennt nicht ${n} Aufgaben — „${s.text}“`);
       }
       // Einen Sprung wirklich anklicken: Thema gewählt, Übungsaufgaben im Bild.
-      if (bestand.spruenge.length) {
-        const s = bestand.spruenge[Math.floor(bestand.spruenge.length / 2)];
+      const offen = bestand.spruenge.filter((x) => !x.eingeklappt);
+      if (offen.length) {
+        const s = offen[Math.floor(offen.length / 2)];
         await page.locator(`#${s.abschnitt} .uebung-sprung a`).scrollIntoViewIfNeeded();
         await page.locator(`#${s.abschnitt} .uebung-sprung a`).click();
         await page.waitForTimeout(150);

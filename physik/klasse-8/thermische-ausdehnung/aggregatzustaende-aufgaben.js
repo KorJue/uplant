@@ -10,7 +10,7 @@
 // steht an der Stelle NaN (siehe CLAUDE.md, „Die Kollisionsprüfung“). Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen.
 
-import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=1";
+import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=2";
 
 // Energie je Kilogramm (kJ) und je Kilogramm und Kelvin (kJ/K) — wie in der Tabelle der Seite.
 const C_EIS = 2.1, Q_S = 334, C_W = 4.19, Q_V = 2256;
@@ -250,8 +250,9 @@ const K1_KANDIDATEN = spaeter(() => [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.75, 0
 const K1 = {
   schwierigkeit: "komplex",
   titel: "Dampf schmilzt Eis",
-  // Verbindet die Energie je Kilogramm (3) mit der Bindungsenergie (4): Verdampfen trennt die Teilchen ganz.
-  abschnitt: ["sec-uebergaenge", "sec-bindung"],
+  // Gehört zu Abschnitt 3, nicht zur Bindungsenergie (4): Die ist optional, und nichts Pflichtiges darf sie
+  // verlangen. Die Begründung in der Musterlösung kommt mit dem Teilchenmodell aus Abschnitt 1 aus.
+  abschnitt: "sec-uebergaenge",
   generate() {
     const v = ohneKollision(K1_KANDIDATEN(), (v) => [(v.mD * Q_V) / Q_S, ...k1Fehler(v).map((x) => x[0])], 0.02);
     const { mD } = v, Q = mD * Q_V, mE = Q / Q_S;
@@ -261,7 +262,7 @@ const K1 = {
       hinweis: hinweisAus(k1Fehler(v)),
       tipps: ["Beim Kondensieren wird genauso viel Energie frei, wie das Verdampfen gebraucht hat: 2256 kJ je kg.", "Diese Energie durch 334 kJ je kg teilen — so viel Kilogramm Eis schmelzen."],
       musterloesungHtml: `Frei beim Kondensieren: ${num(mD, 2)} · 2256 kJ = ${num(Q, 2)} kJ<br>Geschmolzenes Eis: ${num(Q, 2)} kJ : 334 kJ je kg ≈ <strong>${zwei(mE)} kg</strong><br>` +
-        `Warum so viel? Beim Verdampfen werden die Teilchen ganz voneinander getrennt — sie müssen die ganze Energiemulde verlassen. Beim Schmelzen lösen sie sich nur aus dem Gitter und bleiben dicht beieinander. Deshalb setzt Kondensieren je Kilogramm fast siebenmal so viel Energie frei, wie Schmelzen braucht.`,
+        `Warum so viel? Beim Verdampfen werden die Teilchen ganz voneinander getrennt und fliegen danach frei durch den Raum. Beim Schmelzen lösen sie sich nur aus dem Gitter und bleiben dicht beieinander. Deshalb setzt Kondensieren je Kilogramm fast siebenmal so viel Energie frei, wie Schmelzen braucht.`,
     };
   },
 };

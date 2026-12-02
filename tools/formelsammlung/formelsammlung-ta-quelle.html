@@ -35,6 +35,14 @@
   .box.warn h2 { color: #8a5b0a; }
   .box.merk { border-color: #7ec699; background: #f4fbf6; }
   .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
   p { margin: 0 0 0.9mm; }
   p:last-child { margin-bottom: 0; }
   ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
@@ -105,8 +113,8 @@
       <p>1 kg Eis von −20 °C bis Dampf von 120 °C. Beim Schmelzen (0 °C) und Sieden (100 °C) bleibt die Temperatur gleich, obwohl Energie zugeführt wird.</p>
     </div>
 
-    <div class="box">
-      <h2>Bindungsenergie</h2>
+    <div class="box optional">
+      <h2>Bindungsenergie <span class="optional-marke">optional</span></h2>
       <figure>[[FIG6]]</figure>
       <p>Energie zweier Teilchen über ihrem Abstand. Die <b>Bindungsenergie</b> E<sub>B</sub> ist die Tiefe der Mulde: so viel Energie braucht man mindestens, um zwei Teilchen zu trennen.</p>
       <p><b>Ausdehnung:</b> Links steil, rechts flach — mit mehr Energie schwingen die Teilchen nach außen weiter als nach innen, die Mitte wandert nach außen.</p>
@@ -159,8 +167,8 @@
       <p>Zwei verbundene Metallstreifen. Beim Erwärmen krümmt sich der Streifen zur Seite des <b>kleineren</b> α: Das Metall mit dem größeren α liegt außen, auf dem längeren Bogen. <b>Modell:</b> 60 mm Kupfer und Stahl, 100 K: Unterschied 0,06 · (0,017 − 0,012) · 100 = 0,03 mm; bei 0,5 mm Abstand der Mittellinien ein Winkel von 0,03 : 0,5 = 0,06 (Bogenmaß). Anwendung: Bimetallschalter im Bügeleisen.</p>
     </div>
 
-    <div class="box wide">
-      <h2>Flüssigkeiten: Volumenänderung und Thermometer</h2>
+    <div class="box wide optional">
+      <h2>Flüssigkeiten: Volumenänderung und Thermometer <span class="optional-marke">optional</span></h2>
       <div class="zwei">
         <div>
           <p class="zentral f gross">ΔV = γ · V<sub>0</sub> · ΔT &nbsp;&nbsp;&nbsp; h = <span class="bruch"><span class="z">ΔV</span><span class="n">A</span></span></p>
