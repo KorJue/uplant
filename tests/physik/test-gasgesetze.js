@@ -1,4 +1,4 @@
-// Fachliche Prüfung: Physik, Klasse 8, Thermische Ausdehnung, Thema 3 „Gasgesetze“.
+// Fachliche Prüfung: Physik, Klasse 8, Thermische Ausdehnung, Thema 2 „Gasgesetze“.
 //
 // Nachgerechnet wird mit eigenen Formeln und Konstanten (tests/lib/physik.js), die Zeichnungen werden aus dem
 // SVG zurückgelesen (Maßstab aus Gitterlinien data-wert und Achsenmarken data-wert-x):
@@ -203,12 +203,19 @@ async function aufgaben(page) {
 const ABSCHNITTE = ["sec-gay-lussac", "sec-boyle", "sec-amontons", "sec-gasgleichung"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 4, brot: "3. Gasgesetze",
-    karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "gasgesetze.html", "3. Gasgesetze"]],
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 4, brot: "2. Gasgesetze",
+    karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "gasgesetze.html", "2. Gasgesetze"]],
     formeln: ["T = ϑ + 273,15 K", "p1 · V1 = p2 · V2", "Allgemeine Gasgleichung", "Boyle-Mariotte", "Amontons"],
-    // Die Volumenausdehnung (Thema 2, Abschnitt 7) und die Energiemulde (Thema 1, Abschnitt 4) sind optional: Diese
+    // Die Volumenausdehnung (Thema 1, Abschnitt 7) und die Energiemulde (Thema 3, Abschnitt 4) sind optional: Diese
     // Seite baut nicht auf ihnen auf und nennt sie nur mit dem Hinweis „optional“.
     nurOptional: /Bindungsenergie|Energiemulde|Volumenausdehnung|Ethanol|γ|Kapillare/,
+    // ϑ und K (für Unterschiede) kennt die Seite aus Thema 1; neu sind Druck, Volumen und die absolute Temperatur.
+    groessen: [
+      ["p", /Der Kolben drückt immer gleich stark, der Druck p bleibt also gleich/],
+      ["V", /das Volumen heißt V\./],
+      ["T", /erhält man die absolute Temperatur T = ϑ \+ 273,15 K/],
+      ["bar", /Am Anfang sind 2,0 l Luft bei 1,0 bar eingeschlossen\. Den Druck misst man in bar/],
+    ],
   });
   // Der Vergleich in der Vernetzung rechnet richtig: 1 : 273,15 je Kelvin sind 1000 ml : 273,15 ≈ 3,7 ml je Liter;
   // Ethanol dehnt sich um 1,1 ml je Liter und Kelvin aus, Stahl um 3 · α ml je Liter (ein Würfel in drei Richtungen).
@@ -217,12 +224,18 @@ async function geruest(page) {
   pruefe(nahe(gas, 3.7, 0.05) && gas / GAMMA.Ethanol > 3 && gas / GAMMA.Ethanol < 4 && Math.round(gas / (3 * ALPHA.Stahl) / 100) === 1
     && /rund 3,7 ml je Liter/.test(vz) && /mehr als dreimal so stark wie Ethanol und hundertmal so stark wie Stahl/.test(vz) && /optionalen Abschnitt 7/.test(vz),
     "Gerüst: der Vergleich mit Flüssigkeiten und Stahl in der Vernetzung stimmt nicht oder ist nicht als optional genannt");
-  // Die Kelvin-Skala kommt aus Thema 1: Abschnitt 1 verweist dorthin, rechnet mit T = ϑ + 273,15 K und erkennt den
-  // absoluten Nullpunkt wieder — eine zweite Definition der Skala steht hier nicht.
-  const s1 = await page.evaluate(() => ({ text: document.getElementById("sec-gay-lussac").innerText, links: [...document.querySelectorAll("#sec-gay-lussac a")].map((a) => a.getAttribute("href")), def: !!document.querySelector("#sec-gay-lussac .definition-box") }));
-  pruefe(/273,15/.test(s1.text) && /absoluten Nullpunkt/.test(s1.text) && s1.links.includes("aggregatzustaende.html#sec-kelvin") && !s1.def, "Gerüst: Abschnitt 1 verweist nicht auf die Kelvin-Skala aus Thema 1 oder definiert sie noch einmal");
-  const vernetzung = await page.evaluate(() => [...document.querySelectorAll("#sec-vernetzung a")].map((a) => a.getAttribute("href")));
-  pruefe(vernetzung.includes("aggregatzustaende.html#sec-kelvin"), "Gerüst: die Vernetzung nennt die Kelvin-Skala aus Thema 1 nicht");
+  // Die Kelvin-Skala entsteht hier (Vorgabe des Projektinhabers: jede Seite auf ihrem Weg): Abschnitt 1 verlängert
+  // die Gerade bis V = 0, nennt dort den absoluten Nullpunkt und definiert T = ϑ + 273,15 K — vor dem Abschnitt kein
+  // „absolut“ und kein „273“, und die Teilchenbewegung am Nullpunkt (Thema 3) steht nur unter „Führt weiter zu“.
+  const s1 = await page.evaluate(() => ({ text: document.getElementById("sec-gay-lussac").innerText, def: (document.querySelector("#sec-gay-lussac .definition-box") || { innerText: "" }).innerText }));
+  pruefe(/Verlängert man die Gerade nach links/.test(s1.text) && /−273,15 °C das Volumen null/.test(s1.text) && /absoluter Nullpunkt/.test(s1.text),
+    "Gerüst: Abschnitt 1 leitet den absoluten Nullpunkt nicht aus der verlängerten Geraden her");
+  pruefe(s1.def.includes("T = ϑ + 273,15 K") && s1.def.includes("0 K = −273,15 °C") && s1.def.includes("0 °C = 273,15 K") && /negatives Volumen/.test(s1.def),
+    "Gerüst: die Definition der Kelvin-Skala fehlt in Abschnitt 1 oder ist unvollständig");
+  const vorher = await page.evaluate(() => document.querySelector("main > section.card:first-of-type").textContent);
+  pruefe(!/273/.test(vorher), "Gerüst: „Worum geht es hier?“ nennt 273,15 schon vor der Herleitung");
+  const teilchen = await page.evaluate(() => [...document.querySelectorAll("main section[id]:not(#sec-vernetzung)")].map((x) => x.textContent).join(" "));
+  pruefe(!/stehen (die Teilchen )?still|Stillstand/.test(teilchen), "Gerüst: die Seite erklärt den Nullpunkt mit stillstehenden Teilchen — das ist Thema 3");
 }
 
 fuehreAus(bericht, SEITE, [

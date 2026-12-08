@@ -88,7 +88,7 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   pruefe(gleich(await sichtbar("/index.html"), ["physik/index.html"]), "Physik Klasse 8: auf der Startseite ist nicht genau die Physik-Karte zu sehen");
   pruefe((await sichtbar("/physik/index.html")).includes("klasse-8/index.html"), "Physik Klasse 8: die Karte „Klasse 8“ unter Physik bleibt verborgen");
   pruefe((await sichtbar("/physik/klasse-8/index.html")).includes("thermische-ausdehnung/index.html"), "Physik Klasse 8: die Karte „Thermische Ausdehnung“ bleibt verborgen");
-  pruefe(gleich(await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html"), ["aggregatzustaende.html", "laengenausdehnung.html", "gasgesetze.html"]), "Physik Klasse 8: die drei Themen sind nicht alle zu sehen");
+  pruefe(gleich(await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html"), ["laengenausdehnung.html", "gasgesetze.html", "aggregatzustaende.html"]), "Physik Klasse 8: die drei Themen sind nicht alle zu sehen");
   pruefe((await sichtbar("/mathematik/index.html")).length === 0, "Physik Klasse 8: Mathematik ist mit freigeschaltet");
 
   // Mathematik Klasse 8 (8 × 1) zeigt keine Physik.

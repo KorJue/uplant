@@ -1,7 +1,8 @@
-// Seite 2 „Längenausdehnung“ der Einheit „Thermische Ausdehnung“ (Physik, Klasse 8).
+// Seite 1 „Längenausdehnung“ der Einheit „Thermische Ausdehnung“ (Physik, Klasse 8).
 //
 // Didaktische Reihenfolge — jeder Abschnitt benutzt nur, was davor steht:
-//   1. Messreihe am Kupferrohr: ΔL ~ ΔT                (Kelvin nur als Temperaturdifferenz)
+//   1. Messreihe am Kupferrohr: ΔL ~ ΔT                (ϑ, ΔT und Kelvin nur als Temperaturdifferenz;
+//                                                         die Kelvin-Skala selbst entsteht erst in Thema 2)
 //   2. L0 Meter aus je 1 m: ΔL ~ L0                     (jedes Meterstück wie in 1)
 //   3. Fünf Stoffe nebeneinander: α, ΔL = α · L0 · ΔT  (fasst 1 und 2 zusammen)
 //   4. Rückwärts: α aus einer Messung, Stoff erkennen  (3 umgestellt)

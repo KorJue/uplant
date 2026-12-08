@@ -122,6 +122,7 @@ async function pruefeQuizze(page, pruefe, anzahl, RICHTIG) {
 //      ohneAbsolut: [ids ohne absolute Temperatur], formeln: [Formeln, die in der Quelle der Formelsammlung stehen],
 //      optional: [ids der optionalen Abschnitte], optionalKaesten: [Überschriften ihrer Kästen in der Formelsammlung],
 //      nurOptional: Ausdruck für Stoff optionaler Abschnitte (auch anderer Seiten), groessen: [[Zeichen, Erklärung]] }
+// Die Reihenfolge der Themen liest die Prüfung aus dem Menü der Einheit (thermische-ausdehnung/index.html).
 const PDF = "physik/klasse-8/thermische-ausdehnung/formelsammlung.pdf";
 const QUELLE = "tools/formelsammlung/formelsammlung-ta-quelle.html";
 async function pruefeGeruest(page, pruefe, o) {
@@ -135,8 +136,51 @@ async function pruefeGeruest(page, pruefe, o) {
   const saetze = await page.evaluate(() => [...document.querySelectorAll("#se-liste li")].map((l) => l.dataset.abschnitt));
   pruefe(ziele === o.ziele && JSON.stringify(saetze) === JSON.stringify(o.abschnitte), `Gerüst: ${ziele} Ziele, Selbsteinschätzung zu ${saetze.join(", ")}`);
   for (const id of o.ohneAbsolut || []) {
-    const t = await page.evaluate((i) => document.getElementById(i).innerText, id);
-    pruefe(!/273|absolute/.test(t), `Gerüst: ${id} benutzt die absolute Temperatur, bevor die Gasgesetze sie einführen`);
+    const t = await page.evaluate((i) => document.getElementById(i).textContent, id);
+    // „,15 K“: Eine Temperatur in Kelvin wie 293,15 K ist eine absolute Temperatur, auch ohne „273“ im Text.
+    const m = t.match(/273|absolut|\d,15\s?K\b/);
+    pruefe(!m, `Gerüst: ${id} benutzt die absolute Temperatur („${m && m[0]}“), bevor die Gasgesetze sie einführen`);
+  }
+
+  // Kein Thema greift auf ein späteres vor (§ 1). Die Reihenfolge steht im Menü der Einheit — wird sie dort umgestellt,
+  // zieht diese Prüfung mit. Verweise auf eine spätere Seite und „Thema N“ eines späteren Themas stehen nur unter
+  // „Führt weiter zu“ in der Vernetzung; die eigene Nummer nennt die Seite nicht als „Thema“, und wo ein Titel dabeisteht
+  // („Thema 1 „Längenausdehnung““), ist es der aus dem Menü.
+  const menue = fs.readFileSync(path.join(WURZEL, "physik/klasse-8/thermische-ausdehnung/index.html"), "utf8");
+  const themen = [...menue.matchAll(/<a class="menu-card"[^>]*href="([^"]+)"[^>]*>\s*<h2>(\d+)\. ([^<]+)<\/h2>/g)]
+    .map((m) => ({ datei: m[1], nr: Number(m[2]), titel: m[3].trim() }));
+  const eigen = themen.find((t) => o.seite.endsWith("/" + t.datei));
+  pruefe(!!eigen && o.brot === `${eigen.nr}. ${eigen.titel}`, `Gerüst: im Menü der Einheit steht die Seite als „${eigen ? eigen.nr + ". " + eigen.titel : "—"}“, die Brotkrumen sagen „${o.brot}“`);
+  if (eigen) {
+    const funde = await page.evaluate((dateien) => {
+      const k = document.querySelector("main").cloneNode(true);
+      k.querySelectorAll("section[data-lehrkraft]").forEach((x) => x.remove());
+      const weiter = (e) => { const li = e.closest("#sec-vernetzung li"); return !!li && /^\s*Führt weiter zu/.test(li.textContent); };
+      const links = [...k.querySelectorAll("a[href]")].filter((a) => dateien.includes(a.getAttribute("href").split("#")[0]))
+        .map((a) => ({ href: a.getAttribute("href"), text: a.textContent.trim(), weiter: weiter(a) }));
+      const bloecke = new Map();
+      const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        const b = n.parentElement.closest("p, li, div, td, th, h2, h3, text, summary, figcaption") || k;
+        bloecke.set(b, (bloecke.get(b) || "") + n.textContent);
+      }
+      return { links, texte: [...bloecke].map(([b, t]) => ({ t: t.replace(/\s+/g, " "), weiter: weiter(b) })) };
+    }, themen.map((t) => t.datei));
+    for (const l of funde.links) {
+      const ziel = themen.find((t) => t.datei === l.href.split("#")[0]);
+      pruefe(ziel.nr < eigen.nr || (ziel.nr > eigen.nr && l.weiter), `Gerüst: der Verweis „${l.text}“ (${l.href}) führt zu Thema ${ziel.nr} — nach vorn nur unter „Führt weiter zu“`);
+    }
+    for (const { t, weiter } of funde.texte) {
+      for (const m of t.matchAll(/Them(?:a|en) (\d+(?:(?:, | und )\d+)*)/g)) {
+        for (const nr of m[1].split(/, | und /).map(Number)) {
+          pruefe(nr !== eigen.nr && (nr < eigen.nr || weiter), `Gerüst: „${m[0]}“ ${nr === eigen.nr ? "ist die Seite selbst" : "greift vor"} — „${t.trim().slice(0, 140)}“`);
+        }
+      }
+      for (const m of t.matchAll(/Thema (\d+) „([^“]+)“/g)) {
+        const th = themen.find((x) => x.nr === Number(m[1]));
+        pruefe(!!th && th.titel === m[2], `Gerüst: „${m[0]}“, im Menü heißt Thema ${m[1]} „${th ? th.titel : "—"}“`);
+      }
+    }
   }
   const rahmen = await page.evaluate((brot) => ({
     brot: document.querySelector("nav.breadcrumb").innerText.trim().endsWith(brot),
@@ -225,11 +269,13 @@ async function pruefeGeruest(page, pruefe, o) {
   }
 
   // Jede Größe und Einheit ist erklärt, bevor sie gebraucht wird: Ihr erstes Vorkommen auf der Seite (Text, Bilanzen,
-  // Beschriftungen der Zeichnungen, in der Reihenfolge der Seite) liegt in dem Satz, der sie erklärt.
+  // Beschriftungen der Zeichnungen, in der Reihenfolge der Seite) steht nicht vor dem Satz, der sie erklärt. Eine zweite
+  // Schreibweise (L₀ in der Zeichnung, L<sub>0</sub> im Text) bekommt denselben Satz.
   if (o.groessen) {
     const t = await page.evaluate(() => {
       const k = document.querySelector("main").cloneNode(true);
-      k.querySelectorAll("section[data-lehrkraft]").forEach((x) => x.remove());
+      // Die Ziele in „Worum geht es hier?“ und die Überschriften nennen Formeln als Vorschau; erklärt wird im Text.
+      k.querySelectorAll("section[data-lehrkraft], :scope > section.card:first-of-type, h2, h3").forEach((x) => x.remove());
       return k.textContent.replace(/\s+/g, " ");
     });
     const rand = "A-Za-zÄÖÜäöüßα-ωΑ-Ω0-9₀-₉";
@@ -237,7 +283,7 @@ async function pruefeGeruest(page, pruefe, o) {
       const re = new RegExp(`(?<![${rand}])${zeichen.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}(?![${rand}])`);
       const erst = t.search(re);
       const m = erklaerung.exec(t);
-      pruefe(erst >= 0 && !!m && m.index <= erst && erst < m.index + m[0].length,
+      pruefe(erst >= 0 && !!m && m.index <= erst,
         `Gerüst: „${zeichen}“ kommt zuerst ${erst < 0 ? "gar nicht" : `in „…${t.slice(Math.max(0, erst - 60), erst + 30)}…“`} vor — ${m ? "die Erklärung steht erst danach" : "die Erklärung fehlt"}`);
     }
   }

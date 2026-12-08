@@ -1,4 +1,4 @@
-// Fachliche Prüfung: Physik, Klasse 8, Thermische Ausdehnung, Thema 1 „Aggregatzustände“.
+// Fachliche Prüfung: Physik, Klasse 8, Thermische Ausdehnung, Thema 3 „Aggregatzustände“.
 //
 // Nachgerechnet wird mit eigenen Formeln und Konstanten (tests/lib/physik.js), die Zeichnungen werden aus dem
 // SVG zurückgelesen (Maßstab aus Gitterlinien data-wert und Achsenmarken data-wert-x):
@@ -437,10 +437,8 @@ async function geruest(page) {
   const liste = (skript.match(/UEBERGAENGE = \[([\s\S]*?)\n\]/) || ["", ""])[1];
   pruefe(Object.values(UEBERGAENGE).every(([b]) => liste.includes(`"${b}"`)), "Formelsammlung: in der Figur der Übergänge fehlt ein Begriff");
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 4, brot: "1. Aggregatzustände",
-    karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "aggregatzustaende.html", "1. Aggregatzustände"]],
-    // Kein Vorgriff: Die absolute Temperatur entsteht in Abschnitt 2 aus dem Teilchenmodell — davor kommt sie nicht vor.
-    ohneAbsolut: ["sec-teilchen"],
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 4, brot: "3. Aggregatzustände",
+    karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "aggregatzustaende.html", "3. Aggregatzustände"]],
     formeln: ["T = ϑ + 273,15 K", "Absoluter Nullpunkt und Kelvin-Skala", "Bindungsenergie", "jeder Übergang hat seine Gegenrichtung", "Die Energie ist proportional zur Masse", "Q = 2 · (334 + 4,19 · 20) = 835,6 kJ"],
     // Abschnitt 4 ist optional (Vorgabe des Projektinhabers): Nichts Pflichtiges verlangt die Bindungsenergie.
     optional: ["sec-bindung"], optionalKaesten: ["Bindungsenergie"], nurOptional: /Bindungsenergie|Energiemulde|Mulde/,
@@ -450,8 +448,8 @@ async function geruest(page) {
       ["m/s", /in Meter je Sekunde \(m\/s\)/],
       ["km/h", /1 m\/s = 3,6 km\/h/],
       ["ϑ", /Die Temperatur in Grad Celsius heißt in der Physik ϑ — der griechische Buchstabe „Theta“/],
-      ["K", /die Kelvin-Skala mit der Einheit Kelvin \(K\)/],
-      ["T", /Die Temperatur in Kelvin heißt T\./],
+      ["K", /Die Kelvin-Skala mit der Einheit Kelvin \(K\) beginnt am absoluten Nullpunkt/],
+      ["T", /die Temperatur in Kelvin heißt T \(Thema 2\)/],
       ["Q", /Die zugeführte Energie heißt Q\./],
       ["J", /Energie misst man in Joule \(J\)/],
       ["kJ", /Kilojoule: 1 kJ = 1000 J/],
@@ -466,6 +464,11 @@ async function geruest(page) {
   const t1 = await page.evaluate(() => document.getElementById("sec-teilchen").innerText);
   pruefe(nahe(3600 / 1000, 3.6, 1e-12) && t1.includes("1 m/s = 3,6 km/h") && t1.includes(`500 m/s sind also ${500 * 3.6} km/h`)
     && (500 * 3.6) / 900 === 2 && /doppelt so schnell wie ein Verkehrsflugzeug mit 900 km\/h/.test(t1), "Gerüst: die Erklärung von m/s rechnet falsch");
+  // Der absolute Nullpunkt ist aus Thema 2 bekannt: Abschnitt 2 knüpft an die Gerade von Gay-Lussac an und stellt den
+  // zweiten Weg — die Teilchenbewegung — daneben, statt die Skala neu einzuführen.
+  const s2 = await page.evaluate(() => ({ text: document.getElementById("sec-kelvin").innerText, links: [...document.querySelectorAll("#sec-kelvin a")].map((a) => a.getAttribute("href")) }));
+  pruefe(s2.links.includes("gasgesetze.html#sec-gay-lussac") && /die Gerade von Gay-Lussac gezeigt: Bei −273,15 °C wäre das Volumen eines Gases null/.test(s2.text)
+    && /Zwei ganz verschiedene Wege führen auf dieselbe Temperatur/.test(s2.text), "Gerüst: Abschnitt 2 knüpft nicht an den absoluten Nullpunkt aus Thema 2 an");
   const t3 = await page.evaluate(() => document.getElementById("sec-uebergaenge").innerText);
   pruefe(1 / C_W < 0.25 && 1 / C_W > 0.2 && /Mit 1 kJ kann man zum Beispiel einen Liter Wasser um knapp ein Viertel Grad erwärmen/.test(t3), "Gerüst: „knapp ein Viertel Grad“ für 1 kJ stimmt nicht");
 }

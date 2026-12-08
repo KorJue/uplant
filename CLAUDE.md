@@ -15,7 +15,7 @@ nach, bevor er etwas erfindet:
 | Terme (Klasse 8, fünf Seiten, Kachelmodell, Termeingabe) | `mathematik/klasse-8/terme/` |
 | Körper (Klasse 8, fünf Seiten, Raumpunkte, Schrägbild, Netze, Zylinder) | `mathematik/klasse-8/koerper/` |
 | Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
-| Thermische Ausdehnung (Physik, Klasse 8, drei Seiten: Aggregatzustände mit Teilchenmodell, absolutem Nullpunkt und Kelvin-Skala und optionaler Energiemulde, Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze bis zur allgemeinen Gasgleichung in zwei Schritten) | `physik/klasse-8/thermische-ausdehnung/` |
+| Thermische Ausdehnung (Physik, Klasse 8, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -524,13 +524,15 @@ Hinweise für Lehrkräfte (dort mit dem Lehrplan Physik und den Bildungsstandard
 und teilt sich `seite.js` (eine Kopie von `koerper/seite.js` mit Einheiten der Wärmelehre in `parseZahl()`:
 °C, K, bar, l, mm³, kg, min, mm/(m·K) …), `gemeinsam.js` (Konstanten, Diagramme mit `data-wert`/`data-wert-x`,
 Zylinder), `lernpfad.css` und die Formelsammlung (`formelsammlung.pdf`, Präfix `ta`). Die Seiten bauen der
-Reihe nach aufeinander auf: 1 Aggregatzustände (Teilchenmodell, absoluter Nullpunkt und Kelvin-Skala, Übergänge, Energiemulde), 2 Längenausdehnung
-(Messreihe → ΔL ~ ΔT, Meterstücke → ΔL ~ L₀, α, rückwärts, Dehnungsfuge, Bimetall, Thermometer),
-3 Gasgesetze. **Optional** sind die Energiemulde (Thema 1, Abschnitt 4) und Volumen und Thermometer (Thema 2,
-Abschnitt 7) — Vorgabe des Projektinhabers; Thema 2 und 3 bauen auf dem Teilchenmodell, der Kelvin-Skala und der
-Längenausdehnung auf, nicht auf ihnen. Die Erwärmungskurve (Thema 1, Abschnitt 3) reicht über die Karte hinaus
+Reihe nach aufeinander auf (Reihenfolge des Projektinhabers): 1 Längenausdehnung (Messreihe → ΔL ~ ΔT, Meterstücke →
+ΔL ~ L₀, α, rückwärts, Dehnungsfuge, Bimetall, Thermometer), 2 Gasgesetze (Gay-Lussac mit absolutem Nullpunkt und
+Kelvin-Skala, Boyle-Mariotte, Amontons, allgemeine Gasgleichung), 3 Aggregatzustände (Teilchenmodell, absoluter Nullpunkt
+im Teilchenmodell, Übergänge, Energiemulde). Die Dateinamen und `id`s sind geblieben; die Nummern stehen im Menü der
+Einheit, in den Brotkrumen und in jedem „Thema N“. **Optional** sind Volumen und Thermometer (Thema 1, Abschnitt 7)
+und die Energiemulde (Thema 3, Abschnitt 4) — Vorgabe des Projektinhabers; nichts Pflichtiges baut auf ihnen auf. Die
+Erwärmungskurve (Thema 3, Abschnitt 3) reicht über die Karte hinaus
 (`.ta-breit`), weil das Verdampfen über fünfzigmal so viel Energie braucht wie das Erwärmen des Eises; ihr Regler
-liegt genau unter der Energieachse. Das Balkendiagramm in Thema 2, Abschnitt 3, hält seine Achse fest, solange
+liegt genau unter der Energieachse. Das Balkendiagramm in Thema 1, Abschnitt 3, hält seine Achse fest, solange
 nur ΔT sich ändert, und springt bei L₀ nur auf den Stufen 2, 5, 10, 20, 50, 100, 200 mm — sonst ging das Wachsen
 der Balken im Neuskalieren unter. `test-lehrkraft.js`, `test-aufgaben-abschnitte.js` und `test-selbsteinschaetzung.js` finden die
 Physikseiten selbst; die fachlichen Prüfungen stehen in `tests/physik/` (eine je Seite) und teilen
@@ -539,13 +541,18 @@ besonders § 1: Modelle (Teilchenbewegung, Energiemulde) dürfen vereinfachen, a
 — die Teilchen bewegen sich im Verhältnis der wirklichen mittleren Geschwindigkeiten, und was übertrieben
 gezeichnet ist (Verlängerung 100-fach, Bimetallkrümmung 5-fach), sagt die Zeichnung dazu; der Ausschnitt der
 Dehnungsfuge ist maßstäblich. Der Bimetallkontakt sitzt auf einer Feder und folgt der Spitze bis zum
-Anschlag — so zeigt das Bild „geschlossen“ nie mit einer Lücke. Die Kelvin-Skala entsteht in Thema 1, Abschnitt 2,
-aus dem Teilchenmodell (Vorgabe des Projektinhabers): Kälter heißt langsamer, bei −273,15 °C stehen die Teilchen
-still, und die Bewegungsenergie ist proportional zu T — ohne die Formel der Bewegungsenergie, die kommt später. Der
-Regler erreicht den Nullpunkt genau (Stufen statt Zahlenwerte) und nie darunter. Thema 2 und 3 verweisen auf
-`aggregatzustaende.html#sec-kelvin`, statt die Skala neu einzuführen; Thema 3 erkennt mit Gay-Lussac denselben
-Nullpunkt wieder. Die Prüfungen wachen darüber: vor Abschnitt 2 weder „273“ noch „absolute“, in Thema 2 und 3 der
-Verweis, in Thema 3 keine zweite Definition der Skala.
+Anschlag — so zeigt das Bild „geschlossen“ nie mit einer Lücke. Kelvin entsteht auf
+jeder Seite auf ihrem Weg (Entscheidung des Projektinhabers): Thema 1 führt ϑ, ΔT und Kelvin nur als Einheit für
+Temperaturunterschiede ein (1 K ist ein Unterschied von 1 °C) — nirgends „273“ oder „absolut“. Thema 2 verlängert die
+Gerade von Gay-Lussac bis zum Volumen null, nennt dort den absoluten Nullpunkt (ein kälteres Gas hätte ein negatives
+Volumen) und definiert die Kelvin-Skala T = ϑ + 273,15 K; stillstehende Teilchen kommen dort nicht vor. Thema 3 erklärt
+denselben Nullpunkt mit dem Teilchenmodell — kälter heißt langsamer, bei −273,15 °C stehen die Teilchen still, die
+Bewegungsenergie ist proportional zu T, ohne die Formel der Bewegungsenergie — und verweist für die Skala auf
+`gasgesetze.html#sec-gay-lussac`. Der Regler erreicht den Nullpunkt genau (Stufen statt Zahlenwerte) und nie darunter.
+**Kein Thema greift vor:** `pruefeGeruest()` liest die Reihenfolge aus dem Menü der Einheit und verlangt, dass Verweise
+auf eine spätere Seite und jedes „Thema N“ eines späteren Themas nur unter „Führt weiter zu“ stehen und dass ein Titel
+nach „Thema N“ der aus dem Menü ist; `test-arbeitsblaetter.js` sucht mit `SPAETER` nach Stoff späterer Themen. Wer die
+Reihenfolge noch einmal ändert, stellt das Menü um und lässt diese Prüfungen zeigen, was nachzuziehen ist.
 
 Ebenfalls geteilt ist `mathematik/terme.js`: die **Termaufgaben** (Ableitung,
 f′ und f″, Stammfunktion als Term eintippen) mit beliebig vielen Funktionen.

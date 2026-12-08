@@ -1,12 +1,13 @@
-// Seite 1 „Aggregatzustände“ der Einheit „Thermische Ausdehnung“ (Physik, Klasse 8).
+// Seite 3 „Aggregatzustände“ der Einheit „Thermische Ausdehnung“ (Physik, Klasse 8).
 //
 // Didaktische Reihenfolge — jeder Abschnitt benutzt nur, was davor steht:
 //   1. Teilchenmodell: fest, flüssig, gasförmig, je zwei Temperaturen  (Temperatur in °C)
-//   2. Absoluter Nullpunkt und Kelvin-Skala                             (aus 1: kälter heißt langsamer)
+//   2. Absoluter Nullpunkt im Teilchenmodell                            (aus 1: kälter heißt langsamer)
 //   3. Übergänge und Erwärmungskurve von Wasser                         (Energie in kJ, abgelesen)
 //   4. Bindungsenergie: Energiemulde, Umkehrpunkte, Mitte wandert       (erklärt 3 und die Ausdehnung)
-// Die Kelvin-Skala entsteht hier aus dem Teilchenmodell; Thema 2 nimmt Kelvin für Temperaturunterschiede,
-// Thema 3 findet denselben absoluten Nullpunkt noch einmal mit dem Gesetz von Gay-Lussac.
+// Thema 1 nimmt Kelvin für Temperaturunterschiede, Thema 2 findet den absoluten Nullpunkt mit der Geraden von
+// Gay-Lussac und baut darauf die Kelvin-Skala. Hier erklärt das Teilchenmodell denselben Nullpunkt ein zweites Mal:
+// Kälter heißt langsamer, und bei −273,15 °C stehen die Teilchen still.
 // Die Übungsaufgaben stehen in aggregatzustaende-aufgaben.js.
 
 import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
