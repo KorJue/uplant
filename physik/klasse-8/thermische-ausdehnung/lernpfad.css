@@ -484,13 +484,9 @@
 :root[data-theme="dark"] .ta-begriff.zu, :root[data-theme="dark"] .ta-zu-text { fill: #ffbf6e; color: #ffbf6e; }
 :root[data-theme="dark"] .ta-begriff.ab, :root[data-theme="dark"] .ta-ab-text { fill: #8ab4ff; color: #8ab4ff; }
 
-/* Breites Widget (Aggregatzustände, Erwärmungskurve): Es reicht über die Karte hinaus, bis 1240 px
-   und nie breiter als das Fenster, mittig unter der Karte. Das Verdampfen braucht über fünfzigmal so
-   viel Energie wie das Erwärmen des Eises — in der Breite der Karte war das erste Stück ein Strich. */
-.widget.ta-breit { width: min(calc(100vw - 2rem), 1240px); position: relative; left: 50%; transform: translateX(-50%); }
-/* Auf dem Telefon wird nicht weiter verkleinert (die Schrift wäre unlesbar), sondern seitlich gerollt —
-   Kurve und Regler gemeinsam, damit der Regler unter der Achse bleibt. */
-.ta-kurvenfeld { overflow-x: auto; margin: 1rem 0; }
-.ta-kurvenfeld-innen { min-width: 34rem; }
-.ta-kurvenfeld-innen .th-flaeche { width: 100%; max-width: none; }
+/* Erwärmungskurve (Aggregatzustände, Abschnitt 3): Kurve und Regler in einem gemeinsamen Kasten, so breit wie die
+   Zeichenfläche (600 Bildpunkte, auf schmalen Bildschirmen schmaler) — so bleibt der Regler unter der Energieachse,
+   und das Widget hat die Breite der anderen Zeichnungen. */
+.ta-kurvenfeld { max-width: 600px; margin: 1rem auto; }
+.ta-kurvenfeld .th-flaeche { width: 100%; max-width: none; }
 .ta-achsenregler { display: block; margin: 0.3rem 0 0; }

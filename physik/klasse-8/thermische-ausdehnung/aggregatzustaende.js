@@ -190,14 +190,17 @@ function renderKelvin() {
 
 // Für 1 kg Wasser, Werte in kJ: spezifische Wärmekapazitäten je Kelvin, Schmelz- und Verdampfungswärme.
 const C_EIS = 2.1, C_WASSER = 4.19, C_DAMPF = 2.0, Q_SCHMELZ = 334, Q_VERDAMPF = 2256;
+// Die Kurve beginnt bei −120 °C (Vorgabe des Projektinhabers): Von −20 °C aus brauchte das Erwärmen des Eises
+// nur 42 kJ neben 2256 kJ zum Verdampfen und war in der Zeichnung ein Strich; ab −120 °C sind es 252 kJ.
+const THETA_START = -120;
 const KNICKE = (() => {
-  const q1 = C_EIS * 20, q2 = q1 + Q_SCHMELZ, q3 = q2 + C_WASSER * 100, q4 = q3 + Q_VERDAMPF, q5 = q4 + C_DAMPF * 20;
-  return [[0, -20], [q1, 0], [q2, 0], [q3, 100], [q4, 100], [q5, 120]];
+  const q1 = C_EIS * -THETA_START, q2 = q1 + Q_SCHMELZ, q3 = q2 + C_WASSER * 100, q4 = q3 + Q_VERDAMPF, q5 = q4 + C_DAMPF * 20;
+  return [[0, THETA_START], [q1, 0], [q2, 0], [q3, 100], [q4, 100], [q5, 120]];
 })();
 // Zustand nach der zugeführten Energie Q: Temperatur und Anteile Eis, Wasser, Dampf.
 function zustandBei(Q) {
   const [, [q1], [q2], [q3], [q4]] = KNICKE;
-  if (Q <= q1) return { theta: -20 + Q / C_EIS, eis: 1, wasser: 0, dampf: 0, phase: "Eis wird erwärmt" };
+  if (Q <= q1) return { theta: THETA_START + Q / C_EIS, eis: 1, wasser: 0, dampf: 0, phase: "Eis wird erwärmt" };
   if (Q <= q2) { const a = (Q - q1) / Q_SCHMELZ; return { theta: 0, eis: 1 - a, wasser: a, dampf: 0, phase: "Eis schmilzt" }; }
   if (Q <= q3) return { theta: (Q - q2) / C_WASSER, eis: 0, wasser: 1, dampf: 0, phase: "Wasser wird erwärmt" };
   if (Q <= q4) { const a = (Q - q3) / Q_VERDAMPF; return { theta: 100, eis: 0, wasser: 1 - a, dampf: a, phase: "Wasser verdampft" }; }
@@ -267,10 +270,9 @@ function renderSchema(aktiv) {
   zeige("ue-schema", svg);
 }
 
-// Die Zeichenfläche ist breit (das Widget reicht über die Karte hinaus, lernpfad.css „.ta-breit“): Das
-// Erwärmen des Eises braucht 42 kJ, das Verdampfen 2256 kJ — auf 500 Bildpunkten war das erste Stück
-// ein Strich, und der Regler sprang mit dem ersten Zug ins Schmelzen.
-const UE = { breite: 1000, x0: 58, b: 900, xmax: 3200 };
+// Die Zeichenfläche hat die übliche Breite der Zeichnungen (600); die Achse reicht bis 3500 kJ, das Ende der
+// Kurve liegt bei 3301 kJ.
+const UE = { breite: 600, x0: 58, b: 520, xmax: 3500 };
 // Der Regler liegt genau unter der Energieachse, so dass seine Stellung der Wert Q auf der Achse ist:
 // Er beginnt bei Q = 0 und endet bei seinem Höchstwert, in Prozent der Zeichenfläche gerechnet. Der
 // Knopf ist 16 Bildpunkte breit und seine Mitte soll auf dem Wert stehen, also ragt der Regler auf
@@ -285,8 +287,8 @@ function renderUebergaenge() {
   const Q = reglerZahl("ue-q");
   setzeText("ue-q-anzeige", `${num(Q)} kJ`);
   const z = zustandBei(Q);
-  const svg = flaeche(UE.breite, 330, "Erwärmungskurve von 1 kg Wasser");
-  const d = diagramm(svg, { name: "kurve", x0: UE.x0, y0: 24, b: UE.b, h: 210, xmin: 0, xmax: UE.xmax, ymin: -30, ymax: 130, xSchritt: 250, ySchritt: 20, xStellen: 0, yStellen: 0, xName: "zugeführte Energie Q in kJ", yName: "Temperatur ϑ in °C" });
+  const svg = flaeche(UE.breite, 360, "Erwärmungskurve von 1 kg Wasser");
+  const d = diagramm(svg, { name: "kurve", x0: UE.x0, y0: 24, b: UE.b, h: 230, xmin: 0, xmax: UE.xmax, ymin: -130, ymax: 130, xSchritt: 500, ySchritt: 20, xStellen: 0, yStellen: 0, xName: "zugeführte Energie Q in kJ", yName: "Temperatur ϑ in °C" });
   linienzug(d, KNICKE, { class: "ta-kurve blass", "data-rolle": "ganze-kurve" });
   const weg = KNICKE.filter(([q]) => q < Q).concat([[Q, z.theta]]);
   linienzug(d, weg, { class: "ta-kurve", "data-rolle": "weg" });
@@ -294,7 +296,7 @@ function renderUebergaenge() {
   d.g.appendChild(svgText(d.X((KNICKE[1][0] + KNICKE[2][0]) / 2), d.Y(0) - 8, "Schmelzen", { class: "ta-klein" }));
   d.g.appendChild(svgText(d.X((KNICKE[3][0] + KNICKE[4][0]) / 2), d.Y(100) - 8, "Verdampfen (Sieden)", { class: "ta-klein" }));
   // Anteile als Balken unter dem Diagramm.
-  const by = 286, bx = UE.x0, bb = UE.b;
+  const by = 306, bx = UE.x0, bb = UE.b;
   let x = bx;
   for (const [key, a, name] of [["fest", z.eis, "Eis"], ["fluessig", z.wasser, "Wasser"], ["gas", z.dampf, "Dampf"]]) {
     if (a > 0) svg.appendChild(svgEl("rect", { x: x.toFixed(2), y: by, width: (a * bb).toFixed(3), height: 16, class: `ta-anteil ${key}`, "data-rolle": "anteil", "data-stoff": name }));
