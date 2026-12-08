@@ -1,8 +1,8 @@
-// Seite 3 „Gasgesetze“ der Einheit „Thermische Ausdehnung“ (Physik, Klasse 8).
+// Seite 2 „Gasgesetze“ der Einheit „Thermische Ausdehnung“ (Physik, Klasse 8).
 //
 // Didaktische Reihenfolge — jeder Abschnitt benutzt nur, was davor steht:
-//   1. Gase bei gleichem Druck: Gay-Lussac                              (Kelvin-Skala aus Thema 1; die Gerade
-//                                                                        trifft denselben absoluten Nullpunkt)
+//   1. Gase bei gleichem Druck: Gay-Lussac                              (die verlängerte Gerade führt auf den
+//                                                                        absoluten Nullpunkt und die Kelvin-Skala)
 //   2. Gase bei gleicher Temperatur: Boyle-Mariotte                     (p · V = konstant)
 //   3. Gase bei gleichem Volumen: Amontons                              (wieder mit T in Kelvin)
 //   4. Allgemeine Gasgleichung aus 2 und 3 in zwei Schritten
@@ -10,7 +10,7 @@
 
 import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
 import { T0, vMittel, kelvin, runde, bruch, diagramm, linienzug, kurvePunkte, punkt, zylinder } from "./gemeinsam.js?v=2";
-import { AUFGABEN } from "./gasgesetze-aufgaben.js?v=3";
+import { AUFGABEN } from "./gasgesetze-aufgaben.js?v=4";
 
 // ================= Gemeinsam für die Gasgesetze =================
 
@@ -41,7 +41,7 @@ function renderGayLussac() {
     `T = ϑ + 273,15 K = <strong data-rolle="t">${num(T, 2)}</strong> K<br>` +
     `V = 1 l · ${bruch(num(T, 2) + " K", "273,15 K")} ${zeichen(V, 4)} <strong data-rolle="v">${num(V, 4)}</strong> l<br>` +
     `${bruch("V", "T")} = ${bruch(num(V, 4) + " l", num(T, 2) + " K")} ${zeichen(V / T, 6)} <strong data-rolle="v-durch-t">${num(V / T, 6)}</strong> ${bruch("l", "K")} — bei jeder Temperatur gleich`);
-  setzeText("gl-text", `Bei ${num(theta)} °C = ${num(T, 2)} K nimmt das Gas ${num(V, 2)} l ein. Je Kelvin ändert sich das Volumen um 1 : 273,15 des Volumens bei 0 °C — beim absoluten Nullpunkt aus Thema 1, bei −273,15 °C = 0 K, wäre es null.`);
+  setzeText("gl-text", `Bei ${num(theta)} °C = ${num(T, 2)} K nimmt das Gas ${num(V, 2)} l ein. Je Kelvin ändert sich das Volumen um 1 : 273,15 des Volumens bei 0 °C — beim absoluten Nullpunkt, bei −273,15 °C = 0 K, wäre es null.`);
 }
 
 // ================= 7. Boyle-Mariotte =================

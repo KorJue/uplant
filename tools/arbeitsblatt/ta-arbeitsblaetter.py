@@ -765,7 +765,7 @@ def blatt2():
     begriffe = ["mittlere Abstand", "Längenänderung", "Temperaturänderung", "Ausgangslänge", "Kelvin",
                 "proportional", "Ursprungsgerade", "Längenausdehnungskoeffizient", "Dehnungsfuge", "Bimetallstreifen",
                 "Volumenausdehnungskoeffizient", "Kapillare", "Anomalie des Wassers"]
-    # Ohne Energiemulde: Die steht im optionalen Abschnitt 4 von Thema 1, und keine Pflichtaufgabe darf sie verlangen.
+    # Ohne Energiemulde: Die steht im optionalen Abschnitt 4 von Thema 3, und keine Pflichtaufgabe darf sie verlangen.
     l1 = Lueckentext(["Beim Erwärmen bewegen sich die Teilchen eines Körpers heftiger und brauchen mehr Platz: Der ", (26, "mittlere Abstand"),
                       " der Teilchen wächst, der Körper dehnt sich aus. Die ", (28, "Längenänderung"), " ΔL ist proportional zur ",
                       (30, "Temperaturänderung"), " ΔT und zur ", (26, "Ausgangslänge"), " L₀. Temperaturänderungen gibt man in ",
@@ -957,7 +957,7 @@ def blatt3():
     l1 = Lueckentext(["Ein Gas besteht aus ", (20, "Teilchen"), ", die sich frei und schnell bewegen. Treffen sie auf die ", (18, "Wände"),
                       " des Gefäßes, entsteht der ", (18, "Druck"), ". Je höher die Temperatur, desto schneller bewegen sie sich. In allen "
                       "Gasgesetzen steht die ", (32, "absolute Temperatur"), " T\u00a0=\u00a0ϑ\u00a0+\u00a0273,15\u00a0K, gemessen in ", (18, "Kelvin"),
-                      ". Bei −273,15 °C liegt der ", (32, "absolute Nullpunkt"), ": Dort stehen die Teilchen still."], begriffe)
+                      ". Bei −273,15 °C liegt der ", (32, "absolute Nullpunkt"), ": Dort wäre das Volumen eines Gases null."], begriffe)
     l3 = Lueckentext(["Bei gleichem Druck ist das Volumen ", (24, "proportional"), " zur absoluten Temperatur (Gesetz von ", (22, "Gay-Lussac"), ")."], begriffe)
     l4 = Lueckentext(["Die Punkte liegen auf einer ", (20, "Hyperbel"), ": Bei gleicher Temperatur ist der Druck ", (36, "umgekehrt proportional"),
                       " zum Volumen (Gesetz von ", (26, "Boyle-Mariotte"), ")."], begriffe)
@@ -1074,7 +1074,7 @@ def blatt3():
                + f"<b>b)</b> V₂ = {de_fest(V_zw, 1)} cm³ · {de(K(blase['t2']), 2)} K : {de(K(blase['t1']), 2)} K ≈ " + w(V_blase, de(V_blase, 2), "gay_lussac", zwischen=["V1"], V1=V_zw, t1=blase["t1"], t2=blase["t2"]) + " cm³. "
                + f"<b>c)</b> Mit der Gleichung p₁ · V₁ : T₁ = p₂ · V₂ : T₂ (allgemeine Gasgleichung): V₂ = V₁ · p₁ : p₂ · T₂ : T₁ = {de_fest(blase['V1'], 1)} · {de_fest(blase['p1'], 1)} : {de_fest(blase['p2'], 1)} · {de(K(blase['t2']), 2)} : {de(K(blase['t1']), 2)} cm³ ≈ "
                + w(V_blase, de(V_blase, 2), "gasgleichung", **blase) + " cm³ – dasselbe Ergebnis.</p>"
-               + '<p class="quelle">Alle Temperaturen in Kelvin: T = ϑ + 273,15 K (Seite „Gasgesetze“, Abschnitt 1, und „Aggregatzustände“, Abschnitt 2).</p>')
+               + '<p class="quelle">Alle Temperaturen in Kelvin: T = ϑ + 273,15 K (Seite „Gasgesetze“, Abschnitt 1).</p>')
     return {"seite": "gasgesetze", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
 
 

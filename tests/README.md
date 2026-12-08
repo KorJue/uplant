@@ -85,14 +85,16 @@ Fassung mit einem ihrer Fehlerwerte zusammen, siebt `ohneKollision()` sie jedes 
 übrigen Fassungen bestehen weiter. Jeder Prüfteil läuft in `teil()`: Bricht er ab, weil die Seite
 eine Aufgabe nicht erzeugen konnte, wird das gemeldet, und die übrigen Teile laufen weiter.
 
-Die Physikseiten haben ihre fachlichen Prüfungen in `physik/`, eine je Seite (`test-aggregatzustaende.js`,
-`test-laengenausdehnung.js`, `test-gasgesetze.js`). Gemeinsam ist `lib/physik.js`: eigene Konstanten und
+Die Physikseiten haben ihre fachlichen Prüfungen in `physik/`, eine je Seite (in der Reihenfolge der Einheit
+`test-laengenausdehnung.js`, `test-gasgesetze.js`, `test-aggregatzustaende.js`). Gemeinsam ist `lib/physik.js`: eigene Konstanten und
 Tabellenwerte (α, γ), `lies()` für Linien, Pfade, Punkte, Rechtecke und Texte mit `data-rolle`, `welt()` und
 `weltY()` für den Maßstab, `messuhr()` (Zähler plus Zeigerwinkel), `pruefeQuizze()`, `pruefeGeruest()`
 (Abschnitte, Nummern, Ziele, Rahmen, Verweise, Menükarten bis zur Einheit, Formelsammlung; dazu `optional` —
 die optionalen Abschnitte samt Marken bei Ziel und Ich-kann-Satz —, `optionalKaesten` in der Formelsammlung,
 `nurOptional` — Stoff optionaler Abschnitte nur in Sätzen mit „optional“ — und `groessen`: Das erste Vorkommen
-jeder Größe und Einheit auf der Seite liegt in dem Satz, der sie erklärt) und `fuehreAus()` (hell alle Teile,
+jeder Größe und Einheit auf der Seite, ohne „Worum geht es hier?“ und Überschriften, steht nicht vor dem Satz, der
+sie erklärt; dazu immer die Reihenfolge aus dem Menü der Einheit: kein Verweis und kein „Thema N“ auf ein späteres
+Thema außer unter „Führt weiter zu“) und `fuehreAus()` (hell alle Teile,
 dunkel der Kontrast; `UPLANT_NUR=teil1,teil2` für Gegenproben; vor jedem Teil außer dem Gerüst werden die
 optionalen Abschnitte aufgeklappt). Sie lesen die Diagramme wie
 die Mathematikseiten über `data-wert`/`data-wert-x` zurück und rechnen die Physik mit eigenen Verfahren nach

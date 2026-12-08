@@ -51,13 +51,15 @@ const GEPRUEFTE_LINKS = new Set([
   "https://www.leifiphysik.de/waermelehre/innere-energie-waermekapazitaet/grundwissen/spezifische-schmelz-und-verdampfungswaerme",
   "https://phet.colorado.edu/de/simulations/states-of-matter-basics",
 ]);
-// Kein Vorgriff: Begriffe späterer Seiten.
+// Kein Vorgriff: Begriffe späterer Seiten. Die Reihenfolge der Einheit: 1 Längenausdehnung, 2 Gasgesetze,
+// 3 Aggregatzustände. Thema 1 kennt Kelvin nur für Unterschiede (die Skala mit ihrem Nullpunkt kommt in Thema 2), und
+// Thema 2 erklärt den Nullpunkt mit der Geraden von Gay-Lussac, nicht mit stillstehenden Teilchen (das ist Thema 3).
 const SPAETER = {
-  aggregatzustaende: /Längenausdehnung|Ausdehnungskoeffizient|ΔL|Gay-Lussac|Boyle|Amontons|Gasgleichung/,
-  laengenausdehnung: /Gay-Lussac|Boyle|Amontons|Gasgleichung/,
-  gasgesetze: null,
+  laengenausdehnung: /Gay-Lussac|Boyle|Amontons|Gasgleichung|absolut|273|Schmelz|Siede|Verdampf|Kondens|Sublim|Erstarr|Erwärmungskurve|Bindungsenergie/,
+  gasgesetze: /Schmelz|Siede|Verdampf|Kondens|Sublim|Erstarr|Erwärmungskurve|Bindungsenergie|Energiemulde|stehen (die Teilchen )?still|Stillstand/,
+  aggregatzustaende: null,
 };
-// Stoff der optionalen Abschnitte (Thema 1: Bindungsenergie und Energiemulde; Thema 2: Volumen und Thermometer) —
+// Stoff der optionalen Abschnitte (Thema 3: Bindungsenergie und Energiemulde; Thema 1: Volumen und Thermometer) —
 // in keiner Pflichtaufgabe. Bindungen zwischen Teilchen sind dagegen Pflicht: Die Vorlage benutzt sie in Aufgabe 3 und
 // im Merke-Kasten, und Abschnitt 3 der Seite löst beim Schmelzen die Teilchen voneinander.
 const NUR_OPTIONAL = {

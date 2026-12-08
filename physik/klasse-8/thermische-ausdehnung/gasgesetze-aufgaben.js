@@ -22,7 +22,7 @@ const RUNDEN = `<br><span class="progress-note">Runde auf zwei Nachkommastellen.
 const hinweisAus = (liste, tol = TOL) => (roh, w) => (liste.find(([x]) => Number.isFinite(x) && trifft(w, x, tol + 1e-9)) || [0, ""])[1];
 
 // ---------- E2: Amontons mit Kelvin-Temperaturen ----------
-// Die Kelvin-Skala kommt aus Thema 1 (Aggregatzustände, Abschnitt 2); hier wird nur noch mit ihr gerechnet.
+// Die Kelvin-Skala entsteht in Abschnitt 1 aus der Geraden von Gay-Lussac; alle Aufgaben rechnen mit ihr.
 
 function e2Fehler({ p1, T1, T2 }) {
   return [

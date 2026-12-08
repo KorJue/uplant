@@ -1,4 +1,4 @@
-// Fachliche Prüfung: Physik, Klasse 8, Thermische Ausdehnung, Thema 2 „Längenausdehnung“.
+// Fachliche Prüfung: Physik, Klasse 8, Thermische Ausdehnung, Thema 1 „Längenausdehnung“.
 //
 // Nachgerechnet wird mit eigenen Tabellenwerten (tests/lib/physik.js) und eigenen Verfahren; die Zeichnungen
 // werden aus dem SVG zurückgelesen:
@@ -12,8 +12,8 @@
 //   6. BIMETALL: zwei parallele Bögen, Kupfer außen, gezeichneter Winkel = Faktor · θ; Hub der Spitze durch
 //      numerische Integration; Kontakt folgt der Spitze bis zum Anschlag.
 //   7. VOLUMEN: ΔV = γ · V0 · ΔT, Säule an der Skala; Tabelle = Lehrbuch; der Würfel im Beispiel.
-//   Dazu die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst (mit dem Verweis auf die Kelvin-Skala aus
-//   Thema 1) und der Dunkelmodus.
+//   Dazu die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst (Kelvin nur für Unterschiede, keine absolute
+//   Temperatur, jede Größe vor ihrer ersten Verwendung erklärt, kein Vorgriff auf Thema 2 und 3) und der Dunkelmodus.
 
 "use strict";
 
@@ -347,22 +347,41 @@ async function aufgaben(page) {
 const ABSCHNITTE = ["sec-messung", "sec-laenge", "sec-alpha", "sec-rueckwaerts", "sec-fuge", "sec-bimetall", "sec-volumen"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 7, brot: "2. Längenausdehnung",
-    karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "laengenausdehnung.html", "2. Längenausdehnung"]],
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 7, brot: "1. Längenausdehnung",
+    karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "laengenausdehnung.html", "1. Längenausdehnung"]],
     formeln: ["ΔL = α · L0 · ΔT", "ΔV = γ · V0 · ΔT", "s0 = α · L0 · (ϑmax − ϑBau)", "Bimetall", "Messreihe"],
-    // Abschnitt 7 ist optional (Vorgabe des Projektinhabers), ebenso die Energiemulde in Thema 1: Keine Pflichtstelle
+    // Thema 1 der Einheit: Die absolute Temperatur kommt erst in Thema 2 (Gay-Lussac) — hier nirgends „273“ oder „absolut“.
+    ohneAbsolut: ABSCHNITTE,
+    // Abschnitt 7 ist optional (Vorgabe des Projektinhabers), ebenso die Energiemulde in Thema 3: Keine Pflichtstelle
     // dieser Seite verlangt sie.
     optional: ["sec-volumen"], optionalKaesten: ["Flüssigkeiten: Volumenänderung und Thermometer"],
     nurOptional: /Bindungsenergie|Energiemulde|Mulde|Volumenausdehnung|Volumenänderung|γ|Kapillare|ΔV/,
+    // Als erste Seite der Einheit erklärt sie jede Größe selbst, bevor die erste Zeichnung oder Bilanz sie benutzt.
+    groessen: [
+      ["ϑ", /Eine Temperatur in Grad Celsius heißt in der Physik ϑ — der griechische Buchstabe „Theta“/],
+      ["ΔT", /Um wie viel sie sich ändert, heißt Temperaturänderung ΔT \(Δ, „Delta“, steht für einen Unterschied\)/],
+      ["K", /Temperaturänderungen gibt man in Kelvin \(K\) an: 1 K ist ein Unterschied von 1 °C/],
+      ["ΔL", /Um wie viel das Rohr dabei länger wird, heißt Längenänderung ΔL/],
+      ["L0", /seine Länge vor dem Erwärmen Ausgangslänge L0/],
+      ["L₀", /seine Länge vor dem Erwärmen Ausgangslänge L0/],
+      ["α", /heißt Längenausdehnungskoeffizient α \(der griechische Buchstabe „Alpha“\)/],
+      ["s0", /Die Breite der Fuge heißt s, beim Bau s0\./],
+      ["s₀", /Die Breite der Fuge heißt s, beim Bau s0\./],
+      ["ϑBau", /Die Temperatur beim Bau heißt ϑBau, die höchste im Sommer ϑmax/],
+      ["ϑmax", /Die Temperatur beim Bau heißt ϑBau, die höchste im Sommer ϑmax/],
+      ["V0", /heißt das Volumen vor dem Erwärmen V0, die Volumenänderung ΔV/],
+      ["V₀", /heißt das Volumen vor dem Erwärmen V0, die Volumenänderung ΔV/],
+      ["ΔV", /heißt das Volumen vor dem Erwärmen V0, die Volumenänderung ΔV/],
+      ["γ", /Volumenausdehnungskoeffizient γ \(der griechische Buchstabe „Gamma“\)/],
+      ["h", /um die Höhe h steigt die Flüssigkeit darin/],
+    ],
   });
-  // Kelvin kommt aus Thema 1: Abschnitt 1 verweist auf die Kelvin-Skala und braucht hier nur Unterschiede — und
-  // rechnet vor, dass ein Unterschied in °C und in K dieselbe Zahl hat.
-  const s1 = await page.evaluate(() => ({ text: document.getElementById("sec-messung").innerText, links: [...document.querySelectorAll("#sec-messung a")].map((a) => a.getAttribute("href")) }));
-  pruefe(/1 K ist ein Unterschied von 1 °C/.test(s1.text) && s1.links.includes("aggregatzustaende.html#sec-kelvin"), "Gerüst: Abschnitt 1 verweist nicht auf die Kelvin-Skala aus Thema 1");
+  // Kelvin nur für Unterschiede: Abschnitt 1 führt die Einheit ein (1 K ist ein Unterschied von 1 °C), ohne die
+  // Kelvin-Skala mit ihrem Nullpunkt — die entsteht erst in Thema 2. Der Achtung-Kasten rechnet ΔT in °C vor.
+  const s1 = await page.evaluate(() => document.getElementById("sec-messung").innerText);
+  pruefe(/1 K ist ein Unterschied von 1 °C/.test(s1) && !/Kelvin-Skala/.test(s1), "Gerüst: Abschnitt 1 führt Kelvin nicht als Einheit für Unterschiede ein oder greift auf die Kelvin-Skala vor");
   const ach = await kasten(page, "sec-messung", "achtung-box");
-  pruefe(ach.includes(`${String(70 + 273.15).replace(".", ",")} K − ${String(20 + 273.15).replace(".", ",")} K = ${70 - 20} K`), "Gerüst: der Achtung-Kasten rechnet den Unterschied in Kelvin nicht vor");
-  const vernetzung = await page.evaluate(() => [...document.querySelectorAll("#sec-vernetzung a")].map((a) => a.getAttribute("href")));
-  pruefe(vernetzung.includes("aggregatzustaende.html#sec-kelvin"), "Gerüst: die Vernetzung nennt die Kelvin-Skala aus Thema 1 nicht");
+  pruefe(ach.includes(`ΔT = 70 °C − 20 °C, und ein Unterschied von ${70 - 20} °C sind ${70 - 20} K`) && ach.includes(`ΔT = ${70 - 20} K — nicht 70 K`), "Gerüst: der Achtung-Kasten rechnet ΔT nicht als Unterschied vor");
 }
 
 fuehreAus(bericht, SEITE, [
