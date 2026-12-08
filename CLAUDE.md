@@ -530,9 +530,10 @@ Kelvin-Skala, Boyle-Mariotte, Amontons, allgemeine Gasgleichung), 3 Aggregatzust
 im Teilchenmodell, Übergänge, Energiemulde). Die Dateinamen und `id`s sind geblieben; die Nummern stehen im Menü der
 Einheit, in den Brotkrumen und in jedem „Thema N“. **Optional** sind Volumen und Thermometer (Thema 1, Abschnitt 7)
 und die Energiemulde (Thema 3, Abschnitt 4) — Vorgabe des Projektinhabers; nichts Pflichtiges baut auf ihnen auf. Die
-Erwärmungskurve (Thema 3, Abschnitt 3) reicht über die Karte hinaus
-(`.ta-breit`), weil das Verdampfen über fünfzigmal so viel Energie braucht wie das Erwärmen des Eises; ihr Regler
-liegt genau unter der Energieachse. Das Balkendiagramm in Thema 1, Abschnitt 3, hält seine Achse fest, solange
+Erwärmungskurve (Thema 3, Abschnitt 3) beginnt bei −120 °C (Vorgabe des Projektinhabers): Von −20 °C aus wäre das
+Erwärmen des Eises (42 kJ) neben dem Verdampfen (2256 kJ) nur ein Strich; ab −120 °C sind es 252 kJ, in der üblichen
+Breite der Zeichnungen. Ihr Regler liegt genau unter der Energieachse (`.ta-kurvenfeld`), und die Seite sagt dazu,
+dass die Kurve überall mit der Wärmekapazität von Eis bei 0 °C rechnet. Das Balkendiagramm in Thema 1, Abschnitt 3, hält seine Achse fest, solange
 nur ΔT sich ändert, und springt bei L₀ nur auf den Stufen 2, 5, 10, 20, 50, 100, 200 mm — sonst ging das Wachsen
 der Balken im Neuskalieren unter. `test-lehrkraft.js`, `test-aufgaben-abschnitte.js` und `test-selbsteinschaetzung.js` finden die
 Physikseiten selbst; die fachlichen Prüfungen stehen in `tests/physik/` (eine je Seite) und teilen

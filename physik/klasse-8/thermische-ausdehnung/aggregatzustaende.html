@@ -103,20 +103,17 @@
   <!-- 3. Übergänge -->
   <section class="card" id="sec-uebergaenge">
     <h2>3. Übergänge zwischen den Aggregatzuständen</h2>
-    <p>Ein Kilogramm Eis von −20 °C wird gleichmäßig erwärmt, bis Wasserdampf von 120 °C entsteht. Mit dem Regler unter der Kurve führst du Energie zu. Beobachte, wann die Temperatur steigt — und wann nicht.</p>
+    <p>Ein Kilogramm Eis von −120 °C wird gleichmäßig erwärmt, bis Wasserdampf von 120 °C entsteht. Mit dem Regler unter der Kurve führst du Energie zu. Beobachte, wann die Temperatur steigt — und wann nicht. Die Kurve rechnet überall mit den Werten aus der Tabelle unten; bei sehr tiefen Temperaturen braucht Eis in Wirklichkeit etwas weniger Energie je Kelvin.</p>
     <p>Die zugeführte Energie heißt <span class="term">Q</span>. Energie misst man in <span class="term">Joule</span> (J); für die großen Mengen hier nimmt man <span class="term">Kilojoule</span>: 1 kJ = 1000 J. Mit 1 kJ kann man zum Beispiel einen Liter Wasser um knapp ein Viertel Grad erwärmen.</p>
-    <!-- Breit über die Karte hinaus: Das Verdampfen braucht 2256 kJ, das Erwärmen des Eises nur 42 kJ.
-         Auf 500 Bildpunkten war das ein Strich von 7 Bildpunkten, und der Regler sprang mit dem ersten
-         Zug ins Schmelzen. Der Regler liegt genau unter der Energieachse: Seine Stellung IST der Wert Q. -->
-    <div class="widget ta-breit">
+    <!-- Der Regler liegt genau unter der Energieachse: Seine Stellung ist der Wert Q. Kurve und Regler stehen
+         deshalb in einem gemeinsamen Kasten so breit wie die Zeichenfläche (lernpfad.css „.ta-kurvenfeld“). -->
+    <div class="widget">
       <div class="btn-row">
         <label for="ue-q">zugeführte Energie Q:</label> <span id="ue-q-anzeige" class="wert farbe-orange"></span>
       </div>
       <div class="ta-kurvenfeld">
-        <div class="ta-kurvenfeld-innen">
-          <div id="ue-mount"></div>
-          <input type="range" id="ue-q" class="ta-achsenregler" min="0" max="3091" step="1" value="0">
-        </div>
+        <div id="ue-mount"></div>
+        <input type="range" id="ue-q" class="ta-achsenregler" min="0" max="3301" step="1" value="0">
       </div>
       <div class="th-bilanz" id="ue-bilanz"></div>
       <div id="ue-text" class="event-result"></div>
@@ -138,7 +135,7 @@
     </div>
     <div class="beispiel-box">
       <span class="box-label">Abgelesen — wie viel Energie wofür?</span>
-      Für 1 kg: Eis von −20 °C auf 0 °C: 42 kJ. Schmelzen: 334 kJ. Wasser von 0 °C auf 100 °C: 419 kJ. Verdampfen: 2256 kJ. Dampf von 100 °C auf 120 °C: 40 kJ.<br>
+      Für 1 kg: Eis von −120 °C auf 0 °C: 252 kJ. Schmelzen: 334 kJ. Wasser von 0 °C auf 100 °C: 419 kJ. Verdampfen: 2256 kJ. Dampf von 100 °C auf 120 °C: 40 kJ.<br>
       Das Verdampfen braucht mehr als fünfmal so viel Energie wie das Erwärmen von 0 °C auf 100 °C.
     </div>
     <div class="achtung-box">
@@ -233,6 +230,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="aggregatzustaende.js?v=6"></script>
+<script type="module" src="aggregatzustaende.js?v=7"></script>
 </body>
 </html>

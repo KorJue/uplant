@@ -27,15 +27,16 @@ const SEITE = "/physik/klasse-8/thermische-ausdehnung/aggregatzustaende.html";
 // Energie je Kilogramm (kJ) und je Kilogramm und Kelvin (kJ/K), wie im Lehrbuch.
 const C_EIS = 2.1, Q_S = 334, C_W = 4.19, Q_V = 2256, C_D = 2.0;
 
-// Erwärmung von 1 kg Eis bei −20 °C: Energie Schritt für Schritt aufgebraucht.
+// Erwärmung von 1 kg Eis bei −120 °C (Vorgabe des Projektinhabers): Energie Schritt für Schritt aufgebraucht.
+const START = -120;
 function erwaermung(Q) {
   let rest = Q;
-  const schritte = [["eis", C_EIS * 20], ["schmelzen", Q_S], ["wasser", C_W * 100], ["verdampfen", Q_V], ["dampf", C_D * 20]];
-  let theta = -20;
+  const schritte = [["eis", C_EIS * -START], ["schmelzen", Q_S], ["wasser", C_W * 100], ["verdampfen", Q_V], ["dampf", C_D * 20]];
+  let theta = START;
   for (const [art, bedarf] of schritte) {
     const teil = Math.min(rest, bedarf);
     const anteil = teil / bedarf;
-    if (art === "eis") theta = -20 + 20 * anteil;
+    if (art === "eis") theta = START - START * anteil;
     if (art === "wasser") theta = 100 * anteil;
     if (art === "dampf") theta = 100 + 20 * anteil;
     if (rest <= bedarf + 1e-12) {
@@ -235,8 +236,10 @@ async function pruefeSchema(page, art, wo) {
 }
 
 async function uebergaenge(page) {
-  const knick = [[0, -20], [42, 0], [376, 0], [795, 100], [3051, 100], [3091, 120]];
-  for (const Q of [0, 21, 42, 200, 376, 500, 795, 1500, 3051, 3071, 3091]) {
+  const knick = [[0, -120], [252, 0], [586, 0], [1005, 100], [3261, 100], [3301, 120]];
+  pruefe(nahe(knick[1][0], C_EIS * 120, 1e-9) && nahe(knick[5][0], C_EIS * 120 + Q_S + C_W * 100 + Q_V + C_D * 20, 1e-9), "Übergänge: die Knicke der Prüfung stimmen nicht");
+  pruefe(await page.evaluate(() => Number(document.getElementById("ue-q").max)) === 3301, "Übergänge: der Regler endet nicht beim Ende der Kurve (3301 kJ)");
+  for (const Q of [0, 21, 126, 252, 400, 586, 800, 1005, 2000, 3261, 3281, 3301]) {
     const q = await setzeRegler(page, "ue-q", Q);
     const s = erwaermung(q), wo = `Übergänge Q = ${q}`;
     const sv = await lies(page, '#ue-mount g[data-diagramm="kurve"]'), w = welt(sv);
@@ -260,10 +263,10 @@ async function uebergaenge(page) {
     await pruefeSchema(page, s.art, wo);
     pruefe(/bleibt bei/.test(await text(page, "#ue-text")) === plateau, `${wo}: der Text beurteilt das Plateau falsch`);
   }
-  // Breit genug (Vorgabe des Projektinhabers): Bei 1200 px Fensterbreite ist die Energieachse bis 3200 kJ mindestens
-  // 960 Bildpunkte lang — vorher 500, das Erwärmen des Eises (42 kJ) war ein Strich von 7 Bildpunkten. Der Regler
-  // liegt unter der Achse: Die Mitte seines Knopfs (16 Bildpunkte breit) steht an beiden Anschlägen über ihrem Wert.
-  // Auch auf dem Telefon, wo Kurve und Regler zusammen seitlich rollen; die Seite selbst rollt nie seitlich.
+  // Übliche Breite (Vorgabe des Projektinhabers): Das Widget bleibt in seiner Karte, und weil die Kurve bei −120 °C
+  // beginnt, ist das Erwärmen des Eises (252 kJ) trotzdem mehr als ein Strich — mindestens 30 Bildpunkte bei
+  // 1200 px Fensterbreite. Der Regler liegt unter der Achse: Die Mitte seines Knopfs (16 Bildpunkte breit) steht an
+  // beiden Anschlägen über ihrem Wert. Auch auf dem Telefon; die Seite selbst rollt nie seitlich.
   for (const breite of [1200, 390]) {
     await page.setViewportSize({ width: breite, height: 900 });
     await page.locator("#ue-q").scrollIntoViewIfNeeded();
@@ -272,11 +275,15 @@ async function uebergaenge(page) {
       const px = (x) => new DOMPoint(x, 0).matrixTransform(ctm).x;
       const marken = [...svg.querySelectorAll('g[data-diagramm="kurve"] line[data-wert-x]')].map((l) => [Number(l.dataset.wertX), px(Number(l.getAttribute("x1")))]);
       const r = document.getElementById("ue-q"), k = r.getBoundingClientRect();
-      return { marken, links: k.left, rechts: k.right, max: Number(r.max), fenster: document.documentElement.clientWidth, seite: document.documentElement.scrollWidth };
+      // Gemessen an Zeichnung und Widget: Beide bleiben im Widget beziehungsweise in der Karte.
+      const w = r.closest(".widget").getBoundingClientRect(), c = r.closest("section.card").getBoundingClientRect(), z = svg.getBoundingClientRect();
+      return { marken, links: k.left, rechts: k.right, max: Number(r.max), fenster: document.documentElement.clientWidth, seite: document.documentElement.scrollWidth,
+        inKarte: w.left >= c.left - 0.5 && w.right <= c.right + 0.5 && z.left >= w.left - 0.5 && z.right <= w.right + 0.5 && k.left >= w.left - 0.5 && k.right <= w.right + 0.5 };
     });
     const [a, z] = [m.marken[0], m.marken[m.marken.length - 1]];
     const proKJ = (z[1] - a[1]) / (z[0] - a[0]), X = (q) => a[1] + (q - a[0]) * proKJ;
-    if (breite === 1200) pruefe(proKJ * 3200 >= 960, `Übergänge: die Energieachse ist nur ${(proKJ * 3200).toFixed(0)} Bildpunkte lang`);
+    if (breite === 1200) pruefe(proKJ * 252 >= 30, `Übergänge: das Erwärmen des Eises ist nur ${(proKJ * 252).toFixed(0)} Bildpunkte lang`);
+    pruefe(m.inKarte, `Übergänge (${breite} px): das Widget ragt über seine Karte hinaus`);
     pruefe(nahe(m.links + 8, X(0), 1.5) && nahe(m.rechts - 8, X(m.max), 1.5),
       `Übergänge (${breite} px): der Regler liegt nicht unter der Achse — Knopf links bei ${(m.links + 8).toFixed(1)} statt ${X(0).toFixed(1)}, rechts bei ${(m.rechts - 8).toFixed(1)} statt ${X(m.max).toFixed(1)}`);
     pruefe(m.seite <= m.fenster, `Übergänge (${breite} px): die Seite rollt seitlich (${m.seite} > ${m.fenster})`);
@@ -285,7 +292,7 @@ async function uebergaenge(page) {
 
   // Die Zahlen im Beispiel-Kasten.
   const b = await kasten(page, "sec-uebergaenge");
-  for (const [txt, w] of [["−20 °C auf 0 °C: ", 2.1 * 20], ["Schmelzen: ", 334], ["0 °C auf 100 °C: ", 4.19 * 100], ["Verdampfen: ", 2256], ["100 °C auf 120 °C: ", 2.0 * 20]]) {
+  for (const [txt, w] of [["−120 °C auf 0 °C: ", 2.1 * 120], ["Schmelzen: ", 334], ["0 °C auf 100 °C: ", 4.19 * 100], ["Verdampfen: ", 2256], ["100 °C auf 120 °C: ", 2.0 * 20]]) {
     pruefe(b.includes(`${txt}${String(Math.round(w))} kJ`), `Übergänge: „${txt}${Math.round(w)} kJ“ fehlt im Beispiel`);
   }
   pruefe(2256 / 419 > 5 && 2256 / 419 < 6 && b.includes("mehr als fünfmal"), "Übergänge: „mehr als fünfmal“ stimmt nicht");
@@ -435,11 +442,14 @@ async function geruest(page) {
   // Die Übergänge der Formelsammlung rechnet ta-svgs.py: alle sechs Begriffe in der Liste, aus der die Figur entsteht.
   const skript = require("fs").readFileSync(require("path").join(__dirname, "..", "..", "tools", "formelsammlung", "ta-svgs.py"), "utf8");
   const liste = (skript.match(/UEBERGAENGE = \[([\s\S]*?)\n\]/) || ["", ""])[1];
+  // Die Erwärmungskurve der Formelsammlung beginnt wie die der Seite bei −120 °C.
+  pruefe(Number((skript.match(/\nTHETA_START = (-?\d+)/) || [])[1]) === START, "Formelsammlung: die Erwärmungskurve beginnt nicht bei −120 °C wie auf der Seite");
   pruefe(Object.values(UEBERGAENGE).every(([b]) => liste.includes(`"${b}"`)), "Formelsammlung: in der Figur der Übergänge fehlt ein Begriff");
   await pruefeGeruest(page, pruefe, {
     seite: SEITE, abschnitte: ABSCHNITTE, ziele: 4, brot: "3. Aggregatzustände",
     karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "aggregatzustaende.html", "3. Aggregatzustände"]],
-    formeln: ["T = ϑ + 273,15 K", "Absoluter Nullpunkt und Kelvin-Skala", "Bindungsenergie", "jeder Übergang hat seine Gegenrichtung", "Die Energie ist proportional zur Masse", "Q = 2 · (334 + 4,19 · 20) = 835,6 kJ"],
+    formeln: ["T = ϑ + 273,15 K", "Absoluter Nullpunkt und Kelvin-Skala", "Bindungsenergie", "jeder Übergang hat seine Gegenrichtung", "Die Energie ist proportional zur Masse", "Q = 2 · (334 + 4,19 · 20) = 835,6 kJ",
+      "1 kg Eis von −120 °C bis Dampf von 120 °C"],
     // Abschnitt 4 ist optional (Vorgabe des Projektinhabers): Nichts Pflichtiges verlangt die Bindungsenergie.
     optional: ["sec-bindung"], optionalKaesten: ["Bindungsenergie"], nurOptional: /Bindungsenergie|Energiemulde|Mulde/,
     // Jede Größe und Einheit ist erklärt, bevor sie gebraucht wird (Vorgabe des Projektinhabers: „m/s erklären …,
@@ -470,6 +480,9 @@ async function geruest(page) {
   pruefe(s2.links.includes("gasgesetze.html#sec-gay-lussac") && /die Gerade von Gay-Lussac gezeigt: Bei −273,15 °C wäre das Volumen eines Gases null/.test(s2.text)
     && /Zwei ganz verschiedene Wege führen auf dieselbe Temperatur/.test(s2.text), "Gerüst: Abschnitt 2 knüpft nicht an den absoluten Nullpunkt aus Thema 2 an");
   const t3 = await page.evaluate(() => document.getElementById("sec-uebergaenge").innerText);
+  // Die Kurve rechnet von −120 °C an mit der Wärmekapazität von Eis bei 0 °C — das sagt die Seite dazu (§ 1).
+  pruefe(/Ein Kilogramm Eis von −120 °C wird gleichmäßig erwärmt/.test(t3) && /bei sehr tiefen Temperaturen braucht Eis in Wirklichkeit etwas weniger Energie je Kelvin/.test(t3),
+    "Gerüst: Abschnitt 3 nennt den Start bei −120 °C oder die Vereinfachung der Wärmekapazität nicht");
   pruefe(1 / C_W < 0.25 && 1 / C_W > 0.2 && /Mit 1 kJ kann man zum Beispiel einen Liter Wasser um knapp ein Viertel Grad erwärmen/.test(t3), "Gerüst: „knapp ein Viertel Grad“ für 1 kJ stimmt nicht");
 }
 

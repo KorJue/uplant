@@ -146,25 +146,30 @@ def fig_kelvin():
 # ---------- Figur 2: Erwärmungskurve von 1 kg Wasser ----------
 
 C_EIS, C_WASSER, C_DAMPF, Q_S, Q_V = 2.1, 4.19, 2.0, 334, 2256
+# Wie auf der Seite: Die Kurve beginnt bei −120 °C, damit das Erwärmen des Eises neben dem Verdampfen zu sehen ist.
+THETA_START = -120
 
 
 def fig_erwaermung():
-    q1 = C_EIS * 20
+    q1 = C_EIS * -THETA_START
     q2 = q1 + Q_S
     q3 = q2 + C_WASSER * 100
     q4 = q3 + Q_V
     q5 = q4 + C_DAMPF * 20
-    pts = [(0, -20), (q1, 0), (q2, 0), (q3, 100), (q4, 100), (q5, 120)]
+    pts = [(0, THETA_START), (q1, 0), (q2, 0), (q3, 100), (q4, 100), (q5, 120)]
+    gleich(q1, 252, "Eis erwärmen")
     gleich(q2 - q1, 334, "Schmelzen")
     gleich(q4 - q3, 2256, "Verdampfen")
     gleich(q3 - q2, 419, "Wasser erwärmen")
     assert Q_V > 5 * (q3 - q2), "Verdampfen braucht nicht mehr als fünfmal so viel wie das Erwärmen"
     B_, H_ = 300.0, 104.0
     setze_flaeche(B_, H_)
-    r = Rahmen(24, 8, 266, 74, 0, 3200, -30, 130)
-    t = r.achsen([0, 1000, 2000, 3000], [-20, 0, 50, 100], "Q in kJ", "ϑ in °C")
+    r = Rahmen(24, 8, 266, 74, 0, 3500, -130, 130)
+    t = r.achsen([0, 1000, 2000, 3000], [-120, -60, 0, 50, 100], "Q in kJ", "ϑ in °C")
     t.append(r.zug(pts, BLAU, 1.6))
-    t.append(txt(r.X((q1 + q2) / 2), r.Y(-12), "Schmelzen", VIOLETT, 5.4, 700))
+    # Unter dem Plateau, mit Abstand: Bei 260 °C Spannweite sind 12 °C nur 3 Bildpunkte, das Wort lag auf der Linie.
+    t.append(txt(r.X((q1 + q2) / 2), r.Y(-40), "Schmelzen", VIOLETT, 5.4, 700))
+    t.append(txt(r.X(q1 / 2) + 6, r.Y(-85), f"Eis erwärmen: {de(q1, 0)} kJ", GRAU, 5.2, 400, "start"))
     t.append(txt(r.X((q3 + q4) / 2), r.Y(100) - 3, f"Verdampfen: {de(Q_V, 0)} kJ", VIOLETT, 5.4, 700))
     t.append(txt(r.X(q3) + 6, r.Y(50), f"Wasser erwärmen: {de(q3 - q2, 0)} kJ", GRAU, 5.2, 400, "start"))
     return svg(B_, H_, t)
@@ -243,10 +248,10 @@ def fig_uebergaenge():
 
 def tabelle_energie():
     """Energie je Kilogramm — dieselben Werte wie die Erwärmungskurve; die Summe ist das Ende der Kurve."""
-    schritte = [("Eis erwärmen", f"{de(C_EIS, 1)} kJ je K", C_EIS * 20), ("schmelzen", f"{de(Q_S, 0)} kJ", Q_S),
+    schritte = [("Eis erwärmen", f"{de(C_EIS, 1)} kJ je K", C_EIS * -THETA_START), ("schmelzen", f"{de(Q_S, 0)} kJ", Q_S),
                 ("Wasser erwärmen", f"{de(C_WASSER, 2)} kJ je K", C_WASSER * 100), ("verdampfen", f"{de(Q_V, 0)} kJ", Q_V),
                 ("Dampf erwärmen", f"{de(C_DAMPF, 1)} kJ je K", C_DAMPF * 20)]
-    gleich(sum(q for *_, q in schritte), 3091, "Summe der Erwärmungskurve")
+    gleich(sum(q for *_, q in schritte), 3301, "Summe der Erwärmungskurve")
     kopf = "<tr><th>für 1 kg</th>" + "".join(f"<th>{n}</th>" for n, _, _ in schritte) + "</tr>"
     z1 = "<tr><td class='l b'>Energie</td>" + "".join(f"<td>{w}</td>" for _, w, _ in schritte) + "</tr>"
     z2 = "<tr><td class='l b'>in der Kurve</td>" + "".join(f"<td>{de(q, 0)} kJ</td>" for *_, q in schritte) + "</tr>"
