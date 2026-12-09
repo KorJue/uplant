@@ -253,6 +253,10 @@ input[type="search"] {
 .kurs-hinweis .kurs-marke { margin-right: 0.4rem; }
 h2 .kurs-marke { margin-left: 0.4rem; }
 
+/* Formelzeichen in Überschriften, die in Großbuchstaben gesetzt sind (.box-label): Aus φ würde Φ — ein anderes
+   Zeichen mit anderer Bedeutung —, aus σ ein Σ, aus p ein P. <span class="gr"> behält die Schreibweise. */
+.gr { text-transform: none; }
+
 /* Hinweise für Lehrkräfte (assets/lehrkraft.js): eine Marke, die sagt, dass Schülerinnen und
    Schüler diesen Kasten nicht sehen — sonst hielte man ihn beim Vorführen für Seiteninhalt. */
 .lehrkraft-marke {
@@ -344,3 +348,37 @@ section[data-lehrkraft] { border-left: 4px solid #d97706; }
 .aufgabe-box.optional-aufgabe,
 .schwierigkeit-tab-panel .aufgabe-box.optional-aufgabe { border: 2px dashed var(--muted); border-radius: 10px; padding: 1rem 1.1rem; margin: 0.6rem 0; }
 .optional-aufgabe .optional-hinweis { margin: 0 0 0.5rem; }
+
+/* Inhalte nur für den Leistungskurs auf Seiten für beide Kurse (Vorgabe des Projektinhabers, MSS 13 ab
+   Thema 7): Der Grundkurs liest die Seite durch, ohne an ihnen hängen zu bleiben. Gebaut wie ein optionaler
+   Teil — Überschrift mit der Kursmarke „LK“ (.kurs-marke.lk) bleibt stehen, darunter ein Hinweis, alles
+   Weitere eingeklappt in <details class="leistungskurs-inhalt"> —, aber violett und durchgezogen
+   umrandet, damit „nur Leistungskurs“ nicht wie „optional für alle“ aussieht. Nichts im Grundkurs baut
+   darauf auf. Ein ganzer Abschnitt: <section class="card leistungskurs-teil">, ein Teil eines Abschnitts:
+   <div class="leistungskurs-teil">. Formelsammlungen zeichnen solche Kästen ebenso violett mit der Marke. */
+:root { --lk-rand: #7c3aed; }
+:root[data-theme="dark"] { --lk-rand: #a78bfa; }
+.leistungskurs-teil { border: 2px solid var(--lk-rand); border-left-width: 6px; border-radius: 12px; padding: 0.9rem 1rem; margin-top: 1.4rem; }
+/* Wie bei .card.optional-teil: schlägt das „.card { border: 1px solid … }“ der Seiten-CSS. */
+.card.leistungskurs-teil { border: 2px solid var(--lk-rand); border-left-width: 6px; padding: 1.5rem; margin-top: 0; }
+.leistungskurs-teil > h2,
+.leistungskurs-teil > h3 { margin-top: 0; }
+.leistungskurs-hinweis { color: var(--muted); font-size: 0.93rem; }
+.leistungskurs-inhalt > summary {
+  display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; list-style: none;
+  padding: 0.3rem 0.85rem; border: 1px solid var(--lk-rand); border-radius: 8px;
+  background: var(--bg); color: var(--accent-dark); font-weight: 600; font-size: 0.92rem;
+}
+.leistungskurs-inhalt > summary::-webkit-details-marker { display: none; }
+.leistungskurs-inhalt > summary::before { content: "▸"; }
+.leistungskurs-inhalt[open] > summary::before { content: "▾"; }
+.leistungskurs-inhalt > summary .zu,
+.leistungskurs-inhalt[open] > summary .auf { display: none; }
+.leistungskurs-inhalt[open] > summary .zu { display: inline; }
+.leistungskurs-inhalt[open] > summary { margin-bottom: 0.6rem; }
+/* Eine Übungsaufgabe zu einem Leistungskurs-Abschnitt (mathematik/aufgaben.js): violett umrandet und mit
+   Marke, nicht eingeklappt. */
+.aufgabe-box.leistungskurs-aufgabe,
+.schwierigkeit-tab-panel .aufgabe-box.leistungskurs-aufgabe { border: 2px solid var(--lk-rand); border-left-width: 6px; border-radius: 10px; padding: 1rem 1.1rem; margin: 0.6rem 0; }
+.leistungskurs-aufgabe .leistungskurs-hinweis { margin: 0 0 0.5rem; }
+.aufgabe-box h3 .kurs-marke { margin-left: 0.4rem; }

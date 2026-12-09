@@ -25,6 +25,8 @@ benennt. Vorhanden sind:
 | `w4` | Stochastische Unabhängigkeit (MSS 13, Wahrscheinlichkeitsrechnung, Thema 4) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/04-stochastische-unabhaengigkeit/formelsammlung.pdf` |
 | `bk` | Bernoulli-Ketten und Binomialverteilung (MSS 13, Wahrscheinlichkeitsrechnung, Thema 5) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/05-bernoulli-ketten-binomialverteilung/formelsammlung.pdf` |
 | `nv` | Normalverteilung — Standardisieren, Näherungsformeln, Φ-Tabelle (MSS 13, Wahrscheinlichkeitsrechnung, Thema 6) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/formelsammlung.pdf` |
+| `sw` | Schätzen von Wahrscheinlichkeiten — σ-Umgebungen, relative Häufigkeit, Konfidenzintervall, LK-Kästen genaue Grenzen und Stichprobenumfang (MSS 13, Wahrscheinlichkeitsrechnung, Thema 7) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/formelsammlung.pdf` |
+| `ht` | Testen von Hypothesen — Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, LK-Kästen Güte und Normalverteilung (MSS 13, Wahrscheinlichkeitsrechnung, Thema 8) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/08-testen-von-hypothesen/formelsammlung.pdf` |
 | `f1` | Folgen und Reihen (MSS 11, Analysis, Thema 1.1) | `mathematik/mss11/01-analysis/01-folgen-und-reihen/formelsammlung.pdf` |
 | `f2` | Grenzwerte und Stetigkeit (MSS 11, Analysis, Thema 1.2) | `mathematik/mss11/01-analysis/02-grenzwerte-und-stetigkeit/formelsammlung.pdf` |
 | `f3` | Differentialrechnung (MSS 11, Analysis, Thema 2.1) | `mathematik/mss11/01-analysis/03-differentialrechnung/formelsammlung.pdf` |
@@ -60,7 +62,11 @@ in `RECHENWEGE`, Proben mit eingesetzter Zahl in `PROBEN`), muss wörtlich in de
 an mehreren krummen Stellen mit Pythons eigener Klammer- und Vorzeichenrechnung ausgewertet — nicht mit
 den Regeln, die die Formelsammlung lehrt. Wer dort eine Gleichung ändert, muss die Liste mitziehen —
 sonst bricht das Skript ab. Eine **neue** Gleichung dagegen bemerkt es nicht von selbst: Sie gehört in
-die Liste. Vorbild für neue Formelsammlungen mit vielen Rechnungen im Text.
+die Liste. Vorbild für neue Formelsammlungen mit vielen Rechnungen im Text. Leichter gebaut haben es `sw-svgs.py` und `ht-svgs.py`: Sie sammeln
+jede Zahl, die sie rechnen und die auch im Text steht, in `TEXT` und verlangen, dass die Quelle sie wörtlich nennt.
+
+Kästen, die nur der **Leistungskurs** braucht (MSS 13 ab Thema 7), tragen die Klasse `lk` und in der Überschrift
+`<span class="lk-marke">LK</span>`; sie sind violett umrandet wie auf der Seite.
 
 ## Eine neue Formelsammlung anlegen
 

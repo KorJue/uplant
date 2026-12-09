@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Testen von Hypothesen</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.phi { font-variant-numeric: tabular-nums; }
+  table.phi th, table.phi td { padding: 0.25mm 0.6mm; font-size: 7.4px; }
+  table.phi tr:nth-child(5n + 1) td { border-bottom-width: 1.4px; }
+  table.quantile td, table.quantile th { font-size: 7.6px; }
+  /* Griechische Buchstaben in Überschriften nicht in Großbuchstaben setzen: aus φ würde Φ, aus μ ein Μ. */
+  .gr { text-transform: none; }
+  /* Leistungskurs-Kästen (wie auf der Seite): violett umrandet, links breiter, mit der Marke „LK“. Im
+     Grundkurs überspringt man sie; nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
+  .lk-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 2mm;
+    background: #ede9fe; color: #4c1d95; font-size: 7px; letter-spacing: 0.04em; vertical-align: 0.3px;
+  }
+  table.abwaegen th, table.abwaegen td { font-size: 7.2px; padding: 0.4mm 0.5mm; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Testen von Hypothesen — Alternativtest und Signifikanztest<span class="klein">MSS 13 · Wahrscheinlichkeitsrechnung, Thema 8</span></h1>
+  <div class="grid">
+
+    <div class="box wide merk">
+      <h2>Alternativtest — zwei Hypothesen, zwei Fehler</h2>
+      <div class="zwei" style="grid-template-columns: 50% 1fr">
+        <figure>[[FIG1]]</figure>
+        <div>
+          <p>H<sub>0</sub>: p = p<sub>0</sub> gegen H<sub>1</sub>: p = p<sub>1</sub> (p<sub>1</sub> &gt; p<sub>0</sub>). <b>Entscheidungsregel:</b> höchstens k Treffer → H<sub>0</sub>, sonst H<sub>1</sub>. Annahmebereich A = {0, …, k}, Ablehnungsbereich Ā = {k + 1, …, n}.</p>
+          <table>
+            <tr><th></th><th>H<sub>0</sub> stimmt</th><th>H<sub>1</sub> stimmt</th></tr>
+            <tr><td class="l">Entscheidung H<sub>0</sub></td><td>richtig</td><td class="be">Fehler 2. Art</td></tr>
+            <tr><td class="l">Entscheidung H<sub>1</sub></td><td class="ga">Fehler 1. Art</td><td>richtig</td></tr>
+          </table>
+          <p style="margin-top:0.8mm" class="zentral f">α = P(X ≥ k + 1) = 1 − F(n; p<sub>0</sub>; k) &nbsp; (mit p<sub>0</sub>)</p>
+          <p class="zentral f">β = P(X ≤ k) = F(n; p<sub>1</sub>; k) &nbsp; (mit p<sub>1</sub>)</p>
+          <p>Beispiel n = 50, k = 7: α = 1 − F(50; 0,1; 7) ≈ 0,1221, β = F(50; 0,2; 7) ≈ 0,1904. α + β ist <b>nicht</b> 1.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Fehler abwägen</h2>
+      <figure>[[FIG2]]</figure>
+      [[FIG3]]
+      <p style="margin-top:0.6mm">k größer: α sinkt, β steigt. Beide klein macht nur ein <b>größeres n</b> — die Verteilungen rücken relativ zu ihrer Breite (∼ √n) auseinander.</p>
+    </div>
+
+    <div class="box wide">
+      <h2>Signifikanztest — eine Hypothese, Niveau <span class="gr">α</span></h2>
+      <div class="zwei" style="grid-template-columns: 50% 1fr">
+        <figure>[[FIG4]]</figure>
+        <div>
+          <p><b>Rechtsseitig</b> (H<sub>0</sub>: p ≤ p<sub>0</sub>, H<sub>1</sub>: p &gt; p<sub>0</sub>): Ā = {g, …, n} mit dem <b>kleinsten</b> g, für das <span class="f">P(X ≥ g) ≤ α</span>.</p>
+          <p><b>Linksseitig</b> (H<sub>0</sub>: p ≥ p<sub>0</sub>, H<sub>1</sub>: p &lt; p<sub>0</sub>): Ā = {0, …, g} mit dem <b>größten</b> g, für das <span class="f">P(X ≤ g) ≤ α</span>.</p>
+          <p>Gerechnet wird mit p<sub>0</sub>. H<sub>1</sub> ist das, was man zeigen will. Medikament: P(X ≥ 68) ≈ 0,0615 &gt; 0,05, P(X ≥ 69) ≈ 0,0398 ≤ 0,05 → Ā = {69, …, 100}.</p>
+          <p>Ergebnis in Ā: H<sub>0</sub> verwerfen, „signifikant“. Sonst: H<sub>0</sub> <b>nicht verworfen</b> — nicht bewiesen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Zweiseitig</h2>
+      <figure>[[FIG5]]</figure>
+      <p>H<sub>0</sub>: p = p<sub>0</sub>, H<sub>1</sub>: p ≠ p<sub>0</sub>. Jede Seite höchstens <b>α : 2</b>: P(X ≤ g<sub>l</sub>) ≤ α : 2 und P(X ≥ g<sub>r</sub>) ≤ α : 2. Münze: F(200; 0,5; 85) ≈ 0,0200, zusammen ≈ 0,0400.</p>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Mathematik MSS 13 · Testen von Hypothesen · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Ablauf, typische Fehler — und für den Leistungskurs: Güte und Normalverteilung<span class="klein">MSS 13 · Wahrscheinlichkeitsrechnung, Thema 8</span></h1>
+  <div class="grid">
+
+    <div class="box merk">
+      <h2>Ablauf eines Signifikanztests</h2>
+      <div class="rechnung">
+        <div class="schritt"><b>1.</b><span>Zufallsgröße X und n festlegen</span></div>
+        <div class="schritt"><b>2.</b><span>H<sub>1</sub> = was gezeigt werden soll; H<sub>0</sub> = Gegenteil</span></div>
+        <div class="schritt"><b>3.</b><span>Seite wählen: rechts-, links- oder zweiseitig</span></div>
+        <div class="schritt"><b>4.</b><span>Ā zum Niveau α mit p<sub>0</sub> bestimmen</span></div>
+        <div class="schritt"><b>5.</b><span>Entscheiden und im Sachzusammenhang formulieren</span></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Musterrechnung — linksseitig</h2>
+      <p>Saatgut: „mindestens 90 % keimen“, n = 100, α = 5 %. Gezeigt werden soll das Gegenteil: H<sub>1</sub>: p &lt; 0,9, H<sub>0</sub>: p ≥ 0,9.</p>
+      <div class="rechnung">
+        <div class="schritt"><b>1.</b><span>F(100; 0,9; 84) ≈ 0,0399 ≤ 0,05</span></div>
+        <div class="schritt"><b>2.</b><span>F(100; 0,9; 85) ≈ 0,0726 &gt; 0,05</span></div>
+        <div class="schritt"><b>3.</b><span>Ā = {0, …, 84}: Garantie verwerfen bei höchstens 84 keimenden</span></div>
+      </div>
+    </div>
+
+    <div class="box warn">
+      <h2>Typische Fehler</h2>
+      <table>
+        <tr><th>falsch</th><th>richtig</th></tr>
+        <tr><td class="l">β mit p<sub>0</sub> rechnen</td><td class="l">β mit p<sub>1</sub> bzw. dem wahren p</td></tr>
+        <tr><td class="l">α + β = 1</td><td class="l">verschiedene Wirklichkeiten</td></tr>
+        <tr><td class="l">Grenze g − 1 statt g</td><td class="l">Nachbarwert prüfen: P &gt; α?</td></tr>
+        <tr><td class="l">zweiseitig je Seite α</td><td class="l">je Seite α : 2</td></tr>
+        <tr><td class="l">„H<sub>0</sub> bewiesen“</td><td class="l">„nicht verworfen“</td></tr>
+      </table>
+    </div>
+
+    <div class="box wide lk">
+      <h2>Fehler 2. Art und Güte <span class="lk-marke">LK</span></h2>
+      <div class="zwei" style="grid-template-columns: 52% 1fr">
+        <figure>[[FIG6]]</figure>
+        <div>
+          <p>Rechtsseitiger Test mit Ā = {g, …, n}. Gilt in Wahrheit p &gt; p<sub>0</sub>:</p>
+          <p class="zentral f gross">β(p) = F(n; p; g − 1) &nbsp;&nbsp; Güte 1 − β(p) = P(X ≥ g)</p>
+          <p>Bei p = p<sub>0</sub> ist die Güte die tatsächliche Irrtumswahrscheinlichkeit (≤ α); mit wachsendem p steigt sie gegen 1. Nahe p<sub>0</sub> ist β fast 1 − α.</p>
+          <p><b>Medikament, wahres p = 0,7:</b> β(0,7) = F(100; 0,7; 68) ≈ 0,3669, Güte ≈ 0,6331.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box lk">
+      <h2>Große Stichproben <span class="lk-marke">LK</span></h2>
+      <p>Bei σ &gt; 3 mit der globalen Näherung samt Stetigkeitskorrektur:</p>
+      <p class="zentral f gross">g ≥ μ + z · σ + 0,5</p>
+      <p>linksseitig g ≤ μ − z · σ − 0,5; zweiseitig beide mit z für α : 2.</p>
+      <table>
+        <tr><th>α</th><th>10 %</th><th>5 %</th><th>1 %</th></tr>
+        <tr><td class="l">z einseitig</td><td class="f">1,28</td><td class="f">1,64</td><td class="f">2,33</td></tr>
+        <tr><td class="l">z zweiseitig</td><td class="f">1,64</td><td class="f">1,96</td><td class="f">2,58</td></tr>
+      </table>
+      <p style="margin-top:0.8mm">n = 1000, H<sub>0</sub>: p ≤ 0,5, α = 5 %: μ + 1,64σ + 0,5 ≈ 526,43 → Ā = {527, …, 1000}. Genau: P(X ≥ 527) ≈ 0,0468, P(X ≥ 526) ≈ 0,0534.</p>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Mathematik MSS 13 · Testen von Hypothesen · Seite 2 von 2</p>
+</div>
+
+</body>
+</html>

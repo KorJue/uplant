@@ -81,19 +81,22 @@ const FILTER = (process.env.UPLANT_SEITEN || "").split(",").filter(Boolean);
             const zeile = box.querySelector(".aufgabe-thema");
             const ab = zeile ? [...zeile.querySelectorAll("a")].map((a) => a.getAttribute("href").slice(1)) : [];
             aufgaben.push({ tab: i, titel: box.querySelector("h3").childNodes[0].textContent.trim(), ab,
-              optional: box.classList.contains("optional-aufgabe"), marke: !!box.querySelector("h3 .optional-marke") });
+              optional: box.classList.contains("optional-aufgabe"), marke: !!box.querySelector("h3 .optional-marke"),
+              lk: box.classList.contains("leistungskurs-aufgabe"), lkMarke: !!box.querySelector("h3 .kurs-marke.lk") });
           }
         });
         tabs[0].click();
         const themen = [...document.querySelectorAll("#exercises-mount .aufgaben-themen button")].map((b) => ({ id: b.dataset.thema || null, text: b.textContent.trim() }));
-        // In einem optionalen Abschnitt steht der Sprung im eingeklappten Rest, sonst am Ende des Abschnitts.
+        // In einem optionalen oder Leistungskurs-Abschnitt steht der Sprung im eingeklappten Rest, sonst am Ende des
+        // Abschnitts.
         const spruenge = [...document.querySelectorAll(".uebung-sprung a")].map((a) => ({
           abschnitt: a.closest("section[id]").id, thema: a.dataset.thema, href: a.getAttribute("href"), text: a.textContent.trim(),
-          zuletzt: (a.closest("details.optional-inhalt") || a.closest("section[id]")).lastElementChild === a.closest(".uebung-sprung"),
-          optional: !!a.closest("section.optional-teil"), eingeklappt: !!a.closest("details.optional-inhalt"),
+          zuletzt: (a.closest("details.optional-inhalt, details.leistungskurs-inhalt") || a.closest("section[id]")).lastElementChild === a.closest(".uebung-sprung"),
+          optional: !!a.closest("section.optional-teil, section.leistungskurs-teil"), eingeklappt: !!a.closest("details.optional-inhalt, details.leistungskurs-inhalt"),
         }));
         const optionale = [...document.querySelectorAll("main section.optional-teil[id]")].map((x) => x.id);
-        return { folge, ue, tabs: tabs.length, aufgaben, themen, spruenge, keinThema, optionale };
+        const lkTeile = [...document.querySelectorAll("main section.leistungskurs-teil[id]")].map((x) => x.id);
+        return { folge, ue, tabs: tabs.length, aufgaben, themen, spruenge, keinThema, optionale, lkTeile };
       }, KEIN_THEMA);
       aufgabenGesamt += bestand.aufgaben.length;
       const pos = (id) => bestand.folge.indexOf(id);
@@ -108,6 +111,9 @@ const FILTER = (process.env.UPLANT_SEITEN || "").split(",").filter(Boolean);
         // Eine Aufgabe zu einem optionalen Abschnitt ist selbst optional: gestrichelt und mit Marke (mathematik/aufgaben.js).
         const optional = a.ab.some((id) => bestand.optionale.includes(id));
         pruefe(a.optional === optional && a.marke === optional, `${wo}: „${a.titel}“ ${optional ? "übt einen optionalen Abschnitt, ist aber nicht" : "ist Pflicht, aber"} als optional markiert`);
+        // Ebenso für den Leistungskurs: violett umrandet und mit der Marke „LK“, wenn sie einen LK-Abschnitt übt.
+        const lk = a.ab.some((id) => bestand.lkTeile.includes(id));
+        pruefe(a.lk === lk && a.lkMarke === lk, `${wo}: „${a.titel}“ ${lk ? "übt einen Leistungskurs-Abschnitt, ist aber nicht" : "gehört zu beiden Kursen, ist aber"} als Leistungskurs-Aufgabe markiert`);
       }
 
       // ---- Themenleiste ----

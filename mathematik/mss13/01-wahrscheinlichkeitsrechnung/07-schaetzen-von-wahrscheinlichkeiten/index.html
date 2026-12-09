@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schätzen von Wahrscheinlichkeiten</title>
+<script src="../../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../../index.html">1 Mathematik</a><span class="sep">/</span>
+  <a href="../../index.html">MSS 13</a><span class="sep">/</span>
+  <a href="../index.html">01 Wahrscheinlichkeitsrechnung</a><span class="sep">/</span>
+  7 Schätzen von Wahrscheinlichkeiten
+</nav>
+<header class="page-header">
+  <h1>Schätzen von Wahrscheinlichkeiten</h1>
+  <p>Ein Selbstlernpfad: von den σ-Umgebungen der Binomialverteilung über die Streuung der relativen Häufigkeit zum Konfidenzintervall, das aus einer Stichprobe auf die unbekannte Wahrscheinlichkeit zurückschließt.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Bei einer Umfrage unter 1000 Wahlberechtigten wollen 520 die Partei A wählen. Hat A damit die absolute Mehrheit? Der Anteil in der Stichprobe ist nicht der Anteil unter allen Wahlberechtigten — aber er verrät, in welchem Bereich dieser liegt. Dazu geht die Seite zwei Wege: erst vom bekannten p zur Prognose, was in einer Stichprobe herauskommt, dann umgekehrt vom Ergebnis der Stichprobe zurück auf das unbekannte p. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>zu einer binomialverteilten Zufallsgröße eine <span class="term">σ-Umgebung</span> um μ angeben und mit den σ-Regeln ein <span class="term">Prognoseintervall</span> bestimmen</li>
+      <li>Erwartungswert und Standardabweichung <span class="bruch"><span class="z">σ</span><span class="n">n</span></span> der <span class="term">relativen Häufigkeit</span> angeben und das <span class="term">1/√n-Gesetz</span> begründen</li>
+      <li>zu einem Stichprobenergebnis das <span class="term">Konfidenzintervall</span> für die unbekannte Wahrscheinlichkeit p bestimmen — abgelesen und mit der Näherungsformel</li>
+      <li>erklären, was das <span class="term">Konfidenzniveau</span> γ = 95 % bedeutet und was nicht</li>
+      <li>die Grenzen des Konfidenzintervalls genau aus einer quadratischen Ungleichung berechnen <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
+      <li>den nötigen Stichprobenumfang für eine verlangte Genauigkeit bestimmen <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
+    </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Die Abschnitte 1 bis 4 gehören zu beiden Kursen. Die Abschnitte 5 und 6 tragen die Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span>: Sie sind nur für den Leistungskurs, stehen eingeklappt am Ende, und im Grundkurs baut nichts auf ihnen auf.</p>
+    <div class="notation-box">
+      <span class="box-label">Schreibweise</span>
+      Für die Binomialverteilung gilt die Schreibweise aus Thema 5: P(X = k) = B(n; p; k) und P(X ≤ k) = F(n; p; k) — in <strong>Fundamente der Mathematik</strong> B<sub>n;p</sub>(k) und F<sub>n;p</sub>(k). μ ist der Erwartungswert, σ die Standardabweichung von X. Die Wahrscheinlichkeit, mit der eine Prognose oder ein Konfidenzintervall zutrifft, heißt hier <strong>γ</strong> (gamma) wie in Thema 6; man nennt sie auch <strong>Sicherheitswahrscheinlichkeit</strong>. Das Konfidenzintervall heißt auch <strong>Vertrauensintervall</strong>.
+    </div>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="../05-bernoulli-ketten-binomialverteilung/index.html#sec-kenngroessen">Thema 5</a> die Binomialverteilung mit μ = n · p und σ = √(n · p · (1 − p)), aus <a href="../06-normalverteilung/index.html#sec-normalverteilung">Thema 6</a> die σ-Regeln und die <a href="../06-normalverteilung/index.html#sec-umkehr">häufig gebrauchten Werte 1,64, 1,96 und 2,58</a>.</p>
+  </section>
+
+  <!-- 1. σ-Umgebungen -->
+  <section class="card" id="sec-umgebung">
+    <h2>1. σ-Umgebungen: Wo liegt X mit großer Wahrscheinlichkeit?</h2>
+    <p>Eine Münze wird 400-mal geworfen, X ist die Anzahl der Wappen. Erwartet werden μ = 200 Wappen — genau 200 kommen aber nur selten heraus. In welchem Bereich um 200 liegt X mit großer Wahrscheinlichkeit? Die Antwort ist ein Intervall um μ, dessen Breite in Vielfachen von σ gemessen wird. Unten sind n, p und das Vielfache c einstellbar; grün sind die Säulen, die in dem Intervall liegen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>n: <input type="range" id="su-n" min="50" max="1000" step="10" value="400" style="vertical-align:middle;width:10rem"> <span id="su-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>p: <input type="range" id="su-p" min="0.05" max="0.95" step="0.05" value="0.5" style="vertical-align:middle;width:8rem"> <span id="su-p-anzeige" class="wert farbe-orange"></span></label>
+        <label>Umgebung:
+          <select id="su-c" class="eingabe" style="padding:0.4rem">
+            <option value="1">μ ± 1σ</option>
+            <option value="2">μ ± 2σ</option>
+            <option value="3">μ ± 3σ</option>
+            <option value="1.64">μ ± 1,64σ (90 %)</option>
+            <option value="1.96" selected>μ ± 1,96σ (95 %)</option>
+            <option value="2.58">μ ± 2,58σ (99 %)</option>
+          </select>
+        </label>
+      </div>
+      <div class="geo-wrap" id="su-mount"></div>
+      <div class="th-bilanz" id="su-bilanz"></div>
+      <div id="su-text" class="event-result"></div>
+    </div>
+    <div class="definition-box">
+      <span class="box-label"><span class="gr">σ</span>-Umgebung und Prognoseintervall</span>
+      X sei binomialverteilt mit μ = n · p und σ = √(n · p · (1 − p)), und c sei eine positive Zahl. Das Intervall
+      <div class="formula-block">[μ − c · σ; μ + c · σ]</div>
+      heißt <strong>c·σ-Umgebung</strong> von μ (kurz: σ-Umgebung). Liegt X mit der Wahrscheinlichkeit γ darin, ist es ein <strong>Prognoseintervall</strong> für X zur Sicherheitswahrscheinlichkeit γ: Vor dem Versuch lässt sich vorhersagen, dass X mit der Wahrscheinlichkeit γ dort landet. Weil X nur ganze Zahlen annimmt, zählen die ganzen Zahlen k mit μ − c · σ ≤ k ≤ μ + c · σ — die Grenzen werden <strong>nach innen</strong> gerundet.
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Die <span class="gr">σ</span>-Regeln für binomialverteiltes X</span>
+      Ist die Laplace-Bedingung σ &gt; 3 erfüllt, liegt das Histogramm fast genau unter der Glocke (Thema 6), und die σ-Regeln der Normalverteilung gelten näherungsweise:
+      <table class="bk-tabelle sw-regeln" id="su-regeln">
+        <tr><th>Umgebung</th><th>μ ± 1σ</th><th>μ ± 2σ</th><th>μ ± 3σ</th><th>μ ± 1,64σ</th><th>μ ± 1,96σ</th><th>μ ± 2,58σ</th></tr>
+        <tr><th>P(μ − cσ ≤ X ≤ μ + cσ) ≈</th><td>68,3 %</td><td>95,4 %</td><td>99,7 %</td><td>90 %</td><td>95 %</td><td>99 %</td></tr>
+      </table>
+      Jede Zahl ist Φ(c) − Φ(−c) = 2 · Φ(c) − 1. Umgekehrt: Für γ = 90 %, 95 % und 99 % nimmt man c = 1,64, 1,96 und 2,58.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — 400 Münzwürfe, <span class="gr">γ</span> = 95 %</span>
+      μ = 400 · 0,5 = 200, σ = √(400 · 0,5 · 0,5) = √100 = 10 &gt; 3 ✓.<br>
+      1,96 · σ = 19,6, also μ − 1,96σ = 180,4 und μ + 1,96σ = 219,6.<br>
+      Nach innen gerundet: <strong>181 ≤ X ≤ 219</strong>. Mit etwa 95 % Wahrscheinlichkeit fallen zwischen 181 und 219 Wappen.<br>
+      Genau, mit der Formel von Bernoulli: P(181 ≤ X ≤ 219) = F(400; 0,5; 219) − F(400; 0,5; 180) ≈ 0,9490.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Grenzen nach innen runden</span>
+      Wer 180,4 auf 180 und 219,6 auf 220 rundet, nimmt die Werte 180 und 220 dazu, die außerhalb der Umgebung liegen. Dann ist das Intervall die 2σ-Umgebung, und die Wahrscheinlichkeit steigt auf P(180 ≤ X ≤ 220) ≈ 0,9598 — mehr, als die Prognose zu 95 % verspricht, aber nicht mehr das 95-%-Intervall.
+    </div>
+    <p class="hinweis-box">💡 Die σ-Regeln sind Näherungen. Die Bilanz rechnet jede Umgebung auch genau aus, Säule für Säule: Bei kleinem σ und p nahe 0 oder 1 weicht der genaue Wert spürbar ab — wie in Thema 6, Abschnitt 4.</p>
+    <div class="quiz" id="quiz-umgebung"></div>
+  </section>
+
+  <!-- 2. Relative Häufigkeit -->
+  <section class="card" id="sec-relativ">
+    <h2>2. Die relative Häufigkeit: Streuung σ/n und das 1/√n-Gesetz</h2>
+    <p>Bei Umfragen interessiert nicht die Anzahl der Treffer, sondern ihr <strong>Anteil</strong>: 208 Ja-Stimmen von 400 sind der Anteil 208 : 400 = 0,52. Die Zufallsgröße H = <span class="bruch"><span class="z">X</span><span class="n">n</span></span> heißt <span class="term">relative Häufigkeit</span> der Treffer; ihr Wert in einer bestimmten Stichprobe heißt h. Teilen durch n staucht das Histogramm in x-Richtung mit dem Faktor <span class="bruch"><span class="z">1</span><span class="n">n</span></span> — wie Schritt 2 des Standardisierens in Thema 6. Damit jede Säule ihre Wahrscheinlichkeit als Fläche behält, wird sie dabei n-mal so hoch (wie Schritt 3). Links steht das Histogramm von H auf der festen Achse von 0 bis 1, rechts für jedes n die 95-%-Umgebung (bei anderem γ entsprechend) — ein Trichter.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>n: <input type="range" id="rh-n" min="25" max="2500" step="25" value="100" style="vertical-align:middle;width:12rem"> <span id="rh-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>p: <input type="range" id="rh-p" min="0.05" max="0.95" step="0.05" value="0.5" style="vertical-align:middle;width:8rem"> <span id="rh-p-anzeige" class="wert farbe-orange"></span></label>
+        <label>γ:
+          <select id="rh-c" class="eingabe" style="padding:0.4rem">
+            <option value="1.64">90 % (c = 1,64)</option>
+            <option value="1.96" selected>95 % (c = 1,96)</option>
+            <option value="2.58">99 % (c = 2,58)</option>
+          </select>
+        </label>
+      </div>
+      <div class="bk-zwei">
+        <div class="geo-wrap" id="rh-mount"></div>
+        <div class="geo-wrap" id="rh-trichter"></div>
+      </div>
+      <div class="th-bilanz" id="rh-bilanz"></div>
+      <div id="rh-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Erwartungswert und Streuung der relativen Häufigkeit</span>
+      Ist X binomialverteilt mit μ = n · p und σ = √(n · p · (1 − p)), so hat H = <span class="bruch"><span class="z">X</span><span class="n">n</span></span> den Erwartungswert und die Standardabweichung
+      <div class="formula-block">E(H) = <span class="bruch gross"><span class="z">μ</span><span class="n">n</span></span> = p &nbsp;&nbsp;&nbsp; σ<sub>H</sub> = <span class="bruch gross"><span class="z">σ</span><span class="n">n</span></span> = <span class="bruch gross"><span class="z">√(n · p · (1 − p))</span><span class="n">n</span></span> = √<span class="nw">(</span><span class="bruch gross"><span class="z">p · (1 − p)</span><span class="n">n</span></span><span class="nw">)</span></div>
+      Prognoseintervall für H zur Sicherheitswahrscheinlichkeit γ (σ &gt; 3):
+      <div class="formula-block">p − c · √<span class="nw">(</span><span class="bruch"><span class="z">p · (1 − p)</span><span class="n">n</span></span><span class="nw">)</span> ≤ H ≤ p + c · √<span class="nw">(</span><span class="bruch"><span class="z">p · (1 − p)</span><span class="n">n</span></span><span class="nw">)</span></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Das 1/√<span class="gr">n</span>-Gesetz</span>
+      σ<sub>H</sub> = <span class="bruch"><span class="z">√(p · (1 − p))</span><span class="n">√n</span></span>: Die Streuung der relativen Häufigkeit nimmt mit <span class="bruch"><span class="z">1</span><span class="n">√n</span></span> ab. <strong>Viermal so viele Versuche machen das Prognoseintervall halb so breit</strong>, hundertmal so viele ein Zehntel so breit. Je größer n, desto näher liegt h mit großer Wahrscheinlichkeit an p — das ist das <strong>Gesetz der großen Zahlen</strong>, hier mit einem Maß dafür, wie nah.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — <span class="gr">p</span> = 0,5, <span class="gr">γ</span> = 95 %</span>
+      n = 100: σ<sub>H</sub> = √(0,25 : 100) = 0,05, Prognoseintervall 0,5 ± 1,96 · 0,05 = 0,5 ± 0,098.<br>
+      n = 400: σ<sub>H</sub> = √(0,25 : 400) = 0,025, Prognoseintervall 0,5 ± 0,049 — halb so breit.<br>
+      n = 1600: σ<sub>H</sub> = √(0,25 : 1600) = 0,0125, Prognoseintervall 0,5 ± 0,0245 — noch einmal halb so breit.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Anzahl und Anteil streuen verschieden</span>
+      Die Anzahl X streut mit σ = √(n · p · (1 − p)) — <em>mehr</em>, je größer n ist. Der Anteil H streut mit <span class="bruch"><span class="z">σ</span><span class="n">n</span></span> — <em>weniger</em>, je größer n ist. Beides stimmt; es sind verschiedene Größen. Bei 400 Würfen ist σ = 10 Wappen, aber σ<sub>H</sub> = 0,025. Wer zum Anteil 0,52 die Umgebung ± 1,96 · 10 rechnet, mischt Anteil und Anzahl.
+    </div>
+    <div class="quiz" id="quiz-relativ"></div>
+  </section>
+
+  <!-- 3. Konfidenzintervall -->
+  <section class="card" id="sec-konfidenz">
+    <h2>3. Vom Ergebnis zurück auf p: das Konfidenzintervall</h2>
+    <p>Jetzt ist es umgekehrt: p ist <strong>unbekannt</strong>, und es gibt eine Stichprobe — von n = 200 Befragten sagen k = 60 „ja“, also h = 0,3. Welche Werte von p passen dazu? Ein Wert p heißt mit h <span class="term">verträglich</span>, wenn h in seinem Prognoseintervall aus Abschnitt 2 liegt. Im Bild steht p waagerecht und h senkrecht; zu jedem p reicht sein Prognoseintervall von der unteren bis zur oberen blauen Kurve. Zieh den Prüfwert p hin und her: Wo trifft seine Strecke die waagerechte Linie h?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>n: <input type="range" id="ki-n" min="20" max="1000" step="10" value="200" style="vertical-align:middle;width:10rem"> <span id="ki-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>Treffer k: <input type="range" id="ki-k" min="0" max="1000" step="1" value="60" style="vertical-align:middle;width:10rem"> <span id="ki-k-anzeige" class="wert farbe-gruen"></span></label>
+        <label>γ:
+          <select id="ki-c" class="eingabe" style="padding:0.4rem">
+            <option value="1.64">90 % (c = 1,64)</option>
+            <option value="1.96" selected>95 % (c = 1,96)</option>
+            <option value="2.58">99 % (c = 2,58)</option>
+          </select>
+        </label>
+      </div>
+      <div class="btn-row">
+        <label>Prüfwert p: <input type="range" id="ki-p" min="0.01" max="0.99" step="0.01" value="0.2" style="vertical-align:middle;width:14rem"> <span id="ki-p-anzeige" class="wert farbe-orange"></span></label>
+        <label><input type="checkbox" id="ki-lupe"> Ausschnitt um h vergrößern</label>
+      </div>
+      <div class="geo-wrap" id="ki-mount"></div>
+      <div class="th-bilanz" id="ki-bilanz"></div>
+      <div id="ki-text" class="event-result"></div>
+    </div>
+    <div class="definition-box">
+      <span class="box-label">Konfidenzintervall</span>
+      In n Versuchen wurde die relative Häufigkeit h beobachtet. Das <strong>Konfidenzintervall zum Konfidenzniveau γ</strong> besteht aus allen p, mit denen h verträglich ist:
+      <div class="formula-block">|h − p| ≤ c · √<span class="nw">(</span><span class="bruch gross"><span class="z">p · (1 − p)</span><span class="n">n</span></span><span class="nw">)</span> &nbsp;&nbsp; (c = 1,64; 1,96; 2,58 für γ = 90 %, 95 %, 99 %)</div>
+      Im Bild: Die beiden Kurven h = p ± c · √(p · (1 − p) : n) schließen eine Ellipse ein. Die waagerechte Linie in Höhe h schneidet sie in den beiden Grenzen p<sub>u</sub> und p<sub>o</sub> des Konfidenzintervalls [p<sub>u</sub>; p<sub>o</sub>] — dort lassen sie sich ablesen.
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Die Näherung für große <span class="gr">n</span></span>
+      Die Breite des Prognoseintervalls hängt vom unbekannten p ab. Für große n liegt p nahe bei h, und man setzt h für p unter die Wurzel:
+      <div class="formula-block">h − c · √<span class="nw">(</span><span class="bruch gross"><span class="z">h · (1 − h)</span><span class="n">n</span></span><span class="nw">)</span> ≤ p ≤ h + c · √<span class="nw">(</span><span class="bruch gross"><span class="z">h · (1 − h)</span><span class="n">n</span></span><span class="nw">)</span></div>
+      Brauchbar ist das, wenn die Laplace-Bedingung mit h statt p erfüllt ist: n · h · (1 − h) &gt; 9. Die Bilanz stellt die Näherung neben die abgelesenen Grenzen.
+    </div>
+    <div class="beispiel-box" id="ki-beispiel">
+      <span class="box-label">Durchgerechnet — die Umfrage: 520 von 1000, <span class="gr">γ</span> = 95 %</span>
+      h = 520 : 1000 = 0,52; n · h · (1 − h) = 1000 · 0,52 · 0,48 = 249,6 &gt; 9 ✓.<br>
+      √(0,52 · 0,48 : 1000) = √0,0002496 ≈ 0,015799, mal 1,96: ≈ 0,030966.<br>
+      Näherung: 0,52 − 0,030966 ≈ 0,4890 bis 0,52 + 0,030966 ≈ 0,5510, also <strong>[0,4890; 0,5510]</strong>. Abgelesen an der Ellipse: [0,4890; 0,5508].<br>
+      Antwort: Der Anteil unter allen Wahlberechtigten kann auch unter 50 % liegen — die absolute Mehrheit ist mit dieser Umfrage nicht gesichert.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — unter der Wurzel durch <span class="gr">n</span> teilen</span>
+      1,96 · √(0,52 · 0,48 · 1000) ≈ 30,97 sieht aus wie dieselbe Rechnung, ist aber die Umgebung der <em>Anzahl</em> X in Personen. Für den Anteil steht n im Nenner: 1,96 · √(0,52 · 0,48 : 1000) ≈ 0,031.
+    </div>
+    <div class="quiz" id="quiz-konfidenz"></div>
+  </section>
+
+  <!-- 4. Deutung -->
+  <section class="card" id="sec-deutung">
+    <h2>4. Was „95 %“ bedeutet: viele Stichproben, viele Intervalle</h2>
+    <p>Ein Konfidenzintervall hängt von der Stichprobe ab: Eine andere Stichprobe hat ein anderes h und damit ein anderes Intervall. Wie oft trifft es p? Hier ist p ausnahmsweise bekannt, und die Stichprobe wird viele Male gezogen — jede Zeile ist eine Stichprobe mit ihrem Konfidenzintervall nach der Näherung aus Abschnitt 3. Grün sind die Intervalle, die p enthalten, rot die anderen. Mit „Serie“ ziehst du einen neuen Satz Stichproben, mit „Stichproben“ lässt du sie eine nach der anderen erscheinen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>p: <input type="range" id="de-p" min="0.1" max="0.9" step="0.05" value="0.4" style="vertical-align:middle;width:8rem"> <span id="de-p-anzeige" class="wert farbe-violett"></span></label>
+        <label>n: <input type="range" id="de-n" min="50" max="1000" step="50" value="200" style="vertical-align:middle;width:9rem"> <span id="de-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>γ:
+          <select id="de-c" class="eingabe" style="padding:0.4rem">
+            <option value="1.64">90 % (c = 1,64)</option>
+            <option value="1.96" selected>95 % (c = 1,96)</option>
+            <option value="2.58">99 % (c = 2,58)</option>
+          </select>
+        </label>
+      </div>
+      <div class="btn-row">
+        <label>Serie: <input type="range" id="de-serie" min="1" max="20" step="1" value="1" style="vertical-align:middle;width:8rem"> <span id="de-serie-anzeige" class="wert"></span></label>
+        <label>Stichproben: <input type="range" id="de-m" min="1" max="100" step="1" value="100" style="vertical-align:middle;width:12rem"> <span id="de-m-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="geo-wrap" id="de-mount"></div>
+      <div class="th-bilanz" id="de-bilanz"></div>
+      <div id="de-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Was das Konfidenzniveau bedeutet</span>
+      p ist eine feste, unbekannte Zahl; zufällig ist das Intervall. Das Verfahren liefert bei etwa γ&nbsp;=&nbsp;95&nbsp;% <strong>aller möglichen Stichproben</strong> ein Intervall, das p enthält. Ob das eine Intervall, das man berechnet hat, zu diesen gehört, weiß man nicht — es enthält p, oder es enthält p nicht.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">So liest man das Ergebnis der Umfrage</span>
+      Aus 520 von 1000 entsteht das 95-%-Konfidenzintervall [0,4890; 0,5510]. Richtig ist: „Mit einem Verfahren, das in 95 % der Fälle ein Intervall um den wahren Anteil liefert, ergibt sich [0,4890; 0,5510].“ Wer viele solcher Umfragen auswertet, liegt mit etwa 5 % davon daneben — welche das sind, sieht man ihnen nicht an.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — <span class="gr">p</span> liegt nicht „mit 95 % Wahrscheinlichkeit“ darin</span>
+      Der Satz „p liegt mit 95 % Wahrscheinlichkeit zwischen 0,4890 und 0,5510“ klingt richtig, ist es aber nicht: Für ein schon berechnetes Intervall gibt es nichts Zufälliges mehr — p liegt darin oder nicht. Die 95 % gehören zum Verfahren, nicht zum einzelnen Intervall.
+    </div>
+    <div class="quiz" id="quiz-deutung"></div>
+  </section>
+
+  <!-- 5. Rechnerisch (LK) -->
+  <section class="card leistungskurs-teil" id="sec-rechnerisch">
+    <h2>5. Das Konfidenzintervall rechnerisch: eine quadratische Ungleichung <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Hier werden die Grenzen aus Abschnitt 3 genau berechnet statt abgelesen; im Grundkurs genügt die Näherung, und nichts baut auf diesem Abschnitt auf.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Die Bedingung für „verträglich“ aus Abschnitt 3 ist eine Ungleichung für p. Beide Seiten sind nicht negativ, also darf man quadrieren:</p>
+      <div class="formula-block">|h − p| ≤ c · √<span class="nw">(</span><span class="bruch"><span class="z">p · (1 − p)</span><span class="n">n</span></span><span class="nw">)</span> &nbsp; ⟺ &nbsp; (h − p)² ≤ <span class="bruch gross"><span class="z">c²</span><span class="n">n</span></span> · p · (1 − p)</div>
+      <p>Links steht eine nach oben geöffnete Parabel mit dem Scheitel bei p = h (blau), rechts eine nach unten geöffnete mit den Nullstellen 0 und 1 (orange). Das Konfidenzintervall ist der Bereich, in dem die blaue Parabel unter der orangen liegt; seine Grenzen sind ihre Schnittstellen. Lass p durch den Ausschnitt wandern.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>n: <input type="range" id="re-n" min="20" max="1000" step="10" value="200" style="vertical-align:middle;width:10rem"> <span id="re-n-anzeige" class="wert farbe-blau"></span></label>
+          <label>Treffer k: <input type="range" id="re-k" min="0" max="1000" step="1" value="60" style="vertical-align:middle;width:10rem"> <span id="re-k-anzeige" class="wert farbe-gruen"></span></label>
+          <label>γ:
+            <select id="re-c" class="eingabe" style="padding:0.4rem">
+              <option value="1.64">90 % (c = 1,64)</option>
+              <option value="1.96" selected>95 % (c = 1,96)</option>
+              <option value="2.58">99 % (c = 2,58)</option>
+            </select>
+          </label>
+        </div>
+        <div class="btn-row">
+          <label>p wandert durch den Ausschnitt: <input type="range" id="re-t" min="0" max="100" step="1" value="20" style="vertical-align:middle;width:14rem"> <span id="re-t-anzeige" class="wert farbe-orange"></span></label>
+        </div>
+        <div class="geo-wrap" id="re-mount"></div>
+        <div class="th-bilanz" id="re-bilanz"></div>
+        <div id="re-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Die Grenzen genau</span>
+        Ausmultipliziert und geordnet wird aus (h − p)² ≤ <span class="bruch"><span class="z">c²</span><span class="n">n</span></span> · p · (1 − p) die Ungleichung
+        <div class="formula-block">(1 + <span class="bruch"><span class="z">c²</span><span class="n">n</span></span>) · p² − (2h + <span class="bruch"><span class="z">c²</span><span class="n">n</span></span>) · p + h² ≤ 0</div>
+        Teilt man durch 1 + <span class="bruch"><span class="z">c²</span><span class="n">n</span></span>, hat die Gleichung die Form p² + P · p + Q = 0 mit P = −<span class="bruch"><span class="z">2h + c² : n</span><span class="n">1 + c² : n</span></span> und Q = <span class="bruch"><span class="z">h²</span><span class="n">1 + c² : n</span></span> — große Buchstaben, weil p schon die gesuchte Wahrscheinlichkeit ist. Die <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/08-quadratische-funktionen/index.html#sec-pq">pq-Formel</a> liefert die Grenzen:
+        <div class="formula-block">p<sub>u</sub>, p<sub>o</sub> = −<span class="bruch gross"><span class="z">P</span><span class="n">2</span></span> ∓ √<span class="nw">(</span>(<span class="bruch"><span class="z">P</span><span class="n">2</span></span>)² − Q<span class="nw">)</span></div>
+        Zwischen den Nullstellen ist die nach oben geöffnete Parabel links höchstens 0 — dort liegt das Konfidenzintervall.
+      </div>
+      <div class="beispiel-box" id="re-beispiel">
+        <span class="box-label">Durchgerechnet — die Umfrage: 520 von 1000, <span class="gr">γ</span> = 95 %</span>
+        c² : n = 1,96² : 1000 = 0,0038416. Also 1,0038416 · p² − 1,0438416 · p + 0,2704 ≤ 0.<br>
+        P = −1,0438416 : 1,0038416 ≈ −1,039847, Q = 0,2704 : 1,0038416 ≈ 0,269365.<br>
+        −P : 2 ≈ 0,519923 und √(0,519923² − 0,269365) ≈ 0,030906.<br>
+        <strong>p<sub>u</sub> ≈ 0,4890, p<sub>o</sub> ≈ 0,5508</strong>. Die Näherung aus Abschnitt 3 gab [0,4890; 0,5510] — fast dasselbe, weil n groß ist.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — das genaue Intervall liegt nicht symmetrisch um <span class="gr">h</span></span>
+        Die Näherung h ± c · √(h · (1 − h) : n) ist symmetrisch um h, die genauen Grenzen sind es nicht. Bei 520 von 1000 ist der Unterschied winzig. Bei 3 Treffern in 50 Versuchen (h = 0,06) liefert die Näherung [−0,0058; 0,1258] — eine negative Wahrscheinlichkeit als Grenze —, genau ist es [0,0206; 0,1622]. Bei kleinem n oder h nahe 0 oder 1 taugt nur die genaue Rechnung; dort ist auch n · h · (1 − h) = 2,82 weit unter 9.
+      </div>
+      <div class="quiz" id="quiz-rechnerisch"></div>
+    </details>
+  </section>
+
+  <!-- 6. Stichprobenumfang (LK) -->
+  <section class="card leistungskurs-teil" id="sec-umfang">
+    <h2>6. Wie groß muss die Stichprobe sein? <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Der Abschnitt plant eine Umfrage mit der Näherung aus Abschnitt 3 und dem 1/√n-Gesetz aus Abschnitt 2; im Grundkurs kannst du ihn überspringen.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Vor einer Umfrage steht die Frage: Wie viele Personen muss man befragen, damit das Konfidenzintervall höchstens ± d um h reicht? d heißt die verlangte <span class="term">Genauigkeit</span>, etwa d = 0,03 für „auf 3 Prozentpunkte genau“. Nach der Näherung aus Abschnitt 3 ist die halbe Breite c · √(h · (1 − h) : n) — sie nimmt nach dem 1/√n-Gesetz mit wachsendem n ab. Gesucht ist das n, ab dem sie unter d liegt.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Genauigkeit d: <input type="range" id="um-d" min="0.01" max="0.05" step="0.005" value="0.03" style="vertical-align:middle;width:9rem"> <span id="um-d-anzeige" class="wert farbe-rot"></span></label>
+          <label>vermuteter Anteil h: <input type="range" id="um-h" min="0.05" max="0.95" step="0.05" value="0.5" style="vertical-align:middle;width:9rem"> <span id="um-h-anzeige" class="wert farbe-orange"></span></label>
+          <label>γ:
+            <select id="um-c" class="eingabe" style="padding:0.4rem">
+              <option value="1.64">90 % (c = 1,64)</option>
+              <option value="1.96" selected>95 % (c = 1,96)</option>
+              <option value="2.58">99 % (c = 2,58)</option>
+            </select>
+          </label>
+        </div>
+        <div class="geo-wrap" id="um-mount"></div>
+        <div class="th-bilanz" id="um-bilanz"></div>
+        <div id="um-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Der nötige Stichprobenumfang</span>
+        c · √<span class="nw">(</span><span class="bruch"><span class="z">h · (1 − h)</span><span class="n">n</span></span><span class="nw">)</span> ≤ d &nbsp; ⟺ &nbsp; n ≥ <span class="bruch gross"><span class="z">c² · h · (1 − h)</span><span class="n">d²</span></span>
+        <br>Vor der Umfrage ist h unbekannt. Der Faktor h · (1 − h) ist aber höchstens 0,25 (bei h = 0,5, dem Scheitel der Parabel). Mit 0,25 ist man auf der sicheren Seite:
+        <div class="formula-block">n ≥ <span class="bruch gross"><span class="z">c²</span><span class="n">4 · d²</span></span></div>
+        Das Ergebnis wird immer <strong>aufgerundet</strong>.
+      </div>
+      <div class="beispiel-box" id="um-beispiel">
+        <span class="box-label">Durchgerechnet — auf 3 Prozentpunkte genau, <span class="gr">γ</span> = 95 %</span>
+        Ohne Vorwissen: n ≥ 1,96² : (4 · 0,03²) = 3,8416 : 0,0036 ≈ 1067,1, also <strong>n = 1068</strong>.<br>
+        Weiß man schon, dass der Anteil bei etwa 0,2 liegt: n ≥ 1,96² · 0,2 · 0,8 : 0,03² = 0,614656 : 0,0009 ≈ 682,95, also n = 683.<br>
+        <em>Probe:</em> 1,96 · √(0,25 : 1068) ≈ 0,029988 ≤ 0,03, aber 1,96 · √(0,25 : 1067) ≈ 0,030002 — knapp darüber.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — aufrunden, auch wenn es knapp ist</span>
+        1067,1 wird zu 1068, nicht zu 1067: Mit 1067 Befragten ist die halbe Breite eine Spur größer als 0,03. Und: Doppelte Genauigkeit (d halbiert) verlangt den <em>vierfachen</em> Umfang — d steht im Quadrat im Nenner.
+      </div>
+      <div class="quiz" id="quiz-umfang"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>Innermathematische Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> Der <a href="../05-bernoulli-ketten-binomialverteilung/index.html#sec-kenngroessen">Binomialverteilung mit μ und σ</a> — jede Umgebung wird in Vielfachen von σ = √(n · p · (1 − p)) gemessen.</li>
+      <li><strong>Baut auf:</strong> Den <a href="../06-normalverteilung/index.html#sec-normalverteilung">σ-Regeln</a> und den <a href="../06-normalverteilung/index.html#sec-umkehr">Werten 1,64, 1,96 und 2,58</a> aus Thema 6 — mit der Laplace-Bedingung σ &gt; 3 gelten sie für die Binomialverteilung näherungsweise.</li>
+      <li><strong>Gleiche Struktur:</strong> Die relative Häufigkeit H = X : n entsteht durch <em>Stauchen mit 1/n</em> und <em>Strecken mit n</em> — dieselben Schritte wie beim <a href="../06-normalverteilung/index.html#sec-standardisieren">Standardisieren</a>, nur mit n statt σ.</li>
+      <li><strong>Baut auf (nur Leistungskurs, Abschnitt 5):</strong> Der <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/08-quadratische-funktionen/index.html#sec-pq">pq-Formel</a> — die Grenzen des Konfidenzintervalls sind die Lösungen einer quadratischen Gleichung.</li>
+      <li><strong>Führt weiter zu:</strong> Dem <a href="../08-testen-von-hypothesen/index.html">Testen von Hypothesen (Thema 8)</a> — dort ist p vorgegeben, und man entscheidet, ob ein Stichprobenergebnis noch zu p passt. Der Bereich, in dem man p nicht ablehnt, ist ein Prognoseintervall wie in Abschnitt 1.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>Formelsammlung</h2>
+    <p>σ-Umgebungen und σ-Regeln, die relative Häufigkeit mit dem 1/√n-Gesetz, das Konfidenzintervall mit der Ellipse und der Näherungsformel, seine Deutung — und in eigenen Kästen für den Leistungskurs die genauen Grenzen und den Stichprobenumfang. Mit gerechneten Bildern; zum Ausdrucken oder Nachschlagen während der Übungsaufgaben.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>Übungsaufgaben</h2>
+    <p>Sechzehn Aufgaben auf vier Stufen, je vier auf jeder; die mit der Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span> gehören zum Leistungskurs. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Relative Häufigkeiten, Wahrscheinlichkeiten und Grenzen von Konfidenzintervallen gibst du als Dezimalzahl mit vier Nachkommastellen ein, zum Beispiel 0,4890 — mit Komma. Gerechnet wird mit c = 1,64, 1,96 und 2,58.</p>
+    <div id="exercises-mount"></div>
+  </section>
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-umgebung">Ich kann zu einer binomialverteilten Zufallsgröße eine σ-Umgebung angeben und mit den σ-Regeln ein Prognoseintervall bestimmen — mit nach innen gerundeten Grenzen.</li>
+      <li data-abschnitt="sec-relativ">Ich kann Erwartungswert p und Standardabweichung σ : n der relativen Häufigkeit angeben und mit dem 1/√n-Gesetz begründen, wie die Streuung mit n abnimmt.</li>
+      <li data-abschnitt="sec-konfidenz">Ich kann aus einem Stichprobenergebnis das Konfidenzintervall für p bestimmen — an der Ellipse abgelesen und mit der Näherungsformel.</li>
+      <li data-abschnitt="sec-deutung">Ich kann erklären, was das Konfidenzniveau 95 % bedeutet und warum p nicht „mit 95 % Wahrscheinlichkeit“ im berechneten Intervall liegt.</li>
+      <li data-abschnitt="sec-rechnerisch">Ich kann die Grenzen des Konfidenzintervalls genau aus der quadratischen Ungleichung berechnen. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
+      <li data-abschnitt="sec-umfang">Ich kann bestimmen, wie viele Versuche oder Befragte für eine verlangte Genauigkeit nötig sind. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">Zurück zu 01 Wahrscheinlichkeitsrechnung</a></p>
+  <p><a href="../../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../../assets/lehrkraft.js"></script>
+<script src="../../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="lernpfad.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Schätzen von Wahrscheinlichkeiten</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.phi { font-variant-numeric: tabular-nums; }
+  table.phi th, table.phi td { padding: 0.25mm 0.6mm; font-size: 7.4px; }
+  table.phi tr:nth-child(5n + 1) td { border-bottom-width: 1.4px; }
+  table.quantile td, table.quantile th { font-size: 7.6px; }
+  /* Griechische Buchstaben in Überschriften nicht in Großbuchstaben setzen: aus φ würde Φ, aus μ ein Μ. */
+  .gr { text-transform: none; }
+  /* Leistungskurs-Kästen (wie auf der Seite): violett umrandet, links breiter, mit der Marke „LK“. Im
+     Grundkurs überspringt man sie; nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
+  .lk-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 2mm;
+    background: #ede9fe; color: #4c1d95; font-size: 7px; letter-spacing: 0.04em; vertical-align: 0.3px;
+  }
+  table.regeln th, table.regeln td { font-size: 7.2px; padding: 0.4mm 0.5mm; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Schätzen von Wahrscheinlichkeiten — Prognoseintervall und Konfidenzintervall<span class="klein">MSS 13 · Wahrscheinlichkeitsrechnung, Thema 7</span></h1>
+  <div class="grid">
+
+    <div class="box wide merk">
+      <h2><span class="gr">σ</span>-Umgebung und Prognoseintervall — <span class="gr">p</span> bekannt</h2>
+      <div class="zwei" style="grid-template-columns: 54% 1fr">
+        <figure>[[FIG1]]</figure>
+        <div>
+          <p>X binomialverteilt, <span class="f">μ = n · p</span>, <span class="f">σ = √(n · p · (1 − p))</span>. Die <b>c·σ-Umgebung</b> von μ ist</p>
+          <p class="zentral f gross">[μ − c · σ; μ + c · σ]</p>
+          <p>Liegt X mit der Wahrscheinlichkeit γ darin, ist sie ein <b>Prognoseintervall</b> zur Sicherheitswahrscheinlichkeit γ. X ist ganzzahlig: Grenzen <b>nach innen</b> runden. Bei <span class="f">σ &gt; 3</span> gelten die σ-Regeln näherungsweise:</p>
+          [[FIG2]]
+          <p style="margin-top:0.6mm">Beispiel 400 Münzwürfe: μ ± 1,96σ = 180,4 … 219,6 → 181 ≤ X ≤ 219.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Relative Häufigkeit — das 1/√<span class="gr">n</span>-Gesetz</h2>
+      <p class="zentral f">H = X : n &nbsp;&nbsp; E(H) = p &nbsp;&nbsp; σ<sub>H</sub> = σ : n = √(p · (1 − p) : n)</p>
+      <p>Prognoseintervall für H: <span class="f">p ± c · √(p · (1 − p) : n)</span>. Viermal so viele Versuche — halb so breit:</p>
+      <figure>[[FIG3]]</figure>
+      <p>p = 0,5, γ = 95 %: n = 100: 0,5 ± 0,098; n = 400: 0,5 ± 0,049; n = 1600: 0,5 ± 0,0245.</p>
+    </div>
+
+    <div class="box wide">
+      <h2>Konfidenzintervall — <span class="gr">p</span> unbekannt, <span class="gr">h</span> beobachtet</h2>
+      <div class="zwei" style="grid-template-columns: 50% 1fr">
+        <figure>[[FIG4]]</figure>
+        <div>
+          <p>p heißt mit h <b>verträglich</b>, wenn h in seinem Prognoseintervall liegt. Das <b>Konfidenzintervall</b> zum Niveau γ sind alle diese p:</p>
+          <p class="zentral f gross">|h − p| ≤ c · √(p · (1 − p) : n)</p>
+          <p>Ablesen: Die Linie in Höhe h schneidet die Ellipse in p<sub>u</sub> und p<sub>o</sub> — im Bild [0,2407; 0,3668].</p>
+          <p><b>Näherung</b> für große n (h statt p unter der Wurzel):</p>
+          <p class="zentral f gross">h ± c · √(h · (1 − h) : n)</p>
+          <p>brauchbar bei <span class="f">n · h · (1 − h) &gt; 9</span>; im Bild [0,2365; 0,3635].</p>
+          <table>
+            <tr><th>γ</th><th>90 %</th><th>95 %</th><th>99 %</th></tr>
+            <tr><td class="l">c</td><td class="f">1,64</td><td class="f">1,96</td><td class="f">2,58</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Was das Konfidenzniveau bedeutet</h2>
+      <figure>[[FIG5]]</figure>
+      <p>p ist fest, das Intervall zufällig. Bei etwa γ = 95 % <b>aller Stichproben</b> enthält das Intervall p. Ein einzelnes berechnetes Intervall enthält p oder nicht — „p liegt mit 95 % darin“ ist falsch.</p>
+    </div>
+
+    <div class="box warn full">
+      <h2>Typische Fehler</h2>
+      <table>
+        <tr><th>falsch</th><th>richtig</th><th>falsch</th><th>richtig</th></tr>
+        <tr><td class="l">Grenzen nach außen runden (180 … 220)</td><td class="l">nach innen: 181 … 219</td><td class="l">σ der Anzahl für den Anteil</td><td class="f">σ<sub>H</sub> = σ : n</td></tr>
+        <tr><td class="f">c · √(h · (1 − h) · n)</td><td class="f">c · √(h · (1 − h) : n)</td><td class="l">doppelt so viele Befragte, doppelt so genau</td><td class="l">viermal so viele für halbe Breite</td></tr>
+        <tr><td class="l">„p liegt mit 95 % Wahrscheinlichkeit im Intervall“</td><td class="l">95 % der Intervalle enthalten p</td><td class="l">Näherung bei n · h · (1 − h) ≤ 9</td><td class="l">nur mit großem n verwenden</td></tr>
+      </table>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Mathematik MSS 13 · Schätzen von Wahrscheinlichkeiten · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Musterrechnungen — und für den Leistungskurs: genaue Grenzen und Stichprobenumfang<span class="klein">MSS 13 · Wahrscheinlichkeitsrechnung, Thema 7</span></h1>
+  <div class="grid">
+
+    <div class="box">
+      <h2>Musterrechnung 1 — Prognoseintervall</h2>
+      <p>400 Münzwürfe, X = Anzahl der Wappen, γ = 95 %.</p>
+      <div class="rechnung">
+        <div class="schritt"><b>1.</b><span>μ = 200, σ = √100 = 10 &gt; 3 ✓</span></div>
+        <div class="schritt"><b>2.</b><span>μ ± 1,96σ = 180,4 … 219,6</span></div>
+        <div class="schritt"><b>3.</b><span>nach innen runden: 181 ≤ X ≤ 219</span></div>
+        <div class="schritt"><b>4.</b><span>genau: P(181 ≤ X ≤ 219) ≈ 0,9490</span></div>
+      </div>
+      <p style="margin-top:0.8mm">Nach außen gerundet wäre es die 2σ-Umgebung: P(180 ≤ X ≤ 220) ≈ 0,9598.</p>
+    </div>
+
+    <div class="box">
+      <h2>Musterrechnung 2 — Konfidenzintervall</h2>
+      <p>Umfrage: 520 von 1000 wählen A, h = 0,52, γ = 95 %.</p>
+      <div class="rechnung">
+        <div class="schritt"><b>1.</b><span>n · h · (1 − h) = 249,6 &gt; 9 ✓</span></div>
+        <div class="schritt"><b>2.</b><span>√(0,52 · 0,48 : 1000) ≈ 0,015799</span></div>
+        <div class="schritt"><b>3.</b><span>· 1,96 ≈ 0,030966</span></div>
+        <div class="schritt"><b>4.</b><span>Konfidenzintervall [0,4890; 0,5510]</span></div>
+      </div>
+      <p style="margin-top:0.8mm">Die untere Grenze liegt unter 0,5: Die absolute Mehrheit ist nicht gesichert.</p>
+    </div>
+
+    <div class="box merk">
+      <h2>Prognose oder Schätzung?</h2>
+      <table>
+        <tr><th></th><th>Prognoseintervall</th><th>Konfidenzintervall</th></tr>
+        <tr><td class="l">bekannt</td><td class="l">p</td><td class="l">h aus der Stichprobe</td></tr>
+        <tr><td class="l">gesucht</td><td class="l">Bereich für X oder H</td><td class="l">Bereich für p</td></tr>
+        <tr><td class="l">Mitte</td><td class="l">μ bzw. p</td><td class="l">h (Näherung)</td></tr>
+        <tr><td class="l">Breite</td><td class="f">c · √(p(1 − p) : n)</td><td class="f">c · √(h(1 − h) : n)</td></tr>
+      </table>
+      <p style="margin-top:0.8mm">Beide werden mit √n schmaler. Weiter geht es mit dem Testen (Thema 8): Dort ist p vorgegeben, und man prüft, ob das Ergebnis dazu passt.</p>
+    </div>
+
+    <div class="box wide lk">
+      <h2>Konfidenzintervall genau <span class="lk-marke">LK</span></h2>
+      <div class="zwei" style="grid-template-columns: 52% 1fr">
+        <figure>[[FIG6]]</figure>
+        <div>
+          <p>Quadrieren (beide Seiten ≥ 0) und ordnen:</p>
+          <p class="zentral f">(1 + c² : n) · p² − (2h + c² : n) · p + h² ≤ 0</p>
+          <p>Durch 1 + c² : n teilen: p² + P · p + Q = 0 mit großen P, Q (p ist die Unbekannte); pq-Formel: <span class="f">p<sub>u</sub>, p<sub>o</sub> = −P : 2 ∓ √((P : 2)² − Q)</span>.</p>
+          <p><b>Umfrage 520 von 1000:</b> P ≈ −1,039847, Q ≈ 0,269365, p ≈ 0,519923 ∓ 0,030906, also [0,4890; 0,5508]. Nicht symmetrisch um h; bei kleinem n weicht die Näherung stark ab.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box lk">
+      <h2>Stichprobenumfang <span class="lk-marke">LK</span></h2>
+      <p class="zentral f">c · √(h · (1 − h) : n) ≤ d ⟺ n ≥ c² · h · (1 − h) : d²</p>
+      <p>Ohne Vorwissen ist h · (1 − h) ≤ 0,25: <span class="f gross">n ≥ c² : (4 · d²)</span> — immer <b>aufrunden</b>.</p>
+      <figure>[[FIG7]]</figure>
+      <p>d = 0,03, γ = 95 %: n ≥ 3,8416 : 0,0036 ≈ 1067,1, also 1068. Probe: 1,96 · √(0,25 : 1068) ≈ 0,029988 ≤ 0,03, mit 1067: 0,030002. Bei vermutetem h = 0,2: ≈ 682,95, also n = 683.</p>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Mathematik MSS 13 · Schätzen von Wahrscheinlichkeiten · Seite 2 von 2</p>
+</div>
+
+</body>
+</html>
