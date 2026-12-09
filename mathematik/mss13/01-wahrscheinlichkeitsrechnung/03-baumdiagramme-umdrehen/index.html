@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Baumdiagramme umdrehen</h1>
-  <p>Ein Selbstlernpfad: Baumdiagramme umdrehen — vom bekannten P<sub>A</sub>(B) zum gesuchten P<sub>B</sub>(A). Mit beweglichen Zeichnungen, Kontrollfragen, sechzehn Übungsaufgaben und einer Selbsteinschätzung, die deine Ergebnisse auswertet.</p>
+  <p>Ein Selbstlernpfad: Baumdiagramme umdrehen — vom bekannten P<sub>A</sub>(B) zum gesuchten P<sub>B</sub>(A). Mit beweglichen Zeichnungen, Kontrollfragen, zwanzig Übungsaufgaben und einer Selbsteinschätzung, die deine Ergebnisse auswertet.</p>
 </header>
 
 <main class="menu-main">
@@ -34,7 +34,9 @@
       <li>die <span class="term">allgemeinen Formeln</span> für ein umgedrehtes Baumdiagramm</li>
       <li>eine typische Stolperstelle beim Umdrehen zu erkennen</li>
       <li>die <span class="term">Regel von Bayes</span> als Kurzform dieses Weges — und im <span class="term">Flächenmodell</span>, warum ein positiver Test so oft falscher Alarm ist</li>
+      <li>die Regel von Bayes in <span class="term">Chancen-Form</span> nutzen, um mehrere Tests hintereinander auszuwerten <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Die Abschnitte 1 bis 4 gehören zu beiden Kursen. Abschnitt 5 trägt die Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span>: Er ist nur für den Leistungskurs, steht eingeklappt am Ende, und im Grundkurs baut nichts auf ihm auf.</p>
     <div class="notation-box">
       <span class="box-label">Schreibweisen — dieselbe Sache, verschiedene Bücher</span>
       Auf dieser Seite steht die Schreibweise aus <strong>Bigalke/Köhler</strong>. In anderen Lehrwerken und Formelsammlungen findest du auch:
@@ -153,6 +155,48 @@
     </div>
   </section>
 
+  <!-- 5. Chancen-Form (nur Leistungskurs) -->
+  <section class="card leistungskurs-teil" id="sec-chancen">
+    <h2>5. Tests hintereinander: die Regel von Bayes in Chancen-Form <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Der Abschnitt schreibt die Regel von Bayes aus Abschnitt 3 so um, dass sich mehrere Tests nacheinander mit einer Multiplikation auswerten lassen; im Grundkurs kannst du ihn überspringen — nichts baut darauf auf.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Statt einer Wahrscheinlichkeit P kann man die <span class="term">Chance</span> O angeben — das Verhältnis von „trifft zu“ zu „trifft nicht zu“: O = P : (1 − P). Bei einer Prävalenz von 10&nbsp;% ist die Chance, infiziert zu sein, 0,1 : 0,9 = 1 : 9. Umgekehrt ist P = O : (1 + O). Schreibt man die Regel von Bayes aus Abschnitt 3 für „infiziert“ und für „nicht infiziert“ auf und teilt die eine durch die andere, kürzt sich der gemeinsame Nenner P(positiv) weg:</p>
+      <div class="formula-block"><span class="bruch"><span class="z">P<sub>positiv</sub>(infiziert)</span><span class="n">P<sub>positiv</sub>(nicht infiziert)</span></span> = <span class="bruch"><span class="z">P(infiziert)</span><span class="n">P(nicht infiziert)</span></span> · <span class="bruch"><span class="z">P<sub>infiziert</sub>(positiv)</span><span class="n">P<sub>nicht infiziert</sub>(positiv)</span></span></div>
+      <p>Links steht die Chance nach dem Test, rechts die Chance vorher mal den <span class="term">Likelihood-Quotienten</span> LQ = Sensitivität : (1 − Spezifität). Jeder weitere positive Test multipliziert die Chance noch einmal mit LQ — vorausgesetzt, die Tests irren unabhängig voneinander. Stell die Werte ein und zieh am Regler „positive Tests“.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Prävalenz: <input type="range" id="ch-p" min="1" max="50" step="1" value="1" style="vertical-align:middle;width:8rem"> <span id="ch-p-anzeige" class="wert"></span></label>
+          <label>Sensitivität: <input type="range" id="ch-s" min="50" max="100" step="1" value="96" style="vertical-align:middle;width:8rem"> <span id="ch-s-anzeige" class="wert"></span></label>
+          <label>Spezifität: <input type="range" id="ch-sp" min="50" max="99" step="1" value="99" style="vertical-align:middle;width:8rem"> <span id="ch-sp-anzeige" class="wert"></span></label>
+        </div>
+        <div class="btn-row">
+          <label>positive Tests: <input type="range" id="ch-t" min="0" max="4" step="1" value="0" style="vertical-align:middle;width:9rem"> <span id="ch-t-anzeige" class="wert"></span></label>
+        </div>
+        <div class="fm-wrap" id="ch-mount"></div>
+        <div class="th-bilanz" id="ch-bilanz"></div>
+        <div id="ch-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Die Regel von Bayes in Chancen-Form</span>
+        Chance O = P : (1 − P), Wahrscheinlichkeit P = O : (1 + O).
+        <div class="formula-block">Chance nachher = Chance vorher · LQ, &nbsp; LQ = <span class="bruch"><span class="z">Sensitivität</span><span class="n">1 − Spezifität</span></span></div>
+        Nach t positiven Tests, die unabhängig voneinander irren: Chance = Chance vorher · LQ<sup>t</sup>. Für einen negativen Test steht statt LQ der Quotient (1 − Sensitivität) : Spezifität.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — der Schnelltest bei 1&nbsp;% Prävalenz</span>
+        Sensitivität 96&nbsp;%, Spezifität 99&nbsp;%: LQ = 0,96 : 0,01 = 96. Chance vorher 1 : 99.<br>
+        Ein positiver Test: Chance 96 : 99 ≈ 0,9697, also P ≈ 0,9697 : 1,9697 ≈ <strong>0,4923</strong> — immer noch eher falscher Alarm als nicht.<br>
+        Ein zweiter, unabhängiger positiver Test: Chance 96² : 99 = 9216 : 99 ≈ 93,09, also P ≈ <strong>0,9894</strong>.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — Chance ist nicht Wahrscheinlichkeit, und Tests müssen unabhängig irren</span>
+        Eine Chance von 1 : 4 heißt P = 1/5, nicht 1/4. Und LQ darf man nur für Tests mehrmals multiplizieren, die unabhängig voneinander irren: Wiederholt man denselben Test an derselben Probe, macht er oft denselben Fehler — dann bringt der zweite Test viel weniger, als die Rechnung verspricht.
+      </div>
+      <div class="quiz" id="quiz-chancen"></div>
+    </details>
+  </section>
+
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
     <h2>Innermathematische Zusammenhänge</h2>
@@ -177,7 +221,7 @@
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
     <h2>Übungsaufgaben</h2>
-    <p>Sechzehn Aufgaben, vier auf jeder Stufe. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Wahrscheinlichkeiten darfst du als Dezimalzahl, in Prozent oder als Bruch eingeben.</p>
+    <p>Zwanzig Aufgaben, fünf auf jeder Stufe; die mit der Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span> gehören zum Leistungskurs. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Wahrscheinlichkeiten darfst du als Dezimalzahl, in Prozent oder als Bruch eingeben.</p>
     <div id="exercises-mount"></div>
     <h3>Am Baum und an der Tafel ausfüllen</h3>
     <p>Aufgaben, bei denen du direkt ins Baumdiagramm und in die Vierfeldertafel schreibst.</p>
@@ -192,6 +236,7 @@
       <li data-abschnitt="sec-tafel-umkehr">Ich kann einen Baum über die Vierfeldertafel umdrehen: multiplizieren, dann in der neuen Richtung teilen.</li>
       <li data-abschnitt="sec-formeln">Ich kann die allgemeinen Formeln und die Regel von Bayes aufschreiben und anwenden.</li>
       <li data-abschnitt="sec-stolperstelle">Ich erkenne einen falsch umgedrehten Baum an der Probe am Knoten.</li>
+      <li data-abschnitt="sec-chancen">Ich kann mit Chance und Likelihood-Quotient mehrere Tests nacheinander auswerten. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -207,6 +252,6 @@
 
 <script src="../../../../assets/lehrkraft.js"></script>
 <script src="../../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="lernpfad.js?v=5"></script>
+<script type="module" src="lernpfad.js?v=6"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
 
 "use strict";
 
-import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-umdrehen.js?v=2";
+import { mountUebungsaufgaben } from "../../../aufgaben.js?v=8";
+import { AUFGABEN, parseZahl } from "./aufgaben-umdrehen.js?v=3";
 
 // ---------- Helfer ----------
 
@@ -885,6 +885,94 @@ function renderBayesModell() {
 // ================= Quizze =================
 //
 // Die richtige Antwort steht bewusst an wechselnder Stelle.
+// ================= 5. Chancen-Form (nur Leistungskurs) =================
+//
+// Je eine Säule für die Wahrscheinlichkeit, infiziert zu sein: vor dem Test und nach 1 … 4 positiven Tests.
+// Gerechnet wird mit den Reglerwerten in Prozent: Chance O₀ = p : (1 − p), LQ = s : (1 − sp),
+// O_t = O₀ · LQ^t, P_t = O_t : (1 + O_t). Die Spezifität endet bei 99 %: Bei 100 % gäbe es keine falsch
+// positiven Tests, LQ wäre unendlich.
+
+const CH_ZAHLEN = new Map();
+function chZahl(x, stellen = 4) {
+  let f = CH_ZAHLEN.get(stellen);
+  if (!f) CH_ZAHLEN.set(stellen, (f = new Intl.NumberFormat("de-DE", { maximumFractionDigits: stellen, useGrouping: "min2" })));
+  const g = Math.round(x * Math.pow(10, stellen)) / Math.pow(10, stellen);
+  return f.format(g === 0 ? 0 : g);
+}
+function chGleich(x, stellen = 4) {
+  const f = Math.pow(10, stellen);
+  return Math.abs(Math.round(x * f) - x * f) < 1e-9 ? "=" : "≈";
+}
+// Eine Wahrscheinlichkeit, die auf vier Stellen 1 ergäbe, heißt „> 0,9999“: „mit der Wahrscheinlichkeit 1
+// infiziert“ wäre gelogen.
+function chP(x) {
+  return x >= 0.99995 ? { z: ">", w: "0,9999" } : { z: chGleich(x), w: chZahl(x) };
+}
+const CH_SAEULE = 58, CH_LUECKE = 46, CH_H = 200, CH_L = 44, CH_O = 30, CH_U = 40;
+
+function renderChancen() {
+  const p = Number(document.getElementById("ch-p").value) / 100;
+  const s = Number(document.getElementById("ch-s").value) / 100;
+  const sp = Number(document.getElementById("ch-sp").value) / 100;
+  const t = Number(document.getElementById("ch-t").value);
+  document.getElementById("ch-p-anzeige").textContent = Math.round(p * 100) + " %";
+  document.getElementById("ch-s-anzeige").textContent = Math.round(s * 100) + " %";
+  document.getElementById("ch-sp-anzeige").textContent = Math.round(sp * 100) + " %";
+  document.getElementById("ch-t-anzeige").textContent = String(t);
+  const o0 = p / (1 - p), lq = s / (1 - sp);
+  const chance = (j) => o0 * Math.pow(lq, j);
+  const wkt = (j) => chance(j) / (1 + chance(j));
+
+  const W = CH_L + 5 * CH_SAEULE + 4 * CH_LUECKE + 16, H = CH_O + CH_H + CH_U;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "fm-svg", role: "img", "aria-label": "Wahrscheinlichkeit, infiziert zu sein, vor und nach positiven Tests" });
+  const Y = (v) => CH_O + (1 - v) * CH_H;
+  const txt = (x, y, inhalt, klasse, anker = "middle") => {
+    const e = svgEl("text", { x: x.toFixed(1), y: y.toFixed(1), class: klasse, "text-anchor": anker });
+    e.textContent = inhalt;
+    svg.appendChild(e);
+    return e;
+  };
+  for (const v of [0, 0.5, 1]) {
+    svg.appendChild(svgEl("line", { x1: CH_L, y1: Y(v).toFixed(2), x2: W - 8, y2: Y(v).toFixed(2), class: v === 0.5 ? "ch-halb" : "ch-gitter", "data-wert": v }));
+    txt(CH_L - 6, Y(v) + 4, chZahl(v), "fm-text-klein", "end");
+  }
+  for (let j = 0; j <= 4; j++) {
+    const x = CH_L + 10 + j * (CH_SAEULE + CH_LUECKE);
+    const da = j <= t, pj = wkt(j);
+    if (da) {
+      svg.appendChild(svgEl("rect", { x: x.toFixed(1), y: Y(pj).toFixed(2), width: CH_SAEULE, height: (CH_H * pj).toFixed(2), class: "ch-saeule", "data-schritt": j }));
+      txt(x + CH_SAEULE / 2, Math.min(Y(pj) - 6, Y(0) - 6), (chP(pj).z === ">" ? "> " : "") + chP(pj).w, "fm-text-klein ch-wert");
+    } else {
+      svg.appendChild(svgEl("rect", { x: x.toFixed(1), y: Y(1).toFixed(2), width: CH_SAEULE, height: CH_H, class: "ch-leer", "data-leer": j }));
+    }
+    txt(x + CH_SAEULE / 2, Y(0) + 17, j === 0 ? "vorher" : `${j} Test${j > 1 ? "s" : ""}`, "fm-text-klein");
+    // Zwischen zwei Säulen der Faktor, mit dem die Chance wächst — erst, wenn der Schritt getan ist.
+    if (j < 4 && j < t) txt(x + CH_SAEULE + CH_LUECKE / 2, Y(0) - 8, "· LQ", "fm-text-klein ch-faktor");
+  }
+  svg.appendChild(svgEl("line", { x1: CH_L, y1: Y(0), x2: W - 8, y2: Y(0), class: "ch-achse" }));
+  const mount = document.getElementById("ch-mount");
+  mount.innerHTML = "";
+  mount.appendChild(svg);
+
+  const ot = chance(t), pt = wkt(t);
+  let bilanz = `Chance vorher: O<sub>0</sub> = ${chZahl(p, 2)} : ${chZahl(1 - p, 2)} ${chGleich(o0)} <span data-rolle="o0">${chZahl(o0)}</span>, &nbsp; LQ = ${chZahl(s, 2)} : ${chZahl(1 - sp, 2)} ${chGleich(lq)} <span data-rolle="lq">${chZahl(lq)}</span>`;
+  if (t >= 1) bilanz += `<br>Nach ${t} positiven Test${t > 1 ? "s" : ""}: O<sub>${t}</sub> = O<sub>0</sub> · LQ${t > 1 ? `<sup>${t}</sup>` : ""} ${chGleich(ot)} <span data-rolle="ot">${chZahl(ot)}</span>`;
+  bilanz += `<br>P(infiziert) = O<sub>${t}</sub> : (1 + O<sub>${t}</sub>) ${chP(pt).z} <span class="wa" data-rolle="pt">${chP(pt).w}</span>`;
+  if (t === 1) {
+    const bayes = (p * s) / (p * s + (1 - p) * (1 - sp));
+    bilanz += `<br>Probe mit der Regel von Bayes: (${chZahl(p, 2)} · ${chZahl(s, 2)}) : (${chZahl(p, 2)} · ${chZahl(s, 2)} + ${chZahl(1 - p, 2)} · ${chZahl(1 - sp, 2)}) ${chGleich(bayes)} <span data-rolle="bayes">${chZahl(bayes)}</span>`;
+  }
+  document.getElementById("ch-bilanz").innerHTML = bilanz;
+
+  let text;
+  if (t === 0) text = `Vor dem Test ist die Wahrscheinlichkeit, infiziert zu sein, die Prävalenz ${Math.round(p * 100)} %. Zieh am Regler „positive Tests“.`;
+  else {
+    text = `Jeder positive Test multipliziert die Chance mit LQ ${chGleich(lq)} ${chZahl(lq)}. Nach ${t} positiven Test${t > 1 ? "s" : ""} ist man mit der Wahrscheinlichkeit ${chP(pt).z === ">" ? "über 0,9999" : chZahl(pt)} infiziert — `;
+    text += pt > 0.5 ? "jetzt ist eine Infektion wahrscheinlicher als ein falscher Alarm." : "ein falscher Alarm ist immer noch mindestens so wahrscheinlich wie eine Infektion.";
+  }
+  document.getElementById("ch-text").textContent = text;
+}
+
 const QUIZZE = {
   "quiz-bayes-rechner": {
     q: "Warum ist P_positiv(infiziert) bei niedriger Prävalenz oft viel kleiner als die Sensitivität des Tests?",
@@ -927,6 +1015,13 @@ const QUIZZE = {
   },
 };
 
+QUIZZE["quiz-chancen"] = {
+  q: "Ein Test hat den Likelihood-Quotienten LQ = 20. Vor dem Test ist die Chance, krank zu sein, 1 : 50. Wie groß ist die Chance nach einem positiven Test?",
+  options: ["1 : 1000", "20 : 50 = 2 : 5", "21 : 50", "20 : 1"],
+  correct: 1,
+  explain: "Chance nachher = Chance vorher · LQ = 1/50 · 20 = 20/50 = 2 : 5. Als Wahrscheinlichkeit: P = 2 : (2 + 5) = 2/7 ≈ 0,29 — der positive Test hat die Chance verzwanzigfacht, aber krank zu sein ist noch nicht wahrscheinlicher als gesund.",
+};
+
 function initQuizzes() {
   for (const [id, def] of Object.entries(QUIZZE)) mountQuiz(document.getElementById(id), def);
 }
@@ -946,5 +1041,11 @@ document.addEventListener("DOMContentLoaded", () => {
     e.addEventListener("change", renderBayesModell);
   });
   renderBayesModell();   // nicht vergessen — sonst bleibt das Modell leer
+  ["ch-p", "ch-s", "ch-sp", "ch-t"].forEach((id) => {
+    const e = document.getElementById(id);
+    e.addEventListener("input", renderChancen);
+    e.addEventListener("change", renderChancen);
+  });
+  renderChancen();
     mountUebungsaufgaben(document.getElementById("exercises-mount"), AUFGABEN, { parse: parseZahl });
 });
