@@ -53,12 +53,13 @@
         <label>p: <input type="range" id="su-p" min="0.05" max="0.95" step="0.05" value="0.5" style="vertical-align:middle;width:8rem"> <span id="su-p-anzeige" class="wert farbe-orange"></span></label>
         <label>Umgebung:
           <select id="su-c" class="eingabe" style="padding:0.4rem">
-            <option value="1">μ ± 1σ</option>
-            <option value="2">μ ± 2σ</option>
-            <option value="3">μ ± 3σ</option>
+            <!-- aufsteigend nach c, Start bei 1σ (Vorgabe des Projektinhabers): Die Umgebung wächst beim Durchgehen. -->
+            <option value="1" selected>μ ± 1σ</option>
             <option value="1.64">μ ± 1,64σ (90 %)</option>
-            <option value="1.96" selected>μ ± 1,96σ (95 %)</option>
+            <option value="1.96">μ ± 1,96σ (95 %)</option>
+            <option value="2">μ ± 2σ</option>
             <option value="2.58">μ ± 2,58σ (99 %)</option>
+            <option value="3">μ ± 3σ</option>
           </select>
         </label>
       </div>
@@ -76,8 +77,8 @@
       <span class="box-label">Die <span class="gr">σ</span>-Regeln für binomialverteiltes X</span>
       Ist die Laplace-Bedingung σ &gt; 3 erfüllt, liegt das Histogramm fast genau unter der Glocke (Thema 6), und die σ-Regeln der Normalverteilung gelten näherungsweise:
       <table class="bk-tabelle sw-regeln" id="su-regeln">
-        <tr><th>Umgebung</th><th>μ ± 1σ</th><th>μ ± 2σ</th><th>μ ± 3σ</th><th>μ ± 1,64σ</th><th>μ ± 1,96σ</th><th>μ ± 2,58σ</th></tr>
-        <tr><th>P(μ − cσ ≤ X ≤ μ + cσ) ≈</th><td>68,3 %</td><td>95,4 %</td><td>99,7 %</td><td>90 %</td><td>95 %</td><td>99 %</td></tr>
+        <tr><th>Umgebung</th><th>μ ± 1σ</th><th>μ ± 1,64σ</th><th>μ ± 1,96σ</th><th>μ ± 2σ</th><th>μ ± 2,58σ</th><th>μ ± 3σ</th></tr>
+        <tr><th>P(μ − cσ ≤ X ≤ μ + cσ) ≈</th><td>68,3 %</td><td>90 %</td><td>95 %</td><td>95,4 %</td><td>99 %</td><td>99,7 %</td></tr>
       </table>
       Jede Zahl ist Φ(c) − Φ(−c) = 2 · Φ(c) − 1. Umgekehrt: Für γ = 90 %, 95 % und 99 % nimmt man c = 1,64, 1,96 und 2,58.
     </div>
