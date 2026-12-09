@@ -91,8 +91,8 @@ const ohneTags = (s) => s.replace(/<[^>]+>/g, "").replace(/&(gt|lt|amp|nbsp|quot
     const m = html.match(/<section class="card" id="sec-selbsteinschaetzung">([\s\S]*?)<\/section>/);
     pruefe(!!m, `${p}: kein Abschnitt „Selbsteinschätzung“`);
     if (!m) continue;
-    // Ein Satz zu einem optionalen Abschnitt trägt am Ende dieselbe Marke wie dessen Überschrift.
-    const punkte = [...m[1].matchAll(/<li data-abschnitt="([^"]+)">([\s\S]*?)<\/li>/g)].map((x) => ({ abschnitt: x[1], text: ohneTags(x[2]), optional: /class="optional-marke"/.test(x[2]) }));
+    // Ein Satz zu einem optionalen oder Leistungskurs-Abschnitt trägt am Ende dieselbe Marke wie dessen Überschrift.
+    const punkte = [...m[1].matchAll(/<li data-abschnitt="([^"]+)">([\s\S]*?)<\/li>/g)].map((x) => ({ abschnitt: x[1], text: ohneTags(x[2]), optional: /class="optional-marke"/.test(x[2]), lk: /class="kurs-marke lk"/.test(x[2]) }));
     erwartet.set(p, punkte);
 
     if (!MSS.includes(p)) {
@@ -102,15 +102,17 @@ const ohneTags = (s) => s.replace(/<[^>]+>/g, "").replace(/&(gt|lt|amp|nbsp|quot
     pruefe(punkte.length > 0, `${p}: keine Ich-kann-Sätze`);
     const ids = [...html.matchAll(/<section class="card[^"]*" id="([^"]+)"/g)].map((x) => x[1]);
     const optionale = [...html.matchAll(/<section class="card optional-teil" id="([^"]+)"/g)].map((x) => x[1]);
+    const lkTeile = [...html.matchAll(/<section class="card leistungskurs-teil" id="([^"]+)"/g)].map((x) => x[1]);
     const hier = ids.indexOf("sec-selbsteinschaetzung");
     const ue = ids.indexOf("sec-uebungen");
     // Dazwischen darf nur noch ein Übungsabschnitt stehen (Thales: „Übungsaufgaben fürs Heft“).
     pruefe(ue >= 0 && hier === ids.length - 1 && ids.slice(ue + 1, hier).every((x) => x === "sec-heft"),
       `${p}: Selbsteinschätzung steht nicht als letzter Abschnitt nach den Übungsaufgaben (${ids.join(", ")})`);
-    for (const { abschnitt, text: roh, optional } of punkte) {
+    for (const { abschnitt, text: roh, optional, lk } of punkte) {
       const wo = ids.indexOf(abschnitt);
       pruefe(optional === optionale.includes(abschnitt), `${p}: „${roh}“ — die Marke „optional“ ${optional ? "steht, obwohl der Abschnitt Pflicht ist" : "fehlt, obwohl der Abschnitt optional ist"}`);
-      const text = optional ? roh.replace(/\s*optional$/, "") : roh;
+      pruefe(lk === lkTeile.includes(abschnitt), `${p}: „${roh}“ — die Marke „LK“ ${lk ? "steht, obwohl der Abschnitt zu beiden Kursen gehört" : "fehlt, obwohl der Abschnitt nur zum Leistungskurs gehört"}`);
+      const text = optional ? roh.replace(/\s*optional$/, "") : lk ? roh.replace(/\s*LK$/, "") : roh;
       pruefe(wo >= 0 && wo < ue, `${p}: „${text}“ verweist auf ${abschnitt} — gibt es nicht oder steht nicht vor den Übungsaufgaben`);
       // Grundwissen und Klasse 8: „Ich kann/erkenne/weiß …“. Die MSS-Seiten schreiben je Abschnitt einen
       // Satz in der ersten Person („Ich integriere Produkte nicht Faktor für Faktor.“). Kein \b nach dem

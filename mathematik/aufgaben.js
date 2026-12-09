@@ -76,10 +76,15 @@ function mountAufgabe(container, def, parse) {
   // der Abschnitt (assets/site.css). Erkannt wird das an der Seite, nicht an einer Angabe der Aufgabe:
   // So kann niemand vergessen, sie zu markieren.
   const optional = abschnitte.some((id) => { const a = document.getElementById(id); return !!(a && a.closest(".optional-teil")); });
-  const box = el("div", { class: "aufgabe-box" + (optional ? " optional-aufgabe" : "") });
+  // Ebenso für den Leistungskurs: Übt sie einen Abschnitt, der nur zum Leistungskurs gehört, trägt sie dessen
+  // Marke und Rahmen (assets/site.css) — wieder an der Seite erkannt, nicht an einer Angabe der Aufgabe.
+  const nurLk = abschnitte.some((id) => { const a = document.getElementById(id); return !!(a && a.closest(".leistungskurs-teil")); });
+  const box = el("div", { class: "aufgabe-box" + (optional ? " optional-aufgabe" : "") + (nurLk ? " leistungskurs-aufgabe" : "") });
   box.appendChild(el("h3", {}, [def.titel, el("span", { class: "schwierigkeit-badge " + def.schwierigkeit }, def.schwierigkeit),
-    optional ? el("span", { class: "optional-marke" }, "optional") : null]));
+    optional ? el("span", { class: "optional-marke" }, "optional") : null,
+    nurLk ? el("span", { class: "kurs-marke lk", title: "nur Leistungskurs" }, "LK") : null]));
   if (optional) box.appendChild(el("p", { class: "optional-hinweis" }, "Diese Aufgabe übt einen optionalen Abschnitt — du kannst sie überspringen."));
+  if (nurLk) box.appendChild(el("p", { class: "leistungskurs-hinweis" }, "Diese Aufgabe übt einen Abschnitt für den Leistungskurs — im Grundkurs kannst du sie überspringen."));
   // Zu welchem Abschnitt die Aufgabe gehört — sichtbar, mit Verweis zurück dorthin.
   if (abschnitte.length) {
     const zeile = el("div", { class: "aufgabe-thema" }, abschnitte.length === 1 ? "Zum Abschnitt " : "Zu den Abschnitten ");
@@ -327,8 +332,8 @@ export function mountUebungsaufgaben(container, defs, opt = {}) {
   // Übungsaufgaben (ohne Skript wenigstens dorthin) und wählt dabei das Thema.
   for (const id of themen) {
     const abschnitt = document.getElementById(id);
-    // In einem eingeklappten optionalen Abschnitt gehört der Sprung zum eingeklappten Rest.
-    const ziel = abschnitt && (abschnitt.querySelector(":scope > details.optional-inhalt") || abschnitt);
+    // In einem eingeklappten optionalen oder Leistungskurs-Abschnitt gehört der Sprung zum eingeklappten Rest.
+    const ziel = abschnitt && (abschnitt.querySelector(":scope > details.optional-inhalt, :scope > details.leistungskurs-inhalt") || abschnitt);
     if (!ziel || ziel.querySelector(":scope > .uebung-sprung")) continue;
     const n = defs.filter((d) => themaVon(d, folge) === id).length;
     const a = el("a", { href: "#sec-uebungen", "data-thema": id },

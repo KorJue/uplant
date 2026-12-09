@@ -59,7 +59,7 @@
       <div id="wa-text" class="event-result"></div>
     </div>
     <div class="wissen-box">
-      <span class="box-label">Was mit wachsendem n geschieht</span>
+      <span class="box-label">Was mit wachsendem <span class="gr">n</span> geschieht</span>
       <strong>Lage:</strong> Das Histogramm wandert nach rechts, denn μ = n · p wächst mit n.<br>
       <strong>Breite:</strong> Es wird breiter, denn σ = √(n · p · (1 − p)) wächst — aber nur mit √n: Bei vierfachem n doppelt so breit.<br>
       <strong>Höhe:</strong> Es wird flacher, denn alle Säulen zusammen haben immer den Flächeninhalt 1. Die höchste Säule ist etwa <span class="bruch"><span class="z">0,4</span><span class="n">σ</span></span> hoch — σ mal höchste Säule bleibt ungefähr gleich.
@@ -100,7 +100,7 @@
       Das Ergebnis heißt <strong>standardisiertes Histogramm</strong>. Es gehört zur standardisierten Zufallsgröße Z = <span class="bruch"><span class="z">X − μ</span><span class="n">σ</span></span> mit dem Erwartungswert 0 und der Standardabweichung 1.
     </div>
     <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — 100 Münzwürfe, Säule k = 55</span>
+      <span class="box-label">Durchgerechnet — 100 Münzwürfe, Säule <span class="gr">k</span> = 55</span>
       n = 100, p = 0,5: μ = 50, σ = √(100 · 0,5 · 0,5) = 5, B(100; 0,5; 55) ≈ 0,0485.<br>
       Schritt 1: Die Säule rückt von 55 nach 55 − 50 = 5.<br>
       Schritt 2: Sie rückt nach 5 : 5 = 1 und ist nur noch 1 : 5 = 0,2 breit; Fläche jetzt 0,2 · 0,0485 ≈ 0,0097.<br>
@@ -128,7 +128,7 @@
       <div id="gl-text" class="event-result"></div>
     </div>
     <div class="definition-box">
-      <span class="box-label">Die Gaußsche Glockenfunktion φ</span>
+      <span class="box-label">Die Gaußsche Glockenfunktion <span class="gr">φ</span></span>
       <div class="formula-block">φ(z) = <span class="bruch gross"><span class="z">1</span><span class="n">√(2π)</span></span> · e<sup>−<span class="bruch"><span class="z">z²</span><span class="n">2</span></span></sup></div>
       φ ist symmetrisch zur y-Achse, hat bei z = 0 ihr Maximum φ(0) = <span class="bruch"><span class="z">1</span><span class="n">√(2π)</span></span> ≈ 0,3989 und bei z = −1 und z = 1 ihre Wendestellen. Für |z| &gt; 4 ist φ(z) kleiner als 0,0002. Der Flächeninhalt unter dem ganzen Graphen ist 1 — so wie die Gesamtfläche jedes standardisierten Histogramms.
     </div>
@@ -175,13 +175,13 @@
       Der Bereich von μ − 3σ bis μ + 3σ muss zwischen 0 und n passen. Sonst ist das Histogramm auf einer Seite abgeschnitten und schief.
     </div>
     <div class="beispiel-box">
-      <span class="box-label">Umgeformt — was das für σ heißt</span>
+      <span class="box-label">Umgeformt — was das für <span class="gr">σ</span> heißt</span>
       μ − 3σ ≥ 0 heißt n · p ≥ 3σ. Beide Seiten sind positiv, also darf man quadrieren: n² · p² ≥ 9 · n · p · (1 − p). Geteilt durch n · p: n · p ≥ 9 · (1 − p). Mal (1 − p): n · p · (1 − p) ≥ 9 · (1 − p)², also σ² ≥ 9 · (1 − p)² und <strong>σ ≥ 3 · (1 − p)</strong>.<br>
       Genauso wird aus μ + 3σ ≤ n die Bedingung <strong>σ ≥ 3 · p</strong>.<br>
       p und 1 − p sind beide kleiner als 1. Wer σ &gt; 3 hat, erfüllt deshalb beide Bedingungen — für jedes p.
     </div>
     <div class="wissen-box" id="la-ab-n">
-      <span class="box-label">Ab welchem n passt die Glocke?</span>
+      <span class="box-label">Ab welchem <span class="gr">n</span> passt die Glocke?</span>
       Aus σ ≥ 3 · (1 − p) wird quadriert n · p · (1 − p) ≥ 9 · (1 − p)², geteilt durch p · (1 − p): <strong>n ≥ 9 · (1 − p) : p</strong> (Platz links). Ebenso wird aus σ ≥ 3 · p die Bedingung <strong>n ≥ 9 · p : (1 − p)</strong> (Platz rechts), und σ &gt; 3 heißt <strong>n &gt; 9 : (p · (1 − p))</strong>.
       <table class="bk-tabelle nv-ab-n" id="la-tabelle">
         <tr><th>p</th><th>Platz links ab</th><th>Platz rechts ab</th><th>σ &gt; 3 ab</th></tr>
@@ -203,7 +203,7 @@
       Dann passt μ ± 3σ sicher zwischen 0 und n, und die Säulen sind schmaler als <span class="bruch"><span class="z">1</span><span class="n">3</span></span>. Die Bedingung ist eine Faustregel: Bei p = 0,5 ist die Näherung auch mit etwas kleinerem σ schon gut, und auch bei σ &gt; 3 bleibt sie eine Näherung.
     </div>
     <div class="achtung-box">
-      <span class="box-label">Achtung — nicht n entscheidet, sondern σ</span>
+      <span class="box-label">Achtung — nicht <span class="gr">n</span> entscheidet, sondern <span class="gr">σ</span></span>
       Bei n = 100 und p = 0,5 ist σ = 5, die Glocke passt. Bei n = 100 und p = 0,05 ist σ = √4,75 ≈ 2,18 und μ − 3σ ≈ 5 − 6,54 = −1,54 &lt; 0: Links fehlt Platz. Ein großes n hilft erst, wenn es σ über 3 bringt.
     </div>
     <div class="quiz" id="quiz-laplace"></div>
@@ -237,7 +237,7 @@
       B(100; 0,5; 55) ≈ <span class="bruch"><span class="z">1</span><span class="n">5</span></span> · 0,2420 = 0,0484. Genau (Formel von Bernoulli): 0,0485.
     </div>
     <div class="achtung-box">
-      <span class="box-label">Achtung — den Faktor <span class="bruch"><span class="z">1</span><span class="n">σ</span></span> nicht vergessen</span>
+      <span class="box-label">Achtung — den Faktor <span class="bruch"><span class="z">1</span><span class="n"><span class="gr">σ</span></span></span> nicht vergessen</span>
       φ(z) ist die Höhe der Säule im <em>standardisierten</em> Histogramm — die ist σ-mal so hoch wie die Wahrscheinlichkeit. Wer φ(1) ≈ 0,2420 als Antwort nimmt, ist um den Faktor 5 daneben.
     </div>
     <div class="quiz" id="quiz-lokal"></div>
@@ -269,7 +269,7 @@
       <div id="gb-text" class="event-result"></div>
     </div>
     <div class="definition-box">
-      <span class="box-label">Die Gaußsche Integralfunktion Φ</span>
+      <span class="box-label">Die Gaußsche Integralfunktion <span class="gr">Φ</span></span>
       Φ(z) ist der Flächeninhalt unter der Glockenkurve links von z:
       <div class="formula-block">Φ(z) = <span class="nw">∫<sub>−∞</sub><sup>z</sup> φ(t) dt</span></div>
       Die untere Grenze −∞ bedeutet: die ganze Fläche links von z (ein <a href="../../../mss11/01-analysis/05b-weitere-funktionen-integrieren/index.html#sec-uneigentlich">uneigentliches Integral</a>). Eine Stammfunktion von φ lässt sich nicht mit bekannten Funktionen hinschreiben — Φ steht deshalb in Tabellen und im Rechner. Wegen der Symmetrie gilt <strong>Φ(−z) = 1 − Φ(z)</strong> und Φ(0) = 0,5.
@@ -380,7 +380,7 @@
       <div class="formula-block">P(a ≤ X ≤ b) = Φ(<span class="bruch gross"><span class="z">b − μ</span><span class="n">σ</span></span>) − Φ(<span class="bruch gross"><span class="z">a − μ</span><span class="n">σ</span></span>)</div>
     </div>
     <div class="wissen-box">
-      <span class="box-label">Die σ-Regeln</span>
+      <span class="box-label">Die <span class="gr">σ</span>-Regeln</span>
       Für jede normalverteilte Zufallsgröße, gleich welche μ und σ sie hat:
       <div class="formula-block">P(μ − σ ≤ X ≤ μ + σ) ≈ 68,3 % &nbsp;&nbsp; P(μ − 2σ ≤ X ≤ μ + 2σ) ≈ 95,4 % &nbsp;&nbsp; P(μ − 3σ ≤ X ≤ μ + 3σ) ≈ 99,7 %</div>
       Das sind Φ(1) − Φ(−1), Φ(2) − Φ(−2) und Φ(3) − Φ(−3). Für binomialverteilte X mit σ &gt; 3 gelten sie näherungsweise.
@@ -416,13 +416,13 @@
       <div id="uk-text" class="event-result"></div>
     </div>
     <div class="wissen-box">
-      <span class="box-label">Grenze, μ oder σ gesucht</span>
+      <span class="box-label">Grenze, <span class="gr">μ</span> oder <span class="gr">σ</span> gesucht</span>
       Aus P(X ≤ c) = Φ(<span class="bruch"><span class="z">c − μ</span><span class="n">σ</span></span>) = γ liest man das z mit Φ(z) = γ ab — in der Tabelle innen statt außen, im Rechner mit der Umkehrfunktion. Dann ist
       <div class="formula-block">c = μ + z · σ &nbsp;&nbsp;&nbsp; μ = c − z · σ &nbsp;&nbsp;&nbsp; σ = <span class="bruch gross"><span class="z">c − μ</span><span class="n">z</span></span></div>
       Häufig gebrauchte Werte: Φ(1,28) ≈ 0,90, Φ(1,64) ≈ 0,95, Φ(1,96) ≈ 0,975, Φ(2,33) ≈ 0,99. Symmetrisch um μ: 90 % liegen in μ ± 1,64σ, 95 % in μ ± 1,96σ, 99 % in μ ± 2,58σ.
     </div>
     <div class="achtung-box">
-      <span class="box-label">Achtung — z ist negativ, wenn γ unter 0,5 liegt</span>
+      <span class="box-label">Achtung — <span class="gr">z</span> ist negativ, wenn <span class="gr">γ</span> unter 0,5 liegt</span>
       „Nur 5 % unterschreiten c“ heißt Φ(z) = 0,05 — z liegt links von 0: z = −1,64, also c = μ − 1,64σ. Tabellen enthalten meist nur Φ(z) ≥ 0,5; dann gilt Φ(−1,64) = 1 − Φ(1,64) = 0,05.
     </div>
     <div class="quiz" id="quiz-umkehr"></div>
@@ -436,8 +436,8 @@
       <li><strong>Baut auf:</strong> Der <a href="../../../mss11/01-analysis/05-integralrechnung/index.html#sec-integralfunktion">Integralfunktion</a> — Φ ist die Integralfunktion von φ, und P(a ≤ X ≤ b) ist ein Flächeninhalt zwischen zwei Grenzen.</li>
       <li><strong>Baut auf:</strong> Der <a href="../../../mss11/01-analysis/04b-weitere-funktionen-untersuchen/index.html#sec-glocke">Untersuchung der Glockenkurve</a> — Hochpunkt bei 0, Wendestellen bei ±σ, Asymptote y = 0.</li>
       <li><strong>Gleiche Struktur:</strong> Das Standardisieren ist eine Verkettung von <em>Verschiebung</em> und <em>Streckungen</em> — dieselben Abbildungen wie beim Verschieben und Strecken von Funktionsgraphen, hier auf ein Histogramm angewandt.</li>
-      <li><strong>Führt weiter zu:</strong> Dem <em>Testen von Hypothesen</em> — der Annahmebereich eines Tests großer Stichproben ist eine σ-Umgebung um μ, berechnet mit Φ.</li>
-      <li><strong>Führt weiter zu:</strong> <em>Vertrauensintervallen</em> — aus einer beobachteten Trefferzahl schließt man mit μ ± 1,96σ auf die unbekannte Trefferwahrscheinlichkeit zurück.</li>
+      <li><strong>Führt weiter zu:</strong> Dem <a href="../07-schaetzen-von-wahrscheinlichkeiten/index.html#sec-konfidenz">Konfidenzintervall</a> — aus einer beobachteten Trefferzahl schließt man mit der σ-Umgebung μ ± 1,96σ auf die unbekannte Trefferwahrscheinlichkeit zurück.</li>
+      <li><strong>Führt weiter zu:</strong> Dem <a href="../08-testen-von-hypothesen/index.html#sec-signifikanztest">Testen von Hypothesen</a> — der Annahmebereich eines zweiseitigen Tests ist ungefähr eine σ-Umgebung um μ; für große Stichproben berechnet man die Grenzen mit Φ (nur Leistungskurs).</li>
     </ul>
   </section>
 

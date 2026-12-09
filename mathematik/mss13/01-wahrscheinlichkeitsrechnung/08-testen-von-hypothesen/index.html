@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testen von Hypothesen</title>
+<script src="../../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../../index.html">1 Mathematik</a><span class="sep">/</span>
+  <a href="../../index.html">MSS 13</a><span class="sep">/</span>
+  <a href="../index.html">01 Wahrscheinlichkeitsrechnung</a><span class="sep">/</span>
+  8 Testen von Hypothesen
+</nav>
+<header class="page-header">
+  <h1>Testen von Hypothesen</h1>
+  <p>Ein Selbstlernpfad: vom Alternativtest mit zwei Hypothesen und zwei Fehlern über das Abwägen der Fehler zum ein- und zweiseitigen Signifikanztest, der eine Vermutung mit einer Stichprobe prüft.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Ein neues Medikament soll besser wirken als das alte, das 60 % der Patienten heilt. An 100 Patienten erprobt, heilt es 68. Ist es besser — oder hat es nur Glück gehabt? Eine Stichprobe kann eine Vermutung nie beweisen; man kann aber eine <strong>Entscheidungsregel</strong> festlegen, die sich nur selten irrt, und angeben, wie selten. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>einen <span class="term">Alternativtest</span> mit zwei Hypothesen und einer Entscheidungsregel durchführen und die Wahrscheinlichkeiten der <span class="term">Fehler 1. und 2. Art</span> berechnen</li>
+      <li>erklären, wie die Entscheidungsgrenze und der Stichprobenumfang die beiden Fehler beeinflussen</li>
+      <li>bei einem einseitigen <span class="term">Signifikanztest</span> zum <span class="term">Signifikanzniveau</span> α den Ablehnungsbereich bestimmen und das Ergebnis richtig deuten</li>
+      <li>einen zweiseitigen Signifikanztest durchführen</li>
+      <li>die Wahrscheinlichkeit eines Fehlers 2. Art und die <span class="term">Güte</span> eines Signifikanztests für ein wahres p berechnen <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
+      <li>den Ablehnungsbereich bei großen Stichproben mit der Normalverteilung nähern <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
+    </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Die Abschnitte 1 bis 4 gehören zu beiden Kursen. Die Abschnitte 5 und 6 tragen die Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span>: Sie sind nur für den Leistungskurs, stehen eingeklappt am Ende, und im Grundkurs baut nichts auf ihnen auf.</p>
+    <div class="notation-box">
+      <span class="box-label">Schreibweise</span>
+      Für die Binomialverteilung gilt die Schreibweise aus Thema 5: P(X = k) = B(n; p; k) und P(X ≤ k) = F(n; p; k) — in <strong>Fundamente der Mathematik</strong> B<sub>n;p</sub>(k) und F<sub>n;p</sub>(k). Die Vermutung, die geprüft wird, heißt <strong>Nullhypothese H<sub>0</sub></strong>, die Gegenvermutung <strong>Gegenhypothese H<sub>1</sub></strong> (auch: Alternative). Der Bereich der Ergebnisse, bei denen man H<sub>0</sub> verwirft, heißt <strong>Ablehnungsbereich Ā</strong> (auch üblich: Verwerfungsbereich, kritischer Bereich), der Rest <strong>Annahmebereich A</strong>.
+    </div>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="../05-bernoulli-ketten-binomialverteilung/index.html#sec-kumuliert">Thema 5</a> die kumulierte Binomialverteilung F(n; p; k) und das Rechnen mit „höchstens“ und „mindestens“, aus <a href="../07-schaetzen-von-wahrscheinlichkeiten/index.html#sec-umgebung">Thema 7</a> die Idee des Prognoseintervalls: Bei bekanntem p liegt X mit großer Wahrscheinlichkeit in einem Bereich um μ.</p>
+  </section>
+
+  <!-- 1. Alternativtest -->
+  <section class="card" id="sec-alternativtest">
+    <h2>1. Der Alternativtest: zwei Hypothesen, eine Entscheidungsregel</h2>
+    <p>Eine Firma bezieht Bauteile von zwei Herstellern. Bei Hersteller A sind 10 % der Teile defekt, bei Hersteller B 20 %. Bei einer Lieferung ist der Lieferschein verloren gegangen. Man prüft n = 50 Teile; X ist die Anzahl der defekten. Zur Wahl stehen zwei Hypothesen: <strong>H<sub>0</sub>: p = 0,1</strong> (die Lieferung kommt von A) und <strong>H<sub>1</sub>: p = 0,2</strong> (von B). Vor der Prüfung legt man eine <span class="term">Entscheidungsregel</span> fest: Bei höchstens k defekten Teilen entscheidet man sich für H<sub>0</sub>, sonst für H<sub>1</sub>. Oben siehst du die Verteilung von X, wenn H<sub>0</sub> stimmt, unten, wenn H<sub>1</sub> stimmt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>n: <input type="range" id="at-n" min="20" max="200" step="10" value="50" style="vertical-align:middle;width:9rem"> <span id="at-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>p<sub>0</sub>: <input type="range" id="at-p0" min="0.05" max="0.5" step="0.05" value="0.1" style="vertical-align:middle;width:7rem"> <span id="at-p0-anzeige" class="wert farbe-blau"></span></label>
+        <label>p<sub>1</sub>: <input type="range" id="at-p1" min="0.1" max="0.9" step="0.05" value="0.2" style="vertical-align:middle;width:7rem"> <span id="at-p1-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Entscheidungsgrenze k (höchstens k → H<sub>0</sub>): <input type="range" id="at-k" min="0" max="200" step="1" value="7" style="vertical-align:middle;width:14rem"> <span id="at-k-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="geo-wrap" id="at-mount"></div>
+      <div class="th-bilanz" id="at-bilanz"></div>
+      <div id="at-text" class="event-result"></div>
+    </div>
+    <div class="definition-box">
+      <span class="box-label">Fehler 1. und 2. Art</span>
+      Eine Entscheidung auf Grund einer Stichprobe kann auf zwei Arten falsch sein:
+      <table class="bk-tabelle ht-fehler">
+        <tr><th></th><th>H<sub>0</sub> stimmt</th><th>H<sub>1</sub> stimmt</th></tr>
+        <tr><th>Entscheidung für H<sub>0</sub></th><td>richtig</td><td class="ht-f2">Fehler 2. Art</td></tr>
+        <tr><th>Entscheidung für H<sub>1</sub></th><td class="ht-f1">Fehler 1. Art</td><td>richtig</td></tr>
+      </table>
+      Mit der Regel „höchstens k → H<sub>0</sub>“ ist
+      <div class="formula-block">α = P<sub>p<sub>0</sub></sub>(X ≥ k + 1) = 1 − F(n; p<sub>0</sub>; k) &nbsp;&nbsp; β = P<sub>p<sub>1</sub></sub>(X ≤ k) = F(n; p<sub>1</sub>; k)</div>
+      α ist die Wahrscheinlichkeit des Fehlers 1. Art, β die des Fehlers 2. Art. Der Index am P sagt, mit welchem p gerechnet wird. {0, …, k} heißt Annahmebereich A von H<sub>0</sub>, {k + 1, …, n} Ablehnungsbereich Ā.
+    </div>
+    <div class="beispiel-box" id="at-beispiel">
+      <span class="box-label">Durchgerechnet — 50 Teile, Regel „höchstens 7 defekte → Hersteller A“</span>
+      Fehler 1. Art: Die Lieferung ist von A, aber es sind 8 oder mehr defekt. α = 1 − F(50; 0,1; 7) ≈ 1 − 0,8779 = 0,1221.<br>
+      Fehler 2. Art: Die Lieferung ist von B, aber es sind höchstens 7 defekt. β = F(50; 0,2; 7) ≈ 0,1904.<br>
+      Etwa jede achte Lieferung von A wird fälschlich B zugeschrieben, etwa jede fünfte von B fälschlich A.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — jeder Fehler mit seinem eigenen <span class="gr">p</span></span>
+      α wird mit p<sub>0</sub> gerechnet, β mit p<sub>1</sub> — jede Wahrscheinlichkeit unter der Hypothese, die in Wahrheit gilt. Und α + β ist nicht 1: Die beiden Fehler gehören zu verschiedenen Wirklichkeiten. Hier ist α + β ≈ 0,3126.
+    </div>
+    <div class="quiz" id="quiz-alternativtest"></div>
+  </section>
+
+  <!-- 2. Fehler abwägen -->
+  <section class="card" id="sec-fehler">
+    <h2>2. Fehler abwägen: Entscheidungsgrenze und Stichprobenumfang</h2>
+    <p>Wo soll die Grenze k liegen? Das Bild zeigt für jedes k beide Fehlerwahrscheinlichkeiten: α (blau) und β (orange). Schiebe erst k, dann n.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>n: <input type="range" id="fe-n" min="10" max="300" step="10" value="50" style="vertical-align:middle;width:10rem"> <span id="fe-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>p<sub>0</sub>: <input type="range" id="fe-p0" min="0.05" max="0.5" step="0.05" value="0.1" style="vertical-align:middle;width:7rem"> <span id="fe-p0-anzeige" class="wert farbe-blau"></span></label>
+        <label>p<sub>1</sub>: <input type="range" id="fe-p1" min="0.1" max="0.9" step="0.05" value="0.2" style="vertical-align:middle;width:7rem"> <span id="fe-p1-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Grenze k: <input type="range" id="fe-k" min="0" max="300" step="1" value="7" style="vertical-align:middle;width:14rem"> <span id="fe-k-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="geo-wrap" id="fe-mount"></div>
+      <div class="th-bilanz" id="fe-bilanz"></div>
+      <div id="fe-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Was die Fehler steuert</span>
+      <strong>Die Grenze k:</strong> Schiebt man k nach rechts, entscheidet man seltener für H<sub>1</sub> — α sinkt, β steigt. Bei festem n kann man nur den einen Fehler auf Kosten des anderen verkleinern.<br>
+      <strong>Der Stichprobenumfang n:</strong> Mit wachsendem n rücken die beiden Verteilungen relativ zu ihrer Breite auseinander (Thema 7: die Breite wächst nur mit √n, der Abstand n · p<sub>1</sub> − n · p<sub>0</sub> mit n). Dann gibt es Grenzen, bei denen <em>beide</em> Fehler klein sind.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — <span class="gr">n</span> = 50, <span class="gr">p</span><sub>0</sub> = 0,1, <span class="gr">p</span><sub>1</sub> = 0,2</span>
+      <table class="bk-tabelle ht-abwaegen" id="fe-tabelle">
+        <tr><th>k</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+        <tr><th>α</th><td>0,3839</td><td>0,2298</td><td>0,1221</td><td>0,0579</td><td>0,0245</td></tr>
+        <tr><th>β</th><td>0,0480</td><td>0,1034</td><td>0,1904</td><td>0,3073</td><td>0,4437</td></tr>
+      </table>
+      Bei k = 7 ist die Summe α + β am kleinsten (≈ 0,3126). Soll α höchstens 5 % sein, braucht man k = 9 — dann ist β schon 0,4437.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — beide Fehler klein heißt: mehr prüfen</span>
+      Bei n = 50 gibt es keine Grenze, bei der α und β beide unter 5 % liegen. Wer beide Fehler klein haben will, muss den Stichprobenumfang erhöhen — ein anderes k allein hilft nicht.
+    </div>
+    <div class="quiz" id="quiz-fehler"></div>
+  </section>
+
+  <!-- 3. Signifikanztest -->
+  <section class="card" id="sec-signifikanztest">
+    <h2>3. Der Signifikanztest: Ablehnungsbereich zum Signifikanzniveau α</h2>
+    <p>Beim Medikament gibt es keine zweite feste Zahl wie p<sub>1</sub> = 0,2 — „besser“ heißt nur p &gt; 0,6. Deshalb testet man nur <strong>eine</strong> Hypothese: <strong>H<sub>0</sub>: p ≤ 0,6</strong> (das neue Mittel ist nicht besser) gegen <strong>H<sub>1</sub>: p &gt; 0,6</strong>. Verworfen wird H<sub>0</sub> nur, wenn so viele Patienten geheilt werden, dass das unter H<sub>0</sub> sehr unwahrscheinlich wäre: höchstens mit der Wahrscheinlichkeit α, dem <span class="term">Signifikanzniveau</span>, meist α&nbsp;=&nbsp;5&nbsp;%. Gerechnet wird mit p<sub>0</sub> = 0,6, dem Rand von H<sub>0</sub>: Für jedes kleinere p ist das Risiko noch kleiner. Schiebe die Grenze g so weit nach links, wie es das Niveau erlaubt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>n: <input type="range" id="si-n" min="20" max="300" step="10" value="100" style="vertical-align:middle;width:9rem"> <span id="si-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>p<sub>0</sub>: <input type="range" id="si-p0" min="0.1" max="0.9" step="0.05" value="0.6" style="vertical-align:middle;width:7rem"> <span id="si-p0-anzeige" class="wert farbe-blau"></span></label>
+        <label>α:
+          <select id="si-alpha" class="eingabe" style="padding:0.4rem">
+            <option value="0.01">1 %</option>
+            <option value="0.05" selected>5 %</option>
+            <option value="0.1">10 %</option>
+          </select>
+        </label>
+        <label>Test:
+          <select id="si-richtung" class="eingabe" style="padding:0.4rem">
+            <option value="rechts" selected>rechtsseitig (H₁: p &gt; p₀)</option>
+            <option value="links">linksseitig (H₁: p &lt; p₀)</option>
+          </select>
+        </label>
+      </div>
+      <div class="btn-row">
+        <label>Grenze g des Ablehnungsbereichs: <input type="range" id="si-g" min="0" max="300" step="1" value="66" style="vertical-align:middle;width:14rem"> <span id="si-g-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="geo-wrap" id="si-mount"></div>
+      <div class="th-bilanz" id="si-bilanz"></div>
+      <div id="si-text" class="event-result"></div>
+    </div>
+    <div class="definition-box">
+      <span class="box-label">Signifikanztest</span>
+      <strong>Rechtsseitig</strong> (H<sub>0</sub>: p ≤ p<sub>0</sub>, H<sub>1</sub>: p &gt; p<sub>0</sub>): Ablehnungsbereich Ā = {g, …, n} mit dem <em>kleinsten</em> g, für das
+      <div class="formula-block">P<sub>p<sub>0</sub></sub>(X ≥ g) = 1 − F(n; p<sub>0</sub>; g − 1) ≤ α</div>
+      <strong>Linksseitig</strong> (H<sub>0</sub>: p ≥ p<sub>0</sub>, H<sub>1</sub>: p &lt; p<sub>0</sub>): Ā = {0, …, g} mit dem <em>größten</em> g, für das
+      <div class="formula-block">P<sub>p<sub>0</sub></sub>(X ≤ g) = F(n; p<sub>0</sub>; g) ≤ α</div>
+      Liegt das Ergebnis in Ā, wird H<sub>0</sub> verworfen: Das Ergebnis ist <strong>signifikant</strong>. Die Wahrscheinlichkeit, H<sub>0</sub> zu Unrecht zu verwerfen (Fehler 1. Art), ist dann höchstens α. Die Gegenhypothese ist immer das, was man zeigen möchte.
+    </div>
+    <div class="beispiel-box" id="si-beispiel">
+      <span class="box-label">Durchgerechnet — das Medikament, <span class="gr">n</span> = 100, <span class="gr">α</span> = 5 %</span>
+      μ = 60. P(X ≥ 68) = 1 − F(100; 0,6; 67) ≈ 0,0615 &gt; 0,05, aber P(X ≥ 69) = 1 − F(100; 0,6; 68) ≈ 0,0398 ≤ 0,05.<br>
+      Also <strong>Ā = {69, …, 100}</strong>. Mit 68 Geheilten liegt das Ergebnis nicht in Ā: H<sub>0</sub> wird nicht verworfen — die Stichprobe reicht nicht, um eine bessere Wirkung zu belegen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — „nicht verworfen“ heißt nicht „bewiesen“</span>
+      Liegt das Ergebnis nicht in Ā, ist H<sub>0</sub> damit nicht bestätigt: 68 Geheilte passen auch zu p = 0,65. Man sagt nur, die Daten reichen nicht aus, um H<sub>0</sub> zu verwerfen. Und umgekehrt: Ein signifikantes Ergebnis beweist H<sub>1</sub> nicht — es kann ein Fehler 1. Art sein, nur eben selten.
+    </div>
+    <div class="quiz" id="quiz-signifikanztest"></div>
+  </section>
+
+  <!-- 4. Zweiseitig -->
+  <section class="card" id="sec-zweiseitig">
+    <h2>4. Zweiseitig testen: Abweichungen in beide Richtungen</h2>
+    <p>Ist eine Münze fair? Hier ist jede Abweichung verdächtig, zu viele Wappen wie zu wenige: <strong>H<sub>0</sub>: p = 0,5</strong> gegen <strong>H<sub>1</sub>: p ≠ 0,5</strong>. Der Ablehnungsbereich hat zwei Teile, links und rechts, und das Signifikanzniveau wird auf beide aufgeteilt: Jede Seite bekommt höchstens <span class="bruch"><span class="z">α</span><span class="n">2</span></span>. Stelle beide Grenzen ein.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>n: <input type="range" id="zw-n" min="20" max="400" step="10" value="200" style="vertical-align:middle;width:9rem"> <span id="zw-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>p<sub>0</sub>: <input type="range" id="zw-p0" min="0.1" max="0.9" step="0.05" value="0.5" style="vertical-align:middle;width:7rem"> <span id="zw-p0-anzeige" class="wert farbe-blau"></span></label>
+        <label>α:
+          <select id="zw-alpha" class="eingabe" style="padding:0.4rem">
+            <option value="0.01">1 %</option>
+            <option value="0.05" selected>5 %</option>
+            <option value="0.1">10 %</option>
+          </select>
+        </label>
+      </div>
+      <div class="btn-row">
+        <label>linke Grenze g<sub>l</sub>: <input type="range" id="zw-gl" min="0" max="400" step="1" value="90" style="vertical-align:middle;width:11rem"> <span id="zw-gl-anzeige" class="wert farbe-rot"></span></label>
+        <label>rechte Grenze g<sub>r</sub>: <input type="range" id="zw-gr" min="0" max="400" step="1" value="110" style="vertical-align:middle;width:11rem"> <span id="zw-gr-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="geo-wrap" id="zw-mount"></div>
+      <div class="th-bilanz" id="zw-bilanz"></div>
+      <div id="zw-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Zweiseitiger Signifikanztest</span>
+      H<sub>0</sub>: p = p<sub>0</sub>, H<sub>1</sub>: p ≠ p<sub>0</sub>. Ablehnungsbereich Ā = {0, …, g<sub>l</sub>} ∪ {g<sub>r</sub>, …, n} mit dem größten g<sub>l</sub> und dem kleinsten g<sub>r</sub>, für die
+      <div class="formula-block">P<sub>p<sub>0</sub></sub>(X ≤ g<sub>l</sub>) ≤ <span class="bruch gross"><span class="z">α</span><span class="n">2</span></span> &nbsp;&nbsp; und &nbsp;&nbsp; P<sub>p<sub>0</sub></sub>(X ≥ g<sub>r</sub>) ≤ <span class="bruch gross"><span class="z">α</span><span class="n">2</span></span></div>
+      Der Annahmebereich {g<sub>l</sub> + 1, …, g<sub>r</sub> − 1} liegt um μ, wie ein Prognoseintervall aus Thema 7.
+    </div>
+    <div class="beispiel-box" id="zw-beispiel">
+      <span class="box-label">Durchgerechnet — 200 Münzwürfe, <span class="gr">α</span> = 5 %</span>
+      Jede Seite höchstens 2,5 %. Links: F(200; 0,5; 85) ≈ 0,0200 ≤ 0,025, aber F(200; 0,5; 86) ≈ 0,0280 — also g<sub>l</sub> = 85. Rechts wegen der Symmetrie g<sub>r</sub> = 115.<br>
+      <strong>Ā = {0, …, 85} ∪ {115, …, 200}</strong>, zusammen P(X ∈ Ā) ≈ 0,0400. Bei 86 bis 114 Wappen wird die Fairness nicht verworfen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — <span class="gr">α</span> halbieren</span>
+      Wer jede Seite mit dem ganzen α = 5 % rechnet, hat zusammen bis zu 10 % Irrtumswahrscheinlichkeit. Beim zweiseitigen Test bekommt jede Seite nur <span class="bruch"><span class="z">α</span><span class="n">2</span></span>.
+    </div>
+    <div class="quiz" id="quiz-zweiseitig"></div>
+  </section>
+
+  <!-- 5. Güte (LK) -->
+  <section class="card leistungskurs-teil" id="sec-guete">
+    <h2>5. Wie gut erkennt der Test eine Abweichung? Fehler 2. Art und Güte <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Der Abschnitt fragt beim Signifikanztest aus Abschnitt 3 nach dem Fehler 2. Art; im Grundkurs kannst du ihn überspringen — nichts baut darauf auf.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Beim Signifikanztest gibt es keine feste Gegenhypothese — der Fehler 2. Art hängt deshalb davon ab, welches p in Wahrheit gilt. Heilt das neue Medikament in Wahrheit 70 %, wie wahrscheinlich landet das Ergebnis trotzdem im Annahmebereich? Das Bild zeigt für jedes wahre p, mit welcher Wahrscheinlichkeit der Test H<sub>0</sub> verwirft — die <span class="term">Güte</span>.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>n: <input type="range" id="gu-n" min="20" max="400" step="10" value="100" style="vertical-align:middle;width:9rem"> <span id="gu-n-anzeige" class="wert farbe-blau"></span></label>
+          <label>p<sub>0</sub>: <input type="range" id="gu-p0" min="0.1" max="0.9" step="0.05" value="0.6" style="vertical-align:middle;width:7rem"> <span id="gu-p0-anzeige" class="wert farbe-blau"></span></label>
+          <label>α:
+            <select id="gu-alpha" class="eingabe" style="padding:0.4rem">
+              <option value="0.01">1 %</option>
+              <option value="0.05" selected>5 %</option>
+              <option value="0.1">10 %</option>
+            </select>
+          </label>
+        </div>
+        <div class="btn-row">
+          <label>wahres p: <input type="range" id="gu-p" min="0.01" max="0.99" step="0.01" value="0.7" style="vertical-align:middle;width:14rem"> <span id="gu-p-anzeige" class="wert farbe-orange"></span></label>
+        </div>
+        <div class="geo-wrap" id="gu-mount"></div>
+        <div class="th-bilanz" id="gu-bilanz"></div>
+        <div id="gu-text" class="event-result"></div>
+      </div>
+      <div class="definition-box">
+        <span class="box-label">Fehler 2. Art und Güte eines rechtsseitigen Tests</span>
+        Der Test habe den Ablehnungsbereich Ā = {g, …, n}. Gilt in Wahrheit p &gt; p<sub>0</sub>, ist
+        <div class="formula-block">β(p) = P<sub>p</sub>(X ≤ g − 1) = F(n; p; g − 1) &nbsp;&nbsp;&nbsp; Güte: 1 − β(p) = P<sub>p</sub>(X ≥ g)</div>
+        Die Güte ist die Wahrscheinlichkeit, H<sub>0</sub> zu verwerfen. Bei p = p<sub>0</sub> ist sie die Irrtumswahrscheinlichkeit (≤ α); mit wachsendem p steigt sie gegen 1.
+      </div>
+      <div class="beispiel-box" id="gu-beispiel">
+        <span class="box-label">Durchgerechnet — das Medikament heilt in Wahrheit 70 %</span>
+        Ā = {69, …, 100} aus Abschnitt 3. β(0,7) = F(100; 0,7; 68) ≈ 0,3669, die Güte 1 − 0,3669 = 0,6331.<br>
+        Ein Medikament, das wirklich 70 % heilt, wird in gut einem Drittel der Studien nicht als besser erkannt. Bei p = 0,8 ist die Güte schon ≈ 0,9969.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — klein ist <span class="gr">β</span> nur weit weg von <span class="gr">p</span><sub>0</sub></span>
+        Liegt das wahre p dicht an p<sub>0</sub>, ist β fast 1 − α: Der Test „sieht“ kleine Verbesserungen kaum. Wer sie erkennen will, braucht ein größeres n — wie beim Alternativtest in Abschnitt 2.
+      </div>
+      <div class="quiz" id="quiz-guete"></div>
+    </details>
+  </section>
+
+  <!-- 6. Normalverteilung (LK) -->
+  <section class="card leistungskurs-teil" id="sec-normal">
+    <h2>6. Große Stichproben: der Ablehnungsbereich mit der Normalverteilung <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Der Abschnitt nähert die Grenzen aus Abschnitt 3 und 4 mit Φ (Thema 6); im Grundkurs kannst du ihn überspringen.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Bei n = 1000 Befragten ist F(n; p; k) mühsam. Ist die Laplace-Bedingung σ &gt; 3 erfüllt, nähert man mit der globalen Näherungsformel aus Thema 6 — samt Stetigkeitskorrektur. Für den rechtsseitigen Test heißt P(X ≥ g) ≤ α dann:</p>
+      <div class="formula-block">1 − Φ(<span class="bruch gross"><span class="z">g − 0,5 − μ</span><span class="n">σ</span></span>) ≤ α &nbsp; ⟺ &nbsp; <span class="bruch gross"><span class="z">g − 0,5 − μ</span><span class="n">σ</span></span> ≥ z &nbsp; ⟺ &nbsp; g ≥ μ + z · σ + 0,5</div>
+      <p>Dabei ist z die Zahl mit Φ(z) = 1 − α (Thema 6, Abschnitt 8): z = 1,28 für α = 10 %, 1,64 für 5 %, 2,33 für 1 %. Unten stehen die genaue Grenze (Säulen addiert) und die genäherte nebeneinander.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>n: <input type="range" id="nt-n" min="100" max="2000" step="50" value="1000" style="vertical-align:middle;width:10rem"> <span id="nt-n-anzeige" class="wert farbe-blau"></span></label>
+          <label>p<sub>0</sub>: <input type="range" id="nt-p0" min="0.05" max="0.95" step="0.05" value="0.5" style="vertical-align:middle;width:7rem"> <span id="nt-p0-anzeige" class="wert farbe-blau"></span></label>
+          <label>α:
+            <select id="nt-alpha" class="eingabe" style="padding:0.4rem">
+              <option value="0.01">1 % (z = 2,33)</option>
+              <option value="0.05" selected>5 % (z = 1,64)</option>
+              <option value="0.1">10 % (z = 1,28)</option>
+            </select>
+          </label>
+          <label>Test:
+            <select id="nt-richtung" class="eingabe" style="padding:0.4rem">
+              <option value="rechts" selected>rechtsseitig</option>
+              <option value="links">linksseitig</option>
+            </select>
+          </label>
+        </div>
+        <div class="geo-wrap" id="nt-mount"></div>
+        <div class="th-bilanz" id="nt-bilanz"></div>
+        <div id="nt-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Grenzen mit der Normalverteilung (<span class="gr">σ</span> &gt; 3)</span>
+        Rechtsseitig: g = kleinste ganze Zahl ≥ μ + z · σ + 0,5. &nbsp; Linksseitig: g = größte ganze Zahl ≤ μ − z · σ − 0,5.<br>
+        Zweiseitig: dasselbe auf beiden Seiten mit z für <span class="bruch"><span class="z">α</span><span class="n">2</span></span> — z = 1,64 für α = 10 %, 1,96 für 5 %, 2,58 für 1 %.
+      </div>
+      <div class="beispiel-box" id="nt-beispiel">
+        <span class="box-label">Durchgerechnet — 1000 Befragte, <span class="gr">H</span><sub>0</sub>: <span class="gr">p</span> ≤ 0,5, <span class="gr">α</span> = 5 %</span>
+        μ = 500, σ = √250 ≈ 15,8114 &gt; 3 ✓. μ + 1,64 · σ + 0,5 ≈ 526,43, also <strong>Ā = {527, …, 1000}</strong>.<br>
+        Genau: P(X ≥ 527) ≈ 0,0468 ≤ 0,05, aber P(X ≥ 526) ≈ 0,0534 — dieselbe Grenze.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — die Stetigkeitskorrektur nicht vergessen</span>
+        Ohne die + 0,5 käme μ + 1,64σ ≈ 525,93 heraus, also g = 526 — und P(X ≥ 526) ≈ 0,0534 liegt über dem Niveau. Die Säule über g beginnt bei g − 0,5.
+      </div>
+      <div class="quiz" id="quiz-normal"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>Innermathematische Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> Der <a href="../05-bernoulli-ketten-binomialverteilung/index.html#sec-kumuliert">kumulierten Binomialverteilung</a> — jede Fehlerwahrscheinlichkeit ist ein Wert von F(n; p; k) oder 1 − F(n; p; k).</li>
+      <li><strong>Baut auf:</strong> Dem <a href="../07-schaetzen-von-wahrscheinlichkeiten/index.html#sec-umgebung">Prognoseintervall</a> aus Thema 7 — der Annahmebereich eines zweiseitigen Tests ist ein Bereich um μ, in dem X mit großer Wahrscheinlichkeit liegt.</li>
+      <li><strong>Gleiche Struktur:</strong> Testen und Schätzen sind zwei Blickrichtungen auf dieselbe Ungleichung: Der Test fragt, ob das Ergebnis zu einem vorgegebenen p passt; das <a href="../07-schaetzen-von-wahrscheinlichkeiten/index.html#sec-konfidenz">Konfidenzintervall</a> sammelt alle p, zu denen es passt.</li>
+      <li><strong>Baut auf (nur Leistungskurs, Abschnitt 6):</strong> Der <a href="../06-normalverteilung/index.html#sec-global">globalen Näherungsformel</a> mit Stetigkeitskorrektur und dem <a href="../06-normalverteilung/index.html#sec-umkehr">Rückwärtslesen von Φ</a> aus Thema 6.</li>
+      <li><strong>Führt weiter zu:</strong> Statistischen Tests in Studium und Beruf — Medizin, Qualitätssicherung, Umfrageforschung. Die Begriffe Nullhypothese, Signifikanzniveau und Fehler 1. und 2. Art sind dort dieselben.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>Formelsammlung</h2>
+    <p>Alternativtest mit beiden Fehlern, das Abwägen von Grenze und Stichprobenumfang, ein- und zweiseitiger Signifikanztest mit Musterrechnungen — und in eigenen Kästen für den Leistungskurs die Güte und die Näherung mit der Normalverteilung. Mit gerechneten Bildern; zum Ausdrucken oder Nachschlagen während der Übungsaufgaben.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>Übungsaufgaben</h2>
+    <p>Sechzehn Aufgaben auf vier Stufen, je vier auf jeder; die mit der Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span> gehören zum Leistungskurs. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Wahrscheinlichkeiten gibst du als Dezimalzahl mit vier Nachkommastellen ein, zum Beispiel 0,0398 — mit Komma; Grenzen als ganze Zahl. F(n; p; k) nimmst du aus dem Rechner oder einer Tabelle.</p>
+    <div id="exercises-mount"></div>
+  </section>
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-alternativtest">Ich kann einen Alternativtest aufstellen und die Wahrscheinlichkeiten der Fehler 1. und 2. Art berechnen — jede mit ihrem eigenen p.</li>
+      <li data-abschnitt="sec-fehler">Ich kann erklären, wie die Entscheidungsgrenze und der Stichprobenumfang die beiden Fehler verändern.</li>
+      <li data-abschnitt="sec-signifikanztest">Ich kann zu einem einseitigen Signifikanztest den Ablehnungsbereich bestimmen und das Ergebnis richtig deuten.</li>
+      <li data-abschnitt="sec-zweiseitig">Ich kann einen zweiseitigen Signifikanztest durchführen und das Niveau auf beide Seiten aufteilen.</li>
+      <li data-abschnitt="sec-guete">Ich kann die Wahrscheinlichkeit eines Fehlers 2. Art und die Güte eines Tests für ein wahres p berechnen. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
+      <li data-abschnitt="sec-normal">Ich kann den Ablehnungsbereich bei großen Stichproben mit der Normalverteilung nähern. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="../index.html">Zurück zu 01 Wahrscheinlichkeitsrechnung</a></p>
+  <p><a href="../../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../../assets/lehrkraft.js"></script>
+<script src="../../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="lernpfad.js?v=1"></script>
+</body>
+</html>

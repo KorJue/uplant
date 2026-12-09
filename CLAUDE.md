@@ -15,6 +15,7 @@ nach, bevor er etwas erfindet:
 | Terme (Klasse 8, fünf Seiten, Kachelmodell, Termeingabe) | `mathematik/klasse-8/terme/` |
 | Körper (Klasse 8, fünf Seiten, Raumpunkte, Schrägbild, Netze, Zylinder) | `mathematik/klasse-8/koerper/` |
 | Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
+| Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
 | Thermische Ausdehnung (Physik, Klasse 8, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
 
 ## Arbeitsablauf für eine neue Seite
@@ -71,6 +72,9 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   über `groessen` in `pruefeGeruest()`.
 * **Optionale Inhalte** gestrichelt, Überschrift sichtbar, der Rest eingeklappt — auf der Seite, in der
   Formelsammlung und auf dem Arbeitsblatt gleich (§ 4, „Optionale Inhalte“).
+* **Grund- und Leistungskurs auf einer Seite** (MSS 13 ab Thema 7): Was nur der Leistungskurs braucht, steht in
+  eigenen, **eingeklappten** Abschnitten mit der Kursmarke „LK“, violett umrandet — auf der Seite, an den Übungsaufgaben
+  und in der Formelsammlung gleich; kein Grundkurs-Abschnitt baut darauf auf (§ 4, „Inhalte nur für den Leistungskurs“).
 * **Seitenende in fester Reihenfolge:** Vernetzung, Formelsammlung, Übungsaufgaben,
   Selbsteinschätzung (§ 4).
 * **Übungsaufgaben auf vier Stufen**, gleich viele je Stufe (Grundwissen und Klasse 8: zwei,
@@ -392,6 +396,41 @@ bleibt stehen, darunter ein kurzer Hinweis zum Überspringen, und **alles Weiter
   auch vor dem Kontrast im Dunkelmodus. `checkVisibility()` statt eines Rechtecks: Eingeklappter Inhalt wird in
   Chromium auf Nachfrage trotzdem vermessen.
 
+### Inhalte nur für den Leistungskurs
+
+Seiten für beide Kurse (Vorgabe des Projektinhabers, bisher MSS 13, Themen 7 und 8) unterscheiden Grund- und
+Leistungskurs **durch ausklappbare Inhalte**: Was beide Kurse brauchen, steht offen da; was nur der Leistungskurs
+braucht, ist gebaut wie ein optionaler Teil, aber **violett und durchgezogen** umrandet (links breiter), damit „nur
+Leistungskurs“ nicht wie „optional für alle“ aussieht. Gemeinsam in `assets/site.css`:
+
+```html
+<section class="card leistungskurs-teil" id="sec-guete">     <!-- ganzer Abschnitt; ein Teil: <div class="leistungskurs-teil"> -->
+  <h2>5. Fehler 2. Art und Güte <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+  <p class="leistungskurs-hinweis">Nur im Leistungskurs. … im Grundkurs kannst du ihn überspringen — nichts baut darauf auf.</p>
+  <details class="leistungskurs-inhalt">
+    <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    … Text, Widget, Kästen, Kontrollfrage …
+  </details>
+</section>
+```
+
+* **Die Leistungskursabschnitte stehen am Ende** der Erarbeitung, nach allen Grundkurs-Abschnitten. Kein
+  Grundkurs-Abschnitt verweist auf sie (weder „Abschnitt 5“ noch ein Sprung zu ihrer `id`); umgekehrt dürfen sie auf
+  alles davor bauen. Vernetzung und Kurshinweis sagen „nur Leistungskurs“, wo sie LK-Stoff nennen.
+* In „Worum geht es hier?“ steht ein **Kurshinweis** (`<p class="kurs-hinweis">` mit `kurs-marke gk` „GK + LK“), der
+  sagt, welche Abschnitte zu welchem Kurs gehören. **Ziele** und **Ich-kann-Sätze** der LK-Abschnitte tragen die Marke
+  „LK“ am Ende; Kontrollfragen darin zählen in der Selbsteinschätzung wie alle anderen (wer sie nicht beantwortet,
+  bekommt dafür keinen Vermerk).
+* **Übungsaufgaben:** auf jeder Stufe gleich viele LK-Aufgaben (bisher eine von vier). `mathematik/aufgaben.js`
+  erkennt sie am Abschnitt und markiert sie selbst (`leistungskurs-aufgabe`, violetter Rand, Marke, Hinweis); der Sprung
+  „Gleich üben“ steht im eingeklappten Rest.
+* **Formelsammlung:** `<div class="box lk">` mit `<span class="lk-marke">LK</span>` in der Überschrift, violett
+  umrandet. Die Grundkurs-Kästen kommen ohne sie aus.
+* Geprüft über `pruefeLeistungskursTeil()` aus `tests/lib/seite.js` (dieselbe Prüfung wie `pruefeOptionalerTeil()`,
+  mit durchgezogenem Rand und der Marke „LK“) und `pruefeKurse()` aus `tests/lib/stochastik.js` (genau diese Abschnitte,
+  Marken an Zielen, Sätzen und Aufgaben, kein Vorgriff, eine LK-Aufgabe je Reiter). `oeffneOptionale()` klappt auch
+  Leistungskurs-Teile auf.
+
 Eingebunden werden `assets/theme.js` (vor allem anderen, gegen Aufblitzen im
 Dunkelmodus), `assets/site.css`, `mathematik/aufgaben.css`, die eigene
 `lernpfad.css` und am Ende `<script type="module" src="lernpfad.js?v=N">`.
@@ -591,6 +630,22 @@ Die x.2-Seiten stellen jeden Abschnitt ausdrücklich neben die ganzrationalen
 Funktionen (Kasten `.unterschied-box`) und sagen in `.rechenweg-box`, welcher
 Rechenweg wo erklärt ist; ein Rechenweg mit LK-Mitteln in einem GK-Abschnitt trägt
 die Klasse `lk`. LK-Aufgaben tragen „(LK)“ im Titel.
+
+**Grund- und Leistungskurs (MSS 13, beurteilende Statistik):** Anders als in MSS 11 stehen beide Kurse auf
+**einer** Seite (Vorgabe des Projektinhabers); die Leistungskursabschnitte sind eingeklappt (§ 4, „Inhalte nur für den
+Leistungskurs“). Thema 7 „Schätzen von Wahrscheinlichkeiten“: Grundkurs σ-Umgebungen und Prognoseintervall (nach innen
+gerundet), relative Häufigkeit mit σ : n und 1/√n-Gesetz, Konfidenzintervall (abgelesen an der Ellipse und mit der
+Näherung h ± c · √(h · (1 − h) : n)), Deutung des Niveaus durch Simulation; Leistungskurs die genauen Grenzen über die
+quadratische Ungleichung und der Stichprobenumfang. Thema 8 „Testen von Hypothesen“: Grundkurs Alternativtest mit
+Fehlern 1. und 2. Art, Abwägen von Grenze und n, ein- und zweiseitiger Signifikanztest; Leistungskurs Fehler 2. Art und
+Güte beim Signifikanztest, Ablehnungsbereich mit Φ und Stetigkeitskorrektur. Gerechnet wird überall mit den gerundeten
+Werten aus Thema 6: c = 1,64 / 1,96 / 2,58 für 90 / 95 / 99 % (zweiseitig), z = 1,28 / 1,64 / 2,33 für einseitige
+10 / 5 / 1 %. Zahlen mit vier Stellen schreiben die Seiten ohne Tausenderpunkt (`useGrouping: "min2"`: 1068, aber
+10.000). Die beiden Prüfungen teilen `tests/lib/stochastik.js` (eigene Binomialverteilung, Φ, genaue Grenzen durch
+Halbieren, SVG lesen, Kontrollfragen, `pruefeKurse()`, Rahmen und Formelsammlung); Zufallsstichproben (Thema 7,
+Abschnitt 4) haben einen festen Startwert je Serie, und die Prüfung verlangt dazu, dass sie über zwanzig Serien zur
+Binomialverteilung passen. Die Formelsammlungen (`sw`, `ht`) rechnen auch die Zahlen in ihrem Text nach (`TEXT` in
+`sw-svgs.py`, `ht-svgs.py`) — so fiel ein falsch gerundetes 0,0533 statt 0,0534 auf.
 * **Hinweise erklären den Fehler**, sie stellen ihn nicht bloß fest. „Das
   Halbieren fehlt: … ist das umschließende Rechteck, nicht das Dreieck" statt
   „Falsch".
@@ -836,6 +891,10 @@ entstehen: `−−`, `+ −`, `NaN`, `undefined`, `Infinity`, `= =`, `· ·`, `[
 und `−0`. Sie sind der zuverlässigste Anzeiger für einen Fehler in der
 Zahlenaufbereitung — deshalb wird nicht das Symptom versteckt, sondern die
 Ursache behoben.
+
+Formelzeichen in Überschriften, die in Großbuchstaben gesetzt sind (`.box-label` der Kästen, `h2` der
+Formelsammlungen), stehen in `<span class="gr">`: Sonst wird aus φ ein Φ — ein anderes Zeichen mit anderer Bedeutung —,
+aus α ein A, aus β ein B, aus p ein P. Die Regel `.gr { text-transform: none; }` steht in `assets/site.css`.
 
 Brüche werden als echte Brüche gesetzt, Zähler über Nenner:
 `<span class="bruch"><span class="z">a + c</span><span class="n">2</span></span>`.

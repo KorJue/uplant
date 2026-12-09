@@ -42,8 +42,16 @@ das vorinstallierte Chromium unter `/opt/pw-browsers/chromium`
 
 * `pruefen.js` — Zählwerk und Bericht
 * `seite.js` — Browser, Störungsmelder, Reglerbedienung; `pruefeOptionalerTeil()` prüft einen optionalen
-  Teil (gestrichelt, Überschrift mit Marke sichtbar, Rest eingeklappt, ein Klick klappt auf), `oeffneOptionale()`
-  klappt alle auf, bevor eine Prüfung an ihren Inhalt muss (Kontrast, Zeichnungen)
+  Teil (gestrichelt, Überschrift mit Marke sichtbar, Rest eingeklappt, ein Klick klappt auf),
+  `pruefeLeistungskursTeil()` dasselbe für einen Teil nur für den Leistungskurs (violett durchgezogen, links breiter,
+  Marke „LK“, `details.leistungskurs-inhalt`), `oeffneOptionale()` klappt beide Arten auf, bevor eine Prüfung an ihren
+  Inhalt muss (Kontrast, Zeichnungen)
+* `stochastik.js` — für die beurteilende Statistik (MSS 13, Themen 7 und 8): eigene Binomialverteilung über die
+  Gammafunktion, Φ über die Simpsonregel, die genauen Grenzen eines Konfidenzintervalls durch Halbieren, ganze Grenzen
+  nach innen; dazu SVG lesen (Säulen, Pfade, Punkte, Linien mit ihren `data-*`), Bilanzzahlen, `pruefeQuizze()`,
+  `pruefeKurse()` (Leistungskurs-Abschnitte, Marken an Zielen, Ich-kann-Sätzen und Aufgaben, kein Vorgriff aus dem
+  Grundkurs), `pruefeRahmen()` (Verweise, Menükarte, Bigalke/Köhler) und `pruefeFormelsammlung()` (zwei Seiten quer,
+  Formeln in der Quelle, LK-Kästen markiert, PDF auf dem Stand)
 * `notation.js` — verbotene Schreibweisen (`−−`, `+ −`, `NaN`, `−0`, …)
 * `kontrast.js` — Leuchtdichteabstand von Text zu seinem wirklichen Untergrund
   (`pruefeKontrast()`); dazu `pruefeStrichKontrast()` für farbige Linien und Ränder einer
@@ -100,6 +108,16 @@ optionalen Abschnitte aufgeklappt). Sie lesen die Diagramme wie
 die Mathematikseiten über `data-wert`/`data-wert-x` zurück und rechnen die Physik mit eigenen Verfahren nach
 (Boltzmann-Konstante, Molekülmasse, eigene Energiebilanz, Umkehrpunkte der Energiemulde durch Bisektion, Hub
 der Bimetallspitze durch numerische Integration).
+
+Die beiden Seiten zur beurteilenden Statistik (MSS 13, Themen 7 und 8) haben `mss13/test-schaetzen.js` und
+`mss13/test-testen.js`; gemeinsam ist `lib/stochastik.js`. Sie lesen jede Zeichnung zurück — Säulen, die Konfidenz-
+ellipse, den Trichter, hundert Intervalle der Simulation, die Fehlerkurven α(k) und β(k), die Gütefunktion — und rechnen
+alle Grenzen durch eigenes Durchsuchen nach. Die Simulation (Thema 7, Abschnitt 4) hat einen festen Startwert je Serie;
+geprüft wird, dass dieselbe Serie dieselben Stichproben liefert, auch bei anderem Niveau, und dass zwanzig Serien in
+Mittelwert, Varianz und Trefferquote zur Binomialverteilung passen. Kurven in steilen Bereichen werden mit einer
+Toleranz in x verglichen (die Punkte stehen auf 0,01 Bildpunkte gerundet im SVG). Die Leistungskurs-Teile prüft
+`pruefeKurse()`; `test-aufgaben-abschnitte.js` und `test-selbsteinschaetzung.js` kennen sie ebenfalls (Marke an
+Aufgaben und Ich-kann-Sätzen, Sprung im eingeklappten Rest).
 
 ## Eine fachliche Prüfung schreiben
 
