@@ -5,8 +5,8 @@
 
 "use strict";
 
-import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-grundbegriffe.js?v=2";
+import { mountUebungsaufgaben } from "../../../aufgaben.js?v=8";
+import { AUFGABEN, parseZahl } from "./aufgaben-grundbegriffe.js?v=3";
 
 // ---------- Helfer ----------
 
@@ -1584,6 +1584,146 @@ function renderFlaechenmodell() {
 //
 // Die richtige Antwort steht bewusst nicht immer an derselben Stelle — sonst ließe sich die Seite
 // durchklicken, ohne eine Frage zu lesen.
+// ================= 7. Abzählen (nur Leistungskurs) =================
+//
+// Die Produktregel als Plätze, die Stufe für Stufe belegt werden: Auf jedem Platz steht die Anzahl der
+// Möglichkeiten dieser Stufe — n mit Zurücklegen, n − i + 1 ohne. Gerechnet wird ganzzahlig mit den
+// Reglerwerten. Ohne Zurücklegen kann man höchstens n-mal ziehen; der Regler k wird darauf begrenzt und der
+// Regler „Stufe“ auf k, beide schreiben den Wert zurück (ein Regler zeigt nie etwas anderes als die Rechnung).
+
+function begrenzt(id, wert, min, max) {
+  const v = Math.min(max, Math.max(min, wert));
+  const e = document.getElementById(id);
+  if (Number(e.value) !== v) e.value = String(v);
+  return v;
+}
+function vier(x) {
+  const g = Math.round(x * 1e4) / 1e4;
+  return zahlformat(4).format(g === 0 ? 0 : g);
+}
+const ganzZahl = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0, useGrouping: "min2" });
+
+const AZ_PLATZ = 62, AZ_LUECKE = 30;
+
+function renderAbzaehlen() {
+  const n = Number(document.getElementById("az-n").value);
+  const ohne = document.getElementById("az-modus").value === "ohne";
+  const k = begrenzt("az-k", Number(document.getElementById("az-k").value), 1, ohne ? Math.min(5, n) : 5);
+  const stufeEl = document.getElementById("az-stufe");
+  stufeEl.max = String(k);
+  const stufe = begrenzt("az-stufe", Number(stufeEl.value), 0, k);
+  document.getElementById("az-n-anzeige").textContent = String(n);
+  document.getElementById("az-k-anzeige").textContent = String(k);
+  document.getElementById("az-stufe-anzeige").textContent = `${stufe} von ${k}`;
+  const anzahl = (i) => (ohne ? n - i + 1 : n);   // Möglichkeiten auf Stufe i (1 … k)
+
+  const W = Math.max(k * AZ_PLATZ + (k - 1) * AZ_LUECKE + 40, 260), H = 128;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "fm-svg", role: "img", "aria-label": "Plätze der Ziehungen mit der Anzahl der Möglichkeiten" });
+  const t = (x, y, inhalt, klasse, anker = "middle") => {
+    const e = svgEl("text", { x: x.toFixed(1), y: y.toFixed(1), class: klasse, "text-anchor": anker });
+    e.textContent = inhalt;
+    svg.appendChild(e);
+    return e;
+  };
+  const x0 = (W - (k * AZ_PLATZ + (k - 1) * AZ_LUECKE)) / 2, y0 = 30;
+  for (let i = 1; i <= k; i++) {
+    const x = x0 + (i - 1) * (AZ_PLATZ + AZ_LUECKE);
+    const belegt = i <= stufe;
+    svg.appendChild(svgEl("rect", { x: x.toFixed(1), y: y0, width: AZ_PLATZ, height: AZ_PLATZ, rx: 8, class: belegt ? "az-platz az-belegt" : "az-platz", "data-platz": i, "data-anzahl": belegt ? anzahl(i) : "" }));
+    t(x + AZ_PLATZ / 2, y0 - 9, `${i}. Zug`, "fm-text-klein");
+    t(x + AZ_PLATZ / 2, y0 + AZ_PLATZ / 2 + 10, belegt ? String(anzahl(i)) : "?", belegt ? "az-zahl" : "az-zahl az-leer");
+    if (belegt && ohne && i > 1) t(x + AZ_PLATZ / 2, y0 + AZ_PLATZ + 18, `${n} − ${i - 1}`, "fm-text-klein");
+    if (i < k) t(x + AZ_PLATZ + AZ_LUECKE / 2, y0 + AZ_PLATZ / 2 + 8, "·", "az-mal");
+  }
+  const mount = document.getElementById("az-mount");
+  mount.innerHTML = "";
+  mount.appendChild(svg);
+
+  const faktoren = [];
+  for (let i = 1; i <= stufe; i++) faktoren.push(anzahl(i));
+  const produkt = faktoren.reduce((p, f) => p * f, 1);
+  let bilanz;
+  if (stufe === 0) {
+    bilanz = "Noch kein Platz belegt.";
+  } else {
+    const kurz = stufe === k ? (ohne ? (k === n ? ` = ${n}!` : "") : (k > 1 ? ` = ${n}<sup>${k}</sup>` : "")) : "";
+    bilanz = `Nach ${stufe} ${stufe === 1 ? "Stufe" : "Stufen"}: <span data-rolle="produkt">${faktoren.join(" · ")}${kurz} = <strong>${ganzZahl.format(produkt)}</strong></span> Pfade`;
+    if (stufe === k) {
+      const p = 1 / produkt;
+      bilanz += `<br>|Ω| = ${ganzZahl.format(produkt)} gleich wahrscheinliche Folgen — eine bestimmte Folge hat die Wahrscheinlichkeit ${bruchHtml(1, ganzZahl.format(produkt))} ${zeichen(p, 4)} <span data-rolle="einzeln">${vier(p)}</span>`;
+    }
+  }
+  document.getElementById("az-bilanz").innerHTML = bilanz;
+
+  let text;
+  if (stufe === 0) text = `Zieh den Regler „Stufe“: Für jeden Zug wird ein Platz belegt, und darauf steht, wie viele Kugeln für diesen Zug in Frage kommen.`;
+  else if (stufe === 1) text = `Für den 1. Zug kommen alle ${n} Kugeln in Frage: Der Baum beginnt mit ${n} Ästen.`;
+  else if (ohne) text = `Für den ${stufe}. Zug fehlen die ${stufe - 1} schon gezogenen Kugeln — es bleiben ${anzahl(stufe)}. An jedem der ${ganzZahl.format(produkt / anzahl(stufe))} bisherigen Pfade hängen ${anzahl(stufe)} neue Äste, also ${ganzZahl.format(produkt)} Pfade.`;
+  else text = `Die Kugel wurde zurückgelegt: Für den ${stufe}. Zug kommen wieder alle ${n} Kugeln in Frage. An jedem der ${ganzZahl.format(produkt / n)} bisherigen Pfade hängen ${n} neue Äste, also ${ganzZahl.format(produkt)} Pfade.`;
+  if (stufe === k && stufe > 0) text += ohne && k === n ? ` Alle ${n} Kugeln sind gezogen: Das sind alle Reihenfolgen, ${n}! = ${ganzZahl.format(produkt)}.` : " Alle Plätze sind belegt.";
+  document.getElementById("az-text").textContent = text;
+}
+
+// Das Geburtstagsproblem: P(alle verschieden) = Π (365 − i) : 365 für i = 0 … k − 1, Faktor für Faktor
+// multipliziert — 365^k selbst wäre schon bei k = 60 nicht mehr genau darstellbar.
+function gbAlleVerschieden(k) {
+  let p = 1;
+  for (let i = 0; i < k; i++) p *= (365 - i) / 365;
+  return p;
+}
+const GB_B = 520, GB_H = 250, GB_L = 46, GB_O = 14, GB_U = 34, GB_R = 16;
+
+function renderGeburtstag() {
+  const k = Number(document.getElementById("gb-k").value);
+  document.getElementById("gb-k-anzeige").textContent = String(k);
+  const W = GB_L + GB_B + GB_R, H = GB_O + GB_H + GB_U;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "fm-svg", role: "img", "aria-label": "Wahrscheinlichkeit für mindestens zwei gleiche Geburtstage in Abhängigkeit von der Zahl der Personen" });
+  const X = (kk) => GB_L + (kk / 60) * GB_B, Y = (p) => GB_O + (1 - p) * GB_H;
+  const t = (x, y, inhalt, klasse, anker = "middle", extra = {}) => {
+    const e = svgEl("text", Object.assign({ x: x.toFixed(1), y: y.toFixed(1), class: klasse, "text-anchor": anker }, extra));
+    e.textContent = inhalt;
+    svg.appendChild(e);
+    return e;
+  };
+  for (const p of [0, 0.25, 0.5, 0.75, 1]) {
+    svg.appendChild(svgEl("line", { x1: GB_L, y1: Y(p).toFixed(2), x2: GB_L + GB_B, y2: Y(p).toFixed(2), class: p === 0.5 ? "gb-halb" : "gb-gitter", "data-wert": p }));
+    t(GB_L - 6, Y(p) + 4, vier(p), "fm-text-klein", "end");
+  }
+  for (let kk = 0; kk <= 60; kk += 10) {
+    svg.appendChild(svgEl("line", { x1: X(kk).toFixed(2), y1: Y(0), x2: X(kk).toFixed(2), y2: Y(0) + 5, class: "gb-achse", "data-wert-x": kk }));
+    t(X(kk), Y(0) + 18, String(kk), "fm-text-klein");
+  }
+  t(GB_L + GB_B, Y(0) + 31, "Personen k", "fm-text-klein", "end");
+  svg.appendChild(svgEl("line", { x1: GB_L, y1: Y(0), x2: GB_L + GB_B, y2: Y(0), class: "gb-achse" }));
+  svg.appendChild(svgEl("line", { x1: GB_L, y1: Y(0), x2: GB_L, y2: Y(1), class: "gb-achse" }));
+  const kurve = (f) => Array.from({ length: 60 }, (_, i) => `${X(i + 1).toFixed(2)},${Y(f(i + 1)).toFixed(2)}`).join(" ");
+  svg.appendChild(svgEl("polyline", { points: kurve((kk) => gbAlleVerschieden(kk)), class: "gb-verschieden", "data-rolle": "verschieden" }));
+  svg.appendChild(svgEl("polyline", { points: kurve((kk) => 1 - gbAlleVerschieden(kk)), class: "gb-gleich", "data-rolle": "gleich" }));
+  const pv = gbAlleVerschieden(k), pg = 1 - pv;
+  svg.appendChild(svgEl("line", { x1: X(k).toFixed(2), y1: Y(0), x2: X(k).toFixed(2), y2: Y(1), class: "gb-jetzt", "data-rolle": "k" }));
+  svg.appendChild(svgEl("circle", { cx: X(k).toFixed(2), cy: Y(pg).toFixed(2), r: 5, class: "gb-punkt-gleich", "data-rolle": "punkt-gleich" }));
+  svg.appendChild(svgEl("circle", { cx: X(k).toFixed(2), cy: Y(pv).toFixed(2), r: 5, class: "gb-punkt-verschieden", "data-rolle": "punkt-verschieden" }));
+  // Beschriftungen rechts, nicht am Punkt: Der wandert über beide Kurven hinweg. Ab k = 43 liegt die blaue Kurve
+  // über 0,92 und die orange unter 0,08 — bei 0,86 und 0,15 steht die Schrift also frei zwischen den Kurven.
+  t(X(60) - 4, Y(0.86), "mindestens zwei gleich", "gb-text-gleich", "end");
+  t(X(60) - 4, Y(0.15), "alle verschieden", "gb-text-verschieden", "end");
+  const mount = document.getElementById("gb-mount");
+  mount.innerHTML = "";
+  mount.appendChild(svg);
+
+  const faktor = (i) => bruchHtml(365 - i, 365);
+  const faktoren = k <= 4 ? Array.from({ length: k }, (_, i) => faktor(i)).join(" · ")
+    : `${faktor(0)} · ${faktor(1)} · ${faktor(2)} · … · ${faktor(k - 1)}`;
+  document.getElementById("gb-bilanz").innerHTML =
+    `P(alle verschieden) = ${faktoren} ${zeichen(pv, 4)} <span class="wb" data-rolle="pv">${vier(pv)}</span><br>` +
+    `P(mindestens zwei gleich) = 1 − ${vier(pv)} ${zeichen(pg, 4)} <span class="wc" data-rolle="pg">${vier(pg)}</span>`;
+  const paare = (k * (k - 1)) / 2;
+  document.getElementById("gb-text").textContent =
+    `Bei ${k} Personen gibt es ${paare} Paare, und jedes Paar kann den gemeinsamen Geburtstag liefern. ` +
+    (pg > 0.5 ? `Ein gemeinsamer Geburtstag ist wahrscheinlicher als keiner — das gilt ab 23 Personen.`
+      : `Noch ist kein gemeinsamer Geburtstag wahrscheinlicher — die Grenze von 50 % wird erst bei 23 Personen überschritten.`);
+}
+
 const QUIZZE = {
   "quiz-ergebnis": {
     q: "Was beschreibt die Ergebnismenge Ω eines Zufallsexperiments?",
@@ -1657,6 +1797,12 @@ const QUIZZE = {
     correct: 0,
     explain: "Eine Kugel weniger heißt: neue Gesamtzahl und neue Anteile. Deshalb hängt die zweite Stufe vom Ergebnis der ersten ab. Im Flächenmodell sieht man es daran, dass die waagerechten Schnitte in den beiden Spalten verschieden hoch liegen.",
   },
+  "quiz-abzaehlen": {
+    q: "Wie viele vierstellige PINs aus den Ziffern 0 bis 9 haben vier verschiedene Ziffern?",
+    options: ["10⁴ = 10.000", "4! = 24", "10 · 9 · 8 · 7 = 5040", "10 + 9 + 8 + 7 = 34"],
+    correct: 2,
+    explain: "Für die erste Ziffer gibt es 10 Möglichkeiten, für die zweite nur noch 9, weil sie anders sein soll, dann 8 und 7 — ohne Zurücklegen. Nach der Produktregel wird multipliziert: 5040. 10.000 zählt auch PINs mit gleichen Ziffern, 4! nur die Reihenfolgen von vier schon gewählten Ziffern.",
+  },
   "quiz-vft": {
     q: "In der Vierfeldertafel steht in der Zelle „1. rot, 2. blau“ der Wert 240 bei insgesamt 1000 Ziehungen. Wie groß ist die zugehörige relative Häufigkeit?",
     options: ["2,4 %", "240 %", "0,024 %", "24 %"],
@@ -1685,5 +1831,15 @@ document.addEventListener("DOMContentLoaded", () => {
     e.addEventListener("change", renderFlaechenmodell);
   });
   renderFlaechenmodell();   // nicht vergessen — sonst bleibt das Modell leer, bis jemand zieht
+  ["az-n", "az-k", "az-modus", "az-stufe"].forEach((id) => {
+    const e = document.getElementById(id);
+    e.addEventListener("input", renderAbzaehlen);
+    e.addEventListener("change", renderAbzaehlen);
+  });
+  renderAbzaehlen();
+  const gb = document.getElementById("gb-k");
+  gb.addEventListener("input", renderGeburtstag);
+  gb.addEventListener("change", renderGeburtstag);
+  renderGeburtstag();
     mountUebungsaufgaben(document.getElementById("exercises-mount"), AUFGABEN, { parse: parseZahl });
 });

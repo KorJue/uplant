@@ -10,8 +10,11 @@
 //   * Das Gitter der 36 Würfelergebnisse, die Pfade des Baums, die Wörter aus T und N und das
 //     Pascal'sche Dreieck werden gezählt, nicht abgelesen.
 //   * Die Bilanzen müssen die nachgerechneten Zahlen nennen, und zwar an vielen Reglerstellungen.
-//   * Jede der sechzehn Aufgaben wird über viele Runden gewürfelt, nachgerechnet und mit jedem
+//   * Jede der zwanzig Aufgaben wird über viele Runden gewürfelt, nachgerechnet und mit jedem
 //     vorgesehenen Fehlerwert geprüft.
+//   * Hypergeometrische Verteilung (nur Leistungskurs): Säulen ohne und mit Zurücklegen aus dem SVG, Bilanz,
+//     Erwartungswert, Faustregel — die Behauptung „bei n ≤ 0,05 · N weniger als 0,02 Unterschied“ wird für
+//     alle Reglerstellungen nachgerechnet; dazu Kurse (LK eingeklappt, kein Vorgriff, LK-Aufgabe je Stufe).
 //
 // Diese Seite liegt außerhalb des Grundwissens und wird deshalb von test-seiten-gesamt.js nicht
 // gefunden. Verweise, Skriptfehler in beiden Modi, Menüeintrag und Formelsammlung prüft diese
@@ -20,7 +23,8 @@
 "use strict";
 
 const { neuerBericht } = require("../lib/pruefen");
-const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/seite");
+const { starteBrowser, neueSeite, oeffne, setzeRegler, text, oeffneOptionale } = require("../lib/seite");
+const { pruefeKurse, pruefeFormelsammlung } = require("../lib/stochastik");
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe } = require("../lib/aufgaben");
@@ -32,6 +36,9 @@ const { pruefe } = bericht;
 const ORDNER = "/mathematik/mss13/01-wahrscheinlichkeitsrechnung/05-bernoulli-ketten-binomialverteilung/";
 const SEITE = ORDNER + "index.html";
 const WURZEL = path.resolve(__dirname, "..", "..");
+// Teile einzeln: UPLANT_NUR=geruest,…,kurse,hypergeo,quiz,se,aufgaben,dunkel
+const NUR = (process.env.UPLANT_NUR || "").split(",").map((t) => t.trim()).filter(Boolean);
+const will = (t) => NUR.length === 0 || NUR.includes(t);
 
 // Deutsche Zahl mit höchstens `stellen` Nachkommastellen — so, wie die Seite sie schreibt.
 const de = (x, stellen = 4) => {
@@ -423,7 +430,7 @@ async function parameter(page) {
 
 async function quizze(page) {
   const ids = await page.evaluate(() => [...document.querySelectorAll(".quiz[id]")].map((q) => q.id));
-  pruefe(ids.length === 9, `Kontrollfragen: ${ids.length} statt 9`);
+  pruefe(ids.length === 10, `Kontrollfragen: ${ids.length} statt 10`);
   // Jeder Erarbeitungsabschnitt hat seine eigene Kontrollfrage.
   const ohne = await page.evaluate(() => [...document.querySelectorAll("main section.card[id]")]
     .filter((s) => s.querySelector(".widget") && !s.querySelector(".quiz")).map((s) => s.id));
@@ -450,7 +457,7 @@ async function selbsteinschaetzung(page) {
   await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (/^uplant-(selbsteinschaetzung|lernstand):/.test(k)) localStorage.removeItem(k); });
   await page.reload({ waitUntil: "networkidle" });
   const zeilen = await page.locator("#se-liste .se-zeile").count();
-  pruefe(zeilen === 9, `Selbsteinschätzung: ${zeilen} Punkte statt 9`);
+  pruefe(zeilen === 10, `Selbsteinschätzung: ${zeilen} Punkte statt 10`);
   await page.locator("#se-liste .se-zeile").nth(6).locator("button").nth(2).click();
   const aus = await text(page, "#se-auswertung");
   pruefe(aus.includes("Wiederhole zuerst"), `Selbsteinschätzung: nach „unsicher“ kein Wiederholungshinweis — „${aus}“`);
@@ -463,9 +470,83 @@ async function selbsteinschaetzung(page) {
   await page.reload({ waitUntil: "networkidle" });
 }
 
+// ════════════════ 10. Hypergeometrische Verteilung (nur Leistungskurs) ════════════════
+
+// Eigene hypergeometrische Verteilung über die ganzzahligen Binomialkoeffizienten mit BigInt — anders
+// gerechnet als die Seite (Logarithmen) und ohne Rundung im Zähler.
+function kombiGross(n, k) {
+  if (k < 0 || k > n) return 0n;
+  let r = 1n;
+  for (let i = 1n; i <= BigInt(k); i++) r = (r * (BigInt(n) - BigInt(k) + i)) / i;
+  return r;
+}
+function Hb(gN, gK, n, k) {
+  const z = kombiGross(gK, k) * kombiGross(gN - gK, n - k), m = kombiGross(gN, n);
+  return Number((z * 10n ** 15n) / m) / 1e15;
+}
+
+async function hypergeo(page) {
+  // Die Behauptung der Seite: Bei n ≤ 0,05 · N weichen die Säulen in allen Reglerstellungen um weniger als 0,02 ab.
+  let groesste = 0;
+  for (let gN = 10; gN <= 200; gN += 10) for (let a = 1; a <= 9; a++) for (let n = 1; n <= 10; n++) {
+    if (n > 0.05 * gN) continue;
+    const gK = (gN * a) / 10;
+    for (let k = 0; k <= n; k++) groesste = Math.max(groesste, Math.abs(Hb(gN, gK, n, k) - Bb(n, gK / gN, k)));
+  }
+  const regel = await text(page, "#sec-hypergeometrisch .wissen-box");
+  const behauptet = (regel.match(/weichen die Säulen um weniger als ([\d,]+) voneinander ab/) || [])[1];
+  pruefe(!!behauptet && groesste < Number(behauptet.replace(",", ".")), `Hypergeometrisch: bei n ≤ 0,05 · N weichen Säulen um ${groesste.toFixed(4)} ab — die Seite sagt „weniger als ${behauptet}“`);
+  const stell = (gN, a, n, k) => page.evaluate(([gN, a, n, k]) => {
+    for (const [id, v] of [["hg-gn", gN], ["hg-p", a], ["hg-n", n], ["hg-k", k]]) { const e = document.getElementById(id); e.value = String(v); e.dispatchEvent(new Event("input")); }
+  }, [gN, a, n, k]);
+  for (const gN of [10, 20, 50, 100, 200]) for (const a of [0.1, 0.3, 0.5, 0.9]) for (const n of [1, 5, 10]) for (const kWunsch of [0, 2, 10]) {
+    await stell(gN, a, n, kWunsch);
+    const gK = Math.round(gN * a), k = Math.min(kWunsch, n), p = gK / gN;
+    const wo = `Hypergeometrisch (N = ${gN}, K = ${gK}, n = ${n}, k = ${kWunsch})`;
+    const kIst = await page.evaluate(() => Number(document.getElementById("hg-k").value));
+    pruefe(kIst === k, `${wo}: der Regler k steht auf ${kIst} statt ${k}`);
+    const h = await liesHistogramm(page, "hg-mount");
+    const saeulen = hoehenAusBild(h);
+    const vgl = await page.evaluate(() => [...document.querySelectorAll("#hg-mount rect.bk-saeule.vergleich")].map((r) => ({ x: +r.dataset.vergleich, y: +r.getAttribute("y"), h: +r.getAttribute("height") })));
+    const a0 = h.linien[0], a1 = h.linien[h.linien.length - 1], pro = (a0.y - a1.y) / (a1.wert - a0.wert), basis = a0.y + a0.wert * pro;
+    pruefe(saeulen.length === n + 1 && vgl.length === n + 1, `${wo}: ${saeulen.length}/${vgl.length} Säulen statt ${n + 1}`);
+    let diff = 0, mu = 0;
+    for (const sa of saeulen) {
+      const soll = Hb(gN, gK, n, sa.x), b = Bb(n, p, sa.x);
+      const v = vgl.find((x) => x.x === sa.x), vb = v ? (basis - v.y) / pro : NaN;
+      if (Math.abs(sa.p - soll) > 0.0015 || !(Math.abs(vb - b) <= 0.0015)) { pruefe(false, `${wo}: Säule k = ${sa.x} ist ${sa.p.toFixed(4)}/${vb.toFixed(4)} hoch statt ${soll.toFixed(4)}/${b.toFixed(4)}`); break; }
+      pruefe(/aktiv/.test(sa.klasse) === (sa.x === k), `${wo}: Säule k = ${sa.x} ${sa.x === k ? "nicht " : ""}hervorgehoben`);
+      diff = Math.max(diff, Math.abs(soll - b));
+      mu += sa.x * soll;
+    }
+    const rolle = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll("#hg-bilanz [data-rolle]")].map((e) => [e.dataset.rolle, e.textContent])));
+    const bilanz = await text(page, "#hg-bilanz");
+    pruefe(rolle.hyp === de(Hb(gN, gK, n, k)) && rolle.bin === de(Bb(n, p, k)) && rolle.mu === de(n * p) && Math.abs(mu - n * p) < 1e-9 && rolle.diff === de(diff),
+      `${wo}: Bilanz ${JSON.stringify(rolle)} statt ${de(Hb(gN, gK, n, k))}/${de(Bb(n, p, k))}/${de(n * p)}/${de(diff)}`);
+    const zahlen = kombiGross(gN, n) < 10n ** 12n;
+    if (zahlen) pruefe(bilanz.includes(`${de(Number(kombiGross(gK, k)))} · ${de(Number(kombiGross(gN - gK, n - k)))}`) && bilanz.includes(de(Number(kombiGross(gN, n)))),
+      `${wo}: die Binomialkoeffizienten in der Bilanz stimmen nicht — „${bilanz}“`);
+    const faust = n <= 0.05 * gN + 1e-12;
+    const erkl = await text(page, "#hg-text");
+    pruefe(/darf man mit der Binomialverteilung rechnen/.test(erkl) === faust, `${wo}: die Erklärung urteilt falsch über die Faustregel — „${erkl}“`);
+  }
+  const bsp = await text(page, "#sec-hypergeometrisch .beispiel-box");
+  const lotto = Hb(49, 6, 6, 3);
+  pruefe(Number(kombiGross(6, 3) * kombiGross(43, 3)) === 246820 && Number(kombiGross(49, 6)) === 13983816 && bsp.includes(`≈ ${de(lotto)}`) && bsp.includes(`≈ ${de(Bb(6, 6 / 49, 3))}`),
+    `Hypergeometrisch: das Lotto-Beispiel rechnet falsch — „${bsp}“`);
+  const acht = await text(page, "#sec-hypergeometrisch .achtung-box");
+  pruefe(acht.includes(`≈ ${de(Hb(20, 4, 3, 0))}`) && acht.includes(`= ${de(0.8 ** 3)}`) && Number(kombiGross(16, 3)) === 560 && Number(kombiGross(20, 3)) === 1140,
+    `Hypergeometrisch: der Achtung-Kasten rechnet falsch — „${acht}“`);
+  await stell(20, 0.3, 5, 2);
+}
+
 // ════════════════ Übungsaufgaben ════════════════
 
 const zahl1 = (s) => Number(String(s).replace(",", "."));
+
+// Für die LK-Aufgaben gemessen mit UPLANT_ZUEGE=30 tests/werkzeug-streuung.js (10⁻⁴-Quantil für 0,8 · n):
+// 184/200, 103/200, 102/200 und 49/200 verschieden.
+const SCHRANKE_LK = { 5: 26, 10: 19, 15: 20, 20: 15 };
 
 async function aufgaben(page) {
   // Die Schranken sind mit werkzeug-streuung.js gemessen (2026-09-23, 30 Züge, 10⁻⁴-Quantil für
@@ -524,7 +605,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 5, name: "M1 Standardabweichung", runden: R, mindestensVerschieden: 21,   // gemessen: 124/200 verschieden, n ≈ 190
+    nr: 6, name: "M1 Standardabweichung", runden: R, mindestensVerschieden: 21,   // gemessen: 124/200 verschieden, n ≈ 190
     deute: (f) => {
       const m = f.match(/x (\S+) (\S+) (\S+) P\(X = x\) (\S+) (\S+) (\S+) Berechne/);
       if (!m) return null;
@@ -535,7 +616,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 6, name: "M2 fairer Einsatz", runden: R, mindestensVerschieden: 24,   // gemessen: 165/200 verschieden, n ≈ 500
+    nr: 7, name: "M2 fairer Einsatz", runden: R, mindestensVerschieden: 24,   // gemessen: 165/200 verschieden, n ≈ 500
     deute: (f) => {
       const m = f.match(/hat (\d+) gleich große Sektoren\. Bei (\d+) Sektor(?:en)? werden (\d+) € ausgezahlt, bei (\d+) Sektor(?:en)? (\d+) €/);
       if (!m) return null;
@@ -544,7 +625,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 7, name: "M3 höchstens k", runden: R, mindestensVerschieden: 22,   // gemessen: 143/200 verschieden, n ≈ 279
+    nr: 8, name: "M3 höchstens k", runden: R, mindestensVerschieden: 22,   // gemessen: 143/200 verschieden, n ≈ 279
     deute: (f) => {
       const m = f.match(/Wahrscheinlichkeit (\S+) fehlerhaft\. Es werden (\d+) Bauteile .* höchstens (\d+) davon/);
       if (!m) return null;
@@ -553,7 +634,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 8, name: "M4 μ und σ", runden: R, mindestensVerschieden: 17,   // gemessen: 76/200 verschieden, n ≈ 84
+    nr: 9, name: "M4 μ und σ", runden: R, mindestensVerschieden: 17,   // gemessen: 76/200 verschieden, n ≈ 84
     deute: (f) => {
       const m = f.match(/erscheinen (\d+) % .* Es sind (\d+) Personen/);
       if (!m) return null;
@@ -566,7 +647,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 9, name: "S1 mindestens k", runden: R, mindestensVerschieden: 23,   // gemessen: 146/200 verschieden, n ≈ 299
+    nr: 11, name: "S1 mindestens k", runden: R, mindestensVerschieden: 23,   // gemessen: 146/200 verschieden, n ≈ 299
     deute: (f) => {
       const m = f.match(/Wahrscheinlichkeit (\S+)\. Er wirft (\d+)-mal; .* mindestens (\d+)-mal/);
       if (!m) return null;
@@ -575,7 +656,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 10, name: "S2 zwischen", runden: R, mindestensVerschieden: 25,   // gemessen: 181/200 verschieden, n ≈ 980
+    nr: 12, name: "S2 zwischen", runden: R, mindestensVerschieden: 25,   // gemessen: 181/200 verschieden, n ≈ 980
     deute: (f) => {
       const m = f.match(/nutzen (\d+) % der Haushalte .* (\d+) Haushalte werden .* mindestens (\d+) und höchstens (\d+) von/);
       if (!m) return null;
@@ -587,7 +668,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 11, name: "S3 p > 0,5", runden: R, mindestensVerschieden: 21,   // gemessen: 126/200 verschieden, n ≈ 198
+    nr: 13, name: "S3 p > 0,5", runden: R, mindestensVerschieden: 21,   // gemessen: 126/200 verschieden, n ≈ 198
     deute: (f) => {
       const m = f.match(/mit (\d+) % an\. Ein Gärtner sät (\d+) Samen\. .* höchstens (\d+) davon/);
       if (!m) return null;
@@ -600,7 +681,7 @@ async function aufgaben(page) {
   });
   const S4P = { "fairen Würfel": 1 / 6, "Los gewinnt": 0.05, "Bauteil ist": 0.1, "Torwandschießen": 0.15, "Glücksrad": 0.25, "Interview": 0.3 };
   await pruefeAufgabe(page, bericht, {
-    nr: 12, name: "S4 Mindestlänge n", runden: R, mindestensVerschieden: 10,   // gemessen: 24/200 verschieden, n ≈ 24
+    nr: 14, name: "S4 Mindestlänge n", runden: R, mindestensVerschieden: 10,   // gemessen: 24/200 verschieden, n ≈ 24
     deute: (f) => {
       const art = Object.keys(S4P).find((a) => f.includes(a));
       const m = f.match(/mindestens (\d+) %/);
@@ -614,7 +695,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 13, name: "K1 Erwartungswert und P(X = μ)", runden: R, mindestensVerschieden: 13,   // gemessen: 40/200 verschieden, n ≈ 40
+    nr: 16, name: "K1 Erwartungswert und P(X = μ)", runden: R, mindestensVerschieden: 13,   // gemessen: 40/200 verschieden, n ≈ 40
     deute: (f) => {
       const m = f.match(/wirkt bei (\d+) % .* bei (\d+) Patienten/);
       if (!m) return null;
@@ -627,7 +708,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 14, name: "K2 Parkplätze", runden: R, mindestensVerschieden: 17,   // gemessen: 71/200 verschieden, n ≈ 77
+    nr: 17, name: "K2 Parkplätze", runden: R, mindestensVerschieden: 17,   // gemessen: 71/200 verschieden, n ≈ 77
     deute: (f) => {
       const m = f.match(/hat (\d+) Mitarbeiter\. .* Wahrscheinlichkeit (\S+) mit dem Auto\. .* mindestens (\d+) % der/);
       if (!m) return null;
@@ -638,7 +719,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 15, name: "K3 p gesucht", runden: R, mindestensVerschieden: 13,   // gemessen: 36/200 verschieden, n ≈ 36
+    nr: 18, name: "K3 p gesucht", runden: R, mindestensVerschieden: 13,   // gemessen: 36/200 verschieden, n ≈ 36
     deute: (f) => {
       const m = f.match(/schießt (\d+)-mal .* mindestens (\d+) % mindestens einmal/);
       if (!m) return null;
@@ -648,7 +729,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 16, name: "K4 drei Lieferungen", runden: R, mindestensVerschieden: 11,   // gemessen: 27/200 verschieden, n ≈ 27
+    nr: 19, name: "K4 drei Lieferungen", runden: R, mindestensVerschieden: 11,   // gemessen: 27/200 verschieden, n ≈ 27
     deute: (f) => {
       const m = f.match(/entnimmt (\d+) Teile .* höchstens (\d+) davon defekt .* Wahrscheinlichkeit (\S+) defekt/);
       if (!m) return null;
@@ -657,6 +738,36 @@ async function aufgaben(page) {
       return { richtig: F1 ** 3, toleranz: 0.0005, falsch: [[F1, "eine Lieferung"], [1 - (1 - F1) ** 3, "mindestens eine"]] };
     },
   });
+
+  // ── Leistungskurs: hypergeometrische Verteilung ──
+  const LK = (nr, name, schranke, deute) => pruefeAufgabe(page, bericht, { nr, name, runden: R, mindestensVerschieden: schranke, deute });
+  await LK(5, "LE genau k ohne Zurücklegen", SCHRANKE_LK[5], (f) => {
+    const m = f.match(/In einer Urne liegen (\d+) Kugeln, davon (\d+) rote\. Es werden (\d+) Kugeln ohne Zurücklegen gezogen\. Mit welcher Wahrscheinlichkeit (?:ist darunter keine rote|ist darunter genau eine rote|sind darunter genau (\d+) rote)/);
+    if (!m) return null;
+    const [gN, gK, n] = m.slice(1, 4).map(Number);
+    const k = m[4] ? Number(m[4]) : /keine rote/.test(f) ? 0 : 1;
+    return { richtig: Hb(gN, gK, n, k), toleranz: 0.0006, falsch: [[Bb(n, gK / gN, k), "Binomialverteilung"], [Number(kombiGross(gK, k)) / Number(kombiGross(gN, n)), "fehlt die Auswahl der übrigen"]] };
+  });
+  await LK(10, "LM keines defekt", SCHRANKE_LK[10], (f) => {
+    const m = f.match(/Lieferung enthält (\d+) Bauteile, davon sind (\d+) defekt\. Für eine Kontrolle werden (\d+) Teile/);
+    if (!m) return null;
+    const [gN, gK, n] = m.slice(1).map(Number);
+    return { richtig: Hb(gN, gK, n, 0), toleranz: 0.0006, falsch: [[Math.pow(1 - gK / gN, n), "mit Zurücklegen gerechnet"], [1 - (n * gK) / gN, "nicht einfach n-mal abgezogen"]] };
+  });
+  await LK(15, "LS mindestens eines", SCHRANKE_LK[15], (f) => {
+    const m = f.match(/Lieferung enthält (\d+) Bauteile, davon sind (\d+) defekt\. Es werden (\d+) Teile ohne Zurücklegen geprüft/);
+    if (!m) return null;
+    const [gN, gK, n] = m.slice(1).map(Number);
+    return { richtig: 1 - Hb(gN, gK, n, 0), toleranz: 0.0006, falsch: [[1 - Math.pow(1 - gK / gN, n), "Mit Zurücklegen"], [Hb(gN, gK, n, 0), "P(keines defekt)"], [Hb(gN, gK, n, 1), "genau eines"]] };
+  });
+  await LK(20, "LK wie viele prüfen", SCHRANKE_LK[20], (f) => {
+    const m = f.match(/Lieferung enthält (\d+) Bauteile, davon sind (\d+) defekt\. Es werden Teile ohne Zurücklegen geprüft\. Wie viele Teile .* mindestens (\d+) %/);
+    if (!m) return null;
+    const [gN, gK, proz] = m.slice(1).map(Number);
+    let n = 1; while (1 - Hb(gN, gK, n, 0) < proz / 100) n++;
+    let nb = 1; while (1 - Math.pow(1 - gK / gN, nb) < proz / 100) nb++;
+    return { richtig: n, toleranz: 0.5, falsch: [[n - 1, "Einer zu wenig"], [nb, "mit Zurücklegen"]] };
+  });
 }
 
 // ════════════════ Gerüst ════════════════
@@ -664,7 +775,7 @@ async function aufgaben(page) {
 async function geruest(page) {
   const folge = await page.evaluate(() => [...document.querySelectorAll("main section[id]")].map((s) => s.id));
   const soll = ["sec-zufallsgroesse", "sec-erwartungswert", "sec-bernoulli", "sec-binomialkoeffizient", "sec-formel",
-    "sec-binomialverteilung", "sec-kumuliert", "sec-kenngroessen", "sec-parameter"];
+    "sec-binomialverteilung", "sec-kumuliert", "sec-kenngroessen", "sec-parameter", "sec-hypergeometrisch"];
   const ist = folge.filter((id) => soll.includes(id));
   pruefe(JSON.stringify(ist) === JSON.stringify(soll), `Gerüst: die Herleitungen stehen in der Reihenfolge ${ist.join(", ")}`);
   // Vernetzung, Formelsammlung, Übungen und Selbsteinschätzung am Ende in fester Reihenfolge
@@ -729,9 +840,17 @@ async function geruest(page) {
     "1 − F(n; p; k − 1)", "F(n; p; b) − F(n; p; a − 1)", "F(n; p; k) = 1 − F(n; 1 − p; n − k − 1)", "Bn;p(k)", "Fn;p(k)"]) {
     pruefe(quelle.includes(f), `Formelsammlung: „${f}“ fehlt in der Quelle des PDFs`);
   }
+  pruefeFormelsammlung(pruefe, {
+    ordner: ORDNER, praefix: "bk", formeln: ["20 · 12.341", "13.983.816 ≈ 0,0177", "n ≤ 0,05 · N"],
+    lkKaesten: ["Ohne Zurücklegen"], pdfText: ["OHNE ZURÜCKLEGEN: HYPERGEOMETRISCH", "Bei n ≤ 0,05 · N genügt"],
+  });
 }
 
 // ════════════════ Ablauf ════════════════
+
+async function sicher(name, fn, page) {
+  try { await fn(page); } catch (e) { pruefe(false, `${name}: Abbruch — ${String(e && e.message).split("\n")[0]}`); }
+}
 
 (async () => {
   const browser = await starteBrowser();
@@ -740,20 +859,24 @@ async function geruest(page) {
     const page = await neueSeite(browser, { dunkel });
     await oeffne(page, SEITE);
     if (!dunkel) {
-      await geruest(page);
-      await zufallsgroesse(page);
-      await erwartungswert(page);
-      await bernoulliKette(page);
-      await binomialkoeffizient(page);
-      await formel(page);
-      await verteilung(page);
-      await kumuliert(page);
-      await kenngroessen(page);
-      await parameter(page);
-      await quizze(page);
-      await selbsteinschaetzung(page);
-      await aufgaben(page);
-    } else {
+      if (will("geruest")) await geruest(page);
+      if (will("zufallsgroesse")) await zufallsgroesse(page);
+      if (will("erwartungswert")) await erwartungswert(page);
+      if (will("bernoulli")) await bernoulliKette(page);
+      if (will("binomialkoeffizient")) await binomialkoeffizient(page);
+      if (will("formel")) await formel(page);
+      if (will("verteilung")) await verteilung(page);
+      if (will("kumuliert")) await kumuliert(page);
+      if (will("kenngroessen")) await kenngroessen(page);
+      if (will("parameter")) await parameter(page);
+      if (will("kurse")) await pruefeKurse(page, pruefe, { lk: ["sec-hypergeometrisch"], gk: ["sec-zufallsgroesse", "sec-erwartungswert", "sec-bernoulli", "sec-binomialkoeffizient", "sec-formel", "sec-binomialverteilung", "sec-kumuliert", "sec-kenngroessen", "sec-parameter"] });
+      await oeffneOptionale(page);
+      if (will("hypergeo")) await sicher("hypergeo", hypergeo, page);
+      if (will("quiz")) await quizze(page);
+      if (will("se")) await selbsteinschaetzung(page);
+      if (will("aufgaben")) await sicher("aufgaben", aufgaben, page);
+    } else if (will("dunkel")) {
+      await oeffneOptionale(page);
       await pruefeKontrast(page, bericht, "dunkel");
     }
     await pruefeNotation(page, bericht, wo);

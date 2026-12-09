@@ -1,4 +1,5 @@
-// Die sechzehn Übungsaufgaben zu „Normalverteilung“ — vier je Stufe.
+// Die zwanzig Übungsaufgaben zu „Normalverteilung“ — fünf je Stufe, davon je eine für den Leistungskurs
+// (Abschnitt 9, stetige Zufallsgrößen; mathematik/aufgaben.js markiert sie selbst).
 //
 //   einfach   — ein Schritt: standardisieren, Laplace-Bedingung, ein Wert von φ, Φ und Symmetrie.
 //   mittel    — lokale Näherung, globale Näherung „höchstens“, Normalverteilung „höchstens“,
@@ -7,6 +8,8 @@
 //               Korrekturen), Normalverteilung zwischen zwei Grenzen (keine Korrektur!), Grenze
 //               gesucht (Φ rückwärts).
 //   komplex   — Sachaufgaben: Überbuchung, σ gesucht, μ gesucht, symmetrischer Bereich um μ.
+//   LK        — Gleichverteilung (einfach), Konstante einer Dichte (mittel), P(X ≤ x) als Integral
+//               (schwierig), Erwartungswert als Integral (komplex).
 //
 // Alle Zahlen entstehen aus vorher gefilterten Listen, nie durch Verwerfen und Neuziehen. Wo Φ
 // abgelesen wird, sind die Zahlen so gewählt, dass der z-Wert genau zwei Nachkommastellen hat — dann
@@ -620,21 +623,136 @@ function generateK4() {
   };
 }
 
+// ================= Leistungskurs: stetige Zufallsgrößen =================
+
+const ANTWORT = `<br><span class="progress-note">Antworte ${PLATZ}.</span>`;
+const istGlatt = (x) => Math.abs(Math.round(x * 1e4) - x * 1e4) < 1e-9;
+const gl = (x) => (istGlatt(x) ? "=" : "≈");
+
+// ---------- LE: gleichverteilte Wartezeit ----------
+const LE_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const L of [5, 8, 10, 12, 15, 20, 30]) for (let c = 0; c < L; c++) for (let d = c + 1; d <= L; d++) if (d - c < L) out.push({ L, c, d });
+  return out;
+});
+function generateLE() {
+  const v = ohneKollision(LE_KANDIDATEN(), (k) => [(k.d - k.c) / k.L, k.d - k.c, k.d / k.L], EPS);
+  const { L, c, d } = v;
+  const soll = (d - c) / L;
+  return {
+    promptHtml: `Ein Bus fährt alle <strong>${L}</strong> Minuten. Wer zu einem zufälligen Zeitpunkt an die Haltestelle kommt, wartet X Minuten; X ist auf [0; ${L}] gleichverteilt, die Dichte ist dort f(x) = ${bruch(1, L)}.<br><strong>Mit welcher Wahrscheinlichkeit wartet man zwischen ${c} und ${d} Minuten?</strong>` + ANTWORT,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: `P(${c} ≤ X ≤ ${d})`,
+    hinweis: (roh, x) => {
+      if (nahe(x, d - c, TOL)) return `Das ist nur die Breite ${d} − ${c}. Die Fläche ist Breite mal Höhe, und die Höhe ist ${bruch(1, L)}.`;
+      if (nahe(x, d / L, TOL)) return `Das ist P(X ≤ ${d}). Die Wartezeit soll aber auch mindestens ${c} Minuten sein.`;
+      return "Die Wahrscheinlichkeit ist die Fläche unter der Dichte zwischen den Grenzen.";
+    },
+    tipps: ["Die Fläche unter einer waagerechten Dichte ist ein Rechteck.", `Breite ${d} − ${c}, Höhe 1 : ${L}`],
+    musterloesungHtml: `P(${c} ≤ X ≤ ${d}) = ∫<sub>${c}</sub><sup>${d}</sup> ${bruch(1, L)} dx = ${bruch(`${d} − ${c}`, L)} ${gl(soll)} <strong>${num(soll)}</strong> — ein Rechteck mit Breite ${d - c} und Höhe ${bruch(1, L)}.`,
+  };
+}
+
+// ---------- LM: die Konstante einer Dichte ----------
+const LM_KANDIDATEN = spaeter(() => [3, 4, 5, 6, 8, 10, 12, 15, 20].map((L) => ({ L })));
+function generateLM() {
+  const v = ohneKollision(LM_KANDIDATEN(), (k) => [2 / (k.L * k.L), 1 / (k.L * k.L), 2 / k.L, 1 / k.L], EPS);
+  const { L } = v;
+  const soll = 2 / (L * L);
+  return {
+    promptHtml: `Die Funktion f mit f(x) = c · x für 0 ≤ x ≤ ${L} und f(x) = 0 sonst soll Dichtefunktion einer Zufallsgröße sein.<br><strong>Bestimme die Konstante c.</strong>` + ANTWORT,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "c",
+    hinweis: (roh, x) => {
+      if (nahe(x, 1 / (L * L), TOL)) return `Die Fläche unter c · x von 0 bis ${L} ist ein Dreieck: c · ${L}² : 2, nicht c · ${L}². Der Faktor 1/2 fehlt.`;
+      if (nahe(x, 2 / L, TOL) || nahe(x, 1 / L, TOL)) return `Die Bedingung ist ∫ f(x) dx = 1, also c · ${L}² : 2 = 1 — mit ${L} zum Quadrat.`;
+      return "Die gesamte Fläche unter einer Dichte ist 1.";
+    },
+    tipps: ["∫₀ᴸ c · x dx = c · L² : 2", "Diese Fläche muss 1 sein."],
+    musterloesungHtml: `∫<sub>0</sub><sup>${L}</sup> c · x dx = c · ${bruch(`${L}²`, 2)} = ${num((L * L) / 2)} · c = 1, also c = ${bruch(2, L * L)} ${gl(soll)} <strong>${num(soll, 5)}</strong>. Außerdem ist f(x) ≥ 0 — f ist eine Dichte.`,
+  };
+}
+
+// ---------- LS: P(X ≤ x₀) als Integral ----------
+const LS_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const L of [2, 4, 5, 10]) for (const j of [1, 2, 3, 4, 6, 7, 8, 9]) out.push({ L, x0: (j * L) / 10 });
+  return out;
+});
+function generateLS() {
+  const F = (k) => { const u = k.x0 / k.L; return 3 * u * u - 2 * u * u * u; };
+  const f = (k) => (6 * k.x0 * (k.L - k.x0)) / Math.pow(k.L, 3);
+  const v = ohneKollision(LS_KANDIDATEN(), (k) => [F(k), f(k), k.x0 / k.L, 1 - F(k)], EPS);
+  const { L, x0 } = v;
+  const soll = F(v);
+  const L3 = Math.pow(L, 3);
+  return {
+    promptHtml: `X hat die Dichte f(x) = ${bruch(`6x(${L} − x)`, L3)} für 0 ≤ x ≤ ${L}, sonst 0.<br><strong>Berechne P(X ≤ ${num(x0, 1)}).</strong>` + ANTWORT,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: `P(X ≤ ${num(x0, 1)})`,
+    hinweis: (roh, x) => {
+      if (nahe(x, f(v), TOL)) return `Das ist der Wert der Dichte f(${num(x0, 1)}) — keine Wahrscheinlichkeit. Gefragt ist die Fläche von 0 bis ${num(x0, 1)}.`;
+      if (nahe(x, x0 / L, TOL)) return "So wäre es bei einer Gleichverteilung. Diese Dichte ist eine Parabel — integriere sie.";
+      if (nahe(x, 1 - soll, TOL)) return `Das ist P(X ≥ ${num(x0, 1)}), die Fläche rechts.`;
+      return "P(X ≤ x₀) = ∫₀^x₀ f(x) dx — Stammfunktion bilden, Grenzen einsetzen.";
+    },
+    tipps: [`6x(${L} − x) = ${6 * L}x − 6x²`, `Stammfunktion: ${3 * L}x² − 2x³, dann durch ${L3} teilen.`],
+    musterloesungHtml: `P(X ≤ ${num(x0, 1)}) = ∫<sub>0</sub><sup>${num(x0, 1)}</sup> ${bruch(`${6 * L}x − 6x²`, L3)} dx = ${bruch(`${3 * L} · ${num(x0, 1)}² − 2 · ${num(x0, 1)}³`, L3)} ${gl(soll)} <strong>${num(soll)}</strong>`,
+  };
+}
+
+// ---------- LK: der Erwartungswert als Integral ----------
+const LK_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const L of [3, 6, 9, 12, 15]) out.push({ art: "linear", L, mu: (2 * L) / 3, anders: (3 * L) / 4 });
+  for (const L of [4, 8, 12, 16, 20]) out.push({ art: "quadratisch", L, mu: (3 * L) / 4, anders: (2 * L) / 3 });
+  return out;
+});
+function generateLK() {
+  const v = ohneKollision(LK_KANDIDATEN(), (k) => [k.mu, k.L / 2, k.anders, 1], 0.01);
+  const { art, L, mu } = v;
+  const dichte = art === "linear" ? bruch("2x", `${L}²`) : bruch("3x²", `${L}³`);
+  const weg = art === "linear"
+    ? `μ = ∫<sub>0</sub><sup>${L}</sup> x · ${bruch("2x", `${L}²`)} dx = ${bruch(2, `${L}²`)} · ${bruch(`${L}³`, 3)} = ${bruch(`2 · ${L}`, 3)} = <strong>${num(mu)}</strong>`
+    : `μ = ∫<sub>0</sub><sup>${L}</sup> x · ${bruch("3x²", `${L}³`)} dx = ${bruch(3, `${L}³`)} · ${bruch(`${L}⁴`, 4)} = ${bruch(`3 · ${L}`, 4)} = <strong>${num(mu)}</strong>`;
+  return {
+    promptHtml: `X hat die Dichte f(x) = ${dichte} für 0 ≤ x ≤ ${L}, sonst 0.<br><strong>Berechne den Erwartungswert μ = E(X).</strong><br><span class="progress-note">Antworte als Dezimalzahl.</span>`,
+    correct: mu,
+    tolerance: 0.006,
+    placeholder: "μ",
+    hinweis: (roh, x) => {
+      if (nahe(x, L / 2, 0.006)) return "Die Mitte des Intervalls wäre μ bei einer Gleichverteilung. Hier liegt mehr Wahrscheinlichkeit rechts — rechne μ = ∫ x · f(x) dx.";
+      if (nahe(x, 1, 0.006)) return "Das ist ∫ f(x) dx, die Gesamtfläche. Für μ steht im Integral x · f(x).";
+      if (nahe(x, v.anders, 0.006)) return "Das wäre der Erwartungswert der anderen Dichte (linear statt quadratisch oder umgekehrt). Setze genau diese Dichte ein.";
+      return "μ = ∫₀ᴸ x · f(x) dx.";
+    },
+    tipps: ["μ = ∫ x · f(x) dx über den ganzen Bereich, in dem f nicht 0 ist.", art === "linear" ? "x · 2x = 2x², Stammfunktion 2x³ : 3" : "x · 3x² = 3x³, Stammfunktion 3x⁴ : 4"],
+    musterloesungHtml: weg + ` — rechts von der Mitte ${num(L / 2)}, weil die Dichte nach rechts steigt.`,
+  };
+}
+
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Einen Wert standardisieren", abschnitt: "sec-standardisieren", generate: generateE1 },
   { schwierigkeit: "einfach", titel: "Laplace-Bedingung", abschnitt: "sec-laplace", generate: generateE2 },
   { schwierigkeit: "einfach", titel: "Ein Wert der Glockenfunktion", abschnitt: "sec-glockenkurve", generate: generateE3 },
   { schwierigkeit: "einfach", titel: "Φ und die Symmetrie", abschnitt: "sec-global", generate: generateE4 },
+  { schwierigkeit: "einfach", titel: "Gleichverteilte Wartezeit", abschnitt: "sec-stetig", generate: generateLE },
   { schwierigkeit: "mittel", titel: "Lokale Näherung", abschnitt: "sec-global", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Höchstens k — global genähert", abschnitt: "sec-global", generate: generateM2 },
   { schwierigkeit: "mittel", titel: "Normalverteilt: höchstens b", abschnitt: "sec-normalverteilung", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Die σ-Regeln", abschnitt: "sec-normalverteilung", generate: generateM4 },
+  { schwierigkeit: "mittel", titel: "Die Konstante einer Dichte", abschnitt: "sec-stetig", generate: generateLM },
   { schwierigkeit: "schwierig", titel: "Mindestens a — global genähert", abschnitt: "sec-global", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Zwischen a und b — global genähert", abschnitt: "sec-global", generate: generateS2 },
   { schwierigkeit: "schwierig", titel: "Normalverteilt: zwischen zwei Grenzen", abschnitt: "sec-normalverteilung", generate: generateS3 },
   { schwierigkeit: "schwierig", titel: "Eine Grenze gesucht", abschnitt: "sec-umkehr", generate: generateS4 },
+  { schwierigkeit: "schwierig", titel: "P(X ≤ x) als Fläche", abschnitt: "sec-stetig", generate: generateLS },
   { schwierigkeit: "komplex", titel: "Überbucht?", abschnitt: "sec-global", generate: generateK1 },
   { schwierigkeit: "komplex", titel: "Wie genau muss die Anlage sein?", abschnitt: "sec-umkehr", generate: generateK2 },
   { schwierigkeit: "komplex", titel: "Worauf einstellen?", abschnitt: "sec-umkehr", generate: generateK3 },
   { schwierigkeit: "komplex", titel: "Ein Bereich um μ", abschnitt: ["sec-global", "sec-umkehr"], generate: generateK4 },
+  { schwierigkeit: "komplex", titel: "Erwartungswert als Integral", abschnitt: "sec-stetig", generate: generateLK },
 ];

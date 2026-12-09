@@ -7,12 +7,18 @@
 //   * das Flächenmodell: Flächen aus dem SVG gemessen, der Quotient in der Bilanz stimmt, und
 //     die Bedingung markiert genau die richtigen Rechtecke;
 //   * Michaels Baum: die Äste des falschen Baums ergeben nicht 1, die des richtigen schon;
+//   * Simpson-Paradoxon (nur Leistungskurs): Streifenbreiten, grüne Höhen und Flächen, die gestrichelte
+//     Gesamtquote und die Bilanz für viele Anteile — mit den Teilquoten aus dem Text der Seite; der Text
+//     nennt das Paradoxon genau dann, wenn es vorliegt; die Studienzahlen im Beispiel stimmen;
+//   * Grund- und Leistungskurs: genau Abschnitt 6 eingeklappt und markiert, kein Vorgriff, eine LK-Aufgabe je Stufe;
+//   * die Formelsammlung: zwei Seiten quer, LK-Kasten markiert, PDF auf dem Stand der Quelle;
 //   * die Aufgaben von beiden Seiten.
 
 "use strict";
 
 const { neuerBericht } = require("../lib/pruefen");
-const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/seite");
+const { starteBrowser, neueSeite, oeffne, setzeRegler, text, oeffneOptionale } = require("../lib/seite");
+const { pruefeKurse, pruefeFormelsammlung } = require("../lib/stochastik");
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe, zahl } = require("../lib/aufgaben");
@@ -24,13 +30,21 @@ const { pruefe } = bericht;
 const SEITE = "/mathematik/mss13/01-wahrscheinlichkeitsrechnung/02-bedingte-wahrscheinlichkeit/index.html";
 const WURZEL = path.resolve(__dirname, "..", "..");
 const nahe = (a, b, tol = 5e-4) => Number.isFinite(a) && Math.abs(a - b) <= tol;
+// Teile einzeln: UPLANT_NUR=geruest,baum,reduziert,tafel,flaeche,stolper,kurse,simpson,quiz,aufgaben,dunkel
+const NUR = (process.env.UPLANT_NUR || "").split(",").map((t) => t.trim()).filter(Boolean);
+const will = (t) => NUR.length === 0 || NUR.includes(t);
 
 async function geruest(page) {
   const folge = await page.evaluate(() => [...document.querySelectorAll("main section[id]")].map((s) => s.id));
-  const soll = ["sec-baum-bedingt", "sec-reduziert", "sec-vft-bedingt", "sec-formel", "sec-stolperstelle",
+  const soll = ["sec-baum-bedingt", "sec-reduziert", "sec-vft-bedingt", "sec-formel", "sec-stolperstelle", "sec-simpson",
     "sec-vernetzung", "sec-formelsammlung", "sec-uebungen", "sec-selbsteinschaetzung"];
   pruefe(JSON.stringify(folge) === JSON.stringify(soll), `Gerüst: Abschnitte ${folge.join(", ")} statt ${soll.join(", ")}`);
-  pruefe(fs.existsSync(path.join(WURZEL, path.dirname(SEITE), "formelsammlung.pdf")), "Formelsammlung: formelsammlung.pdf fehlt");
+  pruefeFormelsammlung(pruefe, {
+    ordner: path.dirname(SEITE), praefix: "w2",
+    formeln: ["PA(H) = PA(K) · PA ∩ K(H) + PA(G) · PA ∩ G(H)", "273/350 = 78,0 %", "289/350 ≈ 82,6 %"],
+    lkKaesten: ["Teilquoten und Gesamtquote"],
+    pdfText: ["TEILQUOTEN UND GESAMTQUOTE", "273/350 = 78,0 %"],
+  });
   const notation = await page.evaluate(() => (document.querySelector(".notation-box") || {}).innerText || "");
   pruefe(/Bigalke\/Köhler/.test(notation) && /P\(B \| A\)/.test(notation), "Gerüst: der Kasten mit den Schreibweisen fehlt oder nennt P(B | A) nicht");
   const links = await page.evaluate(() =>
@@ -136,9 +150,99 @@ async function stolperstelle(page) {
   pruefe(richtig.every((s) => Math.abs(s - 1) < 1e-3), `Stolperstelle: der richtige Baum ergibt an den Knoten ${richtig.join(" / ")}`);
 }
 
+// ---------- 6. Simpson-Paradoxon (nur Leistungskurs) ----------
+async function simpson(page) {
+  // Die Teilquoten so, wie die Seite sie im Text nennt.
+  const intro = await text(page, "#sec-simpson details > p:first-of-type");
+  const m = intro.match(/Bei kleinen Steinen \(K\) heilt A (\d+) %(?: der Fälle)?, B (\d+) %; bei großen Steinen \(G\) heilt A (\d+) %, B (\d+) %/);
+  pruefe(!!m, `Simpson: die Teilquoten stehen nicht im Text — „${intro}“`);
+  if (!m) return;
+  const Q = { A: { K: +m[1], G: +m[3] }, B: { K: +m[2], G: +m[4] } };
+  pruefe(Q.A.K > Q.B.K && Q.A.G > Q.B.G, "Simpson: A ist nicht in beiden Gruppen besser, wie der Text sagt");
+  const arten = new Set();
+  const wbListe = [0, 5, 10, 25, 50, 75, 100];
+  for (let wa = 0; wa <= 100; wa += 5) for (const wb of wbListe) {
+    const a = await setzeRegler(page, "sp-wa", wa), b = await setzeRegler(page, "sp-wb", wb);
+    const w = { A: a, B: b };
+    const wo = `Simpson (A ${a} %, B ${b} %)`;
+    // Gesamtquote in Zehntausendsteln, ganzzahlig — „gleich“ soll nicht an einer Rundung hängen.
+    const g = { A: (100 - a) * Q.A.K + a * Q.A.G, B: (100 - b) * Q.B.K + b * Q.B.G };
+    const d = await page.evaluate(() => {
+      const svg = document.querySelector("#sp-mount svg");
+      const box = (e) => ({ x: +e.getAttribute("x"), y: +e.getAttribute("y"), b: +e.getAttribute("width"), h: +e.getAttribute("height") });
+      const out = {};
+      for (const v of ["A", "B"]) {
+        const q = svg.querySelector(`[data-rolle="quadrat-${v}"]`);
+        const l = svg.querySelector(`line[data-rolle="gesamt-${v}"]`);
+        out[v] = { q: box(q), teile: Object.fromEntries([...svg.querySelectorAll(`rect[data-teil^="${v}"]`)].map((r) => [r.dataset.teil, box(r)])), linie: +l.getAttribute("y1") };
+      }
+      out.bilanz = document.getElementById("sp-bilanz").innerText.replace(/\s+/g, " ");
+      out.vgl = document.querySelector('#sp-bilanz [data-rolle="vergleich"]').textContent;
+      out.text = document.getElementById("sp-text").textContent;
+      return out;
+    });
+    for (const v of ["A", "B"]) {
+      const { q, teile, linie } = d[v];
+      const s = q.b, F = s * s;
+      const breite = { K: (s * (100 - w[v])) / 100, G: (s * w[v]) / 100 };
+      let gruen = 0;
+      for (const gr of ["K", "G"]) {
+        const H = teile[`${v}${gr}-H`], N = teile[`${v}${gr}-N`];
+        if (breite[gr] < 1e-9) { pruefe(!H && !N, `${wo}: Verfahren ${v} zeichnet einen leeren Streifen ${gr}`); continue; }
+        pruefe(!!H && !!N && Math.abs(H.b - breite[gr]) < 0.02 && Math.abs(N.b - breite[gr]) < 0.02, `${wo}: Streifen ${v}${gr} ist ${H && H.b} breit statt ${breite[gr].toFixed(2)}`);
+        if (!H || !N) continue;
+        pruefe(Math.abs(H.h - (s * Q[v][gr]) / 100) < 0.02 && Math.abs(H.y + H.h - (q.y + s)) < 0.02 && Math.abs(N.y - q.y) < 0.02 && Math.abs(N.h + H.h - s) < 0.02,
+          `${wo}: das Grün im Streifen ${v}${gr} ist ${(H.h / s).toFixed(3)} hoch statt ${Q[v][gr] / 100}`);
+        gruen += H.b * H.h;
+      }
+      pruefe(Math.abs(gruen / F - g[v] / 10000) < 1e-4, `${wo}: grüne Fläche von ${v} = ${(gruen / F).toFixed(4)} statt ${g[v] / 10000}`);
+      pruefe(Math.abs(q.y + s - linie - (s * g[v]) / 10000) < 0.02, `${wo}: die gestrichelte Gesamtquote von ${v} liegt auf ${((q.y + s - linie) / s).toFixed(4)} statt ${g[v] / 10000}`);
+      // Bilanz: dieselben Faktoren und das Ergebnis.
+      const de = (x) => String(Math.round(x * 1e4) / 1e4).replace(".", ",");
+      const soll = `P${v}(H) = P${v}(K) · P${v} ∩ K(H) + P${v}(G) · P${v} ∩ G(H) = ${de((100 - w[v]) / 100)} · ${de(Q[v].K / 100)} + ${de(w[v] / 100)} · ${de(Q[v].G / 100)} = ${de(g[v] / 10000)}`;
+      pruefe(d.bilanz.includes(soll), `${wo}: die Bilanz rechnet nicht „${soll}“ — „${d.bilanz}“`);
+    }
+    const zeichen = g.A > g.B ? ">" : g.A < g.B ? "<" : "=";
+    pruefe(d.vgl.includes(` ${zeichen} `), `${wo}: der Vergleich zeigt „${d.vgl}“ statt „${zeichen}“`);
+    const art = g.A < g.B ? "paradox" : g.A === g.B ? "gleich" : a === b ? "gleich zusammengesetzt" : "normal";
+    arten.add(art);
+    pruefe(/Simpson-Paradoxon/.test(d.text) === (art === "paradox"), `${wo}: der Text nennt das Paradoxon ${art === "paradox" ? "nicht" : "zu Unrecht"} — „${d.text}“`);
+    pruefe(/gleich gut/.test(d.text) === (art === "gleich"), `${wo}: der Text nennt „gleich gut“ falsch — „${d.text}“`);
+    if (art === "gleich zusammengesetzt") {
+      // Unterschied bei gleicher Zusammensetzung: ein gewichtetes Mittel der Gruppenunterschiede.
+      pruefe(d.text.includes(`${Q.A.K - Q.B.K} und ${Q.A.G - Q.B.G} Prozentpunkte`) && (g.A - g.B) / 100 >= Math.min(Q.A.K - Q.B.K, Q.A.G - Q.B.G) - 1e-9 && (g.A - g.B) / 100 <= Math.max(Q.A.K - Q.B.K, Q.A.G - Q.B.G) + 1e-9,
+        `${wo}: die Unterschiede in den Gruppen sind falsch genannt — „${d.text}“`);
+    }
+    if (art === "paradox" || art === "gleich") pruefe(d.text.includes(`${a}\u00a0%`) && d.text.includes(`${b}\u00a0%`), `${wo}: der Text nennt nicht die eingestellten Anteile — „${d.text}“`);
+  }
+  for (const art of ["paradox", "gleich", "gleich zusammengesetzt", "normal"]) pruefe(arten.has(art), `Simpson: der Fall „${art}“ lässt sich nicht einstellen`);
+  // Der Beispielkasten: die Studienzahlen, Quoten auf eine Stelle, Summen, und die gerundeten Teilquoten oben.
+  const bsp = await text(page, "#sec-simpson .beispiel-box");
+  const zahlen = [...bsp.matchAll(/(\d+) von (\d+) (≈|=) ([\d,]+) %/g)].map((x) => [+x[1], +x[2], x[3], zahl(x[4])]);
+  pruefe(zahlen.length === 6, `Simpson: im Beispiel ${zahlen.length} Quoten statt 6 — „${bsp}“`);
+  for (const [z, nn, zch, p] of zahlen) {
+    const genau = (100 * z) / nn, gerundet = Math.round(genau * 10) / 10;
+    pruefe(Math.abs(p - gerundet) < 1e-9 && (zch === "=") === (Math.abs(genau - gerundet) < 1e-9), `Simpson: ${z} von ${nn} ${zch} ${p} % statt ${gerundet} %`);
+  }
+  if (zahlen.length === 6) {
+    const [ak, ag, ai, bk, bg, bi] = zahlen;
+    pruefe(ak[0] + ag[0] === ai[0] && ak[1] + ag[1] === ai[1] && bk[0] + bg[0] === bi[0] && bk[1] + bg[1] === bi[1], "Simpson: die Summen im Beispiel stimmen nicht");
+    pruefe(ak[3] > bk[3] && ag[3] > bg[3] && ai[3] < bi[3], "Simpson: das Beispiel zeigt kein Paradoxon");
+    pruefe(Math.round((100 * ak[0]) / ak[1]) === Q.A.K && Math.round((100 * ag[0]) / ag[1]) === Q.A.G && Math.round((100 * bk[0]) / bk[1]) === Q.B.K && Math.round((100 * bg[0]) / bg[1]) === Q.B.G,
+      "Simpson: die Teilquoten im Flächenmodell sind nicht die gerundeten Quoten der Studie");
+    const anteil = bsp.match(/(\d+) der (\d+) A-Fälle waren große Steine \(≈ (\d+) %\), bei B nur (\d+) \(≈ (\d+) %\)/);
+    pruefe(!!anteil && +anteil[1] === ag[1] && +anteil[2] === ai[1] && +anteil[3] === Math.round((100 * ag[1]) / ai[1]) && +anteil[4] === bg[1] && +anteil[5] === Math.round((100 * bg[1]) / bi[1]),
+      `Simpson: die Anteile großer Steine im Beispiel stimmen nicht — „${bsp}“`);
+  }
+  const acht = await text(page, "#sec-simpson .achtung-box");
+  pruefe(/Gesamtquoten 78 % und 82,6 %/.test(acht), `Simpson: der Achtung-Kasten nennt andere Gesamtquoten — „${acht}“`);
+  await setzeRegler(page, "sp-wa", 75);
+  await setzeRegler(page, "sp-wb", 25);
+}
+
 async function quizze(page) {
   const ids = await page.evaluate(() => [...document.querySelectorAll(".quiz")].map((q) => q.id));
-  pruefe(ids.length === 5, `Kontrollfragen: ${ids.length} statt 5`);
+  pruefe(ids.length === 6, `Kontrollfragen: ${ids.length} statt 6`);
   const stellen = [];
   for (const id of ids) {
     const anzahl = await page.locator(`#${id} .quiz-opt`).count();
@@ -161,8 +265,9 @@ async function quizze(page) {
 }
 
 const T = 0.0006;
-// Gemessen mit UPLANT_ZUEGE=25 tests/werkzeug-streuung.js (200 Würfe je Aufgabe, 10⁻⁴-Quantil für 0,8 · n).
-const SCHRANKE = {1: 13, 2: 20, 3: 19, 4: 22, 5: 16, 6: 18, 7: 22, 8: 18, 9: 16, 10: 13, 11: 17, 12: 19, 13: 8, 14: 19, 15: 16, 16: 13};
+// Gemessen mit UPLANT_ZUEGE=25 tests/werkzeug-streuung.js (200 Würfe je Aufgabe, 10⁻⁴-Quantil für 0,8 · n);
+// bei zwei Messungen (vor und nach den LK-Aufgaben) jeweils die kleinere.
+const SCHRANKE = {1: 12, 2: 20, 3: 19, 4: 22, 5: 22, 6: 16, 7: 18, 8: 22, 9: 18, 10: 21, 11: 16, 12: 13, 13: 17, 14: 19, 15: 21, 16: 8, 17: 19, 18: 15, 19: 13, 20: 22};
 
 async function aufgaben(page) {
   const r = 25;
@@ -198,49 +303,49 @@ async function aufgaben(page) {
     const [nA, nAB, N, nB] = m.slice(1).map(Number);
     return { richtig: nAB / nA, toleranz: T, falsch: [[nAB / N, "allen"], [nAB / nB, "Spalte"], [nA / N, "P(A)"]] };
   });
-  await A(5, "A5 Formel", (f) => {
+  await A(6, "A6 Formel", (f) => {
     const m = f.match(/P\(A\) = ([\d,]+) und P\(A ∩ B\) = ([\d,]+)/);
     if (!m) return null;
     const [a, ab] = m.slice(1).map(zahl);
     return { richtig: ab / a, toleranz: T, falsch: [[ab * a, "Multipliziert"], [a / ab, "vertauscht"], [ab, "selbst"]] };
   });
-  await A(6, "A6 Bedingung Spalte", (f) => {
+  await A(7, "A7 Bedingung Spalte", (f) => {
     const m = f.match(/R ∩ B: (\d+), B: (\d+), R: (\d+), alle: (\d+)/);
     if (!m) return null;
     const [rb, b, rr, N] = m.slice(1).map(Number);
     return { richtig: rb / b, toleranz: T, falsch: [[rb / rr, "Spalte"], [rb / N, "bezogen auf alle"], [(b - rb) / b, "Nichtraucher"]] };
   });
-  await A(7, "A7 zwei Pfade", (f) => {
+  await A(8, "A8 zwei Pfade", (f) => {
     const m = f.match(/P\(A\) = ([\d,]+), PA\(B\) = ([\d,]+) und PĀ\(B\) = ([\d,]+)/);
     if (!m) return null;
     const [a, x, y] = m.slice(1).map(zahl);
     return { richtig: a * x + (1 - a) * y, toleranz: T, falsch: [[x + y, "verschiedene Gruppen"], [a * x, "nur der Pfad"], [(x + y) / 2, "Mittelwert"], [a * x + a * y, "erster Ast"]] };
   });
-  await A(8, "A8 Äste aus der Tafel", (f) => {
+  await A(9, "A9 Äste aus der Tafel", (f) => {
     const m = f.match(/P\(A\) = ([\d,]+), P\(A ∩ B\) = ([\d,]+) und P\(Ā ∩ B\) = ([\d,]+)/);
     if (!m) return null;
     const [a, ab, aqb] = m.slice(1).map(zahl);
     return { felder: [ab / a, aqb / (1 - a)], toleranz: T, falschFelder: [[0, ab, "Pfad durch ersten Ast"], [0, ab / (ab + aqb), "Spaltensumme"], [1, aqb, "Teile durch"], [1, aqb / (ab + aqb), "Spaltensumme"]] };
   });
-  await A(9, "A9 P_B(Ā)", (f) => {
+  await A(11, "A11 P_B(Ā)", (f) => {
     const m = f.match(/P\(B\) = ([\d,]+) und P\(A ∩ B\) = ([\d,]+)/);
     if (!m) return null;
     const [b, ab] = m.slice(1).map(zahl);
     return { richtig: 1 - ab / b, toleranz: T, falsch: [[ab / b, "Gegenereignis"], [1 - ab, "innerhalb"], [(b - ab) / (1 - b), "Nenner"]] };
   });
-  await A(10, "A10 Sehschwäche", (f) => {
+  await A(12, "A12 Sehschwäche", (f) => {
     const m = f.match(/([\d,]+) % aller Neugeborenen sind männlich\. Etwa ([\d,]+) % der Männer und ([\d,]+) % der Frauen/);
     if (!m) return null;
     const [mm, x, y] = m.slice(1).map((s) => zahl(s) / 100);
     return { richtig: mm * x + (1 - mm) * y, toleranz: 0.00006, falsch: [[x + y, "verschiedene Gruppen"], [(x + y) / 2, "gleich viele"], [mm * x, "nur der Pfad"]] };
   });
-  await A(11, "A11 von allen oder von den", (f) => {
+  await A(13, "A13 von allen oder von den", (f) => {
     const m = f.match(/sind ([\d,]+) % der Erwachsenen Raucher\. ([\d,]+) % aller Erwachsenen/);
     if (!m) return null;
     const [r, rb] = m.slice(1).map((s) => zahl(s) / 100);
     return { richtig: rb / r, toleranz: T, falsch: [[rb, "Anteil an allen"], [rb * r, "schon ein Pfad"], [r - rb, "ohne Husten"]] };
   });
-  await A(12, "A12 P(A) zurück", (f) => {
+  await A(14, "A14 P(A) zurück", (f) => {
     const m = f.match(/PA\(B\) = ([\d,]+) und P\(A ∩ B\) = ([\d,]+)/);
     if (!m) return null;
     const [x, ab] = m.slice(1).map(zahl);
@@ -257,28 +362,28 @@ async function aufgaben(page) {
     "„der zweite Würfel zeigt mehr als 3“": (a, b) => b > 3, "„die Augensumme ist 10“": (a, b) => a + b === 10,
     "„die kleinere Augenzahl ist 1“": (a, b) => Math.min(a, b) === 1, "„die Augensumme ist 7“": (a, b) => a + b === 7,
   };
-  await A(13, "A13 zwei Würfel", (f) => {
+  await A(16, "A16 zwei Würfel", (f) => {
     const m = f.match(/Man erfährt: („[^“]+“) \(Ereignis A\)\..* dann („[^“]+“) \(Ereignis B\)/);
     if (!m || !ZW_A[m[1]] || !ZW_B[m[2]]) return null;
     let nA = 0, nAB = 0, nB = 0;
     for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) { if (ZW_A[m[1]](a, b)) nA++; if (ZW_B[m[2]](a, b)) nB++; if (ZW_A[m[1]](a, b) && ZW_B[m[2]](a, b)) nAB++; }
     return { richtig: nAB / nA, toleranz: T, falsch: [[nAB / 36, "36 Paaren"], [nB / 36, "ohne die Information"], [nAB / nB, "vertauscht"]] };
   });
-  await A(14, "A14 fehlender Ast", (f) => {
+  await A(17, "A17 fehlender Ast", (f) => {
     const m = f.match(/P\(A\) = ([\d,]+), PA\(B\) = ([\d,]+) und P\(B\) = ([\d,]+)/);
     if (!m) return null;
     const [a, x, b] = m.slice(1).map(zahl);
     const aqb = b - a * x;
     return { richtig: aqb / (1 - a), toleranz: T, falsch: [[aqb, "Pfad"], [b - x, "Pfaden"], [aqb / b, "Bedingung"]] };
   });
-  await A(15, "A15 Teilzeit", (f) => {
+  await A(18, "A18 Teilzeit", (f) => {
     const m = f.match(/Von (\d+) Beschäftigten .* sind (\d+) % Frauen\. (\d+) % aller Beschäftigten arbeiten in Teilzeit, darunter (\d+) Frauen/);
     if (!m) return null;
     const [N, pw, pv, wv] = m.slice(1).map(Number);
     const W = (N * pw) / 100, V = (N * pv) / 100, M = N - W, Mv = V - wv;
     return { richtig: Mv / M, toleranz: T, falsch: [[Mv / V, "vertauscht"], [Mv / N, "allen Beschäftigten"], [wv / W, "Frauen"]] };
   });
-  await A(16, "A16 zweite Kugel", (f) => {
+  await A(19, "A19 zweite Kugel", (f) => {
     const m = f.match(/liegen (\d+) rote und (\d+) blaue Kugeln/);
     if (!m) return null;
     const r = Number(m[1]), b = Number(m[2]), n = r + b;
@@ -290,6 +395,41 @@ async function aufgaben(page) {
   pruefe(n >= 3, `Ausfüllaufgaben: nur ${n} gefunden`);
 }
 
+// ---------- Leistungskurs: Teilquoten und Gesamtquote ----------
+async function aufgabenLk(page) {
+  const A = (nr, name, deute) => pruefeAufgabe(page, bericht, { nr, name, runden: 25, mindestensVerschieden: SCHRANKE[nr] ?? 5, deute });
+  await A(5, "A5 Zusagequote insgesamt", (f) => {
+    const m = f.match(/bewarben sich (\d+) Frauen für das Fach Biologie, (\d+) von ihnen bekamen eine Zusage\. Für das Fach Chemie bewarben sich (\d+) Frauen, (\d+) bekamen/);
+    if (!m) return null;
+    const [n1, x1, n2, x2] = m.slice(1).map(Number);
+    return { richtig: (x1 + x2) / (n1 + n2), toleranz: T, falsch: [[(x1 / n1 + x2 / n2) / 2, "Mittelwert der beiden Teilquoten"], [(x1 / n1) * (x2 / n2), "nicht multipliziert"]] };
+  });
+  await A(10, "A10 gewichtetes Mittel", (f) => {
+    const m = f.match(/PV\(G\) = ([\d,]+), die Heilungsquote bei kleinen Steinen ist PV ∩ K\(H\) = ([\d,]+), bei großen PV ∩ G\(H\) = ([\d,]+)\./);
+    if (!m) return null;
+    const [w, qk, qg] = m.slice(1).map(zahl);
+    return { richtig: (1 - w) * qk + w * qg, toleranz: T, falsch: [[(qk + qg) / 2, "einfache Mittelwert"], [w * qk + (1 - w) * qg, "Gewichte vertauscht"], [w * qg, "nur der Pfad über die großen"]] };
+  });
+  await A(15, "A15 wann gleich gut", (f) => {
+    const m = f.match(/kleine Nierensteine mit der Quote ([\d,]+), große mit ([\d,]+)\. Verfahren B erreicht insgesamt die Heilungsquote ([\d,]+)\./);
+    if (!m) return null;
+    const [qk, qg, b] = m.slice(1).map(zahl);
+    const w = (qk - b) / (qk - qg);
+    pruefe(w > 0 && w < 1, `A15: kein Anteil zwischen 0 und 1 — „${f}“`);
+    return { richtig: w, toleranz: T, falsch: [[1 - w, "Anteil der kleinen"], [qk - b, "durch den Unterschied der Teilquoten"]] };
+  });
+  await A(20, "A20 Simpson in Zahlen", (f) => {
+    const m = f.match(/A (\d+) von (\d+) (\d+) von (\d+) B (\d+) von (\d+) (\d+) von (\d+)/);
+    if (!m) return null;
+    const [xak, nak, xag, nag, xbk, nbk, xbg, nbg] = m.slice(1).map(Number);
+    const qa = (xak + xag) / (nak + nag), qb = (xbk + xbg) / (nbk + nbg);
+    // Ein echtes Paradoxon: A in jeder Gruppe besser, insgesamt schlechter.
+    pruefe(xak / nak > xbk / nbk && xag / nag > xbg / nbg && qa < qb, `A20: die Zahlen zeigen kein Simpson-Paradoxon — „${f}“`);
+    const ungew = (xbk / nbk + xbg / nbg) / 2 - (xak / nak + xag / nag) / 2;
+    return { richtig: qb - qa, toleranz: T, falsch: [[qa - qb, "Vorzeichen"], [ungew, "ungewichteten Mittelwerte"], [xbk / nbk - xak / nak, "nur der Unterschied bei den leichten"]] };
+  });
+}
+
 (async () => {
   const browser = await starteBrowser();
   for (const dunkel of [false, true]) {
@@ -297,15 +437,19 @@ async function aufgaben(page) {
     const page = await neueSeite(browser, { dunkel });
     await oeffne(page, SEITE);
     if (!dunkel) {
-      await geruest(page);
-      await baum(page);
-      await reduziert(page);
-      await tafel(page);
-      await flaechenmodell(page);
-      await stolperstelle(page);
-      await quizze(page);
-      await aufgaben(page);
-    } else {
+      if (will("geruest")) await geruest(page);
+      if (will("baum")) await baum(page);
+      if (will("reduziert")) await reduziert(page);
+      if (will("tafel")) await tafel(page);
+      if (will("flaeche")) await flaechenmodell(page);
+      if (will("stolper")) await stolperstelle(page);
+      if (will("kurse")) await pruefeKurse(page, pruefe, { lk: ["sec-simpson"], gk: ["sec-baum-bedingt", "sec-reduziert", "sec-vft-bedingt", "sec-formel", "sec-stolperstelle"] });
+      await oeffneOptionale(page);
+      if (will("simpson")) await simpson(page);
+      if (will("quiz")) await quizze(page);
+      if (will("aufgaben")) { await aufgaben(page); await aufgabenLk(page); }
+    } else if (will("dunkel")) {
+      await oeffneOptionale(page);
       await pruefeKontrast(page, bericht, "dunkel");
     }
     await pruefeNotation(page, bericht, wo);

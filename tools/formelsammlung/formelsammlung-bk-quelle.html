@@ -74,6 +74,13 @@
   .ni { color: #b3650a; font-weight: 700; }
   .fu { color: #5b6570; font-size: 7.3px; }
   .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  /* Leistungskurs-Kästen (wie auf der Seite): violett umrandet, links breiter, mit der Marke „LK“. Im
+     Grundkurs überspringt man sie; nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
+  .lk-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 2mm;
+    background: #ede9fe; color: #4c1d95; font-size: 7px; letter-spacing: 0.04em; vertical-align: 0.3px;
+  }
 </style>
 </head>
 <body>
@@ -219,6 +226,14 @@
         <li><b>n abgerundet.</b> Bei „mindestens … mit mindestens …“ wird n immer aufgerundet.</li>
         <li><b>Ohne Zurücklegen als Bernoulli-Kette</b> gerechnet — nur bei sehr großer Gesamtheit als Näherung erlaubt.</li>
       </ul>
+    </div>
+
+    <div class="box lk">
+      <h2>Ohne Zurücklegen: hypergeometrisch <span class="lk-marke">LK</span></h2>
+      <p>N Kugeln, K rote, n ohne Zurücklegen gezogen, X = Anzahl der roten:</p>
+      <p class="zentral f">P(X = k) = <span class="bruch"><span class="z"><span class="binom"><span>K</span><span>k</span></span> · <span class="binom"><span>N − K</span><span>n − k</span></span></span><span><span class="binom"><span>N</span><span>n</span></span></span></span>, &nbsp; μ = n · <span class="bruch"><span class="z">K</span><span>N</span></span></p>
+      <p>Lotto, genau 3 Richtige: <span class="f"><span class="bruch"><span class="z">20 · 12.341</span><span>13.983.816</span></span> ≈ 0,0177</span> (binomial genähert: 0,0248).</p>
+      <p><b>Faustregel:</b> Bei n ≤ 0,05 · N genügt B(n; K : N; k).</p>
     </div>
 
     <div class="box full" style="border-style:dashed;background:#f7f8fa">

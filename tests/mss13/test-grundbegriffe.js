@@ -13,11 +13,17 @@
 //      relative Häufigkeit um mehr als 0,06 von P ab — bei der Streuung dieser Zahlen ein
 //      Fehlalarm seltener als einmal in einer Million Läufe).
 //   4. Die AUFGABEN rechnen richtig — von beiden Seiten, mit jedem Fehlerwert.
+//   5. ABZÄHLEN (nur Leistungskurs): Die Plätze tragen für alle n, k, mit und ohne Zurücklegen die Anzahl der
+//      Möglichkeiten jeder Stufe, die Bilanz das Produkt; das Geburtstagsproblem zeichnet die Kurven richtig
+//      (aus dem SVG zurückgelesen), nennt Paare und Grenze 23 richtig, und die Beschriftung liegt frei.
+//   6. KURSE: genau Abschnitt 7 eingeklappt und markiert, kein Vorgriff, eine LK-Aufgabe je Stufe; die
+//      Formelsammlung trägt den LK-Kasten und ist auf dem Stand der Quelle.
 
 "use strict";
 
 const { neuerBericht } = require("../lib/pruefen");
-const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/seite");
+const { starteBrowser, neueSeite, oeffne, setzeRegler, text, oeffneOptionale } = require("../lib/seite");
+const { pruefeKurse, pruefeFormelsammlung } = require("../lib/stochastik");
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe, zahl, zahlen } = require("../lib/aufgaben");
@@ -29,6 +35,9 @@ const { pruefe } = bericht;
 const SEITE = "/mathematik/mss13/01-wahrscheinlichkeitsrechnung/01-grundbegriffe-baumdiagramme-vierfeldertafel/index.html";
 const WURZEL = path.resolve(__dirname, "..", "..");
 const nahe = (a, b, tol = 5e-4) => Number.isFinite(a) && Math.abs(a - b) <= tol;
+// Teile einzeln: UPLANT_NUR=geruest,gluecksrad,laplace,baeume,flaeche,kurse,abzaehlen,geburtstag,quiz,aufgaben,dunkel
+const NUR = (process.env.UPLANT_NUR || "").split(",").map((t) => t.trim()).filter(Boolean);
+const will = (t) => NUR.length === 0 || NUR.includes(t);
 
 // Eine Wahrscheinlichkeit aus einem Anzeigetext: „0,24“, „24 %“, „24,0 %“.
 function wkeit(t) {
@@ -40,7 +49,7 @@ function wkeit(t) {
 // ── Gerüst ────────────────────────────────────────────────────────────────
 async function geruest(page) {
   const folge = await page.evaluate(() => [...document.querySelectorAll("main section[id]")].map((s) => s.id));
-  const soll = ["sec-ergebnis", "sec-haeufigkeit", "sec-ereignis", "sec-laplace", "sec-baum1", "sec-baum2",
+  const soll = ["sec-ergebnis", "sec-haeufigkeit", "sec-ereignis", "sec-laplace", "sec-baum1", "sec-baum2", "sec-abzaehlen",
     "sec-vernetzung", "sec-formelsammlung", "sec-uebungen", "sec-selbsteinschaetzung"];
   pruefe(JSON.stringify(folge) === JSON.stringify(soll), `Gerüst: Abschnitte ${folge.join(", ")} statt ${soll.join(", ")}`);
   const pdf = path.join(WURZEL, path.dirname(SEITE), "formelsammlung.pdf");
@@ -50,6 +59,12 @@ async function geruest(page) {
     const box = roh.match(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/);
     pruefe(!!box && Number(box[1]) > Number(box[2]), "Formelsammlung: das PDF ist nicht im Querformat");
   }
+  pruefeFormelsammlung(pruefe, {
+    ordner: path.dirname(SEITE), praefix: "w1",
+    formeln: ["10 · 9 · 8 · 7 = 5040", "P(mindestens zwei gleich) ≈ 0,5073", "n · (n − 1) · … · (n − k + 1)"],
+    lkKaesten: ["Abzählen mit der Produktregel"],
+    pdfText: ["ABZÄHLEN MIT DER PRODUKTREGEL", "P(mindestens zwei gleich) ≈ 0,5073"],
+  });
   const notation = await page.evaluate(() => (document.querySelector(".notation-box") || {}).innerText || "");
   pruefe(/Bigalke\/Köhler/.test(notation) && /Ē/.test(notation), "Gerüst: der Kasten mit den Schreibweisen fehlt");
   // Kein Vorgriff auf Thema 2: Die bedingte Wahrscheinlichkeit wird hier nur als Ausblick genannt.
@@ -231,9 +246,127 @@ async function flaechenmodell(page) {
 }
 
 // ── Kontrollfragen und Selbsteinschätzung ─────────────────────────────────
+// ── 7. Abzählen und Geburtstagsproblem (nur Leistungskurs) ────────────────
+// Ganze Zahlen wie auf der Seite: Tausenderpunkt erst ab fünf Stellen.
+const ganzDe = (x) => (x >= 10000 ? String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ".") : String(x));
+const de4 = (x) => String(Math.round(x * 1e4) / 1e4).replace(".", ",");
+const zeichen4 = (x) => (Math.abs(Math.round(x * 1e4) - x * 1e4) < 1e-9 ? "=" : "≈");
+
+async function abzaehlen(page) {
+  const stell = async (n, k, modus, stufe) => {
+    await page.evaluate(([n, k, modus, stufe]) => {
+      const set = (id, v, ev) => { const e = document.getElementById(id); e.value = String(v); e.dispatchEvent(new Event(ev)); };
+      set("az-n", n, "input"); set("az-modus", modus, "change"); set("az-k", k, "input"); set("az-stufe", stufe, "input");
+    }, [n, k, modus, stufe]);
+  };
+  for (const modus of ["mit", "ohne"]) for (let n = 2; n <= 10; n++) for (let k = 1; k <= 5; k++) {
+    // Alle Stufen bei einigen Einstellungen, sonst die letzte — Stufe 0 einmal je Modus.
+    const stufen = (n === 6 && k === 3) || (n === 3 && k === 5) ? [0, 1, 2, 3, 4, 5] : [99];
+    for (const st of stufen) {
+      await stell(n, k, modus, st);
+      const d = await page.evaluate(() => ({
+        k: +document.getElementById("az-k").value, stufe: +document.getElementById("az-stufe").value, max: +document.getElementById("az-stufe").max,
+        plaetze: [...document.querySelectorAll("#az-mount rect[data-platz]")].map((r) => ({ i: +r.dataset.platz, anzahl: r.dataset.anzahl })),
+        zahlen: [...document.querySelectorAll("#az-mount text.az-zahl")].map((t) => t.textContent),
+        produkt: (document.querySelector('#az-bilanz [data-rolle="produkt"]') || {}).textContent || "",
+        einzeln: (document.querySelector('#az-bilanz [data-rolle="einzeln"]') || {}).textContent || "",
+        bilanz: document.getElementById("az-bilanz").innerText.replace(/\s+/g, " "),
+        text: document.getElementById("az-text").textContent,
+      }));
+      const kSoll = modus === "ohne" ? Math.min(k, n) : k;
+      const stufe = Math.min(st, kSoll);
+      const wo = `Abzählen (n = ${n}, k = ${k}, ${modus} Zurücklegen, Stufe ${st})`;
+      pruefe(d.k === kSoll && d.max === kSoll && d.stufe === stufe, `${wo}: Regler auf k = ${d.k}, Stufe ${d.stufe} von ${d.max} statt k = ${kSoll}, Stufe ${stufe}`);
+      pruefe(d.plaetze.length === kSoll, `${wo}: ${d.plaetze.length} Plätze statt ${kSoll}`);
+      const anzahl = (i) => (modus === "ohne" ? n - i + 1 : n);
+      const faktoren = [];
+      for (const p of d.plaetze) {
+        const soll = p.i <= stufe ? String(anzahl(p.i)) : "";
+        if (p.anzahl !== soll || d.zahlen[p.i - 1] !== (soll || "?")) { pruefe(false, `${wo}: Platz ${p.i} zeigt „${d.zahlen[p.i - 1]}“ (${p.anzahl}) statt „${soll || "?"}“`); break; }
+        if (p.i <= stufe) faktoren.push(anzahl(p.i));
+      }
+      const prod = faktoren.reduce((a, b) => a * b, 1);
+      if (stufe === 0) { pruefe(d.produkt === "" && /Noch kein Platz/.test(d.bilanz), `${wo}: die Bilanz rechnet schon — „${d.bilanz}“`); continue; }
+      pruefe(d.produkt.startsWith(faktoren.join(" · ")) && d.produkt.endsWith(`= ${ganzDe(prod)}`), `${wo}: Produkt „${d.produkt}“ statt ${faktoren.join(" · ")} = ${ganzDe(prod)}`);
+      if (stufe === kSoll) {
+        const kurz = modus === "mit" ? (kSoll > 1 ? `= ${n}${kSoll}` : null) : (kSoll === n ? `= ${n}!` : null);
+        if (kurz) pruefe(d.produkt.includes(kurz), `${wo}: die Kurzform „${kurz}“ fehlt — „${d.produkt}“`);
+        // Und keine Fakultät, wo nicht alle n Kugeln gezogen werden.
+        if (!(modus === "ohne" && kSoll === n)) pruefe(!d.produkt.includes("!"), `${wo}: „${d.produkt}“ behauptet eine Fakultät`);
+        // Potenz und Fakultät unabhängig nachgerechnet.
+        if (modus === "mit") pruefe(prod === Math.pow(n, kSoll), `${wo}: ${prod} ist nicht ${n}^${kSoll}`);
+        if (modus === "ohne" && kSoll === n) { let f = 1; for (let i = 2; i <= n; i++) f *= i; pruefe(prod === f, `${wo}: ${prod} ist nicht ${n}!`); }
+        pruefe(d.einzeln === de4(1 / prod) && d.bilanz.includes(`${zeichen4(1 / prod)} ${de4(1 / prod)}`), `${wo}: P(eine Folge) „${d.einzeln}“ statt ${de4(1 / prod)}`);
+      }
+      if (stufe >= 2) {
+        const neu = anzahl(stufe), bisher = prod / neu;
+        pruefe(d.text.includes(`An jedem der ${ganzDe(bisher)} bisherigen Pfade hängen ${neu} neue Äste, also ${ganzDe(prod)} Pfade`), `${wo}: die Erklärung passt nicht — „${d.text}“`);
+      }
+    }
+  }
+  await stell(6, 3, "mit", 1);
+}
+
+function alleVerschieden(k) { let p = 1; for (let i = 0; i < k; i++) p *= (365 - i) / 365; return p; }
+
+async function geburtstag(page) {
+  // Die Grenze 23, die Text, Beispiel und Formelsammlung nennen.
+  pruefe(1 - alleVerschieden(22) <= 0.5 && 1 - alleVerschieden(23) > 0.5, "Geburtstag: die Grenze ist nicht 23");
+  for (let k = 2; k <= 60; k++) {
+    const kk = await setzeRegler(page, "gb-k", k);
+    const wo = `Geburtstag (k = ${kk})`;
+    const d = await page.evaluate(() => {
+      const svg = document.querySelector("#gb-mount svg");
+      const gy = [...svg.querySelectorAll("[data-wert]")].map((l) => [+l.dataset.wert, +l.getAttribute("y1")]);
+      const gx = [...svg.querySelectorAll("[data-wert-x]")].map((l) => [+l.dataset.wertX, +l.getAttribute("x1")]);
+      const pts = (r) => svg.querySelector(`polyline[data-rolle="${r}"]`).getAttribute("points").trim().split(/\s+/).map((p) => p.split(",").map(Number));
+      const kreis = (r) => { const c = svg.querySelector(`[data-rolle="${r}"]`); return [+c.getAttribute("cx"), +c.getAttribute("cy")]; };
+      const boxen = [...svg.querySelectorAll("text.gb-text-gleich, text.gb-text-verschieden")].map((t) => { const b = t.getBBox(); return { x: b.x, y: b.y, w: b.width, h: b.height }; });
+      return {
+        gy, gx, gleich: pts("gleich"), verschieden: pts("verschieden"), pg: kreis("punkt-gleich"), pv: kreis("punkt-verschieden"),
+        linie: +svg.querySelector('[data-rolle="k"]').getAttribute("x1"), boxen,
+        bilanz: document.getElementById("gb-bilanz").innerText.replace(/\s+/g, " "),
+        wpv: document.querySelector('#gb-bilanz [data-rolle="pv"]').textContent, wpg: document.querySelector('#gb-bilanz [data-rolle="pg"]').textContent,
+        text: document.getElementById("gb-text").textContent,
+      };
+    });
+    // Maßstab aus zwei Gitterlinien und zwei Achsmarken zurückrechnen.
+    const [[w0, y0], [w1, y1]] = [d.gy[0], d.gy[d.gy.length - 1]];
+    const [[x0w, x0], [x1w, x1]] = [d.gx[0], d.gx[d.gx.length - 1]];
+    const wertY = (y) => w0 + ((y - y0) / (y1 - y0)) * (w1 - w0), wertX = (x) => x0w + ((x - x0) / (x1 - x0)) * (x1w - x0w);
+    if (k === 2) {
+      pruefe(d.gleich.length === 60 && d.verschieden.length === 60, `${wo}: Kurven mit ${d.gleich.length}/${d.verschieden.length} Punkten statt 60`);
+      let fehler = 0;
+      d.gleich.forEach(([x, y], i) => { const kk2 = wertX(x); if (Math.abs(kk2 - (i + 1)) > 0.01 || Math.abs(wertY(y) - (1 - alleVerschieden(i + 1))) > 0.002) fehler++; });
+      d.verschieden.forEach(([x, y], i) => { if (Math.abs(wertY(y) - alleVerschieden(i + 1)) > 0.002) fehler++; });
+      pruefe(fehler === 0, `${wo}: ${fehler} Kurvenpunkte liegen falsch`);
+      // Die Beschriftungen liegen frei: Keine Kurve läuft durch ihr Rechteck.
+      for (const b of d.boxen) for (const kurve of [d.gleich, d.verschieden]) {
+        const quer = kurve.filter(([x, y]) => x >= b.x && x <= b.x + b.w && y >= b.y - 2 && y <= b.y + b.h + 2);
+        pruefe(quer.length === 0, `${wo}: eine Kurve läuft durch die Beschriftung bei x = ${b.x.toFixed(0)}`);
+      }
+    }
+    const pv = alleVerschieden(kk), pg = 1 - pv;
+    pruefe(Math.abs(wertX(d.linie) - kk) < 0.01 && Math.abs(wertX(d.pg[0]) - kk) < 0.01 && Math.abs(wertY(d.pg[1]) - pg) < 0.002 && Math.abs(wertY(d.pv[1]) - pv) < 0.002,
+      `${wo}: Markierung bei k = ${wertX(d.linie).toFixed(2)}, Punkte ${wertY(d.pg[1]).toFixed(4)} / ${wertY(d.pv[1]).toFixed(4)}`);
+    pruefe(d.wpv === de4(pv) && d.wpg === de4(pg) && d.bilanz.includes(`${zeichen4(pv)} ${de4(pv)}`) && d.bilanz.includes(`1 − ${de4(pv)} ${zeichen4(pg)} ${de4(pg)}`),
+      `${wo}: Bilanz ${d.wpv} / ${d.wpg} statt ${de4(pv)} / ${de4(pg)} — „${d.bilanz}“`);
+    // Die Faktoren: (365 − i) / 365, bei k ≤ 4 alle, sonst die ersten drei und der letzte.
+    pruefe(d.bilanz.includes(`${365 - kk + 1} 365`) || kk <= 1, `${wo}: der letzte Faktor ${365 - kk + 1}/365 fehlt — „${d.bilanz}“`);
+    pruefe(d.text.includes(`Bei ${kk} Personen gibt es ${(kk * (kk - 1)) / 2} Paare`), `${wo}: falsche Zahl der Paare — „${d.text}“`);
+    pruefe(/wahrscheinlicher als keiner/.test(d.text) === pg > 0.5, `${wo}: der Text urteilt falsch über 50 % — „${d.text}“`);
+  }
+  const bsp = await text(page, "#sec-abzaehlen .beispiel-box");
+  pruefe(bsp.includes(`≈ ${de4(alleVerschieden(23))}`) && bsp.includes(`1 − ${de4(alleVerschieden(23))} = ${de4(1 - alleVerschieden(23))}`) && bsp.includes(`${(23 * 22) / 2} Paare`),
+    `Geburtstag: das Beispiel rechnet anders als ${de4(alleVerschieden(23))} / ${de4(1 - alleVerschieden(23))} — „${bsp}“`);
+  const acht = await text(page, "#sec-abzaehlen .achtung-box");
+  pruefe(acht.includes(`= ${ganzDe(10 ** 4)} Möglichkeiten`) && acht.includes(`10 · 9 · 8 · 7 = ${10 * 9 * 8 * 7}`), `Abzählen: der Achtung-Kasten rechnet falsch — „${acht}“`);
+  await setzeRegler(page, "gb-k", 10);
+}
+
 async function quizze(page) {
   const ids = await page.evaluate(() => [...document.querySelectorAll(".quiz")].map((q) => q.id));
-  pruefe(ids.length === 8, `Kontrollfragen: ${ids.length} statt 8`);
+  pruefe(ids.length === 9, `Kontrollfragen: ${ids.length} statt 9`);
   const stellen = [];
   for (const id of ids) {
     const anzahl = await page.locator(`#${id} .quiz-opt`).count();
@@ -266,7 +399,8 @@ async function quizze(page) {
 const T = 0.0006;
 // Gemessen mit werkzeug-streuung.js (siehe SCHRANKE unten).
 // Gemessen mit UPLANT_ZUEGE=25 tests/werkzeug-streuung.js (200 Würfe je Aufgabe, 10⁻⁴-Quantil für 0,8 · n).
-const SCHRANKE = {1: 22, 2: 19, 3: 9, 4: 10, 5: 10, 6: 16, 7: 12, 8: 22, 9: 8, 10: 20, 11: 14, 12: 20, 13: 11, 14: 11, 15: 21, 16: 9};
+// Zweimal gemessen (vor und nach den LK-Aufgaben), jeweils die kleinere Schranke.
+const SCHRANKE = {1: 22, 2: 19, 3: 9, 4: 10, 5: 10, 6: 10, 7: 16, 8: 12, 9: 22, 10: 9, 11: 8, 12: 19, 13: 14, 14: 20, 15: 7, 16: 11, 17: 11, 18: 21, 19: 9, 20: 7};
 
 function urne(f) {
   const m = f.match(/(\d+) (rote|weiße|grüne) und (\d+) (blaue|schwarze|gelbe) Kugeln/);
@@ -315,58 +449,58 @@ async function aufgaben(page) {
     const a = felder[m[1]], b = felder[m[2]];
     return { richtig: a + b, toleranz: T, falsch: [[a * b, "addiert"], [1 - a - b, "keine"]] };
   });
-  await A(5, "A5 Pfadmultiplikation", (f) => {
+  await A(6, "A6 Pfadmultiplikation", (f) => {
     const m = f.match(/Wahrscheinlichkeit ([\d,]+) „Rot“.*und der Würfel (eine Sechs|keine Sechs|eine gerade Zahl|eine Zahl kleiner als 3|eine Zahl größer als 2)\?/);
     if (!m) return null;
     const pr = zahl(m[1]);
     const pw = { "eine Sechs": 1 / 6, "keine Sechs": 5 / 6, "eine gerade Zahl": 1 / 2, "eine Zahl kleiner als 3": 2 / 6, "eine Zahl größer als 2": 4 / 6 }[m[2]];
     return { richtig: pr * pw, toleranz: T, falsch: [[pr + pw, "multipliziert"], [pr * (1 - pw), "Gegenwahrscheinlichkeit"], [(1 - pr) * pw, "ersten Ast"]] };
   });
-  await A(6, "A6 ohne Zurücklegen", (f) => {
+  await A(7, "A7 ohne Zurücklegen", (f) => {
     const u = urne(f);
     if (!u) return null;
     const n = u.a + u.b;
     return { richtig: (u.a / n) * ((u.a - 1) / (n - 1)), toleranz: T, falsch: [[(u.a / n) ** 2, "mit"], [(u.a / n) * ((u.a - 1) / n), "Nenner"], [(2 * u.a) / n, "Multiplizieren"]] };
   });
-  await A(7, "A7 Pfadaddition", (f) => {
+  await A(8, "A8 Pfadaddition", (f) => {
     const u = urne(f);
     if (!u) return null;
     const p = u.a / (u.a + u.b), q = 1 - p;
     return { richtig: 2 * p * q, toleranz: T, falsch: [[p * q, "ein"], [p * p + q * q, "gleiche"]] };
   });
-  await A(8, "A8 Vierfeldertafel ergänzen", (f) => {
+  await A(9, "A9 Vierfeldertafel ergänzen", (f) => {
     const m = f.match(/Von (\d+) .*? sind (\d+) .*?\. (\d+) der .*?; darunter sind (\d+) /);
     if (!m) return null;
     const [N, Aa, B, AB] = m.slice(1).map(Number);
     const x = B - AB, y = N - Aa - x;
     return { felder: [x, y], toleranz: 0.5, falschFelder: [[0, B, "Spaltensumme"], [1, N - Aa, "Zeilensumme"], [1, N - B, "Spaltensumme"]] };
   });
-  await A(9, "A9 mindestens einmal", (f) => {
+  await A(11, "A11 mindestens einmal", (f) => {
     const m = f.match(/Wahrscheinlichkeit ([\d,]+)\. Er wirft (\d)-mal/);
     if (!m) return null;
     const p = zahl(m[1]), n = Number(m[2]);
     return { richtig: 1 - (1 - p) ** n, toleranz: T, falsch: [[n * p, "keine Wahrscheinlichkeit"], [(1 - p) ** n, "keinen"], [1 - p ** n, "nie treffen"], [p ** n, "jedes Mal"]] };
   });
-  await A(10, "A10 weder A noch B", (f) => {
+  await A(12, "A12 weder A noch B", (f) => {
     const m = f.match(/P\(A\) = ([\d,]+), P\(B\) = ([\d,]+) und P\(A ∩ B\) = ([\d,]+)/);
     if (!m) return null;
     const [a, b, ab] = m.slice(1).map(zahl);
     return { richtig: 1 - a - b + ab, toleranz: T, falsch: [[1 - a - b, "doppelt"], [(1 - a) * (1 - b), "unabhängig"], [1 - ab, "beide"], [1 - a - ab, "Zeilensumme"]] };
   });
-  await A(11, "A11 verschiedene Farben", (f) => {
+  await A(13, "A13 verschiedene Farben", (f) => {
     const u = urne(f);
     if (!u) return null;
     const n = u.a + u.b;
     const pfad = (u.a / n) * (u.b / (n - 1));
     return { richtig: 2 * pfad, toleranz: T, falsch: [[pfad, "nur der Pfad"], [2 * (u.a / n) * (u.b / n), "mit"], [1 - (u.a / n) * ((u.a - 1) / (n - 1)), "blaue"]] };
   });
-  await A(12, "A12 vom Baum in die Tafel", (f) => {
+  await A(14, "A14 vom Baum in die Tafel", (f) => {
     const m = f.match(/([\d,]+) % der Kundschaft .* Von den Stammkunden nutzen ([\d,]+) % .* von den übrigen Kunden ([\d,]+) %/);
     if (!m) return null;
     const [a, x, y] = m.slice(1).map((s) => zahl(s) / 100);
     return { felder: [a * x, a * x + (1 - a) * y], toleranz: T, falschFelder: [[0, x, "Stammkunden"], [1, x + y, "addieren"], [1, (x + y) / 2, "Mittelwert"]] };
   });
-  await A(13, "A13 wie viele rote Kugeln", (f) => {
+  await A(16, "A16 wie viele rote Kugeln", (f) => {
     const m = f.match(/liegen (\d+) Kugeln.*beträgt ([\d,]+)\./);
     if (!m) return null;
     const n = Number(m[1]), P = zahl(m[2]);
@@ -374,7 +508,7 @@ async function aufgaben(page) {
     pruefe(Math.abs((r / n) ** 2 - P) < 1e-9, `A13: ${P} ist keine Quadratzahl eines Anteils von ${n} — „${f}“`);
     return { richtig: r, toleranz: 0.01, falsch: [[n - r, "anderen"], [P * n, "Wurzel"], [r / n, "Anzahl"]] };
   });
-  await A(14, "A14 wie oft mindestens", (f) => {
+  await A(17, "A17 wie oft mindestens", (f) => {
     const m = f.match(/mindestens ([\d,]+) %/);
     const pm = f.match(/(?:Gewinnwahrscheinlichkeit|P\(Rot\) =|Trefferwahrscheinlichkeit|P\(Kopf\) =|Ausschussquote) ([\d,]+)/);
     const p = /Würfel/.test(f) ? 1 / 6 : pm ? zahl(pm[1]) : NaN;
@@ -385,7 +519,7 @@ async function aufgaben(page) {
     while (1 - (1 - p) ** n < s - 1e-12) n++;
     return { richtig: n, toleranz: 0.01, falsch: [[n - 1, "Aufrunden"]] };
   });
-  await A(15, "A15 Vierfeldertafel aus Text", (f) => {
+  await A(18, "A18 Vierfeldertafel aus Text", (f) => {
     const m = f.match(/mit (\d+) Schülerinnen und Schülern sind (\d+) % Mädchen\. (\d+) % aller Kinder tragen eine Brille\. (\d+) Jungen/);
     if (!m) return null;
     const [N, pm, pb, jb] = m.slice(1).map(Number);
@@ -393,7 +527,7 @@ async function aufgaben(page) {
     const mb = B - jb;
     return { richtig: M - mb, toleranz: 0.01, falsch: [[mb, "mit"], [M - jb, "anderen Zeile"], [M - B, "aufteilen"]] };
   });
-  await A(16, "A16 Augensumme", (f) => {
+  await A(19, "A19 Augensumme", (f) => {
     const rad = [...f.matchAll(/(\d) \(mit Wahrscheinlichkeit ([\d,]+)\)/g)].map((m) => [Number(m[1]), zahl(m[2])]);
     const m = f.match(/Summe (\d+)\?/);
     if (rad.length !== 3 || !m) return null;
@@ -402,6 +536,42 @@ async function aufgaben(page) {
     const pfade = [];
     for (const [a, pa] of rad) for (const [b, pb] of rad) if (a + b === s) { p += pa * pb; pfade.push(pa * pb); }
     return { richtig: p, toleranz: T, falsch: pfade.length > 1 ? [[pfade[0], "nur der Pfad"]] : [] };
+  });
+  // ── Leistungskurs: Abzählen ──
+  const ohneZ = (n, k) => { let p = 1; for (let i = 0; i < k; i++) p *= n - i; return p; };
+  await A(5, "A5 Zahlenschloss", (f) => {
+    const m = f.match(/Ein Zahlenschloss hat (\d+) Ringe\. Jeder Ring trägt (\d+) verschiedene Symbole/);
+    if (!m) return null;
+    const [k, n] = m.slice(1).map(Number);
+    return { richtig: Math.pow(n, k), toleranz: 0.5, falsch: [[n * k, "multipliziert, nicht"], [Math.pow(k, n), "Basis und Exponent vertauscht"], [ohneZ(n, k), "ohne Wiederholung"]] };
+  });
+  await A(10, "A10 Siegerehrung", (f) => {
+    const m = f.match(/Wettlauf mit (\d+) Teilnehmenden werden die ersten (\d+) Plätze/);
+    if (!m) return null;
+    const [n, k] = m.slice(1).map(Number);
+    return { richtig: ohneZ(n, k), toleranz: 0.5, falsch: [[Math.pow(n, k), "mit Zurücklegen"], [ohneZ(k, k), "Reihenfolgen von"], [ohneZ(n, k) / ohneZ(k, k), "auf die Reihenfolge an"]] };
+  });
+  await A(15, "A15 alle verschieden", (f) => {
+    const m = f.match(/Es werden (\d+) faire Würfel mit je (\d+) Seiten/);
+    if (!m) return null;
+    const [k, n] = m.slice(1).map(Number);
+    // Durch Abzählen aller Folgen (bei kleinem n^k) statt über die Formel der Seite.
+    let gut = 0, alle = 0;
+    const lauf = (tiefe, benutzt, verschieden) => {
+      if (tiefe === k) { alle++; if (verschieden) gut++; return; }
+      for (let z = 1; z <= n; z++) lauf(tiefe + 1, benutzt | (1 << z), verschieden && !(benutzt & (1 << z)));
+    };
+    lauf(0, 0, true);
+    const p = gut / alle;
+    return { richtig: p, toleranz: T, falsch: [[1 - p, "Gegenereignis"], [Math.pow((n - 1) / n, k - 1), "nur jeder Würfel anders als der erste"], [ohneZ(k, k) / Math.pow(n, k), "nur die Reihenfolgen"]] };
+  });
+  await A(20, "A20 Sammelkarten", (f) => {
+    const m = f.match(/Sammelkarten mit (\d+) verschiedenen Motiven .* mehr als (\d+) % mindestens zwei/);
+    if (!m) return null;
+    const [N, proz] = m.slice(1).map(Number);
+    let k = 1, q = 1;
+    for (;;) { q *= (N - k + 1) / N; if (1 - q > proz / 100) break; k++; }
+    return { richtig: k, toleranz: 0.5, falsch: [[k - 1, "Eine Karte zu wenig"], [Math.ceil((N * proz) / 100), "nicht proportional"]] };
   });
   // Die Ausfüllaufgaben am Baum und an der Tafel sind da.
   const n = await page.locator("#ausfuell-mount > *").count();
@@ -415,14 +585,19 @@ async function aufgaben(page) {
     const page = await neueSeite(browser, { dunkel });
     await oeffne(page, SEITE);
     if (!dunkel) {
-      await geruest(page);
-      await gluecksrad(page);
-      await laplace(page);
-      await baeume(page);
-      await flaechenmodell(page);
-      await quizze(page);
-      await aufgaben(page);
-    } else {
+      if (will("geruest")) await geruest(page);
+      if (will("gluecksrad")) await gluecksrad(page);
+      if (will("laplace")) await laplace(page);
+      if (will("baeume")) await baeume(page);
+      if (will("flaeche")) await flaechenmodell(page);
+      if (will("kurse")) await pruefeKurse(page, pruefe, { lk: ["sec-abzaehlen"], gk: ["sec-ergebnis", "sec-haeufigkeit", "sec-ereignis", "sec-laplace", "sec-baum1", "sec-baum2"] });
+      await oeffneOptionale(page);
+      if (will("abzaehlen")) await abzaehlen(page);
+      if (will("geburtstag")) await geburtstag(page);
+      if (will("quiz")) await quizze(page);
+      if (will("aufgaben")) await aufgaben(page);
+    } else if (will("dunkel")) {
+      await oeffneOptionale(page);
       await pruefeKontrast(page, bericht, "dunkel");
     }
     await pruefeNotation(page, bericht, wo);

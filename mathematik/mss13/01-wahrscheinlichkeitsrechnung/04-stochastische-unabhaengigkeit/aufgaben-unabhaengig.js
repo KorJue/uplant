@@ -1,4 +1,5 @@
-// Die sechzehn Übungsaufgaben zu „Stochastische Unabhängigkeit“ — vier je Stufe.
+// Die zwanzig Übungsaufgaben zu „Stochastische Unabhängigkeit“ — fünf je Stufe, davon je eine für den
+// Leistungskurs (Abschnitt 5, drei Ereignisse; mathematik/aufgaben.js markiert sie selbst).
 //
 //   einfach   — die Multiplikationsregel anwenden, einen Test entscheiden, P_A(B) = P(B) nutzen,
 //               eine Zelle unter Unabhängigkeit.
@@ -8,6 +9,9 @@
 //               unabhängige Ereignisse.
 //   komplex   — Reihen- und Parallelschaltung, eine unabhängige Tafel vollständig aufbauen, die
 //               Differenz P(A ∩ B) − P(A) · P(B) als Maß für die Abhängigkeit.
+//   LK        — Gegenereignis bei gemeinsamer Unabhängigkeit (einfach), P(A ∩ B ∩ C) an zwei Würfeln
+//               abzählen (mittel), paarweise unabhängig und P(A ∩ B ∩ C̄) (schwierig), „zwei von drei“
+//               (komplex).
 //
 // Entscheidungsaufgaben („unabhängig: ja oder nein?“) haben eine rechnerische Begründung in der
 // Musterlösung; die Eingabe ist das Wort „ja“ oder „nein“.
@@ -534,21 +538,175 @@ function generateK4() {
   };
 }
 
+// ================= Leistungskurs: drei Ereignisse =================
+
+const T5 = 0.00006;
+
+// ---------- LE: Gegenereignis bei gemeinsamer Unabhängigkeit ----------
+const LE_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (let a = 2; a <= 9; a++) for (let b = 2; b <= 9; b++) for (let c = 2; c <= 9; c++) out.push({ a: a / 10, b: b / 10, c: c / 10 });
+  return out;
+});
+function generateLE() {
+  const k = ohneKollision(LE_KANDIDATEN(), (v) => [v.a * (1 - v.b) * v.c, v.a * v.b * v.c, v.a * (1 - v.b) * (1 - v.c), (1 - v.a) * v.b * (1 - v.c)], EPS);
+  const { a, b, c } = k;
+  const soll = a * (1 - b) * c;
+  return {
+    promptHtml: `A, B und C sind <strong>gemeinsam</strong> stochastisch unabhängig mit <strong>P(A) = ${num(a, 1)}</strong>, <strong>P(B) = ${num(b, 1)}</strong> und <strong>P(C) = ${num(c, 1)}</strong>.<br><strong>Berechne P(A ∩ B̄ ∩ C)</strong> — A und C treten ein, B nicht.` + WAHRSCH,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "P(A ∩ B̄ ∩ C)",
+    hinweis: (roh, v) => {
+      if (nahe(v, a * b * c, TOL)) return "Das ist P(A ∩ B ∩ C). Gefragt ist B̄ — B tritt nicht ein, also P(B̄) = 1 − P(B).";
+      if (nahe(v, a * (1 - b) * (1 - c), TOL)) return "C soll eintreten: Der dritte Faktor ist P(C), nicht 1 − P(C).";
+      if (nahe(v, (1 - a) * b * (1 - c), TOL)) return "Eintreten und Nichteintreten vertauscht: A und C treten ein, nur B nicht.";
+      return "Bei gemeinsamer Unabhängigkeit darf man auch Gegenereignisse einsetzen: P(A ∩ B̄ ∩ C) = P(A) · P(B̄) · P(C).";
+    },
+    tipps: ["P(B̄) = 1 − P(B)", "Gemeinsam unabhängig: Auch A, B̄, C sind unabhängig, man multipliziert."],
+    musterloesungHtml: `Mit A, B, C sind auch A, B̄, C gemeinsam unabhängig (Abschnitt 5: P(A ∩ B̄ ∩ C) = P(A ∩ C) − P(A ∩ B ∩ C)).<br>` +
+      `P(A ∩ B̄ ∩ C) = P(A) · (1 − P(B)) · P(C) = ${num(a, 1)} · ${num(1 - b, 1)} · ${num(c, 1)} = <strong>${num(soll)}</strong>`,
+  };
+}
+
+// ---------- LM: P(A ∩ B ∩ C) an zwei Würfeln abzählen ----------
+// Die Ereignisse sind so gewählt, dass A nur vom 1. Würfel, B nur vom 2. Würfel abhängt — A und B sind also
+// immer unabhängig; ob C dazu passt, entscheidet erst das Abzählen.
+const LM_A = [["der 1. Würfel zeigt eine gerade Zahl", (i) => i % 2 === 0], ["der 1. Würfel zeigt höchstens 3", (i) => i <= 3],
+  ["der 1. Würfel zeigt höchstens 2", (i) => i <= 2], ["der 1. Würfel zeigt höchstens 4", (i) => i <= 4]];
+const LM_B = [["der 2. Würfel zeigt eine gerade Zahl", (i, j) => j % 2 === 0], ["der 2. Würfel zeigt höchstens 3", (i, j) => j <= 3],
+  ["der 2. Würfel zeigt eine 6", (i, j) => j === 6], ["der 2. Würfel zeigt mindestens 5", (i, j) => j >= 5]];
+const LM_C = [["die Augensumme ist gerade", (i, j) => (i + j) % 2 === 0], ["die Augensumme ist 7", (i, j) => i + j === 7],
+  ["die Augensumme ist 9", (i, j) => i + j === 9], ["es fällt ein Pasch", (i, j) => i === j],
+  ["die Augensumme ist höchstens 5", (i, j) => i + j <= 5], ["die Augensumme ist mindestens 10", (i, j) => i + j >= 10]];
+function zaehle(...ereignisse) {
+  let z = 0;
+  for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) if (ereignisse.every((e) => e[1](i, j))) z++;
+  return z;
+}
+const LM_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const A of LM_A) for (const B of LM_B) for (const C of LM_C) {
+    const nA = zaehle(A), nB = zaehle(B), nC = zaehle(C), nAB = zaehle(A, B), nABC = zaehle(A, B, C);
+    out.push({ A, B, C, nA, nB, nC, nAB, nABC });
+  }
+  return out;
+});
+function generateLM() {
+  const k = ohneKollision(LM_KANDIDATEN(), (v) => [v.nABC / 36, (v.nA * v.nB * v.nC) / 46656, v.nAB / 36], EPS);
+  const { A, B, C, nA, nB, nC, nAB, nABC } = k;
+  const soll = nABC / 36;
+  const prod = (nA * nB * nC) / 46656;
+  return {
+    promptHtml: `Zwei Würfel werden geworfen. A: ${A[0]}, B: ${B[0]}, C: ${C[0]}.<br><strong>Berechne P(A ∩ B ∩ C)</strong> durch Abzählen der 36 Ergebnisse.` + WAHRSCH,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "P(A ∩ B ∩ C)",
+    hinweis: (roh, v) => {
+      if (nahe(v, prod, TOL)) return "Das ist P(A) · P(B) · P(C) — das gilt nur bei gemeinsamer Unabhängigkeit, und die steht nicht fest. Zähle die Ergebnisse, die zu allen drei Ereignissen gehören.";
+      if (nahe(v, nAB / 36, TOL)) return "Das ist P(A ∩ B). Von diesen Ergebnissen zählen nur die, die auch zu C gehören.";
+      return "Schreibe die Paare (1. Würfel, 2. Würfel) auf, die alle drei Bedingungen erfüllen, und teile ihre Anzahl durch 36.";
+    },
+    tipps: ["Erst A ∩ B: Welche Paare erfüllen beide Bedingungen?", "Dann davon nur die, die auch C erfüllen. Anzahl durch 36."],
+    musterloesungHtml: `|A| = ${nA}, |B| = ${nB}, |C| = ${nC}; A ∩ B hat ${nAB} Ergebnisse, davon ${nABC === 1 ? "gehört eines" : `gehören ${nABC}`} auch zu C.<br>` +
+      `P(A ∩ B ∩ C) = ${bruch(nABC, 36)} = <strong>${num(soll)}</strong>.<br>` +
+      `Zum Vergleich: P(A) · P(B) · P(C) ${Math.abs(prod - Math.round(prod * 1e4) / 1e4) < 1e-12 ? "=" : "≈"} ${num(prod)} — ${nABC * 1296 === nA * nB * nC ? "hier gleich" : "verschieden, die vierte Gleichung der gemeinsamen Unabhängigkeit gilt also nicht"}.`,
+  };
+}
+
+// ---------- LS: paarweise unabhängig — P(A ∩ B ∩ C̄) ----------
+// Alle acht Felder der „Achtfeldertafel“ müssen nicht negativ sein, sonst gäbe es die Ereignisse gar nicht:
+// Bei paarweiser Unabhängigkeit liegen die Schnitte von je zwei fest, und mit t = P(A ∩ B ∩ C) ergibt sich
+// jedes Feld; die Kandidaten werden vorher danach gesiebt. t ≠ P(A) · P(B) · P(C) — sonst wäre der Fehler
+// „gemeinsam unabhängig angenommen“ zufällig richtig.
+const LS_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const a of [0.4, 0.5, 0.6]) for (const b of [0.4, 0.5, 0.6]) for (const c of [0.3, 0.4, 0.5, 0.6]) {
+    for (let ti = 1; ti <= 30; ti++) {
+      const t = ti / 100;
+      const felder = [t, a * b - t, a * c - t, b * c - t, a - a * b - a * c + t, b - a * b - b * c + t, c - a * c - b * c + t, 1 - a - b - c + a * b + a * c + b * c - t];
+      if (felder.some((f) => f < 0.005)) continue;
+      if (Math.abs(t - a * b * c) < 0.02) continue;
+      out.push({ a, b, c, t });
+    }
+  }
+  return out;
+});
+function generateLS() {
+  const k = ohneKollision(LS_KANDIDATEN(), (v) => [v.a * v.b - v.t, v.a * v.b * (1 - v.c), v.a * v.b, v.t], EPS);
+  const { a, b, c, t } = k;
+  const soll = a * b - t;
+  return {
+    promptHtml: `A, B und C sind <strong>paarweise</strong> stochastisch unabhängig mit <strong>P(A) = ${num(a, 1)}</strong>, <strong>P(B) = ${num(b, 1)}</strong>, <strong>P(C) = ${num(c, 1)}</strong>. Außerdem ist <strong>P(A ∩ B ∩ C) = ${num(t, 2)}</strong>.<br><strong>Berechne P(A ∩ B ∩ C̄)</strong> — A und B treten ein, C nicht.` + WAHRSCH,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "P(A ∩ B ∩ C̄)",
+    hinweis: (roh, v) => {
+      if (nahe(v, a * b * (1 - c), TOL)) return "P(A) · P(B) · P(C̄) setzt gemeinsame Unabhängigkeit voraus — hier sind A, B, C nur paarweise unabhängig (P(A ∩ B ∩ C) ist nicht P(A) · P(B) · P(C)). Zerlege A ∩ B.";
+      if (nahe(v, a * b, TOL)) return "Das ist ganz P(A ∩ B). Davon gehört der Teil A ∩ B ∩ C nicht dazu.";
+      if (nahe(v, t, TOL)) return "Das ist P(A ∩ B ∩ C) — gefragt ist der Teil von A ∩ B, in dem C nicht eintritt.";
+      return "A ∩ B zerfällt in A ∩ B ∩ C und A ∩ B ∩ C̄.";
+    },
+    tipps: ["A und B sind unabhängig: P(A ∩ B) = P(A) · P(B).", "P(A ∩ B ∩ C̄) = P(A ∩ B) − P(A ∩ B ∩ C)"],
+    musterloesungHtml: `A ∩ B zerfällt in A ∩ B ∩ C und A ∩ B ∩ C̄. A und B sind unabhängig, also P(A ∩ B) = ${num(a, 1)} · ${num(b, 1)} = ${num(a * b, 2)}.<br>` +
+      `P(A ∩ B ∩ C̄) = ${num(a * b, 2)} − ${num(t, 2)} = <strong>${num(soll)}</strong>.<br>` +
+      `Nicht P(A) · P(B) · P(C̄) = ${num(a * b * (1 - c))}: Dafür müssten A, B, C gemeinsam unabhängig sein, aber P(A) · P(B) · P(C) = ${num(a * b * c)} ≠ ${num(t, 2)}.`,
+  };
+}
+
+// ---------- LK: zwei von drei ----------
+const LK_KANDIDATEN = spaeter(() => {
+  const out = [];
+  const werte = [0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95];
+  for (const p1 of werte) for (const p2 of werte) for (const p3 of werte) if (p1 >= p2 && p2 >= p3 && !(p1 === p2 && p2 === p3)) out.push({ p1, p2, p3 });
+  return out;
+});
+function generateLK() {
+  const zweiVonDrei = (v) => v.p1 * v.p2 + v.p1 * v.p3 + v.p2 * v.p3 - 2 * v.p1 * v.p2 * v.p3;
+  const k = ohneKollision(LK_KANDIDATEN(), (v) => [zweiVonDrei(v), v.p1 * v.p2 * v.p3, v.p1 * v.p2 + v.p1 * v.p3 + v.p2 * v.p3, 1 - (1 - v.p1) * (1 - v.p2) * (1 - v.p3)], EPS);
+  const { p1, p2, p3 } = k;
+  const soll = zweiVonDrei(k);
+  const q1 = 1 - p1, q2 = 1 - p2, q3 = 1 - p3;
+  return {
+    promptHtml: `Ein Flugzeug hat drei Bordrechner. Sie arbeiten mit den Wahrscheinlichkeiten <strong>${num(p1, 2)}</strong>, <strong>${num(p2, 2)}</strong> und <strong>${num(p3, 2)}</strong> fehlerfrei, und zwar gemeinsam unabhängig voneinander. Eine Entscheidung gilt, wenn <strong>mindestens zwei</strong> der drei Rechner fehlerfrei arbeiten.<br><strong>Mit welcher Wahrscheinlichkeit gilt die Entscheidung?</strong>` + WAHRSCH,
+    correct: soll,
+    tolerance: T5,
+    placeholder: "P(mindestens zwei)",
+    hinweis: (roh, v) => {
+      if (nahe(v, p1 * p2 * p3, T5)) return "Das ist „alle drei“. Mindestens zwei heißt: genau zwei oder alle drei.";
+      if (nahe(v, p1 * p2 + p1 * p3 + p2 * p3, T5)) return "Der Fall „alle drei“ steckt in jedem der drei Produkte — so ist er dreimal gezählt. Rechne die vier Fälle getrennt: genau zwei (dreimal) und alle drei.";
+      if (nahe(v, 1 - q1 * q2 * q3, T5)) return "Das ist „mindestens einer“. Gefragt sind mindestens zwei.";
+      return "Zerlege in vier unvereinbare Fälle: Nur Rechner 1 fällt aus, nur Rechner 2, nur Rechner 3, keiner.";
+    },
+    tipps: ["Die Fälle: genau einer fällt aus (drei Möglichkeiten) oder keiner.", "Gemeinsam unabhängig: Jeder Fall ist ein Produkt aus drei Faktoren, auch mit Gegenereignissen."],
+    musterloesungHtml: `Vier unvereinbare Fälle, jeder ein Produkt (gemeinsam unabhängig, Gegenereignisse eingesetzt):<br>` +
+      `nur Rechner 1 fällt aus: ${num(q1, 2)} · ${num(p2, 2)} · ${num(p3, 2)} = ${num(q1 * p2 * p3, 6)}<br>` +
+      `nur Rechner 2 fällt aus: ${num(p1, 2)} · ${num(q2, 2)} · ${num(p3, 2)} = ${num(p1 * q2 * p3, 6)}<br>` +
+      `nur Rechner 3 fällt aus: ${num(p1, 2)} · ${num(p2, 2)} · ${num(q3, 2)} = ${num(p1 * p2 * q3, 6)}<br>` +
+      `keiner fällt aus: ${num(p1, 2)} · ${num(p2, 2)} · ${num(p3, 2)} = ${num(p1 * p2 * p3, 6)}<br>` +
+      `Summe: <strong>${num(soll, 6)}</strong>`,
+  };
+}
+
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Die Multiplikationsregel", abschnitt: "sec-multiplikationsregel", generate: generateE1 },
   { schwierigkeit: "einfach", titel: "Unabhängig — ja oder nein?", abschnitt: "sec-multiplikationsregel", generate: generateE2 },
   { schwierigkeit: "einfach", titel: "Die Bedingung ändert nichts", abschnitt: "sec-urne-unabhaengig", generate: generateE3 },
   { schwierigkeit: "einfach", titel: "Auch das Gegenereignis", abschnitt: "sec-multiplikationsregel", generate: generateE4 },
+  { schwierigkeit: "einfach", titel: "Drei Ereignisse mit Gegenereignis", abschnitt: "sec-drei-ereignisse", generate: generateLE },
   { schwierigkeit: "mittel", titel: "Test an einer Umfrage", abschnitt: "sec-multiplikationsregel", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Die Zelle für Unabhängigkeit", abschnitt: "sec-multiplikationsregel", generate: generateM2 },
   { schwierigkeit: "mittel", titel: "Mindestens einer", abschnitt: "sec-multiplikationsregel", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Mit und ohne Zurücklegen", abschnitt: "sec-urne-unabhaengig", generate: generateM4 },
+  { schwierigkeit: "mittel", titel: "Drei Ereignisse an zwei Würfeln", abschnitt: "sec-drei-ereignisse", generate: generateLM },
   { schwierigkeit: "schwierig", titel: "P(B) zurückrechnen", abschnitt: "sec-multiplikationsregel", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Thomas’ Frage richtig beantwortet", abschnitt: "sec-stolperstelle", generate: generateS2 },
   { schwierigkeit: "schwierig", titel: "Schal und Erkältung", abschnitt: "sec-korrelation-kausalitaet", generate: generateS3 },
   { schwierigkeit: "schwierig", titel: "Drei unabhängige Ereignisse", abschnitt: "sec-multiplikationsregel", generate: generateS4 },
+  { schwierigkeit: "schwierig", titel: "Nur paarweise unabhängig", abschnitt: "sec-drei-ereignisse", generate: generateLS },
   { schwierigkeit: "komplex", titel: "Reihenschaltung", abschnitt: "sec-multiplikationsregel", generate: generateK1 },
   { schwierigkeit: "komplex", titel: "Parallelschaltung", abschnitt: "sec-multiplikationsregel", generate: generateK2 },
   { schwierigkeit: "komplex", titel: "Eine unabhängige Tafel aufbauen", abschnitt: "sec-multiplikationsregel", generate: generateK3 },
   { schwierigkeit: "komplex", titel: "Wie stark abhängig?", abschnitt: "sec-urne-unabhaengig", generate: generateK4 },
+  { schwierigkeit: "komplex", titel: "Zwei von drei Rechnern", abschnitt: "sec-drei-ereignisse", generate: generateLK },
 ];

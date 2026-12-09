@@ -1,4 +1,5 @@
-// Die sechzehn Übungsaufgaben zu „Grundbegriffe, Baumdiagramme und Vierfeldertafel“ — vier je Stufe.
+// Die zwanzig Übungsaufgaben zu „Grundbegriffe, Baumdiagramme und Vierfeldertafel“ — fünf je Stufe, davon je
+// eine für den Leistungskurs (Abschnitt 7, Abzählen; mathematik/aufgaben.js markiert sie selbst).
 //
 //   einfach   — ein Begriff, ein Schritt: relative Häufigkeit, Gegenereignis, Laplace, Summenregel.
 //   mittel    — zwei Stufen: Pfadmultiplikation, ohne Zurücklegen, Pfadaddition, Vierfeldertafel.
@@ -7,6 +8,8 @@
 //               vom Baum in die Tafel.
 //   komplex   — rückwärts oder mehrschrittig: Kugelzahl aus einer Pfadwahrscheinlichkeit, Mindest-
 //               anzahl von Würfen, Vierfeldertafel aus einem Text, Augensumme zweier Glücksräder.
+//   LK        — Produktregel mit Zurücklegen (einfach), ohne Zurücklegen (mittel), „alle verschieden“
+//               (schwierig), wie viele Ziehungen für mindestens zwei gleiche (komplex).
 //
 // Kein Vorgriff auf Kapitel 2: Bedingte Wahrscheinlichkeiten heißen hier „Wahrscheinlichkeit beim
 // zweiten Zug“, nicht P_A(B). Die Äste eines Baums mit abhängigen Stufen werden aus dem
@@ -705,21 +708,148 @@ function generateK4() {
   };
 }
 
+// ================= Leistungskurs: Abzählen mit der Produktregel =================
+
+const ganz = (x) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0, useGrouping: "min2" }).format(x);
+const ohneZ = (n, k) => { let p = 1; for (let i = 0; i < k; i++) p *= n - i; return p; };
+const binom = (n, k) => ohneZ(n, k) / ohneZ(k, k);
+
+// ---------- LE: Zahlenschloss (mit Zurücklegen) ----------
+const LE_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (let n = 3; n <= 10; n++) for (let k = 2; k <= 5; k++) if (Math.pow(n, k) <= 100000) out.push({ n, k });
+  return out;
+});
+function generateLE() {
+  const k0 = ohneKollision(LE_KANDIDATEN(), (v) => [Math.pow(v.n, v.k), v.n * v.k, Math.pow(v.k, v.n), ohneZ(v.n, v.k)], 0.5);
+  const { n, k } = k0;
+  const soll = Math.pow(n, k);
+  return {
+    promptHtml: `Ein Zahlenschloss hat <strong>${k}</strong> Ringe. Jeder Ring trägt <strong>${n}</strong> verschiedene Symbole, und jedes Symbol darf auf mehreren Ringen stehen.<br><strong>Wie viele verschiedene Einstellungen gibt es?</strong>` + ANZAHL,
+    correct: soll,
+    tolerance: 0.5,
+    placeholder: "Anzahl",
+    hinweis: (roh, v) => {
+      if (nahe(v, n * k, 0.5)) return `Die Möglichkeiten der Ringe werden multipliziert, nicht ${n} mit ${k}: Auf jedem der ${k} Ringe gibt es ${n} Möglichkeiten.`;
+      if (nahe(v, Math.pow(k, n), 0.5)) return `Basis und Exponent vertauscht: ${n} Möglichkeiten je Ring, ${k} Ringe — also ${n} hoch ${k}.`;
+      if (nahe(v, ohneZ(n, k), 0.5)) return "Das wäre ohne Wiederholung. Ein Symbol darf aber auf mehreren Ringen stehen — mit Zurücklegen.";
+      return "Produktregel: Möglichkeiten des 1. Rings · des 2. Rings · …";
+    },
+    tipps: ["Wie viele Möglichkeiten hat jeder einzelne Ring?", "Die Ringe sind die Stufen: Multipliziere."],
+    musterloesungHtml: `Jeder der ${k} Ringe hat ${n} Möglichkeiten, egal, was die anderen zeigen (mit Zurücklegen).<br>` +
+      `Produktregel: ${Array(k).fill(n).join(" · ")} = ${n}<sup>${k}</sup> = <strong>${ganz(soll)}</strong>`,
+  };
+}
+
+// ---------- LM: Siegerehrung (ohne Zurücklegen) ----------
+const LM_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (let n = 5; n <= 12; n++) for (const k of [2, 3, 4]) out.push({ n, k });
+  return out;
+});
+const PLAETZE = ["Gold", "Silber", "Bronze", "Platz 4"];
+function generateLM() {
+  const k0 = ohneKollision(LM_KANDIDATEN(), (v) => [ohneZ(v.n, v.k), Math.pow(v.n, v.k), ohneZ(v.k, v.k), binom(v.n, v.k)], 0.5);
+  const { n, k } = k0;
+  const soll = ohneZ(n, k);
+  const faktoren = Array.from({ length: k }, (_, i) => n - i);
+  return {
+    promptHtml: `Bei einem Wettlauf mit <strong>${n}</strong> Teilnehmenden werden die ersten <strong>${k}</strong> Plätze ausgezeichnet (${PLAETZE.slice(0, k).join(", ")}). Gleichstände gibt es nicht.<br><strong>Wie viele Möglichkeiten gibt es, diese ${k} Plätze zu besetzen?</strong>` + ANZAHL,
+    correct: soll,
+    tolerance: 0.5,
+    placeholder: "Anzahl",
+    hinweis: (roh, v) => {
+      if (nahe(v, Math.pow(n, k), 0.5)) return "Das wäre mit Zurücklegen — dann könnte eine Person zwei Plätze belegen. Wer Gold hat, kommt für Silber nicht mehr in Frage.";
+      if (nahe(v, ohneZ(k, k), 0.5)) return `Das sind nur die Reihenfolgen von ${k} schon feststehenden Personen. Wer überhaupt auf den Plätzen steht, ist noch offen.`;
+      if (nahe(v, binom(n, k), 0.5)) return "Hier kommt es auf die Reihenfolge an: Gold und Silber sind verschiedene Plätze. Ohne Reihenfolge wäre es weniger.";
+      return "Produktregel ohne Zurücklegen: Für jeden weiteren Platz ist eine Person weniger übrig.";
+    },
+    tipps: [`Für Gold kommen ${n} Personen in Frage. Für Silber?`, "Multipliziere die Möglichkeiten der Plätze."],
+    musterloesungHtml: `Gold: ${n} Möglichkeiten, ${PLAETZE.slice(1, k).map((pl, i) => `${pl}: noch ${n - i - 1}`).join(", ")} (ohne Zurücklegen).<br>` +
+      `Produktregel: ${faktoren.join(" · ")} = <strong>${ganz(soll)}</strong>`,
+  };
+}
+
+// ---------- LS: alle Augenzahlen verschieden ----------
+const LS_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const n of [6, 8, 10, 12, 20]) for (const k of [2, 3, 4, 5]) if (k < n) out.push({ n, k });
+  return out;
+});
+function generateLS() {
+  const pv = (v) => ohneZ(v.n, v.k) / Math.pow(v.n, v.k);
+  const k0 = ohneKollision(LS_KANDIDATEN(), (v) => [pv(v), 1 - pv(v), Math.pow((v.n - 1) / v.n, v.k - 1), ohneZ(v.k, v.k) / Math.pow(v.n, v.k)], EPS);
+  const { n, k } = k0;
+  const soll = pv(k0);
+  const z = Array.from({ length: k }, (_, i) => n - i);
+  return {
+    promptHtml: `Es werden <strong>${k}</strong> faire Würfel mit je <strong>${n}</strong> Seiten (Augenzahlen 1 bis ${n}) geworfen.<br><strong>Wie groß ist die Wahrscheinlichkeit, dass alle ${k} Augenzahlen verschieden sind?</strong>` + WAHRSCH,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "P(alle verschieden)",
+    hinweis: (roh, v) => {
+      if (nahe(v, 1 - soll, TOL)) return "Das ist das Gegenereignis „mindestens zwei gleich“.";
+      if (nahe(v, Math.pow((n - 1) / n, k - 1), TOL)) return "So ist nur jeder Würfel anders als der erste. Die Würfel müssen aber auch untereinander verschieden sein: Für jeden weiteren Würfel ist eine Augenzahl mehr verboten.";
+      if (nahe(v, ohneZ(k, k) / Math.pow(n, k), TOL)) return "Im Zähler stehen nur die Reihenfolgen. Zähle alle Folgen verschiedener Augenzahlen: Produktregel ohne Zurücklegen.";
+      return "Laplace: günstige Folgen (alle verschieden) durch alle Folgen.";
+    },
+    tipps: [`|Ω| = ${n}<sup>${k}</sup> — mit Zurücklegen, jede Augenzahl ist möglich.`, "Günstig: Der 1. Würfel hat alle Möglichkeiten, der 2. eine weniger, …"],
+    musterloesungHtml: `|Ω| = ${n}<sup>${k}</sup> = ${ganz(Math.pow(n, k))} gleich wahrscheinliche Folgen; alle verschieden: ${z.join(" · ")} = ${ganz(ohneZ(n, k))}.<br>` +
+      `P = ${bruch(ganz(ohneZ(n, k)), ganz(Math.pow(n, k)))} ${Math.abs(Math.round(soll * 1e4) - soll * 1e4) < 1e-9 ? "=" : "≈"} <strong>${num(soll)}</strong>`,
+  };
+}
+
+// ---------- LK: wie viele Karten für mindestens zwei gleiche? ----------
+const mindestensZwei = (N, k) => { let p = 1; for (let i = 0; i < k; i++) p *= (N - i) / N; return 1 - p; };
+const LK_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const N of [10, 20, 30, 50, 100, 365]) for (const p of [0.5, 0.75, 0.9]) {
+    let k = 1;
+    while (mindestensZwei(N, k) <= p) k++;   // endet: bei k = N + 1 ist die Wahrscheinlichkeit 1
+    out.push({ N, p, k });
+  }
+  return out;
+});
+function generateLK() {
+  const k0 = ohneKollision(LK_KANDIDATEN(), (v) => [v.k, v.k - 1, Math.ceil(v.N * v.p)], 0.5);
+  const { N, p, k } = k0;
+  const proz = num(p * 100, 0) + "&nbsp;%";
+  return {
+    promptHtml: `Ein Automat gibt Sammelkarten mit <strong>${N}</strong> verschiedenen Motiven aus, jedes Motiv gleich wahrscheinlich und unabhängig von den anderen Karten. ${N === 365 ? "(Mit 365 Motiven ist das das Geburtstagsproblem.) " : ""}<br><strong>Wie viele Karten muss man mindestens ziehen, damit mit einer Wahrscheinlichkeit von mehr als ${proz} mindestens zwei Karten dasselbe Motiv zeigen?</strong>` + ANZAHL,
+    correct: k,
+    tolerance: 0.5,
+    placeholder: "Anzahl der Karten",
+    hinweis: (roh, v) => {
+      if (nahe(v, k - 1, 0.5)) return `Eine Karte zu wenig: Bei ${k - 1} Karten ist die Wahrscheinlichkeit ${num(mindestensZwei(N, k - 1))} — noch nicht mehr als ${num(p, 2)}.`;
+      if (nahe(v, Math.ceil(N * p), 0.5)) return `Die Wahrscheinlichkeit wächst nicht proportional zur Zahl der Karten: Es zählt jedes Paar von Karten, und die Zahl der Paare wächst viel schneller. Rechne P(alle verschieden) für steigende Kartenzahlen aus.`;
+      return "Rechne für k = 2, 3, … die Wahrscheinlichkeit 1 − P(alle verschieden) aus, bis sie größer ist als verlangt.";
+    },
+    tipps: [`P(alle verschieden) = ${N}/${N} · ${N - 1}/${N} · ${N - 2}/${N} · …`, "Gesucht ist das kleinste k mit 1 − P(alle verschieden) > " + num(p, 2) + "."],
+    musterloesungHtml: `Mit k Karten: P(mindestens zwei gleich) = 1 − ${bruch(N, N)} · ${bruch(N - 1, N)} · … · ${bruch(`${N} − k + 1`, N)}.<br>` +
+      `k = ${k - 1}: ${num(mindestensZwei(N, k - 1))} ≤ ${num(p, 2)}; &nbsp; k = ${k}: ${num(mindestensZwei(N, k))} &gt; ${num(p, 2)}.<br>` +
+      `Man muss mindestens <strong>${k}</strong> Karten ziehen.`,
+  };
+}
+
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Relative Häufigkeit", abschnitt: "sec-haeufigkeit", generate: generateE1 },
   { schwierigkeit: "einfach", titel: "Das Gegenereignis", abschnitt: "sec-ereignis", generate: generateE2 },
   { schwierigkeit: "einfach", titel: "Laplace-Wahrscheinlichkeit", abschnitt: "sec-laplace", generate: generateE3 },
   { schwierigkeit: "einfach", titel: "Summenregel am Glücksrad", abschnitt: "sec-ereignis", generate: generateE4 },
+  { schwierigkeit: "einfach", titel: "Ein Zahlenschloss", abschnitt: "sec-abzaehlen", generate: generateLE },
   { schwierigkeit: "mittel", titel: "Pfadmultiplikation", abschnitt: "sec-baum1", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Ohne Zurücklegen", abschnitt: "sec-baum2", generate: generateM2 },
   { schwierigkeit: "mittel", titel: "Pfadaddition", abschnitt: "sec-baum1", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Vierfeldertafel ergänzen", abschnitt: "sec-baum2", generate: generateM4 },
+  { schwierigkeit: "mittel", titel: "Siegerehrung", abschnitt: "sec-abzaehlen", generate: generateLM },
   { schwierigkeit: "schwierig", titel: "Mindestens einmal", abschnitt: "sec-baum1", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Weder A noch B", abschnitt: "sec-ereignis", generate: generateS2 },
   { schwierigkeit: "schwierig", titel: "Zwei verschiedene Farben", abschnitt: "sec-baum2", generate: generateS3 },
   { schwierigkeit: "schwierig", titel: "Vom Baum in die Vierfeldertafel", abschnitt: "sec-baum2", generate: generateS4 },
+  { schwierigkeit: "schwierig", titel: "Alle Augenzahlen verschieden", abschnitt: "sec-abzaehlen", generate: generateLS },
   { schwierigkeit: "komplex", titel: "Rückwärts: wie viele rote Kugeln?", abschnitt: "sec-baum1", generate: generateK1 },
   { schwierigkeit: "komplex", titel: "Wie oft mindestens?", abschnitt: "sec-baum1", generate: generateK2 },
   { schwierigkeit: "komplex", titel: "Vierfeldertafel aus einem Text", abschnitt: "sec-baum2", generate: generateK3 },
   { schwierigkeit: "komplex", titel: "Augensumme zweier Glücksräder", abschnitt: "sec-baum1", generate: generateK4 },
+  { schwierigkeit: "komplex", titel: "Wie viele Sammelkarten?", abschnitt: "sec-abzaehlen", generate: generateLK },
 ];

@@ -74,6 +74,13 @@
   .ni { color: #b3650a; font-weight: 700; }
   .fu { color: #5b6570; font-size: 7.3px; }
   .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  /* Leistungskurs-Kästen (wie auf der Seite): violett umrandet, links breiter, mit der Marke „LK“. Im
+     Grundkurs überspringt man sie; nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
+  .lk-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 2mm;
+    background: #ede9fe; color: #4c1d95; font-size: 7px; letter-spacing: 0.04em; vertical-align: 0.3px;
+  }
 </style>
 </head>
 <body>
@@ -218,6 +225,24 @@
     <div class="box" style="border-style:dashed;background:#f7f8fa">
       <h2 style="color:#5b6570">Ausblick</h2>
       <p>Aus P<sub>A</sub>(B) die umgekehrte Richtung P<sub>B</sub>(A) zu gewinnen, heißt <b>Baumdiagramm umdrehen</b> (Thema 3). Ändert die Bedingung gar nichts, P<sub>A</sub>(B) = P(B), sind A und B <b>unabhängig</b> (Thema 4).</p>
+    </div>
+
+    <div class="box full lk">
+      <h2>Teilquoten und Gesamtquote — das Simpson-Paradoxon <span class="lk-marke">LK</span></h2>
+      <div class="zwei">
+        <div>
+          <p class="zentral f">P<sub>A</sub>(H) = P<sub>A</sub>(K) · P<sub>A ∩ K</sub>(H) + P<sub>A</sub>(G) · P<sub>A ∩ G</sub>(H)</p>
+          <p>Die Gesamtquote ist ein <b>gewichtetes Mittel</b> der Teilquoten und liegt zwischen ihnen. Sind die Gruppen bei zwei Verfahren verschieden zusammengesetzt, kann sich der Vergleich beim Zusammenfassen <b>umkehren</b>: A ist in jeder Gruppe besser, insgesamt aber schlechter. Fair vergleicht man getrennt nach Gruppen oder bei gleicher Zusammensetzung.</p>
+        </div>
+        <div>
+          <table>
+            <tr><th>Nierensteine (1986)</th><th>klein</th><th>groß</th><th>insgesamt</th></tr>
+            <tr><td class="b">A</td><td>81/87 ≈ 93,1 %</td><td>192/263 ≈ 73,0 %</td><td>273/350 = 78,0 %</td></tr>
+            <tr><td class="b">B</td><td>234/270 ≈ 86,7 %</td><td>55/80 ≈ 68,8 %</td><td>289/350 ≈ 82,6 %</td></tr>
+          </table>
+          <p class="bu">A behandelt zu 75 % große Steine, B zu 23 % — die schweren Fälle ziehen A nach unten.</p>
+        </div>
+      </div>
     </div>
 
     <div class="box warn full">

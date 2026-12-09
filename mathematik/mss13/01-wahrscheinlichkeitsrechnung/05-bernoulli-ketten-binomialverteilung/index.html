@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Bernoulli-Ketten und Binomialverteilung</h1>
-  <p>Ein Selbstlernpfad: von der Zufallsgröße über die Formel von Bernoulli bis zur Frage, wie oft man etwas versuchen muss — mit beweglichen Darstellungen, Kontrollfragen und sechzehn Übungsaufgaben.</p>
+  <p>Ein Selbstlernpfad: von der Zufallsgröße über die Formel von Bernoulli bis zur Frage, wie oft man etwas versuchen muss — mit beweglichen Darstellungen, Kontrollfragen und zwanzig Übungsaufgaben.</p>
 </header>
 
 <main class="menu-main">
@@ -35,7 +35,9 @@
       <li>mit der <span class="term">Formel von Bernoulli</span> P(X = k) = B(n; p; k) rechnen und die <span class="term">kumulierte</span> Verteilung F(n; p; k) für „höchstens“, „mindestens“ und „zwischen“ nutzen</li>
       <li>Erwartungswert μ = n · p und Standardabweichung σ = √(n · p · (1 − p)) einer Binomialverteilung deuten</li>
       <li>eine fehlende Größe <span class="term">n</span>, <span class="term">k</span> oder <span class="term">p</span> zu einer vorgegebenen Mindestwahrscheinlichkeit bestimmen</li>
+      <li>beim Ziehen ohne Zurücklegen mit der <span class="term">hypergeometrischen Verteilung</span> rechnen und begründen, wann die Binomialverteilung als Näherung genügt <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Die Abschnitte 1 bis 9 gehören zu beiden Kursen. Abschnitt 10 trägt die Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span>: Er ist nur für den Leistungskurs, steht eingeklappt am Ende, und im Grundkurs baut nichts auf ihm auf.</p>
     <div class="notation-box">
       <span class="box-label">Zwei Schreibweisen — dieselbe Sache</span>
       Auf dieser Seite steht in erster Linie die Schreibweise aus <strong>Bigalke/Köhler</strong>. Das Buch <strong>Fundamente der Mathematik</strong> schreibt dieselben Größen etwas anders; wo es darauf ankommt, stehen beide nebeneinander.
@@ -373,7 +375,50 @@
     <div class="quiz" id="quiz-parameter"></div>
   </section>
 
-  <!-- 10. Vernetzung -->
+  <!-- 10. Hypergeometrische Verteilung (nur Leistungskurs) -->
+  <section class="card leistungskurs-teil" id="sec-hypergeometrisch">
+    <h2>10. Ziehen ohne Zurücklegen: die hypergeometrische Verteilung <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Der Abschnitt rechnet genau, wo die Binomialverteilung nur eine Näherung ist; im Grundkurs kannst du ihn überspringen — nichts baut darauf auf.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Eine Lieferung von N Teilen enthält K defekte. Für eine Kontrolle werden n Teile ohne Zurücklegen entnommen; X ist die Anzahl der defekten darunter. Das ist keine Bernoulli-Kette: Nach jedem Zug hat sich der Anteil der defekten geändert (Abschnitt 3). Gezählt wird wie beim Lottomodell in Abschnitt 4: Alle <span class="binom"><span>N</span><span>n</span></span> Stichproben sind gleich wahrscheinlich, und eine Stichprobe mit genau k defekten besteht aus k der K defekten und n − k der N − K einwandfreien Teile.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Lieferung N: <input type="range" id="hg-gn" min="10" max="200" step="10" value="20" style="vertical-align:middle;width:9rem"> <span id="hg-gn-anzeige" class="wert farbe-blau"></span></label>
+          <label>Anteil defekt K : N: <input type="range" id="hg-p" min="0.1" max="0.9" step="0.1" value="0.3" style="vertical-align:middle;width:7rem"> <span id="hg-p-anzeige" class="wert farbe-orange"></span></label>
+        </div>
+        <div class="btn-row">
+          <label>Stichprobe n: <input type="range" id="hg-n" min="1" max="10" step="1" value="5" style="vertical-align:middle;width:7rem"> <span id="hg-n-anzeige" class="wert"></span></label>
+          <label>k: <input type="range" id="hg-k" min="0" max="10" step="1" value="2" style="vertical-align:middle;width:7rem"> <span id="hg-k-anzeige" class="wert farbe-gruen"></span></label>
+        </div>
+        <div class="geo-wrap" id="hg-mount"></div>
+        <div class="th-bilanz" id="hg-bilanz"></div>
+        <div id="hg-text" class="event-result"></div>
+      </div>
+      <div class="definition-box">
+        <span class="box-label">Hypergeometrische Verteilung</span>
+        Eine Urne enthält N Kugeln, davon K rote. Es werden n Kugeln ohne Zurücklegen gezogen, X ist die Anzahl der roten. Dann gilt
+        <div class="formula-block">P(X = k) = <span class="bruch"><span class="z"><span class="binom"><span>K</span><span>k</span></span> · <span class="binom"><span>N − K</span><span>n − k</span></span></span><span class="n"><span class="binom"><span>N</span><span>n</span></span></span></span></div>
+        Begründung: <span class="binom"><span>N</span><span>n</span></span> gleich wahrscheinliche Stichproben (Laplace), davon <span class="binom"><span>K</span><span>k</span></span> · <span class="binom"><span>N − K</span><span>n − k</span></span> mit genau k roten Kugeln (Produktregel: erst die roten, dann die übrigen auswählen). X heißt <strong>hypergeometrisch verteilt</strong>. Der Erwartungswert ist derselbe wie bei der Binomialverteilung mit p = K : N, nämlich μ = n · <span class="bruch"><span class="z">K</span><span class="n">N</span></span> — das Bild rechnet es für jede Einstellung als Summe nach.
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Wann genügt die Binomialverteilung?</span>
+        Ist die Stichprobe klein gegen die Gesamtheit, ändert sich der Anteil der roten Kugeln beim Ziehen kaum — dann ist Ziehen ohne Zurücklegen fast dasselbe wie mit Zurücklegen, und man rechnet mit B(n; K : N; k). Faustregel: Die Stichprobe umfasst höchstens 5&nbsp;% der Gesamtheit, n ≤ 0,05 · N. In allen Einstellungen des Bildes, die die Faustregel einhalten, weichen die Säulen um weniger als 0,02 voneinander ab.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — „genau 3 Richtige“ im Lotto 6 aus 49</span>
+        P(X = 3) = <span class="bruch"><span class="z"><span class="binom"><span>6</span><span>3</span></span> · <span class="binom"><span>43</span><span>3</span></span></span><span class="n"><span class="binom"><span>49</span><span>6</span></span></span></span> = <span class="bruch"><span class="z">20 · 12.341</span><span class="n">13.983.816</span></span> = <span class="bruch"><span class="z">246.820</span><span class="n">13.983.816</span></span> ≈ <strong>0,0177</strong>.<br>
+        Mit der Binomialverteilung B(6; 6 : 49; 3) käme ≈ 0,0248 heraus — viel zu groß, denn 6 von 49 Kugeln sind über 12&nbsp;% der Urne.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — nicht einfach mit Zurücklegen rechnen</span>
+        Aus 20 Teilen mit 4 defekten werden 3 entnommen. Ohne Zurücklegen ist P(keines defekt) = <span class="bruch"><span class="z"><span class="binom"><span>16</span><span>3</span></span></span><span class="n"><span class="binom"><span>20</span><span>3</span></span></span></span> = <span class="bruch"><span class="z">560</span><span class="n">1140</span></span> ≈ 0,4912. Wer mit Zurücklegen rechnet, erhält 0,8³ = 0,512 — die Stichprobe ist aber 15&nbsp;% der Lieferung, die Faustregel ist verletzt.
+      </div>
+      <div class="quiz" id="quiz-hypergeometrisch"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
     <h2>Innermathematische Zusammenhänge</h2>
     <ul class="vernetzung-liste">
@@ -399,7 +444,7 @@
   <!-- 12. Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
     <h2>Übungsaufgaben</h2>
-    <p>Sechzehn Aufgaben auf vier Stufen, je vier auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p>Zwanzig Aufgaben auf vier Stufen, je fünf auf jeder; die mit der Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span> gehören zum Leistungskurs. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Wahrscheinlichkeiten gibst du als Dezimalzahl mit vier Nachkommastellen ein, zum Beispiel 0,2461 — mit Komma. Taschenrechner oder Tabelle sind erlaubt.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -417,6 +462,7 @@
       <li data-abschnitt="sec-kumuliert">Ich kann „höchstens“, „mindestens“ und „zwischen“ mit F(n; p; k) ausdrücken, ohne mich um eins zu verzählen.</li>
       <li data-abschnitt="sec-kenngroessen">Ich kann μ und σ einer Binomialverteilung berechnen und deuten.</li>
       <li data-abschnitt="sec-parameter">Ich kann n, k oder p zu einer vorgegebenen Mindestwahrscheinlichkeit bestimmen.</li>
+      <li data-abschnitt="sec-hypergeometrisch">Ich kann beim Ziehen ohne Zurücklegen mit der hypergeometrischen Verteilung rechnen und entscheiden, ob die Binomialverteilung genügt. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -432,6 +478,6 @@
 
 <script src="../../../../assets/lehrkraft.js"></script>
 <script src="../../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="lernpfad.js?v=1"></script>
+<script type="module" src="lernpfad.js?v=2"></script>
 </body>
 </html>

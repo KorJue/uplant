@@ -6,8 +6,8 @@
 
 "use strict";
 
-import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-unabhaengig.js?v=2";
+import { mountUebungsaufgaben } from "../../../aufgaben.js?v=8";
+import { AUFGABEN, parseZahl } from "./aufgaben-unabhaengig.js?v=3";
 
 // ---------- Helfer ----------
 
@@ -44,6 +44,9 @@ function pct(x) {
 }
 function num(x, digits = 3) {
   return zahlformat(digits).format(x);
+}
+function bruch(z, n) {
+  return `<span class="bruch"><span class="z">${z}</span><span class="n">${n}</span></span>`;
 }
 // Toleranter Zahlen-Parser: erlaubt "0,25", "1/4" und "25%" als Antwort.
 function parseFlexibleNumber(raw) {
@@ -712,6 +715,136 @@ function renderUnabhModell() {
     : `Die Schnitte liegen verschieden hoch: Unter A ist B ${x > y ? "häufiger" : "seltener"} als unter Ā. A und B sind abhängig, und P(A ∩ B) weicht um ${n(Math.abs(d))} von P(A) · P(B) ab.`;
 }
 
+// ================= 5. Drei Ereignisse (nur Leistungskurs) =================
+//
+// Zwei Würfel, 36 gleich wahrscheinliche Ergebnisse: Jede Wahrscheinlichkeit ist eine Anzahl durch 36, und
+// jede der vier Gleichungen lässt sich ganzzahlig entscheiden — |A ∩ B| · 36 = |A| · |B| und
+// |A ∩ B ∩ C| · 36² = |A| · |B| · |C|. Gezeigt werden gekürzte Brüche, nie gerundete Dezimalzahlen: Bei
+// P(A) · P(B) · P(C) läge der Unterschied sonst manchmal unter der vierten Nachkommastelle, und die Bilanz
+// zeigte zwei gleiche Zahlen mit „≠“ dazwischen.
+
+const DE_EREIGNIS = {
+  w1g: (i) => i % 2 === 0,
+  w1k3: (i) => i <= 3,
+  w1k2: (i) => i <= 2,
+  w2g: (i, j) => j % 2 === 0,
+  w2k3: (i, j) => j <= 3,
+  w2s: (i, j) => j === 6,
+  w1m: (i) => i >= 3 && i <= 5,
+  sg: (i, j) => (i + j) % 2 === 0,
+  s7: (i, j) => i + j === 7,
+  pa: (i, j) => i === j,
+  w1k4: (i) => i <= 4,
+  s9: (i, j) => i + j === 9,
+};
+// Welche Ereignisse der Prüfschritt schneidet.
+const DE_SCHRITTE = [["A", "B"], ["A", "C"], ["B", "C"], ["A", "B", "C"]];
+const DE_ZELLE = 44, DE_KOPF = 34;
+
+function ggT(a, b) {
+  return b === 0 ? a : ggT(b, a % b);
+}
+// Gekürzter Bruch z/n als echter Bruch; 0 bleibt 0.
+function kurzBruch(z, n) {
+  if (z === 0) return "0";
+  const g = ggT(z, n);
+  return n / g === 1 ? String(z / g) : bruch(z / g, n / g);
+}
+
+function renderDrei() {
+  const wahl = { A: document.getElementById("de-a").value, B: document.getElementById("de-b").value, C: document.getElementById("de-c").value };
+  const name = (k) => document.getElementById("de-" + k.toLowerCase()).selectedOptions[0].textContent;
+  const schritt = Number(document.getElementById("de-schritt").value);
+  document.getElementById("de-schritt-anzeige").textContent = `${schritt} von 4`;
+  const drin = (k, i, j) => DE_EREIGNIS[wahl[k]](i, j);
+  const anzahl = (ks) => {
+    let z = 0;
+    for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) if (ks.every((k) => drin(k, i, j))) z++;
+    return z;
+  };
+  const aktuell = DE_SCHRITTE[schritt - 1];
+
+  const W = DE_KOPF + 6 * DE_ZELLE + 12, H = DE_KOPF + 6 * DE_ZELLE + 12;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "fm-svg", role: "img", "aria-label": "Die 36 Ergebnisse zweier Würfel mit den Ereignissen A, B und C" });
+  const text = (x, y, inhalt, klasse, anker = "middle") => {
+    const e = svgEl("text", { x: x.toFixed(1), y: y.toFixed(1), class: klasse, "text-anchor": anker });
+    e.textContent = inhalt;
+    svg.appendChild(e);
+    return e;
+  };
+  text(DE_KOPF + 3 * DE_ZELLE, 12, "2. Würfel", "fm-text de-kopf");
+  const links = text(10, DE_KOPF + 3 * DE_ZELLE, "1. Würfel", "fm-text de-kopf");
+  links.setAttribute("transform", `rotate(-90 10 ${DE_KOPF + 3 * DE_ZELLE})`);
+  for (let k = 1; k <= 6; k++) {
+    text(DE_KOPF + (k - 0.5) * DE_ZELLE, DE_KOPF - 6, String(k), "fm-text");
+    text(DE_KOPF - 8, DE_KOPF + (k - 0.5) * DE_ZELLE + 4, String(k), "fm-text", "end");
+  }
+  for (let i = 1; i <= 6; i++) {
+    for (let j = 1; j <= 6; j++) {
+      const x = DE_KOPF + (j - 1) * DE_ZELLE, y = DE_KOPF + (i - 1) * DE_ZELLE;
+      const in_ = ["A", "B", "C"].filter((k) => drin(k, i, j));
+      const markiert = aktuell.every((k) => in_.includes(k));
+      const g = svgEl("g", { class: "de-feld", "data-w1": i, "data-w2": j, "data-in": in_.join(""), "data-markiert": markiert ? "1" : "0" });
+      g.appendChild(svgEl("rect", { x, y, width: DE_ZELLE, height: DE_ZELLE, class: markiert ? "de-zelle de-treffer" : "de-zelle" }));
+      // A links, B in der Mitte, C rechts — jede Marke an fester Stelle, damit man Spalten von Marken sieht.
+      const lage = { A: 9, B: 22, C: 35 };
+      for (const k of in_) {
+        const t = svgEl("text", { x: x + lage[k], y: y + 27, class: "de-marke de-m" + k.toLowerCase(), "text-anchor": "middle", "data-marke": k });
+        t.textContent = k;
+        g.appendChild(t);
+      }
+      svg.appendChild(g);
+    }
+  }
+  svg.appendChild(svgEl("rect", { x: DE_KOPF, y: DE_KOPF, width: 6 * DE_ZELLE, height: 6 * DE_ZELLE, class: "fm-rahmen" }));
+  const mount = document.getElementById("de-mount");
+  mount.innerHTML = "";
+  mount.appendChild(svg);
+
+  const n = { A: anzahl(["A"]), B: anzahl(["B"]), C: anzahl(["C"]) };
+  const zeile = (ks, nr) => {
+    const z = anzahl(ks);
+    // Ganzzahlig entschieden: |Schnitt| · 36^(m−1) = Produkt der Anzahlen.
+    const gilt = z * Math.pow(36, ks.length - 1) === ks.reduce((p, k) => p * n[k], 1);
+    const produktZ = ks.reduce((p, k) => p * n[k], 1), produktN = Math.pow(36, ks.length);
+    const schnitt = `P(${ks.join(" ∩ ")})`, produkt = ks.map((k) => `P(${k})`).join(" · ");
+    return `<div class="de-zeile${nr === schritt ? " de-aktuell" : ""}" data-schritt="${nr}" data-gilt="${gilt ? 1 : 0}">${nr}. ${schnitt} = ${bruch(z, 36)}${z ? " = " + kurzBruch(z, 36) : ""} &nbsp; ` +
+      `<span class="de-urteil ${gilt ? "wa" : "wg"}">${gilt ? "=" : "≠"}</span> &nbsp; ${produkt} = ${ks.map((k) => kurzBruch(n[k], 36)).join(" · ")} = ${kurzBruch(produktZ, produktN)} ` +
+      `<span class="${gilt ? "wa" : "wg"}">${gilt ? "✓" : "✗"}</span></div>`;
+  };
+  const gelten = DE_SCHRITTE.map((ks) => anzahl(ks) * Math.pow(36, ks.length - 1) === ks.reduce((p, k) => p * n[k], 1));
+  const paarweise = gelten[0] && gelten[1] && gelten[2];
+  let urteil = "";
+  if (schritt === 4) {
+    urteil = paarweise && gelten[3] ? "gemeinsam unabhängig"
+      : paarweise ? "paarweise, aber nicht gemeinsam unabhängig"
+      : "nicht unabhängig — schon ein Paar ist abhängig";
+  }
+  document.getElementById("de-bilanz").innerHTML =
+    `<div class="de-zeile" data-schritt="0">P(A) = ${bruch(n.A, 36)} = ${kurzBruch(n.A, 36)}, &nbsp; P(B) = ${bruch(n.B, 36)} = ${kurzBruch(n.B, 36)}, &nbsp; P(C) = ${bruch(n.C, 36)} = ${kurzBruch(n.C, 36)}</div>` +
+    DE_SCHRITTE.slice(0, schritt).map((ks, i) => zeile(ks, i + 1)).join("") +
+    (urteil ? `<div class="de-zeile" data-urteil="${urteil}"><strong>A, B, C sind ${urteil}.</strong></div>` : "");
+
+  const z = anzahl(aktuell), schnitt = aktuell.join(" ∩ ");
+  const liste = aktuell.length === 3 ? "A, B und C" : aktuell.join(" und ");
+  let t = `Grün markiert: die ${z} Ergebnisse in ${schnitt}, also alle Felder, in denen ${liste} steht.`;
+  if (schritt < 4) {
+    t += gelten[schritt - 1]
+      ? ` Ihr Anteil ist genau das Produkt — diese Gleichung gilt.`
+      : ` Ihr Anteil ist nicht das Produkt — ${aktuell.join(" und ")} sind abhängig.`;
+    t += " Weiter mit dem nächsten Prüfschritt.";
+  } else if (paarweise && gelten[3]) {
+    t += ` Auch für alle drei zusammen stimmt das Produkt: Alle vier Gleichungen gelten. ${name("A")}, ${name("B")} und ${name("C")} beeinflussen sich auch zu dritt nicht.`;
+  } else if (paarweise) {
+    t += ` Je zwei der Ereignisse sind unabhängig, aber für alle drei zusammen stimmt das Produkt nicht: Wer weiß, dass A und B eingetreten sind, weiß etwas über C. Paarweise Unabhängigkeit reicht also nicht.`;
+  } else if (gelten[3]) {
+    t += ` Für alle drei zusammen stimmt das Produkt zwar, aber schon ein Paar ist abhängig. Die vierte Gleichung allein macht die Ereignisse also nicht unabhängig.`;
+  } else {
+    t += ` Schon ein Paar ist abhängig, also sind A, B, C weder paarweise noch gemeinsam unabhängig.`;
+  }
+  document.getElementById("de-text").textContent = t;
+}
+
 // ================= Quizze =================
 //
 // Die richtige Antwort steht bewusst an wechselnder Stelle.
@@ -760,6 +893,17 @@ const QUIZZE = {
     correct: 2,
     explain: "Die Gegenwahrscheinlichkeiten 47 % und 61 % stimmen. Aber P(A ∩ B) = P(A) · P(B) gilt nur bei Unabhängigkeit — ohne sie braucht man eine Angabe über das gemeinsame Auftreten, etwa den Anteil der Frauen mit langen Haaren, und rechnet über die Vierfeldertafel.",
   },
+  "quiz-drei-ereignisse": {
+    q: "A, B und C sind paarweise unabhängig, jedes hat die Wahrscheinlichkeit 1/2. Was lässt sich über P(A ∩ B ∩ C) sagen?",
+    options: [
+      "Es ist 1/8 = 1/2 · 1/2 · 1/2.",
+      "Ohne weitere Angaben nichts Genaues — es kann 1/8 sein, aber zum Beispiel auch 1/4 oder 0.",
+      "Es ist 1/4, wie bei je zwei Ereignissen.",
+      "Es ist 0, weil drei Ereignisse nie gleichzeitig eintreten können.",
+    ],
+    correct: 1,
+    explain: "Paarweise Unabhängigkeit legt nur die Schnitte von je zwei Ereignissen fest. Zwei Münzen, A „1. Kopf“, B „2. Kopf“: Mit C „beide gleich“ ist P(A ∩ B ∩ C) = 1/4, mit C „verschieden“ ist es 0 — beide Male paarweise unabhängig. 1/8 kommt nur bei gemeinsamer Unabhängigkeit heraus.",
+  },
 };
 
 function initQuizzes() {
@@ -781,5 +925,11 @@ document.addEventListener("DOMContentLoaded", () => {
     e.addEventListener("change", renderUnabhModell);
   });
   renderUnabhModell();   // nicht vergessen — sonst bleibt das Modell leer
+  ["de-a", "de-b", "de-c", "de-schritt"].forEach((id) => {
+    const e = document.getElementById(id);
+    e.addEventListener("input", renderDrei);
+    e.addEventListener("change", renderDrei);
+  });
+  renderDrei();
     mountUebungsaufgaben(document.getElementById("exercises-mount"), AUFGABEN, { parse: parseZahl });
 });

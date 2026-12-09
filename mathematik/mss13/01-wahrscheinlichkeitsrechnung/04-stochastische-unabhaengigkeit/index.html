@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Stochastische Unabhängigkeit</h1>
-  <p>Ein Selbstlernpfad: Wann beeinflussen sich zwei Ereignisse nicht? Mit beweglichen Zeichnungen, Kontrollfragen, sechzehn Übungsaufgaben und einer Selbsteinschätzung, die deine Ergebnisse auswertet.</p>
+  <p>Ein Selbstlernpfad: Wann beeinflussen sich zwei Ereignisse nicht? Mit beweglichen Zeichnungen, Kontrollfragen, zwanzig Übungsaufgaben und einer Selbsteinschätzung, die deine Ergebnisse auswertet.</p>
 </header>
 
 <main class="menu-main">
@@ -32,8 +32,9 @@
       <li>die <span class="term">Multiplikationsregel</span> P(A∩B) = P(A) · P(B) als praktischen Test auf Unabhängigkeit</li>
       <li>den wichtigen Unterschied zwischen <span class="term">Korrelation</span> und <span class="term">Kausalität</span></li>
       <li>einen typischen Fehler beim Umgang mit der Multiplikationsregel zu erkennen</li>
-      <li>zum Schluss einen Ausblick: paarweise Unabhängigkeit ist nicht dasselbe wie vollständige Unabhängigkeit</li>
+      <li>bei drei Ereignissen <span class="term">paarweise</span> und <span class="term">gemeinsame Unabhängigkeit</span> unterscheiden und durch Abzählen prüfen <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Die Abschnitte 1 bis 4 gehören zu beiden Kursen. Abschnitt 5 trägt die Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span>: Er ist nur für den Leistungskurs, steht eingeklappt am Ende, und im Grundkurs baut nichts auf ihm auf.</p>
     <div class="notation-box">
       <span class="box-label">Schreibweisen — dieselbe Sache, verschiedene Bücher</span>
       Auf dieser Seite steht die Schreibweise aus <strong>Bigalke/Köhler</strong>. In anderen Lehrwerken und Formelsammlungen findest du auch:
@@ -119,10 +120,63 @@
     </div>
     <div class="quiz" id="quiz-stolperstelle"></div>
     <p>Die Umrechnung 53&nbsp;% → 47&nbsp;% und 39&nbsp;% → 61&nbsp;% (Gegenereignis) ist richtig. Der Fehler liegt in der <strong>Multiplikationsregel</strong>: P(A∩B) = P(A) · P(B) gilt nur, wenn A und B <strong>unabhängig</strong> sind — das wurde hier nirgends gezeigt! Ohne diese Information kann der tatsächliche Anteil an Männern mit kurzen Haaren <strong>irgendein</strong> Wert zwischen 8&nbsp;% und 47&nbsp;% sein (nicht kleiner als 47&nbsp;%+61&nbsp;%−100&nbsp;%, nicht größer als das kleinere der beiden Merkmale) — 29&nbsp;% ist nur der Wert, der bei Unabhängigkeit herauskäme.</p>
-    <div class="wissen-box">
-      <span class="box-label">Ausblick: Mehr als zwei Ereignisse</span>
-      Sind drei Ereignisse A, B, C <strong>paarweise</strong> unabhängig (je zwei von ihnen erfüllen die Multiplikationsregel), folgt daraus <strong>nicht automatisch</strong>, dass auch P(A∩B∩C) = P(A)·P(B)·P(C) gilt. Klassisches Beispiel: Zwei faire Münzen werden geworfen. A: „1. Münze zeigt Kopf", B: „2. Münze zeigt Kopf", C: „beide Münzen zeigen dasselbe". Alle drei Paare sind unabhängig (je P = 1/4 = 1/2 · 1/2), aber P(A∩B∩C) = 1/4 ≠ 1/8 = P(A)·P(B)·P(C).
-    </div>
+  </section>
+
+  <!-- 5. Drei Ereignisse (nur Leistungskurs) -->
+  <section class="card leistungskurs-teil" id="sec-drei-ereignisse">
+    <h2>5. Mehr als zwei Ereignisse: paarweise und gemeinsam unabhängig <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Der Abschnitt klärt, was „unabhängig“ bei drei Ereignissen heißt; im Grundkurs kannst du ihn überspringen — nichts baut darauf auf.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Für zwei Ereignisse genügt eine Gleichung: P(A ∩ B) = P(A) · P(B). Bei drei Ereignissen A, B, C liegt es nahe, einfach je zwei davon zu prüfen. Reicht das? Zwei Würfel werden geworfen; alle 36 Ergebnisse sind gleich wahrscheinlich, also ist jede Wahrscheinlichkeit eine Anzahl durch 36. Wähle drei Ereignisse und geh mit dem Regler „Prüfschritt“ die vier Gleichungen der Reihe nach durch: Grün markiert sind die Ergebnisse, die gerade gezählt werden.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>A: <select id="de-a" class="eingabe" style="padding:0.4rem">
+            <option value="w1g" selected>1. Würfel gerade</option>
+            <option value="w1k3">1. Würfel höchstens 3</option>
+            <option value="w1k2">1. Würfel höchstens 2</option>
+          </select></label>
+          <label>B: <select id="de-b" class="eingabe" style="padding:0.4rem">
+            <option value="w2g" selected>2. Würfel gerade</option>
+            <option value="w2k3">2. Würfel höchstens 3</option>
+            <option value="w2s">2. Würfel zeigt 6</option>
+            <option value="w1m">1. Würfel zeigt 3, 4 oder 5</option>
+          </select></label>
+          <label>C: <select id="de-c" class="eingabe" style="padding:0.4rem">
+            <option value="sg" selected>Augensumme gerade</option>
+            <option value="s7">Augensumme 7</option>
+            <option value="pa">Pasch</option>
+            <option value="w1k4">1. Würfel höchstens 4</option>
+            <option value="s9">Augensumme 9</option>
+          </select></label>
+        </div>
+        <div class="btn-row">
+          <label>Prüfschritt: <input type="range" id="de-schritt" min="1" max="4" step="1" value="1" style="vertical-align:middle;width:9rem"> <span id="de-schritt-anzeige" class="wert"></span></label>
+        </div>
+        <div class="fm-wrap" id="de-mount"></div>
+        <div class="th-bilanz" id="de-bilanz"></div>
+        <div id="de-text" class="event-result"></div>
+      </div>
+      <p>Probiere mit A „1. Würfel gerade“ und B „2. Würfel gerade“ nacheinander C „Augensumme gerade“, „Augensumme 7“ und „1. Würfel höchstens 4“ — und dann A „1. Würfel höchstens 3“, B „1. Würfel zeigt 3, 4 oder 5“, C „Augensumme 9“.</p>
+      <div class="wissen-box">
+        <span class="box-label">Gemeinsam unabhängig</span>
+        Drei Ereignisse A, B, C heißen <strong>(gemeinsam) stochastisch unabhängig</strong>, wenn alle vier Gleichungen gelten:
+        <div class="formula-block">P(A ∩ B) = P(A) · P(B), &nbsp; P(A ∩ C) = P(A) · P(C), &nbsp; P(B ∩ C) = P(B) · P(C), &nbsp; P(A ∩ B ∩ C) = P(A) · P(B) · P(C).</div>
+        Gelten nur die ersten drei, heißen sie <strong>paarweise unabhängig</strong>. Daraus folgt die vierte Gleichung nicht — und aus der vierten allein folgen die ersten drei nicht.<br>
+        Bei gemeinsamer Unabhängigkeit darf man auch Gegenereignisse einsetzen, zum Beispiel: P(A ∩ B̄ ∩ C) = P(A ∩ C) − P(A ∩ B ∩ C) = P(A) · P(C) − P(A) · P(B) · P(C) = P(A) · (1 − P(B)) · P(C) = P(A) · P(B̄) · P(C).
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — zwei Münzen</span>
+        Zwei faire Münzen werden geworfen. A: „1. Münze zeigt Kopf“, B: „2. Münze zeigt Kopf“, C: „beide Münzen zeigen dasselbe“. Jedes Ereignis hat die Wahrscheinlichkeit 1/2.<br>
+        P(A ∩ B) = P(KK) = 1/4 = 1/2 · 1/2, P(A ∩ C) = P(KK) = 1/4, P(B ∩ C) = P(KK) = 1/4: <strong>paarweise unabhängig</strong>.<br>
+        P(A ∩ B ∩ C) = P(KK) = 1/4, aber P(A) · P(B) · P(C) = 1/8: <strong>nicht gemeinsam unabhängig</strong>. Wer weiß, dass A und B eingetreten sind, weiß auch, dass C eingetreten ist.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — „je zwei unabhängig“ reicht nicht für das Produkt aus dreien</span>
+        Wer bei drei Bauteilen P(alle drei funktionieren) = p<sub>1</sub> · p<sub>2</sub> · p<sub>3</sub> rechnet, setzt <strong>gemeinsame</strong> Unabhängigkeit voraus. Dass sich je zwei Bauteile nicht beeinflussen, genügt dafür nicht: Bei den Münzen oben wäre P(A ∩ B ∩ C) mit dem Produkt 1/8 statt richtig 1/4.
+      </div>
+      <div class="quiz" id="quiz-drei-ereignisse"></div>
+    </details>
   </section>
 
   <!-- Vernetzung -->
@@ -149,7 +203,7 @@
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
     <h2>Übungsaufgaben</h2>
-    <p>Sechzehn Aufgaben, vier auf jeder Stufe. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Wahrscheinlichkeiten darfst du als Dezimalzahl, in Prozent oder als Bruch eingeben.</p>
+    <p>Zwanzig Aufgaben, fünf auf jeder Stufe; die mit der Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span> gehören zum Leistungskurs. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Wahrscheinlichkeiten darfst du als Dezimalzahl, in Prozent oder als Bruch eingeben.</p>
     <div id="exercises-mount"></div>
     <h3>Am Baum und an der Tafel ausfüllen</h3>
     <p>Aufgaben, bei denen du direkt ins Baumdiagramm und in die Vierfeldertafel schreibst.</p>
@@ -164,6 +218,7 @@
       <li data-abschnitt="sec-multiplikationsregel">Ich kann mit der Multiplikationsregel prüfen, ob A und B unabhängig sind, und das im Flächenmodell deuten.</li>
       <li data-abschnitt="sec-korrelation-kausalitaet">Ich kann Korrelation und Kausalität unterscheiden.</li>
       <li data-abschnitt="sec-stolperstelle">Ich wende die Multiplikationsregel nur an, wenn die Unabhängigkeit gezeigt oder vorausgesetzt ist.</li>
+      <li data-abschnitt="sec-drei-ereignisse">Ich kann bei drei Ereignissen paarweise und gemeinsame Unabhängigkeit unterscheiden und prüfen. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -179,6 +234,6 @@
 
 <script src="../../../../assets/lehrkraft.js"></script>
 <script src="../../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="lernpfad.js?v=4"></script>
+<script type="module" src="lernpfad.js?v=5"></script>
 </body>
 </html>

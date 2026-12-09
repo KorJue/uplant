@@ -1,4 +1,5 @@
-// Die sechzehn Übungsaufgaben zu „Baumdiagramme umdrehen“ — vier je Stufe.
+// Die zwanzig Übungsaufgaben zu „Baumdiagramme umdrehen“ — fünf je Stufe, davon je eine für den
+// Leistungskurs (Abschnitt 5, Chancen-Form; mathematik/aufgaben.js markiert sie selbst).
 //
 //   einfach   — ein Schritt des Umdrehens: erste Stufe des neuen Baums, eine Zelle, eine
 //               Spalte der Tafel, ein umgedrehter Ast aus der Tafel.
@@ -7,6 +8,9 @@
 //   schwierig — negativer Vorhersagewert, Fabriken und Ausschuss, Thomas’ Stolperstelle, rückwärts.
 //   komplex   — Prävalenz ändert alles, zwei Tests hintereinander, die nötige Falschpositiv-Rate,
 //               drei Fabriken.
+//   LK        — Chance aus einer Wahrscheinlichkeit (einfach), Chance nach einem positiven Test
+//               (mittel), Wahrscheinlichkeit nach einem negativen Test (schwierig), wie viele positive
+//               Tests für eine verlangte Sicherheit (komplex).
 //
 // Die Aufgaben rechnen den Weg der Seite nach: multiplizieren (Baum → Tafel), in der neuen
 // Richtung teilen (Tafel → umgedrehter Baum). Die Regel von Bayes ist dieser Weg in einer Zeile;
@@ -590,21 +594,148 @@ function generateK4() {
   };
 }
 
+// ================= Leistungskurs: Chancen-Form =================
+
+const CHANCE = `<br><span class="progress-note">Gib die Chance als Dezimalzahl auf vier Nachkommastellen oder als Bruch ein (Chance 1 : 4 = 0,25 = 1/4).</span>`;
+
+// ---------- LE: Chance aus einer Wahrscheinlichkeit ----------
+const LE_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (let q = 5; q <= 95; q += 5) if (q !== 50) out.push({ p: q / 100 });
+  for (const q of [1, 2, 4, 8, 10, 12.5, 20, 25, 40, 60, 75, 80]) out.push({ p: q / 100 });
+  return out;
+});
+function generateLE() {
+  const k = ohneKollision(LE_KANDIDATEN(), (v) => [v.p / (1 - v.p), 1 - v.p, (1 - v.p) / v.p, v.p / (1 + v.p)], EPS);
+  const { p } = k;
+  const soll = p / (1 - p);
+  return {
+    promptHtml: `Die Wahrscheinlichkeit, dass ein zufällig ausgewähltes Bauteil defekt ist, beträgt <strong>${num(p * 100, 1)}&nbsp;%</strong>.<br><strong>Wie groß ist die Chance, dass es defekt ist?</strong>` + CHANCE,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "Chance",
+    hinweis: (roh, v) => {
+      if (nahe(v, 1 - p, TOL)) return "Das ist die Gegenwahrscheinlichkeit. Die Chance ist das Verhältnis P : (1 − P).";
+      if (nahe(v, (1 - p) / p, TOL)) return "Kehrwert: Das ist die Chance, dass es in Ordnung ist. Gefragt ist die für „defekt“: P(defekt) : P(in Ordnung).";
+      if (nahe(v, p / (1 + p), TOL)) return "Umgekehrt gerechnet: P : (1 + P) führt von einer Chance zur Wahrscheinlichkeit. Hier geht es in die andere Richtung, O = P : (1 − P).";
+      return "Chance O = P : (1 − P).";
+    },
+    tipps: ["Die Chance vergleicht „defekt“ mit „nicht defekt“.", "O = P : (1 − P)"],
+    musterloesungHtml: `O = ${bruch(num(p, 4), num(1 - p, 4))} ${glatt(soll) ? "=" : "≈"} <strong>${num(soll)}</strong> — auf ein defektes Bauteil kommen im Mittel ${num((1 - p) / p, 2)} einwandfreie.`,
+  };
+}
+
+// ---------- LM: Chance nach einem positiven Test ----------
+const LM_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const p of [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5]) for (const s of [0.8, 0.9, 0.95, 0.96, 0.98]) for (const sp of [0.9, 0.95, 0.98, 0.99]) out.push({ p, s, sp });
+  return out;
+});
+function generateLM() {
+  const o1 = (v) => (v.p / (1 - v.p)) * (v.s / (1 - v.sp));
+  const k = ohneKollision(LM_KANDIDATEN(), (v) => [o1(v), (v.p / (1 - v.p)) * v.s, v.s / (1 - v.sp), o1(v) / (1 + o1(v))], EPS);
+  const { p, s, sp } = k;
+  const soll = o1(k), lq = s / (1 - sp), o0 = p / (1 - p);
+  return {
+    promptHtml: `Eine Krankheit hat die Prävalenz <strong>${num(p * 100, 0)}&nbsp;%</strong>. Ein Test hat die Sensitivität <strong>${num(s * 100, 0)}&nbsp;%</strong> und die Spezifität <strong>${num(sp * 100, 0)}&nbsp;%</strong>.<br><strong>Wie groß ist nach einem positiven Test die Chance, krank zu sein?</strong>` + CHANCE,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "Chance nachher",
+    hinweis: (roh, v) => {
+      if (nahe(v, o0 * s, TOL)) return "Mit der Sensitivität allein multipliziert. Der Likelihood-Quotient ist Sensitivität : (1 − Spezifität).";
+      if (nahe(v, lq, TOL)) return `Das ist nur LQ. Die Chance vorher, ${num(p, 2)} : ${num(1 - p, 2)}, gehört als Faktor dazu.`;
+      if (nahe(v, soll / (1 + soll), TOL)) return "Das ist schon die Wahrscheinlichkeit P = O : (1 + O). Gefragt ist die Chance selbst.";
+      return "Chance nachher = Chance vorher · LQ.";
+    },
+    tipps: ["Chance vorher: O₀ = P : (1 − P)", "LQ = Sensitivität : (1 − Spezifität)"],
+    musterloesungHtml: `O<sub>0</sub> = ${num(p, 2)} : ${num(1 - p, 2)} ${glatt(o0) ? "=" : "≈"} ${num(o0)}, &nbsp; LQ = ${num(s, 2)} : ${num(1 - sp, 2)} ${glatt(lq) ? "=" : "≈"} ${num(lq)}.<br>` +
+      `O<sub>1</sub> = O<sub>0</sub> · LQ ${glatt(soll) ? "=" : "≈"} <strong>${num(soll)}</strong>. Als Wahrscheinlichkeit: ${num(soll)} : (1 + ${num(soll)}) ≈ ${num(soll / (1 + soll))}.`,
+  };
+}
+
+// ---------- LS: krank trotz negativem Test ----------
+const LS_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const p of [0.05, 0.1, 0.2, 0.3, 0.4, 0.5]) for (const s of [0.7, 0.75, 0.8, 0.85, 0.9, 0.95]) for (const sp of [0.8, 0.9, 0.95, 0.98]) out.push({ p, s, sp });
+  return out;
+});
+function generateLS() {
+  const on = (v) => (v.p / (1 - v.p)) * ((1 - v.s) / v.sp);
+  const k = ohneKollision(LS_KANDIDATEN(), (v) => [on(v) / (1 + on(v)), on(v), v.p, v.p * (1 - v.s)], EPS);
+  const { p, s, sp } = k;
+  const o = on(k), soll = o / (1 + o), o0 = p / (1 - p), lqn = (1 - s) / sp;
+  return {
+    promptHtml: `Eine Krankheit hat die Prävalenz <strong>${num(p * 100, 0)}&nbsp;%</strong>. Ein Test hat die Sensitivität <strong>${num(s * 100, 0)}&nbsp;%</strong> und die Spezifität <strong>${num(sp * 100, 0)}&nbsp;%</strong>. Bei einer Person fällt er <strong>negativ</strong> aus.<br><strong>Mit welcher Wahrscheinlichkeit ist sie trotzdem krank?</strong>` + WAHRSCH,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "P(krank)",
+    hinweis: (roh, v) => {
+      if (nahe(v, o, TOL)) return "Das ist die Chance. Umrechnen in eine Wahrscheinlichkeit: P = O : (1 + O).";
+      if (nahe(v, p, TOL)) return "Das ist die Prävalenz — als hätte der Test nichts verraten. Ein negativer Test senkt die Chance.";
+      if (nahe(v, p * (1 - s), TOL)) return "Das ist nur der Pfad „krank, negativ“ — noch durch P(negativ) teilen, oder über die Chancen rechnen.";
+      return "Für einen negativen Test: Chance nachher = Chance vorher · (1 − Sensitivität) : Spezifität.";
+    },
+    tipps: ["Chance vorher O₀ = P : (1 − P)", "Negativer Test: Faktor (1 − Sensitivität) : Spezifität", "Am Ende P = O : (1 + O)"],
+    musterloesungHtml: `O<sub>0</sub> = ${num(p, 2)} : ${num(1 - p, 2)} ${glatt(o0) ? "=" : "≈"} ${num(o0)}; Faktor für „negativ“: ${num(1 - s, 2)} : ${num(sp, 2)} ${glatt(lqn) ? "=" : "≈"} ${num(lqn)}.<br>` +
+      `Chance nachher ${glatt(o) ? "=" : "≈"} ${num(o)}, also P = ${num(o)} : ${num(1 + o)} ${glatt(soll) ? "=" : "≈"} <strong>${num(soll)}</strong>.<br>` +
+      `Probe mit der Regel von Bayes: ${num(p * (1 - s))} : (${num(p * (1 - s))} + ${num((1 - p) * sp)}) ≈ ${num((p * (1 - s)) / (p * (1 - s) + (1 - p) * sp))}.`,
+  };
+}
+
+// ---------- LK: wie viele positive Tests? ----------
+const LK_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const p of [0.001, 0.002, 0.005, 0.01, 0.02]) for (const [s, sp] of [[0.9, 0.9], [0.9, 0.95], [0.95, 0.95], [0.8, 0.9], [0.98, 0.98], [0.95, 0.9]]) for (const q of [0.9, 0.95, 0.99]) {
+    const o0 = p / (1 - p), lq = s / (1 - sp), ziel = q / (1 - q);
+    let t = 0;
+    while (o0 * Math.pow(lq, t) <= ziel) t++;   // endet: lq > 1
+    let tOhne = 0;
+    while (Math.pow(lq, tOhne) <= ziel) tOhne++;
+    out.push({ p, s, sp, q, t, tOhne });
+  }
+  return out;
+});
+function generateLK() {
+  const k = ohneKollision(LK_KANDIDATEN(), (v) => [v.t, v.t - 1, v.tOhne], 0.5);
+  const { p, s, sp, q, t } = k;
+  const o0 = p / (1 - p), lq = s / (1 - sp);
+  const P = (j) => { const o = o0 * Math.pow(lq, j); return o / (1 + o); };
+  return {
+    promptHtml: `Eine Krankheit hat die Prävalenz <strong>${num(p * 100, 1)}&nbsp;%</strong>. Ein Test hat die Sensitivität <strong>${num(s * 100, 0)}&nbsp;%</strong> und die Spezifität <strong>${num(sp * 100, 0)}&nbsp;%</strong>; wiederholte Tests irren unabhängig voneinander.<br><strong>Wie viele positive Tests hintereinander braucht man mindestens, damit die Wahrscheinlichkeit, krank zu sein, über ${num(q * 100, 0)}&nbsp;% liegt?</strong>` + ANZAHL,
+    correct: t,
+    tolerance: 0.5,
+    placeholder: "Anzahl der Tests",
+    hinweis: (roh, v) => {
+      if (nahe(v, t - 1, 0.5)) return `Einer zu wenig: Nach ${t - 1} positiven Tests ist P ≈ ${num(P(t - 1))} — noch nicht über ${num(q, 2)}.`;
+      if (nahe(v, k.tOhne, 0.5)) return "Die Chance vorher fehlt: Es kommt nicht nur auf LQ an, sondern auch darauf, wie selten die Krankheit ist.";
+      return "Chance nach t Tests = Chance vorher · LQᵗ; gesucht ist das kleinste t, bei dem die Chance größer ist als q : (1 − q).";
+    },
+    tipps: ["LQ = Sensitivität : (1 − Spezifität)", `Über ${num(q * 100, 0)} % heißt: Chance über ${num(q, 2)} : ${num(1 - q, 2)}.`],
+    musterloesungHtml: `O<sub>0</sub> = ${num(p, 3)} : ${num(1 - p, 3)} ≈ ${num(o0, 6)}, LQ = ${num(s, 2)} : ${num(1 - sp, 2)} ${glatt(lq) ? "=" : "≈"} ${num(lq)}, Ziel: Chance &gt; ${num(q, 2)} : ${num(1 - q, 2)} = ${num(q / (1 - q))}.<br>` +
+      `t = ${t - 1}: P ≈ ${num(P(t - 1))} ≤ ${num(q, 2)}; &nbsp; t = ${t}: P ≈ ${num(P(t))} &gt; ${num(q, 2)}.<br>` +
+      `Man braucht mindestens <strong>${t}</strong> positive Tests.`,
+  };
+}
+
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Die neue erste Stufe", abschnitt: "sec-tafel-umkehr", generate: generateE1 },
   { schwierigkeit: "einfach", titel: "Wie zuverlässig ist „positiv“?", abschnitt: "sec-bayes-rechner", generate: generateE2 },
   { schwierigkeit: "einfach", titel: "Eine Zelle in absoluten Zahlen", abschnitt: "sec-bayes-rechner", generate: generateE3 },
   { schwierigkeit: "einfach", titel: "Ein umgedrehter Ast aus der Tafel", abschnitt: "sec-tafel-umkehr", generate: generateE4 },
+  { schwierigkeit: "einfach", titel: "Chance statt Wahrscheinlichkeit", abschnitt: "sec-chancen", generate: generateLE },
   { schwierigkeit: "mittel", titel: "Der ganze Weg", abschnitt: "sec-formeln", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Wie viele positive Tests?", abschnitt: "sec-bayes-rechner", generate: generateM2 },
   { schwierigkeit: "mittel", titel: "Positiver Vorhersagewert", abschnitt: "sec-formeln", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Beide Äste am neuen Knoten", abschnitt: "sec-tafel-umkehr", generate: generateM4 },
+  { schwierigkeit: "mittel", titel: "Die Chance nach dem Test", abschnitt: "sec-chancen", generate: generateLM },
   { schwierigkeit: "schwierig", titel: "Negativer Vorhersagewert", abschnitt: "sec-formeln", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Aus welcher Fabrik?", abschnitt: "sec-formeln", generate: generateS2 },
   { schwierigkeit: "schwierig", titel: "Thomas’ Fehler in Zahlen", abschnitt: "sec-stolperstelle", generate: generateS3 },
   { schwierigkeit: "schwierig", titel: "Rückwärts umdrehen", abschnitt: "sec-tafel-umkehr", generate: generateS4 },
+  { schwierigkeit: "schwierig", titel: "Krank trotz negativem Test", abschnitt: "sec-chancen", generate: generateLS },
   { schwierigkeit: "komplex", titel: "Prävalenz ändert alles", abschnitt: "sec-formeln", generate: generateK1 },
   { schwierigkeit: "komplex", titel: "Zwei Tests hintereinander", abschnitt: "sec-formeln", generate: generateK2 },
   { schwierigkeit: "komplex", titel: "Wie gut muss der Test sein?", abschnitt: "sec-formeln", generate: generateK3 },
   { schwierigkeit: "komplex", titel: "Drei Fabriken", abschnitt: "sec-formeln", generate: generateK4 },
+  { schwierigkeit: "komplex", titel: "Wie viele positive Tests?", abschnitt: "sec-chancen", generate: generateLK },
 ];

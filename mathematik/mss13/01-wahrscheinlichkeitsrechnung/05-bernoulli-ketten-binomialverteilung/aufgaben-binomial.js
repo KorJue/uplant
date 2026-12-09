@@ -1,4 +1,6 @@
-// Die sechzehn Übungsaufgaben zu „Bernoulli-Ketten und Binomialverteilung“ — vier je Stufe.
+// Die zwanzig Übungsaufgaben zu „Bernoulli-Ketten und Binomialverteilung“ — fünf je Stufe, davon je
+// eine für den Leistungskurs (Abschnitt 10, hypergeometrische Verteilung; mathematik/aufgaben.js markiert
+// sie selbst).
 //
 //   einfach   — ein Schritt: fehlende Wahrscheinlichkeit, Erwartungswert aus einer Tabelle,
 //               Pfade zählen, genau k Treffer.
@@ -7,6 +9,8 @@
 //               p > 0,5 (Nieten zählen), Mindestlänge n (Logarithmus, aufrunden).
 //   komplex   — Sachaufgaben, in denen erst modelliert werden muss: Erwartungswert und seine
 //               Wahrscheinlichkeit, k gesucht, p gesucht, mehrstufig (drei Lieferungen).
+//   LK        — Ziehen ohne Zurücklegen: genau k (einfach), keines (mittel), mindestens eines
+//               (schwierig), wie viele Teile prüfen (komplex).
 //
 // Alle Zahlen entstehen aus vorher gefilterten Listen, nie durch Verwerfen und Neuziehen. Gefiltert
 // wird auf zwei Dinge: Die Lösung muss sinnvoll sein (keine Wahrscheinlichkeit, die als 0,0000
@@ -666,21 +670,140 @@ function generateK4() {
   };
 }
 
+// ================= Leistungskurs: hypergeometrische Verteilung =================
+
+function H(gN, gK, n, k) {
+  if (k < 0 || k > n || k > gK || n - k > gN - gK) return 0;
+  return (binom(gK, k) * binom(gN - gK, n - k)) / binom(gN, n);
+}
+const ANTWORT = `<br><span class="progress-note">Antworte ${PLATZ}.</span>`;
+
+// ---------- LE: genau k rote Kugeln ----------
+const LE_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (let gN = 8; gN <= 20; gN++) for (let gK = 3; gK <= gN - 3; gK++) for (const n of [2, 3, 4]) for (let k = 0; k <= n; k++) {
+    const h = H(gN, gK, n, k);
+    if (h >= 0.01) out.push({ gN, gK, n, k });
+  }
+  return out;
+});
+function generateLE() {
+  const v = ohneKollision(LE_KANDIDATEN(), (c) => [H(c.gN, c.gK, c.n, c.k), B(c.n, c.gK / c.gN, c.k), binom(c.gK, c.k) / binom(c.gN, c.n)], EPS);
+  const { gN, gK, n, k } = v;
+  const soll = H(gN, gK, n, k);
+  return {
+    promptHtml: `In einer Urne liegen <strong>${gN}</strong> Kugeln, davon <strong>${gK}</strong> rote. Es werden <strong>${n}</strong> Kugeln ohne Zurücklegen gezogen.<br><strong>Mit welcher Wahrscheinlichkeit ${k === 0 ? "ist darunter keine rote Kugel" : k === 1 ? "ist darunter genau eine rote Kugel" : `sind darunter genau ${k} rote Kugeln`}?</strong>` + ANTWORT,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "P(X = " + k + ")",
+    hinweis: (roh, x) => {
+      if (nahe(x, B(n, gK / gN, k), TOL)) return "Das ist die Binomialverteilung — sie rechnet mit Zurücklegen. Ohne Zurücklegen ändert sich die Urne nach jedem Zug: hypergeometrisch rechnen.";
+      if (nahe(x, binom(gK, k) / binom(gN, n), TOL)) return `Im Zähler fehlt die Auswahl der übrigen ${n - k} Kugeln aus den ${gN - gK} nicht roten.`;
+      return "P(X = k) = (K über k) · (N − K über n − k) : (N über n).";
+    },
+    tipps: [`Wie viele Stichproben aus ${n} Kugeln gibt es? (${gN} über ${n})`, `Günstig: ${k} der ${gK} roten und ${n - k} der ${gN - gK} anderen.`],
+    musterloesungHtml: `P(X = ${k}) = ${bruch(`${binomHtml(gK, k)} · ${binomHtml(gN - gK, n - k)}`, binomHtml(gN, n))} = ${bruch(`${binom(gK, k)} · ${binom(gN - gK, n - k)}`, binom(gN, n))} ≈ <strong>${num(soll)}</strong>`,
+  };
+}
+
+// ---------- LM: keines defekt ----------
+const LM_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const gN of [20, 30, 40, 50, 60]) for (let gK = 2; gK <= 8; gK++) for (let n = 3; n <= 6; n++) out.push({ gN, gK, n });
+  return out;
+});
+function generateLM() {
+  const v = ohneKollision(LM_KANDIDATEN(), (c) => [H(c.gN, c.gK, c.n, 0), Math.pow(1 - c.gK / c.gN, c.n), 1 - (c.n * c.gK) / c.gN], EPS);
+  const { gN, gK, n } = v;
+  const soll = H(gN, gK, n, 0);
+  return {
+    promptHtml: `Eine Lieferung enthält <strong>${gN}</strong> Bauteile, davon sind <strong>${gK}</strong> defekt. Für eine Kontrolle werden <strong>${n}</strong> Teile ohne Zurücklegen entnommen.<br><strong>Mit welcher Wahrscheinlichkeit ist keines davon defekt?</strong>` + ANTWORT,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "P(X = 0)",
+    hinweis: (roh, x) => {
+      if (nahe(x, Math.pow(1 - gK / gN, n), TOL)) return `Das ist mit Zurücklegen gerechnet. Nach jedem einwandfreien Teil ist eines weniger übrig: ${gN - gK}/${gN} · ${gN - gK - 1}/${gN - 1} · …`;
+      if (nahe(x, 1 - (n * gK) / gN, TOL)) return "Wahrscheinlichkeiten von „defekt“ dürfen nicht einfach n-mal abgezogen werden. Alle Teile müssen aus den einwandfreien stammen.";
+      return "Alle n Teile aus den N − K einwandfreien: (N − K über n) : (N über n).";
+    },
+    tipps: ["Keines defekt heißt: alle aus den einwandfreien Teilen.", `P = (${gN - gK} über ${n}) : (${gN} über ${n})`],
+    musterloesungHtml: `P(X = 0) = ${bruch(binomHtml(gN - gK, n), binomHtml(gN, n))} = ${bruch(binom(gN - gK, n), binom(gN, n))} ≈ <strong>${num(soll)}</strong>.<br>` +
+      `Ebenso über den Baum: ${Array.from({ length: n }, (_, i) => bruch(gN - gK - i, gN - i)).join(" · ")} ≈ ${num(soll)}. Mit Zurücklegen wären es ${num(Math.pow(1 - gK / gN, n))}.`,
+  };
+}
+
+// ---------- LS: mindestens eines defekt ----------
+function generateLS() {
+  const v = ohneKollision(LM_KANDIDATEN(), (c) => [1 - H(c.gN, c.gK, c.n, 0), 1 - Math.pow(1 - c.gK / c.gN, c.n), H(c.gN, c.gK, c.n, 0), H(c.gN, c.gK, c.n, 1)], EPS);
+  const { gN, gK, n } = v;
+  const p0 = H(gN, gK, n, 0), soll = 1 - p0;
+  return {
+    promptHtml: `Eine Lieferung enthält <strong>${gN}</strong> Bauteile, davon sind <strong>${gK}</strong> defekt. Es werden <strong>${n}</strong> Teile ohne Zurücklegen geprüft.<br><strong>Mit welcher Wahrscheinlichkeit wird mindestens ein defektes Teil gefunden?</strong>` + ANTWORT,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "P(X ≥ 1)",
+    hinweis: (roh, x) => {
+      if (nahe(x, 1 - Math.pow(1 - gK / gN, n), TOL)) return "Mit Zurücklegen gerechnet. Ohne Zurücklegen: P(X = 0) hypergeometrisch, dann das Gegenereignis.";
+      if (nahe(x, p0, TOL)) return "Das ist P(keines defekt). Gefragt ist das Gegenereignis.";
+      if (nahe(x, H(gN, gK, n, 1), TOL)) return "Das ist „genau eines“. Mindestens eines umfasst auch zwei, drei, … — über das Gegenereignis „keines“ geht es schneller.";
+      return "P(X ≥ 1) = 1 − P(X = 0).";
+    },
+    tipps: ["Gegenereignis: keines defekt.", "P(X = 0) = (N − K über n) : (N über n)"],
+    musterloesungHtml: `P(X = 0) = ${bruch(binomHtml(gN - gK, n), binomHtml(gN, n))} = ${bruch(binom(gN - gK, n), binom(gN, n))} ≈ ${num(p0)}.<br>` +
+      `P(X ≥ 1) = 1 − ${num(p0)} ≈ <strong>${num(soll)}</strong>`,
+  };
+}
+
+// ---------- LK: wie viele Teile prüfen? ----------
+const LK_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const gN of [20, 30, 40, 50, 60]) for (let gK = 2; gK <= 6; gK++) for (const q of [0.9, 0.95]) {
+    let n = 1;
+    while (1 - H(gN, gK, n, 0) < q) n++;   // endet: bei n = N − K + 1 ist sicher ein defektes dabei
+    let nBin = 1;
+    while (1 - Math.pow(1 - gK / gN, nBin) < q) nBin++;
+    out.push({ gN, gK, q, n, nBin });
+  }
+  return out;
+});
+function generateLK() {
+  const v = ohneKollision(LK_KANDIDATEN(), (c) => [c.n, c.n - 1, c.nBin], 0.5);
+  const { gN, gK, q, n } = v;
+  return {
+    promptHtml: `Eine Lieferung enthält <strong>${gN}</strong> Bauteile, davon sind <strong>${gK}</strong> defekt. Es werden Teile ohne Zurücklegen geprüft.<br><strong>Wie viele Teile muss man mindestens prüfen, damit man mit einer Wahrscheinlichkeit von mindestens ${num(q * 100, 0)}&nbsp;% wenigstens ein defektes findet?</strong><br><span class="progress-note">Antworte mit einer ganzen Zahl.</span>`,
+    correct: n,
+    tolerance: 0.5,
+    placeholder: "Anzahl",
+    hinweis: (roh, x) => {
+      if (nahe(x, n - 1, 0.5)) return `Einer zu wenig: Bei ${n - 1} Teilen ist P(mindestens ein defektes) ≈ ${num(1 - H(gN, gK, n - 1, 0))} — noch unter ${num(q, 2)}.`;
+      if (nahe(x, v.nBin, 0.5)) return "So viele bräuchte man mit Zurücklegen. Ohne Zurücklegen steigt die Chance schneller, weil geprüfte einwandfreie Teile nicht wiederkommen — rechne hypergeometrisch.";
+      return "Suche das kleinste n mit 1 − (N − K über n) : (N über n) ≥ " + num(q, 2) + ".";
+    },
+    tipps: ["P(mindestens ein defektes) = 1 − P(keines defekt)", "P(keines) = (N − K über n) : (N über n) — für n = 1, 2, 3, … ausrechnen"],
+    musterloesungHtml: `n = ${n - 1}: 1 − ${bruch(binomHtml(gN - gK, n - 1), binomHtml(gN, n - 1))} ≈ ${num(1 - H(gN, gK, n - 1, 0))} &lt; ${num(q, 2)}; &nbsp; ` +
+      `n = ${n}: 1 − ${bruch(binomHtml(gN - gK, n), binomHtml(gN, n))} ≈ ${num(1 - H(gN, gK, n, 0))} ≥ ${num(q, 2)}.<br>Man muss mindestens <strong>${n}</strong> Teile prüfen.`,
+  };
+}
+
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Die fehlende Wahrscheinlichkeit", abschnitt: "sec-zufallsgroesse", generate: generateE1 },
   { schwierigkeit: "einfach", titel: "Erwartungswert aus einer Tabelle", abschnitt: "sec-erwartungswert", generate: generateE2 },
   { schwierigkeit: "einfach", titel: "Pfade zählen", abschnitt: "sec-binomialkoeffizient", generate: generateE3 },
   { schwierigkeit: "einfach", titel: "Genau k Treffer", abschnitt: "sec-formel", generate: generateE4 },
+  { schwierigkeit: "einfach", titel: "Ohne Zurücklegen: genau k", abschnitt: "sec-hypergeometrisch", generate: generateLE },
   { schwierigkeit: "mittel", titel: "Standardabweichung", abschnitt: "sec-erwartungswert", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Ein faires Glücksrad", abschnitt: "sec-erwartungswert", generate: generateM2 },
   { schwierigkeit: "mittel", titel: "Höchstens k fehlerhaft", abschnitt: "sec-kumuliert", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Erwartungswert und Streuung", abschnitt: "sec-kenngroessen", generate: generateM4 },
+  { schwierigkeit: "mittel", titel: "Kein defektes Teil", abschnitt: "sec-hypergeometrisch", generate: generateLM },
   { schwierigkeit: "schwierig", titel: "Mindestens k Treffer", abschnitt: "sec-kumuliert", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Zwischen zwei Grenzen", abschnitt: "sec-kumuliert", generate: generateS2 },
   { schwierigkeit: "schwierig", titel: "Wenn p größer als 0,5 ist", abschnitt: "sec-kumuliert", generate: generateS3 },
   { schwierigkeit: "schwierig", titel: "Wie oft mindestens?", abschnitt: "sec-parameter", generate: generateS4 },
+  { schwierigkeit: "schwierig", titel: "Mindestens ein defektes Teil", abschnitt: "sec-hypergeometrisch", generate: generateLS },
   { schwierigkeit: "komplex", titel: "Erwartet — und wie wahrscheinlich genau?", abschnitt: "sec-kenngroessen", generate: generateK1 },
   { schwierigkeit: "komplex", titel: "Wie viele Parkplätze?", abschnitt: "sec-parameter", generate: generateK2 },
   { schwierigkeit: "komplex", titel: "Wie gut muss man sein?", abschnitt: "sec-parameter", generate: generateK3 },
   { schwierigkeit: "komplex", titel: "Drei Lieferungen", abschnitt: "sec-kumuliert", generate: generateK4 },
+  { schwierigkeit: "komplex", titel: "Wie viele Teile prüfen?", abschnitt: "sec-hypergeometrisch", generate: generateLK },
 ];

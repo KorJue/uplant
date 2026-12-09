@@ -26,8 +26,8 @@
 // Farbcodierung wie in Thema 5: gesuchte Fläche und beobachtete Säule grün, Glockenkurve blau,
 // μ violett, σ und Grenzen rot, Ausgangslage grau gestrichelt.
 
-import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-normal.js?v=3";
+import { mountUebungsaufgaben } from "../../../aufgaben.js?v=8";
+import { AUFGABEN, parseZahl } from "./aufgaben-normal.js?v=4";
 
 // ---------- Helfer ----------
 
@@ -856,6 +856,57 @@ function mountQuiz(container, { q, options, correct, explain }) {
   container.appendChild(feedback);
 }
 
+// ================= 9. Stetige Zufallsgrößen (nur Leistungskurs) =================
+//
+// Drei Dichten auf [0; 10] mit Stammfunktionen, die die Seite exakt kennt: gleichverteilt, linear steigend,
+// Parabel. Oben die Fläche unter f von 0 bis x, unten F(x) als Punkt auf der Verteilungsfunktion — dieselbe
+// Zahl, einmal als Fläche, einmal als Höhe. Die Tangente unten hat die Steigung f(x) (F′ = f). Gerechnet wird
+// mit den geschlossenen Formeln, nicht mit der gezeichneten Fläche.
+const SZ_DICHTEN = {
+  gleich: { f: () => 0.1, F: (x) => x / 10, mu: 5, muText: "5",
+    fHtml: () => bruch(1, 10), FHtml: (x) => bruch(x, 10), muHtml: bruch("10²", 20) },
+  dreieck: { f: (x) => x / 50, F: (x) => (x * x) / 100, mu: 20 / 3, muText: "20 : 3",
+    fHtml: (x) => bruch(x, 50), FHtml: (x) => bruch(`${x}²`, 100), muHtml: `${bruch("10³", 150)} = ${bruch(20, 3)}` },
+  parabel: { f: (x) => (3 * x * (10 - x)) / 500, F: (x) => (15 * x * x - x * x * x) / 500, mu: 5, muText: "5",
+    fHtml: (x) => bruch(`3 · ${x} · (10 − ${x})`, 500), FHtml: (x) => bruch(`15 · ${x}² − ${x}³`, 500), muHtml: bruch("10⁴ − 0,75 · 10⁴", 500) },
+};
+const SZ_NAME = { gleich: "f(x) = 1 : 10", dreieck: "f(x) = x : 50", parabel: "f(x) = 3x(10 − x) : 500" };
+
+function renderStetig() {
+  const art = document.getElementById("sz-art").value;
+  const x = reglerP("sz-x", 1);
+  const d = SZ_DICHTEN[art];
+  setzeAnzeige("sz-x-anzeige", num(x, 1));
+  const xt = num(x, 1);
+  // Oben: Dichte mit Fläche von 0 bis x.
+  const rf = rahmen({ xmin: 0, xmax: 10, ymax: 0.25, ySchritt: 0.05, xSchritt: 1, hoehe: 220, xName: "x", yName: "Dichte f(x)" });
+  flaecheUnter(rf, d.f, 0, x, { "data-rolle": "flaeche" });
+  kurve(rf, d.f, 0, 10, { "data-rolle": "dichte" });
+  senkrechte(rf, x, "nv-grenze", { "data-rolle": "grenze" });
+  punkt(rf, x, d.f(x), "nv-punkt", { "data-rolle": "fx" });
+  muLinie(rf, d.mu);
+  zeige("sz-mount-f", rf.svg);
+  // Unten: Verteilungsfunktion, bis x durchgezogen, danach gestrichelt; Tangente mit Steigung f(x).
+  const rF = rahmen({ xmin: 0, xmax: 10, ymax: 1, ySchritt: 0.25, xSchritt: 1, hoehe: 220, xName: "x", yName: "F(x) = P(X ≤ x)" });
+  kurve(rF, d.F, 0, 10, { class: "bk-kurve sz-rest", "data-rolle": "F-ganz" });
+  if (x > 0) kurve(rF, d.F, 0, x, { "data-rolle": "F" });
+  const a = Math.max(0, x - 1.2), b = Math.min(10, x + 1.2);
+  rF.svg.appendChild(svgEl("line", { x1: rF.X(a).toFixed(2), y1: rF.Y(d.F(x) + d.f(x) * (a - x)).toFixed(2), x2: rF.X(b).toFixed(2), y2: rF.Y(d.F(x) + d.f(x) * (b - x)).toFixed(2), class: "sz-tangente", "data-rolle": "tangente" }));
+  punkt(rF, x, d.F(x), "nv-punkt", { "data-rolle": "Fx" });
+  zeige("sz-mount-F", rF.svg);
+
+  const Fx = d.F(x), fx = d.f(x);
+  setzeHtml("sz-bilanz",
+    `${SZ_NAME[art]} auf [0; 10], sonst 0. Gesamtfläche F(10) = 1.<br>` +
+    `<span class="wa">F(${xt}) = P(X ≤ ${xt}) = ∫<sub>0</sub><sup>${xt}</sup> f(t) dt = ${d.FHtml(xt)} ${zeichen(Fx)} <strong data-rolle="F">${num(Fx)}</strong></span> — die grüne Fläche oben, der Punkt unten.<br>` +
+    `F′(${xt}) = f(${xt}) = ${d.fHtml(xt)} ${zeichen(fx)} <strong data-rolle="f">${num(fx)}</strong> — die Steigung der Tangente unten.<br>` +
+    `<span class="wr">μ = ∫<sub>0</sub><sup>10</sup> x · f(x) dx = ${d.muHtml} ${zeichen(d.mu)} <strong data-rolle="mu">${num(d.mu)}</strong></span> (violett).`);
+  const steil = art === "gleich" ? "Die Dichte ist überall gleich hoch, also wächst F gleichmäßig: eine Gerade."
+    : art === "dreieck" ? "Die Dichte wird nach rechts höher, also wird F nach rechts immer steiler."
+    : "Die Dichte ist in der Mitte am höchsten: Dort ist F am steilsten, F hat bei x = 5 eine Wendestelle.";
+  setzeAnzeige("sz-text", `Links von ${xt} liegt die Fläche ${num(Fx)} — mit dieser Wahrscheinlichkeit ist X höchstens ${xt}. ${steil}`);
+}
+
 const QUIZZE = {
   "quiz-wachsen": {
     q: "Bei einer Bernoulli-Kette wird n vervierfacht, p bleibt gleich. Was geschieht mit der Breite σ des Histogramms?",
@@ -905,6 +956,17 @@ const QUIZZE = {
     correct: 2,
     explain: "164 = 172 − 8 und 180 = 172 + 8: Das ist genau die σ-Umgebung μ ± σ, also Φ(1) − Φ(−1) ≈ 0,683. 34,1 % ist nur die Hälfte (von μ bis μ + σ), 95,4 % gehört zu μ ± 2σ.",
   },
+  "quiz-stetig": {
+    q: "Eine stetige Zufallsgröße X hat die Dichte f mit f(3) = 0,2. Was bedeutet das?",
+    options: [
+      "P(X = 3) = 0,2",
+      "P(X ≤ 3) = 0,2",
+      "Für kleine h ist P(3 ≤ X ≤ 3 + h) ≈ 0,2 · h; P(X = 3) selbst ist 0.",
+      "Nichts — eine Dichte darf nie kleiner als 1 sein.",
+    ],
+    correct: 2,
+    explain: "Wahrscheinlichkeiten sind Flächen unter f. Über einem schmalen Streifen der Breite h bei 3 ist die Fläche ungefähr Höhe mal Breite, 0,2 · h; für einen einzelnen Punkt ist die Breite 0, also P(X = 3) = 0. P(X ≤ 3) wäre die ganze Fläche links von 3, F(3).",
+  },
   "quiz-umkehr": {
     q: "Füllgewicht normalverteilt mit μ = 500 g und σ = 5 g. Welches Gewicht unterschreiten nur 5 % der Packungen?",
     options: ["≈ 508,2 g", "≈ 495,0 g", "≈ 490,2 g", "≈ 491,8 g"],
@@ -925,6 +987,7 @@ const REGLER = [
   [["an-aufgabe", "an-t"], renderAnwendung],
   [["nv-mu", "nv-sigma", "nv-art", "nv-a", "nv-b", "nv-regeln"], renderNormal],
   [["uk-mu", "uk-sigma", "uk-art", "uk-gamma"], renderUmkehr],
+  [["sz-art", "sz-x"], renderStetig],
 ];
 for (const [ids, render] of REGLER) {
   ids.forEach((id) => {

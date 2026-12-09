@@ -74,6 +74,13 @@
   .ni { color: #b3650a; font-weight: 700; }
   .fu { color: #5b6570; font-size: 7.3px; }
   .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  /* Leistungskurs-Kästen (wie auf der Seite): violett umrandet, links breiter, mit der Marke „LK“. Im
+     Grundkurs überspringt man sie; nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
+  .lk-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 2mm;
+    background: #ede9fe; color: #4c1d95; font-size: 7px; letter-spacing: 0.04em; vertical-align: 0.3px;
+  }
 </style>
 </head>
 <body>
@@ -221,6 +228,22 @@
     <div class="box" style="border-style:dashed;background:#f7f8fa">
       <h2 style="color:#5b6570">Ausblick</h2>
       <p>Sind A und B <b>unabhängig</b>, ist Umdrehen überflüssig: P<sub>B</sub>(A) = P(A) (Thema 4). Beim <b>Testen von Hypothesen</b> kehrt dieselbe Frage wieder: Wie wahrscheinlich ist eine Beobachtung unter einer Annahme — und nicht umgekehrt?</p>
+    </div>
+
+    <div class="box full lk">
+      <h2>Tests hintereinander: Bayes in Chancen-Form <span class="lk-marke">LK</span></h2>
+      <div class="zwei">
+        <div>
+          <p>Chance <span class="f">O = P : (1 − P)</span>, zurück <span class="f">P = O : (1 + O)</span>.</p>
+          <p class="zentral f">Chance nachher = Chance vorher · LQ, &nbsp; LQ = <span class="bruch"><span class="z">Sensitivität</span><span>1 − Spezifität</span></span></p>
+          <p>t positive Tests, die unabhängig irren: <span class="f">· LQ<sup>t</sup></span>. Negativer Test: Faktor <span class="f">(1 − Sensitivität) : Spezifität</span>.</p>
+        </div>
+        <div>
+          <p><b>Schnelltest</b> 96 % / 99 %, Prävalenz 1 %: <span class="f">LQ = 0,96 : 0,01 = 96</span>, Chance vorher 1 : 99.</p>
+          <p>Ein positiver Test: <span class="f">96 : 99 ≈ 0,9697</span>, P ≈ 0,4923. Zwei: <span class="f">96² : 99 ≈ 93,09</span>, P ≈ 0,9894.</p>
+          <p class="bu">Wiederholt man denselben Test an derselben Probe, irrt er oft gleich — dann nicht zweimal mit LQ multiplizieren.</p>
+        </div>
+      </div>
     </div>
 
   </div>

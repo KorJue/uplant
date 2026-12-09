@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Bedingte Wahrscheinlichkeit</h1>
-  <p>Ein Selbstlernpfad: Wie ändert eine Zusatzinformation eine Wahrscheinlichkeit? Mit beweglichen Zeichnungen, Kontrollfragen, sechzehn Übungsaufgaben und einer Selbsteinschätzung, die deine Ergebnisse auswertet.</p>
+  <p>Ein Selbstlernpfad: Wie ändert eine Zusatzinformation eine Wahrscheinlichkeit? Mit beweglichen Zeichnungen, Kontrollfragen, zwanzig Übungsaufgaben und einer Selbsteinschätzung, die deine Ergebnisse auswertet.</p>
 </header>
 
 <main class="menu-main">
@@ -33,7 +33,9 @@
       <li>wie man sie aus einer <span class="term">Vierfeldertafel</span> abliest — und dass die Reihenfolge (Zeile oder Spalte als Bedingung) einen Unterschied macht</li>
       <li>die <span class="term">Formel</span> P<sub>A</sub>(B) = P(A ∩ B) : P(A), hergeleitet aus der Pfadmultiplikationsregel und im Flächenmodell sichtbar gemacht</li>
       <li>einen typischen Fehler beim Aufstellen von Baumdiagrammen aus einer Vierfeldertafel zu erkennen und zu vermeiden</li>
+      <li>erklären, warum eine Gesamtquote anders ausfallen kann als alle Teilquoten — das <span class="term">Simpson-Paradoxon</span> <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Die Abschnitte 1 bis 5 gehören zu beiden Kursen. Abschnitt 6 trägt die Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span>: Er ist nur für den Leistungskurs, steht eingeklappt am Ende, und im Grundkurs baut nichts auf ihm auf.</p>
     <div class="notation-box">
       <span class="box-label">Schreibweisen — dieselbe Sache, verschiedene Bücher</span>
       Auf dieser Seite steht die Schreibweise aus <strong>Bigalke/Köhler</strong>: Die Bedingung steht tief gestellt vor der Klammer. In anderen Lehrwerken und in vielen Formelsammlungen steht sie in der Klammer hinter einem senkrechten Strich:
@@ -170,6 +172,47 @@
     </div>
   </section>
 
+  <!-- 6. Simpson-Paradoxon (nur Leistungskurs) -->
+  <section class="card leistungskurs-teil" id="sec-simpson">
+    <h2>6. Teilquoten und Gesamtquote: das Simpson-Paradoxon <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Der Abschnitt vergleicht bedingte Wahrscheinlichkeiten zweier Gruppen und zeigt, wie sich ein Vergleich beim Zusammenfassen umkehren kann; im Grundkurs kannst du ihn überspringen — nichts baut darauf auf.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Zwei Verfahren A und B zur Behandlung von Nierensteinen werden verglichen. Bei kleinen Steinen (K) heilt A 93&nbsp;% der Fälle, B 87&nbsp;%; bei großen Steinen (G) heilt A 73&nbsp;%, B 69&nbsp;%. A ist also in <strong>beiden</strong> Gruppen besser. Ist A dann auch insgesamt besser? Das hängt davon ab, wie viele große Steine jedes Verfahren behandelt hat. H heißt „geheilt“; P<sub>A ∩ G</sub>(H) ist die Heilungsquote von A bei großen Steinen.</p>
+      <p>Im Flächenmodell ist jedes Verfahren ein Quadrat: links die kleinen, rechts die großen Steine, so breit wie ihr Anteil. Grün ist, wer geheilt wurde — die grüne Fläche ist die Gesamtquote. Die gestrichelte Linie liegt auf der Höhe, bei der ein gleichmäßig grünes Quadrat dieselbe Fläche hätte. Schieb den Anteil großer Steine bei A und bei B hin und her.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Anteil großer Steine bei A: <input type="range" id="sp-wa" min="0" max="100" step="5" value="75" style="vertical-align:middle;width:9rem"> <span id="sp-wa-anzeige" class="wert"></span></label>
+          <label>bei B: <input type="range" id="sp-wb" min="0" max="100" step="5" value="25" style="vertical-align:middle;width:9rem"> <span id="sp-wb-anzeige" class="wert"></span></label>
+        </div>
+        <div class="fm-wrap" id="sp-mount"></div>
+        <div class="th-bilanz" id="sp-bilanz"></div>
+        <div id="sp-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Die Gesamtquote ist ein gewichtetes Mittel</span>
+        Nach der Pfadregel im Baum, der mit A beginnt (erst K oder G, dann H):
+        <div class="formula-block">P<sub>A</sub>(H) = P<sub>A</sub>(K) · P<sub>A ∩ K</sub>(H) + P<sub>A</sub>(G) · P<sub>A ∩ G</sub>(H)</div>
+        Die Gewichte P<sub>A</sub>(K) und P<sub>A</sub>(G) ergeben zusammen 1. Deshalb liegt die Gesamtquote immer zwischen den beiden Teilquoten — bei A zwischen 73&nbsp;% und 93&nbsp;%, bei B zwischen 69&nbsp;% und 87&nbsp;% — und zwar umso näher an der Quote der großen Steine, je mehr große Steine dabei sind. Behandelt A überwiegend große Steine und B überwiegend kleine, kann die Gesamtquote von A unter der von B liegen, obwohl A in jeder Gruppe besser ist: das <strong>Simpson-Paradoxon</strong>. Bei gleicher Zusammensetzung kann das nicht passieren.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — eine Studie zu Nierensteinen</span>
+        In einer Studie aus dem Jahr 1986 (Charig u.&nbsp;a., British Medical Journal) wurden je 350 Fälle mit den Verfahren A und B behandelt:
+        <table class="vft-mini">
+          <tr><th></th><th>kleine Steine</th><th>große Steine</th><th>insgesamt</th></tr>
+          <tr><th>A</th><td>81 von 87 ≈ 93,1&nbsp;%</td><td>192 von 263 ≈ 73,0&nbsp;%</td><td>273 von 350 = 78,0&nbsp;%</td></tr>
+          <tr><th>B</th><td>234 von 270 ≈ 86,7&nbsp;%</td><td>55 von 80 ≈ 68,8&nbsp;%</td><td>289 von 350 ≈ 82,6&nbsp;%</td></tr>
+        </table>
+        A ist in beiden Gruppen besser, insgesamt aber schlechter: 263 der 350 A-Fälle waren große Steine (≈ 75&nbsp;%), bei B nur 80 (≈ 23&nbsp;%). Die schweren Fälle ziehen die Gesamtquote von A nach unten. Die Quoten im Flächenmodell oben sind die gerundeten Teilquoten dieser Studie.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — Gesamtquoten nicht vorschnell vergleichen</span>
+        Wer nur die Gesamtquoten 78&nbsp;% und 82,6&nbsp;% vergleicht, hält B für das bessere Verfahren. Ein fairer Vergleich teilt nach dem Merkmal auf, das die Quote stark beeinflusst — hier die Größe des Steins — oder sorgt dafür, dass beide Gruppen gleich zusammengesetzt sind, etwa durch Auslosen, wer welches Verfahren bekommt.
+      </div>
+      <div class="quiz" id="quiz-simpson"></div>
+    </details>
+  </section>
+
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
     <h2>Innermathematische Zusammenhänge</h2>
@@ -195,7 +238,7 @@
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
     <h2>Übungsaufgaben</h2>
-    <p>Sechzehn Aufgaben, vier auf jeder Stufe. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Wahrscheinlichkeiten darfst du als Dezimalzahl, in Prozent oder als Bruch eingeben.</p>
+    <p>Zwanzig Aufgaben, fünf auf jeder Stufe; die mit der Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span> gehören zum Leistungskurs. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Wahrscheinlichkeiten darfst du als Dezimalzahl, in Prozent oder als Bruch eingeben.</p>
     <div id="exercises-mount"></div>
     <h3>Am Baum und an der Tafel ausfüllen</h3>
     <p>Aufgaben, bei denen du direkt ins Baumdiagramm und in die Vierfeldertafel schreibst.</p>
@@ -211,6 +254,7 @@
       <li data-abschnitt="sec-vft-bedingt">Ich kann bedingte Wahrscheinlichkeiten aus einer Vierfeldertafel berechnen — mit der Zeile oder der Spalte als Bedingung.</li>
       <li data-abschnitt="sec-formel">Ich kann die Formel P_A(B) = P(A ∩ B) : P(A) herleiten und im Flächenmodell deuten.</li>
       <li data-abschnitt="sec-stolperstelle">Ich erkenne, wenn in einem Baum statt bedingter Wahrscheinlichkeiten Zellenwerte an den Ästen stehen.</li>
+      <li data-abschnitt="sec-simpson">Ich kann eine Gesamtquote als gewichtetes Mittel der Teilquoten berechnen und das Simpson-Paradoxon erklären. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -226,6 +270,6 @@
 
 <script src="../../../../assets/lehrkraft.js"></script>
 <script src="../../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="lernpfad.js?v=5"></script>
+<script type="module" src="lernpfad.js?v=6"></script>
 </body>
 </html>

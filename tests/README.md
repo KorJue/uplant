@@ -36,6 +36,7 @@ das vorinstallierte Chromium unter `/opt/pw-browsers/chromium`
 | `themen/test-*.js` | Der Fachinhalt eines einzelnen Grundwissen-Themas — für jedes der 34 Themen eine Datei, benannt nach seinem Verzeichnis. |
 | `klasse-8/test-terme-arbeitsblaetter.js` | Die Arbeitsblätter zur Lernkontrolle der fünf Termseiten (`tools/arbeitsblatt/`): erzeugt sie neu und prüft Verweise in den Hinweisen für Lehrkräfte, PDF (eine Seite A4 hoch, schmale kleine Kopfzeile mit Thema und Datum, auf dem Stand des Skripts — Zeichenbestand über `pdftotext`), Layout im Druckmodus (nichts abgeschnitten, Seite bis unten genutzt, Felder ≥ 10 mm), Abdeckung (Aufgabe k ↔ Abschnitt k), jede Gleichung und jedes Fehlerbeispiel mit `tests/lib/polynom.js`, die Figuren aus dem SVG, die Auswertungszeilen gegen die Achtung-Kästen der Seite und den Vorgriff. Teile einzeln über `UPLANT_NUR`. |
 | `physik/test-arbeitsblaetter.js` | Die Arbeitsblätter mit Lösungen der drei Physikseiten zur thermischen Ausdehnung (`tools/arbeitsblatt/ta-arbeitsblaetter.py`, nach der Vorlage des Projektinhabers): erzeugt sie neu und prüft Verweise in den Hinweisen für Lehrkräfte, PDFs (Arbeitsblatt zwei Seiten, Lösungen eine, A4 hoch, auf dem Stand des Skripts, Verweise anklickbar), das Layout jeder Seite, Aufbau und Abdeckung der Abschnitte, Lücken gegen die Fachbegriffe, jede gerechnete Zahl mit eigenen Formeln und den Tabellenwerten der Seiten, die Figuren aus dem SVG (Erwärmungskurve, Übergänge, Messreihe, Bimetall, Gay-Lussac-Gerade, Hyperbel) und den Vorgriff. Nur geprüfte Verweise nach außen (`GEPRUEFTE_LINKS`). |
+| `mss13/test-arbeitsblaetter.js` | Die Arbeitsblätter der acht Themen der Wahrscheinlichkeitsrechnung (`tools/arbeitsblatt/st-arbeitsblaetter.py`): erzeugt sie neu und prüft Verweise in den Hinweisen für Lehrkräfte (mit dem Code für alle Bereiche), PDFs (so viele Seiten wie das Blatt, A4 hoch, auf dem Stand des Skripts), das Layout jeder Seite (Arbeitsblatt zwei Seiten bis unten genutzt, Felder ≥ 8 mm), die Abdeckung (Aufgabe k ↔ Abschnitt k, LK-Aufgaben violett mit Marke hinter den Grundkurs-Aufgaben, „Finde den Fehler“ zuletzt und nur Grundkurs), jede gerechnete Zahl (`data-art`) mit eigenem Rechenweg samt „=“/„≈“, jedes Fehlerbeispiel, dass jede Angabe in der Aufgabe steht (oder ein geprüftes Zwischenergebnis ist), Bäume, Vierfeldertafeln, Histogramme und Mengen aus dem Blatt, die Auswertungszeilen gegen die Achtung-Kästen (jeder Kasten kommt vor) und den Vorgriff. Teile über `UPLANT_NUR`, Themen über `UPLANT_THEMEN=5,6`. |
 | `klasse-8/test-*.js` | Der Fachinhalt einer Klasse-8-Seite. Diese Seiten haben keinen gemeinsamen Bauplan, deshalb bringt jede Datei ihr eigenes Gerüst mit — bis hin zur Konstruktion mit echten Mausklicks auf die Zeichenfläche. |
 
 `lib/` enthält die geteilten Bausteine:
@@ -118,6 +119,17 @@ Mittelwert, Varianz und Trefferquote zur Binomialverteilung passen. Kurven in st
 Toleranz in x verglichen (die Punkte stehen auf 0,01 Bildpunkte gerundet im SVG). Die Leistungskurs-Teile prüft
 `pruefeKurse()`; `test-aufgaben-abschnitte.js` und `test-selbsteinschaetzung.js` kennen sie ebenfalls (Marke an
 Aufgaben und Ich-kann-Sätzen, Sprung im eingeklappten Rest).
+
+Die Prüfungen der Themen 1–6 (`test-grundbegriffe.js` … `test-normalverteilung.js`) prüfen ihren Leistungskursabschnitt
+ebenso über `pruefeKurse()` und `pruefeFormelsammlung()` und rechnen ihn mit eigenen Verfahren nach: Thema 1 zählt die
+Plätze der Produktregel und liest die Geburtstagskurven zurück (Beschriftung frei von den Kurven), Thema 2 misst die
+Flächen der zwei Flächenmodelle des Simpson-Paradoxons und vergleicht ganzzahlig, Thema 3 wendet die Regel von Bayes Test
+für Test an und rechnet die Chance mit `BigInt` exakt, Thema 4 bildet die drei Ereignisse aus dem Text der Auswahl und
+zählt die 36 Felder selbst, Thema 5 rechnet die hypergeometrische Verteilung mit ganzzahligen Binomialkoeffizienten und
+die Faustregel für alle Reglerstellungen nach, Thema 6 integriert die Dichten mit der Simpsonregel und misst Fläche und
+Tangente im SVG. Alle sechs haben `UPLANT_NUR` für einzelne Teile; ihre Aufgabennummern zählen fünf je Stufe (die
+LK-Aufgabe ist jeweils die fünfte). Die älteren Prüfungen der Themen 1–4 messen die Streuungsschranken mit 25 Zügen, die
+der Themen 5 und 6 mit 30; wo zweimal gemessen wurde, steht die kleinere Schranke.
 
 ## Eine fachliche Prüfung schreiben
 

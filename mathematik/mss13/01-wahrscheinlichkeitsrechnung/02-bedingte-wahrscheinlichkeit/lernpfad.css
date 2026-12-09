@@ -550,3 +550,10 @@
 :root[data-theme="dark"] .fm-a-nb { fill: #6fd68f; fill-opacity: 0.16; }
 :root[data-theme="dark"] .fm-na-b { fill: #ffbf6e; fill-opacity: 0.5; }
 :root[data-theme="dark"] .fm-na-nb { fill: #ffbf6e; fill-opacity: 0.16; }
+
+/* 6. Simpson-Paradoxon (nur Leistungskurs): die Gesamtquote als gestrichelte Höhe je Quadrat. */
+.sp-gesamt { stroke: #1d4ed8; stroke-width: 2; stroke-dasharray: 6 4; }
+.sp-gesamt-text { fill: #1d4ed8; }
+:root[data-theme="dark"] .sp-gesamt { stroke: #8ab4ff; }
+:root[data-theme="dark"] .sp-gesamt-text { fill: #8ab4ff; }
+.sp-quote { fill: var(--text); }

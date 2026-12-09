@@ -24,7 +24,8 @@
 "use strict";
 
 const { neuerBericht } = require("../lib/pruefen");
-const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/seite");
+const { starteBrowser, neueSeite, oeffne, setzeRegler, text, oeffneOptionale } = require("../lib/seite");
+const { pruefeKurse, pruefeFormelsammlung } = require("../lib/stochastik");
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast, pruefeStrichKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe } = require("../lib/aufgaben");
@@ -742,7 +743,7 @@ async function umkehr(page) {
 
 async function quizze(page) {
   const ids = await page.evaluate(() => [...document.querySelectorAll(".quiz[id]")].map((q) => q.id));
-  pruefe(ids.length === 9, `Kontrollfragen: ${ids.length} statt 9`);
+  pruefe(ids.length === 10, `Kontrollfragen: ${ids.length} statt 10`);
   const ohne = await page.evaluate(() => [...document.querySelectorAll("main section.card[id]")].filter((s) => s.querySelector(".widget") && !s.querySelector(".quiz")).map((s) => s.id));
   pruefe(ohne.length === 0, `Kontrollfragen: Abschnitte ohne Kontrollfrage — ${ohne.join(", ")}`);
   // Was richtig ist, wird hier nachgerechnet — nicht aus der Seite übernommen.
@@ -758,6 +759,8 @@ async function quizze(page) {
     "quiz-anwendung": (o) => o === `z = ${de((119.5 - 125) / 10, 2)} bis z = ${de((140.5 - 125) / 10, 2)}`,
     "quiz-normalverteilung": (o) => nahe(zahl(o.replace(/[^\d,]/g, "")) / 100, Phi(1) - Phi(-1), 6e-4),
     "quiz-umkehr": (o) => nahe(zahl(o.replace(/[^\d,]/g, "")), 500 + PhiInv(0.05) * 5, 0.06),
+    // f(3) = 0,2 ist eine Höhe: Wahrscheinlichkeit nur als Fläche über einem Streifen, ein Punkt hat 0.
+    "quiz-stetig": (o) => /P\(3 ≤ X ≤ 3 \+ h\) ≈ 0,2 · h/.test(o) && /P\(X = 3\) selbst ist 0/.test(o),
   };
   const stellen = [];
   for (const id of ids) {
@@ -781,10 +784,10 @@ async function selbsteinschaetzung(page) {
   await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (/^uplant-(selbsteinschaetzung|lernstand):/.test(k)) localStorage.removeItem(k); });
   await page.reload({ waitUntil: "networkidle" });
   const zeilen = await page.locator("#se-liste .se-zeile").count();
-  pruefe(zeilen === 8, `Selbsteinschätzung: ${zeilen} Punkte statt 8 (einer je Abschnitt)`);
+  pruefe(zeilen === 9, `Selbsteinschätzung: ${zeilen} Punkte statt 9 (einer je Abschnitt)`);
   // Die Punkte stehen in der Reihenfolge der Abschnitte; der fünfte führt zu den Näherungsformeln, der sechste zur Anwendung.
   const abschnitte = await page.evaluate(() => [...document.querySelectorAll("#se-liste .se-zeile, .se-liste li")].map((z) => z.dataset.abschnitt).filter(Boolean));
-  pruefe(JSON.stringify(abschnitte) === JSON.stringify(["sec-wachsen", "sec-standardisieren", "sec-glockenkurve", "sec-laplace", "sec-global", "sec-anwendung", "sec-normalverteilung", "sec-umkehr"]),
+  pruefe(JSON.stringify(abschnitte) === JSON.stringify(["sec-wachsen", "sec-standardisieren", "sec-glockenkurve", "sec-laplace", "sec-global", "sec-anwendung", "sec-normalverteilung", "sec-umkehr", "sec-stetig"]),
     `Selbsteinschätzung: die Punkte gehören zu ${abschnitte.join(", ")}`);
   for (const [nr, soll] of [[4, "#sec-global"], [5, "#sec-anwendung"]]) {
     await page.locator("#se-liste .se-zeile").nth(nr).locator("button").nth(2).click();
@@ -793,6 +796,90 @@ async function selbsteinschaetzung(page) {
     await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (/^uplant-(selbsteinschaetzung|lernstand):/.test(k)) localStorage.removeItem(k); });
     await page.reload({ waitUntil: "networkidle" });
   }
+}
+
+// ════════════════ 9. Stetige Zufallsgrößen (nur Leistungskurs) ════════════════
+
+// Die Dichte wird aus ihrer Formel in der Bilanz gelesen und hier selbst integriert (Simpson), nicht über die
+// Stammfunktionen der Seite.
+function dichteAusText(t) {
+  if (/f\(x\) = 1 : 10 auf/.test(t)) return () => 0.1;
+  if (/f\(x\) = x : 50 auf/.test(t)) return (x) => x / 50;
+  if (/f\(x\) = 3x\(10 − x\) : 500 auf/.test(t)) return (x) => (3 * x * (10 - x)) / 500;
+  return null;
+}
+function simpson(g, a, b, n = 400) {
+  if (b <= a) return 0;
+  const h = (b - a) / n;
+  let s = g(a) + g(b);
+  for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * g(a + i * h);
+  return (s * h) / 3;
+}
+// Punkte aus einem Pfad „M x y L x y …“.
+const dPunkte = (d) => [...d.matchAll(/[ML]\s*(-?[\d.]+)\s+(-?[\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+
+async function stetig(page) {
+  for (const art of ["gleich", "dreieck", "parabel"]) for (const x of [0, 0.1, 1.5, 3, 5, 6.4, 9.6, 10]) {
+    await page.evaluate(([a, xx]) => {
+      const s = document.getElementById("sz-art"); s.value = a; s.dispatchEvent(new Event("change"));
+      const r = document.getElementById("sz-x"); r.value = String(xx); r.dispatchEvent(new Event("input"));
+    }, [art, x]);
+    const wo = `Stetig (${art}, x = ${de(x, 1)})`;
+    const d = await page.evaluate(() => {
+      const lies = (sel) => {
+        const svg = document.querySelector(sel);
+        const gy = [...svg.querySelectorAll("[data-wert]")].map((l) => [+l.dataset.wert, +l.getAttribute("y1")]);
+        const gx = [...svg.querySelectorAll("[data-wert-x]")].map((l) => [+l.dataset.wertX, +l.getAttribute("x1")]);
+        const rolle = (r) => svg.querySelector(`[data-rolle="${r}"]`);
+        return { gy, gx, html: svg.outerHTML, pfade: Object.fromEntries([...svg.querySelectorAll("path[data-rolle]")].map((p) => [p.dataset.rolle, p.getAttribute("d")])),
+          kreise: Object.fromEntries([...svg.querySelectorAll("circle[data-rolle]")].map((c) => [c.dataset.rolle, [+c.getAttribute("cx"), +c.getAttribute("cy")]])),
+          linien: Object.fromEntries([...svg.querySelectorAll("line[data-rolle]")].map((l) => [l.dataset.rolle, [+l.getAttribute("x1"), +l.getAttribute("y1"), +l.getAttribute("x2"), +l.getAttribute("y2")]])),
+          mu: (rolle("x") || null) };
+      };
+      const f = lies("#sz-mount-f svg"), F = lies("#sz-mount-F svg");
+      const mu = document.querySelector("#sz-mount-f svg .bk-mu");
+      return { f, F, muX: mu ? +mu.getAttribute("x1") : NaN,
+        bilanz: document.getElementById("sz-bilanz").innerText.replace(/\s+/g, " "),
+        rolle: Object.fromEntries([...document.querySelectorAll("#sz-bilanz [data-rolle]")].map((e) => [e.dataset.rolle, e.textContent])),
+        text: document.getElementById("sz-text").textContent };
+    });
+    const f = dichteAusText(d.bilanz);
+    if (!f) { pruefe(false, `${wo}: die Dichte in der Bilanz ist nicht lesbar — „${d.bilanz}“`); continue; }
+    pruefe(nahe(simpson(f, 0, 10), 1, 1e-9), `${wo}: die Dichte hat die Gesamtfläche ${simpson(f, 0, 10)}`);
+    const Fx = simpson(f, 0, x), mu = simpson((t) => t * f(t), 0, 10);
+    // Maßstab je Bild aus zwei Gitterlinien und zwei Achsmarken.
+    const skala = (b) => {
+      const [[w0, y0], [w1, y1]] = [b.gy[0], b.gy[b.gy.length - 1]], [[u0, x0], [u1, x1]] = [b.gx[0], b.gx[b.gx.length - 1]];
+      return { wy: (y) => w0 + ((y - y0) / (y1 - y0)) * (w1 - w0), wx: (xx) => u0 + ((xx - x0) / (x1 - x0)) * (u1 - u0) };
+    };
+    const so = skala(d.f), su = skala(d.F);
+    // Oben: die Kurve ist f, die Fläche von 0 bis x hat den Inhalt F(x) (Gaußsche Trapezformel in Weltkoordinaten).
+    const kurve = dPunkte(d.f.pfade.dichte).map(([px, py]) => [so.wx(px), so.wy(py)]);
+    pruefe(kurve.every(([u, v]) => nahe(v, f(u), 1e-3)), `${wo}: die Dichtekurve weicht von f ab`);
+    if (x > 0) {
+      const ecken = dPunkte(d.f.pfade.flaeche).map(([px, py]) => [so.wx(px), so.wy(py)]);
+      let A = 0;
+      for (let i = 0; i < ecken.length; i++) { const [a1, b1] = ecken[i], [a2, b2] = ecken[(i + 1) % ecken.length]; A += a1 * b2 - a2 * b1; }
+      pruefe(nahe(Math.abs(A) / 2, Fx, 2e-3), `${wo}: die grüne Fläche hat den Inhalt ${(Math.abs(A) / 2).toFixed(4)} statt ${Fx.toFixed(4)}`);
+    } else pruefe(!d.f.pfade.flaeche, `${wo}: bei x = 0 ist eine Fläche gezeichnet`);
+    pruefe(nahe(so.wx(d.muX), mu, 0.01), `${wo}: μ steht bei ${so.wx(d.muX).toFixed(3)} statt ${mu.toFixed(3)}`);
+    // Unten: Punkt (x, F(x)), die Kurve ist F, die Tangente hat die Steigung f(x).
+    const P = d.F.kreise.Fx;
+    pruefe(nahe(su.wx(P[0]), x, 0.01) && nahe(su.wy(P[1]), Fx, 2e-3), `${wo}: der Punkt unten liegt bei (${su.wx(P[0]).toFixed(3)}; ${su.wy(P[1]).toFixed(4)}) statt (${x}; ${Fx.toFixed(4)})`);
+    const ganz = dPunkte(d.F.pfade["F-ganz"]).map(([px, py]) => [su.wx(px), su.wy(py)]);
+    pruefe(ganz.every(([u, v]) => nahe(v, simpson(f, 0, u, 40), 2e-3)), `${wo}: die Verteilungsfunktion weicht vom Integral ab`);
+    const [tx1, ty1, tx2, ty2] = d.F.linien.tangente;
+    const steigung = (su.wy(ty2) - su.wy(ty1)) / (su.wx(tx2) - su.wx(tx1));
+    const durch = su.wy(ty1) + steigung * (x - su.wx(tx1));
+    pruefe(nahe(steigung, f(x), 2e-3) && nahe(durch, Fx, 2e-3), `${wo}: die Tangente hat die Steigung ${steigung.toFixed(4)} statt f(x) = ${f(x).toFixed(4)}`);
+    pruefe(d.rolle.F === de(Fx) && d.rolle.f === de(f(x)) && d.rolle.mu === de(mu), `${wo}: Bilanz ${JSON.stringify(d.rolle)} statt ${de(Fx)}/${de(f(x))}/${de(mu)}`);
+    pruefe(d.text.includes(`liegt die Fläche ${de(Fx)}`), `${wo}: der Text nennt eine andere Fläche — „${d.text}“`);
+  }
+  const bsp = await text(page, "#sec-stetig .beispiel-box");
+  const g = (t) => t / 50;
+  pruefe(bsp.includes(`P(X ≤ 3) = ${de(simpson(g, 0, 3))}`) && bsp.includes(`P(5 ≤ X ≤ 8) = ${de(simpson(g, 0, 8))} − ${de(simpson(g, 0, 5))} = ${de(simpson(g, 5, 8))}`) && bsp.includes(`≈ ${de(simpson((t) => t * g(t), 0, 10))}`),
+    `Stetig: das Beispiel rechnet falsch — „${bsp}“`);
+  await page.evaluate(() => { const s = document.getElementById("sz-art"); s.value = "gleich"; s.dispatchEvent(new Event("change")); const r = document.getElementById("sz-x"); r.value = "3"; r.dispatchEvent(new Event("input")); });
 }
 
 // ════════════════ Übungsaufgaben ════════════════
@@ -823,7 +910,8 @@ async function aufgaben(page) {
   // Trefferwahrscheinlichkeiten), K1 (eine Kette mit σ = 10) und K4 (sechs Ketten, drei γ) — gewollt:
   // Nur bei σ = 5 oder 10 hat der z-Wert zwei Stellen und trifft die Tabelle.
   const R = 30;
-  const SCHRANKE = [23, 6, 14, 20, 21, 21, 25, 20, 21, 27, 27, 23, 9, 14, 12, 8];
+  // Zweimal gemessen (vor und nach den LK-Aufgaben), jeweils die kleinere Schranke.
+  const SCHRANKE = [23, 6, 14, 20, 21, 21, 24, 20, 21, 27, 27, 23, 9, 14, 12, 8];
 
   await pruefeAufgabe(page, bericht, {
     nr: 1, name: "E1 standardisieren", runden: R, mindestensVerschieden: SCHRANKE[0],
@@ -876,7 +964,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 5, name: "M1 lokale Näherung", runden: R, mindestensVerschieden: SCHRANKE[4],
+    nr: 6, name: "M1 lokale Näherung", runden: R, mindestensVerschieden: SCHRANKE[4],
     deute: (f) => {
       const k0 = ketteAus(f), m = f.match(/Berechne P\(X = (\d+)\) näherungsweise/);
       if (!k0 || !m) return null;
@@ -885,7 +973,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 6, name: "M2 höchstens k global", runden: R, mindestensVerschieden: SCHRANKE[5],
+    nr: 7, name: "M2 höchstens k global", runden: R, mindestensVerschieden: SCHRANKE[5],
     deute: (f) => {
       const k0 = ketteAus(f), m = f.match(/Berechne P\(X ≤ (\d+)\) näherungsweise/);
       if (!k0 || !m) return null;
@@ -895,7 +983,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 7, name: "M3 normalverteilt höchstens", runden: R, mindestensVerschieden: SCHRANKE[6],
+    nr: 8, name: "M3 normalverteilt höchstens", runden: R, mindestensVerschieden: SCHRANKE[6],
     deute: (f) => {
       const g = groesseAus(f), m = f.match(/höchstens ([\d.]+) (cm|g)\?/);
       if (!g || !m) return null;
@@ -904,7 +992,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 8, name: "M4 σ-Regeln", runden: R, mindestensVerschieden: SCHRANKE[7],
+    nr: 9, name: "M4 σ-Regeln", runden: R, mindestensVerschieden: SCHRANKE[7],
     deute: (f) => {
       const g = groesseAus(f);
       if (!g) return null;
@@ -921,7 +1009,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 9, name: "S1 mindestens a global", runden: R, mindestensVerschieden: SCHRANKE[8],
+    nr: 11, name: "S1 mindestens a global", runden: R, mindestensVerschieden: SCHRANKE[8],
     deute: (f) => {
       const k0 = ketteAus(f), m = f.match(/Berechne P\(X ≥ (\d+)\) näherungsweise/);
       if (!k0 || !m) return null;
@@ -930,7 +1018,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 10, name: "S2 zwischen global", runden: R, mindestensVerschieden: SCHRANKE[9],
+    nr: 12, name: "S2 zwischen global", runden: R, mindestensVerschieden: SCHRANKE[9],
     deute: (f) => {
       const k0 = ketteAus(f), m = f.match(/Berechne P\((\d+) ≤ X ≤ (\d+)\) näherungsweise/);
       if (!k0 || !m) return null;
@@ -940,7 +1028,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 11, name: "S3 normalverteilt zwischen", runden: R, mindestensVerschieden: SCHRANKE[10],
+    nr: 13, name: "S3 normalverteilt zwischen", runden: R, mindestensVerschieden: SCHRANKE[10],
     deute: (f) => {
       const g = groesseAus(f), m = f.match(/zwischen ([\d.]+) (?:cm|g) und ([\d.]+) (?:cm|g)\?/);
       if (!g || !m) return null;
@@ -949,7 +1037,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 12, name: "S4 Grenze gesucht", runden: R, mindestensVerschieden: SCHRANKE[11],
+    nr: 14, name: "S4 Grenze gesucht", runden: R, mindestensVerschieden: SCHRANKE[11],
     deute: (f) => {
       const g = groesseAus(f), m = f.match(/Welchen Wert c (unterschreiten|überschreiten) (?:nur )?(\d+(?:,\d+)?) % der Werte/);
       if (!g || !m) return null;
@@ -959,7 +1047,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 13, name: "K1 Überbuchung", runden: R, mindestensVerschieden: SCHRANKE[12],
+    nr: 16, name: "K1 Überbuchung", runden: R, mindestensVerschieden: SCHRANKE[12],
     deute: (f) => {
       const m = f.match(/hat (\d+) Plätze\. .* Wahrscheinlichkeit (\d,\d+) .* verkauft (\d+) Tickets/);
       if (!m) return null;
@@ -969,7 +1057,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 14, name: "K2 σ gesucht", runden: R, mindestensVerschieden: SCHRANKE[13],
+    nr: 17, name: "K2 σ gesucht", runden: R, mindestensVerschieden: SCHRANKE[13],
     deute: (f) => {
       const m = f.match(/Sollgewicht μ = ([\d.]+) g; .* Höchstens (\d+) % der Packungen dürfen weniger als ([\d.]+) g/);
       if (!m) return null;
@@ -980,7 +1068,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 15, name: "K3 μ gesucht", runden: R, mindestensVerschieden: SCHRANKE[14],
+    nr: 18, name: "K3 μ gesucht", runden: R, mindestensVerschieden: SCHRANKE[14],
     deute: (f) => {
       const m = f.match(/Auf Packungen steht „([\d.]+) g“\. .* σ = (\d+) g ab; .* Höchstens (\d+) % der Packungen/);
       if (!m) return null;
@@ -989,7 +1077,7 @@ async function aufgaben(page) {
     },
   });
   await pruefeAufgabe(page, bericht, {
-    nr: 16, name: "K4 Bereich um μ", runden: R, mindestensVerschieden: SCHRANKE[15],
+    nr: 19, name: "K4 Bereich um μ", runden: R, mindestensVerschieden: SCHRANKE[15],
     deute: (f) => {
       const k0 = ketteAus(f), m = f.match(/mit der Wahrscheinlichkeit (\d+) %/);
       if (!k0 || !m) return null;
@@ -1000,18 +1088,52 @@ async function aufgaben(page) {
       };
     },
   });
+
+  // ── Leistungskurs: stetige Zufallsgrößen ──
+  const SLK = { 5: 26, 10: 5, 15: 12, 20: 6 };   // gemessen mit UPLANT_ZUEGE=30 (10⁻⁴-Quantil für 0,8 · n)
+  const LK = (nr, name, deute) => pruefeAufgabe(page, bericht, { nr, name, runden: R, mindestensVerschieden: SLK[nr], deute });
+  await LK(5, "LE Wartezeit gleichverteilt", (f) => {
+    const m = f.match(/Ein Bus fährt alle (\d+) Minuten\..* zwischen (\d+) und (\d+) Minuten/);
+    if (!m) return null;
+    const [L, c, d] = m.slice(1).map(Number);
+    return { richtig: simpson(() => 1 / L, c, d), toleranz: 0.0006, falsch: [[d - c, "nur die Breite"], [d / L, `Das ist P(X ≤ ${d})`]] };
+  });
+  await LK(10, "LM Konstante der Dichte", (f) => {
+    const m = f.match(/f\(x\) = c · x für 0 ≤ x ≤ (\d+)/);
+    if (!m) return null;
+    const L = Number(m[1]);
+    // c so, dass die Fläche 1 ist — mit Simpson für c = 1 gerechnet.
+    return { richtig: 1 / simpson((x) => x, 0, L), toleranz: 0.0006, falsch: [[1 / (L * L), "Der Faktor 1/2 fehlt"], [2 / L, "zum Quadrat"]] };
+  });
+  await LK(15, "LS P(X ≤ x) als Fläche", (f) => {
+    const m = f.match(/f\(x\) = 6x\((\d+) − x\) (\d+) für 0 ≤ x ≤ \1, sonst 0\. Berechne P\(X ≤ ([\d,]+)\)/);
+    if (!m) return null;
+    const L = Number(m[1]), L3 = Number(m[2]), x0 = zahl(m[3]);
+    pruefe(L3 === L ** 3, `LS: im Nenner steht ${L3} statt ${L}³`);
+    const g = (x) => (6 * x * (L - x)) / L3;
+    return { richtig: simpson(g, 0, x0), toleranz: 0.0006, falsch: [[g(x0), "Wert der Dichte"], [x0 / L, "Gleichverteilung"], [1 - simpson(g, 0, x0), `P(X ≥`]] };
+  });
+  await LK(20, "LK Erwartungswert", (f) => {
+    let m = f.match(/f\(x\) = 2x (\d+)² für 0 ≤ x ≤ \1/), g, L;
+    if (m) { L = Number(m[1]); g = (x) => (2 * x) / (L * L); }
+    else if ((m = f.match(/f\(x\) = 3x² (\d+)³ für 0 ≤ x ≤ \1/))) { L = Number(m[1]); g = (x) => (3 * x * x) / L ** 3; }
+    else return null;
+    const mu = simpson((x) => x * g(x), 0, L);
+    const anders = /2x/.test(m[0]) ? (3 * L) / 4 : (2 * L) / 3;
+    return { richtig: mu, toleranz: 0.006, falsch: [[L / 2, "Mitte des Intervalls"], [1, "Gesamtfläche"], [anders, "anderen Dichte"]] };
+  });
 }
 
 // ════════════════ Gerüst ════════════════
 
 async function geruest(page) {
   const folge = await page.evaluate(() => [...document.querySelectorAll("main section[id]")].map((s) => s.id));
-  const soll = ["sec-wachsen", "sec-standardisieren", "sec-glockenkurve", "sec-laplace", "sec-global", "sec-anwendung", "sec-normalverteilung", "sec-umkehr",
+  const soll = ["sec-wachsen", "sec-standardisieren", "sec-glockenkurve", "sec-laplace", "sec-global", "sec-anwendung", "sec-normalverteilung", "sec-umkehr", "sec-stetig",
     "sec-vernetzung", "sec-formelsammlung", "sec-uebungen", "sec-selbsteinschaetzung"];
   pruefe(JSON.stringify(folge) === JSON.stringify(soll), `Gerüst: die Abschnitte stehen in der Reihenfolge ${folge.join(", ")}`);
   // Nummern der Überschriften 1 bis 8, in der Reihenfolge der Seite.
   const nummern = await page.evaluate(() => [...document.querySelectorAll("main section[id] > h2")].map((h) => (h.textContent.match(/^(\d+)\./) || [])[1]).filter(Boolean).map(Number));
-  pruefe(JSON.stringify(nummern) === "[1,2,3,4,5,6,7,8]", `Gerüst: die Abschnitte sind ${nummern.join(", ")} nummeriert`);
+  pruefe(JSON.stringify(nummern) === "[1,2,3,4,5,6,7,8,9]", `Gerüst: die Abschnitte sind ${nummern.join(", ")} nummeriert`);
   const haupt = await page.evaluate(() => document.querySelector("main").innerText);
   for (const s of ["B(n; p; k)", "F(n; p; k)", "Bn;p(k)", "Fundamente", "Laplace-Bedingung", "Stetigkeitskorrektur", "de Moivre"]) pruefe(haupt.includes(s), `Gerüst: „${s}“ fehlt`);
   // Vorgabe des Projektinhabers: Die Seite nennt Bigalke/Köhler nicht im Text. Ausgenommen ist der Kasten mit den
@@ -1103,6 +1225,10 @@ async function geruest(page) {
     pruefe(quelle.includes(f), `Formelsammlung: „${f}“ fehlt in der Quelle des PDFs`);
   }
   pruefe(!/Bigalke|Köhler/.test(quelle), "Formelsammlung: die Quelle nennt Bigalke/Köhler");
+  pruefeFormelsammlung(pruefe, {
+    ordner: ORDNER, praefix: "nv", formeln: ["F′ = f", "P(a ≤ X ≤ b) = F(b) − F(a)", "P(X ≤ 3) = 0,09", "≈ 6,6667"],
+    lkKaesten: ["Stetige Zufallsgrößen"], pdfText: ["Verteilungsfunktion = Integralfunktion", "P(X ≤ 3) = 0,09"],
+  });
   formelsammlungStandardisieren(pdf);
 }
 
@@ -1172,13 +1298,17 @@ async function teil(name, fn, page) {
       await teil("anwendung", anwendung, page);
       await teil("normal", normal, page);
       await teil("umkehr", umkehr, page);
+      await teil("kurse", (p) => pruefeKurse(p, pruefe, { lk: ["sec-stetig"], gk: ["sec-wachsen", "sec-standardisieren", "sec-glockenkurve", "sec-laplace", "sec-global", "sec-anwendung", "sec-normalverteilung", "sec-umkehr"] }), page);
+      await oeffneOptionale(page);
+      await teil("stetig", stetig, page);
       await teil("quizze", quizze, page);
       await teil("selbsteinschaetzung", selbsteinschaetzung, page);
       await teil("aufgaben", aufgaben, page);
     } else if (will("dunkel")) {
+      await oeffneOptionale(page);
       await waehle(page, "nv-regeln", true);
       await pruefeKontrast(page, bericht, "dunkel");
-      await pruefeStrichKontrast(page, bericht, "dunkel, Kurven und Grenzen", ".bk-kurve, .nv-grenze, .nv-c, .bk-mu, .nv-nullachse");
+      await pruefeStrichKontrast(page, bericht, "dunkel, Kurven und Grenzen", ".bk-kurve, .nv-grenze, .nv-c, .bk-mu, .nv-nullachse, .sz-tangente");
     }
     await pruefeNotation(page, bericht, wo);
     for (const s of page.stoerungen) pruefe(false, `${wo}: ${s}`);

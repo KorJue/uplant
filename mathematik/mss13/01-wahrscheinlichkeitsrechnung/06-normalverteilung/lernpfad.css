@@ -554,3 +554,9 @@
 :root[data-theme="dark"] .nv-aufgabentext { border-left-color: #8ab4ff; }
 :root[data-theme="dark"] .bk-saeule.aktiv.summiert { fill-opacity: 0.85; }
 :root[data-theme="dark"] .nv-flaeche.glocke { fill: #8ab4ff; fill-opacity: 0.3; }
+
+/* 9. Stetige Zufallsgrößen (nur Leistungskurs): die Verteilungsfunktion, rechts von x nur angedeutet, und
+   die Tangente mit der Steigung f(x). */
+.sz-rest { fill: none; stroke: #8a949f; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.sz-tangente { stroke: #b3650a; stroke-width: 2; }
+:root[data-theme="dark"] .sz-tangente { stroke: #ffbf6e; }
