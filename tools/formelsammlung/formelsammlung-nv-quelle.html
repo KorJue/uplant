@@ -71,8 +71,16 @@
   .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
   .gh { color: #6d28d9; font-weight: 700; }
   .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  /* Leistungskurs-Kästen (wie auf der Seite): violett umrandet, links breiter, mit der Marke „LK“. Im
+     Grundkurs überspringt man sie; nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
+  .lk-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 2mm;
+    background: #ede9fe; color: #4c1d95; font-size: 7px; letter-spacing: 0.04em; vertical-align: 0.3px;
+  }
   table.phi { font-variant-numeric: tabular-nums; }
-  table.phi th, table.phi td { padding: 0.25mm 0.6mm; font-size: 7.4px; }
+  /* Etwas enger als die übrigen Tabellen: Sonst passt der Leistungskurs-Kasten nicht mehr auf die Seite. */
+  table.phi th, table.phi td { padding: 0.1mm 0.6mm; font-size: 7.2px; line-height: 1.2; }
   table.phi tr:nth-child(5n + 1) td { border-bottom-width: 1.4px; }
   table.quantile td, table.quantile th { font-size: 7.6px; }
   /* Griechische Buchstaben in Überschriften nicht in Großbuchstaben setzen: aus φ würde Φ, aus μ ein Μ. */
@@ -151,6 +159,7 @@
       </table>
     </div>
 
+
   </div>
   <p class="fuss">uplant · Mathematik MSS 13 · Normalverteilung · Seite 1 von 2</p>
 </div>
@@ -188,6 +197,14 @@
           <p><b>Umgeformt:</b> <span class="f">μ − 3σ ≥ 0 ⇔ σ ≥ 3 · (1 − p)</span> und <span class="f">μ + 3σ ≤ n ⇔ σ ≥ 3 · p</span>. Weil p und 1 − p kleiner als 1 sind, genügt <b>σ &gt; 3</b> für jedes p.</p>
           <p><b>Feinheit:</b> Die Säulen sind dann schmaler als 1/3. Die Bedingung ist eine Faustregel — bei p = 0,5 passt die Glocke schon früher.</p>
         </div>
+      </div>
+    </div>
+
+    <div class="box full lk">
+      <h2>Stetige Zufallsgrößen <span class="lk-marke">LK</span></h2>
+      <div class="zwei">
+        <p><b>Dichte</b> f: f(x) ≥ 0, Gesamtfläche 1. <b>Verteilungsfunktion</b> = Integralfunktion: <span class="f">F(x) = P(X ≤ x) = ∫<sub>−∞</sub><sup>x</sup> f(t) dt</span>, <span class="f">F′ = f</span>, <span class="f">P(a ≤ X ≤ b) = F(b) − F(a)</span>, <span class="f">μ = ∫ x · f(x) dx</span>. Normalverteilt: F(x) = Φ((x − μ) : σ).</p>
+        <p>f(x) = <span class="bruch"><span class="z">x</span><span class="n">50</span></span> auf [0; 10]: <span class="f">F(x) = <span class="bruch"><span class="z">x²</span><span class="n">100</span></span></span>, P(X ≤ 3) = 0,09, <span class="f">μ = <span class="bruch"><span class="z">10³</span><span class="n">150</span></span> = <span class="bruch"><span class="z">20</span><span class="n">3</span></span> ≈ 6,6667</span>. Gleichverteilt auf [0; 10]: f = 0,1, μ = 5.</p>
       </div>
     </div>
 

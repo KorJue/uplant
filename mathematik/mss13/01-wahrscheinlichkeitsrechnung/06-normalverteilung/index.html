@@ -37,7 +37,9 @@
       <li>eine Anwendungsaufgabe Schritt für Schritt lösen: standardisieren und die Wahrscheinlichkeit auf zwei Wegen bestimmen</li>
       <li>mit einer <span class="term">normalverteilten</span> Zufallsgröße rechnen und die <span class="term">σ-Regeln</span> anwenden</li>
       <li>zu einer vorgegebenen Wahrscheinlichkeit eine Grenze, μ oder σ bestimmen</li>
+      <li>bei einer beliebigen <span class="term">stetigen Zufallsgröße</span> die <span class="term">Verteilungsfunktion</span> als Integralfunktion der Dichte deuten und den Erwartungswert als Integral berechnen <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Die Abschnitte 1 bis 8 gehören zu beiden Kursen. Abschnitt 9 trägt die Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span>: Er ist nur für den Leistungskurs, steht eingeklappt am Ende, und im Grundkurs baut nichts auf ihm auf.</p>
     <div class="notation-box">
       <span class="box-label">Schreibweise</span>
       Für die Binomialverteilung gilt die Schreibweise aus Thema 5: P(X = k) = B(n; p; k) und P(X ≤ k) = F(n; p; k) — in <strong>Fundamente der Mathematik</strong> B<sub>n;p</sub>(k) und F<sub>n;p</sub>(k). Neu kommen zwei Funktionen dazu: <strong>φ</strong> (klein Phi), die Glockenfunktion, und <strong>Φ</strong> (groß Phi), die Fläche unter ihr. μ ist immer der Erwartungswert, σ die Standardabweichung.
@@ -428,6 +430,51 @@
     <div class="quiz" id="quiz-umkehr"></div>
   </section>
 
+  <!-- 9. Stetige Zufallsgrößen (nur Leistungskurs) -->
+  <section class="card leistungskurs-teil" id="sec-stetig">
+    <h2>9. Stetige Zufallsgrößen: Dichte, Verteilungsfunktion, Erwartungswert <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Der Abschnitt löst die Dichte von der Glockenform: Jede passende Funktion kann Dichte sein, und die Verteilungsfunktion ist ihre Integralfunktion. Im Grundkurs kannst du ihn überspringen — nichts baut darauf auf.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Die Normalverteilung in Abschnitt 7 ist eine <span class="term">stetige</span> Zufallsgröße: Wahrscheinlichkeiten sind Flächen unter der Dichte. Die Glockenform ist dafür nicht nötig. Eine Wartezeit zwischen 0 und 10 Minuten kann gleichmäßig verteilt sein, eine andere Größe zum Rand hin häufiger werden. Wähle eine Dichte und schieb die Grenze x nach rechts: Oben wächst die Fläche von 0 bis x, unten wird dieselbe Zahl als Funktionswert F(x) = P(X ≤ x) aufgetragen. Die Tangente unten hat in jedem Punkt die Steigung f(x) — die Höhe der Dichte oben.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Dichte:
+            <select id="sz-art" class="eingabe" style="padding:0.4rem">
+              <option value="gleich" selected>gleichverteilt</option>
+              <option value="dreieck">linear steigend</option>
+              <option value="parabel">Parabel</option>
+            </select>
+          </label>
+          <label>Grenze x: <input type="range" id="sz-x" min="0" max="10" step="0.1" value="3" style="vertical-align:middle;width:12rem"> <span id="sz-x-anzeige" class="wert farbe-gruen"></span></label>
+        </div>
+        <div class="geo-wrap" id="sz-mount-f"></div>
+        <div class="geo-wrap" id="sz-mount-F"></div>
+        <div class="th-bilanz" id="sz-bilanz"></div>
+        <div id="sz-text" class="event-result"></div>
+      </div>
+      <div class="definition-box">
+        <span class="box-label">Stetige Zufallsgröße und Verteilungsfunktion</span>
+        Eine Funktion f mit f(x) ≥ 0 und <span class="nw">∫<sub>−∞</sub><sup>∞</sup></span> f(x) dx = 1 heißt <strong>Dichtefunktion</strong>. Eine Zufallsgröße X mit P(a ≤ X ≤ b) = <span class="nw">∫<sub>a</sub><sup>b</sup></span> f(x) dx heißt <strong>stetig</strong>. Ihre <strong>Verteilungsfunktion</strong>
+        <div class="formula-block">F(x) = P(X ≤ x) = <span class="nw">∫<sub>−∞</sub><sup>x</sup></span> f(t) dt</div>
+        ist eine Integralfunktion von f, also F′ = f, und P(a ≤ X ≤ b) = F(b) − F(a). Der <strong>Erwartungswert</strong> wird wie Σ x · P(X = x) gebildet, nur mit dem Integral:
+        <div class="formula-block">μ = E(X) = <span class="nw">∫<sub>−∞</sub><sup>∞</sup></span> x · f(x) dx</div>
+        Für die Normalverteilung ist F(x) = Φ(<span class="bruch"><span class="z">x − μ</span><span class="n">σ</span></span>).
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — die linear steigende Dichte</span>
+        f(x) = <span class="bruch"><span class="z">x</span><span class="n">50</span></span> auf [0; 10], sonst 0. Probe: <span class="nw">∫<sub>0</sub><sup>10</sup></span> <span class="bruch"><span class="z">x</span><span class="n">50</span></span> dx = <span class="bruch"><span class="z">10²</span><span class="n">100</span></span> = 1 ✓.<br>
+        F(x) = <span class="nw">∫<sub>0</sub><sup>x</sup></span> <span class="bruch"><span class="z">t</span><span class="n">50</span></span> dt = <span class="bruch"><span class="z">x²</span><span class="n">100</span></span>, also P(X ≤ 3) = 0,09 und P(5 ≤ X ≤ 8) = 0,64 − 0,25 = 0,39.<br>
+        μ = <span class="nw">∫<sub>0</sub><sup>10</sup></span> x · <span class="bruch"><span class="z">x</span><span class="n">50</span></span> dx = <span class="bruch"><span class="z">10³</span><span class="n">150</span></span> = <span class="bruch"><span class="z">20</span><span class="n">3</span></span> ≈ 6,6667 — rechts von der Mitte, weil große Werte wahrscheinlicher sind.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — der Wert der Dichte ist keine Wahrscheinlichkeit</span>
+        P(X = 3) ist 0, auch wenn f(3) &gt; 0 ist. f(3) sagt nur, wie dicht die Wahrscheinlichkeit bei 3 liegt: P(3 ≤ X ≤ 3 + h) ≈ f(3) · h für kleine h. Deshalb darf f auch größer als 1 sein — die Gleichverteilung auf [0; 0,5] hat f(x) = 2.
+      </div>
+      <div class="quiz" id="quiz-stetig"></div>
+    </details>
+  </section>
+
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
     <h2>Innermathematische Zusammenhänge</h2>
@@ -453,7 +500,7 @@
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
     <h2>Übungsaufgaben</h2>
-    <p>Sechzehn Aufgaben auf vier Stufen, je vier auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p>Zwanzig Aufgaben auf vier Stufen, je fünf auf jeder; die mit der Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span> gehören zum Leistungskurs. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Wahrscheinlichkeiten gibst du als Dezimalzahl mit vier Nachkommastellen ein, zum Beispiel 0,8413 — mit Komma. Φ darfst du aus der Tabelle der Formelsammlung oder aus dem Rechner nehmen; beides wird anerkannt.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -470,6 +517,7 @@
       <li data-abschnitt="sec-anwendung">Ich kann eine Anwendungsaufgabe Schritt für Schritt lösen und die Wahrscheinlichkeit auf zwei Wegen bestimmen: als Summe der Säulen und als Fläche unter der Glocke.</li>
       <li data-abschnitt="sec-normalverteilung">Ich kann Wahrscheinlichkeiten einer normalverteilten Größe berechnen und die σ-Regeln anwenden.</li>
       <li data-abschnitt="sec-umkehr">Ich kann zu einer vorgegebenen Wahrscheinlichkeit eine Grenze, μ oder σ bestimmen.</li>
+      <li data-abschnitt="sec-stetig">Ich kann bei einer stetigen Zufallsgröße mit Dichte, Verteilungsfunktion und Erwartungswert als Integral rechnen. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -485,6 +533,6 @@
 
 <script src="../../../../assets/lehrkraft.js"></script>
 <script src="../../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="lernpfad.js?v=3"></script>
+<script type="module" src="lernpfad.js?v=4"></script>
 </body>
 </html>
