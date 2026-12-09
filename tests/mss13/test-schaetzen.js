@@ -565,7 +565,7 @@ async function geruest(page) {
   pruefe(a3.includes(`≈ ${de(1.96 * Math.sqrt(0.52 * 0.48 * 1000), 2)}`) && a3.includes(`≈ ${de(na.r, 3)}`), "Gerüst: der Achtung-Kasten in Abschnitt 3 rechnet falsch");
   // Abschnitt 5 (LK): Beispiel und Achtung-Kasten.
   const b5 = await text(page, "#re-beispiel"), q = 1.96 * 1.96 / 1000, A = 1 + q, P = -(2 * h + q) / A, Q = (h * h) / A;
-  for (const teil of [`= ${de(q, 7)}`, `${de(A, 7)} · p² − ${de(2 * h + q, 7)} · p + ${de(h * h, 4)} ≤ 0`, `P = −1,0438416 : 1,0038416 ≈ ${de(P, 6)}`, `Q = 0,2704 : 1,0038416 ≈ ${de(Q, 6)}`, `−P : 2 ≈ ${de(-P / 2, 6)}`, `≈ ${de(Math.sqrt(P * P / 4 - Q), 6)}`, `pu ≈ ${deFest(ge.pu)}, po ≈ ${deFest(ge.po)}`]) {
+  for (const teil of [`= ${de(q, 7)}`, `${de(A, 7)} · p² − ${de(2 * h + q, 7)} · p + ${de(h * h, 4)} ≤ 0`, `P = −1,0438416 : 1,0038416 ≈ ${de(P, 6)}`, `Q = 0,2704 : 1,0038416 ≈ ${de(Q, 6)}`, `−P : 2 ≈ ${de(-P / 2, 6)}`, `√(${de(-P / 2, 6)}² − ${de(Q, 6)}) ≈ ${de(Math.sqrt(P * P / 4 - Q), 6)}`, `pu ≈ ${deFest(ge.pu)}, po ≈ ${deFest(ge.po)}`]) {
     pruefe(b5.includes(teil), `Gerüst: das Beispiel in Abschnitt 5 rechnet falsch — erwartet „${teil}“`);
   }
   const a5 = await page.evaluate(() => document.querySelector("#sec-rechnerisch .achtung-box").innerText);

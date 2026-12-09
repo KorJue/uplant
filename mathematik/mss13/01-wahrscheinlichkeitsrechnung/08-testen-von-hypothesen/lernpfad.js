@@ -277,6 +277,15 @@ function grenzeLinks(F, alpha) {
   return g;
 }
 const prozent = (a) => num(a * 100, 0) + " %";
+// Ā kann leer sein: Bei kleinem n und p₀ nahe 0 oder 1 hat schon das äußerste Ergebnis (X = n oder X = 0) bei p₀
+// eine größere Wahrscheinlichkeit als α. Dann gibt es keinen Ablehnungsbereich — die Seite sagt das, statt
+// „{n + 1, …, n}“ zu schreiben. Die leere Menge heißt { }: ∅ sähe in der Seitenschrift aus wie ø.
+const mengeRechts = (g, n) => (g > n ? "{ }" : `{${g}, …, ${n}}`);
+const mengeLinks = (g) => (g < 0 ? "{ }" : `{0, …, ${g}}`);
+function nieVerwerfen(n, p0, rechts, grenze) {
+  const q = rechts ? p0 : 1 - p0, P = Math.pow(q, n);
+  return `Selbst das äußerste Ergebnis X = ${rechts ? n : 0} hat bei p<sub>0</sub> die Wahrscheinlichkeit ${num(q, 2)}<sup>${n}</sup> ≈ <strong data-rolle="aeusserst-${rechts ? "r" : "l"}">${num(P, P < 0.01 ? 5 : 4)}</strong> &gt; ${grenze}`;
+}
 // Säulen der Verteilung von X im Ausschnitt; `klasse(k)` färbt sie.
 function histogramm(r, n, p, klasse) {
   for (let k = Math.max(0, Math.ceil(r.xmin)); k <= Math.min(n, Math.floor(r.xmax)); k++) {
@@ -429,13 +438,17 @@ function renderSignifikanz() {
   const ok = P <= alpha + 1e-12;
   const ereignis = rechts ? `X ≥ ${g}` : `X ≤ ${g}`, nachbar = rechts ? `X ≥ ${g - 1}` : `X ≤ ${g + 1}`;
   const formel = rechts ? `1 − F(${n}; ${num(p0, 2)}; ${g - 1})` : `F(${n}; ${num(p0, 2)}; ${g})`;
-  const bereich = (x) => (rechts ? `{${x}, …, ${n}}` : x < 0 ? "leer" : `{0, …, ${x}}`);
+  const bereich = (x) => (rechts ? mengeRechts(x, n) : mengeLinks(x));
+  const leer = rechts ? gOpt > n : gOpt < 0;
   setzeHtml("si-bilanz",
     `H<sub>0</sub>: p ${rechts ? "≤" : "≥"} ${num(p0, 2)}, H<sub>1</sub>: p ${rechts ? "&gt;" : "&lt;"} ${num(p0, 2)}, α = ${prozent(alpha)}; gerechnet mit p<sub>0</sub> = ${num(p0, 2)}<br>` +
     `<span class="${ok ? "wa" : "wg"}">Ā = ${bereich(g)}: P(${ereignis}) = ${formel} ≈ <strong data-rolle="P">${num(P)}</strong> ${ok ? "≤" : "&gt;"} ${num(alpha, 2)}</span>` +
     ` &nbsp; — einen Schritt ${rechts ? "weiter links" : "weiter rechts"}: P(${nachbar}) ≈ <strong data-rolle="P-nachbar">${num(Pnachbar)}</strong><br>` +
-    `<span class="wr">Ablehnungsbereich zum Niveau ${prozent(alpha)}: <strong data-rolle="optimal">${bereich(gOpt)}</strong></span>`);
-  setzeAnzeige("si-text", g === gOpt
+    `<span class="wr">Ablehnungsbereich zum Niveau ${prozent(alpha)}: <strong data-rolle="optimal">${bereich(gOpt)}</strong></span>` +
+    (leer ? `<br>${nieVerwerfen(n, p0, rechts, num(alpha, 2))} — zu diesem Niveau gibt es keinen Ablehnungsbereich, der Test könnte H<sub>0</sub> nie verwerfen.` : ""));
+  setzeAnzeige("si-text", leer
+    ? `Kein g hält das Niveau ein: Schon X = ${rechts ? n : 0} allein ist bei p₀ wahrscheinlicher als α. Mit n = ${n} lässt sich H₀ zu diesem Niveau nicht verwerfen — schieb n nach rechts.`
+    : g === gOpt
     ? `Genau richtig: Ā ist so groß wie möglich, und das Niveau ${prozent(alpha)} ist eingehalten. Ein Schritt weiter, und die Irrtumswahrscheinlichkeit läge über α.`
     : ok
       ? `Das Niveau ist eingehalten, aber Ā könnte größer sein — schieb g ${rechts ? "nach links" : "nach rechts"}, bis es nicht mehr geht.`
@@ -469,12 +482,18 @@ function renderZweiseitig() {
   muLinie(r, n * p0);
   zeige("zw-mount", r.svg);
   const PL = bisG(F, gl), PR = abG(F, gr), okL = PL <= halb + 1e-12, okR = PR <= halb + 1e-12;
+  const leerL = glOpt < 0, leerR = grOpt > n;
+  const teile = [leerL ? null : mengeLinks(glOpt), leerR ? null : mengeRechts(grOpt, n)].filter(Boolean);
+  const leerText = [leerL ? `${nieVerwerfen(n, p0, false, num(halb, 3))} — links gehört nichts zu Ā.` : "", leerR ? `${nieVerwerfen(n, p0, true, num(halb, 3))} — rechts gehört nichts zu Ā.` : ""].filter(Boolean);
   setzeHtml("zw-bilanz",
     `H<sub>0</sub>: p = ${num(p0, 2)}, H<sub>1</sub>: p ≠ ${num(p0, 2)}, α = ${prozent(alpha)}, je Seite höchstens α : 2 = ${num(halb, 3)}<br>` +
     `<span class="${okL ? "wa" : "wg"}">links: P(X ≤ ${gl}) ≈ <strong data-rolle="PL">${num(PL)}</strong> ${okL ? "≤" : "&gt;"} ${num(halb, 3)}</span>, &nbsp; ` +
     `<span class="${okR ? "wa" : "wg"}">rechts: P(X ≥ ${gr}) ≈ <strong data-rolle="PR">${num(PR)}</strong> ${okR ? "≤" : "&gt;"} ${num(halb, 3)}</span>, &nbsp; zusammen ≈ <strong data-rolle="summe">${num(PL + PR)}</strong><br>` +
-    `<span class="wr">Ablehnungsbereich zum Niveau ${prozent(alpha)}: <strong data-rolle="optimal">{0, …, ${glOpt}} ∪ {${grOpt}, …, ${n}}</strong></span>; Annahmebereich {${glOpt + 1}, …, ${grOpt - 1}}`);
-  setzeAnzeige("zw-text", gl === glOpt && gr === grOpt
+    `<span class="wr">Ablehnungsbereich zum Niveau ${prozent(alpha)}: <strong data-rolle="optimal">${teile.length ? teile.join(" ∪ ") : "{ }"}</strong></span>; Annahmebereich {${glOpt + 1}, …, ${grOpt - 1}}` +
+    leerText.map((t) => `<br>${t}`).join(""));
+  setzeAnzeige("zw-text", leerL || leerR
+    ? `Auf ${leerL && leerR ? "beiden Seiten" : leerL ? "der linken Seite" : "der rechten Seite"} kann nichts zu Ā gehören: Schon das äußerste Ergebnis allein ist bei p₀ wahrscheinlicher als α : 2. Bei so kleinem n reicht die Verteilung dort nicht weit genug — schieb n nach rechts.`
+    : gl === glOpt && gr === grOpt
     ? `Beide Grenzen stimmen: Auf jeder Seite liegt höchstens ${num(halb * 100, 1)} %, und keine Seite lässt sich noch vergrößern.`
     : `Gesucht sind auf beiden Seiten die Grenzen, bei denen der rote Teil gerade noch höchstens ${num(halb * 100, 1)} % trägt. Die gestrichelten Linien zeigen, wo sie liegen.`);
 }
@@ -493,8 +512,12 @@ function renderGuete() {
   setzeAnzeige("gu-p-anzeige", num(p, 2));
   const g = grenzeRechts(Fliste(n, p0), alpha);
   const r = rahmen({ breite: 560, hoehe: 280, xmin: 0, xmax: 1, ymax: 1, ySchritt: 0.2, xSchritt: 0.1, xName: "wahres p", yName: "Wahrscheinlichkeit" });
+  // β gibt es nur, wo H₀ falsch ist (p > p₀): Links von p₀ ist 1 − Güte die richtige Entscheidung für H₀,
+  // kein Fehler. Deshalb beginnt die gestrichelte Kurve erst bei p₀ — mit eigenem Raster, damit sie auch bei
+  // großem p₀ fein genug gezeichnet ist.
   const pts = [], ptsB = [];
-  for (let i = 0; i <= 200; i++) { const q = i / 200, w = guete(n, q, g); pts.push([q, w]); ptsB.push([q, 1 - w]); }
+  for (let i = 0; i <= 200; i++) { const q = i / 200; pts.push([q, guete(n, q, g)]); }
+  for (let i = 0; i <= 200; i++) { const q = p0 + ((1 - p0) * i) / 200; ptsB.push([q, 1 - guete(n, q, g)]); }
   pfad(r, pts, { class: "bk-kurve", "data-rolle": "guete" });
   pfad(r, ptsB, { class: "ht-linie-b gestrichelt", "data-rolle": "beta" });
   r.svg.appendChild(svgEl("line", { x1: r.X(0).toFixed(2), x2: r.X(1).toFixed(2), y1: r.Y(alpha).toFixed(2), y2: r.Y(alpha).toFixed(2), class: "ht-fuenf", "data-rolle": "alpha" }));
@@ -503,19 +526,39 @@ function renderGuete() {
   punkt(r, p0, w0, "ht-punkt-a", { "data-rolle": "p0-punkt" });
   senkrechte(r, p, "ht-wahr", { "data-rolle": "p" });
   punkt(r, p, w, "ht-punkt-a", { "data-rolle": "guete-punkt" });
-  punkt(r, p, 1 - w, "ht-punkt-b", { "data-rolle": "beta-punkt" });
-  marke(r, 1, 0.9, "Güte 1 − β", "blau", false);
-  marke(r, 0, 0.9, "β", "orange", true);
-  zeige("gu-mount", r.svg);
   const ueber = p > p0 + 1e-9;
-  setzeHtml("gu-bilanz",
-    `Rechtsseitiger Test, n = ${n}, p<sub>0</sub> = ${num(p0, 2)}, α = ${prozent(alpha)}: Ā = {<strong data-rolle="g">${g}</strong>, …, ${n}}; bei p<sub>0</sub> ist P(X ≥ ${g}) ≈ <strong data-rolle="alpha-tats">${num(w0)}</strong> ≤ ${num(alpha, 2)}<br>` +
-    `<span class="wc">Güte bei p = ${num(p, 2)}: P<sub>${num(p, 2)}</sub>(X ≥ ${g}) ≈ <strong data-rolle="guete">${num(w)}</strong></span>, &nbsp; ` +
-    `<span class="wb">β(${num(p, 2)}) = F(${n}; ${num(p, 2)}; ${g - 1}) ≈ <strong data-rolle="beta">${num(1 - w)}</strong></span>` +
-    (ueber ? "" : `<br>Bei p ≤ p<sub>0</sub> stimmt H<sub>0</sub>: Hier ist die Güte die Wahrscheinlichkeit eines Fehlers 1. Art — höchstens α.`));
-  setzeAnzeige("gu-text", ueber
-    ? `Gilt in Wahrheit p = ${num(p, 2)}, erkennt der Test das mit ${num(w * 100, 1)} % Wahrscheinlichkeit; mit ${num((1 - w) * 100, 1)} % bleibt H₀ fälschlich stehen. Je weiter p von p₀ entfernt, desto besser.`
-    : `Links von p₀ verwirft der Test H₀ fast nie — so soll es sein, denn dort stimmt H₀.`);
+  if (ueber) punkt(r, p, 1 - w, "ht-punkt-b", { "data-rolle": "beta-punkt" });
+  const leer = g > n;
+  // Beschriftungen weichen aus: „Güte“ steht rechts oben unter dem Ende ihrer Kurve, solange die Kurve dort schon
+  // fast 1 ist; steigt sie erst spät (großes p₀, kleines n), stünde die Marke auf der Kurve und auf p₀ — dann links
+  // oben, wo die Güte nahe 0 ist. „β“ steht rechts neben der β-Kurve in Höhe 0,75 (links von p₀ gibt es kein β).
+  if (leer) {
+    marke(r, 0, 0.12, "Güte 1 − β", "blau", true);
+    marke(r, 1, 0.9, "β", "orange", false);
+  } else {
+    const q90 = pts.find(([, y]) => y >= 0.9), rechtsOben = !!q90 && q90[0] <= 0.8;
+    marke(r, rechtsOben ? 1 : 0, 0.9, "Güte 1 − β", "blau", !rechtsOben);
+    const b75 = ptsB.find(([, y]) => y <= 0.75);
+    if (b75) marke(r, Math.min(b75[0] + 0.015, 0.985), 0.75, "β", "orange", true);
+  }
+  zeige("gu-mount", r.svg);
+  const kopf = `Rechtsseitiger Test, n = ${n}, p<sub>0</sub> = ${num(p0, 2)}, α = ${prozent(alpha)}: Ā = <strong data-rolle="bereich">${mengeRechts(g, n)}</strong>`;
+  setzeHtml("gu-bilanz", leer
+    ? `${kopf} — ${nieVerwerfen(n, p0, true, num(alpha, 2))}<br>` +
+      `<span class="wc">Güte bei p = ${num(p, 2)}: <strong data-rolle="guete">0</strong></span>, &nbsp; ` +
+      (ueber ? `<span class="wb">β(${num(p, 2)}) = <strong data-rolle="beta">1</strong></span>` : `H<sub>0</sub> bleibt stehen: <strong data-rolle="annahme">1</strong>`) +
+      `<br>Mit Ā = { } verwirft der Test H<sub>0</sub> nie — die Güte ist für jedes p gleich 0.`
+    : `${kopf}; bei p<sub>0</sub> ist P(X ≥ ${g}) ≈ <strong data-rolle="alpha-tats">${num(w0)}</strong> ≤ ${num(alpha, 2)}<br>` +
+      `<span class="wc">Güte bei p = ${num(p, 2)}: P<sub>${num(p, 2)}</sub>(X ≥ ${g}) ≈ <strong data-rolle="guete">${num(w)}</strong></span>, &nbsp; ` +
+      (ueber
+        ? `<span class="wb">β(${num(p, 2)}) = F(${n}; ${num(p, 2)}; ${g - 1}) ≈ <strong data-rolle="beta">${num(1 - w)}</strong></span>`
+        : `H<sub>0</sub> bleibt stehen: F(${n}; ${num(p, 2)}; ${g - 1}) ≈ <strong data-rolle="annahme">${num(1 - w)}</strong><br>` +
+          `Bei p ≤ p<sub>0</sub> stimmt H<sub>0</sub>: Beibehalten ist hier richtig, es gibt keinen Fehler 2. Art. Die Güte ist hier die Wahrscheinlichkeit eines Fehlers 1. Art — höchstens α.`));
+  setzeAnzeige("gu-text", leer
+    ? `Mit n = ${n} gibt es zum Niveau ${prozent(alpha)} keinen Ablehnungsbereich: Der Test erkennt keine Abweichung, wie groß sie auch ist. Schieb n nach rechts.`
+    : ueber
+      ? `Gilt in Wahrheit p = ${num(p, 2)}, erkennt der Test das mit ${num(w * 100, 1)} % Wahrscheinlichkeit; mit ${num((1 - w) * 100, 1)} % bleibt H₀ fälschlich stehen. Je weiter p von p₀ entfernt, desto besser.`
+      : `Links von p₀ verwirft der Test H₀ fast nie — so soll es sein, denn dort stimmt H₀.`);
 }
 
 // ================= 6. Normalverteilung (LK) =================

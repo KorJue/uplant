@@ -225,7 +225,8 @@ def fig_guete():
     r = Rahmen(26.0, 8.0, 266.0, 64.0, 0.4, 0.9, 0.0, 1.0)
     t = r.achsen([0.4, 0.5, 0.6, 0.7, 0.8, 0.9], "wahres p", None, (0.2, 0.4, 0.6, 0.8, 1.0), 1, 1)
     t.append(r.kurve(G, 0.4, 0.9, BLAU, 1.3, 200))
-    t.append(r.kurve(lambda q: 1 - G(q), 0.4, 0.9, ORANGE, 1.1, 200, "2.5 1.5"))
+    # β nur rechts von p₀: Links davon stimmt H₀, und es gibt keinen Fehler 2. Art (wie auf der Seite).
+    t.append(r.kurve(lambda q: 1 - G(q), p0, 0.9, ORANGE, 1.1, 200, "2.5 1.5"))
     t.append(lin((r.X(0.6), r.Y(1.0)), (r.X(0.6), r.Y(0)), VIOLETT, 0.8))
     t.append(lin((r.X(0.7), r.Y(1.0)), (r.X(0.7), r.Y(0)), ORANGE, 0.7, "2 1.5"))
     for y, farbe in ((G(0.7), BLAU), (1 - G(0.7), ORANGE)):
@@ -233,7 +234,7 @@ def fig_guete():
     t.append(txt(r.X(0.6) - 2, r.Y(0.93), "p₀", VIOLETT, 6.0, 700, "end"))
     t.append(txt(r.X(0.7) + 3, r.Y(G(0.7)) + 2, f"Güte {d4(G(0.7))}", BLAU, 5.6, 700, "start"))
     t.append(txt(r.X(0.7) + 3, r.Y(1 - G(0.7)) + 6, f"β {d4(1 - G(0.7))}", ORANGE, 5.6, 700, "start"))
-    t.append(txt(150.0, 93.0, "Ā = {69, …, 100}: Güte P(X ≥ 69) und β = 1 − Güte für jedes wahre p", GRAU, 5.6))
+    t.append(txt(150.0, 93.0, "Ā = {69, …, 100}: Güte P(X ≥ 69) für jedes wahre p, β = 1 − Güte für p > p₀", GRAU, 5.6))
     return svg(B_, H_, t)
 
 

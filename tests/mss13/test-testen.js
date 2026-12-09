@@ -38,6 +38,14 @@ const LK = ["sec-guete", "sec-normal"];
 const ab = (n, p, g) => 1 - Fb(n, p, g - 1);
 function rechtsG(n, p, a) { for (let g = 0; g <= n + 1; g++) if (ab(n, p, g) <= a + 1e-12) return g; return n + 1; }
 function linksG(n, p, a) { let g = -1; for (let k = 0; k <= n; k++) if (Fb(n, p, k) <= a + 1e-12) g = k; return g; }
+// Leere Ablehnungsbereiche (kleines n, p₀ nahe 0 oder 1) heißen { } (∅ sähe in der Seitenschrift aus wie ø) — nie „{n + 1, …, n}“.
+const mengeR = (g, n) => (g > n ? "{ }" : `{${g}, …, ${n}}`), mengeL = (g) => (g < 0 ? "{ }" : `{0, …, ${g}}`);
+// Ist eine Seite leer, nennt die Bilanz die Wahrscheinlichkeit des äußersten Ergebnisses und dass sie die Grenze übersteigt.
+async function pruefeAeusserst(page, sel, seite, n, p0, grenze, wo) {
+  const soll = seite === "r" ? Math.pow(p0, n) : Math.pow(1 - p0, n);
+  const ist = await rolle(page, sel, `aeusserst-${seite}`);
+  pruefe(ist !== null && trifft(ist, soll) && soll > grenze, `${wo}: die Bilanz nennt für die leere ${seite === "r" ? "rechte" : "linke"} Seite nicht P(X = ${seite === "r" ? n : 0}) ≈ ${soll.toFixed(5)} > ${grenze} (${ist})`);
+}
 const p2 = (x) => Math.round(x * 100) / 100;
 
 function saeulenPruefen(sv, n, p, rot, wo, klasse) {
@@ -127,7 +135,7 @@ async function fehler(page) {
 // ════════════════ 3. Signifikanztest ════════════════
 
 async function signifikanz(page) {
-  for (const [nW, pW, a, richtung, gW] of [[100, 0.6, 0.05, "rechts", 66], [100, 0.6, 0.05, "rechts", 69], [100, 0.6, 0.01, "rechts", 75], [100, 0.9, 0.05, "links", 84], [300, 0.15, 0.1, "links", 30], [20, 0.1, 0.05, "rechts", 20], [20, 0.9, 0.01, "links", 0], [50, 0.5, 0.05, "links", 18]]) {
+  for (const [nW, pW, a, richtung, gW] of [[100, 0.6, 0.05, "rechts", 66], [100, 0.6, 0.05, "rechts", 69], [100, 0.6, 0.01, "rechts", 75], [100, 0.9, 0.05, "links", 84], [300, 0.15, 0.1, "links", 30], [20, 0.1, 0.05, "rechts", 20], [20, 0.9, 0.01, "links", 0], [50, 0.5, 0.05, "links", 18], [20, 0.9, 0.05, "rechts", 20], [20, 0.1, 0.1, "links", 0], [40, 0.85, 0.01, "rechts", 40]]) {
     const n = await setzeRegler(page, "si-n", nW), p0 = p2(await setzeRegler(page, "si-p0", pW));
     await waehle(page, "si-alpha", a);
     await waehle(page, "si-richtung", richtung);
@@ -143,8 +151,12 @@ async function signifikanz(page) {
     if (ox >= w.xmin - 0.6 && ox <= w.xmax + 0.6) pruefe(!!ol && nahe(w.X(ol.x1), ox, 0.01), `${wo}: die bestmögliche Grenze steht nicht bei ${ox}`);
     const P = rechts ? ab(n, p0, g) : Fb(n, p0, g), Pn = rechts ? ab(n, p0, g - 1) : Fb(n, p0, g + 1);
     pruefe(trifft(await rolle(page, "#si-bilanz", "P"), P) && trifft(await rolle(page, "#si-bilanz", "P-nachbar"), Pn), `${wo}: die Wahrscheinlichkeiten der Bilanz stimmen nicht (${P}, ${Pn})`);
-    const bereich = rechts ? `{${opt}, …, ${n}}` : opt < 0 ? "leer" : `{0, …, ${opt}}`;
+    const bereich = rechts ? mengeR(opt, n) : mengeL(opt), leer = bereich === "{ }";
     pruefe((await rolle(page, "#si-bilanz", "optimal")) === bereich, `${wo}: der Ablehnungsbereich zum Niveau ist ${bereich}, die Bilanz sagt „${await rolle(page, "#si-bilanz", "optimal")}“`);
+    if (leer) {
+      await pruefeAeusserst(page, "#si-bilanz", rechts ? "r" : "l", n, p0, a, wo);
+      pruefe(/Kein g hält das Niveau ein/.test(await text(page, "#si-text")), `${wo}: Ā ist leer, aber der Text sagt nicht, dass kein g das Niveau einhält`);
+    } else pruefe(!/Kein g/.test(await text(page, "#si-text")), `${wo}: der Text behauptet, kein g halte das Niveau ein`);
     const bil = await text(page, "#si-bilanz");
     pruefe(bil.includes(P <= a + 1e-12 ? `≤ ${de(a, 2)}` : `> ${de(a, 2)}`), `${wo}: die Bilanz vergleicht P mit α falsch`);
   }
@@ -158,7 +170,7 @@ async function zweiseitig(page) {
   await setzeRegler(page, "zw-gr", 40);
   const gl0 = await setzeRegler(page, "zw-gl", 60);
   pruefe(gl0 === 39 && (await text(page, "#zw-gl-anzeige")) === "39", `Zweiseitig: g_l wird bei g_r = 40 nicht auf 39 begrenzt (${gl0})`);
-  for (const [nW, pW, a, glW, grW] of [[200, 0.5, 0.05, 90, 110], [200, 0.5, 0.05, 85, 115], [120, 0.2, 0.1, 15, 32], [400, 0.3, 0.01, 95, 145], [20, 0.5, 0.05, 2, 17], [50, 0.9, 0.05, 40, 50]]) {
+  for (const [nW, pW, a, glW, grW] of [[200, 0.5, 0.05, 90, 110], [200, 0.5, 0.05, 85, 115], [120, 0.2, 0.1, 15, 32], [400, 0.3, 0.01, 95, 145], [20, 0.5, 0.05, 2, 17], [50, 0.9, 0.05, 40, 50], [20, 0.9, 0.05, 15, 20], [30, 0.1, 0.01, 0, 8]]) {
     const n = await setzeRegler(page, "zw-n", nW), p0 = p2(await setzeRegler(page, "zw-p0", pW));
     await waehle(page, "zw-alpha", a);
     const gr = await setzeRegler(page, "zw-gr", grW), gl = await setzeRegler(page, "zw-gl", glW);
@@ -173,8 +185,12 @@ async function zweiseitig(page) {
     }
     const PL = Fb(n, p0, gl), PR = ab(n, p0, gr);
     for (const [r, soll] of [["PL", PL], ["PR", PR], ["summe", PL + PR]]) pruefe(trifft(await rolle(page, "#zw-bilanz", r), soll), `${wo}: Bilanz „${r}“ = ${await rolle(page, "#zw-bilanz", r)}, nachgerechnet ${soll}`);
-    pruefe((await rolle(page, "#zw-bilanz", "optimal")) === `{0, …, ${glO}} ∪ {${grO}, …, ${n}}`, `${wo}: der Ablehnungsbereich zum Niveau ist {0, …, ${glO}} ∪ {${grO}, …, ${n}}`);
-    pruefe(Fb(n, p0, glO) <= a / 2 && Fb(n, p0, glO + 1) > a / 2 && ab(n, p0, grO) <= a / 2 && ab(n, p0, grO - 1) > a / 2, `${wo}: die Grenzen zum Niveau sind nicht die äußersten (Prüfung)`);
+    const teile = [mengeL(glO), mengeR(grO, n)].filter((t) => t !== "{ }"), optimal = teile.length ? teile.join(" ∪ ") : "{ }";
+    pruefe((await rolle(page, "#zw-bilanz", "optimal")) === optimal, `${wo}: der Ablehnungsbereich zum Niveau ist ${optimal}, die Bilanz sagt „${await rolle(page, "#zw-bilanz", "optimal")}“`);
+    pruefe((glO < 0 || Fb(n, p0, glO) <= a / 2) && Fb(n, p0, glO + 1) > a / 2 && (grO > n || ab(n, p0, grO) <= a / 2) && ab(n, p0, grO - 1) > a / 2, `${wo}: die Grenzen zum Niveau sind nicht die äußersten (Prüfung)`);
+    if (glO < 0) await pruefeAeusserst(page, "#zw-bilanz", "l", n, p0, a / 2, wo);
+    if (grO > n) await pruefeAeusserst(page, "#zw-bilanz", "r", n, p0, a / 2, wo);
+    pruefe(/kann nichts zu Ā gehören/.test(await text(page, "#zw-text")) === (glO < 0 || grO > n), `${wo}: der Text sagt ${glO < 0 || grO > n ? "nicht" : "fälschlich"}, dass eine Seite von Ā leer bleibt`);
   }
 }
 
@@ -182,7 +198,7 @@ async function zweiseitig(page) {
 
 async function guete(page) {
   await oeffneOptionale(page);
-  for (const [nW, p0W, a, pW] of [[100, 0.6, 0.05, 0.7], [100, 0.6, 0.05, 0.6], [100, 0.6, 0.05, 0.3], [400, 0.5, 0.01, 0.55], [20, 0.1, 0.1, 0.99], [250, 0.85, 0.05, 0.9]]) {
+  for (const [nW, p0W, a, pW] of [[100, 0.6, 0.05, 0.7], [100, 0.6, 0.05, 0.6], [100, 0.6, 0.05, 0.3], [400, 0.5, 0.01, 0.55], [20, 0.1, 0.1, 0.99], [250, 0.85, 0.05, 0.9], [20, 0.9, 0.05, 0.95], [20, 0.5, 0.01, 0.4], [50, 0.9, 0.01, 0.97]]) {
     const n = await setzeRegler(page, "gu-n", nW), p0 = p2(await setzeRegler(page, "gu-p0", p0W));
     await waehle(page, "gu-alpha", a);
     const p = p2(await setzeRegler(page, "gu-p", pW));
@@ -196,14 +212,35 @@ async function guete(page) {
       const pts = pfadPunkte(pf, w);
       const schlecht = pts.filter(([x, y]) => !nahe(y, f(x), 0.004) && !(nahe(y, f(x - 0.003), 0.004) || nahe(y, f(x + 0.003), 0.004)));
       pruefe(pts.length > 100 && schlecht.length === 0, `${wo}: ${schlecht.length} Punkte der Kurve „${r}“ liegen daneben${schlecht.length ? ` (bei p = ${schlecht[0][0].toFixed(3)}: ${schlecht[0][1].toFixed(4)} statt ${f(schlecht[0][0]).toFixed(4)})` : ""}`);
+      // Die Güte gilt für jedes p, β nur für p > p₀ — links davon stimmt H₀, und es gibt keinen Fehler 2. Art.
+      const xs = pts.map(([x]) => x), von = Math.min(...xs), bis = Math.max(...xs), start = r === "beta" ? p0 : 0;
+      pruefe(nahe(von, start, 0.002) && nahe(bis, 1, 0.002), `${wo}: die Kurve „${r}“ reicht von p = ${von.toFixed(3)} bis ${bis.toFixed(3)} statt von ${start} bis 1`);
     }
-    for (const [r, x, y] of [["p0-punkt", p0, G(p0)], ["guete-punkt", p, G(p)], ["beta-punkt", p, 1 - G(p)]]) {
+    const ueber = p > p0 + 1e-9;
+    for (const [r, x, y] of [["p0-punkt", p0, G(p0)], ["guete-punkt", p, G(p)], ...(ueber ? [["beta-punkt", p, 1 - G(p)]] : [])]) {
       const pk = kreis(sv, r);
       pruefe(!!pk && nahe(w.X(pk.x), x, 0.003) && nahe(w.Y(pk.y), y, 0.004), `${wo}: der Punkt „${r}“ liegt nicht bei (${x}; ${y.toFixed(4)})`);
     }
+    if (!ueber) pruefe(!kreis(sv, "beta-punkt"), `${wo}: bei p ≤ p₀ ist ein Punkt auf der β-Kurve gezeichnet — dort gibt es keinen Fehler 2. Art`);
     pruefe(G(p0) <= a + 1e-12, `${wo}: bei p₀ ist die Güte größer als α (Prüfung)`);
-    pruefe(Number(await rolle(page, "#gu-bilanz", "g")) === g, `${wo}: die Bilanz nennt nicht g = ${g}`);
-    for (const [r, soll] of [["alpha-tats", G(p0)], ["guete", G(p)], ["beta", 1 - G(p)]]) pruefe(trifft(await rolle(page, "#gu-bilanz", r), soll), `${wo}: Bilanz „${r}“ = ${await rolle(page, "#gu-bilanz", r)}, nachgerechnet ${soll}`);
+    pruefe((await rolle(page, "#gu-bilanz", "bereich")) === mengeR(g, n), `${wo}: die Bilanz nennt nicht Ā = ${mengeR(g, n)}`);
+    if (g > n) await pruefeAeusserst(page, "#gu-bilanz", "r", n, p0, a, wo);
+    for (const [r, soll] of [...(g > n ? [] : [["alpha-tats", G(p0)]]), ["guete", G(p)], [ueber ? "beta" : "annahme", 1 - G(p)]]) pruefe(trifft(await rolle(page, "#gu-bilanz", r), soll), `${wo}: Bilanz „${r}“ = ${await rolle(page, "#gu-bilanz", r)}, nachgerechnet ${soll}`);
+    // Die Marken stehen frei: keine auf einer Kurve, keine auf der p₀-Linie.
+    const marken = await page.evaluate(() => [...document.querySelectorAll("#gu-mount svg text")]
+      .map((t) => { const b = t.getBBox(); return { t: t.textContent, x: b.x, y: b.y, w: b.width, h: b.height }; })
+      .filter((m) => m.t === "Güte 1 − β" || m.t === "β"));
+    pruefe(marken.length === 2, `${wo}: ${marken.length} statt 2 Kurvenmarken`);
+    for (const m of marken) {
+      const kurve = m.t === "β" ? (q) => (q < p0 ? null : 1 - G(q)) : G;
+      const unten = w.Y(m.y + m.h), oben = w.Y(m.y), links = w.X(m.x), rechts = w.X(m.x + m.w);
+      const getroffen = [0, 0.25, 0.5, 0.75, 1].some((f) => { const y = kurve(links + f * (rechts - links)); return y !== null && unten <= y && y <= oben; });
+      pruefe(!getroffen, `${wo}: die Marke „${m.t}“ liegt auf ihrer Kurve`);
+      pruefe(!(links < p0 && p0 < rechts && unten < 1 && oben > 0.85), `${wo}: die Marke „${m.t}“ liegt auf der p₀-Linie unter ihrer Beschriftung`);
+      pruefe(links >= -0.01 && rechts <= 1.03, `${wo}: die Marke „${m.t}“ ragt aus der Zeichnung (${links.toFixed(3)} bis ${rechts.toFixed(3)})`);
+    }
+    const bil = await text(page, "#gu-bilanz");
+    pruefe(ueber ? /β\(/.test(bil) : !/β/.test(bil) && /keinen Fehler 2\. Art/.test(bil), `${wo}: die Bilanz nennt β ${ueber ? "nicht" : "auch bei p ≤ p₀, wo es keinen Fehler 2. Art gibt"}`);
   }
 }
 
