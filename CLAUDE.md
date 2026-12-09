@@ -15,7 +15,7 @@ nach, bevor er etwas erfindet:
 | Terme (Klasse 8, fünf Seiten, Kachelmodell, Termeingabe) | `mathematik/klasse-8/terme/` |
 | Körper (Klasse 8, fünf Seiten, Raumpunkte, Schrägbild, Netze, Zylinder) | `mathematik/klasse-8/koerper/` |
 | Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
-| Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
+| Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt — ebenso je ein LK-Abschnitt in den Themen 1–6; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
 | Thermische Ausdehnung (Physik, Klasse 8, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
 
 ## Arbeitsablauf für eine neue Seite
@@ -72,13 +72,13 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   über `groessen` in `pruefeGeruest()`.
 * **Optionale Inhalte** gestrichelt, Überschrift sichtbar, der Rest eingeklappt — auf der Seite, in der
   Formelsammlung und auf dem Arbeitsblatt gleich (§ 4, „Optionale Inhalte“).
-* **Grund- und Leistungskurs auf einer Seite** (MSS 13 ab Thema 7): Was nur der Leistungskurs braucht, steht in
+* **Grund- und Leistungskurs auf einer Seite** (alle Themen der MSS 13): Was nur der Leistungskurs braucht, steht in
   eigenen, **eingeklappten** Abschnitten mit der Kursmarke „LK“, violett umrandet — auf der Seite, an den Übungsaufgaben
   und in der Formelsammlung gleich; kein Grundkurs-Abschnitt baut darauf auf (§ 4, „Inhalte nur für den Leistungskurs“).
 * **Seitenende in fester Reihenfolge:** Vernetzung, Formelsammlung, Übungsaufgaben,
   Selbsteinschätzung (§ 4).
 * **Übungsaufgaben auf vier Stufen**, gleich viele je Stufe (Grundwissen und Klasse 8: zwei,
-  MSS: vier), jede einem Abschnitt zugeordnet, mit Tipps, Fehlerhinweisen und Musterlösung, bei
+  MSS: vier; MSS 13, Themen 1–6: fünf, davon eine LK), jede einem Abschnitt zugeordnet, mit Tipps, Fehlerhinweisen und Musterlösung, bei
   Umkehraufgaben mit Probe (§ 5). Wo Tabellenwerte im Spiel sind (Φ, Binomialverteilung), sind die
   Zahlen so gewählt, dass Tabelle und Rechner dasselbe liefern, und beide werden anerkannt.
 * **Formelsammlung als zweiseitiges PDF** (A4 quer), deren Figuren und Tabellen ein Skript rechnet
@@ -398,7 +398,7 @@ bleibt stehen, darunter ein kurzer Hinweis zum Überspringen, und **alles Weiter
 
 ### Inhalte nur für den Leistungskurs
 
-Seiten für beide Kurse (Vorgabe des Projektinhabers, bisher MSS 13, Themen 7 und 8) unterscheiden Grund- und
+Seiten für beide Kurse (Vorgabe des Projektinhabers, alle Themen der MSS 13) unterscheiden Grund- und
 Leistungskurs **durch ausklappbare Inhalte**: Was beide Kurse brauchen, steht offen da; was nur der Leistungskurs
 braucht, ist gebaut wie ein optionaler Teil, aber **violett und durchgezogen** umrandet (links breiter), damit „nur
 Leistungskurs“ nicht wie „optional für alle“ aussieht. Gemeinsam in `assets/site.css`:
@@ -421,15 +421,17 @@ Leistungskurs“ nicht wie „optional für alle“ aussieht. Gemeinsam in `asse
   sagt, welche Abschnitte zu welchem Kurs gehören. **Ziele** und **Ich-kann-Sätze** der LK-Abschnitte tragen die Marke
   „LK“ am Ende; Kontrollfragen darin zählen in der Selbsteinschätzung wie alle anderen (wer sie nicht beantwortet,
   bekommt dafür keinen Vermerk).
-* **Übungsaufgaben:** auf jeder Stufe gleich viele LK-Aufgaben (bisher eine von vier). `mathematik/aufgaben.js`
+* **Übungsaufgaben:** auf jeder Stufe gleich viele LK-Aufgaben — in Thema 7 und 8 eine von vier, in den Themen 1–6
+  eine fünfte zu den bisherigen vier (die Grundkurs-Aufgaben blieben vollständig). `mathematik/aufgaben.js`
   erkennt sie am Abschnitt und markiert sie selbst (`leistungskurs-aufgabe`, violetter Rand, Marke, Hinweis); der Sprung
   „Gleich üben“ steht im eingeklappten Rest.
 * **Formelsammlung:** `<div class="box lk">` mit `<span class="lk-marke">LK</span>` in der Überschrift, violett
   umrandet. Die Grundkurs-Kästen kommen ohne sie aus.
 * Geprüft über `pruefeLeistungskursTeil()` aus `tests/lib/seite.js` (dieselbe Prüfung wie `pruefeOptionalerTeil()`,
   mit durchgezogenem Rand und der Marke „LK“) und `pruefeKurse()` aus `tests/lib/stochastik.js` (genau diese Abschnitte,
-  Marken an Zielen, Sätzen und Aufgaben, kein Vorgriff, eine LK-Aufgabe je Reiter). `oeffneOptionale()` klappt auch
-  Leistungskurs-Teile auf.
+  Marken an den letzten Zielen — eines je LK-Abschnitt, auch wenn eine Seite mehr oder weniger Ziele als Abschnitte hat —,
+  an Sätzen und Aufgaben, kein Vorgriff, eine LK-Aufgabe je Reiter). `oeffneOptionale()` klappt auch Leistungskurs-Teile
+  auf.
 
 Eingebunden werden `assets/theme.js` (vor allem anderen, gegen Aufblitzen im
 Dunkelmodus), `assets/site.css`, `mathematik/aufgaben.css`, die eigene
@@ -631,9 +633,15 @@ Funktionen (Kasten `.unterschied-box`) und sagen in `.rechenweg-box`, welcher
 Rechenweg wo erklärt ist; ein Rechenweg mit LK-Mitteln in einem GK-Abschnitt trägt
 die Klasse `lk`. LK-Aufgaben tragen „(LK)“ im Titel.
 
-**Grund- und Leistungskurs (MSS 13, beurteilende Statistik):** Anders als in MSS 11 stehen beide Kurse auf
+**Grund- und Leistungskurs (MSS 13, Wahrscheinlichkeitsrechnung):** Anders als in MSS 11 stehen beide Kurse auf
 **einer** Seite (Vorgabe des Projektinhabers); die Leistungskursabschnitte sind eingeklappt (§ 4, „Inhalte nur für den
-Leistungskurs“). Thema 7 „Schätzen von Wahrscheinlichkeiten“: Grundkurs σ-Umgebungen und Prognoseintervall (nach innen
+Leistungskurs“). Der Lehrplan Rheinland-Pfalz war beim Bau nicht abrufbar; die Aufteilung folgt den Bildungsstandards
+(grundlegendes und erhöhtes Anforderungsniveau) und der Vorgabe des Projektinhabers für den Grundkurs. In den Themen 1–6
+gehören alle bisherigen Abschnitte zu beiden Kursen, und je ein neuer Abschnitt am Ende vertieft für den Leistungskurs:
+Thema 1 Abzählen mit der Produktregel und Geburtstagsproblem, Thema 2 Simpson-Paradoxon (Teilquoten und Gesamtquote),
+Thema 3 die Regel von Bayes in Chancen-Form (Tests hintereinander), Thema 4 paarweise und gemeinsame Unabhängigkeit von
+drei Ereignissen, Thema 5 hypergeometrische Verteilung (Faustregel n ≤ 0,05 · N), Thema 6 stetige Zufallsgrößen
+(Dichte, Verteilungsfunktion als Integralfunktion, Erwartungswert als Integral). Thema 7 „Schätzen von Wahrscheinlichkeiten“: Grundkurs σ-Umgebungen und Prognoseintervall (nach innen
 gerundet), relative Häufigkeit mit σ : n und 1/√n-Gesetz, Konfidenzintervall (abgelesen an der Ellipse und mit der
 Näherung h ± c · √(h · (1 − h) : n)), Deutung des Niveaus durch Simulation; Leistungskurs die genauen Grenzen über die
 quadratische Ungleichung und der Stichprobenumfang. Thema 8 „Testen von Hypothesen“: Grundkurs Alternativtest mit

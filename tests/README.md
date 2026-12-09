@@ -119,6 +119,17 @@ Toleranz in x verglichen (die Punkte stehen auf 0,01 Bildpunkte gerundet im SVG)
 `pruefeKurse()`; `test-aufgaben-abschnitte.js` und `test-selbsteinschaetzung.js` kennen sie ebenfalls (Marke an
 Aufgaben und Ich-kann-Sätzen, Sprung im eingeklappten Rest).
 
+Die Prüfungen der Themen 1–6 (`test-grundbegriffe.js` … `test-normalverteilung.js`) prüfen ihren Leistungskursabschnitt
+ebenso über `pruefeKurse()` und `pruefeFormelsammlung()` und rechnen ihn mit eigenen Verfahren nach: Thema 1 zählt die
+Plätze der Produktregel und liest die Geburtstagskurven zurück (Beschriftung frei von den Kurven), Thema 2 misst die
+Flächen der zwei Flächenmodelle des Simpson-Paradoxons und vergleicht ganzzahlig, Thema 3 wendet die Regel von Bayes Test
+für Test an und rechnet die Chance mit `BigInt` exakt, Thema 4 bildet die drei Ereignisse aus dem Text der Auswahl und
+zählt die 36 Felder selbst, Thema 5 rechnet die hypergeometrische Verteilung mit ganzzahligen Binomialkoeffizienten und
+die Faustregel für alle Reglerstellungen nach, Thema 6 integriert die Dichten mit der Simpsonregel und misst Fläche und
+Tangente im SVG. Alle sechs haben `UPLANT_NUR` für einzelne Teile; ihre Aufgabennummern zählen fünf je Stufe (die
+LK-Aufgabe ist jeweils die fünfte). Die älteren Prüfungen der Themen 1–4 messen die Streuungsschranken mit 25 Zügen, die
+der Themen 5 und 6 mit 30; wo zweimal gemessen wurde, steht die kleinere Schranke.
+
 ## Eine fachliche Prüfung schreiben
 
 Vorbild ist `themen/test-trigonometrische-funktionen.js`. Bewährt haben sich:
