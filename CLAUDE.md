@@ -304,6 +304,16 @@ Gasgesetze mit je einer Aufgabe zu jedem Abschnitt. Gebaut von `tools/arbeitsbla
 aus den Seiten, rechnet jede Zahl), geprüft von `tests/physik/test-arbeitsblaetter.js`. Verweise nach außen nur, wenn sie geprüft
 sind (`GEPRUEFTE_LINKS`); sonst verweisen die Blätter auf die Abschnitte des Lernpfads.
 
+**Arbeitsblätter der Wahrscheinlichkeitsrechnung** (MSS 13, alle acht Themen, Vorgabe des Projektinhabers: „Aufgabenblätter unter
+den didaktischen Hinweisen“): der Bauplan der Lernkontrolle, aber das Arbeitsblatt über **zwei** Seiten A4 hoch (fünf bis zehn
+Abschnitte, Bäume, Tafeln, Histogramme), das Lösungsblatt über eine oder zwei; die Dateien heißen `arbeitsblatt.pdf` und
+`arbeitsblatt-loesung.pdf` neben der `index.html`. Grund- und Leistungskurs stehen wie auf der Seite auf einem Blatt: Die Aufgaben
+zu den LK-Abschnitten folgen auf die Grundkurs-Aufgaben, violett mit der Marke „LK“; „Finde den Fehler“ steht am Schluss und fragt
+nur Grundkurs-Stoff ab. Jede Zahl ist eine benannte Rechnung (`w`, `wb`, `fw` in `tools/arbeitsblatt/st-arbeitsblaetter.py`), jede
+Auswertung nennt Abschnitt und — wo es ihn gibt — den Achtung-Kasten, und jeder Achtung-Kasten der Seite kommt in einer Auswertung
+vor. Geprüft von `tests/mss13/test-arbeitsblaetter.js` (eigene Rechenwege, Figuren zurückgelesen, Vorgriff, PDFs aktuell). Wer eine
+Seite der MSS 13 umbaut (Abschnitte, Achtung-Kästen), lässt diese Prüfung mitlaufen und baut die Blätter neu.
+
 ### Selbsteinschätzung
 
 Als **letzter Abschnitt, nach den Übungsaufgaben,** steht auf jedem Lernpfad (Grundwissen,

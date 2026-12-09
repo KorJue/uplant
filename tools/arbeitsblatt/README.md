@@ -10,6 +10,7 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | --- | --- | --- |
 | `tm` | die fünf Termseiten der Klasse 8 (`tm-arbeitsblaetter.py`) | `mathematik/klasse-8/terme/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `ta` | die drei Physikseiten „Thermische Ausdehnung“ der Klasse 8 (`ta-arbeitsblaetter.py`, eigener Bauplan, siehe unten) | `physik/klasse-8/thermische-ausdehnung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `st` | die acht Themen der Wahrscheinlichkeitsrechnung, MSS 13 (`st-arbeitsblaetter.py`, zwei Seiten, siehe unten) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 
 ## Der Weg zum PDF
 
@@ -83,3 +84,34 @@ python3 ta-arbeitsblaetter.py        # → arbeitsblatt-ta<k>[-loesung].html, ta
 node blatt.js ta                     # jede Seite messen, dann die sechs PDFs schreiben
 ```
 
+
+## Die Blätter zur Wahrscheinlichkeitsrechnung (`st`)
+
+Für die acht Themen der MSS 13 (Vorgabe des Projektinhabers: Aufgabenblätter unter den didaktischen Hinweisen). Der
+Bauplan ist der der Lernkontrolle — Aufgabe k gehört zu Abschnitt k, „Finde den Fehler“, Lösungsblatt mit Auswertung —,
+mit drei Unterschieden:
+
+* **Zwei Seiten DIN A4 hoch** für das Arbeitsblatt (je ein `.blatt`, jede Seite bis unten mit Kästchenfeldern gefüllt), ein
+  oder zwei Seiten für das Lösungsblatt. Die Themen haben fünf bis zehn Abschnitte, und Baumdiagramme, Vierfeldertafeln und
+  Histogramme brauchen Platz. Die Kopfzeile steht auf jeder Seite; das Datum nur auf der ersten.
+* **Grund- und Leistungskurs auf einem Blatt**, wie auf der Seite: Die Aufgaben zu den Leistungskursabschnitten folgen auf die
+  Grundkurs-Aufgaben, violett umrandet und mit der Marke „LK“; „Finde den Fehler“ steht am Schluss und fragt nur
+  Grundkurs-Abschnitte ab.
+* **Jede Zahl ist eine benannte Rechnung:** `w(art, …)` (Dezimalzahl, „=“ nur vor genauen Werten), `wb(art, …)` (gekürzter
+  Bruch), `fw(art, richtig, …)` (Fehlerbeispiel, muss sich vom richtigen Wert sichtbar unterscheiden). Art und Angaben stehen
+  als `data-art` und `data-gegeben` im Blatt; `zwischen` nennt Angaben, die Zwischenergebnisse der Lösung sind. Die Abschnitte,
+  ihre Nummern und die Überschriften ihrer Achtung-Kästen liest das Skript aus der Seite (`Seite`); eine Auswertungszeile
+  (`diagnose()`) nennt einen Achtung-Kasten nur, wenn er im genannten Abschnitt steht. Wo Φ aus der Tabelle kommt, rechnet das
+  Skript auch mit den gerundeten Tabellenwerten und bricht ab, wenn Tabelle und Rechner verschieden ausgehen.
+
+Die Prüfung `tests/mss13/test-arbeitsblaetter.js` erzeugt die Blätter neu und rechnet jede Art auf eigenem Weg nach (Bayes
+Schritt für Schritt statt Chancen, Suchen statt Umformen, Simpson statt Stammfunktion, Varianz über E(X²) − μ²). Sie liest
+Bäume, Vierfeldertafeln, Histogramme und aufgezählte Mengen zurück, verlangt jeden Achtung-Kasten der Seite in einer
+Auswertung, wacht über Vorgriffe (Stoff späterer Themen, Leistungskurs-Stoff in Grundkurs-Aufgaben) und vergleicht die PDFs
+mit dem neu erzeugten Stand.
+
+```bash
+cd tools/arbeitsblatt
+python3 st-arbeitsblaetter.py        # → arbeitsblatt-st<k>[-loesung].html, st-blaetter.txt
+node blatt.js st                     # jede Seite messen, dann die sechzehn PDFs schreiben
+```
