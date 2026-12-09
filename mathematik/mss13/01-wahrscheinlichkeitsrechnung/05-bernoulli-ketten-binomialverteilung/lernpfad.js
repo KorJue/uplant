@@ -11,6 +11,7 @@
 //   7. kumulierte Verteilung            (Summen aus 6)
 //   8. μ = n · p, σ = √(n·p·(1 − p))    (Definition aus 2 an der Verteilung aus 6 nachgerechnet)
 //   9. n, k oder p gesucht              (Umkehrung von 5 und 7)
+//  10. LK: hypergeometrische Verteilung (Lottomodell aus 4 als Verteilung, Vergleich mit 6)
 //
 // Schreibweise: in erster Linie Bigalke/Köhler — B(n; p; k), F(n; p; k) —, daneben Fundamente —
 // B_{n;p}(k), F_{n;p}(k). Die Übungsaufgaben stehen in aufgaben-binomial.js.
@@ -21,8 +22,8 @@
 // Farbcodierung: Treffer/Ereignis grün, Niete/Gegenereignis orange, n blau, μ violett,
 // Streuband und Schranke rot.
 
-import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-binomial.js?v=1";
+import { mountUebungsaufgaben } from "../../../aufgaben.js?v=8";
+import { AUFGABEN, parseZahl } from "./aufgaben-binomial.js?v=2";
 
 // ---------- Helfer ----------
 
@@ -932,6 +933,65 @@ const QUIZZE = {
 };
 
 
+// ================= 10. Hypergeometrische Verteilung (nur Leistungskurs) =================
+//
+// Über Logarithmen der Fakultäten: (200 über 10) liegt über 10^16, dort hätte binom() keine ganze Zahl mehr.
+// Die Binomialkoeffizienten erscheinen in der Bilanz nur, solange sie ganz darstellbar sind.
+const LNF = [0];
+function lnFak(n) {
+  while (LNF.length <= n) LNF.push(LNF[LNF.length - 1] + Math.log(LNF.length));
+  return LNF[n];
+}
+function lnBinom(n, k) {
+  return lnFak(n) - lnFak(k) - lnFak(n - k);
+}
+function H(gN, gK, n, k) {
+  if (k < 0 || k > n || k > gK || n - k > gN - gK) return 0;
+  return Math.exp(lnBinom(gK, k) + lnBinom(gN - gK, n - k) - lnBinom(gN, n));
+}
+
+function renderHypergeo() {
+  const gN = reglerZahl("hg-gn");
+  const anteil = reglerP("hg-p");
+  const gK = Math.round(anteil * gN);   // N ist ein Vielfaches von 10, der Anteil hat eine Nachkommastelle: K ist ganz
+  const n = reglerZahl("hg-n");
+  const k = begrenzt("hg-k", reglerZahl("hg-k"), 0, n);
+  setzeAnzeige("hg-gn-anzeige", num(gN));
+  setzeAnzeige("hg-p-anzeige", `${num(anteil, 1)} (K = ${gK})`);
+  setzeAnzeige("hg-n-anzeige", num(n));
+  setzeAnzeige("hg-k-anzeige", num(k));
+  const p = gK / gN;
+  const hyp = [], bin = [];
+  for (let x = 0; x <= n; x++) { hyp.push({ x, p: H(gN, gK, n, x) }); bin.push({ x, p: B(n, p, x) }); }
+  const mu = hyp.reduce((s, d) => s + d.x * d.p, 0);
+  zeige("hg-mount", histogramm(hyp, { klasse: (x) => (x === k ? "aktiv" : ""), vergleich: bin, mu: n * p }));
+  const ph = H(gN, gK, n, k), pb = B(n, p, k);
+  const diff = Math.max(...hyp.map((d, i) => Math.abs(d.p - bin[i].p)));
+  const quote = n / gN, faust = quote <= 0.05 + 1e-12;
+  const ganz = Math.exp(lnBinom(gN, n)) < 1e12;   // dann sind alle drei Binomialkoeffizienten ganz darstellbar
+  const zz = ganz ? ` = ${bruch(`${num(binom(gK, k))} · ${num(binom(gN - gK, n - k))}`, num(binom(gN, n)))}` : "";
+  document.getElementById("hg-bilanz").innerHTML =
+    `Ohne Zurücklegen: <span class="wa">P(X = ${k}) = ${bruch(`${binomHtml(gK, k)} · ${binomHtml(gN - gK, n - k)}`, binomHtml(gN, n))}${zz} ${zeichen(ph)} <span data-rolle="hyp">${num(ph)}</span></span><br>` +
+    `Mit Zurücklegen: <span class="wb">B(${n}; ${num(p, 2)}; ${k}) ${zeichen(pb)} <span data-rolle="bin">${num(pb)}</span></span> (orange gestrichelt)<br>` +
+    `Erwartungswert: Σ k · P(X = k) ${zeichen(mu)} <span data-rolle="mu">${num(mu)}</span> = n · K : N = ${n} · ${gK} : ${gN} ${zeichen(n * p)} ${num(n * p)}<br>` +
+    `Größter Unterschied bei gleichem k: <span data-rolle="diff">${num(diff)}</span>; n : N = ${n} : ${gN} ${zeichen(quote)} ${num(quote)}`;
+  setzeAnzeige("hg-text", faust
+    ? `Die Stichprobe ist höchstens 5 % der Lieferung: Nach jedem Zug ändert sich der Anteil der defekten Teile kaum, und die Säulen ohne und mit Zurücklegen liegen fast gleich hoch. Hier darf man mit der Binomialverteilung rechnen.`
+    : `Die Stichprobe ist mehr als 5 % der Lieferung (n : N ${zeichen(quote)} ${num(quote)}): Jeder gezogene defekte Teil fehlt merklich für die nächsten Züge. Die hypergeometrische Verteilung ist schmaler als die Binomialverteilung — genau rechnen.`);
+}
+
+QUIZZE["quiz-hypergeometrisch"] = {
+  q: "Aus 20 Teilen, darunter 4 defekte, werden 3 ohne Zurücklegen entnommen. Wie groß ist die Wahrscheinlichkeit, dass keines defekt ist?",
+  options: [
+    "0,8³ = 0,512, denn jedes Teil ist mit 0,8 in Ordnung",
+    "1 − 3 · 0,2 = 0,4",
+    `${binomHtml(16, 3)} : ${binomHtml(20, 3)} = 560 : 1140 ≈ 0,4912`,
+    `${binomHtml(4, 0)} : ${binomHtml(20, 3)} = 1 : 1140`,
+  ],
+  correct: 2,
+  explain: "Alle (20 über 3) = 1140 Stichproben sind gleich wahrscheinlich; keines defekt heißt: alle drei aus den 16 einwandfreien, (16 über 3) = 560 Möglichkeiten. 0,8³ rechnet mit Zurücklegen — bei einer Stichprobe von 15 % der Lieferung ist das zu ungenau. Der vierte Bruch vergisst die einwandfreien Teile.",
+};
+
 // ================= Start =================
 
 const REGLER = [
@@ -944,6 +1004,7 @@ const REGLER = [
   [["ku-n", "ku-p", "ku-art", "ku-a", "ku-b"], renderKumuliert],
   [["kg-n", "kg-p"], renderKenngroessen],
   [["pa-art", "pa-sicher", "pa-n", "pa-p"], renderParameter],
+  [["hg-gn", "hg-p", "hg-n", "hg-k"], renderHypergeo],
 ];
 for (const [ids, render] of REGLER) {
   ids.forEach((id) => {
