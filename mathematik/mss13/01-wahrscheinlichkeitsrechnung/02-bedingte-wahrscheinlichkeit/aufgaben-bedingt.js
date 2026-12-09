@@ -1,4 +1,5 @@
-// Die sechzehn Übungsaufgaben zu „Bedingte Wahrscheinlichkeit“ — vier je Stufe.
+// Die zwanzig Übungsaufgaben zu „Bedingte Wahrscheinlichkeit“ — fünf je Stufe, davon je eine für den
+// Leistungskurs (Abschnitt 6, Simpson-Paradoxon; mathematik/aufgaben.js markiert sie selbst).
 //
 //   einfach   — ein Schritt: reduzierte Ergebnismenge, Gegenast, Pfad, Zeile der Vierfeldertafel.
 //   mittel    — die Formel, die Spalte als Bedingung, zwei Pfade, die zweite Stufe aus der Tafel.
@@ -6,6 +7,8 @@
 //               im Text, P(A) zurückrechnen.
 //   komplex   — reduzierte Ergebnismenge mit zwei Würfeln, P_Ā(B) aus drei Angaben, Text mit
 //               absoluten Zahlen, und die überraschende Frage nach der zweiten Kugel.
+//   LK        — Gesamtquote aus absoluten Zahlen (einfach) und aus Anteilen (mittel), der Anteil, bei
+//               dem zwei Verfahren gleich gut sind (schwierig), ein Simpson-Paradoxon in Zahlen (komplex).
 //
 // Kein Vorgriff auf Thema 3: Gesucht ist nie P_B(A) aus einem Baum, der zuerst nach A verzweigt —
 // das Umdrehen ist dort das eigentliche Thema. P_B(A) kommt nur aus einer Vierfeldertafel (so wie
@@ -624,21 +627,168 @@ function generateK4() {
   };
 }
 
+// ================= Leistungskurs: Teilquoten und Gesamtquote =================
+
+const QUOTE = `<br><span class="progress-note">Gib die Quote als Dezimalzahl (auf vier Stellen), in Prozent oder als Bruch ein.</span>`;
+const prozent = (x) => num(x * 100, 2) + "&nbsp;%";
+
+// ---------- LE: Gesamtquote aus absoluten Zahlen ----------
+const LE_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (let n1 = 40; n1 <= 200; n1 += 20) for (let n2 = 40; n2 <= 400; n2 += 20) {
+    if (n1 === n2) continue;
+    for (let r1 = 10; r1 <= 90; r1 += 5) for (let r2 = 10; r2 <= 90; r2 += 5) {
+      if (Math.abs(r1 - r2) < 15) continue;
+      out.push({ n1, n2, x1: (n1 * r1) / 100, x2: (n2 * r2) / 100 });
+    }
+  }
+  return out;
+});
+function generateLE() {
+  const k = ohneKollision(LE_KANDIDATEN(), (v) => [(v.x1 + v.x2) / (v.n1 + v.n2), (v.x1 / v.n1 + v.x2 / v.n2) / 2, (v.x1 / v.n1) * (v.x2 / v.n2)], EPS);
+  const { n1, n2, x1, x2 } = k;
+  const soll = (x1 + x2) / (n1 + n2);
+  const mittel = (x1 / n1 + x2 / n2) / 2;
+  return {
+    promptHtml: `An einer Hochschule bewarben sich <strong>${n1}</strong> Frauen für das Fach Biologie, <strong>${x1}</strong> von ihnen bekamen eine Zusage. Für das Fach Chemie bewarben sich <strong>${n2}</strong> Frauen, <strong>${x2}</strong> bekamen eine Zusage. Andere Fächer gibt es nicht.<br><strong>Wie groß ist die Zusagequote der Frauen insgesamt?</strong>` + QUOTE,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "Quote insgesamt",
+    hinweis: (roh, v) => {
+      if (nahe(v, mittel, TOL)) return `Das ist der Mittelwert der beiden Teilquoten. Er stimmt nur, wenn beide Fächer gleich viele Bewerberinnen haben — hier sind es ${n1} und ${n2}. Zähle alle Zusagen und teile durch alle Bewerberinnen.`;
+      if (nahe(v, (x1 / n1) * (x2 / n2), TOL)) return "Die Teilquoten werden nicht multipliziert: Gesucht ist der Anteil aller Zusagen an allen Bewerbungen.";
+      return "Gesamtquote = alle Zusagen : alle Bewerberinnen.";
+    },
+    tipps: ["Wie viele Frauen haben sich insgesamt beworben, wie viele bekamen insgesamt eine Zusage?"],
+    musterloesungHtml: `Zusagen insgesamt: ${x1} + ${x2} = ${x1 + x2}; Bewerberinnen insgesamt: ${n1} + ${n2} = ${n1 + n2}.<br>` +
+      `Quote = ${bruch(x1 + x2, n1 + n2)} ${Math.abs(Math.round(soll * 1e4) - soll * 1e4) < 1e-9 ? "=" : "≈"} <strong>${num(soll)}</strong>.<br>` +
+      `Als gewichtetes Mittel: ${bruch(n1, n1 + n2)} · ${num(x1 / n1)} + ${bruch(n2, n1 + n2)} · ${num(x2 / n2)} — das größere Fach zählt mehr. Der einfache Mittelwert ${num(mittel)} wäre falsch.`,
+  };
+}
+
+// ---------- LM: Gesamtquote aus Anteilen ----------
+const LM_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (let w = 10; w <= 90; w += 5) for (let qk = 60; qk <= 95; qk += 5) for (let qg = 30; qg < qk - 10; qg += 5) out.push({ w: w / 100, qk: qk / 100, qg: qg / 100 });
+  return out;
+});
+function generateLM() {
+  const gesamt = (v) => (1 - v.w) * v.qk + v.w * v.qg;
+  const k = ohneKollision(LM_KANDIDATEN(), (v) => [gesamt(v), (v.qk + v.qg) / 2, v.w * v.qk + (1 - v.w) * v.qg, v.w * v.qg], EPS);
+  const { w, qk, qg } = k;
+  const soll = gesamt(k);
+  return {
+    promptHtml: `Ein Verfahren V wurde bei kleinen (K) und großen (G) Nierensteinen eingesetzt. Es gilt <strong>P<sub>V</sub>(G) = ${num(w, 2)}</strong>, die Heilungsquote bei kleinen Steinen ist <strong>P<sub>V ∩ K</sub>(H) = ${num(qk, 2)}</strong>, bei großen <strong>P<sub>V ∩ G</sub>(H) = ${num(qg, 2)}</strong>.<br><strong>Berechne die Heilungsquote P<sub>V</sub>(H) insgesamt.</strong>` + QUOTE,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "P_V(H)",
+    hinweis: (roh, v) => {
+      if (nahe(v, (qk + qg) / 2, TOL)) return "Das ist der einfache Mittelwert. Die Gruppen sind aber verschieden groß: Gewichte mit P_V(K) und P_V(G).";
+      if (nahe(v, w * qk + (1 - w) * qg, TOL)) return `Gewichte vertauscht: ${num(w, 2)} ist der Anteil der großen Steine — er gehört zur Quote der großen Steine.`;
+      if (nahe(v, w * qg, TOL)) return "Das ist nur der Pfad über die großen Steine. Der Pfad über die kleinen gehört dazu.";
+      return "Pfadregel im Baum V → K oder G → H: beide Pfade nach H addieren.";
+    },
+    tipps: ["P_V(K) = 1 − P_V(G)", "P_V(H) = P_V(K) · P_{V ∩ K}(H) + P_V(G) · P_{V ∩ G}(H)"],
+    musterloesungHtml: `P<sub>V</sub>(K) = 1 − ${num(w, 2)} = ${num(1 - w, 2)}.<br>` +
+      `P<sub>V</sub>(H) = ${num(1 - w, 2)} · ${num(qk, 2)} + ${num(w, 2)} · ${num(qg, 2)} = ${num((1 - w) * qk)} + ${num(w * qg)} = <strong>${num(soll)}</strong> — zwischen den Teilquoten ${num(qg, 2)} und ${num(qk, 2)}.`,
+  };
+}
+
+// ---------- LS: bei welchem Anteil gleich gut? ----------
+// w = (q_K − b) : (q_K − q_G), auf ein 5-%-Raster gelegt: b ergibt sich daraus, damit w glatt ist.
+const LS_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (let qk = 70; qk <= 95; qk += 5) for (let qg = 40; qg <= qk - 15; qg += 5) for (let w = 15; w <= 85; w += 5) {
+    const b = ((100 - w) * qk + w * qg) / 10000;
+    out.push({ qk: qk / 100, qg: qg / 100, w: w / 100, b });
+  }
+  return out;
+});
+function generateLS() {
+  const k = ohneKollision(LS_KANDIDATEN(), (v) => [v.w, 1 - v.w, v.qk - v.b], EPS);
+  const { qk, qg, w, b } = k;
+  return {
+    promptHtml: `Verfahren A heilt kleine Nierensteine mit der Quote <strong>${num(qk, 2)}</strong>, große mit <strong>${num(qg, 2)}</strong>. Verfahren B erreicht insgesamt die Heilungsquote <strong>${num(b)}</strong>.<br><strong>Welcher Anteil P<sub>A</sub>(G) großer Steine bei A führt dazu, dass A insgesamt genau so gut ist wie B?</strong>` + QUOTE,
+    correct: w,
+    tolerance: TOL,
+    placeholder: "P_A(G)",
+    hinweis: (roh, v) => {
+      if (nahe(v, 1 - w, TOL)) return "Das ist der Anteil der kleinen Steine. Gefragt ist der Anteil der großen.";
+      if (nahe(v, qk - b, TOL)) return `Fast: Der Abstand ${num(qk - b)} muss noch durch den Unterschied der Teilquoten ${num(qk - qg, 2)} geteilt werden.`;
+      return "Ansatz: (1 − w) · q_K + w · q_G = Gesamtquote von B, nach w auflösen.";
+    },
+    tipps: ["Setze w = P_A(G). Dann ist P_A(H) = (1 − w) · q_K + w · q_G.", "Gleichung q_K − w · (q_K − q_G) = b nach w auflösen."],
+    musterloesungHtml: `Mit w = P<sub>A</sub>(G) lautet der Ansatz (1 − w) · ${num(qk, 2)} + w · ${num(qg, 2)} = ${num(b)}, also ${num(qk, 2)} − w · ${num(qk - qg, 2)} = ${num(b)}.<br>` +
+      `w = ${bruch(`${num(qk, 2)} − ${num(b)}`, num(qk - qg, 2))} = ${bruch(num(qk - b), num(qk - qg, 2))} = <strong>${num(w, 2)}</strong>.<br>` +
+      `Probe: ${num(1 - w, 2)} · ${num(qk, 2)} + ${num(w, 2)} · ${num(qg, 2)} = ${num(b)} ✓. Behandelt A noch mehr große Steine, liegt A insgesamt hinter B.`,
+  };
+}
+
+// ---------- LK: ein Simpson-Paradoxon in Zahlen ----------
+// Gruppengrößen Vielfache von 20 und Quoten in 5-%-Schritten: Alle Anzahlen sind ganz. A ist in beiden
+// Gruppen besser, insgesamt aber um mindestens 2 Prozentpunkte schlechter — sonst wäre es kein Paradoxon.
+const LK_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const nAK of [40, 60, 80]) for (const nAG of [200, 240, 280]) for (const nBK of [200, 240, 280]) for (const nBG of [40, 60, 80]) {
+    for (const ak of [85, 90, 95]) for (const bk of [75, 80, 85]) {
+      if (bk >= ak) continue;
+      for (const ag of [55, 60, 65, 70]) for (const bg of [45, 50, 55, 60, 65]) {
+        if (bg >= ag) continue;
+        const xa = (nAK * ak + nAG * ag) / 100, xb = (nBK * bk + nBG * bg) / 100;
+        const qa = xa / (nAK + nAG), qb = xb / (nBK + nBG);
+        if (qb - qa < 0.02) continue;
+        out.push({ nAK, nAG, nBK, nBG, ak: ak / 100, ag: ag / 100, bk: bk / 100, bg: bg / 100, qa, qb });
+      }
+    }
+  }
+  return out;
+});
+function generateLK() {
+  const k = ohneKollision(LK_KANDIDATEN(), (v) => [v.qb - v.qa, v.qa - v.qb, (v.bk + v.bg) / 2 - (v.ak + v.ag) / 2, v.bk - v.ak], EPS);
+  const { nAK, nAG, nBK, nBG, ak, ag, bk, bg, qa, qb } = k;
+  const soll = qb - qa;
+  const zeile = (v, nk, ng, qk, qg) => `<tr><th>${v}</th><td>${(nk * qk).toFixed(0)} von ${nk}</td><td>${(ng * qg).toFixed(0)} von ${ng}</td></tr>`;
+  return {
+    promptHtml: `Zwei Verfahren A und B wurden bei leichten und schweren Fällen eingesetzt. Geheilt wurden:` +
+      `<table class="vft-mini"><tr><th></th><th>leicht</th><th>schwer</th></tr>${zeile("A", nAK, nAG, ak, ag)}${zeile("B", nBK, nBG, bk, bg)}</table>` +
+      `<strong>Berechne die Differenz der Heilungsquoten insgesamt: Quote von B minus Quote von A.</strong>` +
+      `<br><span class="progress-note">Gib die Differenz als Dezimalzahl auf vier Stellen oder in Prozent ein; sie kann negativ sein.</span>`,
+    correct: soll,
+    tolerance: TOL,
+    placeholder: "Quote B − Quote A",
+    hinweis: (roh, v) => {
+      if (nahe(v, -soll, TOL)) return "Vorzeichen: Gefragt ist die Quote von B minus die von A.";
+      if (nahe(v, (bk + bg) / 2 - (ak + ag) / 2, TOL)) return "Das ist der Unterschied der ungewichteten Mittelwerte. Die Gruppen sind aber sehr verschieden groß — rechne mit allen Geheilten durch alle Fälle.";
+      if (nahe(v, bk - ak, TOL)) return "Das ist nur der Unterschied bei den leichten Fällen. Gefragt ist die Quote insgesamt.";
+      return "Für jedes Verfahren: alle Geheilten durch alle Fälle. Dann B minus A.";
+    },
+    tipps: ["Quote von A insgesamt = (Geheilte leicht + Geheilte schwer) : (alle Fälle von A)", "Vergleiche danach die Teilquoten: Wer ist in jeder Gruppe besser?"],
+    musterloesungHtml: `Quote A = ${bruch(`${(nAK * ak).toFixed(0)} + ${(nAG * ag).toFixed(0)}`, `${nAK} + ${nAG}`)} = ${bruch(Math.round(qa * (nAK + nAG)), nAK + nAG)} ≈ ${num(qa)}, ` +
+      `Quote B = ${bruch(`${(nBK * bk).toFixed(0)} + ${(nBG * bg).toFixed(0)}`, `${nBK} + ${nBG}`)} = ${bruch(Math.round(qb * (nBK + nBG)), nBK + nBG)} ≈ ${num(qb)}.<br>` +
+      `Differenz: ${num(qb)} − ${num(qa)} ${Math.abs(Math.round(soll * 1e4) - soll * 1e4) < 1e-9 ? "=" : "≈"} <strong>${num(soll)}</strong>.<br>` +
+      `Dabei ist A in jeder Gruppe besser (leicht ${prozent(ak)} gegen ${prozent(bk)}, schwer ${prozent(ag)} gegen ${prozent(bg)}) — A hat aber ${nAG} von ${nAK + nAG} schweren Fällen, B nur ${nBG} von ${nBK + nBG}: ein Simpson-Paradoxon.`,
+  };
+}
+
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Reduzierte Ergebnismenge", abschnitt: "sec-reduziert", generate: generateE1 },
   { schwierigkeit: "einfach", titel: "Der zweite Ast am Knoten", abschnitt: "sec-baum-bedingt", generate: generateE2 },
   { schwierigkeit: "einfach", titel: "Vom Ast zum Pfad", abschnitt: "sec-baum-bedingt", generate: generateE3 },
   { schwierigkeit: "einfach", titel: "Bedingung = Zeile", abschnitt: "sec-vft-bedingt", generate: generateE4 },
+  { schwierigkeit: "einfach", titel: "Zusagequote insgesamt", abschnitt: "sec-simpson", generate: generateLE },
   { schwierigkeit: "mittel", titel: "Die Formel für P_A(B)", abschnitt: "sec-formel", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Bedingung = Spalte", abschnitt: "sec-vft-bedingt", generate: generateM2 },
   { schwierigkeit: "mittel", titel: "Zwei Pfade zu B", abschnitt: "sec-baum-bedingt", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Von der Tafel an die Äste", abschnitt: "sec-stolperstelle", generate: generateM4 },
+  { schwierigkeit: "mittel", titel: "Gesamtquote als gewichtetes Mittel", abschnitt: "sec-simpson", generate: generateLM },
   { schwierigkeit: "schwierig", titel: "Gegenereignis unter einer Bedingung", abschnitt: "sec-formel", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Rot-Grün-Sehschwäche", abschnitt: "sec-baum-bedingt", generate: generateS2 },
   { schwierigkeit: "schwierig", titel: "„von allen“ oder „von den …“?", abschnitt: "sec-baum-bedingt", generate: generateS3 },
   { schwierigkeit: "schwierig", titel: "P(A) zurückrechnen", abschnitt: "sec-formel", generate: generateS4 },
+  { schwierigkeit: "schwierig", titel: "Wann gleich gut?", abschnitt: "sec-simpson", generate: generateLS },
   { schwierigkeit: "komplex", titel: "Zwei Würfel mit Vorwissen", abschnitt: "sec-reduziert", generate: generateK1 },
   { schwierigkeit: "komplex", titel: "Der fehlende Ast", abschnitt: "sec-baum-bedingt", generate: generateK2 },
   { schwierigkeit: "komplex", titel: "Teilzeit im Betrieb", abschnitt: "sec-vft-bedingt", generate: generateK3 },
   { schwierigkeit: "komplex", titel: "Die zweite Kugel", abschnitt: "sec-baum-bedingt", generate: generateK4 },
+  { schwierigkeit: "komplex", titel: "Simpson in Zahlen", abschnitt: "sec-simpson", generate: generateLK },
 ];

@@ -5,8 +5,8 @@
 
 "use strict";
 
-import { mountUebungsaufgaben } from "../../../aufgaben.js?v=2";
-import { AUFGABEN, parseZahl } from "./aufgaben-bedingt.js?v=1";
+import { mountUebungsaufgaben } from "../../../aufgaben.js?v=8";
+import { AUFGABEN, parseZahl } from "./aufgaben-bedingt.js?v=2";
 
 // ---------- Helfer ----------
 
@@ -808,6 +808,82 @@ function renderFormelModell() {
     : `Unter der Bedingung B zählt der ganze untere Streifen — er ist über beide Spalten verteilt. Deshalb ist P<sub>B</sub>(A) ${pB > 0 && Math.abs(Math.round((pAB / pB) * 1000) - (pAB / pB) * 1000) < 1e-9 ? "=" : "≈"} ${num(pB > 0 ? (pAB / pB) * 100 : 0, 1)} % eine andere Zahl als P<sub>A</sub>(B) = ${x} %: Zähler gleich, Nenner verschieden.`;
 }
 
+// ================= 6. Simpson-Paradoxon (nur Leistungskurs) =================
+//
+// Zwei Flächenmodelle nebeneinander, eines je Verfahren: Die Breite der Streifen ist der Anteil kleiner bzw.
+// großer Steine, die grüne Höhe darin die Heilungsquote der Gruppe. Die grüne Gesamtfläche ist die
+// Gesamtquote — ein gewichtetes Mittel. Die Teilquoten sind die gerundeten Werte der Nierensteinstudie
+// (Beispielkasten). Verglichen wird ganzzahlig in Hundertsteln mal Prozent, damit „gleich gut“ bei
+// (30 %, 0 %) und (75 %, 50 %) nicht an einer Rundung hängt.
+
+const SP_QUOTE = { A: { K: 93, G: 73 }, B: { K: 87, G: 69 } };   // in Prozent
+const SP_SEITE = 210, SP_RAND = 36, SP_LUECKE = 70;
+
+function renderSimpson() {
+  const w = { A: Number(document.getElementById("sp-wa").value), B: Number(document.getElementById("sp-wb").value) };
+  document.getElementById("sp-wa-anzeige").textContent = w.A + "\u00a0%";
+  document.getElementById("sp-wb-anzeige").textContent = w.B + "\u00a0%";
+  // Gesamtquote · 10 000, ganzzahlig: (100 − w) · q_K + w · q_G.
+  const ganz = (v) => (100 - w[v]) * SP_QUOTE[v].K + w[v] * SP_QUOTE[v].G;
+  const gesamt = { A: ganz("A") / 10000, B: ganz("B") / 10000 };
+
+  const W = 2 * SP_SEITE + SP_LUECKE + 2 * SP_RAND + 40, H = SP_SEITE + 2 * SP_RAND + 18;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "fm-svg", role: "img", "aria-label": "Zwei Flächenmodelle: Heilungsquoten der Verfahren A und B" });
+  const t = (xx, yy, inhalt, k = "fm-text", anker = "middle", extra = {}) => {
+    const e = svgEl("text", Object.assign({ x: xx.toFixed(1), y: yy.toFixed(1), class: k, "text-anchor": anker }, extra));
+    e.textContent = inhalt;
+    svg.appendChild(e);
+    return e;
+  };
+  ["A", "B"].forEach((v, nr) => {
+    const x0 = SP_RAND + nr * (SP_SEITE + SP_LUECKE), y0 = SP_RAND, s = SP_SEITE;
+    const bG = (s * w[v]) / 100, bK = s - bG;
+    const streifen = [{ g: "K", x: x0, b: bK }, { g: "G", x: x0 + bK, b: bG }];
+    for (const st of streifen) {
+      if (st.b < 1e-9) continue;
+      const h = (s * SP_QUOTE[v][st.g]) / 100;
+      svg.appendChild(svgEl("rect", { x: st.x.toFixed(2), y: (y0 + s - h).toFixed(2), width: st.b.toFixed(2), height: h.toFixed(2), class: "fm-a-b", "data-teil": `${v}${st.g}-H` }));
+      svg.appendChild(svgEl("rect", { x: st.x.toFixed(2), y: y0, width: st.b.toFixed(2), height: (s - h).toFixed(2), class: "fm-a-nb", "data-teil": `${v}${st.g}-N` }));
+      // Quote und Gruppenname nur, wenn der Streifen breit genug ist — sonst lägen die Zahlen über dem Nachbarn.
+      // Die Quote steht unten im Streifen: Oben kreuzt die gestrichelte Gesamtquote (zwischen 69 und 93 %).
+      if (st.b >= 38) {
+        t(st.x + st.b / 2, y0 + s - 10, SP_QUOTE[v][st.g] + "\u00a0%", "fm-text-klein sp-quote");
+        t(st.x + st.b / 2, y0 + s + 16, st.g === "K" ? "klein" : "groß", "fm-text-klein");
+      }
+    }
+    if (bK > 1e-9 && bG > 1e-9) svg.appendChild(svgEl("line", { x1: (x0 + bK).toFixed(2), y1: y0, x2: (x0 + bK).toFixed(2), y2: y0 + s, class: "fm-trenn" }));
+    svg.appendChild(svgEl("rect", { x: x0, y: y0, width: s, height: s, class: "fm-rahmen", "data-rolle": "quadrat-" + v }));
+    const yg = y0 + s - s * gesamt[v];
+    svg.appendChild(svgEl("line", { x1: x0 - 6, y1: yg.toFixed(2), x2: x0 + s + 6, y2: yg.toFixed(2), class: "sp-gesamt", "data-rolle": "gesamt-" + v }));
+    t(x0 + s + 9, yg + 4, num(gesamt[v] * 100, 2) + "\u00a0%", "fm-text sp-gesamt-text", "start");
+    t(x0 + s / 2, y0 - 12, "Verfahren " + v, "fm-text");
+  });
+  const mount = document.getElementById("sp-mount");
+  mount.innerHTML = "";
+  mount.appendChild(svg);
+
+  const n = (x) => num(x, 4);
+  const zeile = (v) => {
+    const k = (100 - w[v]) / 100, g = w[v] / 100, qk = SP_QUOTE[v].K / 100, qg = SP_QUOTE[v].G / 100;
+    return `P<sub>${v}</sub>(H) = P<sub>${v}</sub>(K) · P<sub>${v} ∩ K</sub>(H) + P<sub>${v}</sub>(G) · P<sub>${v} ∩ G</sub>(H) = ${n(k)} · ${n(qk)} + ${n(g)} · ${n(qg)} = <span class="wa" data-rolle="gesamt-${v}">${n(gesamt[v])}</span>`;
+  };
+  const vgl = ganz("A") > ganz("B") ? "&gt;" : ganz("A") < ganz("B") ? "&lt;" : "=";
+  document.getElementById("sp-bilanz").innerHTML = `${zeile("A")}<br>${zeile("B")}<br>` +
+    `Kleine Steine: 0,93 &gt; 0,87; große Steine: 0,73 &gt; 0,69 — insgesamt: <strong data-rolle="vergleich">${n(gesamt.A)} ${vgl} ${n(gesamt.B)}</strong>`;
+
+  let text;
+  if (ganz("A") < ganz("B")) {
+    text = `A ist bei kleinen und bei großen Steinen besser — und trotzdem insgesamt schlechter: A behandelt zu ${w.A}\u00a0% große Steine, B nur zu ${w.B}\u00a0%. Die schweren Fälle ziehen die Gesamtquote von A nach unten. Das ist das Simpson-Paradoxon.`;
+  } else if (ganz("A") === ganz("B")) {
+    text = `Insgesamt sind beide Verfahren gleich gut, obwohl A in jeder Gruppe besser ist: A hat mit ${w.A}\u00a0% deutlich mehr große Steine als B mit ${w.B}\u00a0%. Noch ein wenig mehr, und der Vergleich kehrt sich um.`;
+  } else if (w.A === w.B) {
+    text = `Beide Verfahren haben dieselbe Zusammensetzung (${w.A}\u00a0% große Steine). Dann ist der Unterschied der Gesamtquoten ein gewichtetes Mittel der Unterschiede in den Gruppen, 6 und 4 Prozentpunkte — A ist auch insgesamt besser.`;
+  } else {
+    text = `A ist in beiden Gruppen und auch insgesamt besser. ${w.A > w.B ? `Dass A mehr große Steine behandelt (${w.A}\u00a0% gegen ${w.B}\u00a0%), verkleinert den Vorsprung, kehrt ihn aber noch nicht um.` : `A behandelt sogar weniger große Steine als B — das vergrößert den Vorsprung.`}`;
+  }
+  document.getElementById("sp-text").textContent = text;
+}
+
 // ================= Quizze =================
 //
 // Die richtige Antwort steht bewusst an wechselnder Stelle.
@@ -852,6 +928,17 @@ const QUIZZE = {
     correct: 2,
     explain: "An die zweite Stufe gehört die bedingte Wahrscheinlichkeit: Zellenwert durch Zeilensumme, 40 : 50 = 80 % statt 40 %. Die Probe verrät den Fehler sofort: An jedem Knoten müssen die Äste zusammen 1 ergeben — bei Michael ergeben sie 50 %.",
   },
+  "quiz-simpson": {
+    q: "Verfahren A heilt kleine und große Steine jeweils häufiger als Verfahren B. Was folgt für die Heilungsquote insgesamt?",
+    options: [
+      "A hat insgesamt sicher die höhere Quote.",
+      "B hat insgesamt sicher die höhere Quote.",
+      "Die Gesamtquoten sind gleich, weil sich die Unterschiede ausgleichen.",
+      "Nichts Sicheres: Es kommt darauf an, wie viele große Steine jedes Verfahren behandelt hat.",
+    ],
+    correct: 3,
+    explain: "Die Gesamtquote ist ein gewichtetes Mittel der Teilquoten, P_A(H) = P_A(K) · P_{A ∩ K}(H) + P_A(G) · P_{A ∩ G}(H). Behandelt A viel mehr große Steine als B, kann seine Gesamtquote unter der von B liegen — in der Studie 78 % gegen 82,6 %. Nur bei gleicher Zusammensetzung bleibt A auch insgesamt vorn.",
+  },
 };
 
 function initQuizzes() {
@@ -874,5 +961,11 @@ document.addEventListener("DOMContentLoaded", () => {
     e.addEventListener("change", renderFormelModell);
   });
   renderFormelModell();   // nicht vergessen — sonst bleibt das Modell leer
+  ["sp-wa", "sp-wb"].forEach((id) => {
+    const e = document.getElementById(id);
+    e.addEventListener("input", renderSimpson);
+    e.addEventListener("change", renderSimpson);
+  });
+  renderSimpson();
     mountUebungsaufgaben(document.getElementById("exercises-mount"), AUFGABEN, { parse: parseZahl });
 });
