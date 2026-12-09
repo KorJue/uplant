@@ -74,6 +74,13 @@
   .ni { color: #b3650a; font-weight: 700; }
   .fu { color: #5b6570; font-size: 7.3px; }
   .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  /* Leistungskurs-Kästen (wie auf der Seite): violett umrandet, links breiter, mit der Marke „LK“. Im
+     Grundkurs überspringt man sie; nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
+  .lk-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 2mm;
+    background: #ede9fe; color: #4c1d95; font-size: 7px; letter-spacing: 0.04em; vertical-align: 0.3px;
+  }
 </style>
 </head>
 <body>
@@ -202,9 +209,12 @@
       </ul>
     </div>
 
-    <div class="box" style="border-style:dashed;background:#f7f8fa">
-      <h2 style="color:#5b6570">Ausblick</h2>
-      <p><b>Paarweise</b> unabhängig reicht für drei Ereignisse nicht: Zwei Münzen, A „1. Kopf“, B „2. Kopf“, C „beide gleich“ — je zwei erfüllen die Regel, aber P(A ∩ B ∩ C) = 1/4 ≠ 1/8. Unabhängige Wiederholungen führen zu den <b>Bernoulli-Ketten</b> (Thema 5).</p>
+    <div class="box lk">
+      <h2>Drei Ereignisse <span class="lk-marke">LK</span></h2>
+      <p><b>Gemeinsam unabhängig:</b> alle vier Gleichungen</p>
+      <p class="zentral f">P(A ∩ B) = P(A) · P(B), &nbsp;P(A ∩ C) = P(A) · P(C), &nbsp;P(B ∩ C) = P(B) · P(C),<br>P(A ∩ B ∩ C) = P(A) · P(B) · P(C)</p>
+      <p><b>Paarweise</b> (nur die ersten drei) reicht nicht. Zwei Münzen, A „1. Kopf“, B „2. Kopf“, C „beide gleich“: je zwei unabhängig, aber <span class="f">P(A ∩ B ∩ C) = 1/4 ≠ 1/8</span>.</p>
+      <p>Gemeinsam unabhängig: auch mit Gegenereignissen, z. B. <span class="f">P(A ∩ B̄ ∩ C) = P(A) · P(B̄) · P(C)</span>.</p>
     </div>
 
   </div>
