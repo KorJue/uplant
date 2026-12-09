@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Grundbegriffe, Baumdiagramme und Vierfeldertafel</h1>
-  <p>Ein Selbstlernpfad: die Grundbegriffe der Wahrscheinlichkeitsrechnung an Simulationen und beweglichen Zeichnungen — mit Kontrollfragen, sechzehn Übungsaufgaben und einer Selbsteinschätzung, die deine Ergebnisse auswertet.</p>
+  <p>Ein Selbstlernpfad: die Grundbegriffe der Wahrscheinlichkeitsrechnung an Simulationen und beweglichen Zeichnungen — mit Kontrollfragen, zwanzig Übungsaufgaben und einer Selbsteinschätzung, die deine Ergebnisse auswertet.</p>
 </header>
 
 <main class="menu-main">
@@ -35,7 +35,9 @@
       <li><span class="term">mehrstufige Zufallsexperimente</span> in einem <span class="term">Baumdiagramm</span> darstellen und mit <span class="term">Pfadmultiplikations-</span> und <span class="term">Pfadadditionsregel</span> auswerten</li>
       <li><span class="term">unabhängige</span> und <span class="term">abhängige Stufen</span> unterscheiden (mit/ohne Zurücklegen)</li>
       <li>eine <span class="term">Vierfeldertafel</span> mit absoluten und relativen Häufigkeiten füllen und sie mit einem Baumdiagramm verknüpfen</li>
+      <li>Ergebnisse mit der <span class="term">Produktregel</span> abzählen — mit und ohne Zurücklegen — und das <span class="term">Geburtstagsproblem</span> lösen <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Die Abschnitte 1 bis 6 gehören zu beiden Kursen. Abschnitt 7 trägt die Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span>: Er ist nur für den Leistungskurs, steht eingeklappt am Ende, und im Grundkurs baut nichts auf ihm auf.</p>
     <div class="notation-box">
       <span class="box-label">Schreibweisen — dieselbe Sache, verschiedene Bücher</span>
       Auf dieser Seite steht die Schreibweise aus <strong>Bigalke/Köhler</strong>. In anderen Lehrwerken und in vielen Formelsammlungen findest du dieselben Begriffe auch so:
@@ -223,6 +225,63 @@
     <div class="quiz" id="quiz-vft"></div>
   </section>
 
+  <!-- 7. Abzählen (nur Leistungskurs) -->
+  <section class="card leistungskurs-teil" id="sec-abzaehlen">
+    <h2>7. Abzählen mit der Produktregel <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></h2>
+    <p class="leistungskurs-hinweis">Nur im Leistungskurs. Der Abschnitt zählt die Ergebnisse großer Laplace-Experimente, ohne sie aufzuschreiben; im Grundkurs kannst du ihn überspringen — nichts baut darauf auf.</p>
+    <details class="leistungskurs-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Bei einem Laplace-Experiment ist P(E) = |E| : |Ω|. Bei einem Würfel kann man die Ergebnisse noch aufschreiben — bei einer vierstelligen PIN, bei Ziehungen aus einer Urne oder bei den Geburtstagen einer Klasse nicht mehr. Man zählt sie wie die Pfade eines Baums: Eine Urne enthält n nummerierte Kugeln, es wird k-mal gezogen, und die Reihenfolge zählt. Stell n und k ein, wähle mit oder ohne Zurücklegen, und füll mit dem Regler „Stufe“ die Plätze nacheinander.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Kugeln n: <input type="range" id="az-n" min="2" max="10" step="1" value="6" style="vertical-align:middle;width:7rem"> <span id="az-n-anzeige" class="wert"></span></label>
+          <label>Ziehungen k: <input type="range" id="az-k" min="1" max="5" step="1" value="3" style="vertical-align:middle;width:6rem"> <span id="az-k-anzeige" class="wert"></span></label>
+          <label><select id="az-modus" class="eingabe" style="padding:0.4rem">
+            <option value="mit" selected>mit Zurücklegen</option>
+            <option value="ohne">ohne Zurücklegen</option>
+          </select></label>
+        </div>
+        <div class="btn-row">
+          <label>Stufe: <input type="range" id="az-stufe" min="0" max="3" step="1" value="1" style="vertical-align:middle;width:9rem"> <span id="az-stufe-anzeige" class="wert"></span></label>
+        </div>
+        <div class="fm-wrap" id="az-mount"></div>
+        <div class="th-bilanz" id="az-bilanz"></div>
+        <div id="az-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Die Produktregel</span>
+        Läuft ein Vorgang in k Stufen ab und gibt es auf der 1. Stufe n<sub>1</sub>, auf der 2. Stufe n<sub>2</sub>, … Möglichkeiten — gleich, was vorher geschah —, dann gibt es insgesamt
+        <div class="formula-block">n<sub>1</sub> · n<sub>2</sub> · … · n<sub>k</sub></div>
+        Möglichkeiten. So viele Pfade hat der Baum, denn an jedem Knoten einer Stufe hängen gleich viele Äste. Für k Ziehungen aus n Kugeln mit Beachtung der Reihenfolge heißt das:
+        <ul>
+          <li><strong>mit Zurücklegen:</strong> n · n · … · n = n<sup>k</sup></li>
+          <li><strong>ohne Zurücklegen:</strong> n · (n − 1) · … · (n − k + 1) — jede gezogene Kugel fehlt auf den späteren Stufen</li>
+          <li><strong>alle n Kugeln ohne Zurücklegen</strong> (k = n): n · (n − 1) · … · 2 · 1 = n! („n Fakultät“) Reihenfolgen</li>
+        </ul>
+      </div>
+      <h3>Das Geburtstagsproblem</h3>
+      <p>Wie wahrscheinlich haben in einer Gruppe von k Personen mindestens zwei am selben Tag Geburtstag? Modell: Jeder der 365 Tage ist gleich wahrscheinlich (den 29. Februar lassen wir weg), und die Geburtstage hängen nicht voneinander ab. Dann ist jede Folge von k Geburtstagen gleich wahrscheinlich — ein Laplace-Experiment mit |Ω| = 365<sup>k</sup> (mit Zurücklegen). „Alle verschieden“ sind 365 · 364 · … · (365 − k + 1) Folgen (ohne Zurücklegen); „mindestens zwei gleich“ ist das Gegenereignis.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Personen k: <input type="range" id="gb-k" min="2" max="60" step="1" value="10" style="vertical-align:middle;width:14rem"> <span id="gb-k-anzeige" class="wert"></span></label>
+        </div>
+        <div class="fm-wrap" id="gb-mount"></div>
+        <div class="th-bilanz" id="gb-bilanz"></div>
+        <div id="gb-text" class="event-result"></div>
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — 23 Personen</span>
+        P(alle verschieden) = <span class="bruch"><span class="z">365 · 364 · … · 343</span><span class="n">365<sup>23</sup></span></span> = <span class="bruch"><span class="z">365</span><span class="n">365</span></span> · <span class="bruch"><span class="z">364</span><span class="n">365</span></span> · … · <span class="bruch"><span class="z">343</span><span class="n">365</span></span> ≈ 0,4927.<br>
+        P(mindestens zwei gleich) ≈ 1 − 0,4927 = <strong>0,5073</strong>. Schon bei 23 Personen ist ein gemeinsamer Geburtstag wahrscheinlicher als keiner — weil nicht ein bestimmter Tag getroffen werden muss, sondern irgendein Paar: Bei 23 Personen gibt es 253 Paare.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — mit oder ohne Zurücklegen?</span>
+        Eine PIN darf Ziffern wiederholen: 10 · 10 · 10 · 10 = 10<sup>4</sup> = 10.000 Möglichkeiten. Sollen alle vier Ziffern verschieden sein, sind es 10 · 9 · 8 · 7 = 5040. Und die Produktregel zählt mit Reihenfolge: 1-2-3-4 und 4-3-2-1 sind zwei verschiedene PINs.
+      </div>
+      <div class="quiz" id="quiz-abzaehlen"></div>
+    </details>
+  </section>
+
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
     <h2>Innermathematische Zusammenhänge</h2>
@@ -249,7 +308,7 @@
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
     <h2>Übungsaufgaben</h2>
-    <p>Sechzehn Aufgaben, vier auf jeder Stufe. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Wahrscheinlichkeiten darfst du als Dezimalzahl, in Prozent oder als Bruch eingeben.</p>
+    <p>Zwanzig Aufgaben, fünf auf jeder Stufe; die mit der Marke <span class="kurs-marke lk" title="nur Leistungskurs">LK</span> gehören zum Leistungskurs. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Wahrscheinlichkeiten darfst du als Dezimalzahl, in Prozent oder als Bruch eingeben.</p>
     <div id="exercises-mount"></div>
     <h3>Am Baum und an der Tafel ausfüllen</h3>
     <p>Zum Schluss Aufgaben, bei denen du direkt ins Baumdiagramm und in die Vierfeldertafel schreibst — durch Ankreuzen und Ausfüllen der nummerierten Lücken.</p>
@@ -266,6 +325,7 @@
       <li data-abschnitt="sec-laplace">Ich erkenne ein Laplace-Experiment und berechne P(E) = |E| : |Ω|.</li>
       <li data-abschnitt="sec-baum1">Ich kann ein Baumdiagramm zeichnen und mit den Pfadregeln auswerten — und weiß, warum multipliziert wird.</li>
       <li data-abschnitt="sec-baum2">Ich kann mit und ohne Zurücklegen rechnen und eine Vierfeldertafel aus einem Baum füllen.</li>
+      <li data-abschnitt="sec-abzaehlen">Ich kann Ergebnisse mit der Produktregel abzählen und das Geburtstagsproblem lösen. <span class="kurs-marke lk" title="nur Leistungskurs">LK</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -281,6 +341,6 @@
 
 <script src="../../../../assets/lehrkraft.js"></script>
 <script src="../../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="lernpfad.js?v=10"></script>
+<script type="module" src="lernpfad.js?v=11"></script>
 </body>
 </html>

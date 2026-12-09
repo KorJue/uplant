@@ -194,7 +194,9 @@ async function pruefeKurse(page, pruefe, { lk, gk }) {
     return { alleLk, ziele, saetze, vorgriffe, hinweis: hinweis ? hinweis.textContent : "" };
   }, [lk, gk]);
   pruefe(JSON.stringify(info.alleLk) === JSON.stringify(lk), `Leistungskurs: Teile ${info.alleLk.join(", ")} statt ${lk.join(", ")}`);
-  const zieleSoll = [...gk.map(() => false), ...lk.map(() => true)];
+  // Die Marke steht an den letzten Zielen, eines je LK-Abschnitt. Vorne können mehr oder weniger Ziele
+  // stehen als Grundkurs-Abschnitte (Thema 1 hat sieben für sechs Abschnitte, Thema 5 sieben für neun).
+  const zieleSoll = [...Array(Math.max(info.ziele.length - lk.length, 0)).fill(false), ...lk.map(() => true)];
   pruefe(JSON.stringify(info.ziele) === JSON.stringify(zieleSoll), `Leistungskurs: die Marke in „Worum geht es hier?“ steht an den Zielen ${info.ziele.map((z, i) => (z ? i + 1 : "")).filter(Boolean).join(", ")}`);
   for (const s of info.saetze) pruefe(s.lk === lk.includes(s.id), `Leistungskurs: der Ich-kann-Satz zu ${s.id} ${s.lk ? "trägt" : "trägt nicht"} die Marke LK`);
   pruefe(info.vorgriffe.length === 0, `Leistungskurs: Grundkurs-Abschnitte greifen auf LK-Abschnitte zu — ${info.vorgriffe.join("; ")}`);

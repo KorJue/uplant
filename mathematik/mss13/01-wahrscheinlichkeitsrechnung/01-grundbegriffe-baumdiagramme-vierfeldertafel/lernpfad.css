@@ -494,3 +494,28 @@
 :root[data-theme="dark"] .fm-a-nb { fill: #6fd68f; fill-opacity: 0.16; }
 :root[data-theme="dark"] .fm-na-b { fill: #ffbf6e; fill-opacity: 0.5; }
 :root[data-theme="dark"] .fm-na-nb { fill: #ffbf6e; fill-opacity: 0.16; }
+
+/* 7. Abzählen (nur Leistungskurs): Plätze der Ziehungen und das Geburtstagsproblem. */
+.az-platz { fill: var(--card-bg); stroke: var(--border); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.az-platz.az-belegt { fill: #157347; fill-opacity: 0.18; stroke: #157347; stroke-dasharray: none; }
+:root[data-theme="dark"] .az-platz.az-belegt { fill: #6fd68f; fill-opacity: 0.16; stroke: #6fd68f; }
+.az-zahl { font-size: 26px; font-weight: 800; fill: var(--text); }
+.az-zahl.az-leer { fill: var(--muted); font-weight: 600; }
+.az-mal { font-size: 28px; font-weight: 800; fill: var(--text); }
+.gb-gitter { stroke: var(--border); stroke-width: 1; }
+.gb-halb { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 6 4; }
+.gb-achse { stroke: var(--text); stroke-width: 1.3; }
+.gb-jetzt { stroke: #6d28d9; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.gb-gleich { fill: none; stroke: #1d4ed8; stroke-width: 2.6; }
+.gb-verschieden { fill: none; stroke: #b3650a; stroke-width: 2.2; stroke-dasharray: 7 4; }
+.gb-punkt-gleich { fill: #1d4ed8; }
+.gb-punkt-verschieden { fill: #b3650a; }
+.gb-text-gleich { font-size: 12px; font-weight: 700; fill: #1d4ed8; }
+.gb-text-verschieden { font-size: 12px; font-weight: 700; fill: #b3650a; }
+:root[data-theme="dark"] .gb-jetzt { stroke: #c4a7ff; }
+:root[data-theme="dark"] .gb-gleich { stroke: #8ab4ff; }
+:root[data-theme="dark"] .gb-verschieden { stroke: #ffbf6e; }
+:root[data-theme="dark"] .gb-punkt-gleich { fill: #8ab4ff; }
+:root[data-theme="dark"] .gb-punkt-verschieden { fill: #ffbf6e; }
+:root[data-theme="dark"] .gb-text-gleich { fill: #8ab4ff; }
+:root[data-theme="dark"] .gb-text-verschieden { fill: #ffbf6e; }

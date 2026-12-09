@@ -74,6 +74,13 @@
   .ni { color: #b3650a; font-weight: 700; }
   .fu { color: #5b6570; font-size: 7.3px; }
   .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  /* Leistungskurs-Kästen (wie auf der Seite): violett umrandet, links breiter, mit der Marke „LK“. Im
+     Grundkurs überspringt man sie; nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
+  .lk-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.4mm; border-radius: 2mm;
+    background: #ede9fe; color: #4c1d95; font-size: 7px; letter-spacing: 0.04em; vertical-align: 0.3px;
+  }
 </style>
 </head>
 <body>
@@ -217,6 +224,22 @@
     <div class="box" style="border-style:dashed;background:#f7f8fa">
       <h2 style="color:#5b6570">Ausblick</h2>
       <p>Die Äste der zweiten Stufe sind <b>bedingte Wahrscheinlichkeiten</b> — Wahrscheinlichkeiten unter der Bedingung, dass die erste Stufe schon feststeht. Mit ihnen geht es in <b>Thema 2</b> weiter.</p>
+    </div>
+
+    <div class="box full lk">
+      <h2>Abzählen mit der Produktregel <span class="lk-marke">LK</span></h2>
+      <div class="zwei">
+        <div>
+          <p><b>Produktregel:</b> k Stufen mit n<sub>1</sub>, n<sub>2</sub>, …, n<sub>k</sub> Möglichkeiten ergeben <span class="f">n<sub>1</sub> · n<sub>2</sub> · … · n<sub>k</sub></span> Möglichkeiten (Pfade).</p>
+          <p>k aus n mit Reihenfolge — <b>mit</b> Zurücklegen: <span class="f">n<sup>k</sup></span>; <b>ohne</b>: <span class="f">n · (n − 1) · … · (n − k + 1)</span>; alle n: <span class="f">n! = n · (n − 1) · … · 1</span>.</p>
+          <p>PIN mit 4 Ziffern: <span class="f">10<sup>4</sup> = 10.000</span>; alle Ziffern verschieden: <span class="f">10 · 9 · 8 · 7 = 5040</span>.</p>
+        </div>
+        <div>
+          <p><b>Geburtstagsproblem</b> (365 gleich wahrscheinliche Tage), k Personen:</p>
+          <p class="zentral f">P(alle verschieden) = <span class="bruch"><span class="z">365 · 364 · … · (365 − k + 1)</span><span>365<sup>k</sup></span></span></p>
+          <p>k = 23: <span class="f">P(alle verschieden) ≈ 0,4927</span>, also <span class="f">P(mindestens zwei gleich) ≈ 0,5073</span> — ab 23 Personen mehr als die Hälfte.</p>
+        </div>
+      </div>
     </div>
 
   </div>
