@@ -140,13 +140,20 @@ def fig_umgebung():
 
 def tabelle_regeln():
     zeilen = []
-    kopf = "".join(f"<th>μ ± {de(c, 0 if c == int(c) else 2)}σ</th>" for c in (1, 2, 3, 1.64, 1.96, 2.58))
+    # Aufsteigend nach c wie die Auswahl auf der Seite: Die Wahrscheinlichkeit wächst von links nach rechts.
+    # Die ganzen c tragen ihren gerechneten Wert, 1,64 / 1,96 / 2,58 die runden Niveaus, für die sie stehen.
+    reihe = (1, 1.64, 1.96, 2, 2.58, 3)
+    NIVEAU = {1.64: 90, 1.96: 95, 2.58: 99}
+    kopf = "".join(f"<th>μ ± {de(c, 0 if c == int(c) else 2)}σ</th>" for c in reihe)
     werte = []
-    for c in (1, 2, 3):
-        werte.append(f"{de((2 * Phi(c) - 1) * 100, 1)} %")
-    for c, g in ((1.64, 90), (1.96, 95), (2.58, 99)):
-        gleich(2 * Phi(c) - 1, g / 100, f"σ-Regel {c}", 0.0011)
-        werte.append(f"{g} %")
+    for c in reihe:
+        if c in NIVEAU:
+            gleich(2 * Phi(c) - 1, NIVEAU[c] / 100, f"σ-Regel {c}", 0.0011)
+            werte.append(f"{NIVEAU[c]} %")
+        else:
+            werte.append(f"{de((2 * Phi(c) - 1) * 100, 1)} %")
+    zahlen = [2 * Phi(c) - 1 for c in reihe]
+    assert all(a < b for a, b in zip(zahlen, zahlen[1:])), "σ-Regeln: die Tabelle steigt nicht"
     zeilen.append(f"<tr><th>Umgebung</th>{kopf}</tr>")
     zeilen.append("<tr><th>P ≈</th>" + "".join(f"<td>{w}</td>" for w in werte) + "</tr>")
     return '<table class="regeln">' + "".join(zeilen) + "</table>"

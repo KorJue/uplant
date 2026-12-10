@@ -536,9 +536,18 @@ async function geruest(page) {
   for (const s of ["B(n; p; k)", "F(n; p; k)", "Bn;p(k)", "Fundamente", "σ-Umgebung", "Prognoseintervall", "Konfidenzintervall", "Konfidenzniveau", "1/√n-Gesetz", "Sicherheitswahrscheinlichkeit"]) pruefe(haupt.includes(s), `Gerüst: „${s}“ fehlt`);
 
   // Abschnitt 1: Tabelle der σ-Regeln, Beispiel und Achtung-Kasten.
+  // Aufsteigend nach c, in der Tabelle wie in der Auswahl (Vorgabe des Projektinhabers); die Auswahl beginnt bei 1σ.
+  const REIHE = [1, 1.64, 1.96, 2, 2.58, 3], NIVEAU = { 1.64: 90, 1.96: 95, 2.58: 99 };
   const tab = await page.evaluate(() => [...document.querySelectorAll("#su-regeln td")].map((t) => t.textContent.trim()));
-  const sollTab = [1, 2, 3].map((c) => de(regel(c) * 100, 1) + " %").concat([1.64, 1.96, 2.58].map((c) => de(Math.round(regel(c) * 100), 0) + " %"));
+  const sollTab = REIHE.map((c) => NIVEAU[c] ? `${NIVEAU[c]} %` : de(regel(c) * 100, 1) + " %");
   pruefe(JSON.stringify(tab) === JSON.stringify(sollTab), `Gerüst: die Tabelle der σ-Regeln sagt ${tab.join(", ")} statt ${sollTab.join(", ")}`);
+  const kopfTab = await page.evaluate(() => [...document.querySelectorAll("#su-regeln tr:first-child th")].slice(1).map((t) => t.textContent.trim()));
+  const sollKopf = REIHE.map((c) => `μ ± ${de(c, 2)}σ`);
+  pruefe(JSON.stringify(kopfTab) === JSON.stringify(sollKopf), `Gerüst: die Tabelle der σ-Regeln hat die Spalten ${kopfTab.join(", ")} statt ${sollKopf.join(", ")}`);
+  const wahl = await page.evaluate(() => { const s = document.getElementById("su-c"); return { werte: [...s.options].map((o) => Number(o.value)), texte: [...s.options].map((o) => o.textContent.trim()), start: s.options[0].defaultSelected && [...s.options].filter((o) => o.defaultSelected).length === 1 }; });
+  pruefe(JSON.stringify(wahl.werte) === JSON.stringify(REIHE), `Gerüst: die Auswahl der Umgebungen steht in der Reihenfolge ${wahl.werte.join(", ")} statt aufsteigend ${REIHE.join(", ")}`);
+  pruefe(wahl.start, "Gerüst: die Auswahl der Umgebungen beginnt nicht bei μ ± 1σ");
+  wahl.texte.forEach((tx, i) => pruefe(tx.startsWith(`μ ± ${de(REIHE[i], 2)}σ`) && (!NIVEAU[REIHE[i]] || tx.includes(`(${NIVEAU[REIHE[i]]} %)`)), `Gerüst: die Auswahl nennt „${tx}“ für c = ${REIHE[i]}`));
   for (const c of [1.64, 1.96, 2.58]) pruefe(nahe(regel(c), Math.round(regel(c) * 100) / 100, 0.0011), `Gerüst: μ ± ${c}σ enthält nicht ${Math.round(regel(c) * 100)} %`);
   const b1 = await page.evaluate(() => document.querySelector("#sec-umgebung .beispiel-box").innerText);
   const u400 = innen(200 - 19.6, 200 + 19.6, 400);
@@ -588,7 +597,9 @@ async function geruest(page) {
       ordner: ORDNER, praefix: "sw",
       formeln: ["[μ − c · σ; μ + c · σ]", "E(H) = p", "σH = σ : n = √(p · (1 − p) : n)", "h ± c · √(h · (1 − h) : n)", "n · h · (1 − h) > 9", "(1 + c² : n) · p² − (2h + c² : n) · p + h² ≤ 0", "n ≥ c² : (4 · d²)", "aufrunden"],
       lkKaesten: ["Konfidenzintervall genau", "Stichprobenumfang"],
-      pdfText: ["Schätzen von Wahrscheinlichkeiten", "Prognoseintervall", "Konfidenzintervall"],
+      // Die Tabelle der σ-Regeln aufsteigend wie auf der Seite — so fällt auch ein PDF auf, das nicht neu gebaut wurde.
+      pdfText: ["Schätzen von Wahrscheinlichkeiten", "Prognoseintervall", "Konfidenzintervall",
+        "μ ± 1σ 68,3 % μ ± 1,64σ 90 % μ ± 1,96σ 95 % μ ± 2σ 95,4 % μ ± 2,58σ 99 % μ ± 3σ 99,7 %"],
     });
   }
 }
