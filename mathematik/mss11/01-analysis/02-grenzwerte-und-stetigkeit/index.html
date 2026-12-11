@@ -153,6 +153,11 @@
       <div class="formula-block">m &lt; k: Grenzwert 0 (Asymptote y = 0) &nbsp;·&nbsp; m = k: Grenzwert <span class="bruch"><span class="z">aₘ</span><span class="n">bₖ</span></span> (Asymptote y = aₘ/bₖ) &nbsp;·&nbsp; m &gt; k: kein Grenzwert, |f(x)| wächst über jede Schranke</div>
       Grenzwertsätze: Existieren lim f(x) = a und lim g(x) = b, dann ist lim (f ± g) = a ± b, lim (f · g) = a · b und lim (f : g) = a : b, falls b ≠ 0.
     </div>
+    <div class="beispiel-box">
+      <span class="box-label">Beispiel</span>
+      f(x) = (4 − x²)/(x² + 2): Zähler und Nenner durch x² teilen, f(x) = (4/x² − 1)/(1 + 2/x²) → (0 − 1)/(1 + 0) = −1. Zur Kontrolle: f(100) = −9996/10002 ≈ −0,9994. Die Asymptote ist y = −1 — Zähler- und Nennergrad sind gleich, und −1 : 1 ist der Quotient der höchsten Koeffizienten.<br>
+      g(x) = (2x + 3)/(x² + 1): durch x² teilen, g(x) = (2/x + 3/x²)/(1 + 1/x²) → 0 : 1 = 0 — der Nenner wächst schneller.
+    </div>
     <div class="achtung-box">
       <span class="box-label">Achtung — „∞ : ∞“ ist keine Zahl</span>
       Zähler und Nenner von (3x² − x)/(2x² + 1) wachsen beide über jede Grenze. Den Quotientensatz darf man darauf nicht anwenden — erst nach dem Ausklammern stehen dort zwei Folgen mit endlichen Grenzwerten 3 und 2.
@@ -242,6 +247,12 @@
       Ist f auf [a; b] <strong>stetig</strong>, so nimmt f jeden Wert zwischen f(a) und f(b) an.<br>
       Insbesondere (<strong>Nullstellensatz</strong>): Haben f(a) und f(b) verschiedene Vorzeichen, so hat f in (a; b) mindestens eine Nullstelle.
       <div class="formula-block">Nach k Halbierungen ist das Intervall (b − a) : 2ᵏ lang — nach 10 Schritten also nur noch rund ein Tausendstel so lang wie am Anfang.</div>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Beispiel: drei Halbierungsschritte</span>
+      f(x) = x³ − 2x − 5 ist stetig, f(2) = −1 &lt; 0 und f(3) = 16 &gt; 0: Es gibt eine Nullstelle in [2; 3].<br>
+      f(2,5) = 5,625 &gt; 0 ⟹ [2;&nbsp;2,5]; f(2,25) ≈ 1,8906 &gt; 0 ⟹ [2;&nbsp;2,25]; f(2,125) ≈ 0,3457 &gt; 0 ⟹ [2;&nbsp;2,125].<br>
+      Nach drei Schritten ist das Intervall 1 : 2³ = 0,125 lang; die Nullstelle liegt bei ≈ 2,0946.
     </div>
     <div class="achtung-box">
       <span class="box-label">Achtung — ohne Stetigkeit kein Satz</span>
