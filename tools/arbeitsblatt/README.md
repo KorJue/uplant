@@ -11,6 +11,7 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | `tm` | die fünf Termseiten der Klasse 8 (`tm-arbeitsblaetter.py`) | `mathematik/klasse-8/terme/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `ta` | die drei Physikseiten „Thermische Ausdehnung“ der Klasse 8 (`ta-arbeitsblaetter.py`, eigener Bauplan, siehe unten) | `physik/klasse-8/thermische-ausdehnung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `st` | die acht Themen der Wahrscheinlichkeitsrechnung, MSS 13 (`st-arbeitsblaetter.py`, zwei Seiten, siehe unten) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
+| `an` | die acht Lernpfade der Analysis, MSS 11 (`an-arbeitsblaetter.py`, zwei oder drei Seiten, Terme statt Tabellen, siehe unten) | `mathematik/mss11/01-analysis/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 
 ## Der Weg zum PDF
 
@@ -114,4 +115,41 @@ mit dem neu erzeugten Stand.
 cd tools/arbeitsblatt
 python3 st-arbeitsblaetter.py        # → arbeitsblatt-st<k>[-loesung].html, st-blaetter.txt
 node blatt.js st                     # jede Seite messen, dann die sechzehn PDFs schreiben
+```
+
+
+## Die Blätter zur Analysis (`an`)
+
+Für die acht Lernpfade der MSS 11 (1.1 Folgen und Reihen bis 4.2 Integralrechnung mit e-, Winkelfunktionen und 1/x). Bauplan
+wie bei der Wahrscheinlichkeitsrechnung, mit diesen Unterschieden:
+
+* **Zwei Seiten**, für 2.1 und 2.2 (17 und 15 Abschnitte) **drei**. Damit das reicht, darf eine Aufgabe zwei oder drei
+  **benachbarte** Abschnitte zusammenfassen; jeder Abschnitt gehört zu genau einer Aufgabe, und die Aufgaben folgen der Seite
+  (`setze()` bricht sonst ab). Die Überschrift nennt die Abschnitte („Abschnitte 6, 7“).
+* **Leistungskursabschnitte stehen in der MSS 11 zwischen den Grundkursabschnitten** (2.2, 3.2, 4.2). Ihre Aufgaben stehen
+  deshalb an derselben Stelle, violett mit „LK“; eine Aufgabe mischt nie Grund- und Leistungskurs. „Finde den Fehler“ steht am
+  Schluss und fragt nur Grundkurs-Stoff ab.
+* **Terme statt Tabellenwerte.** Jede Funktion steht als `fn(term, anzeige)` da: der Term in Python-Schreibweise
+  (`0.25*x**2-x`, `x*exp(-x)`, Folgen in n, mit `var` die Variable der Anzeige, etwa t), daneben die gesetzte Anzeige. Eine
+  Anzeige darf eine Kette „A = B = C“ sein — jede Form muss dieselbe Funktion sein. Gleichungen entstehen über
+  `gl(art, links, l_anz, rechts, r_anz, muster)` mit den Arten `gleich`, `abl`, `stamm`, `tangente`, `normale`; das Skript
+  prüft sie an mehreren Stellen (Scharen mit a für zwei Parameterwerte), `falsch(…)` verlangt das Gegenteil.
+* **Jede Zahl ist eine benannte Rechnung** (`w`, `fw` wie bei `st`): Ableitungen mit der angegebenen Ableitung, Integrale mit
+  der angegebenen Stammfunktion, beide vorher gegen Differenzenquotient bzw. Simpsonregel geprüft; Nullstellen, Extrem- und
+  Wendestellen durch Halbieren in einem Suchintervall (`lo`, `hi`). Ein Term, der nicht als Funktion auf dem Blatt steht
+  (eine Differenz f − 2, eine Streifenformel), gehört in `zwischen`.
+* **Koordinatensysteme** (`koordinaten()`) zeichnen Graphen aus denselben Termen (`data-term`), Punkte mit `data-x`/`data-y`
+  (Beschriftung über `lage`: ro, lo, ru, lu, damit sie nicht auf einer Linie liegt), Geraden mit Steigung und Punkt, Folgen
+  als Punkte (`stufen`) und eine Lücke als offenen Kreis. Gitterlinien tragen `data-wert`; die Prüfung rechnet daraus zurück.
+
+Die Prüfung `tests/mss11/test-arbeitsblaetter.js` erzeugt die Blätter neu und rechnet ohne die angegebenen Ableitungen und
+Stammfunktionen nach (fünf-Punkte- und sieben-Punkte-Formeln, adaptive Simpsonregel, Regula falsi, Partialsummen statt
+a₁ : (1 − q)); jede Anzeige liest sie mit dem eigenen Termleser (`tests/lib/terme.js`). Dazu Abdeckung, Graphen aus dem SVG,
+Auswertungen gegen die Achtung-Kästen, Vorgriff (Stoff späterer Themen; e-, ln- und Winkelfunktionen auf den Grundkurs-Seiten
+und in Grundkurs-Aufgaben), Layout, PDFs und Verweise.
+
+```bash
+cd tools/arbeitsblatt
+python3 an-arbeitsblaetter.py        # → arbeitsblatt-an<kk>[-loesung].html, an-blaetter.txt (--nur 2.1 für ein Thema)
+node blatt.js an                     # jede Seite messen, dann die sechzehn PDFs schreiben
 ```
