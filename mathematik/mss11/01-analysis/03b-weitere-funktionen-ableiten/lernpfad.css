@@ -575,3 +575,20 @@
 /* Thema 2.2: die Gerade, die eine falsche Ableitungsregel behaupten würde — rot wie jede Warnung. */
 .dr-falsch { stroke: #b3261e; stroke-width: 2.2; stroke-dasharray: 8 4; }
 :root[data-theme="dark"] .dr-falsch { stroke: #ff8a8a; }
+
+/* ================= Abschnitt 14: Fehler finden (wie in Thema 2.1, Abschnitt 9) ================= */
+.fk-loesung { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; margin: 0.6rem 0; }
+.fk-aufgabe { margin: 0 0 0.2rem; font-weight: 600; }
+.fk-zeile { font: inherit; text-align: left; background: var(--card-bg); color: var(--text); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; line-height: 1.9; }
+.fk-zeile:hover { border-color: #6d28d9; }
+.fk-zeile.fehler { border-color: #b3261e; background: #fdecea; }
+.fk-zeile.daneben { border-color: #b3650a; border-style: dashed; }
+.fk-nr { font-weight: 800; color: var(--muted); margin-right: 0.3rem; }
+.fk-alles { margin-top: 0.2rem; }
+.fk-alles.richtig { outline: 2.5px solid #157347; }
+.fk-alles.daneben { outline: 2.5px dashed #b3650a; }
+:root[data-theme="dark"] .fk-zeile:hover { border-color: #c4a7ff; }
+:root[data-theme="dark"] .fk-zeile.fehler { border-color: #ff8a8a; background: #3a1f1f; }
+:root[data-theme="dark"] .fk-zeile.daneben, :root[data-theme="dark"] .fk-alles.daneben { border-color: #ffbf6e; outline-color: #ffbf6e; }
+:root[data-theme="dark"] .fk-alles.richtig { outline-color: #6fd68f; }

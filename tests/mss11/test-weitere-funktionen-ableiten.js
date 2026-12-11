@@ -23,11 +23,14 @@ const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe, zahl } = require("../lib/aufgaben");
-const { liesTermAufgabe, termDeuter } = require("../lib/terme");
+const { alsFunktion, liesTermAufgabe, termDeuter } = require("../lib/terme");
 const fs = require("fs");
 const path = require("path");
 
 const bericht = neuerBericht();
+// Teile einzeln (für Gegenproben): UPLANT_NUR=kombinieren,quizze,…
+const NUR = (process.env.UPLANT_NUR || "").split(",").map((s) => s.trim()).filter(Boolean);
+const will = (teil) => NUR.length === 0 || NUR.includes(teil);
 const { pruefe } = bericht;
 const SEITE = "/mathematik/mss11/01-analysis/03b-weitere-funktionen-ableiten/index.html";
 const WURZEL = path.resolve(__dirname, "..", "..");
@@ -115,10 +118,10 @@ function bisektion(g, lo, hi) {
 
 // ---------- Gerüst ----------
 const ABSCHNITTE = ["sec-e", "sec-ex", "sec-ln", "sec-produkt-e", "sec-sinus", "sec-kette", "sec-quotient", "sec-lnfunktion",
-  "sec-verhalten", "sec-symmetrie", "sec-nullstellen", "sec-monotonie", "sec-wachstum", "sec-stolperstelle"];
+  "sec-verhalten", "sec-symmetrie", "sec-nullstellen", "sec-monotonie", "sec-wachstum", "sec-kombinieren", "sec-stolperstelle"];
 // Nach dem rheinland-pfälzischen Lehrplan nur Leistungsfach: Kettenregel, sin/cos, Quotientenregel,
 // die Funktion ln — und alles, was auf ihnen aufbaut.
-const NUR_LK = new Set(["sec-sinus", "sec-kette", "sec-quotient", "sec-lnfunktion", "sec-symmetrie"]);
+const NUR_LK = new Set(["sec-sinus", "sec-kette", "sec-quotient", "sec-lnfunktion", "sec-symmetrie", "sec-kombinieren"]);
 async function geruest(page) {
   const folge = await page.evaluate(() => [...document.querySelectorAll("main section[id]")].map((s) => s.id));
   const soll = [...ABSCHNITTE, "sec-vernetzung", "sec-formelsammlung", "sec-uebungen", "sec-selbsteinschaetzung"];
@@ -672,10 +675,10 @@ async function stolperstelle(page) {
 // ---------- Kontrollfragen und Selbsteinschätzung ----------
 async function quizze(page) {
   const ids = await page.evaluate(() => [...document.querySelectorAll(".quiz")].map((q) => q.id));
-  pruefe(ids.length === 14, `Kontrollfragen: ${ids.length} statt 14`);
+  pruefe(ids.length === ABSCHNITTE.length, `Kontrollfragen: ${ids.length} statt ${ABSCHNITTE.length}`);
   const abschnitte = await page.evaluate(() => [...document.querySelectorAll(".quiz")].map((q) => q.closest("section").id));
   pruefe(JSON.stringify(abschnitte) === JSON.stringify(ABSCHNITTE), "Kontrollfragen: Nicht jeder Erarbeitungsabschnitt hat seine eigene");
-  const stellen = [];
+  const stellen = [], korrekt = {};
   for (const id of ids) {
     const anzahl = await page.locator(`#${id} .quiz-opt`).count();
     pruefe(anzahl === 4, `Quiz ${id}: ${anzahl} Antworten statt 4`);
@@ -683,12 +686,20 @@ async function quizze(page) {
     for (let i = 0; i < anzahl; i++) {
       await page.locator(`#${id} .quiz-opt`).nth(i).click();
       const r = await page.evaluate((q) => { const f = document.querySelector(`#${q} .quiz-feedback`); return { ok: f.classList.contains("ok"), text: f.textContent }; }, id);
-      if (r.ok) { richtige++; stellen.push(i); }
+      if (r.ok) { richtige++; stellen.push(i); korrekt[id] = i; }
       pruefe(r.text.length > 90, `Quiz ${id}: die Erklärung ist nur ${r.text.length} Zeichen lang`);
     }
     pruefe(richtige === 1, `Quiz ${id}: ${richtige} richtige Antworten`);
   }
   pruefe(new Set(stellen).size >= 4, `Kontrollfragen: die richtige Antwort steht nur an ${new Set(stellen).size} Stellen`);
+  // Die Frage zum Kombinieren rechnet die Prüfung selbst nach: Genau die gewertete Antwort ist (e^(sin x))′.
+  const opt = await page.evaluate(() => [...document.querySelectorAll("#quiz-kombinieren .quiz-opt")].map((o) => {
+    const k = o.cloneNode(true);
+    k.querySelectorAll("sup").forEach((s) => s.replaceWith(`^(${s.textContent})`));
+    return k.textContent.trim().replace(/^f′\(x\) = /, "");
+  }));
+  const treffer = opt.map((o, i) => { const h = alsFunktion(o.replace(/sin x/g, "sin(x)").replace(/cos x/g, "cos(x)")); return [0.4, 1.3, 2.6].every((x) => nahe(h(x, 0), ableitung((y) => Math.exp(Math.sin(y)), x), 1e-6)) ? i : -1; }).filter((i) => i >= 0);
+  pruefe(treffer.length === 1 && treffer[0] === korrekt["quiz-kombinieren"], `Quiz quiz-kombinieren: nachgerechnet stimmt Antwort ${treffer.join(", ")}, gewertet wird ${korrekt["quiz-kombinieren"]}`);
   await page.evaluate(() => localStorage.clear());
   await page.locator("#se-liste .se-zeile").nth(5).locator("button").nth(2).click();
   const aus = await page.evaluate(() => document.getElementById("se-auswertung").innerHTML);
@@ -914,6 +925,81 @@ async function aufgaben(page) {
   }
 }
 
+// ---------- 14. Regeln kombinieren, Fehler finden (wie in Thema 2.1) ----------
+// Die Zeilen werden als Text gelesen — Hochzahlen, √, gesetzte Brüche, ½ — und mit dem eigenen
+// Termleser aus tests/lib/terme.js zu Funktionen. Welche Zeile falsch ist, entscheidet die Prüfung
+// selbst: die erste, deren Term nicht f (Zeile „f(x) = …“) bzw. f′ (Zeile „f′(x) = …“) ist.
+async function fkLies(page) {
+  return page.evaluate(() => {
+    const lies = (e) => {
+      const k = e.cloneNode(true);
+      k.querySelectorAll("sup").forEach((s) => s.replaceWith(`^(${s.textContent})`));
+      k.querySelectorAll(".bruch").forEach((b) => b.replaceWith(`((${b.querySelector(".z").textContent})/(${b.querySelector(".n").textContent}))`));
+      return k.textContent.replace(/½/g, "(1/2)").replace(/\s+/g, " ").trim();
+    };
+    return {
+      aufgabe: lies(document.querySelector("#fk-loesung .fk-aufgabe .fk-term")),
+      zeilen: [...document.querySelectorAll("#fk-loesung .fk-zeile")].map((z) => ({ art: z.dataset.art, nr: Number(z.dataset.nr), text: lies(z.querySelector(".fk-term")) })),
+      richtig: [...document.querySelectorAll("#fk-bilanz [data-rolle=richtig]")].map(lies),
+    };
+  });
+}
+// Stellen rechts von 1: Dort sind alle sechs Funktionen definiert (Caroline: x ≠ 1).
+const FK_X = [1.3, 2.1, 2.7, 3.4];
+const gleicheFunktion = (g, h) => FK_X.every((x) => nahe(g(x), h(x), 1e-6 * (1 + Math.abs(h(x)))));
+function fkTeile(text) {
+  const teile = text.split(" = ");
+  return { kopf: teile[0].trim(), terme: teile.slice(1).map((t) => { const g = alsFunktion(t); return (x) => g(x, 0); }) };
+}
+async function kombinieren(page) {
+  const namen = await page.evaluate(() => [...document.querySelectorAll("#fk-wahl option")].map((o) => o.value));
+  pruefe(namen.length === 6, `Fehler finden: ${namen.length} Lösungen statt 6`);
+  let ohneFehler = 0;
+  for (const name of namen) {
+    await waehle(page, "fk-wahl", name);
+    const L = await fkLies(page);
+    const wo = `Fehler finden ${name}`;
+    const F = fkTeile(L.aufgabe).terme[0], dF = (x) => ableitung(F, x, 1e-5);
+    // Die erste falsche Zeile; danach muss die Lösung konsequent mit dem Fehler weiterrechnen.
+    let fehler = -1, fW = F;
+    L.zeilen.forEach((z, i) => {
+      const { kopf, terme } = fkTeile(z.text);
+      pruefe(kopf === (z.art === "f" ? "f(x)" : "f′(x)"), `${wo}: Zeile ${i + 1} beginnt mit „${kopf}“`);
+      pruefe(terme.every((g) => gleicheFunktion(g, terme[0])), `${wo}: Zeile ${i + 1} — die Teile „${z.text}“ sind untereinander nicht gleich`);
+      const soll = z.art === "f" ? fW : (x) => ableitung(fW, x, 1e-5);
+      if (!gleicheFunktion(terme[0], soll)) {
+        if (fehler === -1) { fehler = i; if (z.art === "f") fW = terme[0]; }
+        else pruefe(false, `${wo}: Zeile ${i + 1} rechnet nicht mit dem Fehler aus Zeile ${fehler + 1} weiter`);
+      }
+    });
+    if (fehler === -1) ohneFehler++;
+    // Jede Antwort ausprobieren: Nur die selbst gefundene Zeile (oder „Alles richtig“) zählt als richtig.
+    for (const nr of [-1, ...L.zeilen.map((z) => z.nr)]) {
+      await waehle(page, "fk-wahl", name);
+      await page.click(`#fk-loesung [data-nr="${nr}"]`);
+      const ergebnis = await page.evaluate(() => document.getElementById("fk-text").dataset.ergebnis);
+      pruefe(ergebnis === (nr === fehler ? "ok" : "falsch"), `${wo}: Antwort „${nr === -1 ? "Alles richtig" : "Zeile " + (nr + 1)}“ wird als ${ergebnis} gewertet, selbst gefunden: ${fehler === -1 ? "alles richtig" : "Zeile " + (fehler + 1)}`);
+      // Probe: behauptete Ableitung aus der letzten f′-Zeile, Differenzenquotient selbst gerechnet.
+      const letzte = [...L.zeilen].reverse().find((z) => z.art === "ab");
+      const behauptet = fkTeile(letzte.text).terme.slice(-1)[0](2), dq = (F(2.001) - F(2)) / 0.001;
+      pruefe(nahe(await spanWert(page, "#fk-bilanz [data-rolle=behauptet]"), behauptet, 1e-4), `${wo}: Die Probe nennt f′(2) = ${await spanWert(page, "#fk-bilanz [data-rolle=behauptet]")} statt ${behauptet}`);
+      pruefe(nahe(await spanWert(page, "#fk-bilanz [data-rolle=dq]"), dq, 1e-4), `${wo}: Der Differenzenquotient der Probe ist falsch`);
+      const passt = /passt nicht/.test(await text(page, "#fk-bilanz")) ? "nicht" : "passt";
+      pruefe(passt === (fehler === -1 ? "passt" : "nicht"), `${wo}: Die Probe sagt „${passt}“`);
+      // „Richtig gerechnet“: jede Zeile stimmt — mit f oder f′.
+      const R = await fkLies(page);
+      pruefe(fehler === -1 || R.richtig.length > 0, `${wo}: Es fehlt die richtige Rechnung`);
+      for (const r of R.richtig) {
+        const { kopf, terme } = fkTeile(r);
+        const soll = kopf === "f(x)" ? F : dF;
+        pruefe(terme.every((g) => gleicheFunktion(g, soll)), `${wo}: „${r}“ ist nicht richtig`);
+      }
+    }
+  }
+  pruefe(ohneFehler === 1, `Fehler finden: ${ohneFehler} Lösungen ohne Fehler statt genau einer`);
+}
+
+
 (async () => {
   const browser = await starteBrowser();
   for (const dunkel of [false, true]) {
@@ -921,27 +1007,13 @@ async function aufgaben(page) {
     const page = await neueSeite(browser, { dunkel });
     await oeffne(page, SEITE);
     if (!dunkel) {
-      await geruest(page);
-      await basis(page);
-      await ekx(page);
-      await logarithmus(page);
-      await produktE(page);
-      await sinus(page);
-      await kette(page);
-      await quotient(page);
-      await lnFunktion(page);
-      await verhalten(page);
-      await symmetrie(page);
-      await nullstellen(page);
-      await monotonie(page);
-      await wachstum(page);
-      await stolperstelle(page);
-      await quizze(page);
-      await aufgaben(page);
-    } else {
+      const teile = { geruest, basis, ekx, logarithmus, produktE, sinus, kette, quotient, lnFunktion, verhalten, symmetrie, nullstellen,
+        monotonie, wachstum, kombinieren, stolperstelle, quizze, aufgaben };
+      for (const [name, teil] of Object.entries(teile)) if (will(name)) await teil(page);
+    } else if (will("dunkel")) {
       await pruefeKontrast(page, bericht, "dunkel");
     }
-    await pruefeNotation(page, bericht, wo);
+    if (NUR.length === 0) await pruefeNotation(page, bericht, wo);
     for (const s of page.stoerungen) pruefe(false, `${wo}: ${s}`);
     await page.close();
   }

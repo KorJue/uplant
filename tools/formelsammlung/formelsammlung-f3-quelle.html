@@ -74,6 +74,10 @@
   .ni { color: #b3650a; font-weight: 700; }
   .fu { color: #5b6570; font-size: 7.3px; }
   .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.pd { width: auto; margin: 0.6mm auto 0; }
+  table.pd td { border: none; padding: 0.1mm 0.7mm; text-align: right; font-size: 8.4px; font-family: "Cambria Math", Cambria, Georgia, serif; }
+  table.pd td.l { text-align: left; }
+  table.pd td.ab { border-bottom: 0.8px solid #1f2328; }
 </style>
 </head>
 <body>
@@ -163,7 +167,7 @@
     </div>
 
   </div>
-  <p class="fuss">uplant · Mathematik MSS 11 · Analysis · Seite 1 von 2</p>
+  <p class="fuss">uplant · Mathematik MSS 11 · Analysis · Seite 1 von 3</p>
 </div>
 
 <!-- ===================== Seite 2 ===================== -->
@@ -179,9 +183,10 @@
           <p class="f">n(x) = −<span class="bruch"><span class="z">1</span><span>f′(x₀)</span></span> · (x − x₀) + f(x₀) &nbsp; (f′(x₀) ≠ 0)</p>
           <p>Normale senkrecht zur Tangente: m<sub>t</sub> · m<sub>n</sub> = −1. Ist f′(x₀) = 0, ist die Normale die senkrechte Gerade x = x₀.</p>
           <p><b>Steigungswinkel:</b> tan α = m, α = tan⁻¹(m), −90° &lt; α &lt; 90°. <span class="fu">auch arctan</span></p>
-          <p><b>Schnittwinkel</b> zweier Graphen in einem gemeinsamen Punkt: γ = |α − β|, falls ≤ 90°, sonst 180° − |α − β|.</p>
+          <p><b>Schnittwinkel</b> zweier Graphen in einem gemeinsamen Punkt: γ = |α − β|, falls ≤ 90°, sonst 180° − |α − β|. <b>Mit der x-Achse:</b> |α| mit tan α = f′(x<sub>N</sub>).</p>
+          <p><b>Vorgegebene Steigung m</b> bzw. Winkel α: f′(x) = m bzw. f′(x) = tan α lösen. Bsp.: x² hat 45° bei 2x = 1, x = 0,5, also in (0,5 | 0,25).</p>
           <div class="rechnung">
-            <div class="schritt"><b>Bsp.</b><span>f(x) = x², P(1 | 1): α = tan⁻¹(2) ≈ 63,43°; g(x) = 0,25x + 0,75: β ≈ 14,04°; γ ≈ 49,40° (erst am Ende runden!)</span></div>
+            <div class="schritt"><b>Bsp.</b><span>f(x) = x², P(1 | 1): α = tan⁻¹(2) ≈ 63,43°; g(x) = 0,25x + 0,75: β ≈ 14,04°; γ ≈ 49,40° (erst am Ende runden!). x² − 1 schneidet die x-Achse bei 1 unter tan⁻¹(2) ≈ 63,43°.</span></div>
           </div>
         </div>
         <figure class="m70">[[FIG5]]</figure>
@@ -196,18 +201,14 @@
       <figure>[[FIG8]]</figure>
       <p><b>Symmetrie:</b> nur gerade Exponenten (a₀ = a₀x⁰ zählt mit) ⟺ achsensymmetrisch zur y-Achse, f(−x) = f(x); nur ungerade ⟺ punktsymmetrisch zum Ursprung, f(−x) = −f(x).</p>
     </div>
-    <div class="box" style="border-style:dashed;background:#f7f8fa">
-      <h2 style="color:#5b6570">Ausblick</h2>
-      <p>Thema 2.2 (Leistungskurs): die e-Funktion, die mit ihrer eigenen Ableitung übereinstimmt, Logarithmus, Sinus und Kosinus, Ketten- und Quotientenregel. Thema 3: Funktionsuntersuchungen mit der zweiten Ableitung, Wendepunkte, Extremwertprobleme.</p>
-    </div>
     </div>
 
     <div class="box wide">
       <h2>Nullstellen und Vielfachheit</h2>
       <div class="zwei">
         <div>
-          <p>Grad n ⟹ höchstens n Nullstellen. Nullstelle x<sub>N</sub> ⟹ f(x) = (x − x<sub>N</sub>) · r(x) (Polynomdivision).</p>
-          <p><b>1. Ablesen</b> aus der faktorisierten Form (Satz vom Nullprodukt).<br><b>2. Ausklammern:</b> x³ − 4x = x(x − 2)(x + 2).<br><b>3. Substitution</b> bei ax⁴ + bx² + c: u = x², pq-Formel, <b>Rücksubstitution</b> x = ±√u (u &lt; 0: keine Lösung).</p>
+          <p>Grad n ⟹ höchstens n Nullstellen. Nullstelle x<sub>N</sub> ⟹ f(x) = (x − x<sub>N</sub>) · r(x) (Polynomdivision, Seite 3).</p>
+          <p><b>1. Ablesen</b> aus der faktorisierten Form (Satz vom Nullprodukt).<br><b>2. Ausklammern:</b> x³ − 4x = x(x − 2)(x + 2).<br><b>3. Geschickt ausklammern:</b> x³ − 2x² − 4x + 8 = x²(x − 2) − 4(x − 2) = (x − 2)²(x + 2).<br><b>4. Substitution</b> bei ax⁴ + bx² + c: u = x², pq-Formel, <b>Rücksubstitution</b> x = ±√u (u &lt; 0: keine Lösung).</p>
           <p><b>Vielfachheit</b> = Exponent des Linearfaktors. Ungerade: Vorzeichenwechsel, der Graph schneidet; gerade: kein Wechsel, er berührt (f′ = 0).</p>
         </div>
         <figure class="m80">[[FIG6]]</figure>
@@ -219,6 +220,7 @@
       <p><b>Streng monoton steigend</b> auf I: x₁ &lt; x₂ ⟹ f(x₁) &lt; f(x₂) (fallend: &gt;).</p>
       <p><b>Monotoniesatz:</b> f′ &gt; 0 auf I ⟹ f steigt dort; f′ &lt; 0 ⟹ f fällt. (Umkehrung nicht ganz: x³.)</p>
       <p><b>Notwendig:</b> innerer Extrempunkt ⟹ f′(x<sub>E</sub>) = 0. <b>Hinreichend:</b> Vorzeichenwechsel von f′: + → − Hochpunkt, − → + Tiefpunkt; ohne Wechsel: Sattelpunkt.</p>
+      <p><b>Begriffe:</b> x<sub>E</sub> Extremstelle · f(x<sub>E</sub>) Extremwert (Maximum/Minimum) · E(x<sub>E</sub> | f(x<sub>E</sub>)) Extrempunkt. Lokal: in einer Umgebung; global: auf ganz D; am Intervallrand: Randextremum.</p>
       <figure class="m62">[[FIG7]]</figure>
     </div>
 
@@ -245,7 +247,82 @@
     </div>
 
   </div>
-  <p class="fuss">uplant · Mathematik MSS 11 · Analysis · Seite 2 von 2</p>
+  <p class="fuss">uplant · Mathematik MSS 11 · Analysis · Seite 2 von 3</p>
+</div>
+
+<!-- ===================== Seite 3 ===================== -->
+<div class="page">
+  <h1>Deuten, kombinieren, abbilden, abspalten<span class="klein">Sachzusammenhang — Regeln kombinieren — Verschieben und Strecken — Polynomdivision</span></h1>
+  <div class="grid">
+
+    <div class="box merk">
+      <h2>Im Sachzusammenhang</h2>
+      <p><b>f(b) − f(a)</b>: <b>Änderung</b> der Größe von a bis b — Einheit von f.</p>
+      <p><b><span class="bruch"><span class="z">f(b) − f(a)</span><span>b − a</span></span></b>: <b>mittlere Änderungsrate</b> — Einheit von f pro Einheit von x.</p>
+      <p><b>f′(x₀)</b>: <b>momentane Änderungsrate</b> — dieselbe Einheit. <b>f(x₀)</b>: der Bestand, keine Änderung.</p>
+      <p>Bsp. V(t) = −0,5t² + 20t (l, min): V(6) − V(2) = 64 l; <span class="bruch"><span class="z">64 l</span><span>4 min</span></span> = 16 l/min; V′(10) = 10 l/min. V′(16) = 4 l/min heißt: es fließt noch zu — V(16) = 192 l ist der Bestand.</p>
+      <figure class="m80">[[FIG9]]</figure>
+    </div>
+
+    <div class="box wide">
+      <h2>Verschieben, strecken, spiegeln</h2>
+      <div class="zwei">
+        <div>
+          <p class="zentral f gross">g(x) = a · f(b · (x − c)) + d</p>
+          <p><b>1.</b> Streckung in x-Richtung mit <span class="bruch"><span class="z">1</span><span>b</span></span> (b &lt; 0: Spiegelung an der y-Achse)<br><b>2.</b> Streckung in y-Richtung mit a (|a| &lt; 1: Stauchung; a &lt; 0: Spiegelung an der x-Achse)<br><b>3.</b> Verschiebung um c in x-Richtung (c &gt; 0: nach <b>rechts</b>)<br><b>4.</b> Verschiebung um d in y-Richtung (d &gt; 0: nach oben)</p>
+          <p>Punkt (u | v) → (<span class="bruch"><span class="z">u</span><span>b</span></span> + c | a · v + d). Bsp. −2(x − 3)² + 1: Scheitel S(0 | 0) → S′(3 | 1), nach unten geöffnet. Umgekehrt: x³ um 2 nach links, 1 nach unten: (x + 2)³ − 1.</p>
+          <p class="fu">In der Klammer wirkt es umgekehrt: x − 3 schiebt nach rechts, f(2x) staucht auf die Hälfte. Erst strecken, dann verschieben.</p>
+        </div>
+        <figure class="m88">[[FIG10]]</figure>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Regeln kombinieren</h2>
+      <div class="rechnung">
+        <div class="schritt"><b>1.</b><span><b>Umschreiben:</b> √x = x<sup>½</sup>, <span class="bruch"><span class="z">a</span><span>xⁿ</span></span> = a · x⁻ⁿ, x² · √x = x<sup>5/2</sup></span></div>
+        <div class="schritt"><b>2.</b><span><b>Bau erkennen:</b> Summe, Faktor, Produkt (oder ausmultiplizieren)</span></div>
+        <div class="schritt"><b>3.</b><span><b>Ableiten</b>, jede Regel für sich</span></div>
+        <div class="schritt"><b>4.</b><span><b>Zurückschreiben, Probe</b> mit einem Differenzenquotienten</span></div>
+      </div>
+      <p style="margin-top:0.8mm">Bsp. f(x) = 3x² · √x − <span class="bruch"><span class="z">2</span><span>x</span></span> + 5 = 3x<sup>5/2</sup> − 2x⁻¹ + 5 ⟹ f′(x) = 7,5x<sup>3/2</sup> + 2x⁻² = 7,5x√x + <span class="bruch"><span class="z">2</span><span>x²</span></span>.</p>
+      <p>Probe: f′(1) = 9,5; <span class="bruch"><span class="z">f(1,001) − f(1)</span><span>0,001</span></span> ≈ 9,5036.</p>
+    </div>
+
+    <div class="box warn">
+      <h2>Fehler finden</h2>
+      <ul>
+        <li><span class="bruch"><span class="z">4</span><span>x³</span></span> = 4x³ — falsch: 4x⁻³, also f′(x) = −12x⁻⁴.</li>
+        <li>(6√x)′ = 6 · ½ · x<sup>½</sup> — der Exponent muss auf −½: 3x<sup>−½</sup> = <span class="bruch"><span class="z">3</span><span>√x</span></span>.</li>
+        <li>((2x + 1)(x² − 3))′ = 2 · 2x — Produktregel: u′v + uv′.</li>
+        <li>(5x⁴ − 2)′ = 20x³ − 2 — ein konstanter Summand fällt weg.</li>
+        <li><span class="bruch"><span class="z">x³ − 2x</span><span>x</span></span> nicht „oben und unten“ ableiten — erst kürzen: x² − 2, Ableitung 2x.</li>
+      </ul>
+    </div>
+
+    <div class="box" style="border-style:dashed;background:#f7f8fa">
+      <h2 style="color:#5b6570">Ausblick</h2>
+      <p>Thema 2.2 (Leistungskurs): die e-Funktion, die mit ihrer eigenen Ableitung übereinstimmt, Logarithmus, Sinus und Kosinus, Ketten- und Quotientenregel. Thema 3: Funktionsuntersuchungen mit der zweiten Ableitung, Wendepunkte, Extremwertprobleme — und wo keine Nullstelle zu raten ist, das Newton-Verfahren.</p>
+    </div>
+
+    <div class="box full merk">
+      <h2>Eine Nullstelle abspalten: Polynomdivision und Koeffizientenvergleich</h2>
+      <div class="zwei">
+        <div>
+          <p><b>Raten:</b> Bei ganzen Koeffizienten und Leitkoeffizient 1 ist jede ganzzahlige Nullstelle ein Teiler des Absolutglieds. x³ − 2x² − 5x + 6: Teiler von 6 sind ±1, ±2, ±3, ±6; f(1) = 0.</p>
+          <p><b>Polynomdivision</b> f(x) : (x − x<sub>N</sub>): höchsten Summanden durch x teilen, zurückmultiplizieren, abziehen, nächsten Summanden dazunehmen. Fehlende Potenzen als 0 mitschreiben (x³ + 0x² − 3x − 2).</p>
+          <p><b>Rest = f(t):</b> f(x) = (x − t) · q(x) + r, eingesetzt x = t: f(t) = r. Rest 0 ⟺ t ist Nullstelle.</p>
+        </div>
+        <div>
+          [[FIG11]]
+          <p style="margin-top:0.8mm"><b>Koeffizientenvergleich:</b> (x − 1)(ax² + bx + c) = ax³ + (b − a)x² + (c − b)x − c; also a = 1, b − a = −2 ⟹ b = −1, c − b = −5 ⟹ c = −6, Probe −c = 6 ✓.</p>
+          <p>x² − x − 6 = 0: x = 0,5 ± 2,5 ⟹ Nullstellen −2, 1 und 3: f(x) = (x + 2)(x − 1)(x − 3).</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Mathematik MSS 11 · Analysis · Seite 3 von 3</p>
 </div>
 
 </body>

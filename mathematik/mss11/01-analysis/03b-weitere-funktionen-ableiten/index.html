@@ -36,6 +36,7 @@
       <li>die <span class="term">Logarithmusfunktion</span> ln als Umkehrfunktion der e-Funktion verstehen und (ln x)′ = <span class="bruch"><span class="z">1</span><span class="n">x</span></span> begründen</li>
       <li>solche Funktionen auf Verhalten für x → ±∞, Symmetrie, Nullstellen, Monotonie und Extrempunkte untersuchen — und sagen, was dabei <strong>anders ist als bei ganzrationalen Funktionen</strong></li>
       <li>momentane Änderungsraten bei Wachstums- und Schwingungsvorgängen berechnen und deuten</li>
+      <li>Ketten-, Produkt- und Quotientenregel <span class="term">kombinieren</span> und Fehler in Ableitungen finden und erklären</li>
     </ul>
     <p class="kurs-hinweis"><span class="kurs-marke lk">Leistungskurs</span> Fortsetzung von <a href="../03-differentialrechnung/index.html">Thema 2.1</a>. Kettenregel, Sinus und Kosinus, Quotientenregel und ln gehören zum Leistungskurs; die e-Funktion a · e<sup>kx</sup>, Produkte mit ihr und das Lösen von e<sup>kx</sup> = c auch zum Grundkurs — diese Abschnitte tragen <span class="kurs-marke gk">GK + LK</span>, die übrigen <span class="kurs-marke lk">LK</span>.</p>
     <p>Schreibweise wie in <strong>Elemente der Mathematik</strong> und <strong>Fundamente der Mathematik</strong>. e<sup>x</sup> heißt auf manchen Rechnern exp(x); ln ist der Logarithmus zur Basis e, nicht die Taste „log“.</p>
@@ -73,7 +74,7 @@
     </div>
     <div class="achtung-box">
       <span class="box-label">Achtung — die Potenzregel gilt hier nicht</span>
-      (x³)′ = 3x² — aber (2<sup>x</sup>)′ ist <em>nicht</em> x · 2<sup>x − 1</sup>. Die Potenzregel gilt, wenn x die Basis ist und der Exponent fest. Bei 2<sup>x</sup> steht x im Exponenten. Abschnitt 14 zeigt an einer Zeichnung, wie weit die falsche Formel danebenliegt.
+      (x³)′ = 3x² — aber (2<sup>x</sup>)′ ist <em>nicht</em> x · 2<sup>x − 1</sup>. Die Potenzregel gilt, wenn x die Basis ist und der Exponent fest. Bei 2<sup>x</sup> steht x im Exponenten. Abschnitt 15 zeigt an einer Zeichnung, wie weit die falsche Formel danebenliegt.
     </div>
     <div class="quiz" id="quiz-e"></div>
   </section>
@@ -523,9 +524,48 @@
     <div class="quiz" id="quiz-wachstum"></div>
   </section>
 
-  <!-- 14. Stolperstelle -->
+  <!-- 14. Regeln kombinieren, Fehler finden -->
+  <section class="card" id="sec-kombinieren">
+    <h2>14. Regeln kombinieren — und Fehler finden <span class="kurs-marke lk" title="Leistungskurs">LK</span></h2>
+    <p>Mit Kettenregel, Produkt- und Quotientenregel lässt sich jede Funktion dieser Seite ableiten — wenn man den Bau des Terms richtig liest. Ist das Ganze ein Produkt, ein Quotient oder eine Verkettung? Was ist innen, was außen? Sechs Lernende haben abgeleitet. Wähle eine Lösung, lies sie Zeile für Zeile und klicke auf die erste Zeile, die falsch ist — oder auf „Alles richtig“. Unter der Lösung prüft ein Differenzenquotient nach, ob das Ergebnis stimmt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Lösung von:
+          <select id="fk-wahl" class="eingabe" style="padding:0.4rem">
+            <option value="michael">Michael</option>
+            <option value="simone">Simone</option>
+            <option value="thomas">Thomas</option>
+            <option value="caroline">Caroline</option>
+            <option value="johannes">Johannes</option>
+            <option value="petra">Petra</option>
+          </select>
+        </label>
+      </div>
+      <div class="fk-loesung" id="fk-loesung"></div>
+      <div class="th-bilanz" id="fk-bilanz"></div>
+      <div id="fk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Den Bau des Terms lesen</span>
+      <strong>Von außen nach innen:</strong> Welche Rechnung käme beim Ausrechnen <em>zuletzt</em>? Die bestimmt die erste Regel. Bei x² · e<sup>2x</sup> ist es das Mal (Produktregel), bei (3x² + 1)⁴ die Potenz (Kettenregel), bei <span class="bruch"><span class="z">x + 1</span><span class="n">x − 1</span></span> der Bruchstrich (Quotientenregel).<br>
+      <strong>Kettenregel:</strong> äußere Ableitung an der inneren Funktion mal innere Ableitung — die innere Ableitung wird am häufigsten vergessen.<br>
+      <strong>Probe:</strong> f′ an einer Stelle mit einem Differenzenquotienten vergleichen, wie in <a href="../03-differentialrechnung/index.html#sec-kombinieren">Thema 2.1</a>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Beispiel: f(x) = x · e<sup>−x²</sup></span>
+      Zuletzt käme das Mal: Produktregel mit u = x, v = e<sup>−x²</sup>. Für v′ braucht es die Kettenregel: v′ = e<sup>−x²</sup> · (−2x).<br>
+      f′(x) = 1 · e<sup>−x²</sup> + x · e<sup>−x²</sup> · (−2x) = (1 − 2x²) · e<sup>−x²</sup>.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — (sin x)′ = cos x, aber (cos x)′ = −sin x</span>
+      Beim Kosinus kommt ein Minuszeichen dazu: (cos(3x))′ = −sin(3x) · 3. Wer es vergisst, bekommt genau das Spiegelbild der richtigen Ableitung an der x-Achse — die Probe mit dem Differenzenquotienten zeigt das sofort.
+    </div>
+    <div class="quiz" id="quiz-kombinieren"></div>
+  </section>
+
+  <!-- 15. Stolperstelle -->
   <section class="card" id="sec-stolperstelle">
-    <h2>14. Stolperstelle: (e<sup>x</sup>)′ ist nicht x · e<sup>x−1</sup> <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
+    <h2>15. Stolperstelle: (e<sup>x</sup>)′ ist nicht x · e<sup>x−1</sup> <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Wer die Potenzregel gewohnt ist, schreibt leicht (e<sup>x</sup>)′ = x · e<sup>x−1</sup> — „Exponent nach vorn, Exponent minus 1“. Die Zeichnung zeigt, was diese Formel behaupten würde: eine Gerade durch den Punkt mit der Steigung x₀ · e<sup>x₀−1</sup>. Fahre mit x₀ durch und vergleiche sie mit der echten Tangente.</p>
     <div class="widget">
       <div class="btn-row">
@@ -600,6 +640,7 @@
       <li data-abschnitt="sec-nullstellen">Ich kann Nullstellen mit dem Satz vom Nullprodukt, mit ln und bei sin x = c bestimmen.</li>
       <li data-abschnitt="sec-monotonie">Ich kann Monotonie und Extrempunkte von e- und Winkelfunktionen bestimmen.</li>
       <li data-abschnitt="sec-wachstum">Ich kann Änderungsraten bei Wachstum, Abkühlung und Schwingung mit Einheit berechnen und deuten.</li>
+      <li data-abschnitt="sec-kombinieren">Ich kann Ketten-, Produkt- und Quotientenregel kombinieren und Fehler in einer Ableitung finden und erklären.</li>
       <li data-abschnitt="sec-stolperstelle">Ich verwechsle die Potenzregel nicht mit der Ableitung von Exponentialfunktionen.</li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
@@ -616,6 +657,6 @@
 
 <script src="../../../../assets/lehrkraft.js"></script>
 <script src="../../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="lernpfad.js?v=1"></script>
+<script type="module" src="lernpfad.js?v=2"></script>
 </body>
 </html>

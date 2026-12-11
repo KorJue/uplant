@@ -199,9 +199,9 @@ const radweg = {
   },
   rueckblick: `<p>Hier braucht es vier Kapitel: Knickfreiheit als Stetigkeit und Differenzierbarkeit (<a href="${L12}#sec-stetigkeit">1.2</a>, <a href="${L21}#sec-differenzierbar">2.1</a>), eine Funktion aus Bedingungen (<a href="${L31}#sec-steckbrief">3.1</a>), die steilste Stelle als Wendestelle (<a href="${L31}#sec-wendepunkte">3.1</a>) und eine Fläche als Integral (<a href="${L41}#sec-flaeche">4.1</a>).</p>`,
   werkzeug: `<ul>
-      <li>Knickfrei: Funktionswert und Ableitung stimmen an der Nahtstelle überein (<a href="${L21}#sec-differenzierbar">2.1, Abschnitt 9</a>)</li>
+      <li>Knickfrei: Funktionswert und Ableitung stimmen an der Nahtstelle überein (<a href="${L21}#sec-differenzierbar">2.1, Abschnitt 11</a>)</li>
       <li>Funktion aus Eigenschaften bestimmen (<a href="${L31}#sec-steckbrief">3.1, Abschnitt 9</a>)</li>
-      <li>Steilste Stelle: f″(x) = 0 (<a href="${L31}#sec-wendepunkte">3.1, Abschnitt 4</a>); Steigungswinkel: tan α = f′(x) (<a href="${L21}#sec-tangente">2.1, Abschnitt 8</a>)</li>
+      <li>Steilste Stelle: f″(x) = 0 (<a href="${L31}#sec-wendepunkte">3.1, Abschnitt 4</a>); Steigungswinkel: tan α = f′(x) (<a href="${L21}#sec-tangente">2.1, Abschnitt 10</a>)</li>
       <li>Fläche unter dem Profil: ${integral("L", "0")} f(x) dx (<a href="${L41}#sec-flaeche">4.1, Abschnitt 7</a>)</li>
     </ul>`,
   kernfrage: "Entscheidend ist: Wie steil ist die knickfreie Rampe an ihrer steilsten Stelle — und wie lang muss sie sein?",
@@ -335,7 +335,7 @@ const eauto = {
   werkzeug: `<ul>
       <li>Geladene Energie: ${integral("30", "0")} P(t) dt in kW · min; durch 60 ergibt kWh (<a href="${L42}#sec-ekx">4.2, Abschnitt 2</a>)</li>
       <li>Gesamtzeit T(v) = ${bruch("600", "v")} + ${bruch("6 · c(v) − 50", "P̄")} in Stunden</li>
-      <li>(1/v)′ = −1/v² (<a href="${L21}#sec-potenz">2.1, Abschnitt 5</a>); Minimum: T′(v) = 0 (<a href="${L31}#sec-optimierung">3.1, Abschnitt 10</a>)</li>
+      <li>(1/v)′ = −1/v² (<a href="${L21}#sec-potenz">2.1, Abschnitt 6</a>); Minimum: T′(v) = 0 (<a href="${L31}#sec-optimierung">3.1, Abschnitt 10</a>)</li>
       <li>Verhalten für v → 0 und v → ∞ (<a href="${L12}#sec-unendlich">1.2, Abschnitt 1</a>)</li>
     </ul>`,
   kernfrage: "Entscheidend ist: Wie lange dauert die Fahrt mit 130 km/h und wie lange mit 180 km/h — samt Laden?",
