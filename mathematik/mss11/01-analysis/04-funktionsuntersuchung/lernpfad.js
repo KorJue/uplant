@@ -441,7 +441,27 @@ function renderExtrem2() {
   graph(K2, f1, -2.2, 2.2, { schritte: 500, basis: "dr-ableitung", rolle: "ableitung", klasseVon: (x, y) => (y > 0 ? "positiv" : "negativ") });
   gerade(K2, f2(0), 0, 0, "dr-tangente2", { "data-rolle": "tangente-a" });
   punkt(K2, 0, 0, "dr-punkt-t", { "data-rolle": "p-a" });
-  zeige("ex-mount", K1.svg, K2.svg);
+  // Der Graph von f″ — das, was das Kriterium abfragt. Gefärbt wie in Abschnitt 2: violett, wo f″ ≥ 0
+  // (Linkskurve), orange, wo f″ < 0 (Rechtskurve). Über jeder Extremstelle liegt ein Punkt; ob er über
+  // oder unter der x-Achse liegt, ist das ganze Urteil. Der Ausschnitt endet bei 5: Weiter außen wächst
+  // 3x² + a ohnehin, und die Punkte (höchstens −2a = 4) blieben sonst klein.
+  const K3 = koordinatenXY({ hoehe: 190, xmin: -2.2, xmax: 2.2, ymin: -2.5, ymax: 5, yName: "f″", panel: "a2" });
+  panelTitel(K3, `Graph von f″: f″(x) = 3x² ${a === 0 ? "" : plusMinus(a)}`.trim());
+  graph(K3, f2, -2.2, 2.2, { schritte: 500, rolle: "ableitung2", klasseVon: kruemmung(f2) });
+  for (const [xe, typ] of pkte) {
+    const w = f2(xe);
+    punkt(K3, xe, w, "dr-extrem", { "data-rolle": "extrem-a2", "data-typ": typ, r: 5 });
+    // Die Beschriftung steht nach außen versetzt, wo die nach oben offene Parabel f″ Platz lässt:
+    // neben einem tief liegenden Punkt auf gleicher Höhe (darunter läge sie bei a = −0,25 auf der
+    // x-Achse), neben einem hoch liegenden darunter (darüber stieße sie bei a = −2 an den Bildtitel, der
+    // linke Punkt liegt dort bei y = 4), am Scheitel rechts darunter.
+    const text = `f″ ${w > 1e-12 ? ">" : w < -1e-12 ? "<" : "="} 0`;
+    const dy = xe === 0 || w > 2 ? 16 : 4;
+    beschrift(K3, xe, w, text, "dr-text-b", { dx: xe < 0 ? -10 : 10, dy, anker: xe < 0 ? "end" : "start" });
+  }
+  // Senkrechte Lote durch alle drei Bilder: dieselbe Stelle x_E in f, f′ und f″.
+  for (const [xe] of pkte) for (const K of [K1, K2, K3]) strecke(K, xe, K.ymin, xe, K.ymax, "dr-lot", { "data-rolle": "lot", "data-x": String(xe) });
+  zeige("ex-mount", K1.svg, K2.svg, K3.svg);
   let urteil;
   if (a < 0) urteil = `f″(0) = ${num(a)} &lt; 0 ⇒ <span class="wc">Hochpunkt H(0 | 0)</span>. Die violette Tangente an f′ fällt: f′ geht von + nach −.`;
   else if (a > 0) urteil = `f″(0) = ${num(a)} &gt; 0 ⇒ <span class="wc">Tiefpunkt T(0 | 0)</span>. Die violette Tangente an f′ steigt: f′ geht von − nach +.`;
@@ -451,7 +471,7 @@ function renderExtrem2() {
     const r = Math.sqrt(-a);
     weitere = `<br>Weitere Nullstellen von f′(x) = x(x² ${plusMinus(a)}): x = ±√${num(-a)}, also x ${zeichen(r)} ±${num(r)}; f″(±√${num(-a)}) = 3 · ${num(-a)} ${plusMinus(a)} = ${num(-2 * a)} &gt; 0 ⇒ Tiefpunkte T₁,₂(±${num(r)} | ${num(-0.25 * a * a)}).`;
   }
-  setzeHtml("ex-bilanz", `f′(0) = 0 für jedes a — waagerechte Tangente. f″(x) = 3x² ${a === 0 ? "" : plusMinus(a)}, also f″(0) = a.<br>${urteil}${weitere}`);
+  setzeHtml("ex-bilanz", `f′(0) = 0 für jedes a — waagerechte Tangente. f″(x) = 3x² ${a === 0 ? "" : plusMinus(a)}, also f″(0) = a: Der Graph von f″ schneidet die y-Achse bei <span class="wr">${num(a)}</span>.<br>${urteil}${weitere}`);
   setzeText("ex-text", a === 0
     ? "Genau hier versagt das Kriterium: f″(0) = 0, und trotzdem ist bei 0 ein Tiefpunkt. Der Graph ist an dieser Stelle nur besonders flach."
     : a < 0
