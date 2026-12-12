@@ -56,8 +56,8 @@ const abschnitt = {
   rueckblick: `<p>Die mittlere Änderungsrate ist die Steigung der Sekante, die lokale die Steigung der Tangente. Welche misst die Abschnittskontrolle, welche der Tacho? Nachlesen: <a href="${L21}#sec-mittlere">2.1, Abschnitt 1</a> und <a href="${L21}#sec-lokal">Abschnitt 2</a>.</p>`,
   werkzeug: `<ul>
       <li>Mittlere Änderungsrate: ${bruch("s(b) − s(a)", "b − a")} (<a href="${L21}#sec-mittlere">2.1, Abschnitt 1</a>)</li>
-      <li>Momentangeschwindigkeit v(t) = s′(t); Potenz- und Summenregel (<a href="${L21}#sec-potenz">Abschnitt 5</a>, <a href="${L21}#sec-regeln">6</a>)</li>
-      <li>Hochpunkt von v: v′(t) = 0 (<a href="${L21}#sec-monotonie">Abschnitt 12</a>)</li>
+      <li>Momentangeschwindigkeit v(t) = s′(t); Potenz- und Summenregel (<a href="${L21}#sec-potenz">Abschnitt 6</a>, <a href="${L21}#sec-regeln">6</a>)</li>
+      <li>Hochpunkt von v: v′(t) = 0 (<a href="${L21}#sec-monotonie">Abschnitt 16</a>)</li>
     </ul>`,
   kernfrage: "Entscheidend ist: Wie schnell war das Auto im schnellsten Moment?",
   schritte: [
@@ -183,9 +183,9 @@ const kuppeFall = {
     legende: [{ farbe: "blau", text: "Fahrbahn f(x)" }, { farbe: "orange", text: "Sichtlinie vom Auge", gestrichelt: true }],
     hinweis: `Die Höhe ist etwa ${ueberhoeht}-fach überhöht gezeichnet.`,
   },
-  rueckblick: `<p>Die Tangente an f in der Stelle u hat die Gleichung t(x) = f(u) + f′(u) · (x − u). Wie findet man eine Tangente, die durch einen Punkt <em>außerhalb</em> des Graphen geht? Nachlesen: <a href="${L21}#sec-tangente">2.1, Abschnitt 8</a>.</p>`,
+  rueckblick: `<p>Die Tangente an f in der Stelle u hat die Gleichung t(x) = f(u) + f′(u) · (x − u). Wie findet man eine Tangente, die durch einen Punkt <em>außerhalb</em> des Graphen geht? Nachlesen: <a href="${L21}#sec-tangente">2.1, Abschnitt 10</a>.</p>`,
   werkzeug: `<ul>
-      <li>Tangente in u: t(x) = f(u) + f′(u) · (x − u) (<a href="${L21}#sec-tangente">2.1, Abschnitt 8</a>)</li>
+      <li>Tangente in u: t(x) = f(u) + f′(u) · (x − u) (<a href="${L21}#sec-tangente">2.1, Abschnitt 10</a>)</li>
       <li>Tangente durch einen Punkt A außerhalb: A in t(x) einsetzen und nach u auflösen.</li>
       <li>Steigung in Prozent: f′(x) · 100 %.</li>
       <li>Weg bei konstanter Geschwindigkeit: s = v · t; 100 km/h ≈ 27,78 m/s.</li>

@@ -18,7 +18,9 @@
 //   11. Nullstellen                   (Nullprodukt, ln aus 3, sin⁻¹ aus der Mittelstufe)
 //   12. Monotonie und Extrempunkte    (f′ aus 4–8, Nullstellen aus 11)
 //   13. Wachstum und Schwingung       (Ableitungen aus 2 und 6 im Sachzusammenhang)
-//   14. Stolperstelle                 (Potenzregel gegen Exponentialfunktion)
+//   14. Regeln kombinieren, Fehler    (Ketten-, Produkt-, Quotientenregel, sin, cos, ln aus 2–8; Probe mit
+//                                      dem Differenzenquotienten wie in Thema 2.1, Abschnitt 9) — LK
+//   15. Stolperstelle                 (Potenzregel gegen Exponentialfunktion)
 //
 // Gerechnet wird mit Reglerwerten, nie mit Bildschirmkoordinaten. Die Prüfung liest die
 // Zeichnungen aus dem SVG zurück (Maßstab aus den Gitterlinien mit data-wert) und rechnet nach.
@@ -953,7 +955,103 @@ function renderWachstum() {
           : "Die Steigung der Tangente ist die momentane Geschwindigkeit. Fahre zu einem Durchgang durch s = 0 und zu einem Umkehrpunkt.");
 }
 
-// ================= 14. Stolperstelle =================
+// ================= 14. Regeln kombinieren — Fehler finden =================
+
+// Wie in Thema 2.1, Abschnitt 9, aber mit Ketten-, Produkt- und Quotientenregel, sin, cos und ln.
+// Sechs Lösungen, jede Zeile eine Gleichung „f(x) = …“ (umgeschrieben) oder „f′(x) = …“ (abgeleitet).
+// fehler ist die Nummer der ersten falschen Zeile (−1: alles richtig); die Zeilen danach rechnen mit
+// dem Fehler konsequent weiter. f ist die Funktion, behauptet die Ableitung, die die letzte Zeile
+// nennt — damit rechnet die Probe. Die Prüfung liest die Zeilen als Text und rechnet selbst nach.
+const FK = {
+  michael: {
+    name: "Michael", aufgabe: "f(x) = (3x² + 1)⁴", f: (x) => (3 * x * x + 1) ** 4, behauptet: (x) => 4 * (3 * x * x + 1) ** 3,
+    zeilen: [["ab", "f′(x) = 4 · (3x² + 1)³"]],
+    fehler: 0,
+    erklaerung: "In Zeile 1: Die innere Ableitung fehlt. Außen steht die Potenz (…)⁴, innen 3x² + 1 mit der Ableitung 6x — die Kettenregel verlangt den Faktor 6x.",
+    richtig: ["f′(x) = 4 · (3x² + 1)³ · 6x = 24x · (3x² + 1)³"],
+  },
+  simone: {
+    name: "Simone", aufgabe: `f(x) = x² · ${eh("2x")}`, f: (x) => x * x * Math.exp(2 * x), behauptet: (x) => 4 * x * Math.exp(2 * x),
+    zeilen: [["ab", `f′(x) = 2x · 2${eh("2x")} = 4x · ${eh("2x")}`]],
+    fehler: 0,
+    erklaerung: "In Zeile 1: Simone hat beide Faktoren abgeleitet und multipliziert. Bei einem Produkt gilt (u · v)′ = u′ · v + u · v′ — mit u = x², v = e^(2x) und v′ = 2e^(2x) aus der Kettenregel:",
+    richtig: [`f′(x) = 2x · ${eh("2x")} + x² · 2${eh("2x")} = (2x² + 2x) · ${eh("2x")}`],
+  },
+  thomas: {
+    name: "Thomas", aufgabe: "f(x) = sin(x²)", f: (x) => Math.sin(x * x), behauptet: (x) => Math.cos(2 * x),
+    zeilen: [["ab", "f′(x) = cos(2x)"]],
+    fehler: 0,
+    erklaerung: "In Zeile 1: Thomas hat die innere Funktion x² abgeleitet und in den Kosinus geschrieben. Die äußere Ableitung behält aber das Innere: cos(x²); die innere Ableitung 2x kommt als Faktor dazu.",
+    richtig: ["f′(x) = cos(x²) · 2x"],
+  },
+  caroline: {
+    name: "Caroline", aufgabe: `f(x) = ${bruch("x + 1", "x − 1")}`, f: (x) => (x + 1) / (x - 1), behauptet: (x) => -2 / (x - 1) ** 2,
+    zeilen: [["ab", `f′(x) = ${bruch("1 · (x − 1) − (x + 1) · 1", "(x − 1)²")} = ${bruch("−2", "(x − 1)²")}`]],
+    fehler: -1,
+    erklaerung: `Alles richtig: Quotientenregel ${bruch("u′ · v − u · v′", "v²")} mit u = x + 1, v = x − 1 und u′ = v′ = 1. Im Zähler bleibt (x − 1) − (x + 1) = −2.`,
+    richtig: [],
+  },
+  johannes: {
+    name: "Johannes", aufgabe: "f(x) = cos(3x)", f: (x) => Math.cos(3 * x), behauptet: (x) => 3 * Math.sin(3 * x),
+    zeilen: [["ab", "f′(x) = 3 · sin(3x)"]],
+    fehler: 0,
+    erklaerung: "In Zeile 1: Die Ableitung des Kosinus ist −sin, nicht sin. Die innere Ableitung 3 hat Johannes richtig dazugenommen.",
+    richtig: ["f′(x) = −sin(3x) · 3 = −3 · sin(3x)"],
+  },
+  petra: {
+    name: "Petra", aufgabe: "f(x) = ln(x² + 1)", f: (x) => Math.log(x * x + 1), behauptet: (x) => 1 / (x * x + 1),
+    zeilen: [["ab", `f′(x) = ${bruch("1", "x² + 1")}`]],
+    fehler: 0,
+    erklaerung: `In Zeile 1: (ln u)′ = ${bruch("1", "u")} gilt nur für u = x. Hier ist innen x² + 1 — die Kettenregel verlangt noch die innere Ableitung 2x.`,
+    richtig: [`f′(x) = ${bruch("1", "x² + 1")} · 2x = ${bruch("2x", "x² + 1")}`],
+  },
+};
+const FK_X0 = 2, FK_H = 0.001;
+let fkAntwort = null;   // null: noch nicht geantwortet; sonst die gewählte Zeile (−1: „Alles richtig“)
+function renderKombinieren() {
+  const d = FK[wahl("fk-wahl")];
+  const m = document.getElementById("fk-loesung");
+  m.innerHTML = "";
+  m.appendChild(el("p", { class: "fk-aufgabe", html: `${d.name} soll <span class="fk-term" data-art="aufgabe">${d.aufgabe}</span> ableiten:` }));
+  d.zeilen.forEach(([art, html], i) => {
+    let klasse = "fk-zeile";
+    if (fkAntwort !== null) {
+      if (i === d.fehler) klasse += " fehler";
+      else if (i === fkAntwort) klasse += " daneben";
+    }
+    const b = el("button", { type: "button", class: klasse, "data-nr": String(i), "data-art": art,
+      html: `<span class="fk-nr">(${i + 1})</span> <span class="fk-term">${html}</span>` });
+    b.addEventListener("click", () => { fkAntwort = i; renderKombinieren(); });
+    m.appendChild(b);
+  });
+  const ok = el("button", { type: "button", class: "btn fk-alles" + (fkAntwort === -1 ? (d.fehler === -1 ? " richtig" : " daneben") : ""), "data-nr": "-1", html: "✓ Alles richtig" });
+  ok.addEventListener("click", () => { fkAntwort = -1; renderKombinieren(); });
+  m.appendChild(ok);
+  if (fkAntwort === null) {
+    setzeHtml("fk-bilanz", "Klicke auf die erste falsche Zeile — oder auf „Alles richtig“.");
+    setzeText("fk-text", "Tipp: Prüfe zuerst das Umschreiben, dann jede Regel für sich.");
+    return;
+  }
+  // Probe mit dem Differenzenquotienten aus Abschnitt 2 — sie zeigt, ob das Ergebnis stimmt, aber nicht, wo der Fehler sitzt.
+  const behauptet = d.behauptet(FK_X0), dq = (d.f(FK_X0 + FK_H) - d.f(FK_X0)) / FK_H;
+  const passt = Math.abs(behauptet - dq) < 0.05 * (1 + Math.abs(dq));
+  setzeHtml("fk-bilanz",
+    `Probe an der Stelle ${FK_X0}: Die Lösung liefert f′(${FK_X0}) ${zeichen(behauptet)} <strong data-rolle="behauptet">${num(behauptet)}</strong>; ` +
+    `der Differenzenquotient ${bruch(`f(${num(FK_X0 + FK_H, 3)}) − f(${FK_X0})`, num(FK_H, 3))} ${zeichen(dq)} <strong data-rolle="dq">${num(dq)}</strong> — ` +
+    (passt ? `<span class="wa">passt</span>.` : `<span class="wg">passt nicht</span>.`) +
+    (d.richtig.length ? `<br>Richtig gerechnet: ${d.richtig.map((r) => `<span class="fk-term" data-rolle="richtig">${r}</span>`).join("; ")}` : ""));
+  const getroffen = fkAntwort === d.fehler;
+  let text;
+  if (getroffen) text = `✓ Richtig erkannt. ${d.erklaerung}`;
+  else if (fkAntwort === -1) text = "✗ Nicht ganz: In dieser Lösung steckt ein Fehler — die Probe zeigt es. Suche die erste Zeile, die nicht stimmt.";
+  else if (d.fehler === -1) text = `✗ Zeile ${fkAntwort + 1} ist richtig — und die übrigen auch. ${d.erklaerung}`;
+  else if (fkAntwort > d.fehler) text = `✗ Zeile ${fkAntwort + 1} rechnet nur mit einem früheren Fehler weiter. Der eigentliche Fehler steht weiter oben.`;
+  else text = `✗ Zeile ${fkAntwort + 1} stimmt. Der Fehler steckt weiter unten.`;
+  document.getElementById("fk-text").innerHTML = text;
+  document.getElementById("fk-text").dataset.ergebnis = getroffen ? "ok" : "falsch";
+}
+
+// ================= 15. Stolperstelle =================
 
 function renderStolperstelle() {
   const x0 = reglerRaster("sp-x");
@@ -1086,6 +1184,12 @@ const QUIZZE = {
     correct: 2,
     explain: "N′(10) = 200 · 0,05 · e<sup>0,5</sup> ≈ 16,49 ist die momentane Änderungsrate — mit der Einheit Tiere pro Jahr. Im elften Jahr kommen tatsächlich N(11) − N(10) ≈ 16,91 Tiere dazu, weil die Rate weiter wächst. Der Bestand ist N(10) ≈ 329,7, und das relative Wachstum ist N′ : N = 5 % pro Jahr.",
   },
+  "quiz-kombinieren": {
+    q: "Welche Ableitung von f(x) = e<sup>sin x</sup> ist richtig?",
+    options: ["f′(x) = e<sup>sin x</sup>", "f′(x) = e<sup>cos x</sup>", "f′(x) = cos x · e<sup>sin x</sup>", "f′(x) = sin x · e<sup>sin x − 1</sup>"],
+    correct: 2,
+    explain: "Zuletzt käme die e-Funktion: Kettenregel mit der inneren Funktion sin x. Äußere Ableitung e<sup>sin x</sup> (an der inneren Funktion), mal innere Ableitung cos x. Ohne innere Ableitung fehlt der Faktor cos x; e<sup>cos x</sup> leitet nur das Innere ab; die letzte Antwort wendet die Potenzregel auf einen Exponenten an.",
+  },
   "quiz-stolperstelle": {
     q: "Welche Ableitung hat f(x) = 3<sup>x</sup>?",
     options: ["f′(x) = x · 3<sup>x − 1</sup>", "f′(x) = ln 3 · 3<sup>x</sup>", "f′(x) = 3<sup>x</sup>", "f′(x) = 3 · 3<sup>x − 1</sup>"],
@@ -1099,7 +1203,8 @@ const QUIZZE = {
 
 // Wählt man eine andere Funktion, bekommt der Regler den Bereich dieser Funktion — vor dem Zeichnen,
 // sonst stünde er kurz auf einer Stelle, an der f gar nicht definiert ist.
-const BEREICHE = { "pe-art": peBereich, "qu-art": quBereich, "ns-art": nsBereich, "mo-art": moBereich };
+// Bei einer anderen Lösung im Fehler-Widget beginnt die Suche von vorn.
+const BEREICHE = { "pe-art": peBereich, "qu-art": quBereich, "ns-art": nsBereich, "mo-art": moBereich, "fk-wahl": () => { fkAntwort = null; } };
 const REGLER = [
   [["eb-b", "eb-x"], renderBasis],
   [["ek-k", "ek-x"], renderEkx],
@@ -1114,6 +1219,7 @@ const REGLER = [
   [["ns-art", "ns-c"], renderNullstellen],
   [["mo-art", "mo-x"], renderMonotonie],
   [["wa-art", "wa-t"], renderWachstum],
+  [["fk-wahl"], renderKombinieren],
   [["sp-x"], renderStolperstelle],
 ];
 for (const bereich of Object.values(BEREICHE)) bereich();

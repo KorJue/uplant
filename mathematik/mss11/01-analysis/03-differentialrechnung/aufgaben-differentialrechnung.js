@@ -1,4 +1,4 @@
-// Die vierundzwanzig Übungsaufgaben zu „Differentialrechnung“ (Thema 2.1) — sechs je Stufe.
+// Die achtundzwanzig Übungsaufgaben zu „Differentialrechnung“ (Thema 2.1) — sieben je Stufe.
 //
 //   einfach   — mittlere Änderungsrate, Ableitung an einer Stelle, Potenzregel mit negativen
 //               Exponenten und √x, Steigungswinkel, waagerechte Tangente.
@@ -9,6 +9,10 @@
 //   komplex   — Parabel aus Bedingungen, Durchschnitts- und Momentangeschwindigkeit,
 //               biquadratische Funktion, zweiter Schnittpunkt der Tangente, Tangente von einem Punkt der
 //               y-Achse an eine Wurzelfunktion.
+//
+// Die siebte Aufgabe jeder Stufe kam mit der Ich-kann-Liste des Leistungskurses dazu: Änderung und
+// Änderungsrate im Sachzusammenhang, ein verschobener und gestreckter Graph, zwei Nullstellen durch
+// Polynomdivision, der Hochpunkt eines gespiegelten Graphen.
 //
 // Die sechste Aufgabe jeder Stufe ist ein Ableitungstraining mit beliebig vielen Funktionen: Die
 // Funktion wird aus Gliedern zusammengesetzt (mathematik/terme.js), die ihre Ableitung exakt kennen;
@@ -848,6 +852,175 @@ function generateK6() {
   return ableitungsAufgabe([produkt(U, V)]);
 }
 
+// ================= Ergänzungen: je Stufe eine siebte Aufgabe =================
+
+// ---------- E7: Änderung und Änderungsrate im Sachzusammenhang ----------
+// V(t) = q · t − p · t² Liter nach t Minuten; [t₁; t₂] liegt im steigenden Teil (t₂ ≤ q : 2p).
+// Fehler: Bestand statt Änderung, Reihenfolge vertauscht; nicht geteilt, Durchschnitt ab t = 0,
+// momentane statt mittlere Rate.
+const E7_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const p of [0.5, 1]) for (const q of [16, 20, 24, 30]) for (let t1 = 1; t1 <= 8; t1++) for (const d of [2, 3, 4, 5]) {
+    const t2 = t1 + d;
+    if (t2 <= q / (2 * p)) out.push({ p, q, t1, t2 });
+  }
+  return out;
+});
+function e7Werte(v) {
+  const V = (t) => v.q * t - v.p * t * t;
+  const dl = V(v.t2) - V(v.t1), m = dl / (v.t2 - v.t1);
+  return { V, dl, m, bestand: V(v.t2), umgekehrt: -dl, nichtGeteilt: dl, abNull: V(v.t2) / v.t2, momentan: v.q - 2 * v.p * v.t2 };
+}
+function generateE7() {
+  const k = ohneFeldKollision(E7_KANDIDATEN(), (v) => {
+    const w = e7Werte(v);
+    return [[w.dl, w.bestand, w.umgekehrt], [w.m, w.nichtGeteilt, w.abNull, w.momentan]];
+  }, EPS);
+  const { p, q, t1, t2 } = k;
+  const w = e7Werte(k);
+  const term = poly([[-p, "t²"], [q, "t"]]);
+  return {
+    promptHtml: `In ein Becken fließt Wasser. Nach t Minuten sind V(t) = ${term} Liter darin (0 ≤ t ≤ ${num(q / (2 * p))}).<br>` +
+      `<strong>a) Um wie viele Liter nimmt die Wassermenge von Minute ${num(t1)} bis Minute ${num(t2)} zu? b) Wie groß ist die mittlere Änderungsrate in diesem Zeitraum (in l/min)?</strong>` + ZAHL,
+    felder: [
+      { name: "a) Änderung in l:", soll: w.dl, toleranz: TOL, hinweis: (roh, v) => (nahe(v, w.bestand, TOL) ? `Das ist der Bestand V(${num(t2)}) — wie viel Wasser nach ${num(t2)} Minuten im Becken ist. Die Änderung ist V(${num(t2)}) − V(${num(t1)}).` : nahe(v, w.umgekehrt, TOL) ? "Vorzeichen: Die Änderung ist „später minus früher“, V(t₂) − V(t₁). Die Wassermenge nimmt zu, also ist sie positiv." : `Berechne V(${num(t2)}) − V(${num(t1)}).`) },
+      { name: "b) mittlere Änderungsrate in l/min:", soll: w.m, toleranz: TOL, hinweis: (roh, v) => (nahe(v, w.nichtGeteilt, TOL) ? `Das ist die Änderung in Litern. Die Rate teilt sie noch durch die Zeitspanne von ${num(t2 - t1)} Minuten.` : nahe(v, w.abNull, TOL) ? `Das ist der Durchschnitt ab t = 0. Gefragt ist der Zeitraum ab Minute ${num(t1)}.` : nahe(v, w.momentan, TOL) ? `Das ist die momentane Änderungsrate V′(${num(t2)}) am Ende des Zeitraums, nicht der Durchschnitt über ihn.` : "Mittlere Änderungsrate = Änderung : Zeitspanne.") },
+    ],
+    tipps: [`V(${num(t2)}) = ${num(w.V(t2))}, V(${num(t1)}) = ${num(w.V(t1))}`, `mittlere Änderungsrate = ${bruch(`V(${num(t2)}) − V(${num(t1)})`, `${num(t2)} − ${num(t1)}`)}`],
+    musterloesungHtml: `a) V(${num(t2)}) − V(${num(t1)}) = ${num(w.V(t2))} l − ${num(w.V(t1))} l = <strong>${num(w.dl)} l</strong>. Von Minute ${num(t1)} bis Minute ${num(t2)} kommen ${num(w.dl)} Liter dazu.<br>` +
+      `b) ${bruch(`${num(w.dl)} l`, `${num(t2 - t1)} min`)} = <strong>${num(w.m)} l/min</strong>. In dieser Zeit fließen im Mittel ${num(w.m)} Liter pro Minute zu.`,
+  };
+}
+
+// ---------- M7: verschobener und gestreckter Graph ----------
+// g(x) = a · f(x − c) + d mit f(x) = x² oder x³. Fehler: Verschiebung in die falsche Richtung,
+// erst verschoben und dann gestreckt (a · (f(x − c) + d)), Streckung vergessen.
+const M7_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const n of [2, 3]) for (const a of [-2, -1, 0.5, 2, 3]) for (const c of [-3, -2, -1, 1, 2, 3]) for (const d of [-4, -3, -1, 1, 2, 4]) for (const x1 of [-2, -1, 0, 1, 2, 3, 4]) {
+    // Die Klammer x₁ − c bleibt klein, damit die Rechnung ohne Taschenrechner geht.
+    if (Math.abs(x1 - c) <= 3) out.push({ n, a, c, d, x1 });
+  }
+  return out;
+});
+function m7Werte(v) {
+  const f = (x) => x ** v.n;
+  return { soll: v.a * f(v.x1 - v.c) + v.d, richtung: v.a * f(v.x1 + v.c) + v.d, reihenfolge: v.a * (f(v.x1 - v.c) + v.d), ohneA: v.a === 1 ? NaN : f(v.x1 - v.c) + v.d };
+}
+function m7Beschreibung(v) {
+  const a = v.a;
+  const streck = a === -1 ? "an der x-Achse gespiegelt" : a < 0 ? `an der x-Achse gespiegelt und mit dem Faktor ${num(-a)} in y-Richtung gestreckt`
+    : a < 1 ? `mit dem Faktor ${num(a)} in y-Richtung gestaucht` : `mit dem Faktor ${num(a)} in y-Richtung gestreckt`;
+  return `${streck}, anschließend um ${num(Math.abs(v.c))} nach ${v.c > 0 ? "rechts" : "links"} und um ${num(Math.abs(v.d))} nach ${v.d > 0 ? "oben" : "unten"} verschoben`;
+}
+function generateM7() {
+  const k = ohneKollision(M7_KANDIDATEN(), (v) => {
+    const w = m7Werte(v);
+    return [w.soll, w.richtung, w.reihenfolge, w.ohneA];
+  }, EPS);
+  const { n, a, c, d, x1 } = k;
+  const w = m7Werte(k);
+  const hochN = n === 2 ? "²" : "³";
+  const xc = `(x ${plusMinus(-c)})${hochN}`;
+  const gTerm = `${a === -1 ? "−" : num(a) + " · "}${xc} ${plusMinus(d)}`;
+  return {
+    promptHtml: `Der Graph von f(x) = x${hochN} wird ${m7Beschreibung(k)}. So entsteht der Graph einer Funktion g.<br><strong>Berechne g(${num(x1)}).</strong>` + ZAHL,
+    correct: w.soll,
+    tolerance: TOL,
+    placeholder: "g(x₁)",
+    hinweis: (roh, v) => {
+      if (nahe(v, w.richtung, TOL)) return `Richtung: Eine Verschiebung um ${num(Math.abs(c))} nach ${c > 0 ? "rechts" : "links"} heißt x ${plusMinus(-c)} in der Klammer — das Vorzeichen ist umgekehrt.`;
+      if (nahe(v, w.reihenfolge, TOL)) return "Reihenfolge: Erst wird gestreckt, dann nach oben oder unten verschoben. Die Verschiebung d steht also außerhalb der Streckung: a · f(x − c) + d, nicht a · (f(x − c) + d).";
+      if (nahe(v, w.ohneA, TOL)) return `Die Streckung mit dem Faktor ${num(a)} fehlt: g(x) = ${gTerm}.`;
+      return `Stelle zuerst den Term von g auf: g(x) = a · f(x − c) + d.`;
+    },
+    tipps: ["g(x) = a · f(x − c) + d — a streckt (und spiegelt), c verschiebt nach rechts, d nach oben.", `g(x) = ${gTerm}`],
+    musterloesungHtml: `g(x) = ${gTerm}<br>g(${num(x1)}) = ${a === -1 ? "−" : num(a) + " · "}(${num(x1)} ${plusMinus(-c)})${hochN} ${plusMinus(d)} = ${a === -1 ? "−" : num(a) + " · "}${numK(x1 - c)}${hochN} ${plusMinus(d)} = <strong>${num(w.soll)}</strong>`,
+  };
+}
+
+// ---------- S7: zwei Nullstellen durch Polynomdivision ----------
+// f(x) = (x − r₁)(x − r₂)(x − r₃), r₁ ist gegeben. Fehler: Vorzeichen beim Ablesen (−r statt r),
+// die schon bekannte Nullstelle noch einmal.
+const S7_KANDIDATEN = spaeter(() => {
+  const out = [];
+  const R = [-4, -3, -2, -1, 1, 2, 3, 4, 5];
+  for (const r1 of R) for (const r2 of R) for (const r3 of R) {
+    if (!(r2 < r3) || r1 === r2 || r1 === r3) continue;
+    // Das Absolutglied −r₁r₂r₃ soll Teiler haben, die man durchprobieren kann; zu große Zahlen raus.
+    if (Math.abs(r1 * r2 * r3) > 40) continue;
+    out.push({ r1, r2, r3 });
+  }
+  return out;
+});
+function s7Koeffizienten(v) {
+  const { r1, r2, r3 } = v;
+  return [1, -(r1 + r2 + r3), r1 * r2 + r1 * r3 + r2 * r3, -r1 * r2 * r3];
+}
+function generateS7() {
+  const k = ohneFeldKollision(S7_KANDIDATEN(), (v) => [[v.r2, -v.r3, v.r1], [v.r3, -v.r2, v.r1]], EPS);
+  const { r1, r2, r3 } = k;
+  const [, b, c, d] = s7Koeffizienten(k);
+  const fTerm = poly([[1, "x³"], [b, "x²"], [c, "x"], [d, ""]]);
+  // Quotient (x − r₂)(x − r₃) = x² + px + q
+  const p = -(r2 + r3), qq = r2 * r3;
+  const hinweis = (soll, andere) => (roh, v) => {
+    if (nahe(v, -andere, TOL) || nahe(v, -soll, TOL)) return "Vorzeichen: x² + px + q = 0 hat die Lösungen −p/2 ± √((p/2)² − q). Probe durch Einsetzen in f.";
+    if (nahe(v, r1, TOL)) return `${num(r1)} ist die schon bekannte Nullstelle. Gesucht sind die beiden anderen — die Nullstellen des Quotienten.`;
+    return `Teile f(x) durch (x ${plusMinus(-r1)}) und löse den Quotienten mit der pq-Formel.`;
+  };
+  const D = (p / 2) ** 2 - qq;
+  return {
+    promptHtml: `f(x) = ${fTerm} hat die Nullstelle ${num(r1)}.<br><strong>Bestimme die beiden anderen Nullstellen.</strong>` + ZAHL,
+    felder: [
+      { name: "kleinere Nullstelle:", soll: r2, toleranz: TOL, hinweis: hinweis(r2, r3) },
+      { name: "größere Nullstelle:", soll: r3, toleranz: TOL, hinweis: hinweis(r3, r2) },
+    ],
+    tipps: [`Polynomdivision: (${fTerm}) : (x ${plusMinus(-r1)}) — oder Koeffizientenvergleich mit (x ${plusMinus(-r1)})(x² + bx + c).`, `Der Quotient ist ${poly([[1, "x²"], [p, "x"], [qq, ""]])}.`],
+    musterloesungHtml: `(${fTerm}) : (x ${plusMinus(-r1)}) = ${poly([[1, "x²"], [p, "x"], [qq, ""]])}, Rest 0.<br>` +
+      `${poly([[1, "x²"], [p, "x"], [qq, ""]])} = 0: x = ${num(-p / 2)} ± √(${num((p / 2) ** 2)} ${plusMinus(-qq)}) = ${num(-p / 2)} ± ${num(Math.sqrt(D))}<br>` +
+      `Nullstellen: <strong>${num(r2)}</strong> und <strong>${num(r3)}</strong> (dazu ${num(r1)}). Also f(x) = (x ${plusMinus(-r1)})(x ${plusMinus(-r2)})(x ${plusMinus(-r3)}).`,
+  };
+}
+
+// ---------- K7: Hochpunkt eines verschobenen und gestreckten Graphen ----------
+// f(x) = x³ − 3x hat H(−1 | 2) und T(1 | −2). g(x) = a · f(x − c) + d. Für a < 0 wird aus dem Tiefpunkt
+// von f der Hochpunkt von g. Fehler: Spiegelung übersehen, Verschiebung in die falsche Richtung,
+// d vergessen.
+const K7_KANDIDATEN = spaeter(() => {
+  const out = [];
+  for (const a of [-3, -2, -1, -0.5, 0.5, 2, 3]) for (const c of [-3, -2, -1, 1, 2, 3]) for (const d of [-3, -2, -1, 1, 2, 4]) out.push({ a, c, d });
+  return out;
+});
+function k7Werte(v) {
+  const { a, c, d } = v;
+  const [hx, hy] = a > 0 ? [-1, 2] : [1, -2];      // welcher Punkt von f zum Hochpunkt von g wird
+  const [ux, uy] = a > 0 ? [1, -2] : [-1, 2];      // der andere
+  return { x: hx + c, y: a * hy + d, gespiegeltX: a < 0 ? ux + c : NaN, gespiegeltY: a < 0 ? a * uy + d : NaN, richtungX: hx - c, ohneD: a * hy };
+}
+function generateK7() {
+  const k = ohneFeldKollision(K7_KANDIDATEN(), (v) => {
+    const w = k7Werte(v);
+    return [[w.x, w.gespiegeltX, w.richtungX], [w.y, w.gespiegeltY, w.ohneD]];
+  }, EPS);
+  const { a, c, d } = k;
+  const w = k7Werte(k);
+  const gTerm = `${a === -1 ? "−" : num(a) + " · "}f(x ${plusMinus(-c)}) ${plusMinus(d)}`;
+  const wie = [Math.abs(a) !== 1 ? (Math.abs(a) < 1 ? "Stauchen" : "Strecken") : "", a < 0 ? "Spiegeln" : ""].filter(Boolean).join(", ");
+  return {
+    promptHtml: `f(x) = x³ − 3x hat den Hochpunkt H(−1 | 2) und den Tiefpunkt T(1 | −2). Der Graph von g(x) = ${gTerm} entsteht aus dem Graphen von f durch ${wie} und Verschieben.<br>` +
+      `<strong>Bestimme den Hochpunkt von g — ohne g abzuleiten.</strong>` + ZAHL,
+    felder: [
+      { name: "x =", soll: w.x, toleranz: TOL, hinweis: (roh, v) => (nahe(v, w.gespiegeltX, TOL) ? "Spiegelung: Weil a negativ ist, wird der Graph an der x-Achse gespiegelt — aus dem Hochpunkt von f wird ein Tiefpunkt von g, aus dem Tiefpunkt ein Hochpunkt." : nahe(v, w.richtungX, TOL) ? `Richtung: x ${plusMinus(-c)} verschiebt um ${num(Math.abs(c))} nach ${c > 0 ? "rechts" : "links"}, die x-Koordinate wird also um ${num(c)} größer.` : "Ein Punkt (u | v) von f landet bei (u + c | a · v + d).") },
+      { name: "y =", soll: w.y, toleranz: TOL, hinweis: (roh, v) => (nahe(v, w.gespiegeltY, TOL) ? "Spiegelung: Bei negativem a gehört der Hochpunkt von g zum Tiefpunkt von f." : nahe(v, w.ohneD, TOL) ? `Die Verschiebung um ${num(Math.abs(d))} nach ${d > 0 ? "oben" : "unten"} fehlt.` : "Die y-Koordinate wird mit a multipliziert, dann kommt d dazu.") },
+    ],
+    tipps: ["Ein Punkt (u | v) des Graphen von f landet im Punkt (u + c | a · v + d) des Graphen von g.", a < 0 ? "a ist negativ: Hoch- und Tiefpunkt tauschen die Rollen." : "a ist positiv: Der Hochpunkt bleibt ein Hochpunkt."],
+    musterloesungHtml: `g(x) = ${gTerm}: a = ${num(a)}, c = ${num(c)}, d = ${num(d)}.<br>` +
+      (a < 0 ? `Weil a &lt; 0 ist, wird an der x-Achse gespiegelt: Der Hochpunkt von g kommt vom Tiefpunkt T(1 | −2).` : `Weil a &gt; 0 ist, bleibt der Hochpunkt H(−1 | 2) ein Hochpunkt.`) + `<br>` +
+      `(u | v) → (u + c | a · v + d): <strong>(${num(w.x)} | ${num(w.y)})</strong>`,
+  };
+}
+
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Mittlere Änderungsrate", abschnitt: "sec-mittlere", generate: generateE1 },
   { schwierigkeit: "einfach", titel: "Ableitung an einer Stelle", abschnitt: "sec-regeln", generate: generateE2 },
@@ -855,22 +1028,26 @@ export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Steigungswinkel", abschnitt: "sec-tangente", generate: generateE4 },
   { schwierigkeit: "einfach", titel: "Waagerechte Tangente", abschnitt: "sec-tangente", generate: generateE5 },
   { schwierigkeit: "einfach", titel: "Ableitungsfunktion: ganzrational", abschnitt: "sec-regeln", generate: generateE6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "einfach", titel: "Änderung und Änderungsrate deuten", abschnitt: "sec-sachzusammenhang", generate: generateE7 },
   { schwierigkeit: "mittel", titel: "Differenzenquotient für festes x", abschnitt: "sec-lokal", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Tangentengleichung", abschnitt: "sec-tangente", generate: generateM2 },
   { schwierigkeit: "mittel", titel: "Normalengleichung", abschnitt: "sec-tangente", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Nullstellen durch Substitution", abschnitt: "sec-nullstellen", generate: generateM4 },
   { schwierigkeit: "mittel", titel: "Hoch- oder Tiefpunkt", abschnitt: "sec-monotonie", generate: generateM5 },
   { schwierigkeit: "mittel", titel: "Ableitungsfunktion: Potenzen und Wurzeln", abschnitt: "sec-potenz", generate: generateM6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "mittel", titel: "Verschobener und gestreckter Graph", abschnitt: "sec-verschieben", generate: generateM7 },
   { schwierigkeit: "schwierig", titel: "Schnittwinkel", abschnitt: "sec-tangente", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Differenzierbar zusammensetzen", abschnitt: "sec-differenzierbar", generate: generateS2 },
   { schwierigkeit: "schwierig", titel: "Tangente parallel zu einer Geraden", abschnitt: "sec-tangente", generate: generateS3 },
   { schwierigkeit: "schwierig", titel: "Produktregel", abschnitt: "sec-produkt", generate: generateS4 },
   { schwierigkeit: "schwierig", titel: "Tangenten von außen", abschnitt: "sec-tangente", generate: generateS5 },
   { schwierigkeit: "schwierig", titel: "Ableitungsfunktion: Produktregel", abschnitt: "sec-produkt", generate: generateS6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "schwierig", titel: "Nullstellen durch Polynomdivision", abschnitt: "sec-polynomdivision", generate: generateS7 },
   { schwierigkeit: "komplex", titel: "Parabel aus Bedingungen", abschnitt: "sec-tangente", generate: generateK1 },
   { schwierigkeit: "komplex", titel: "Durchschnitt und Augenblick", abschnitt: ["sec-mittlere", "sec-lokal"], generate: generateK2 },
   { schwierigkeit: "komplex", titel: "Biquadratische Funktion", abschnitt: ["sec-ganzrational", "sec-monotonie"], generate: generateK3 },
   { schwierigkeit: "komplex", titel: "Die Tangente schneidet wieder", abschnitt: ["sec-tangente", "sec-nullstellen"], generate: generateK4 },
   { schwierigkeit: "komplex", titel: "Tangente von einem Punkt der y-Achse", abschnitt: "sec-tangente", generate: generateK5 },
   { schwierigkeit: "komplex", titel: "Ableitungsfunktion: Produktregel mit Wurzeln", abschnitt: "sec-produkt", generate: generateK6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "komplex", titel: "Hochpunkt nach dem Spiegeln", abschnitt: ["sec-verschieben", "sec-monotonie"], generate: generateK7 },
 ];

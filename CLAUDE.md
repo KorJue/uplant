@@ -65,6 +65,13 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   Schritt durchfahren, eine Bilanz, die jede Zwischenstellung nachrechnet, und ein Text, der sagt,
   was gerade geschieht. Zahlen in Bilanzen und Beschriftungen tragen **die Stellenzahl, mit der
   gerechnet wird** — „φ(−1,49) ≈ 0,1313“ war falsch, gerechnet war φ(−1,4907).
+* **Anschaulich, beweglich, mit Beispielen** (Vorgabe des Projektinhabers): Wo es sinnvoll möglich ist, wird der Anteil an
+  Anschaulichkeit, dynamischen Erarbeitungen und Beispielen erhöht — ein Graph, an dem man abliest, statt eines Satzes, der es
+  behauptet; ein Regler, der die Sekante zur Tangente zieht, statt eines Standbilds. Das gilt auch beim Überarbeiten: Fehlt einem
+  Erarbeitungsabschnitt das durchgerechnete Beispiel (`beispiel-box`, auf den x.2-Seiten der MSS 11 auch der Rechenweg in
+  `.rechenweg-box`), kommt es dazu, und die Prüfung rechnet seine Zahlen nach (für die Analysis `tests/mss11/test-beispiele.js`,
+  das auch verlangt, dass kein Abschnitt außer der Stolperstelle ohne Beispiel bleibt). Arbeitsblätter zeigen mindestens einen
+  Graphen. Grenzen: Eine Stolperstelle ist selbst ein Beispiel, und Bewegung um ihrer selbst willen lenkt ab.
 * **Je Abschnitt eine Kontrollfrage** (§ 4), Kästen für Merksatz, Beispiel und typischen Fehler.
 * **Jede Größe und Einheit erklärt, bevor sie gebraucht wird** — auch in Reglerbeschriftungen, Bilanzen und
   Achsen: ϑ (Theta), m/s, Q, kJ … (Vorgabe des Projektinhabers). Die Bilanz eines Widgets steht im Quelltext
@@ -313,6 +320,18 @@ nur Grundkurs-Stoff ab. Jede Zahl ist eine benannte Rechnung (`w`, `wb`, `fw` in
 Auswertung nennt Abschnitt und — wo es ihn gibt — den Achtung-Kasten, und jeder Achtung-Kasten der Seite kommt in einer Auswertung
 vor. Geprüft von `tests/mss13/test-arbeitsblaetter.js` (eigene Rechenwege, Figuren zurückgelesen, Vorgriff, PDFs aktuell). Wer eine
 Seite der MSS 13 umbaut (Abschnitte, Achtung-Kästen), lässt diese Prüfung mitlaufen und baut die Blätter neu.
+
+**Arbeitsblätter der Analysis** (MSS 11, alle acht Lernpfade, Vorgabe des Projektinhabers „Arbeitsblätter … prüfen“): derselbe
+Bauplan, über **zwei** Seiten A4 hoch, für 2.1 und 2.2 (17 und 15 Abschnitte) über **drei**. Eine Aufgabe darf zwei oder drei
+**benachbarte** Abschnitte zusammenfassen, jeder Abschnitt gehört zu genau einer Aufgabe, und die Überschrift nennt sie
+(„Abschnitte 6, 7“). Die Leistungskursabschnitte stehen in der MSS 11 zwischen den Grundkursabschnitten; ihre Aufgaben stehen
+deshalb an derselben Stelle, violett mit „LK“, und mischen nie Grund- und Leistungskurs. Funktionen stehen als Term der Rechnung
+neben ihrer Anzeige (`fn()`), Gleichungen als geprüfte Beziehung (`gl()`: gleich, Ableitung, Stammfunktion, Tangente, Normale),
+Graphen werden aus denselben Termen gezeichnet (`tools/arbeitsblatt/an-arbeitsblaetter.py`). Geprüft von
+`tests/mss11/test-arbeitsblaetter.js`: Jede Anzeige wird mit dem eigenen Termleser gelesen, jede Zahl ohne die angegebene
+Ableitung oder Stammfunktion nachgerechnet (numerisch ableiten, adaptive Simpsonregel, Regula falsi), jeder Graph aus dem SVG
+zurückgelesen; die x.1-Blätter benutzen weder e- noch ln- noch Winkelfunktionen. Wer eine Seite der Analysis umbaut, lässt diese
+Prüfung mitlaufen und baut die Blätter neu (`node tools/arbeitsblatt/blatt.js an`).
 
 ### Selbsteinschätzung
 
@@ -642,6 +661,21 @@ Die x.2-Seiten stellen jeden Abschnitt ausdrücklich neben die ganzrationalen
 Funktionen (Kasten `.unterschied-box`) und sagen in `.rechenweg-box`, welcher
 Rechenweg wo erklärt ist; ein Rechenweg mit LK-Mitteln in einem GK-Abschnitt trägt
 die Klasse `lk`. LK-Aufgaben tragen „(LK)“ im Titel.
+
+**Differentialrechnung (2.1) nach der Ich-kann-Liste des Leistungskurses** (Vorgabe des Projektinhabers, Kursarbeit zur
+Ableitung): Die Seite hat 17 Abschnitte. Dazugekommen sind Änderungsraten im Sachzusammenhang (Änderung, mittlere und
+momentane Rate mit Einheit, Abschnitt 4), „Regeln kombinieren — und Fehler finden“ (Abschnitt 9, mit Probe über den
+Differenzenquotienten), Tangenten mit vorgegebener Steigung und der Schnittwinkel mit der x-Achse (Abschnitt 10), der
+rechnerische Symmetrienachweis über f(−x) (Abschnitt 12), Verschieben, Strecken und Spiegeln (Abschnitt 13), geschicktes
+Ausklammern (Abschnitt 14), Polynomdivision und Koeffizientenvergleich (Abschnitt 15) und die Begriffe Extremstelle,
+Extremwert, Extrempunkt (Abschnitt 16). Verschieben und Polynomdivision stehen in 2.1, also im Grundkurs-Stoff: Beide brauchen
+nur ganzrationale Funktionen, und die Integralrechnung (4.1) benutzt die Polynomdivision für Schnittstellen. Die Formelsammlung
+der Seite hat deshalb **drei** Seiten statt zwei. 2.2 hat dazu im Leistungskurs „Regeln kombinieren — und Fehler finden“ mit
+Ketten-, Produkt- und Quotientenregel (Abschnitt 14). Verweise anderer Seiten auf „2.1, Abschnitt N“ (Faktencheck, Vernetzung)
+zieht `tests/mss11/test-zusammenhaenge.js` nach: Es prüft ohne Browser, dass jeder Verweistext „Thema X.Y“ und „Abschnitt N“
+zum Ziel passt, dass „Baut auf“ nur zurück und „Führt weiter zu“ nur nach vorn zeigt (mit Gegenstück auf der anderen Seite),
+dass Leistungskurs-Stoff auf Grundkurs-Seiten „Leistungskurs“ dazusagt und dass die Faktencheck-Fälle der Vernetzung
+stimmen.
 
 **Grund- und Leistungskurs (MSS 13, Wahrscheinlichkeitsrechnung):** Anders als in MSS 11 stehen beide Kurse auf
 **einer** Seite (Vorgabe des Projektinhabers); die Leistungskursabschnitte sind eingeklappt (§ 4, „Inhalte nur für den

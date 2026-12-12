@@ -23,11 +23,11 @@
 // Er arbeitet über Zeichenketten und eine Tokenliste und übersetzt in einen JavaScript-Ausdruck — ein
 // anderer Weg als der rekursive Abstieg der Seite, damit ein gemeinsamer Denkfehler nicht in beiden
 // steckt. Er versteht genau das, was die Seite anzeigt und als Eingabeform vorschlägt:
-// Ziffern mit Komma, x, a und e, + − * / ^, Hochzahlen ⁰…⁹, √x und √(…), sqrt/sin/cos/tan/exp/ln, sin²(x),
+// Ziffern mit Komma, x, a und e, + − * / ^, Hochzahlen ⁰…⁹, √x und √(…), sqrt/sin/cos/tan/exp/ln/abs, sin²(x),
 // Klammern, den Malpunkt und das Weglassen des Malpunkts.
 
 const HOCH = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
-const FUNKTIONEN = ["sqrt", "sin", "cos", "tan", "exp", "ln", "pw"];
+const FUNKTIONEN = ["sqrt", "sin", "cos", "tan", "exp", "ln", "pw", "abs"];
 
 function normiere(text) {
   let s = String(text)
@@ -111,7 +111,7 @@ function potenzen(t) {
   }
 }
 
-const JS = { sqrt: "Math.sqrt", sin: "Math.sin", cos: "Math.cos", tan: "Math.tan", exp: "Math.exp", ln: "Math.log", pw: "Math.pow", e: "Math.E" };
+const JS = { sqrt: "Math.sqrt", sin: "Math.sin", cos: "Math.cos", tan: "Math.tan", exp: "Math.exp", ln: "Math.log", pw: "Math.pow", abs: "Math.abs", e: "Math.E" };
 
 // Text → (x, a) => Zahl. Wirft bei unlesbarem Text.
 function alsFunktion(text) {

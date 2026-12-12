@@ -9,17 +9,24 @@
 //
 // Schreibweise wie in Elemente der Mathematik: zuerst die x₀-Methode, weil sie das Steigungsdreieck
 // zwischen P und Q sichtbar hält; die h-Methode (x = x₀ + h) steht jeweils in einem Reiter daneben.
-//    4. Grafisches Differenzieren        (Tangentensteigung aus 3 an jeder Stelle → Funktion f′)
-//    5. Ableitungsfunktion, Potenzregel (erst f′(3), dann f′(x₀), dann f′; Faktor x − x₀ abspalten)
-//    6. Faktor- und Summenregel         (Grenzwertsätze aus Thema 1.1/1.2; braucht 5 für g′)
-//    7. Produktregel                    (dieselbe Flächenidee wie 5: zwei Streifen und eine Ecke)
-//    8. Tangente, Normale, Winkel       (f′ aus 3–7; tan⁻¹ aus der Trigonometrie; m · m_n = −1 wird
-//                                         hier erst durch Drehen gezeigt)
-//    9. Differenzierbarkeit             (einseitige Grenzwerte aus Thema 1.2, Knick aus 3)
-//   10. Ganzrationale Funktionen        (Verhalten für x → ±∞ mit Grenzwerten aus Thema 1.2; Symmetrie)
-//   11. Nullstellen, Vielfachheit       (Faktorisieren, pq-Formel; Ableitungskasten braucht 7)
-//   12. f und f′: Monotonie, Extrema    (braucht 4–6 für f′ und 11 für die Nullstellen von f′)
-//   13. Stolperstelle Tangente          (Tangente aus 8, doppelte Nullstelle aus 11)
+//    4. Im Sachzusammenhang             (Änderung, mittlere und momentane Rate mit Einheit; f′(x₀)
+//                                         quadratischer Modelle mit der x₀-Methode aus 3, ohne Regeln)
+//    5. Grafisches Differenzieren        (Tangentensteigung aus 3 an jeder Stelle → Funktion f′)
+//    6. Ableitungsfunktion, Potenzregel (erst f′(3), dann f′(x₀), dann f′; Faktor x − x₀ abspalten)
+//    7. Faktor- und Summenregel         (Grenzwertsätze aus Thema 1.1/1.2; braucht 6 für g′)
+//    8. Produktregel                    (dieselbe Flächenidee wie 6: zwei Streifen und eine Ecke)
+//    9. Regeln kombinieren, Fehler      (Umschreiben mit Potenzgesetzen, Regeln aus 6–8; Probe mit dem
+//                                         Differenzenquotienten aus 2)
+//   10. Tangente, Normale, Winkel       (f′ aus 3–9; tan⁻¹ aus der Trigonometrie; m · m_n = −1 wird
+//                                         hier erst durch Drehen gezeigt; vorgegebener Winkel, x-Achse)
+//   11. Differenzierbarkeit             (einseitige Grenzwerte aus Thema 1.2, Knick aus 3)
+//   12. Ganzrationale Funktionen        (Verhalten für x → ±∞ mit Grenzwerten aus Thema 1.2; Symmetrie)
+//   13. Verschieben, strecken, spiegeln (Scheitelpunktform aus der Mittelstufe; Bezug zu 7 und 12)
+//   14. Nullstellen, Vielfachheit       (Faktorisieren, pq-Formel; Ableitungskasten braucht 8)
+//   15. Polynomdivision, Koeffizienten- (Linearfaktor aus 14 abspalten; Rest = f(t))
+//       vergleich
+//   16. f und f′: Monotonie, Extrema    (braucht 5–7 für f′ und 14 für die Nullstellen von f′)
+//   17. Stolperstelle Tangente          (Tangente aus 10, doppelte Nullstelle aus 14)
 //
 // Gerechnet wird mit Reglerwerten, nie mit Bildschirmkoordinaten. Die Prüfung liest die
 // Zeichnungen aus dem SVG zurück (Maßstab aus den Gitterlinien mit data-wert) und rechnet nach.
@@ -28,7 +35,7 @@
 // Normale violett, Warnung (Knick, keine Ableitung) rot, Hilfslinien grau.
 
 import { mountUebungsaufgaben } from "../../../aufgaben.js?v=3";
-import { AUFGABEN, parseZahl } from "./aufgaben-differentialrechnung.js?v=5";
+import { AUFGABEN, parseZahl } from "./aufgaben-differentialrechnung.js?v=6";
 
 // ---------- Helfer ----------
 
@@ -494,7 +501,95 @@ function renderMikroskop() {
       : `Noch ist der Graph deutlich gekrümmt. Vergrößere den Ausschnitt um P.`);
 }
 
-// ================= 4. Grafisches Differenzieren =================
+// ================= 4. Im Sachzusammenhang =================
+
+// Drei Situationen mit quadratischem Modell f(x) = p · x² + q · x + r. Der Differenzenquotient ist
+// dann p · (x + x₀) + q und die Ableitung 2p · x₀ + q — dieselbe x₀-Methode wie in Abschnitt 3,
+// ohne die Ableitungsregeln, die erst danach kommen. Gerechnet wird mit den Reglerwerten.
+const SZ = {
+  becken: { p: -0.5, q: 20, r: 0, lo: 0, hi: 20, schritt: 1, start: [2, 6, 10], ymin: 0, ymax: 220,
+    v: "t", w: "V", xName: "t in min", yName: "V in l", ex: "min", ey: "l", rate: "l/min" },
+  temperatur: { p: -0.5, q: 4, r: 12, lo: 0, hi: 10, schritt: 0.5, start: [1, 3, 6], ymin: 0, ymax: 22,
+    v: "t", w: "ϑ", xName: "t in h", yName: "ϑ in °C", ex: "h", ey: "°C", rate: "°C/h" },
+  kosten: { p: 0.02, q: 2, r: 100, lo: 0, hi: 100, schritt: 5, start: [20, 60, 40], ymin: 0, ymax: 520,
+    v: "x", w: "K", xName: "x in Stück", yName: "K in €", ex: "Stück", ey: "€", rate: "€/Stück" },
+};
+function szBereich() {
+  const d = SZ[wahl("sz-art")];
+  for (const [id, min, max, start] of [["sz-a", d.lo, d.hi - d.schritt, d.start[0]], ["sz-b", d.lo + d.schritt, d.hi, d.start[1]], ["sz-x", d.lo, d.hi, d.start[2]]]) {
+    document.getElementById(id).step = String(d.schritt);
+    setzeBereich(id, min, max, start);
+  }
+}
+// Die drei Ausdrücke als Sätze — mit „zu“ und „ab“ je nach Vorzeichen.
+function szSaetze(art, a, b, x0, dl, m, r) {
+  const um = (x) => num(Math.abs(x));
+  if (art === "becken") {
+    return [
+      `Von Minute ${num(a)} bis Minute ${num(b)} kommen ${num(dl)} Liter dazu.`,
+      `In dieser Zeit fließen im Mittel ${num(m)} Liter pro Minute zu.`,
+      Math.abs(r) < 1e-12 ? `Nach ${num(x0)} Minuten fließt nichts mehr zu: Die momentane Änderungsrate ist 0 Liter pro Minute.`
+        : `Nach ${num(x0)} Minuten fließen in diesem Augenblick ${num(r)} Liter pro Minute zu.`,
+    ];
+  }
+  if (art === "temperatur") {
+    const richtung = (x) => (x > 1e-12 ? "steigt" : "sinkt");
+    return [
+      Math.abs(dl) < 1e-12 ? `Bei t = ${num(b)} h ist es genauso warm wie bei t = ${num(a)} h: Die Änderung ist 0 °C — obwohl die Temperatur zwischendurch erst gestiegen und dann gesunken ist.`
+        : `Von t = ${num(a)} h bis t = ${num(b)} h ${richtung(dl)} die Temperatur um ${um(dl)} °C.`,
+      Math.abs(m) < 1e-12 ? "Im Mittel ändert sie sich in dieser Zeit nicht: 0 °C pro Stunde."
+        : `Sie ${richtung(m)} in dieser Zeit im Mittel um ${um(m)} °C pro Stunde.`,
+      Math.abs(r) < 1e-12 ? `Zum Zeitpunkt t₀ = ${num(x0)} h ändert sich die Temperatur in diesem Augenblick nicht — sie steigt nicht mehr und sinkt noch nicht.`
+        : `Zum Zeitpunkt t₀ = ${num(x0)} h ${richtung(r)} die Temperatur in diesem Augenblick um ${um(r)} °C pro Stunde.`,
+    ];
+  }
+  return [
+    `Steigt die Produktion von ${num(a)} auf ${num(b)} Stück, steigen die Kosten um ${num(dl)} €.`,
+    `Jedes zusätzliche Stück kostet dabei im Mittel ${num(m)} €.`,
+    `Bei ${num(x0)} Stück steigen die Kosten in diesem Augenblick um ${num(r)} € pro Stück — so viel kostet ungefähr das nächste Stück.`,
+  ];
+}
+function renderSachzusammenhang() {
+  const art = wahl("sz-art");
+  const d = SZ[art];
+  const f = (x) => d.p * x * x + d.q * x + d.r;
+  const a = reglerRaster("sz-a");
+  // b liegt immer rechts von a — sonst wäre [a; b] kein Intervall.
+  const b = begrenzt("sz-b", reglerRaster("sz-b"), a + d.schritt, d.hi);
+  const x0 = reglerRaster("sz-x");
+  const fa = f(a), fb = f(b), dl = fb - fa, m = dl / (b - a), r = 2 * d.p * x0 + d.q, fx = f(x0);
+  setzeText("sz-x-name", `${d.v}₀`);
+  setzeAnzeige("sz-a-anzeige", `${num(a)} ${d.ex}`);
+  setzeAnzeige("sz-b-anzeige", `${num(b)} ${d.ex}`);
+  setzeAnzeige("sz-x-anzeige", `${num(x0)} ${d.ex}`);
+  const K = koordinatenXY({ xmin: d.lo, xmax: d.hi, ymin: d.ymin, ymax: d.ymax, xName: d.xName, yName: d.yName });
+  graph(K, f, d.lo, d.hi);
+  gerade(K, m, a, fa, "dr-sekante", { "data-rolle": "sekante" });
+  strecke(K, a, fa, b, fa, "dr-dreieck dx", { "data-rolle": "dx" });
+  strecke(K, b, fa, b, fb, "dr-dreieck", { "data-rolle": "dy" });
+  gerade(K, r, x0, fx, "dr-tangente", { "data-rolle": "tangente" });
+  punkt(K, a, fa, "fr-punkt dr-punkt-q", { "data-rolle": "punkt-a" });
+  punkt(K, b, fb, "fr-punkt dr-punkt-q", { "data-rolle": "punkt-b" });
+  punkt(K, x0, fx, "fr-punkt dr-punkt-t", { "data-rolle": "punkt-x0" });
+  beschrift(K, a, fa, "A", "dr-text-o", { dx: -10, dy: -8 });
+  beschrift(K, b, fb, "B", "dr-text-o", { dx: -10, dy: -8 });
+  beschrift(K, x0, fx, "P", "dr-text-g", { dx: 10, dy: 16 });
+  // Die Änderung neben die senkrechte Kathete — auf der Seite, auf der Platz ist.
+  const rechtsFrei = K.X(b) + 110 < K.breite;
+  beschrift(K, b, (fa + fb) / 2, `${num(dl)} ${d.ey}`, "dr-text-v", { dx: rechtsFrei ? 8 : -8, dy: 4, anker: rechtsFrei ? "start" : "end" });
+  zeige("sz-mount", K.svg);
+  const w = d.w, v = d.v;
+  const dq = `${num(d.p)} · (${v} + ${v}₀) ${plusMinus(d.q)}`;
+  setzeHtml("sz-bilanz",
+    `<span class="wb">Änderung:</span> ${w}(${num(b)}) − ${w}(${num(a)}) = ${num(fb)} − ${numK(fa)} = <strong data-rolle="aenderung">${num(dl)}</strong> ${d.ey}<br>` +
+    `<span class="wo">Mittlere Änderungsrate:</span> ${bruch(`${num(dl)} ${d.ey}`, `${num(b - a)} ${d.ex}`)} ${zeichen(m)} <strong data-rolle="mittel">${num(m)}</strong> ${d.rate}<br>` +
+    `<span class="wa">Momentane Änderungsrate:</span> ${bruch(`${w}(${v}) − ${w}(${v}₀)`, `${v} − ${v}₀`)} = ${dq} → ${geradeText(2 * d.p, d.q, v + "₀")} für ${v} → ${v}₀; &nbsp; ${w}′(${num(x0)}) = <strong data-rolle="momentan">${num(r)}</strong> ${d.rate}<br>` +
+    `Bestand zum Vergleich: ${w}(${num(x0)}) = <span data-rolle="bestand">${num(fx)}</span> ${d.ey} — eine Menge, keine Rate.`);
+  const s = szSaetze(art, a, b, x0, dl, m, r);
+  setzeHtml("sz-text", s.map((t, i) => `<span data-rolle="satz-${i + 1}">${t}</span>`).join(" "));
+}
+
+// ================= 5. Grafisches Differenzieren =================
 
 const GD = {
   para: { fn: FN.para, xs: [-2.5, 2.5], oben: [-1, 7], unten: [-5.5, 5.5], start: -2 },
@@ -543,7 +638,7 @@ function renderGrafisch() {
   setzeText("gd-text", lage + (art === "sinus" ? " Fällt dir auf, wem der untere Graph gleicht? Im Leistungskurs klärt das Thema 2.2." : " Fahre weiter: Die grüne Spur unten ist der Graph der Ableitungsfunktion."));
 }
 
-// ================= 5. Das wachsende Quadrat =================
+// ================= 6. Das wachsende Quadrat =================
 
 function renderQuadrat() {
   const x = reglerRaster("pq-x");
@@ -570,7 +665,7 @@ function renderQuadrat() {
   setzeText("pq-text", `Das Eckquadrat Δx² macht ${zeichen(anteil, 1)} ${num(anteil, 1)} % des Zuwachses aus. Halbiert man Δx, werden die Streifen halb so breit, das Eckquadrat aber nur noch ein Viertel so groß — nach dem Teilen durch Δx bleiben die beiden Streifen x₀ · Δx übrig, also 2x₀.`);
 }
 
-// ================= 6. Faktorregel und Summenregel =================
+// ================= 7. Faktorregel und Summenregel =================
 
 function renderRegeln() {
   const art = wahl("rg-art");
@@ -631,7 +726,7 @@ function renderRegeln() {
   setzeText("rg-text", "Gestrichelt: g (blau) und h (orange). Weil f an jeder Stelle die Summe der beiden ist, wächst f auf eine Einheit nach rechts um das, was g wächst, plus das, was h wächst.");
 }
 
-// ================= 7. Produktregel =================
+// ================= 8. Produktregel =================
 
 function renderProdukt() {
   const x = reglerRaster("pk-x");
@@ -662,7 +757,105 @@ function renderProdukt() {
   setzeText("pk-text", `Die rote Ecke Δu · Δv macht ${zeichen((100 * du * dv) / zuwachs, 1)} ${num((100 * du * dv) / zuwachs, 1)} % des Zuwachses aus. Nach dem Teilen durch h ist sie Δu : h · Δv = 1 · Δv — und Δv geht mit h gegen 0. Übrig bleiben die beiden Streifen: v · u′ und u · v′.`);
 }
 
-// ================= 8. Tangente, Normale, Winkel =================
+// ================= 9. Regeln kombinieren — Fehler finden =================
+
+// Sechs Lösungen, jede Zeile eine Gleichung „f(x) = …“ (umgeschrieben) oder „f′(x) = …“ (abgeleitet).
+// fehler ist die Nummer der ersten falschen Zeile (−1: alles richtig); die Zeilen danach rechnen mit
+// dem Fehler konsequent weiter. f ist die Funktion, behauptet die Ableitung, die die letzte Zeile
+// nennt — damit rechnet die Probe. Die Prüfung liest die Zeilen als Text und rechnet selbst nach.
+const SUP = (s) => `<sup>${s}</sup>`;
+const FK = {
+  michael: {
+    name: "Michael", aufgabe: `f(x) = ${bruch("4", "x³")}`, f: (x) => 4 / x ** 3, behauptet: (x) => 12 * x * x,
+    zeilen: [["f", "f(x) = 4 · x³"], ["ab", "f′(x) = 12x²"]],
+    fehler: 0,
+    erklaerung: `In Zeile 1: ${bruch("1", "x³")} ist x⁻³, nicht x³ — ein x im Nenner bekommt beim Umschreiben einen negativen Exponenten. Zeile 2 rechnet mit dem Fehler weiter.`,
+    richtig: ["f(x) = 4 · x⁻³", `f′(x) = 4 · (−3) · x⁻⁴ = −12x⁻⁴ = ${bruch("−12", "x⁴")}`],
+  },
+  simone: {
+    name: "Simone", aufgabe: "f(x) = 6√x", f: (x) => 6 * Math.sqrt(x), behauptet: (x) => 3 * Math.sqrt(x),
+    zeilen: [["f", `f(x) = 6 · x${SUP("½")}`], ["ab", `f′(x) = 6 · ½ · x${SUP("½")} = 3√x`]],
+    fehler: 1,
+    erklaerung: `In Zeile 2: Der Exponent muss um 1 kleiner werden, von ½ auf −½. Mit x${SUP("½")} stünde wieder √x da — nur mit einem anderen Faktor.`,
+    richtig: [`f′(x) = 6 · ½ · x${SUP("−½")} = 3x${SUP("−½")} = ${bruch("3", "√x")}`],
+  },
+  thomas: {
+    name: "Thomas", aufgabe: "f(x) = (2x + 1) · (x² − 3)", f: (x) => (2 * x + 1) * (x * x - 3), behauptet: (x) => 4 * x,
+    zeilen: [["ab", "f′(x) = 2 · 2x = 4x"]],
+    fehler: 0,
+    erklaerung: "In Zeile 1: Thomas hat beide Faktoren abgeleitet und die Ableitungen multipliziert. Die Produktregel aus Abschnitt 8 sagt (u · v)′ = u′ · v + u · v′ — mit u = 2x + 1 und v = x² − 3:",
+    richtig: ["f′(x) = 2 · (x² − 3) + (2x + 1) · 2x = 6x² + 2x − 6"],
+  },
+  caroline: {
+    name: "Caroline", aufgabe: "f(x) = 5x⁴ − 3x² + 7x − 2", f: (x) => 5 * x ** 4 - 3 * x * x + 7 * x - 2, behauptet: (x) => 20 * x ** 3 - 6 * x + 5,
+    zeilen: [["ab", "f′(x) = 20x³ − 6x + 7 − 2 = 20x³ − 6x + 5"]],
+    fehler: 0,
+    erklaerung: "In Zeile 1: Der konstante Summand −2 fällt beim Ableiten weg — er verschiebt den Graphen nur nach unten und ändert keine Steigung (Abschnitt 7).",
+    richtig: ["f′(x) = 20x³ − 6x + 7"],
+  },
+  johannes: {
+    name: "Johannes", aufgabe: "f(x) = x² · √x", f: (x) => x * x * Math.sqrt(x), behauptet: (x) => 2.5 * x * Math.sqrt(x),
+    zeilen: [["f", `f(x) = x² · x${SUP("½")} = x${SUP("5/2")}`], ["ab", `f′(x) = ${bruch("5", "2")} · x${SUP("3/2")} = 2,5x√x`]],
+    fehler: -1,
+    erklaerung: `Alles richtig: x² · x${SUP("½")} = x${SUP("5/2")} nach dem Potenzgesetz, dann die Potenzregel mit dem Exponenten ${bruch("5", "2")}. Zur Probe mit der Produktregel: 2x · √x + x² · ${bruch("1", "2√x")} = 2x√x + 0,5x√x = 2,5x√x.`,
+    richtig: [],
+  },
+  petra: {
+    name: "Petra", aufgabe: `f(x) = ${bruch("x³ − 2x", "x")}`, f: (x) => (x ** 3 - 2 * x) / x, behauptet: (x) => 3 * x * x - 2,
+    zeilen: [["ab", `f′(x) = ${bruch("3x² − 2", "1")} = 3x² − 2`]],
+    fehler: 0,
+    erklaerung: "In Zeile 1: Petra hat Zähler und Nenner einzeln abgeleitet — so leitet man einen Bruch nicht ab. Erst kürzen, dann ableiten (für x ≠ 0):",
+    richtig: ["f(x) = x² − 2", "f′(x) = 2x"],
+  },
+};
+const FK_X0 = 2, FK_H = 0.001;
+let fkAntwort = null;   // null: noch nicht geantwortet; sonst die gewählte Zeile (−1: „Alles richtig“)
+function renderKombinieren() {
+  const d = FK[wahl("fk-wahl")];
+  const m = document.getElementById("fk-loesung");
+  m.innerHTML = "";
+  m.appendChild(el("p", { class: "fk-aufgabe", html: `${d.name} soll <span class="fk-term" data-art="aufgabe">${d.aufgabe}</span> ableiten:` }));
+  d.zeilen.forEach(([art, html], i) => {
+    let klasse = "fk-zeile";
+    if (fkAntwort !== null) {
+      if (i === d.fehler) klasse += " fehler";
+      else if (i === fkAntwort) klasse += " daneben";
+    }
+    const b = el("button", { type: "button", class: klasse, "data-nr": String(i), "data-art": art,
+      html: `<span class="fk-nr">(${i + 1})</span> <span class="fk-term">${html}</span>` });
+    b.addEventListener("click", () => { fkAntwort = i; renderKombinieren(); });
+    m.appendChild(b);
+  });
+  const ok = el("button", { type: "button", class: "btn fk-alles" + (fkAntwort === -1 ? (d.fehler === -1 ? " richtig" : " daneben") : ""), "data-nr": "-1", html: "✓ Alles richtig" });
+  ok.addEventListener("click", () => { fkAntwort = -1; renderKombinieren(); });
+  m.appendChild(ok);
+  if (fkAntwort === null) {
+    setzeHtml("fk-bilanz", "Klicke auf die erste falsche Zeile — oder auf „Alles richtig“.");
+    setzeText("fk-text", "Tipp: Prüfe zuerst das Umschreiben, dann jede Regel für sich.");
+    return;
+  }
+  // Probe mit dem Differenzenquotienten aus Abschnitt 2 — sie zeigt, ob das Ergebnis stimmt, aber nicht, wo der Fehler sitzt.
+  const behauptet = d.behauptet(FK_X0), dq = (d.f(FK_X0 + FK_H) - d.f(FK_X0)) / FK_H;
+  // Der einseitige Differenzenquotient mit 0,001 weicht hier höchstens um 0,1 % ab; ein vergessener
+  // Summand wie bei Caroline (153 statt 155) liegt schon bei 1,3 % — 5 % hätten ihn durchgelassen.
+  const passt = Math.abs(behauptet - dq) < 0.005 * (1 + Math.abs(dq));
+  setzeHtml("fk-bilanz",
+    `Probe an der Stelle ${FK_X0}: Die Lösung liefert f′(${FK_X0}) ${zeichen(behauptet)} <strong data-rolle="behauptet">${num(behauptet)}</strong>; ` +
+    `der Differenzenquotient ${bruch(`f(${num(FK_X0 + FK_H, 3)}) − f(${FK_X0})`, num(FK_H, 3))} ${zeichen(dq)} <strong data-rolle="dq">${num(dq)}</strong> — ` +
+    (passt ? `<span class="wa">passt</span>.` : `<span class="wg">passt nicht</span>.`) +
+    (d.richtig.length ? `<br>Richtig gerechnet: ${d.richtig.map((r) => `<span class="fk-term" data-rolle="richtig">${r}</span>`).join("; ")}` : ""));
+  const getroffen = fkAntwort === d.fehler;
+  let text;
+  if (getroffen) text = `✓ Richtig erkannt. ${d.erklaerung}`;
+  else if (fkAntwort === -1) text = "✗ Nicht ganz: In dieser Lösung steckt ein Fehler — die Probe zeigt es. Suche die erste Zeile, die nicht stimmt.";
+  else if (d.fehler === -1) text = `✗ Zeile ${fkAntwort + 1} ist richtig — und die übrigen auch. ${d.erklaerung}`;
+  else if (fkAntwort > d.fehler) text = `✗ Zeile ${fkAntwort + 1} rechnet nur mit einem früheren Fehler weiter. Der eigentliche Fehler steht weiter oben.`;
+  else text = `✗ Zeile ${fkAntwort + 1} stimmt. Der Fehler steckt weiter unten.`;
+  document.getElementById("fk-text").innerHTML = text;
+  document.getElementById("fk-text").dataset.ergebnis = getroffen ? "ok" : "falsch";
+}
+
+// ================= 10. Tangente, Normale, Winkel =================
 
 const GRAD = 180 / Math.PI;
 // −1/m als Bruch, wenn m ganzzahlig ist — sonst als Dezimalzahl.
@@ -689,7 +882,11 @@ function renderTangente() {
   const normale = art === "normale";
   document.getElementById("tn-x-label").hidden = !normale;
   document.getElementById("tn-d-label").hidden = !normale;
-  document.getElementById("tn-m-label").hidden = normale;
+  document.getElementById("tn-m-label").hidden = art !== "winkel";
+  document.getElementById("tn-w-label").hidden = art !== "vorgabe";
+  document.getElementById("tn-c-label").hidden = art !== "xachse";
+  if (art === "vorgabe") return renderWinkelVorgabe();
+  if (art === "xachse") return renderWinkelXAchse();
   // 560 × 520 Bildpunkte, x von −3,5 bis 3,5: unverzerrt, damit der rechte Winkel ein rechter ist.
   const [ymin, ymax] = gleichY(-3.5, 3.5, 1.818, 560, 520);
   const K = koordinatenXY({ breite: 560, hoehe: 520, xmin: -3.5, xmax: 3.5, ymin, ymax });
@@ -760,7 +957,57 @@ function renderTangente() {
       : "Der Schnittwinkel zweier Graphen ist der Winkel zwischen ihren Tangenten im gemeinsamen Punkt — hier zwischen der grünen Tangente an f und der Geraden g selbst.");
 }
 
-// ================= 9. Differenzierbarkeit =================
+// Vorgegebener Steigungswinkel α an f(x) = x²: f′(x) = 2x = tan α, also x = tan α : 2 — genau eine
+// Stelle, weil 2x jeden Wert genau einmal annimmt.
+function renderWinkelVorgabe() {
+  const w = reglerRaster("tn-w");
+  setzeAnzeige("tn-w-anzeige", `${num(w)}°`);
+  const m = Math.tan(w / GRAD), x0 = m / 2, y0 = x0 * x0;
+  const [ymin, ymax] = gleichY(-3.5, 3.5, 1.818, 560, 520);
+  const K = koordinatenXY({ breite: 560, hoehe: 520, xmin: -3.5, xmax: 3.5, ymin, ymax });
+  graph(K, FN.para.f, -3.5, 3.5, { schritte: 500 });
+  gerade(K, m, x0, y0, "dr-tangente", { "data-rolle": "tangente" });
+  strecke(K, -3.5, y0, 3.5, y0, "dr-verbinder", { "data-rolle": "waagerechte" });
+  punkt(K, x0, y0, "fr-punkt", { "data-rolle": "p" });
+  K.svg.appendChild(svgEl("path", { d: bogenPfad(K, x0, y0, 40, Math.min(0, w), Math.max(0, w)), class: "dr-winkel", "data-rolle": "winkel-alpha", "data-grad": String(w) }));
+  if (Math.abs(w) >= 10) K.svg.appendChild(svgText(K.X(x0) + 52 * Math.cos(w / 2 / GRAD), K.Y(y0) - 52 * Math.sin(w / 2 / GRAD) + 4, "α", { class: "dr-text-v" }));
+  beschrift(K, x0, y0, "P", "dr-text-b", { dx: -12, dy: w >= 0 ? -8 : 18 });
+  zeige("tn-mount", K.svg);
+  setzeHtml("tn-bilanz",
+    `Gesucht ist die Stelle mit f′(x) = tan(${num(w)}°) ${zeichen(m)} <span class="wr">${num(m)}</span>.<br>` +
+    `f′(x) = 2x, also 2x ${zeichen(m)} ${num(m)} ⟹ x ${zeichen(x0)} <span class="wa">${num(x0)}</span>; &nbsp; P(${num(x0)} | ${num(y0)}).`);
+  setzeText("tn-text", w === 0
+    ? "Steigungswinkel 0°: Die Tangente ist waagerecht — das ist beim Scheitel (0 | 0) der Fall."
+    : `Weil 2x jeden Wert genau einmal annimmt, gibt es genau eine solche Stelle. Bei anderen Funktionen kann f′(x) = tan α keine, eine oder mehrere Lösungen haben.${Math.abs(w) >= 60 ? " Je näher α an 90° rückt, desto weiter außen liegt P — eine senkrechte Tangente hat die Parabel nirgends." : ""}`);
+}
+
+// f(x) = x² − c schneidet die x-Achse bei ±√c, dort ist f′ = ±2√c. Die x-Achse hat den Steigungswinkel
+// 0°, also ist der Schnittwinkel der Betrag des Steigungswinkels der Tangente.
+function renderWinkelXAchse() {
+  const c = reglerRaster("tn-c");
+  setzeAnzeige("tn-c-anzeige", num(c));
+  const xn = Math.sqrt(c), m = 2 * xn, al = Math.atan(m) * GRAD;
+  const [ymin, ymax] = gleichY(-3.5, 3.5, 0.2, 560, 520);
+  const K = koordinatenXY({ breite: 560, hoehe: 520, xmin: -3.5, xmax: 3.5, ymin, ymax });
+  graph(K, (x) => x * x - c, -3.5, 3.5, { schritte: 500 });
+  gerade(K, m, xn, 0, "dr-tangente", { "data-rolle": "tangente" });
+  gerade(K, -m, -xn, 0, "dr-tangente grenze", { "data-rolle": "tangente-links" });
+  punkt(K, xn, 0, "dr-schneidet", { "data-rolle": "nullstelle", r: 6 });
+  punkt(K, -xn, 0, "dr-schneidet", { "data-rolle": "nullstelle", r: 6 });
+  K.svg.appendChild(svgEl("path", { d: bogenPfad(K, xn, 0, 40, 0, al), class: "dr-winkel", "data-rolle": "winkel-alpha", "data-grad": String(al) }));
+  K.svg.appendChild(svgText(K.X(xn) + 54 * Math.cos(al / 2 / GRAD), K.Y(0) - 54 * Math.sin(al / 2 / GRAD) + 4, "α", { class: "dr-text-v" }));
+  zeige("tn-mount", K.svg);
+  const wurzel = Number.isInteger(xn) ? `√${num(c)} = ±${num(xn)}` : `√${num(c)} ${zeichen(xn)} ±${num(xn)}`;
+  setzeHtml("tn-bilanz",
+    `Nullstellen: x² − ${num(c)} = 0 ⟹ x = ±${wurzel}.<br>` +
+    `f′(x) = 2x, f′(${num(xn)}) ${zeichen(m)} <span class="wr">${num(m)}</span>; &nbsp; Schnittwinkel mit der x-Achse: α = tan⁻¹(${num(m)}) ${zeichen(al, 2)} <span class="wa">${numFest(al)}°</span>.<br>` +
+    `Bei −${num(xn)} ist f′ ${zeichen(m)} −${num(m)}, der Steigungswinkel ${zeichen(al, 2)} −${numFest(al)}° — der Schnittwinkel ist wegen der Symmetrie derselbe.`);
+  setzeText("tn-text", c <= 0.25
+    ? "Je kleiner c, desto flacher schneidet die Parabel die x-Achse. Bei c = 0 berührt sie die Achse nur noch: Schnittwinkel 0°."
+    : "Der Schnittwinkel mit der x-Achse ist der Winkel zwischen der Tangente in der Nullstelle und der x-Achse selbst.");
+}
+
+// ================= 11. Differenzierbarkeit =================
 
 const DF = {
   naht: { x0: 2, bild: [-0.5, 4.5, -0.5, 8] },
@@ -817,7 +1064,7 @@ function renderDifferenzierbar() {
   setzeText("df-text", "Die Sekanten werden immer steiler und nähern sich der senkrechten Geraden x = 0. Eine senkrechte Tangente hat keine Steigung — ∛x ist bei 0 stetig, aber nicht differenzierbar.");
 }
 
-// ================= 10. Ganzrationale Funktionen =================
+// ================= 12. Ganzrationale Funktionen =================
 
 const GR = {
   f: { f: (x) => 0.5 * x ** 4 - x * x + 0.5, leit: (x) => 0.5 * x ** 4, leitText: "0,5x⁴", name: "f",
@@ -887,7 +1134,83 @@ function renderGanzrational() {
     : sym ? "Die Kopie liegt genau auf dem Original — der Graph geht bei dieser Bewegung in sich selbst über." : "Die Kopie liegt neben dem Original: Diese Symmetrie hat der Graph nicht.");
 }
 
-// ================= 11. Nullstellen und Vielfachheit =================
+// ================= 13. Verschieben, strecken, spiegeln =================
+
+// a und b laufen über Listen: 0 ist kein zulässiger Faktor, und ein Regler, der über die 0 liefe,
+// stünde einmal auf einem Wert, mit dem nicht gerechnet werden darf.
+const VS_A = [-2, -1, -0.5, 0.5, 1, 2, 3];
+const VS_B = [-2, -1, -0.5, 0.5, 1, 2];
+const VS = {
+  quadrat: { f: (x) => x * x, name: "S", p: [0, 0], term: (e) => (e === "x" ? "x²" : `(${e})²`) },
+  kubik: { f: (x) => x ** 3, name: "P", p: [1, 1], term: (e) => (e === "x" ? "x³" : `(${e})³`) },
+  wurzel: { f: (x) => (x >= 0 ? Math.sqrt(x) : NaN), name: "R", p: [0, 0], term: (e) => (e === "x" ? "√x" : `√(${e})`) },
+};
+// Der Term nach Schritt s (0 bis 4): erst b, dann a, dann c, dann d — wie im Wissenskasten.
+function vsTerm(d, a, b, c, dd, s) {
+  let innen = "x";
+  if (s >= 1) innen = b === 1 ? "x" : b === -1 ? "−x" : `${num(b)}x`;
+  if (s >= 3 && c !== 0) {
+    const xc = `x ${plusMinus(-c)}`;
+    innen = b === 1 ? xc : b === -1 ? `−(${xc})` : `${num(b)}(${xc})`;
+  }
+  let t = d.term(innen);
+  if (s >= 2) t = a === 1 ? t : a === -1 ? `−${t}` : `${num(a)} · ${t}`;
+  if (s >= 4 && dd !== 0) t += ` ${plusMinus(dd)}`;
+  return t;
+}
+function vsFunktion(d, a, b, c, dd, s) {
+  const B_ = s >= 1 ? b : 1, A_ = s >= 2 ? a : 1, C_ = s >= 3 ? c : 0, D_ = s >= 4 ? dd : 0;
+  return (x) => A_ * d.f(B_ * (x - C_)) + D_;
+}
+// Wohin der markierte Punkt (u | v) nach Schritt s gewandert ist: (u/b + c | a · v + d).
+function vsPunkt(d, a, b, c, dd, s) {
+  const [u, v] = d.p;
+  return [s >= 1 ? u / b + (s >= 3 ? c : 0) : u, (s >= 2 ? a * v : v) + (s >= 4 ? dd : 0)];
+}
+function renderVerschieben() {
+  const d = VS[wahl("vs-f")];
+  const a = VS_A[regler("vs-a")], b = VS_B[regler("vs-b")], c = reglerRaster("vs-c"), dd = reglerRaster("vs-d"), s = regler("vs-s");
+  setzeAnzeige("vs-a-anzeige", num(a));
+  setzeAnzeige("vs-b-anzeige", num(b));
+  setzeAnzeige("vs-c-anzeige", num(c));
+  setzeAnzeige("vs-d-anzeige", num(dd));
+  setzeAnzeige("vs-s-anzeige", `${s} von 4`);
+  const K = koordinatenXY({ breite: 560, hoehe: 460, xmin: -6, xmax: 6, ymin: -7, ymax: 7 });
+  graph(K, d.f, -6, 6, { schritte: 800, basis: "fr-linie duenn", rolle: "original" });
+  graph(K, vsFunktion(d, a, b, c, dd, s), -6, 6, { schritte: 800, rolle: "stufe" });
+  // Der Weg des markierten Punkts über alle bisherigen Schritte.
+  const stationen = [0, 1, 2, 3, 4].filter((k) => k <= s).map((k) => vsPunkt(d, a, b, c, dd, k));
+  K.ebene.appendChild(svgEl("path", { d: stationen.map(([x, y], i) => `${i ? "L" : "M"} ${K.X(x).toFixed(2)} ${K.Y(y).toFixed(2)}`).join(" "), class: "vs-weg", "data-rolle": "weg" }));
+  punkt(K, d.p[0], d.p[1], "fr-punkt duenn", { "data-rolle": "punkt-start", r: 4 });
+  const [px, py] = stationen[stationen.length - 1];
+  punkt(K, px, py, "fr-punkt dr-punkt-v", { "data-rolle": "punkt-bild" });
+  beschrift(K, px, py, s ? `${d.name}′` : d.name, "dr-text-v", { dx: 12, dy: -8 });
+  zeige("vs-mount", K.svg);
+  const term = vsTerm(d, a, b, c, dd, s);
+  setzeHtml("vs-term", s === 4 ? `g(x) = <span data-rolle="term">${term}</span>` : `nach Schritt ${s}: y = <span data-rolle="term">${term}</span>`);
+  const fmt = ([x, y]) => `(${num(x)} | ${num(y)})`;
+  const zeilen = [`Start: ${d.name}${fmt(d.p)}`];
+  const beschreibung = [
+    b === 1 ? "b = 1, keine Streckung in x-Richtung" : b === -1 ? "Spiegelung an der y-Achse"
+      : `Streckung in x-Richtung mit dem Faktor 1 : ${num(Math.abs(b))} = ${num(1 / Math.abs(b))}${b < 0 ? " und Spiegelung an der y-Achse" : ""}`,
+    a === 1 ? "a = 1, keine Streckung in y-Richtung" : a === -1 ? "Spiegelung an der x-Achse"
+      : `Streckung in y-Richtung mit dem Faktor ${num(Math.abs(a))}${Math.abs(a) < 1 ? " (eine Stauchung)" : ""}${a < 0 ? " und Spiegelung an der x-Achse" : ""}`,
+    c === 0 ? "c = 0, keine Verschiebung in x-Richtung" : `Verschiebung um ${num(Math.abs(c))} nach ${c > 0 ? "rechts" : "links"}`,
+    dd === 0 ? "d = 0, keine Verschiebung in y-Richtung" : `Verschiebung um ${num(Math.abs(dd))} nach ${dd > 0 ? "oben" : "unten"}`,
+  ];
+  for (let k = 1; k <= s; k++) zeilen.push(`<span data-rolle="schritt-${k}">${k}. ${beschreibung[k - 1]}: ${fmt(vsPunkt(d, a, b, c, dd, k))}</span>`);
+  setzeHtml("vs-bilanz", `a = ${num(a)}, b = ${num(b)}, c = ${num(c)}, d = ${num(dd)}: g(x) = ${vsTerm(d, a, b, c, dd, 4)}<br>` + zeilen.join("<br>"));
+  const hinweis = [
+    "Ausgangsgraph. Schieb den Regler „Schritt“, um die vier Abbildungen nacheinander auszuführen.",
+    b === 1 ? "Schritt 1 ändert hier nichts, weil b = 1 ist." : `Jeder Punkt behält seine Höhe; sein Abstand zur y-Achse wird mit ${num(Math.abs(1 / b))} multipliziert${b < 0 ? ", und er springt auf die andere Seite der y-Achse" : ""}. In der Klammer steht b · x — der Faktor 1 : b wirkt umgekehrt.`,
+    a === 1 ? "Schritt 2 ändert hier nichts, weil a = 1 ist." : `Jeder Punkt behält seine x-Koordinate; seine y-Koordinate wird mit ${num(a)} multipliziert${a < 0 ? " — Punkte über der x-Achse landen darunter und umgekehrt" : ""}.`,
+    c === 0 ? "Schritt 3 ändert hier nichts, weil c = 0 ist." : `Der ganze Graph rückt um ${num(Math.abs(c))} nach ${c > 0 ? "rechts" : "links"}. In der Klammer steht x ${plusMinus(-c)} — das Vorzeichen ist umgekehrt.`,
+    dd === 0 ? "Schritt 4 ändert hier nichts, weil d = 0 ist." : `Der ganze Graph rückt um ${num(Math.abs(dd))} nach ${dd > 0 ? "oben" : "unten"}. Steigungen ändern sich dabei nicht.`,
+  ];
+  setzeText("vs-text", hinweis[s]);
+}
+
+// ================= 14. Nullstellen und Vielfachheit =================
 
 function renderNullstellen() {
   const r1 = reglerRaster("ns-r1"), r2 = reglerRaster("ns-r2");
@@ -918,7 +1241,166 @@ function renderNullstellen() {
     : "An einer Nullstelle mit ungerader Vielfachheit wechselt das Vorzeichen, an einer mit gerader nicht. Je höher die Vielfachheit, desto flacher schmiegt sich der Graph an die x-Achse.");
 }
 
-// ================= 12. f und f′: Monotonie und Extrempunkte =================
+// ================= 15. Polynomdivision und Koeffizientenvergleich =================
+
+// Drei normierte kubische Funktionen mit ganzen Koeffizienten [a₃, a₂, a₁, a₀]: drei einfache
+// Nullstellen, eine doppelte (und x² fehlt), nur eine reelle Nullstelle.
+const PD = {
+  f1: { k: [1, -2, -5, 6] },
+  f2: { k: [1, 0, -3, -2] },
+  f3: { k: [1, 1, 0, -2] },
+};
+// Die Teiler des Absolutglieds, positiv und negativ: die einzigen Kandidaten für ganzzahlige Nullstellen.
+function pdTeiler(a0) {
+  const out = [];
+  for (let n = 1; n <= Math.abs(a0); n++) if (Math.abs(a0) % n === 0) out.push(n, -n);
+  return out;
+}
+function pdBereich() {
+  const d = PD[wahl("pd-f")];
+  setzeBereich("pd-t", 0, pdTeiler(d.k[3]).length - 1, 0);
+  document.getElementById("pd-s").value = "0";
+}
+const pdWert = (k, x) => ((k[0] * x + k[1]) * x + k[2]) * x + k[3];
+// Ein Summand c · xᵖ mit Vorzeichen; erst = true heißt: am Zeilenanfang, ohne „+“. Nullen bleiben
+// stehen (0x²), damit jede Potenz ihre Spalte behält.
+function pdSummand(c, p, erst) {
+  const x = p === 0 ? "" : p === 1 ? "x" : `x${hoch(p)}`;
+  const betrag = Math.abs(c) === 1 && p > 0 ? "" : num(Math.abs(c));
+  if (erst) return `${c < 0 ? "−" : ""}${betrag}${x}`;
+  return `${c < 0 ? "−" : "+"} ${betrag}${x}`;
+}
+function pdPoly(koef, hoechste) {
+  // Ohne Nullen — für den Quotienten und die Ergebniszeilen.
+  let s = "";
+  koef.forEach((c, i) => {
+    if (c === 0) return;
+    s += s ? " " + pdSummand(c, hoechste - i, false) : pdSummand(c, hoechste - i, true);
+  });
+  return s || "0";
+}
+// Polynomdivision (x³-Polynom) : (x − t), Schritt für Schritt. Jede Zeile kennt ihre Koeffizienten
+// und die Potenz ihres ersten Summanden.
+function pdDivision(k, t) {
+  const q = [], zeilen = [];
+  let rest = [k[0], k[1]];        // die beiden obersten Summanden, mit denen der erste Schritt arbeitet
+  for (let i = 0; i < 3; i++) {
+    const p = 3 - i;              // Potenz des ersten Summanden von rest
+    const qi = rest[0];
+    q.push(qi);
+    const ab = [qi, -t * qi];
+    const neu = rest[1] - ab[1];
+    zeilen.push({ art: "abzug", schritt: i + 1, p, koef: ab });
+    if (i < 2) {
+      rest = [neu, k[i + 2]];
+      zeilen.push({ art: "rest", schritt: i + 1, p: p - 1, koef: rest.slice() });
+    } else zeilen.push({ art: "rest", schritt: i + 1, p: 0, koef: [neu] });
+  }
+  return { q, r: zeilen[zeilen.length - 1].koef[0], zeilen };
+}
+function pdSchema(k, t, s) {
+  const { q, zeilen } = pdDivision(k, t);
+  const zelle = (p, inhalt, klasse = "") => `<td data-p="${p}"${klasse ? ` class="${klasse}"` : ""}>${inhalt}</td>`;
+  const leer = (von, bis) => { let h = ""; for (let p = von; p >= bis; p--) h += zelle(p, ""); return h; };
+  const quot = s >= 1 ? pdPoly(q.slice(0, Math.min(s, 3)), 2) + (s < 3 ? " …" : "") : "…";
+  let html = `<table class="pd-schema"><tr data-art="kopf"><td class="pd-vor">(</td>`;
+  for (let p = 3; p >= 0; p--) html += zelle(p, pdSummand(k[3 - p], p, p === 3));
+  html += `<td class="pd-nach">) : (x ${plusMinus(-t)}) = <span data-rolle="quotient">${quot}</span></td></tr>`;
+  for (const z of zeilen) {
+    if (z.schritt > s) break;
+    const abzug = z.art === "abzug";
+    html += `<tr data-art="${z.art}" data-schritt="${z.schritt}"${abzug ? ' class="pd-abzug"' : ""}><td class="pd-vor"></td>`;
+    html += leer(3, z.p + 1);
+    // Die Klammer gehört direkt an den ersten und letzten Summanden der abgezogenen Zeile.
+    const n = z.koef.length;
+    z.koef.forEach((c, i) => {
+      const s_ = pdSummand(c, z.p - i, i === 0);
+      html += zelle(z.p - i, abzug ? `${i === 0 ? '<span class="pd-klammer">−(</span>' : ""}${s_}${i === n - 1 ? '<span class="pd-klammer">)</span>' : ""}` : s_, abzug ? "voll" : "");
+    });
+    html += leer(z.p - n, 0);
+    html += `<td class="pd-nach">${!abzug && z.p === 0 ? " ← Rest" : ""}</td></tr>`;
+  }
+  return html + "</table>";
+}
+function pdVergleich(k, t, s) {
+  // (x − t)(ax² + bx + c) = ax³ + (b − t·a)x² + (c − t·b)x − t·c
+  const a = k[0], b = k[1] + t * a, c = k[2] + t * b, letzter = -t * c;
+  // „b − 2a“, „b − a“, „b + 3a“: der Faktor t ohne „1a“ und ohne „+ −“.
+  const mal = (z, v) => `${z === 1 ? "" : num(z)}${v}`;
+  const tt = (koef, v) => (t > 0 ? `${koef} − ${mal(t, v)}` : `${koef} + ${mal(-t, v)}`);
+  const zeilen = [`<span data-rolle="ansatz">Ansatz: ${pdPoly(k, 3)} = (x ${plusMinus(-t)}) · (ax² + bx + c)</span>`];
+  if (s >= 1) zeilen.push(`<span data-rolle="ausmultipliziert">Ausmultipliziert: ax³ + (${tt("b", "a")})x² + (${tt("c", "b")})x ${t > 0 ? "− " + mal(t, "c") : "+ " + mal(-t, "c")}</span>`);
+  if (s >= 2) zeilen.push(`<span data-rolle="vergleich-a" data-wert="${a}">x³: a = ${num(a)}</span>; &nbsp; <span data-rolle="vergleich-b" data-wert="${b}">x²: ${tt("b", "a")} = ${num(k[1])} ⟹ b = ${num(b)}</span>`);
+  if (s >= 3) zeilen.push(`<span data-rolle="vergleich-c" data-wert="${c}">x: ${tt("c", "b")} = ${num(k[2])} ⟹ c = ${num(c)}</span>`);
+  if (s >= 4) {
+    zeilen.push(letzter === k[3]
+      ? `<span data-rolle="probe" data-wert="${letzter}">Absolutglied: ${t > 0 ? "−" + num(t) : num(-t)} · ${numK(c)} = ${num(letzter)} ✓ — der Ansatz geht auf.</span>`
+      : `<span data-rolle="probe" data-wert="${letzter}">Absolutglied: ${t > 0 ? "−" + num(t) : num(-t)} · ${numK(c)} = ${num(letzter)} ≠ ${num(k[3])} — Widerspruch: Der Ansatz geht nicht auf, ${num(t)} ist keine Nullstelle.</span>`);
+  }
+  return `<div class="pd-vergleich">${zeilen.join("<br>")}</div>`;
+}
+// pq-Formel für x² + px + q — mit genauen Werten, denn alle Fälle hier haben eine glatte Diskriminante.
+function pdPQ(p, q) {
+  const D = (p / 2) ** 2 - q;
+  if (D < -1e-12) return { text: `x = ${num(-p / 2)} ± √(${num((p / 2) ** 2)} ${plusMinus(-q)}) — unter der Wurzel steht ${num(D)} &lt; 0: keine Lösung`, loes: [] };
+  const w = Math.sqrt(D);
+  // D = 0: eine doppelte Lösung — sie zählt zweimal, damit die Vielfachheit stimmt.
+  if (D < 1e-12) return { text: `x = ${num(-p / 2)} ± √0 = ${num(-p / 2)}`, loes: [-p / 2, -p / 2] };
+  return { text: `x = ${num(-p / 2)} ± √(${num((p / 2) ** 2)} ${plusMinus(-q)}) = ${num(-p / 2)} ± ${num(w)}`, loes: [-p / 2 - w, -p / 2 + w] };
+}
+function renderPolynomdivision() {
+  const d = PD[wahl("pd-f")], k = d.k;
+  const teiler = pdTeiler(k[3]);
+  const t = teiler[regler("pd-t")], s = regler("pd-s"), weg = wahl("pd-weg");
+  setzeAnzeige("pd-t-anzeige", num(t));
+  setzeAnzeige("pd-s-anzeige", `${s} von 4`);
+  const ft = pdWert(k, t);
+  const { q, r } = pdDivision(k, t);
+  setzeHtml("pd-rechnung", weg === "division" ? pdSchema(k, t, s) : pdVergleich(k, t, s));
+  const K = koordinatenXY({ xmin: -4, xmax: 4, ymin: -12, ymax: 12 });
+  graph(K, (x) => pdWert(k, x), -4, 4, { schritte: 600 });
+  strecke(K, t, 0, t, ft, "dr-verbinder", { "data-rolle": "senkrechte-t" });
+  punkt(K, t, ft, ft === 0 ? "dr-schneidet" : "dr-schnitt", { "data-rolle": "punkt-t", r: 6 });
+  beschrift(K, t, ft, `f(${num(t)}) = ${num(ft)}`, ft === 0 ? "dr-text-g" : "dr-text-r", { dx: 10, dy: ft >= 0 ? -12 : 20, anker: "start" });
+  const fertig = s >= 4 && r === 0;
+  let nullstellen = [];
+  if (fertig) {
+    graph(K, (x) => (q[0] * x + q[1]) * x + q[2], -4, 4, { schritte: 400, basis: "fr-linie kopie", rolle: "quotient" });
+    nullstellen = [t, ...pdPQ(q[1], q[2]).loes];
+    for (const xn of new Set(nullstellen)) punkt(K, xn, 0, "dr-beruehrt", { "data-rolle": "nullstelle", "data-wert": String(xn), r: 6 });
+  }
+  zeige("pd-mount", K.svg);
+  const einsetzen = `${numK(t)}³ ${plusMinus(k[1])} · ${numK(t)}² ${plusMinus(k[2])} · ${numK(t)} ${plusMinus(k[3])}`;
+  let bilanz = `f(${num(t)}) = ${einsetzen} = <strong data-rolle="ft">${num(ft)}</strong>` +
+    (ft === 0 ? ` — <span class="wa">${num(t)} ist eine Nullstelle</span>, die Division geht auf.` : ` — <span class="wg">keine Nullstelle</span>: Die Division lässt den Rest ${num(ft)}.`);
+  if (s >= 4) {
+    bilanz += `<br>f(x) = (x ${plusMinus(-t)}) · (<span data-rolle="q">${pdPoly(q, 2)}</span>)${r === 0 ? "" : ` ${plusMinus(r)}`}`;
+    if (r === 0) {
+      const pq = pdPQ(q[1], q[2]);
+      const alle = [...nullstellen].sort((u, v) => u - v);
+      const zaehl = (x) => alle.filter((y) => Math.abs(y - x) < 1e-9).length;
+      const liste = [...new Set(alle)].map((x) => `${num(x)}${zaehl(x) > 1 ? " (doppelt)" : ""}`).join("; ");
+      bilanz += `<br>${pdPoly(q, 2)} = 0: ${pq.text}.<br>Nullstellen von f: <strong data-rolle="nullstellen">${liste}</strong>`;
+    }
+  }
+  setzeHtml("pd-bilanz", bilanz);
+  const texte = weg === "division" ? [
+    "Kopfzeile: f(x) wird durch den Linearfaktor (x − t) geteilt. Schieb den Regler „Schritt“.",
+    "Schritt 1: Der höchste Summand x³ geteilt durch x gibt x². Zurückmultipliziert mit (x − t) wird das abgezogen; der nächste Summand kommt herunter.",
+    "Schritt 2: Wieder den ersten Summanden des Rests durch x teilen, zurückmultiplizieren, abziehen.",
+    "Schritt 3: Nach dem letzten Abziehen bleibt der Rest — er ist genau f(t).",
+    r === 0 ? "Fertig: Der Rest ist 0, also ist f(x) = (x − t) · q(x). Die Nullstellen von q (orange) sind die übrigen Nullstellen von f." : "Fertig: Der Rest ist nicht 0 — t ist keine Nullstelle. Nimm einen anderen Teiler.",
+  ] : [
+    "Ansatz: Geht die Division auf, ist f(x) = (x − t) · (ax² + bx + c). Schieb den Regler „Schritt“.",
+    "Schritt 1: Den Ansatz ausmultiplizieren und nach Potenzen ordnen.",
+    "Schritt 2: Zwei Polynome sind nur gleich, wenn ihre Koeffizienten übereinstimmen — von oben: erst x³, dann x².",
+    "Schritt 3: Der Koeffizient von x liefert c.",
+    r === 0 ? "Fertig: Auch das Absolutglied passt — dieselben Zahlen wie bei der Polynomdivision." : "Fertig: Das Absolutglied passt nicht. Dieser Widerspruch zeigt: t ist keine Nullstelle.",
+  ];
+  setzeText("pd-text", texte[s]);
+}
+
+// ================= 16. f und f′: Monotonie und Extrempunkte =================
 
 const MO = {
   quartik: { fn: FN.quartik, xs: [-1.8, 1.8], oben: [-0.5, 2.8], unten: [-8.5, 8.5], start: -1.5,
@@ -954,6 +1436,19 @@ function renderMonotonie() {
     beschrift(K1, xe, f(xe), name, "dr-text-k", { dy: name.startsWith("H") ? -10 : 20 });
   }
   punkt(K1, x0, f(x0), "fr-punkt dr-punkt-t", { "data-rolle": "p" });
+  // In der Nähe eines Hoch- oder Tiefpunkts: Extremstelle auf der x-Achse, Extremwert auf der y-Achse.
+  const naechste = d.punkte.reduce((a, b) => (Math.abs(b[0] - x0) < Math.abs(a[0] - x0) ? b : a));
+  const amExtrem = Math.abs(naechste[0] - x0) < 0.35 && naechste[1] !== "S";
+  if (amExtrem) {
+    const xe = naechste[0], fe = f(xe);
+    strecke(K1, xe, fe, xe, 0, "dr-verbinder", { "data-rolle": "extremstelle", "data-wert": String(xe) });
+    strecke(K1, xe, fe, 0, fe, "dr-verbinder", { "data-rolle": "extremwert", "data-wert": String(fe) });
+    punkt(K1, xe, 0, "dr-punkt-v", { "data-rolle": "marke-stelle", r: 3.5 });
+    punkt(K1, 0, fe, "dr-punkt-v", { "data-rolle": "marke-wert", r: 3.5 });
+    // Rechts neben der Stelle und über dem Wert: Die Namen H, T stehen mittig unter bzw. über dem Punkt.
+    beschrift(K1, xe, 0, "Extremstelle", "dr-text-v", { dx: 8, dy: fe >= 0 ? 15 : -7, anker: "start" });
+    beschrift(K1, 0, fe, "Extremwert", "dr-text-v", { dx: xe <= 0 ? 8 : -8, dy: -6, anker: xe <= 0 ? "start" : "end" });
+  }
   const K2 = koordinatenXY({ breite: 560, hoehe: 210, xmin, xmax, ymin: d.unten[0], ymax: d.unten[1], panel: "a" });
   panelTitel(K2, "Graph von f′");
   graph(K2, fd, xmin, xmax, { schritte: 600, klasseVon: (x, y) => (y > 0 ? "positiv" : "negativ"), rolle: "ableitung" });
@@ -964,15 +1459,17 @@ function renderMonotonie() {
   setzeHtml("mo-bilanz",
     `${d.dText}; Nullstellen von f′: ${d.nullstellen.map((v) => num(v)).join("; ")}<br>${d.monoton}<br>${d.extrema}<br>` +
     `x₀ = ${num(x0, 1)}: f′(x₀) ${zeichen(m)} <span class="${m > 0 ? "wa" : m < 0 ? "wo" : "wc"}">${num(m)}</span> ${lage}.`);
-  const naechste = d.punkte.reduce((a, b) => (Math.abs(b[0] - x0) < Math.abs(a[0] - x0) ? b : a));
+  const begriffe = amExtrem
+    ? ` Extremstelle ${num(naechste[0])}, Extremwert f(${num(naechste[0])}) = ${num(f(naechste[0]))} — ein lokales ${naechste[1].startsWith("H") ? "Maximum" : "Minimum"} —, Extrempunkt ${naechste[1]}(${num(naechste[0])} | ${num(f(naechste[0]))}).`
+    : "";
   setzeText("mo-text", Math.abs(naechste[0] - x0) < 0.35
     ? (naechste[1] === "S"
       ? "An der Stelle 0 berührt der Graph von f′ die x-Achse nur: f′ ist links und rechts negativ. f fällt weiter — die Tangente ist kurz waagerecht, aber es gibt keinen Extrempunkt."
-      : `In der Nähe von ${naechste[1]}: Dort hat f′ eine Nullstelle und wechselt das Vorzeichen ${naechste[1].startsWith("H") ? "von + nach −: erst steigt f, dann fällt es" : "von − nach +: erst fällt f, dann steigt es"}.`)
+      : `In der Nähe von ${naechste[1]}: Dort hat f′ eine Nullstelle und wechselt das Vorzeichen ${naechste[1].startsWith("H") ? "von + nach −: erst steigt f, dann fällt es" : "von − nach +: erst fällt f, dann steigt es"}.${begriffe}`)
     : "Grün: f steigt, f′ ist positiv. Orange: f fällt, f′ ist negativ. Fahre zu einer Nullstelle von f′.");
 }
 
-// ================= 13. Stolperstelle: Tangente schneidet =================
+// ================= 17. Stolperstelle: Tangente schneidet =================
 
 function renderStolperstelle() {
   const x0 = reglerRaster("sp-x");
@@ -1056,6 +1553,17 @@ const QUIZZE = {
     correct: 0,
     explain: "Das ist die lokale Linearität: Im Kleinen verhält sich eine differenzierbare Funktion wie ihre Tangente — mit deren Steigung f′(x₀), die nicht 0 sein muss. Ein echter Knick wie bei |x² − 1| an der Stelle 1 bleibt dagegen bei jeder Vergrößerung ein Knick; dort gibt es keine Ableitung.",
   },
+  "quiz-sachzusammenhang": {
+    q: "ϑ(t) ist die Temperatur in °C nach t Stunden. Es gilt ϑ′(3) = −2. Was bedeutet das?",
+    options: [
+      "Nach 3 Stunden beträgt die Temperatur −2 °C.",
+      "Nach 3 Stunden sinkt die Temperatur in diesem Augenblick um 2 °C pro Stunde.",
+      "In den ersten 3 Stunden ist die Temperatur um 2 °C gesunken.",
+      "Ab der dritten Stunde sinkt die Temperatur jede Stunde um genau 2 °C.",
+    ],
+    correct: 1,
+    explain: "ϑ′(3) ist eine momentane Änderungsrate mit der Einheit °C pro Stunde — sie gilt in diesem Augenblick. Die Temperatur selbst wäre ϑ(3), die Änderung in den ersten 3 Stunden ϑ(3) − ϑ(0). „Jede Stunde genau 2 °C“ tut so, als bliebe die Rate gleich; das gilt nur bei einer Geraden.",
+  },
   "quiz-grafisch": {
     q: "Der Graph von f hat bei x = 2 einen Tiefpunkt und steigt rechts davon immer steiler an. Was gilt für den Graphen von f′?",
     options: [
@@ -1085,6 +1593,12 @@ const QUIZZE = {
     correct: 1,
     explain: "Produktregel: u = 2x + 1, v = x² − 3, u′ = 2, v′ = 2x, also u′ · v + u · v′ = 2(x² − 3) + (2x + 1) · 2x = 6x² + 2x − 6. Probe durch Ausmultiplizieren: f(x) = 2x³ + x² − 6x − 3, abgeleitet 6x² + 2x − 6 ✓. 4x wäre u′ · v′ — faktorweise abgeleitet; die letzte Antwort enthält nur einen der beiden Streifen.",
   },
+  "quiz-kombinieren": {
+    q: "Welche Ableitung von f(x) = <span class=\"bruch\"><span class=\"z\">6</span><span class=\"n\">√x</span></span> ist richtig?",
+    options: ["f′(x) = <span class=\"bruch\"><span class=\"z\">3</span><span class=\"n\">√x</span></span>", "f′(x) = −<span class=\"bruch\"><span class=\"z\">3</span><span class=\"n\">√x</span></span>", "f′(x) = −<span class=\"bruch\"><span class=\"z\">3</span><span class=\"n\">x√x</span></span>", "f′(x) = 3√x"],
+    correct: 2,
+    explain: "Erst umschreiben: f(x) = 6x<sup>−½</sup>. Exponent nach vorn, Exponent um 1 kleiner: f′(x) = 6 · (−½) · x<sup>−3/2</sup> = −3x<sup>−3/2</sup> = −3/(x√x). Bei −3/√x wurde der Exponent nicht verringert; 3/√x ist die Ableitung von 6√x, und 3√x vergisst beides.",
+  },
   "quiz-tangente": {
     q: "f(x) = x², x₀ = −1. Welche Gleichung hat die Normale im Punkt P(−1 | 1)?",
     options: ["n(x) = 2x + 3", "n(x) = 0,5x + 1,5", "n(x) = −0,5x + 0,5", "n(x) = −2x − 1"],
@@ -1108,6 +1622,12 @@ const QUIZZE = {
     correct: 2,
     explain: "Nur ungerade Exponenten: 5, 3 und 1. Bei x³ − 1 steht das Absolutglied −1 = −1 · x⁰ mit dem geraden Exponenten 0 — der Graph ist um 1 nach unten verschoben und nur noch zum Punkt (0 | −1) symmetrisch.",
   },
+  "quiz-verschieben": {
+    q: "Wie entsteht der Graph von g(x) = (x + 2)² − 3 aus der Normalparabel?",
+    options: ["um 2 nach rechts und um 3 nach unten", "um 2 nach links und um 3 nach unten", "um 2 nach links und um 3 nach oben", "mit dem Faktor 2 gestreckt und um 3 nach unten"],
+    correct: 1,
+    explain: "x + 2 = x − (−2): c = −2, also um 2 nach links — der Scheitel liegt dort, wo die Klammer 0 wird, bei x = −2. Das − 3 außen verschiebt um 3 nach unten. Der Scheitel wandert von (0 | 0) nach (−2 | −3).",
+  },
   "quiz-nullstellen": {
     q: "f(x) = x²(x − 3)³. Was gilt?",
     options: [
@@ -1118,6 +1638,12 @@ const QUIZZE = {
     ],
     correct: 0,
     explain: "0 ist eine doppelte Nullstelle — gerade Vielfachheit, kein Vorzeichenwechsel, der Graph berührt. 3 ist eine dreifache Nullstelle — ungerade, Vorzeichenwechsel, der Graph schneidet (dort sogar mit waagerechter Tangente). Der Grad ist 2 + 3 = 5, es gibt aber nur zwei verschiedene Nullstellen.",
+  },
+  "quiz-polynomdivision": {
+    q: "f(x) = x³ − 7x + 6 hat die Nullstelle 1. Was ergibt (x³ − 7x + 6) : (x − 1)?",
+    options: ["x² − x − 6", "x² − 6", "x² + x − 6", "x² + x + 6"],
+    correct: 2,
+    explain: "x³ : x = x², zurück x³ − x², abgezogen (mit 0x²!) bleibt x² − 7x; x² : x = x, zurück x² − x, bleibt −6x + 6; −6x : x = −6, Rest 0. Probe: (x − 1)(x² + x − 6) = x³ − 7x + 6. Die übrigen Nullstellen sind 2 und −3.",
   },
   "quiz-monotonie": {
     q: "Die Ableitung einer Funktion f ist f′(x) = (x + 1)²(x − 2). Wo hat der Graph von f einen Extrempunkt?",
@@ -1143,19 +1669,24 @@ const QUIZZE = {
 
 // Wählt man eine andere Funktion, bekommt der x₀-Regler den Bereich dieser Funktion — vor dem
 // Zeichnen, sonst stünde der Regler kurz auf einer Stelle, an der f gar nicht definiert ist.
-const BEREICHE = { "mr-art": mrBereich, "lr-art": lrBereich, "gd-art": gdBereich, "mo-art": moBereich };
+// Bei einer anderen Lösung im Fehler-Widget beginnt die Suche von vorn.
+const BEREICHE = { "mr-art": mrBereich, "lr-art": lrBereich, "sz-art": szBereich, "gd-art": gdBereich, "fk-wahl": () => { fkAntwort = null; }, "pd-f": pdBereich, "mo-art": moBereich };
 const REGLER = [
   [["mr-art", "mr-a", "mr-b"], renderMittlere],
   [["lr-art", "lr-x", "lr-h"], renderLokal],
   [["fm-art", "fm-x", "fm-z"], renderMikroskop],
+  [["sz-art", "sz-a", "sz-b", "sz-x"], renderSachzusammenhang],
   [["gd-art", "gd-x", "gd-ganz"], renderGrafisch],
   [["pq-x", "pq-h"], renderQuadrat],
   [["rg-art", "rg-x", "rg-k"], renderRegeln],
   [["pk-x", "pk-h"], renderProdukt],
-  [["tn-art", "tn-x", "tn-d", "tn-m"], renderTangente],
+  [["fk-wahl"], renderKombinieren],
+  [["tn-art", "tn-x", "tn-d", "tn-m", "tn-w", "tn-c"], renderTangente],
   [["df-art", "df-m", "df-h"], renderDifferenzierbar],
   [["gr-modus", "gr-f", "gr-z", "gr-t"], renderGanzrational],
+  [["vs-f", "vs-b", "vs-a", "vs-c", "vs-d", "vs-s"], renderVerschieben],
   [["ns-r1", "ns-k1", "ns-r2", "ns-k2", "ns-q"], renderNullstellen],
+  [["pd-f", "pd-weg", "pd-t", "pd-s"], renderPolynomdivision],
   [["mo-art", "mo-x"], renderMonotonie],
   [["sp-x"], renderStolperstelle],
 ];

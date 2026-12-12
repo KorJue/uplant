@@ -21,11 +21,14 @@ const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe, zahl } = require("../lib/aufgaben");
-const { liesTermAufgabe, termDeuter, pruefeTermleser } = require("../lib/terme");
+const { alsFunktion, liesTermAufgabe, termDeuter, pruefeTermleser } = require("../lib/terme");
 const fs = require("fs");
 const path = require("path");
 
 const bericht = neuerBericht();
+// Teile einzeln (für Gegenproben): UPLANT_NUR=sachzusammenhang,kombinieren,…
+const NUR = (process.env.UPLANT_NUR || "").split(",").map((s) => s.trim()).filter(Boolean);
+const will = (teil) => NUR.length === 0 || NUR.includes(teil);
 const { pruefe } = bericht;
 const SEITE = "/mathematik/mss11/01-analysis/03-differentialrechnung/index.html";
 const WURZEL = path.resolve(__dirname, "..", "..");
@@ -116,8 +119,9 @@ function liesPoly(s, v = "x") {
 const polyFn = (k) => (x) => Object.entries(k).reduce((s, [e, c]) => s + c * x ** Number(e), 0);
 
 // ---------- Gerüst ----------
-const ABSCHNITTE = ["sec-mittlere", "sec-lokal", "sec-ableitung", "sec-grafisch", "sec-potenz", "sec-regeln", "sec-produkt",
-  "sec-tangente", "sec-differenzierbar", "sec-ganzrational", "sec-nullstellen", "sec-monotonie", "sec-stolperstelle"];
+const ABSCHNITTE = ["sec-mittlere", "sec-lokal", "sec-ableitung", "sec-sachzusammenhang", "sec-grafisch", "sec-potenz", "sec-regeln", "sec-produkt",
+  "sec-kombinieren", "sec-tangente", "sec-differenzierbar", "sec-ganzrational", "sec-verschieben", "sec-nullstellen", "sec-polynomdivision",
+  "sec-monotonie", "sec-stolperstelle"];
 async function geruest(page) {
   const folge = await page.evaluate(() => [...document.querySelectorAll("main section[id]")].map((s) => s.id));
   const soll = [...ABSCHNITTE, "sec-vernetzung", "sec-formelsammlung", "sec-uebungen", "sec-selbsteinschaetzung"];
@@ -213,6 +217,83 @@ async function mittlere(page) {
     pruefe(nahe(B, A + 0.5), `mittlere Änderungsrate ${art}: b = ${B} statt ${A + 0.5} nach dem Zurückschieben`);
     pruefe((await text(page, "#mr-b-anzeige")).startsWith(String(B).replace(".", ",").replace("-", "−")), `mittlere Änderungsrate ${art}: Anzeige von b passt nicht zum Regler`);
   }
+}
+
+// ---------- 4. Im Sachzusammenhang ----------
+// Die drei Modelle stehen hier noch einmal; die momentane Rate rechnet die Prüfung numerisch.
+const SZ = {
+  becken: { f: (t) => 20 * t - 0.5 * t * t, lo: 0, hi: 20, schritt: 1, ey: "l", rate: "l/min", einheit: "Liter" },
+  temperatur: { f: (t) => 12 + 4 * t - 0.5 * t * t, lo: 0, hi: 10, schritt: 0.5, ey: "°C", rate: "°C/h", einheit: "°C" },
+  kosten: { f: (x) => 100 + 2 * x + 0.02 * x * x, lo: 0, hi: 100, schritt: 5, ey: "€", rate: "€/Stück", einheit: "€" },
+};
+const de = (x) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 4 }).format(Math.abs(x) < 5e-5 ? 0 : x).replace("-", "−");
+async function sachzusammenhang(page) {
+  for (const [art, def] of Object.entries(SZ)) {
+    await waehle(page, "sz-art", art);
+    const span = def.hi - def.lo, raster = (u) => def.lo + Math.round((u * span) / def.schritt) * def.schritt;
+    for (const [ua, ub, ux] of [[0, 0.3, 0.5], [0.2, 0.6, 0], [0.5, 0.55, 1], [0.1, 1, 0.4], [0.6, 0.2, 0.8], [0.2, 0.6, 0.4]]) {
+      const A = await setzeRegler(page, "sz-a", Math.min(raster(ua), def.hi - def.schritt));
+      const B = await setzeRegler(page, "sz-b", raster(ub));
+      const X = await setzeRegler(page, "sz-x", raster(ux));
+      const wo = `Sachzusammenhang ${art}, [${A}; ${B}], x₀ = ${X}`;
+      pruefe(B >= A + def.schritt - 1e-9 && B <= def.hi + 1e-9, `${wo}: b liegt nicht rechts von a`);
+      const fa = def.f(A), fb = def.f(B), dl = fb - fa, m = dl / (B - A), r = ableitung(def.f, X, 1e-4);
+      const d = await lies(page, "#sz-mount svg");
+      const tol = 0.004 * (def.f(def.hi) + 20);
+      for (const [rolle, x, y] of [["punkt-a", A, fa], ["punkt-b", B, fb], ["punkt-x0", X, def.f(X)]]) {
+        const k = kreis(d, rolle);
+        pruefe(k && nahe(k.x, x, 0.01 * span) && nahe(k.y, y, tol), `${wo}: ${rolle} liegt nicht bei (${x} | ${y})`);
+      }
+      const s = linie(d, "sekante"), t = linie(d, "tangente"), dy = linie(d, "dy");
+      pruefe(s && nahe(steigung(s), m, 0.01 * (1 + Math.abs(m))), `${wo}: Sekantensteigung ${s && steigung(s)} statt ${m}`);
+      pruefe(t && nahe(steigung(t), r, 0.01 * (1 + Math.abs(r))) && nahe(t.y1 + steigung(t) * (X - t.x1), def.f(X), tol), `${wo}: Tangente falsch`);
+      pruefe(dy && nahe(dy.y2 - dy.y1, dl, tol) && nahe(dy.x1, B, 0.01 * span), `${wo}: senkrechte Strecke zeigt nicht die Änderung`);
+      const wert = async (rolle) => spanWert(page, `#sz-bilanz [data-rolle=${rolle}]`);
+      pruefe(nahe(await wert("aenderung"), dl, 1e-4), `${wo}: Änderung ${await wert("aenderung")} statt ${dl}`);
+      pruefe(nahe(await wert("mittel"), m, 1e-4), `${wo}: mittlere Rate ${await wert("mittel")} statt ${m}`);
+      pruefe(nahe(await wert("momentan"), r, 1e-4), `${wo}: momentane Rate ${await wert("momentan")} statt ${r}`);
+      pruefe(nahe(await wert("bestand"), def.f(X), 1e-4), `${wo}: Bestand falsch`);
+      const bil = await text(page, "#sz-bilanz");
+      pruefe(bil.includes(`${de(dl)} ${def.ey}`) && bil.split(def.rate).length >= 3, `${wo}: Einheiten fehlen in der Bilanz — „${bil}“`);
+      // Die Sätze nennen die Beträge mit der Richtung.
+      const satz = async (i) => text(page, `#sz-text [data-rolle=satz-${i}]`);
+      for (const [i, w] of [[1, dl], [2, m], [3, r]]) {
+        const st = await satz(i);
+        if (Math.abs(w) < 1e-9) { pruefe(/ 0 |nicht/.test(st), `${wo}: Satz ${i} sagt bei 0 nicht „0“ — „${st}“`); continue; }
+        pruefe(st.includes(de(Math.abs(w))), `${wo}: Satz ${i} nennt nicht ${de(Math.abs(w))} — „${st}“`);
+        if (art === "temperatur") pruefe(w > 0 ? /steigt/.test(st) : /sinkt/.test(st), `${wo}: Satz ${i} hat die falsche Richtung — „${st}“`);
+      }
+    }
+  }
+}
+
+
+// ---------- Beispielkästen der neuen Abschnitte ----------
+// Jede Zahl in den Kästen wird hier selbst gerechnet und im Text gesucht.
+async function beispiele(page) {
+  const kasten = async (id) => klartext(page, `#${id} .beispiel-box`);
+  const V = (t) => 20 * t - 0.5 * t * t;
+  const b4 = await kasten("sec-sachzusammenhang");
+  for (const teil of [`V(2) = ${de(V(2))} und V(6) = ${de(V(6))}`, `V(6) − V(2) = ${de(V(6))} l − ${de(V(2))} l = ${de(V(6) - V(2))} l`, `= ${de((V(6) - V(2)) / 4)} l/min`, `V′(10) = ${de(ableitung(V, 10, 1e-4))} l/min`]) {
+    pruefe(b4.includes(teil), `Beispiel Abschnitt 4: „${teil}“ fehlt — „${b4}“`);
+  }
+  const a4 = await klartext(page, "#sec-sachzusammenhang .achtung-box");
+  pruefe(a4.includes(`V′(16) = ${de(ableitung(V, 16, 1e-4))}`) && a4.includes(`V(16) = ${de(V(16))} Liter`), "Achtung Abschnitt 4: V(16) oder V′(16) falsch");
+  const f9 = (x) => 3 * x * x * Math.sqrt(x) - 2 / x + 5, b9 = await kasten("sec-kombinieren");
+  pruefe(b9.includes(`f′(1) = 7,5 + 2 = ${de(ableitung(f9, 1, 1e-6))}`) && b9.includes(`≈ ${de((f9(1.001) - f9(1)) / 0.001)}`), `Beispiel Abschnitt 9: Probe falsch — „${b9}“`);
+  const b10 = await kasten("sec-tangente"), xw = nullstelleVon((x) => 2 * x - Math.tan(45 / GRAD), -5, 5);
+  pruefe(b10.includes(`x = ${de(xw)}, also im Punkt (${de(xw)} | ${de(xw * xw)})`) && b10.includes(`tan⁻¹(2) ≈ ${(Math.atan(ableitung((x) => x * x - 1, 1, 1e-6)) * GRAD).toFixed(2).replace(".", ",")}°`), `Beispiel Abschnitt 10: vorgegebener Winkel oder Schnittwinkel mit der x-Achse falsch`);
+  const b12 = await kasten("sec-ganzrational"), h = (x) => 0.5 * x ** 3 - x * x + 1;
+  pruefe(b12.includes(`h(2) = ${de(h(2))}, aber h(−2) = ${de(h(-2))}`) && Math.abs(h(-2)) !== Math.abs(h(2)), "Beispiel Abschnitt 12: Gegenbeispiel falsch");
+  const b13 = await kasten("sec-verschieben");
+  pruefe(b13.includes(`S′(${de(0 / 1 + 3)} | ${de(-2 * 0 + 1)})`) && b13.includes(`P′(${de(1 / 1 - 2)} | ${de(1 - 1)})`), "Beispiel Abschnitt 13: Bildpunkte falsch");
+  const b14 = await kasten("sec-nullstellen"), k14 = (x) => x ** 3 - 2 * x * x - 4 * x + 8;
+  pruefe(b14.includes("(x − 2)²(x + 2)") && [-2, 2].every((x) => nahe(k14(x), 0, 1e-12)) && nahe(ableitung(k14, 2, 1e-6), 0, 1e-6), "Beispiel Abschnitt 14: geschicktes Ausklammern falsch");
+  const b15 = await kasten("sec-polynomdivision"), f15 = [1, -2, -5, 6];
+  const q15 = [], r15 = [...f15];
+  for (let j = 0; j < 3; j++) { q15.push(r15[j]); r15[j + 1] += 1 * r15[j]; }
+  const ns15 = nullstellenKubisch(f15).map((n) => n.x).sort((u, v) => u - v);
+  pruefe(r15[3] === 0 && b15.includes("= x² − x − 6") && b15.includes(`b = ${de(q15[1])}`) && b15.includes(`c = ${de(q15[2])}`) && b15.includes(`Nullstellen von f: ${ns15.map(de).join(", ").replace(/, (?=[^,]*$)/, " und ")}`), `Beispiel Abschnitt 15 falsch — „${b15}“`);
 }
 
 // ---------- 2. Lokale Änderungsrate ----------
@@ -483,6 +564,276 @@ async function tangente(page) {
     if (M === 2) pruefe(/Tangente/.test(satz) && /0°/.test(satz), `${wo}: Bei γ = 0 fehlt der Hinweis auf die Tangente`);
     if (M === -0.5) pruefe(/Normale/.test(satz) && /90°/.test(satz), `${wo}: Bei γ = 90° fehlt der Hinweis auf die Normale`);
   }
+  await tangenteVorgabe(page);
+}
+
+// ---------- 9. Regeln kombinieren, Fehler finden ----------
+// Die Zeilen werden als Text gelesen — Hochzahlen, √, gesetzte Brüche, ½ — und mit dem eigenen
+// Termleser aus tests/lib/terme.js zu Funktionen. Welche Zeile falsch ist, entscheidet die Prüfung
+// selbst: die erste, deren Term nicht f (Zeile „f(x) = …“) bzw. f′ (Zeile „f′(x) = …“) ist.
+async function fkLies(page) {
+  return page.evaluate(() => {
+    const lies = (e) => {
+      const k = e.cloneNode(true);
+      k.querySelectorAll("sup").forEach((s) => s.replaceWith(`^(${s.textContent})`));
+      k.querySelectorAll(".bruch").forEach((b) => b.replaceWith(`((${b.querySelector(".z").textContent})/(${b.querySelector(".n").textContent}))`));
+      return k.textContent.replace(/½/g, "(1/2)").replace(/\s+/g, " ").trim();
+    };
+    return {
+      aufgabe: lies(document.querySelector("#fk-loesung .fk-aufgabe .fk-term")),
+      zeilen: [...document.querySelectorAll("#fk-loesung .fk-zeile")].map((z) => ({ art: z.dataset.art, nr: Number(z.dataset.nr), text: lies(z.querySelector(".fk-term")) })),
+      richtig: [...document.querySelectorAll("#fk-bilanz [data-rolle=richtig]")].map(lies),
+    };
+  });
+}
+const FK_X = [0.7, 1.3, 2.1, 3.4];
+const gleicheFunktion = (g, h) => FK_X.every((x) => nahe(g(x), h(x), 1e-6 * (1 + Math.abs(h(x)))));
+function fkTeile(text) {
+  const teile = text.split(" = ");
+  return { kopf: teile[0].trim(), terme: teile.slice(1).map((t) => { const g = alsFunktion(t); return (x) => g(x, 0); }) };
+}
+async function kombinieren(page) {
+  const namen = await page.evaluate(() => [...document.querySelectorAll("#fk-wahl option")].map((o) => o.value));
+  pruefe(namen.length === 6, `Fehler finden: ${namen.length} Lösungen statt 6`);
+  let ohneFehler = 0;
+  for (const name of namen) {
+    await waehle(page, "fk-wahl", name);
+    const L = await fkLies(page);
+    const wo = `Fehler finden ${name}`;
+    const F = fkTeile(L.aufgabe).terme[0], dF = (x) => ableitung(F, x, 1e-5);
+    // Die erste falsche Zeile; danach muss die Lösung konsequent mit dem Fehler weiterrechnen.
+    let fehler = -1, fW = F;
+    L.zeilen.forEach((z, i) => {
+      const { kopf, terme } = fkTeile(z.text);
+      pruefe(kopf === (z.art === "f" ? "f(x)" : "f′(x)"), `${wo}: Zeile ${i + 1} beginnt mit „${kopf}“`);
+      pruefe(terme.every((g) => gleicheFunktion(g, terme[0])), `${wo}: Zeile ${i + 1} — die Teile „${z.text}“ sind untereinander nicht gleich`);
+      const soll = z.art === "f" ? fW : (x) => ableitung(fW, x, 1e-5);
+      if (!gleicheFunktion(terme[0], soll)) {
+        if (fehler === -1) { fehler = i; if (z.art === "f") fW = terme[0]; }
+        else pruefe(false, `${wo}: Zeile ${i + 1} rechnet nicht mit dem Fehler aus Zeile ${fehler + 1} weiter`);
+      }
+    });
+    if (fehler === -1) ohneFehler++;
+    // Jede Antwort ausprobieren: Nur die selbst gefundene Zeile (oder „Alles richtig“) zählt als richtig.
+    for (const nr of [-1, ...L.zeilen.map((z) => z.nr)]) {
+      await waehle(page, "fk-wahl", name);
+      await page.click(`#fk-loesung [data-nr="${nr}"]`);
+      const ergebnis = await page.evaluate(() => document.getElementById("fk-text").dataset.ergebnis);
+      pruefe(ergebnis === (nr === fehler ? "ok" : "falsch"), `${wo}: Antwort „${nr === -1 ? "Alles richtig" : "Zeile " + (nr + 1)}“ wird als ${ergebnis} gewertet, selbst gefunden: ${fehler === -1 ? "alles richtig" : "Zeile " + (fehler + 1)}`);
+      // Probe: behauptete Ableitung aus der letzten f′-Zeile, Differenzenquotient selbst gerechnet.
+      const letzte = [...L.zeilen].reverse().find((z) => z.art === "ab");
+      const behauptet = fkTeile(letzte.text).terme.slice(-1)[0](2), dq = (F(2.001) - F(2)) / 0.001;
+      pruefe(nahe(await spanWert(page, "#fk-bilanz [data-rolle=behauptet]"), behauptet, 1e-4), `${wo}: Die Probe nennt f′(2) = ${await spanWert(page, "#fk-bilanz [data-rolle=behauptet]")} statt ${behauptet}`);
+      pruefe(nahe(await spanWert(page, "#fk-bilanz [data-rolle=dq]"), dq, 1e-4), `${wo}: Der Differenzenquotient der Probe ist falsch`);
+      const passt = /passt nicht/.test(await text(page, "#fk-bilanz")) ? "nicht" : "passt";
+      pruefe(passt === (fehler === -1 ? "passt" : "nicht"), `${wo}: Die Probe sagt „${passt}“`);
+      // „Richtig gerechnet“: jede Zeile stimmt — mit f oder f′.
+      const R = await fkLies(page);
+      pruefe(fehler === -1 || R.richtig.length > 0, `${wo}: Es fehlt die richtige Rechnung`);
+      for (const r of R.richtig) {
+        const { kopf, terme } = fkTeile(r);
+        const soll = kopf === "f(x)" ? F : dF;
+        pruefe(terme.every((g) => gleicheFunktion(g, soll)), `${wo}: „${r}“ ist nicht richtig`);
+      }
+    }
+  }
+  pruefe(ohneFehler === 1, `Fehler finden: ${ohneFehler} Lösungen ohne Fehler statt genau einer`);
+}
+
+// ---------- 10. Tangente: vorgegebener Winkel, Schnittwinkel mit der x-Achse ----------
+function nullstelleVon(g, lo, hi) {
+  let a = lo, b = hi;
+  for (let k = 0; k < 200; k++) { const mm = (a + b) / 2; if (Math.sign(g(mm)) === Math.sign(g(a))) a = mm; else b = mm; }
+  return (a + b) / 2;
+}
+async function tangenteVorgabe(page) {
+  const f = (x) => x * x;
+  const bogen = (d, p, cx, cy) => { const ws = p.punkte.map(([a, b]) => Math.atan2(b - cy, a - cx) * GRAD); return Math.abs(ws[ws.length - 1] - ws[0]); };
+  await waehle(page, "tn-art", "vorgabe");
+  for (const w of [-75, -45, -30, 0, 10, 45, 60, 75]) {
+    const W = await setzeRegler(page, "tn-w", w);
+    const wo = `vorgegebener Winkel ${W}°`;
+    const m = Math.tan(W / GRAD);
+    const x0 = nullstelleVon((x) => ableitung(f, x, 1e-6) - m, -60, 60);
+    const d = await lies(page, "#tn-mount svg");
+    pruefe(nahe(d.proX, d.proY, 1e-3 * d.proX), `${wo}: verzerrt — der Winkel im Bild wäre ein anderer`);
+    const P = kreis(d, "p"), t = linie(d, "tangente");
+    pruefe(P && nahe(P.x, x0, 0.01) && nahe(P.y, f(x0), 0.02), `${wo}: P liegt nicht bei (${x0} | ${f(x0)})`);
+    pruefe(t && nahe(steigung(t), m, 3e-3 * (1 + Math.abs(m))), `${wo}: Tangente hat die Steigung ${t && steigung(t)} statt ${m}`);
+    const a = d.pfade.find((p) => p.rolle === "winkel-alpha");
+    pruefe(a && nahe(Number(a.daten.grad), W, 1e-9) && (W === 0 || nahe(bogen(d, a, P.x, P.y), Math.abs(W), 0.5)), `${wo}: Bogen α falsch`);
+    pruefe(nahe(await spanWert(page, "#tn-bilanz .wa"), x0, 1e-4), `${wo}: Bilanz nennt x = ${await spanWert(page, "#tn-bilanz .wa")} statt ${x0}`);
+    pruefe(nahe(await spanWert(page, "#tn-bilanz .wr"), m, 1e-4), `${wo}: Bilanz nennt tan α = ${await spanWert(page, "#tn-bilanz .wr")} statt ${m}`);
+  }
+  await waehle(page, "tn-art", "xachse");
+  for (const c of [0.25, 0.5, 1, 2, 3]) {
+    const C = await setzeRegler(page, "tn-c", c);
+    const wo = `Schnittwinkel mit der x-Achse, c = ${C}`;
+    const g = (x) => x * x - C, xn = nullstelleVon(g, 0, 10), al = Math.abs(Math.atan(ableitung(g, xn, 1e-6)) * GRAD);
+    const d = await lies(page, "#tn-mount svg");
+    for (const p of d.pfade.filter((q) => q.rolle === "graph")) for (const [x, y] of p.punkte) if (Math.abs(y) < 3) pruefe(nahe(y, g(x), 0.02), `${wo}: Graphpunkt (${x} | ${y}) liegt nicht auf x² − c`);
+    const ns = d.kreise.filter((k) => k.daten.rolle === "nullstelle").map((k) => k.x).sort((u, v) => u - v);
+    pruefe(ns.length === 2 && nahe(ns[0], -xn, 0.01) && nahe(ns[1], xn, 0.01) && d.kreise.filter((k) => k.daten.rolle === "nullstelle").every((k) => nahe(k.y, 0, 0.01)), `${wo}: Nullstellen ${ns.join(", ")} statt ±${xn}`);
+    const t = linie(d, "tangente");
+    pruefe(t && nahe(Math.atan(steigung(t)) * GRAD, al, 0.1) && nahe(t.y1 + steigung(t) * (xn - t.x1), 0, 0.02), `${wo}: Tangente in der Nullstelle falsch`);
+    const a = d.pfade.find((p) => p.rolle === "winkel-alpha");
+    pruefe(a && nahe(Number(a.daten.grad), al, 1e-6) && nahe(bogen(d, a, xn, 0), al, 0.5), `${wo}: Bogen α falsch`);
+    pruefe(nahe(await spanWert(page, "#tn-bilanz .wa"), al, 0.006), `${wo}: Bilanz nennt ${await spanWert(page, "#tn-bilanz .wa")}° statt ${al}°`);
+  }
+}
+
+// ---------- 13. Verschieben, strecken, spiegeln ----------
+const VS_F = {
+  quadrat: { f: (x) => x * x, p: [0, 0] },
+  kubik: { f: (x) => x ** 3, p: [1, 1] },
+  wurzel: { f: (x) => (x >= 0 ? Math.sqrt(x) : NaN), p: [0, 0] },
+};
+async function verschieben(page) {
+  // Die Werte von a und b liest die Prüfung aus der Anzeige: Kein Reglerwert darf 0 sein, und sie
+  // steigen von links nach rechts.
+  const liste = async (id) => {
+    const max = Number(await page.evaluate((i) => document.getElementById(i).max, id)), out = [];
+    for (let i = 0; i <= max; i++) { await setzeRegler(page, id, i); out.push(zahl(await text(page, `#${id}-anzeige`))); }
+    return out;
+  };
+  const AW = await liste("vs-a"), BW = await liste("vs-b");
+  for (const [n, L] of [["a", AW], ["b", BW]]) {
+    pruefe(L.every((v) => v !== 0 && Number.isFinite(v)), `Verschieben: ${n} kann 0 werden (${L.join(", ")})`);
+    pruefe(L.every((v, i) => i === 0 || v > L[i - 1]), `Verschieben: ${n} steigt nicht (${L.join(", ")})`);
+    pruefe(L.some((v) => v < 0) && L.some((v) => Math.abs(v) < 1) && L.some((v) => v > 1), `Verschieben: ${n} deckt Spiegeln, Stauchen und Strecken nicht ab`);
+  }
+  for (const [art, def] of Object.entries(VS_F)) {
+    await waehle(page, "vs-f", art);
+    for (const [ia, ib, cW, dW] of [[4, 4, 2, 1], [0, 3, -1, 2], [2, 1, 1.5, -2], [6, 5, -3, 3], [1, 0, 0, -1], [3, 2, 3, 0]]) {
+      await setzeRegler(page, "vs-a", ia); await setzeRegler(page, "vs-b", ib);
+      const a = AW[ia], b = BW[ib], c = await setzeRegler(page, "vs-c", cW), dd = await setzeRegler(page, "vs-d", dW);
+      for (let s = 0; s <= 4; s++) {
+        await setzeRegler(page, "vs-s", s);
+        const wo = `Verschieben ${art}, a = ${a}, b = ${b}, c = ${c}, d = ${dd}, Schritt ${s}`;
+        // Unabhängig: die Abbildungen einzeln als Funktionen hintereinander.
+        let g = def.f;
+        if (s >= 1) { const h = g; g = (x) => h(b * x); }
+        if (s >= 2) { const h = g; g = (x) => a * h(x); }
+        if (s >= 3) { const h = g; g = (x) => h(x - c); }
+        if (s >= 4) { const h = g; g = (x) => h(x) + dd; }
+        const d = await lies(page, "#vs-mount svg");
+        const stufe = d.pfade.filter((p) => p.rolle === "stufe"), orig = d.pfade.filter((p) => p.rolle === "original");
+        pruefe(stufe.length > 0 && orig.length > 0, `${wo}: Graph fehlt`);
+        // Am Rand der Definitionsmenge (Wurzel) kann der zurückgelesene Punkt knapp draußen liegen.
+        const gRand = (x) => (Number.isFinite(g(x)) ? g(x) : [x - 0.005, x + 0.005].map(g).find(Number.isFinite));
+        for (const p of stufe) for (const [x, y] of p.punkte) if (Math.abs(y) < 7) { if (!nahe(y, gRand(x), 0.03)) { pruefe(false, `${wo}: Punkt (${x} | ${y}) liegt nicht auf dem Graphen nach Schritt ${s}`); break; } }
+        for (const p of orig) for (const [x, y] of p.punkte) if (Math.abs(y) < 7) { if (!nahe(y, def.f(x), 0.03)) { pruefe(false, `${wo}: der Ausgangsgraph ist nicht f`); break; } }
+        // Der markierte Punkt liegt auf dem Graphen und ist das Bild des Startpunkts: b · (x − c) = u, y = a · v + d.
+        const P = kreis(d, "punkt-bild"), [u, v] = def.p;
+        const ex = s >= 1 ? u / b + (s >= 3 ? c : 0) : u, ey = (s >= 2 ? a * v : v) + (s >= 4 ? dd : 0);
+        pruefe(P && nahe(P.x, ex, 0.01) && nahe(P.y, ey, 0.02) && nahe(g(ex), ey, 1e-9), `${wo}: Bildpunkt bei (${P && P.x} | ${P && P.y}) statt (${ex} | ${ey})`);
+        // Der Term in der Anzeige ist dieselbe Funktion.
+        const term = alsFunktion(await text(page, "#vs-term [data-rolle=term]"));
+        const xs = [-2.7, -1.3, 0.4, 1.9, 3.3].filter((x) => Number.isFinite(g(x)));
+        pruefe(xs.every((x) => nahe(term(x, 0), g(x), 1e-9 * (1 + Math.abs(g(x))))), `${wo}: der Term „${await text(page, "#vs-term")}“ passt nicht zum Graphen`);
+        // Die Bilanz nennt nach jedem Schritt die Lage des Punkts.
+        for (let k = 1; k <= s; k++) {
+          const z = await text(page, `#vs-bilanz [data-rolle=schritt-${k}]`);
+          const m = z.match(/\((−?[\d,]+) \| (−?[\d,]+)\)$/);
+          const kx = k >= 1 ? u / b + (k >= 3 ? c : 0) : u, ky = (k >= 2 ? a * v : v) + (k >= 4 ? dd : 0);
+          pruefe(m && nahe(zahl(m[1]), kx, 1e-4) && nahe(zahl(m[2]), ky, 1e-4), `${wo}: Schritt ${k} der Bilanz „${z}“ nennt nicht (${kx} | ${ky})`);
+        }
+        const satz = await text(page, "#vs-text");
+        if (s === 3 && c !== 0) pruefe(satz.includes(c > 0 ? "rechts" : "links"), `${wo}: der Text nennt die Richtung nicht — „${satz}“`);
+        if (s === 4 && dd !== 0) pruefe(satz.includes(dd > 0 ? "oben" : "unten"), `${wo}: der Text nennt die Richtung nicht — „${satz}“`);
+      }
+    }
+  }
+}
+
+// ---------- 15. Polynomdivision und Koeffizientenvergleich ----------
+const PD_F = { f1: [1, -2, -5, 6], f2: [1, 0, -3, -2], f3: [1, 1, 0, -2] };
+// Ein Summand aus dem Schema: „− 2x²“, „+ 0x“, „−x³“, „6“ → Koeffizient.
+function summandKoef(s) {
+  const t = s.replace(/[()−]/g, (z) => (z === "−" ? "-" : "")).replace(/\s+/g, "");
+  const m = t.match(/^([+-]?)(\d+(?:,\d+)?)?(x[²³]?)?$/);
+  if (!m || (!m[2] && !m[3])) return NaN;
+  return (m[1] === "-" ? -1 : 1) * (m[2] ? zahl(m[2]) : 1);
+}
+// Reelle Nullstellen mit Vielfachheit, unabhängig über Vorzeichenwechsel und Berührstellen.
+function nullstellenKubisch(k) {
+  const f = (x) => k.reduce((s, c, i) => s + c * x ** (3 - i), 0), aus = [];
+  for (let x = -10; x <= 10; x += 0.001) {
+    const r = Math.round(x * 1000) / 1000;
+    if (Math.abs(f(r)) < 1e-9 && !aus.some((a) => Math.abs(a - r) < 1e-6)) aus.push(r);
+  }
+  return aus.map((x) => ({ x, doppelt: Math.abs(ableitung(f, x, 1e-6)) < 1e-6 }));
+}
+async function polynomdivision(page) {
+  for (const [name, k] of Object.entries(PD_F)) {
+    await waehle(page, "pd-f", name);
+    const f = (x) => k.reduce((s, c, i) => s + c * x ** (3 - i), 0);
+    const max = Number(await page.evaluate(() => document.getElementById("pd-t").max));
+    const teiler = [];
+    for (let i = 0; i <= max; i++) { await setzeRegler(page, "pd-t", i); teiler.push(zahl(await text(page, "#pd-t-anzeige"))); }
+    const soll = []; for (let n = 1; n <= Math.abs(k[3]); n++) if (k[3] % n === 0) soll.push(n, -n);
+    pruefe(JSON.stringify([...teiler].sort((a, b) => a - b)) === JSON.stringify(soll.sort((a, b) => a - b)), `Polynomdivision ${name}: Teiler ${teiler.join(", ")} statt ${soll.join(", ")}`);
+    for (let i = 0; i <= max; i++) {
+      await setzeRegler(page, "pd-t", i);
+      const t = teiler[i];
+      // Unabhängig: schriftliche Division als Schleife über den ganzen Rest — nicht Schritt für Schritt wie die Seite.
+      const rest = [...k], q = [];
+      for (let j = 0; j < 3; j++) { q.push(rest[j]); rest[j + 1] += t * rest[j]; rest[j] = 0; }
+      const r = rest[3];
+      pruefe(nahe(r, f(t), 1e-9) && [-2.3, 0.7, 3.1].every((x) => nahe((x - t) * ((q[0] * x + q[1]) * x + q[2]) + r, f(x), 1e-9)), `Polynomdivision ${name}, t = ${t}: (x − t) · q + r ist nicht f — die Prüfung selbst rechnet falsch`);
+      for (const weg of ["division", "vergleich"]) {
+        await waehle(page, "pd-weg", weg);
+        for (let s = 0; s <= 4; s++) {
+          await setzeRegler(page, "pd-s", s);
+          const wo = `Polynomdivision ${name}, t = ${t}, ${weg}, Schritt ${s}`;
+          if (weg === "division") {
+            const zeilen = await page.evaluate(() => [...document.querySelectorAll("#pd-rechnung tr")].map((tr) => ({ art: tr.dataset.art, schritt: Number(tr.dataset.schritt || 0), zellen: Object.fromEntries([...tr.querySelectorAll("td[data-p]")].filter((td) => td.textContent.trim()).map((td) => { const k = td.cloneNode(true); k.querySelectorAll(".pd-klammer").forEach((e) => e.remove()); return [td.dataset.p, k.textContent.trim()]; })) })));
+            pruefe(zeilen.length === 1 + 2 * Math.min(s, 3), `${wo}: ${zeilen.length} Zeilen statt ${1 + 2 * Math.min(s, 3)}`);
+            const kopf = zeilen[0].zellen;
+            pruefe([3, 2, 1, 0].every((p) => summandKoef(kopf[p]) === k[3 - p]), `${wo}: Die Kopfzeile ist nicht f(x) mit allen vier Potenzen`);
+            // Zeile für Zeile gegen eine eigene Division: Abzug = q_j · (x − t), Rest nach dem Abziehen.
+            let r2 = [...k];
+            for (let j = 0; j < Math.min(s, 3); j++) {
+              const p = 3 - j, qj = r2[j];
+              const ab = zeilen[1 + 2 * j], re = zeilen[2 + 2 * j];
+              pruefe(ab && ab.art === "abzug" && summandKoef(ab.zellen[p]) === qj && summandKoef(ab.zellen[p - 1]) === -t * qj, `${wo}: abgezogene Zeile ${j + 1} ist nicht ${qj} · x^${p - 1} · (x − ${t})`);
+              r2 = [...r2]; r2[j + 1] = r2[j + 1] + t * qj; r2[j] = 0;
+              const erwartet = j < 2 ? [[p - 1, r2[j + 1]], [p - 2, r2[j + 2]]] : [[0, r2[3]]];
+              pruefe(re && re.art === "rest" && erwartet.every(([pp, c]) => summandKoef(re.zellen[pp]) === c), `${wo}: Restzeile ${j + 1} stimmt nicht`);
+            }
+            if (s >= 3) {
+              const quot = alsFunktion((await text(page, "#pd-rechnung [data-rolle=quotient]")).replace(" …", ""));
+              pruefe([-1.7, 0.3, 2.2].every((x) => nahe(quot(x, 0), (q[0] * x + q[1]) * x + q[2], 1e-9)), `${wo}: Der Quotient ist nicht ${q.join(", ")}`);
+            }
+          } else {
+            const w = async (rolle) => page.evaluate((r) => { const e = document.querySelector(`#pd-rechnung [data-rolle=${r}]`); return e ? Number(e.dataset.wert) : null; }, rolle);
+            if (s >= 2) pruefe((await w("vergleich-a")) === q[0] && (await w("vergleich-b")) === q[1], `${wo}: a oder b falsch`);
+            if (s >= 3) pruefe((await w("vergleich-c")) === q[2], `${wo}: c falsch`);
+            if (s >= 4) {
+              const probe = await text(page, "#pd-rechnung [data-rolle=probe]");
+              pruefe((await w("probe")) === -t * q[2] && (r === 0 ? /geht auf/ : /Widerspruch/).test(probe), `${wo}: Die Probe am Absolutglied stimmt nicht — „${probe}“`);
+            }
+          }
+          pruefe(nahe(await spanWert(page, "#pd-bilanz [data-rolle=ft]"), f(t), 1e-9), `${wo}: f(t) falsch`);
+          const d = await lies(page, "#pd-mount svg");
+          const pt = kreis(d, "punkt-t");
+          pruefe(pt && nahe(pt.x, t, 0.01) && nahe(pt.y, f(t), 0.05), `${wo}: Der Punkt (t | f(t)) liegt falsch`);
+          const quotient = d.pfade.filter((p) => p.rolle === "quotient");
+          pruefe((quotient.length > 0) === (s >= 4 && r === 0), `${wo}: Der Graph des Quotienten ${quotient.length ? "ist da" : "fehlt"}`);
+          for (const p of quotient) for (const [x, y] of p.punkte) if (Math.abs(y) < 12) pruefe(nahe(y, (q[0] * x + q[1]) * x + q[2], 0.05), `${wo}: Quotientengraph falsch bei x = ${x}`);
+          if (s >= 4 && r === 0) {
+            const ns = nullstellenKubisch(k);
+            // Fehlt die Liste (die Seite hält die Division für nicht aufgegangen), ist das ein Befund, kein Absturz.
+            const liste = await page.evaluate(() => { const e = document.querySelector("#pd-bilanz [data-rolle=nullstellen]"); return e ? e.textContent : ""; });
+            const genannt = liste.split(";").map((z) => ({ x: zahl(z), doppelt: /doppelt/.test(z) }));
+            pruefe(genannt.length === ns.length && ns.every((n) => genannt.some((g) => nahe(g.x, n.x, 1e-9) && g.doppelt === n.doppelt)), `${wo}: Nullstellen „${liste}“ statt ${ns.map((n) => n.x + (n.doppelt ? " doppelt" : "")).join("; ")}`);
+            const marken = d.kreise.filter((c) => c.daten.rolle === "nullstelle").map((c) => c.x);
+            pruefe(marken.length === ns.length && ns.every((n) => marken.some((m) => nahe(m, n.x, 0.01))), `${wo}: Nullstellen im Bild falsch`);
+          }
+        }
+      }
+    }
+  }
 }
 
 // ---------- 9. Differenzierbarkeit ----------
@@ -687,6 +1038,18 @@ async function monotonie(page) {
       const aktuell = await page.evaluate(() => { const s = [...document.querySelectorAll("#mo-bilanz span")].pop(); return s ? s.textContent : ""; });
       pruefe(nahe(zahl(aktuell), ableitung(def.f, x0), 1e-4), `${wo}: f′(x₀) in der Bilanz ${aktuell}`);
     }
+    // An jedem Hoch- und Tiefpunkt: Extremstelle auf der x-Achse, Extremwert auf der y-Achse, die drei
+    // Begriffe im Text mit den richtigen Zahlen. Am Sattelpunkt nichts davon.
+    for (const k of krit) {
+      const x0 = await setzeRegler(page, "mo-x", Number(k.x.toFixed(1)));
+      const wo = `Monotonie ${art}, Begriffe bei x₀ = ${x0}`;
+      const o = await lies(page, "#mo-mount svg[data-panel=f]");
+      const st = linie(o, "extremstelle"), ew = linie(o, "extremwert"), satz = await text(page, "#mo-text"), fe = def.f(k.x);
+      if (k.typ === "S") { pruefe(!st && !ew && !/Extremwert/.test(satz), `${wo}: Am Sattelpunkt werden Extremstelle oder Extremwert gezeigt`); continue; }
+      pruefe(st && nahe(st.x1, k.x, 0.01) && nahe(st.x2, k.x, 0.01) && nahe(Math.min(st.y1, st.y2), Math.min(0, fe), 0.02) && nahe(Math.max(st.y1, st.y2), Math.max(0, fe), 0.02), `${wo}: Die Linie zur Extremstelle steht falsch`);
+      pruefe(ew && nahe(ew.y1, fe, 0.02) && nahe(ew.y2, fe, 0.02) && [ew.x1, ew.x2].some((x) => nahe(x, 0, 0.01)) && [ew.x1, ew.x2].some((x) => nahe(x, k.x, 0.01)), `${wo}: Die Linie zum Extremwert steht falsch`);
+      pruefe(satz.includes(`Extremstelle ${de(k.x)}`) && satz.includes(`Extremwert f(${de(k.x)}) = ${de(fe)}`) && satz.includes(k.typ === "H" ? "Maximum" : "Minimum") && new RegExp(`Extrempunkt ${k.typ}[₁₂]?\\(${de(k.x)} \\| ${de(fe)}\\)`).test(satz), `${wo}: Die Begriffe im Text stimmen nicht — „${satz}“`);
+    }
   }
 }
 
@@ -715,10 +1078,10 @@ async function stolperstelle(page) {
 // ---------- Kontrollfragen und Selbsteinschätzung ----------
 async function quizze(page) {
   const ids = await page.evaluate(() => [...document.querySelectorAll(".quiz")].map((q) => q.id));
-  pruefe(ids.length === 13, `Kontrollfragen: ${ids.length} statt 13`);
+  pruefe(ids.length === ABSCHNITTE.length, `Kontrollfragen: ${ids.length} statt ${ABSCHNITTE.length}`);
   const abschnitte = await page.evaluate(() => [...document.querySelectorAll(".quiz")].map((q) => q.closest("section").id));
   pruefe(JSON.stringify(abschnitte) === JSON.stringify(ABSCHNITTE), "Kontrollfragen: Nicht jeder Erarbeitungsabschnitt hat seine eigene");
-  const stellen = [];
+  const stellen = [], korrekt = {};
   for (const id of ids) {
     const anzahl = await page.locator(`#${id} .quiz-opt`).count();
     pruefe(anzahl === 4, `Quiz ${id}: ${anzahl} Antworten statt 4`);
@@ -726,14 +1089,33 @@ async function quizze(page) {
     for (let i = 0; i < anzahl; i++) {
       await page.locator(`#${id} .quiz-opt`).nth(i).click();
       const r = await page.evaluate((q) => { const f = document.querySelector(`#${q} .quiz-feedback`); return { ok: f.classList.contains("ok"), text: f.textContent }; }, id);
-      if (r.ok) { richtige++; stellen.push(i); }
+      if (r.ok) { richtige++; stellen.push(i); korrekt[id] = i; }
       pruefe(r.text.length > 90, `Quiz ${id}: die Erklärung ist nur ${r.text.length} Zeichen lang`);
     }
     pruefe(richtige === 1, `Quiz ${id}: ${richtige} richtige Antworten`);
   }
   pruefe(new Set(stellen).size >= 4, `Kontrollfragen: die richtige Antwort steht nur an ${new Set(stellen).size} Stellen`);
+  // Drei der neuen Fragen rechnet die Prüfung selbst nach: Genau die als richtig gewertete Antwort stimmt.
+  const optionen = async (id) => page.evaluate((q) => [...document.querySelectorAll(`#${q} .quiz-opt`)].map((o) => {
+    const k = o.cloneNode(true);
+    k.querySelectorAll(".bruch").forEach((b) => b.replaceWith(`((${b.querySelector(".z").textContent})/(${b.querySelector(".n").textContent}))`));
+    return k.textContent.trim();
+  }), id);
+  const nurDie = (id, stimmt, L) => {
+    const treffer = L.map((o, i) => (stimmt(o) ? i : -1)).filter((i) => i >= 0);
+    pruefe(treffer.length === 1 && treffer[0] === korrekt[id], `Quiz ${id}: nachgerechnet stimmt Antwort ${treffer.join(", ")}, gewertet wird ${korrekt[id]}`);
+  };
+  const g6 = (x) => 6 / Math.sqrt(x);
+  nurDie("quiz-kombinieren", (o) => { const h = alsFunktion(o.replace(/^f′\(x\) = /, "")); return [0.8, 1.7, 2.9].every((x) => nahe(h(x, 0), ableitung(g6, x, 1e-6), 1e-5)); }, await optionen("quiz-kombinieren"));
+  nurDie("quiz-polynomdivision", (o) => { const q = alsFunktion(o); return [-2.2, 0.6, 1.9].every((x) => nahe((x - 1) * q(x, 0), x ** 3 - 7 * x + 6, 1e-9)); }, await optionen("quiz-polynomdivision"));
+  nurDie("quiz-verschieben", (o) => {
+    const m = o.match(/^um (\d+) nach (rechts|links) und um (\d+) nach (oben|unten)$/);
+    if (!m) return false;
+    const c = (m[2] === "rechts" ? 1 : -1) * Number(m[1]), d = (m[4] === "oben" ? 1 : -1) * Number(m[3]);
+    return [-3, -0.5, 1, 2.5].every((x) => nahe((x - c) ** 2 + d, (x + 2) ** 2 - 3, 1e-12));
+  }, await optionen("quiz-verschieben"));
   await page.evaluate(() => localStorage.clear());
-  await page.locator("#se-liste .se-zeile").nth(3).locator("button").nth(2).click();
+  await page.locator("#se-liste .se-zeile").nth(ABSCHNITTE.indexOf("sec-grafisch")).locator("button").nth(2).click();
   const aus = await page.evaluate(() => document.getElementById("se-auswertung").innerHTML);
   pruefe(/href="#sec-grafisch"/.test(aus), `Selbsteinschätzung: kein Verweis zurück zum grafischen Differenzieren — „${aus}“`);
   await page.evaluate(() => localStorage.clear());
@@ -747,9 +1129,11 @@ const TW = 0.006;
 // Termaufgaben: weniger Runden, denn jede Runde prüft sechs bis acht Eingaben. Ihre Schranken
 // (6, 12, 18, 24) sind deshalb für 12 Züge gemessen: UPLANT_ZUEGE=12 node tests/werkzeug-streuung.js …
 const RT = 12;
-// Nachgemessen, nachdem A15 (Tangente parallel), A18 (Produktregel), A23 (Tangente von der y-Achse)
-// und A24 (Produktregel mit Wurzeln) dazukamen: n ≈ 306, groß, 65 und 3250.
-const SCHRANKE = {1: 18, 2: 22, 3: 14, 4: 19, 5: 18, 6: 9, 7: 21, 8: 19, 9: 18, 10: 14, 11: 13, 12: 9, 13: 14, 14: 17, 15: 19, 16: 20, 17: 15, 18: 9, 19: 21, 20: 17, 21: 14, 22: 16, 23: 14, 24: 10};
+// Nachgemessen, nachdem A17 (Tangente parallel), A20 (Produktregel), A26 (Tangente von der y-Achse)
+// und A27 (Produktregel mit Wurzeln) dazukamen: n ≈ 306, groß, 65 und 3250. Seit jede Stufe eine siebte
+// Aufgabe hat (A7, A14, A21, A28), tragen die übrigen die Nummer ihres Platzes in der Liste. Die neuen
+// gemessen mit UPLANT_ZUEGE=25: A7 n ≈ 231, A14 n ≈ 1464, A21 n ≈ 159, A28 n ≈ 236.
+const SCHRANKE = {1: 18, 2: 22, 3: 14, 4: 19, 5: 18, 6: 9, 7: 18, 8: 21, 9: 19, 10: 18, 11: 14, 12: 13, 13: 9, 14: 22, 15: 14, 16: 17, 17: 19, 18: 20, 19: 15, 20: 9, 21: 17, 22: 21, 23: 17, 24: 14, 25: 16, 26: 14, 27: 10, 28: 18};
 const ZAHL = "(−?[\\d,]+)";
 
 async function aufgaben(page) {
@@ -798,26 +1182,34 @@ async function aufgaben(page) {
     const k = liesPoly(m[1]), xs = -k[1] / (2 * k[2]);
     return { richtig: xs, toleranz: T, pruefe: () => pruefe(Math.abs(ableitung(polyFn(k), xs, 1e-6)) < 1e-6, "A5: An der Lösungsstelle ist f′ nicht 0"), falsch: [[-xs, "Vorzeichen"], [-k[1] / k[2], "der Faktor 2 fehlt"]] };
   });
-  await A(7, "A7 Differenzenquotient", (q) => {
+  await A(7, "A7 Änderung und Änderungsrate", (q) => {
+    const m = q.match(new RegExp(`V\\(t\\) = (.+?) Liter darin .* von Minute ${ZAHL} bis Minute ${ZAHL} zu\\?`));
+    if (!m) return null;
+    const V = polyFn(liesPoly(m[1], "t")), t1 = zahl(m[2]), t2 = zahl(m[3]);
+    const dl = V(t2) - V(t1), mq = dl / (t2 - t1);
+    return { felder: [dl, mq], toleranz: T, pruefe: () => pruefe(dl > 0, "A7: Die Wassermenge nimmt im Zeitraum nicht zu"),
+      falschFelder: [[0, V(t2), "Bestand"], [0, -dl, "Vorzeichen"], [1, dl, "Zeitspanne"], [1, t1 === 0 ? NaN : V(t2) / t2, "ab t = 0"], [1, ableitung(V, t2, 1e-5), "momentane Änderungsrate"]] };
+  });
+  await A(8, "A8 Differenzenquotient", (q) => {
     const m = q.match(new RegExp(`f\\(x\\) = (.+?)\\. Berechne den Differenzenquotienten .* für x₀ = ${ZAHL} und x = ${ZAHL}\\.`));
     if (!m) return null;
     const f = polyFn(liesPoly(m[1])), x0 = zahl(m[2]), h = zahl(m[3]) - x0;
     const soll = (f(x0 + h) - f(x0)) / h;
     return { richtig: soll, toleranz: T, falsch: [[ableitung(f, x0, 1e-5), "schon der Grenzwert"], [Math.abs(h - 1) < 1e-9 ? NaN : soll * h, "Noch durch x − x₀"], [ableitung(f, x0 + h, 1e-5), "Steigung an der Stelle x ="]] };
   });
-  await A(8, "A8 Tangentengleichung", (q) => {
+  await A(9, "A9 Tangentengleichung", (q) => {
     const m = q.match(new RegExp(`f\\(x\\) = (.+?)\\. Bestimme die Gleichung der Tangente an den Graphen im Punkt mit x₀ = ${ZAHL}`));
     if (!m) return null;
     const f = polyFn(liesPoly(m[1])), x0 = zahl(m[2]), s = ableitung(f, x0, 1e-5), b = f(x0) - s * x0;
     return { felder: [s, b], toleranz: T, falschFelder: [[0, f(x0), "die Höhe des Punktes"], [1, f(x0), "nicht der Achsenabschnitt"], [1, f(x0) + s * x0, "Vorzeichen"]] };
   });
-  await A(9, "A9 Normalengleichung", (q) => {
+  await A(10, "A10 Normalengleichung", (q) => {
     const m = q.match(new RegExp(`f\\(x\\) = (.+?)\\. Bestimme die Gleichung der Normalen im Punkt mit x₀ = ${ZAHL}`));
     if (!m) return null;
     const f = polyFn(liesPoly(m[1])), x0 = zahl(m[2]), s = ableitung(f, x0, 1e-5), mn = -1 / s, bn = f(x0) - mn * x0;
     return { felder: [mn, bn], toleranz: T, falschFelder: [[0, Math.abs(Math.abs(s) - 1) < 1e-6 ? NaN : -s, "Nur das Vorzeichen gewechselt"], [0, 1 / s, "Der Kehrwert allein reicht nicht"], [1, f(x0) - s * x0, "Achsenabschnitt der Tangente"]] };
   });
-  await A(10, "A10 Substitution", (q) => {
+  await A(11, "A11 Substitution", (q) => {
     const m = q.match(/f\(x\) = (.+?)\. Bestimme alle Nullstellen/);
     if (!m) return null;
     const k = liesPoly(m[1]), a = k[4], p = (k[2] || 0) / a, qq = (k[0] || 0) / a;
@@ -826,10 +1218,10 @@ async function aufgaben(page) {
     for (const u of us) { if (u > 1e-12) { xs.add(Math.sqrt(u)); xs.add(-Math.sqrt(u)); } else if (Math.abs(u) <= 1e-12) xs.add(0); }
     const gross = Math.max(...xs), anzahl = xs.size;
     const f = polyFn(k);
-    return { felder: [gross, anzahl], toleranz: T, pruefe: () => pruefe([...xs].every((x) => Math.abs(f(x)) < 1e-6), "A10: Eine nachgerechnete Nullstelle ist keine"),
+    return { felder: [gross, anzahl], toleranz: T, pruefe: () => pruefe([...xs].every((x) => Math.abs(f(x)) < 1e-6), "A11: Eine nachgerechnete Nullstelle ist keine"),
       falschFelder: [[0, Math.max(...us), "Rücksubstitution"], [1, anzahl === 4 ? NaN : 4, us.some((u) => u < -1e-12) ? "Ein negatives u liefert keine Nullstelle" : "u = 0 liefert nur die eine Nullstelle"]] };
   });
-  await A(11, "A11 Hoch- oder Tiefpunkt", (q) => {
+  await A(12, "A12 Hoch- oder Tiefpunkt", (q) => {
     const m = q.match(/f\(x\) = (.+?) hat einen Hochpunkt und einen Tiefpunkt\. Bestimme die Koordinaten des (Tiefpunkt|Hochpunkt)s/);
     if (!m) return null;
     const k = liesPoly(m[1]), f = polyFn(k), z = Math.sqrt(-k[1] / (3 * k[3]));
@@ -837,22 +1229,34 @@ async function aufgaben(page) {
     const x = typ(z) === m[2] ? z : -z, anders = -x;
     return { felder: [x, f(x)], toleranz: T, falschFelder: [[0, anders, "Dort liegt der"], [1, f(anders), "Das ist die Höhe des"], [1, f(0), "Das ist f(0)"]] };
   });
-  await A(13, "A13 Schnittwinkel", (q) => {
+  await A(14, "A14 verschobener und gestreckter Graph", (q) => {
+    const m = q.match(new RegExp(`Der Graph von f\\(x\\) = x([²³]) wird (.+?), anschließend um ${ZAHL} nach (rechts|links) und um ${ZAHL} nach (oben|unten) verschoben\\. .*Berechne g\\(${ZAHL}\\)`));
+    if (!m) return null;
+    // Die Abbildung wird aus den Wörtern zusammengesetzt, nicht aus einem Term.
+    const n = m[1] === "²" ? 2 : 3, f = (x) => x ** n, w = m[2];
+    const faktor = (w.match(/Faktor ([\d,]+)/) || [null, "1"])[1];
+    const a = (/gespiegelt/.test(w) ? -1 : 1) * zahl(faktor);
+    const c = (m[4] === "rechts" ? 1 : -1) * zahl(m[3]), d = (m[6] === "oben" ? 1 : -1) * zahl(m[5]), x1 = zahl(m[7]);
+    pruefe(/gestaucht/.test(w) === (Math.abs(a) < 1) && /gestreckt/.test(w) === (Math.abs(a) > 1), `A14: „${w}“ passt nicht zum Faktor ${a}`);
+    const g = (x) => a * f(x - c) + d;
+    return { richtig: g(x1), toleranz: T, falsch: [[a * f(x1 + c) + d, "Richtung"], [a * (f(x1 - c) + d), "Reihenfolge"], [a === 1 ? NaN : f(x1 - c) + d, "Streckung mit dem Faktor"]] };
+  });
+  await A(15, "A15 Schnittwinkel", (q) => {
     const m = q.match(new RegExp(`g\\(x\\) = (.+?) und die Normalparabel f\\(x\\) = x² schneiden sich im Punkt P\\(${ZAHL} \\| ${ZAHL}\\)`));
     if (!m) return null;
     const g = liesPoly(m[1]), x0 = zahl(m[2]), y0 = zahl(m[3]), mg = g[1] || 0;
     const al = Math.atan(ableitung((x) => x * x, x0, 1e-6)) * GRAD, be = Math.atan(mg) * GRAD, diff = Math.abs(al - be), ga = diff <= 90 ? diff : 180 - diff;
-    return { richtig: ga, toleranz: TW, pruefe: () => pruefe(nahe(polyFn(g)(x0), y0, 1e-9) && nahe(x0 * x0, y0, 1e-9), "A13: P liegt nicht auf beiden Graphen"),
+    return { richtig: ga, toleranz: TW, pruefe: () => pruefe(nahe(polyFn(g)(x0), y0, 1e-9) && nahe(x0 * x0, y0, 1e-9), "A15: P liegt nicht auf beiden Graphen"),
       falsch: [[diff > 90 ? diff : NaN, "Der Schnittwinkel ist der kleinere"], [mg === 0 ? NaN : Math.abs(al), "nur der Steigungswinkel der Parabel"], [Math.abs(Math.atan(2 * x0 - mg) * GRAD), "Differenz der Steigungen"]] };
   });
-  await A(14, "A14 differenzierbar zusammensetzen", (q) => {
+  await A(16, "A16 differenzierbar zusammensetzen", (q) => {
     const m = q.match(new RegExp(`f\\(x\\) = a · x² \\+ b für x ≤ ${ZAHL} und f\\(x\\) = (.+?) für x > `));
     if (!m) return null;
     const x0 = zahl(m[1]), g = liesPoly(m[2]), mm = g[1] || 0, n = g[0] || 0;
     const a = mm / (2 * x0), b = mm * x0 + n - a * x0 * x0;
     return { felder: [a, b], toleranz: T, falschFelder: [[0, mm / x0, "der Faktor 2 fehlt"], [1, mm * x0 + n, "noch a · x₀² abziehen"]] };
   });
-  await A(15, "A15 Tangente parallel zu einer Geraden", (q) => {
+  await A(17, "A17 Tangente parallel zu einer Geraden", (q) => {
     const m = q.match(/Gegeben sind f\(x\) = (.+?) und die Gerade g\(x\) = (.+?)\. An welchen Stellen/);
     if (!m) return null;
     const k = liesPoly(m[1]), f = polyFn(k), mg = liesPoly(m[2])[1] || 0;
@@ -861,50 +1265,59 @@ async function aufgaben(page) {
     const b = k[2] || 0, c = k[1] || 0;
     const wurzeln = (rest) => { const D = 4 * b * b - 12 * rest; return D < 0 ? [NaN, NaN] : [(-2 * b - Math.sqrt(D)) / 6, (-2 * b + Math.sqrt(D)) / 6]; };
     const [x1, x2] = wurzeln(c - mg), [w1, w2] = wurzeln(c).map((w) => (Math.abs(Math.round(w * 1e4) - w * 1e4) < 1e-6 ? w : NaN));
-    return { felder: [x1, x2], toleranz: T, pruefe: () => pruefe([x1, x2].every((x) => nahe(ableitung(f, x, 1e-6), mg, 1e-5)), "A15: An den nachgerechneten Stellen ist die Steigung nicht die von g"),
+    return { felder: [x1, x2], toleranz: T, pruefe: () => pruefe([x1, x2].every((x) => nahe(ableitung(f, x, 1e-6), mg, 1e-5)), "A17: An den nachgerechneten Stellen ist die Steigung nicht die von g"),
       falschFelder: [[0, w1, "f′(x) = 0"], [0, x2, "die andere der beiden Stellen"], [1, w2, "f′(x) = 0"], [1, x1, "die andere der beiden Stellen"]] };
   });
-  await A(16, "A16 Produktregel", (q) => {
+  await A(18, "A18 Produktregel", (q) => {
     const m = q.match(new RegExp(`f\\(x\\) = \\((.+?)\\) · \\((.+?)\\)\\. Berechne f′\\(${ZAHL}\\)`));
     if (!m) return null;
     const U = polyFn(liesPoly(m[1])), V = polyFn(liesPoly(m[2])), x0 = zahl(m[3]);
     const du = ableitung(U, x0, 1e-5), dv = ableitung(V, x0, 1e-5);
     return { richtig: ableitung((x) => U(x) * V(x), x0, 1e-5), toleranz: T, falsch: [[du * dv, "ist nicht u′ · v′"], [du * V(x0), "nur der erste Summand"], [U(x0) * V(x0), "Funktionswert"]] };
   });
-  await A(17, "A17 Tangenten von außen", (q) => {
+  await A(19, "A19 Tangenten von außen", (q) => {
     const m = q.match(new RegExp(`Q\\(${ZAHL} \\| ${ZAHL}\\) aus werden die beiden Tangenten an den Graphen von f\\(x\\) = (.+?) gelegt`));
     if (!m) return null;
     const u = zahl(m[1]), v = zahl(m[2]), a = liesPoly(m[3])[2];
     // Tangente in x₀ durch Q: v = f(x₀) + f′(x₀)(u − x₀) ⟺ a·x₀² − 2a·u·x₀ + v = 0.
     const D = u * u - v / a, x1 = u - Math.sqrt(D), x2 = u + Math.sqrt(D);
     const geht = (x0) => nahe(a * x0 * x0 + 2 * a * x0 * (u - x0), v, 1e-9);
-    return { felder: [x1, x2], toleranz: T, pruefe: () => pruefe(geht(x1) && geht(x2), "A17: Die Tangenten gehen nicht durch Q"), falschFelder: [[0, u, "Q liegt nicht auf der Parabel"], [1, u, "Q liegt nicht auf der Parabel"]] };
+    return { felder: [x1, x2], toleranz: T, pruefe: () => pruefe(geht(x1) && geht(x2), "A19: Die Tangenten gehen nicht durch Q"), falschFelder: [[0, u, "Q liegt nicht auf der Parabel"], [1, u, "Q liegt nicht auf der Parabel"]] };
   });
-  await A(19, "A19 Parabel aus Bedingungen", (q) => {
+  await A(21, "A21 Polynomdivision", (q) => {
+    const m = q.match(new RegExp(`f\\(x\\) = (.+?) hat die Nullstelle ${ZAHL}\\. Bestimme die beiden anderen`));
+    if (!m) return null;
+    const k = liesPoly(m[1]), r1 = zahl(m[2]);
+    const koef = [k[3] || 0, k[2] || 0, k[1] || 0, k[0] || 0];
+    const ns = nullstellenKubisch(koef).map((n) => n.x).filter((x) => !nahe(x, r1, 1e-9)).sort((u, v) => u - v);
+    return { felder: [ns[0], ns[1]], toleranz: T, pruefe: () => pruefe(ns.length === 2 && nahe(polyFn(k)(r1), 0, 1e-9), "A21: Die genannte Zahl ist keine Nullstelle, oder es gibt nicht genau zwei weitere"),
+      falschFelder: [[0, -ns[1], "Vorzeichen"], [0, r1, "schon bekannte"], [1, -ns[0], "Vorzeichen"], [1, r1, "schon bekannte"]] };
+  });
+  await A(22, "A22 Parabel aus Bedingungen", (q) => {
     const m = q.match(new RegExp(`durch P\\(0 \\| ${ZAHL}\\), hat an der Stelle ${ZAHL} die Steigung ${ZAHL} und an der Stelle ${ZAHL} eine waagerechte Tangente`));
     if (!m) return null;
     const c = zahl(m[1]), x1 = zahl(m[2]), m1 = zahl(m[3]), x2 = zahl(m[4]);
     const a = m1 / (2 * (x1 - x2)), b = -2 * a * x2;
     return { felder: [a, b, c], toleranz: T, falschFelder: [[0, 2 * a, "der Faktor 2 gehört zu a"], [1, b === 0 ? NaN : -b, "Vorzeichen"]] };
   });
-  await A(20, "A20 Durchschnitt und Augenblick", (q) => {
+  await A(23, "A23 Durchschnitt und Augenblick", (q) => {
     const m = q.match(new RegExp(`s\\(t\\) = (.+?) Meter zurückgelegt\\. a\\) .*zwischen t = ${ZAHL} s und t = ${ZAHL} s`));
     if (!m) return null;
     const k = liesPoly(m[1], "t"), s = polyFn(k), t1 = zahl(m[2]), t2 = zahl(m[3]);
     const vq = (s(t2) - s(t1)) / (t2 - t1), a = k[2], v0 = k[1] || 0, ts = (vq - v0) / (2 * a);
-    return { felder: [vq, ts], toleranz: T, pruefe: () => pruefe(nahe(ableitung(s, ts, 1e-5), vq, 1e-6), "A20: Zur nachgerechneten Zeit ist die Geschwindigkeit nicht v̄"),
+    return { felder: [vq, ts], toleranz: T, pruefe: () => pruefe(nahe(ableitung(s, ts, 1e-5), vq, 1e-6), "A23: Zur nachgerechneten Zeit ist die Geschwindigkeit nicht v̄"),
       falschFelder: [[0, s(t2) - s(t1), "zurückgelegte Weg"], [0, t1 === 0 ? NaN : s(t2) / t2, "Durchschnitt ab t = 0"], [1, v0 === 0 ? NaN : vq / (2 * a), "gehört dazu"]] };
   });
-  await A(21, "A21 biquadratisch", (q) => {
+  await A(24, "A24 biquadratisch", (q) => {
     const m = q.match(/f\(x\) = (.+?)\. Der Graph ist achsensymmetrisch zur y-Achse und hat zwei (Tiefpunkt|Hochpunkt)e\. Bestimme den rechten/);
     if (!m) return null;
     const k = liesPoly(m[1]), f = polyFn(k), xr = Math.sqrt(-k[2] / (2 * k[4]));
     const typ = ableitung(f, xr - 0.01) < 0 && ableitung(f, xr + 0.01) > 0 ? "Tiefpunkt" : "Hochpunkt";
     const c = k[0] || 0;
-    return { felder: [xr, f(xr)], toleranz: T, pruefe: () => pruefe(typ === m[2], `A21: Am rechten Extrempunkt liegt ein ${typ}, die Aufgabe sagt ${m[2]}`),
+    return { felder: [xr, f(xr)], toleranz: T, pruefe: () => pruefe(typ === m[2], `A24: Am rechten Extrempunkt liegt ein ${typ}, die Aufgabe sagt ${m[2]}`),
       falschFelder: [[0, xr === 1 ? NaN : xr * xr, "Das ist x², nicht x"], [1, c, "Das ist f(0)"], [1, c === 0 ? NaN : f(xr) - c, "Das Absolutglied"]] };
   });
-  await A(22, "A22 Tangente schneidet wieder", (q) => {
+  await A(25, "A25 Tangente schneidet wieder", (q) => {
     const m = q.match(new RegExp(`f\\(x\\) = (.+?) im Punkt mit x₀ = ${ZAHL} schneidet den Graphen`));
     if (!m) return null;
     const k = liesPoly(m[1]), f = polyFn(k), x0 = zahl(m[2]);
@@ -912,10 +1325,10 @@ async function aufgaben(page) {
     // Unabhängig: f − t hat bei x₀ eine doppelte Nullstelle; die dritte liefert der Satz von Vieta
     // (Summe der Nullstellen = −Koeffizient von x² : Leitkoeffizient).
     const xs = -(k[2] || 0) / k[3] - 2 * x0;
-    return { felder: [xs, f(xs)], toleranz: T, pruefe: () => pruefe(nahe(f(xs), t(xs), 1e-5) && Math.abs(xs - x0) > 1e-6, "A22: Der nachgerechnete Punkt liegt nicht auf der Tangente"),
+    return { felder: [xs, f(xs)], toleranz: T, pruefe: () => pruefe(nahe(f(xs), t(xs), 1e-5) && Math.abs(xs - x0) > 1e-6, "A25: Der nachgerechnete Punkt liegt nicht auf der Tangente"),
       falschFelder: [[0, x0, "Das ist der Berührpunkt selbst"], [0, 2 * x0, "prüfe die verbleibende Nullstelle"], [0, -x0, "prüfe die verbleibende Nullstelle"], [1, f(x0), "Höhe des Berührpunkts"]] };
   });
-  await A(23, "A23 Tangente von einem Punkt der y-Achse", (q) => {
+  await A(26, "A26 Tangente von einem Punkt der y-Achse", (q) => {
     const m = q.match(new RegExp(`f\\(x\\) = ([\\d,]*)√x(?: ([+−]) ([\\d,]+))?\\. Von (?:dem Ursprung O\\(0 \\| 0\\)|dem Punkt P\\(0 \\| ${ZAHL}\\)) aus`));
     if (!m) return null;
     const a = m[1] ? zahl(m[1]) : 1, c = m[2] ? (m[2] === "−" ? -1 : 1) * zahl(m[3]) : 0, p = m[4] ? zahl(m[4]) : 0;
@@ -928,10 +1341,20 @@ async function aufgaben(page) {
     const x0 = (lo + hi) / 2, s = ableitung(f, x0, 1e-6);
     return { felder: [x0, s], toleranz: T, falschFelder: [[0, Math.sqrt(x0), "quadriere noch"], [1, 2 * s, "der Faktor ½ fehlt"]] };
   });
+  await A(28, "A28 Hochpunkt nach dem Spiegeln", (q) => {
+    const m = q.match(/Der Graph von g\(x\) = (−?[\d,]*)(?: · )?f\(x ([+−]) ([\d,]+)\) ([+−]) ([\d,]+) entsteht/);
+    if (!m) return null;
+    const a = m[1] === "−" ? -1 : m[1] === "" ? 1 : zahl(m[1]), c = (m[2] === "−" ? 1 : -1) * zahl(m[3]), d = (m[4] === "+" ? 1 : -1) * zahl(m[5]);
+    const f = (x) => x ** 3 - 3 * x, g = (x) => a * f(x - c) + d;
+    // Unabhängig: Extremstellen von g über den Vorzeichenwechsel der numerischen Ableitung.
+    const krit = kritisch(g, -10, 10), H = krit.find((p) => p.typ === "H"), Tp = krit.find((p) => p.typ === "T");
+    return { felder: [H.x, g(H.x)], toleranz: T, pruefe: () => pruefe(krit.length === 2 && H && Tp, "A28: g hat nicht genau einen Hoch- und einen Tiefpunkt"),
+      falschFelder: [[0, a < 0 ? Tp.x : NaN, "Spiegelung"], [0, H.x - 2 * c, "Richtung"], [1, a < 0 ? g(Tp.x) : NaN, "Spiegelung"], [1, g(H.x) - d, "Die Verschiebung um"]] };
+  });
   // Je Stufe eine Termaufgabe mit beliebig vielen Funktionen. Die Angabe wird mit einem eigenen
   // Termleser gelesen und numerisch abgeleitet (tests/lib/terme.js) — die exakten Ableitungen der Seite
   // werden dafür nicht benutzt.
-  for (const [nr, stufe] of [[6, "ganzrational"], [12, "Potenzen und Wurzeln"], [18, "Produktregel"], [24, "Produktregel mit Wurzeln"]]) {
+  for (const [nr, stufe] of [[6, "ganzrational"], [13, "Potenzen und Wurzeln"], [20, "Produktregel"], [27, "Produktregel mit Wurzeln"]]) {
     const name = `A${nr} Ableitungsfunktion: ${stufe}`;
     await pruefeAufgabe(page, bericht, { nr, name, runden: RT, mindestensVerschieden: SCHRANKE[nr] ?? 5,
       liesRoh: liesTermAufgabe, deute: termDeuter(bericht, name, "ableitung") });
@@ -945,27 +1368,14 @@ async function aufgaben(page) {
     const page = await neueSeite(browser, { dunkel });
     await oeffne(page, SEITE);
     if (!dunkel) {
-      await geruest(page);
-      await mittlere(page);
-      await lokal(page);
-      await mikroskop(page);
-      await grafisch(page);
-      await quadrat(page);
-      await regeln(page);
-      await produkt(page);
-      await tangente(page);
-      await differenzierbar(page);
-      await ganzrational(page);
-      await nullstellen(page);
-      await monotonie(page);
-      await stolperstelle(page);
-      await quizze(page);
-      await pruefeTermleser(page, bericht);
-      await aufgaben(page);
-    } else {
+      const teile = { geruest, beispiele, mittlere, lokal, mikroskop, sachzusammenhang, grafisch, quadrat, regeln, produkt, kombinieren, tangente,
+        differenzierbar, ganzrational, verschieben, nullstellen, polynomdivision, monotonie, stolperstelle, quizze,
+        termleser: (p) => pruefeTermleser(p, bericht), aufgaben };
+      for (const [name, teil] of Object.entries(teile)) if (will(name)) await teil(page);
+    } else if (will("dunkel")) {
       await pruefeKontrast(page, bericht, "dunkel");
     }
-    await pruefeNotation(page, bericht, wo);
+    if (NUR.length === 0) await pruefeNotation(page, bericht, wo);
     for (const s of page.stoerungen) pruefe(false, `${wo}: ${s}`);
     await page.close();
   }

@@ -314,10 +314,126 @@ def fig_aussen():
     return svg(B_, H_, teile)
 
 
-FIGUREN = [fig_sekante, fig_sekanten, fig_f_fstrich, fig_knick, fig_tangente_normale, fig_vielfachheit, fig_quartik, fig_aussen]
+TEXT = []   # Zahlen, die im Text der Quelle wörtlich stehen müssen — hier gerechnet
+
+
+# ---------- Seite 3, Figur 9: Änderung, mittlere und momentane Rate im Sachzusammenhang ----------
+
+def fig_sach():
+    UNTERLAGE[0] = MERK
+    V = lambda t: 20 * t - 0.5 * t * t
+    a, b, t0 = 2.0, 6.0, 10.0
+    dl = V(b) - V(a)
+    m = dl / (b - a)
+    r = ableitung(V, t0)
+    assert abs(m - 16) < 1e-12 and abs(r - 10) < 1e-6, "Sachzusammenhang: Raten stimmen nicht"
+    TEXT.extend([f"V(6) − V(2) = {de(dl)} l", f"= {de(m)} l/min", f"V′(10) = {de(round(r, 6))} l/min", f"V(16) = {de(V(16))} l"])
+    A = Achsen(150.0, 92.0, 0, 20, 0, 220, 4, 50, "V(t) in l, t in min")
+    A.graph(V, 0, 20)
+    A.gerade(m, a, V(a), ORANGE, 1.0)
+    A.gerade(r, t0, V(t0), GRUEN, 1.0)
+    A.t.append(lin((A.X(a), A.Y(V(a))), (A.X(b), A.Y(V(a))), GRAU, 0.9))
+    A.t.append(lin((A.X(b), A.Y(V(a))), (A.X(b), A.Y(V(b))), VIOLETT, 1.3))
+    A.punkt(a, V(a), ORANGE)
+    A.punkt(b, V(b), ORANGE)
+    A.punkt(t0, V(t0), GRUEN)
+    # Rechts der violetten Strecke und ganz unten rechts ist frei: Dort verlaufen weder der Graph
+    # noch Sekante und Tangente.
+    A.t.append(etikett(A.X(b) + 2.5, A.Y(62), f"Änderung {de(dl)} l", VIOLETT, 5.0, 700, "start"))
+    A.t.append(etikett(A.X(19.6), A.Y(36), f"mittlere Rate {de(m)} l/min", ORANGE, 5.0, 700, "end"))
+    A.t.append(etikett(A.X(19.6), A.Y(12), f"V′(10) = {de(round(r, 6))} l/min", GRUEN, 5.0, 700, "end"))
+    return svg(A.B, A.H, A.t)
+
+
+# ---------- Seite 3, Figur 10: verschieben, strecken, spiegeln ----------
+
+def fig_verschieben():
+    UNTERLAGE[0] = WEISS
+    f_ = lambda x: x * x
+    a, b, c, d = -2.0, 1.0, 3.0, 1.0
+    g = lambda x: a * f_(b * (x - c)) + d
+    # Der Scheitel S(0 | 0) landet bei (u/b + c | a·v + d); dort hat g eine waagerechte Tangente.
+    sx, sy = 0 / b + c, a * 0 + d
+    assert abs(g(sx) - sy) < 1e-12 and abs(ableitung(g, sx)) < 1e-6, "Verschieben: S′ ist nicht der Scheitel von g"
+    TEXT.extend([f"S′({de(sx)} | {de(sy)})"])
+    A = Achsen(150.0, 92.0, -2, 5.5, -3.5, 4.5, 1, 1, "f(x) = x² und g(x) = −2(x − 3)² + 1")
+    A.graph(f_, -2, 5.5, GRAU, 200, 0.9, "2 1.5")
+    A.graph(g, -2, 5.5, BLAU, 300, 1.2)
+    A.punkt(0, 0, GRAU)
+    A.punkt(sx, sy, VIOLETT)
+    A.t.append(lin((A.X(0), A.Y(0)), (A.X(sx), A.Y(sy)), VIOLETT, 0.8, "2 1.5"))
+    A.t.append(etikett(A.X(0) - 3, A.Y(0) + 6, "S", GRAU, 5.4, 700, "end"))
+    A.t.append(etikett(A.X(sx) + 3, A.Y(sy) - 3, "S′(3 | 1)", VIOLETT, 5.4, 700, "start"))
+    return svg(A.B, A.H, A.t)
+
+
+# ---------- Seite 3, Tabelle 11: Polynomdivision als Schema ----------
+
+def tabelle_division():
+    k, t = [1, -2, -5, 6], 1
+    rest, q, zeilen = list(k), [], []
+    for j in range(3):
+        qj = rest[j]
+        q.append(qj)
+        rest[j + 1] += t * qj
+        rest[j] = 0
+        zeilen.append((3 - j, [qj, -t * qj], True))
+        zeilen.append((2 - j, [rest[j + 1]] + ([k[j + 2]] if j < 2 else []), False))
+    assert rest[3] == 0 and q == [1, -1, -6], "Polynomdivision: Quotient oder Rest falsch"
+    fx = lambda x: sum(c * x ** (3 - i) for i, c in enumerate(k))
+    assert all(abs((x - t) * (q[0] * x * x + q[1] * x + q[2]) - fx(x)) < 1e-9 for x in (-2.3, 0.4, 3.7)), "Polynomdivision: Probe geht nicht auf"
+    TEXT.extend(["= x² − x − 6", "b = −1", "c = −6", "Nullstellen −2, 1 und 3"])
+
+    def summand(c, p, erst):
+        x = "" if p == 0 else "x" if p == 1 else "x" + {2: "²", 3: "³"}[p]
+        betrag = "" if abs(c) == 1 and p > 0 else de(abs(c))
+        if erst:
+            return ("−" if c < 0 else "") + betrag + x
+        return ("− " if c < 0 else "+ ") + betrag + x
+    kopf = "".join(f"<td>{'(' if p == 3 else ''}{summand(k[3 - p], p, p == 3)}</td>" for p in (3, 2, 1, 0))
+    html = [f'<table class="pd"><tr>{kopf}<td class="l">) : (x − 1) = x² − x − 6</td></tr>']
+    for hoch, koef, abzug in zeilen:
+        zellen = []
+        for p in (3, 2, 1, 0):
+            i = hoch - p
+            if 0 <= i < len(koef):
+                s = summand(koef[i], p, i == 0)
+                if abzug:
+                    s = ("−(" if i == 0 else "") + s + (")" if i == len(koef) - 1 else "")
+                zellen.append(f'<td class="{"ab" if abzug else ""}">{s}</td>')
+            else:
+                zellen.append("<td></td>")
+        html.append("<tr>" + "".join(zellen) + ("<td></td>" if not (hoch == 0 and not abzug) else '<td class="l">Rest 0</td>') + "</tr>")
+    return "".join(html) + "</table>"
+
+
+def musterrechnungen():
+    # Seite 2: vorgegebener Winkel und Schnittwinkel mit der x-Achse, Begriffe am Hochpunkt.
+    x45 = math.tan(math.radians(45)) / 2
+    assert abs(2 * x45 - 1) < 1e-12
+    TEXT.extend([f"x = {de(x45, 1)}", f"({de(x45, 1)} | {de(x45 * x45, 2)})"])
+    w = math.degrees(math.atan(ableitung(lambda x: x * x - 1, 1)))
+    TEXT.append(f"tan⁻¹(2) ≈ {de(w, 2)}°")
+    k = lambda x: x ** 3 - 2 * x * x - 4 * x + 8
+    assert k(2) == 0 and k(-2) == 0 and abs(ableitung(k, 2)) < 1e-6, "geschickt ausklammern: (x − 2)²(x + 2) stimmt nicht"
+    # Seite 3: Regeln kombinieren, Probe mit dem Differenzenquotienten.
+    f9 = lambda x: 3 * x * x * math.sqrt(x) - 2 / x + 5
+    assert abs(ableitung(f9, 1) - 9.5) < 1e-6
+    TEXT.extend(["f′(1) = 9,5", f"≈ {de((f9(1.001) - f9(1)) / 0.001, 4)}"])
+
+
+FIGUREN = [fig_sekante, fig_sekanten, fig_f_fstrich, fig_knick, fig_tangente_normale, fig_vielfachheit, fig_quartik, fig_aussen,
+           fig_sach, fig_verschieben, tabelle_division]
 
 if __name__ == "__main__":
     zeilen = [fn() for fn in FIGUREN]
+    musterrechnungen()
+    import re
+    quelle = (pathlib.Path(__file__).parent / "formelsammlung-f3-quelle.html").read_text(encoding="utf-8")
+    klar = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", quelle.replace("&nbsp;", " ").replace("&gt;", ">").replace("&lt;", "<")))
+    figuren = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", "\n".join(zeilen)))
+    for z in TEXT:
+        assert z in klar or z in figuren, f"Die Quelle nennt „{z}“ nicht — Text und Rechnung stimmen nicht überein"
     pfad = pathlib.Path(__file__).parent / "f3-figuren.txt"
     pfad.write_text("\n".join(zeilen) + "\n", encoding="utf-8")
-    print(f"{len(zeilen)} Figuren geschrieben")
+    print(f"{len(zeilen)} Figuren geschrieben, {len(TEXT)} Zahlen im Text nachgerechnet")
