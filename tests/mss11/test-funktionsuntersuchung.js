@@ -289,15 +289,46 @@ async function extrem2(page) {
     const f = (x) => 0.25 * x ** 4 + 0.5 * aa * x * x;
     const D1 = await lies(page, '#ex-mount svg[data-panel="f"]');
     const D2 = await lies(page, '#ex-mount svg[data-panel="a"]');
+    const D3 = await lies(page, '#ex-mount svg[data-panel="a2"]');
     pfadAuf(D1, "graph", f, wo);
     pfadAuf(D2, "ableitung", (t) => abl(f, t), `${wo}, f′`);
-    punkteGleich(kreise(D1, "extrem"), kritisch(f, -2.2, 2.2).filter((p) => p.typ !== "S"), wo, f);
+    const ext = kritisch(f, -2.2, 2.2).filter((p) => p.typ !== "S");
+    punkteGleich(kreise(D1, "extrem"), ext, wo, f);
+    // Der Graph von f″: gezeichnet wie berechnet, gefärbt nach dem Vorzeichen (violett „links“ für f″ > 0,
+    // orange „rechts“ für f″ < 0), und über jeder Extremstelle ein Punkt, dessen Lage das Urteil trägt.
+    const f2 = (t) => abl2(f, t);
+    pruefe(!!D3, `${wo}: der Graph von f″ fehlt`);
+    if (D3) {
+      pfadAuf(D3, "ableitung2", f2, `${wo}, f″`);
+      let schlecht = 0;
+      for (const q of D3.pfade.filter((p) => p.rolle === "ableitung2")) for (const [x] of q.punkte) {
+        const w = f2(x);
+        if (Math.abs(w) > 0.05 && (w > 0) !== (q.teil === "links")) schlecht++;
+      }
+      pruefe(schlecht === 0, `${wo}: Färbung von f″ an ${schlecht} Stellen nicht nach dem Vorzeichen`);
+      const p2 = kreise(D3, "extrem-a2").map((k) => ({ x: k.x, y: k.y, typ: k.daten.typ })).sort((u, v) => u.x - v.x);
+      pruefe(p2.length === ext.length, `${wo}: ${p2.length} Punkte auf f″ statt ${ext.length}`);
+      p2.forEach((p) => {
+        pruefe(nahe(p.y, f2(p.x), 0.02) && ext.some((e) => nahe(e.x, p.x, 0.01)), `${wo}: Punkt (${p.x.toFixed(3)} | ${p.y.toFixed(3)}) auf f″ liegt nicht über einer Extremstelle auf dem Graphen`);
+        // f″ < 0 ⇒ Hochpunkt, f″ > 0 ⇒ Tiefpunkt; bei f″ = 0 entscheidet der Vorzeichenwechsel (hier Tiefpunkt).
+        const w = f2(p.x), soll = ext.find((e) => nahe(e.x, p.x, 0.01));
+        if (Math.abs(w) > 1e-6) pruefe(p.typ === (w < 0 ? "H" : "T"), `${wo}: Punkt bei ${p.x.toFixed(3)} auf f″ als ${p.typ} markiert, f″ = ${w.toFixed(3)}`);
+        if (soll) pruefe(p.typ === soll.typ, `${wo}: Punkt bei ${p.x.toFixed(3)}: auf f″ ${p.typ}, auf f ${soll.typ}`);
+      });
+      // Die Lote verbinden dieselbe Stelle in allen drei Bildern.
+      for (const [D, name] of [[D1, "f"], [D2, "f′"], [D3, "f″"]]) {
+        const xs = linien(D, "lot").map((l) => l.x1).sort((u, v) => u - v);
+        pruefe(xs.length === ext.length && xs.every((x, i) => nahe(x, [...ext].sort((u, v) => u.x - v.x)[i].x, 0.01)) && linien(D, "lot").every((l) => nahe(l.x1, l.x2, 1e-6)),
+          `${wo}: die Lote im Bild von ${name} stehen bei ${xs.map((x) => x.toFixed(2))} statt bei den Extremstellen`);
+      }
+    }
     const ta = linie(D2, "tangente-a");
     pruefe(ta && nahe(steigung(ta), abl2(f, 0), 1e-3), `${wo}: Tangente an f′ in 0 hat nicht die Steigung f″(0)`);
     const b = await text(page, "#ex-bilanz");
     const typ0 = kritisch(f, -2.2, 2.2).reduce((b, p) => (Math.abs(p.x) < Math.abs(b.x) ? p : b)).typ;
     pruefe(b.includes(typ0 === "H" ? "Hochpunkt H(0 | 0)" : "Tiefpunkt T(0 | 0)"), `${wo}: Bilanz nennt bei 0 nicht ${typ0} — „${b}“`);
     if (Math.abs(aa) < 1e-9) pruefe(/keine Entscheidung/.test(b), `${wo}: Bei f″(0) = 0 fehlt der Hinweis, dass f″ nichts entscheidet`);
+    pruefe(nahe(await spanWert(page, "#ex-bilanz .wr"), abl2(f, 0), 1e-3), `${wo}: Bilanz nennt nicht f″(0) = ${abl2(f, 0)} als Achsenabschnitt von f″`);
   }
 }
 
@@ -860,27 +891,16 @@ async function aufgaben(page) {
     const wo = dunkel ? "dunkel" : "hell";
     const page = await neueSeite(browser, { dunkel });
     await oeffne(page, SEITE);
+    // Teile einzeln (für Gegenproben): UPLANT_NUR=extrem2,quizze … — dann ohne Dunkelmodus und Notation.
+    const NUR = (process.env.UPLANT_NUR || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (!dunkel) {
-      await geruest(page);
-      await hoehere(page);
-      await kruemmung(page);
-      await extrem2(page);
-      await wendepunkte(page);
-      await schema(page);
-      await global(page);
-      await fstrich(page);
-      await scharen(page);
-      await steckbrief(page);
-      await optimierung(page);
-      await newton(page);
-      await stolperstelle(page);
-      await quizze(page);
-      await pruefeTermleser(page, bericht);
-      await aufgaben(page);
-    } else {
+      const teile = { geruest, hoehere, kruemmung, extrem2, wendepunkte, schema, global, fstrich, scharen, steckbrief,
+        optimierung, newton, stolperstelle, quizze, termleser: (pg) => pruefeTermleser(pg, bericht), aufgaben };
+      for (const [name, teil] of Object.entries(teile)) if (!NUR.length || NUR.includes(name)) await teil(page);
+    } else if (!NUR.length) {
       await pruefeKontrast(page, bericht, "dunkel");
     }
-    await pruefeNotation(page, bericht, wo);
+    if (!NUR.length) await pruefeNotation(page, bericht, wo);
     for (const s of page.stoerungen) pruefe(false, `${wo}: ${s}`);
     await page.close();
   }
