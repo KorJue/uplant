@@ -586,6 +586,16 @@ sind gegeben oder „gemessen“, Radien werden nie aus Flächen oder Volumen zu
 bräuchte die Quadratwurzel). Gemeinsam ist auch die Formelsammlung (`formelsammlung.pdf`, Präfix
 `kp`).
 
+**Gliederung der Physik, Klassen 7–10** (Vorgabe des Projektinhabers): Das Inhaltsverzeichnis eines Physik-Schulbuchs für
+Rheinland-Pfalz, dessen zwölf Kapitel die Themenfelder des Lehrplans tragen — Akustische Phänomene, Optische Phänomene an
+Grenzflächen, Thermische Ausdehnung in Experiment und Modell, Dynamische Prozesse, Atombau und ionisierende Strahlung, Spannung
+und Induktion, Kosmos und Forschung, Wärmetransporte und ihre Beeinflussung, Gesetzmäßigkeiten im elektrischen Stromkreis,
+Energiebilanzen und Wirkungsgrade, Sensoren im Alltag, Praxis und Forschung —, steht mit allen Teilkapiteln, Methoden- und
+Blickpunktseiten in `physik/themenfelder-7-10.md`. Eine neue Physikeinheit nimmt Titel, Teilkapitel und Reihenfolge von dort;
+welche Klassenstufe ein Themenfeld bekommt, sagt das Verzeichnis nicht — das legt der Projektinhaber fest (bisher: Thermische
+Ausdehnung in Klasse 8). Weicht eine Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel
+hinausgehen).
+
 Die **Physikseiten** (`physik/`, bisher Klasse 8: die Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
 Bauplan und derselben Arbeitsanweisung wie die Mathematikseiten: Kontrollfrage je Abschnitt, Vernetzung,
 Formelsammlung als gerechnetes PDF, acht Übungsaufgaben über `mountUebungsaufgaben()`, Selbsteinschätzung,
