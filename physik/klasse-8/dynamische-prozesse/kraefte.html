@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wie Kräfte wirken</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 8</a><span class="sep">/</span>
+  <a href="index.html">Dynamische Prozesse</a><span class="sep">/</span>
+  2. Wie Kräfte wirken
+</nav>
+<header class="page-header">
+  <h1>Wie Kräfte wirken</h1>
+  <p>Ein Selbstlernpfad: Trägheit, Kräfte messen, Kraft und Beschleunigung, Reibung, Gewichtskraft, Kräfte zusammensetzen und das Wechselwirkungsprinzip — mit Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Ein Fußball fliegt erst, wenn man ihn tritt; ein Schlitten wird langsamer, wenn niemand mehr schiebt; zwei Skater, die sich abstoßen, rollen beide davon. Hinter jeder Bewegungsänderung steckt eine <span class="term">Kraft</span> — und Kräfte wirken immer zwischen zwei Körpern. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>das <span class="term">Trägheitsgesetz</span> anwenden und erklären, was die <span class="term">Masse</span> mit der Trägheit zu tun hat</li>
+      <li>Kräfte als Pfeile darstellen und mit einem <span class="term">Federkraftmesser</span> messen</li>
+      <li>mit der Grundgleichung F = m · a rechnen und die Einheit <span class="term">Newton</span> erklären</li>
+      <li><span class="term">Haftreibung</span>, <span class="term">Gleitreibung</span> und <span class="term">Rollreibung</span> unterscheiden und ihre Wirkung berechnen</li>
+      <li>die <span class="term">Gewichtskraft</span> mit F<sub>G</sub> = m · g berechnen und von der Masse unterscheiden</li>
+      <li>mehrere Kräfte zu einer <span class="term">resultierenden Kraft</span> zusammensetzen</li>
+      <li>das <span class="term">Wechselwirkungsprinzip</span> anwenden und vom Kräftegleichgewicht unterscheiden</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="koerper-in-bewegung.html">Thema 1</a> die <a href="koerper-in-bewegung.html#sec-gleichfoermig">gleichförmige Bewegung</a>, die <a href="koerper-in-bewegung.html#sec-beschleunigung">Beschleunigung</a> und die <a href="koerper-in-bewegung.html#sec-vektoren">Vektoren</a>; aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">proportionale Zuordnungen</a>.</p>
+  </section>
+
+  <!-- 1. Trägheit -->
+  <section class="card" id="sec-traegheit">
+    <h2>1. Körper sind träge und schwer</h2>
+    <p>Ein Bus fährt mit 8 m/s und bremst dann kräftig, bis er nach 2 s steht. Auf seinem glatten Boden liegt ein Ball, der fast ohne Reibung rollen kann. Was macht der Ball? Schau dir die Bewegung von der Straße aus und vom Bus aus an. Der Ball ist anfangs 10 m von der vorderen Wand entfernt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zeit t: <input type="range" id="tr-t" min="0" max="2" step="0.1" value="1.2" style="vertical-align:middle;width:12rem"> <span id="tr-t-anzeige" class="wert farbe-orange"></span></label>
+        <label>Sicht:
+          <select id="tr-sicht" class="eingabe" style="padding:0.4rem">
+            <option value="strasse" selected>von der Straße aus</option>
+            <option value="bus">aus dem Bus</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="tr-mount"></div>
+      <div class="th-bilanz" id="tr-bilanz"></div>
+      <div id="tr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Trägheitsgesetz</span>
+      Ein Körper bleibt in Ruhe oder bewegt sich gleichförmig geradeaus weiter, solange keine Kraft auf ihn wirkt. Diese Eigenschaft heißt <strong>Trägheit</strong>.<br>
+      Wie träge ein Körper ist, gibt seine <strong>Masse</strong> m an; sie wird in Kilogramm (kg) gemessen. Je größer die Masse, desto schwerer lässt sich der Körper in Bewegung setzen, abbremsen oder umlenken. Massen sind außerdem <em>schwer</em>: Die Erde zieht sie an — das ist Abschnitt 5.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — von der Straße aus gesehen</span>
+      Nach 2 s steht der Bus, seine Vorderwand ist 8 m weitergekommen. Der Ball rollt unbeeinflusst mit 8 m/s weiter: s = v · t = 8 m/s · 2 s = 16 m. Er ist der Vorderwand also um 16 m − 8 m = 8 m näher gekommen und nur noch 2 m von ihr entfernt.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — niemand schleudert den Ball nach vorn</span>
+      Im Bus sieht es so aus, als zöge eine Kraft den Ball nach vorn. Von der Straße aus sieht man: Der Ball macht einfach weiter wie bisher. Gebremst wird der Bus — unter dem Ball weg. Ebenso bei Fahrgästen: Der Sicherheitsgurt übt die Kraft aus, die sie mit dem Auto abbremst.
+    </div>
+    <div class="quiz" id="quiz-traegheit"></div>
+  </section>
+
+  <!-- 2. Kräfte messen -->
+  <section class="card" id="sec-kraft-messen">
+    <h2>2. Kräfte messen</h2>
+    <p>Eine <span class="term">Kraft</span> erkennt man an ihrer Wirkung: Sie verformt einen Körper oder ändert seine Bewegung — sie macht ihn schneller oder langsamer oder lenkt ihn um. Für die Kraft schreibt man F (von englisch <em>force</em>). Eine Kraft ist ein Vektor: Man zeichnet sie als Pfeil, der am Angriffspunkt beginnt, in Richtung der Kraft zeigt und so lang ist wie ihr Betrag. Kräfte misst man in <span class="term">Newton</span> (N); was 1 N genau ist, legt Abschnitt 3 fest. Eine Tafel Schokolade drückt mit etwa 1 N auf die Hand.</p>
+    <p>Ein <span class="term">Federkraftmesser</span> nutzt eine Schraubenfeder: Je stärker man zieht, desto länger wird sie. Die Verlängerung heißt s und wird in Zentimetern (cm) gemessen. Wie hart eine Feder ist, gibt ihre <span class="term">Federkonstante</span> D an: die Kraft je Zentimeter Verlängerung, in N/cm. Zieh mit verschiedenen Kräften an zwei Federn.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Kraft F: <input type="range" id="km-f" min="0" max="5" step="0.25" value="2" style="vertical-align:middle;width:12rem"> <span id="km-f-anzeige" class="wert farbe-rot"></span></label>
+        <label>Feder:
+          <select id="km-feder" class="eingabe" style="padding:0.4rem">
+            <option value="weich" selected>weiche Feder</option>
+            <option value="hart">harte Feder</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="km-mount"></div>
+      <div class="th-bilanz" id="km-bilanz"></div>
+      <div id="km-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Hookesches Gesetz</span>
+      Die Verlängerung einer Schraubenfeder ist proportional zur Kraft, die an ihr zieht (solange man sie nicht überdehnt). Der Quotient heißt <strong>Federkonstante</strong> D:
+      <div class="formula-block">F = D · s &nbsp;&nbsp;&nbsp; D = <span class="bruch gross"><span class="z">F</span><span class="n">s</span></span> &nbsp; in <span class="bruch"><span class="z">N</span><span class="n">cm</span></span></div>
+      Eine harte Feder hat eine große Federkonstante, eine weiche eine kleine. Ein Federkraftmesser hat deshalb eine gleichmäßig eingeteilte Skala.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — welche Feder ist es?</span>
+      Eine Feder wird durch 3 N um 6 cm länger. D = F : s = 3 N : 6 cm = 0,5 N/cm — die weiche Feder. Mit 4,5 N würde sie s = F : D = 4,5 N : 0,5 N/cm = 9 cm länger.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Verlängerung, nicht Länge</span>
+      Proportional zur Kraft ist die <em>Verlängerung</em> s, nicht die ganze Länge der Feder. Eine 10 cm lange Feder, die mit 2 N auf 14 cm gedehnt wird, hat s = 4 cm und D = 2 N : 4 cm = 0,5 N/cm — nicht 2 N : 14 cm.
+    </div>
+    <div class="quiz" id="quiz-kraft-messen"></div>
+  </section>
+
+  <!-- 3. Kraft und Beschleunigung -->
+  <section class="card" id="sec-kraft-bewegung">
+    <h2>3. Kräfte ändern Bewegungen: F = m · a</h2>
+    <p>Ein Wagen der Masse m steht auf einer Fahrbahn, auf der er fast ohne Reibung rollt. Ein Faden zieht ihn mit der gleichbleibenden Kraft F. Ändere Kraft und Masse und beobachte die Beschleunigung a. Die Marken zeigen, wo der Wagen alle 0,5 s war; rechts steht die Beschleunigung über der Kraft, für die eingestellte Masse.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Kraft F: <input type="range" id="fm-f" min="0" max="4" step="0.5" value="2" style="vertical-align:middle;width:8rem"> <span id="fm-f-anzeige" class="wert farbe-rot"></span></label>
+        <label>Masse m: <input type="range" id="fm-m" min="0.5" max="4" step="0.5" value="1" style="vertical-align:middle;width:8rem"> <span id="fm-m-anzeige" class="wert farbe-blau"></span></label>
+        <label>Zeit t: <input type="range" id="fm-t" min="0" max="2" step="0.25" value="2" style="vertical-align:middle;width:8rem"> <span id="fm-t-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="fm-mount"></div>
+      <div class="th-bilanz" id="fm-bilanz"></div>
+      <div id="fm-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Grundgleichung der Mechanik</span>
+      Bei gleicher Masse ist die Beschleunigung proportional zur Kraft; bei gleicher Kraft ist sie umso kleiner, je größer die Masse ist. Zusammen:
+      <div class="formula-block">F = m · a &nbsp;&nbsp;&nbsp; a = <span class="bruch gross"><span class="z">F</span><span class="n">m</span></span></div>
+      Damit ist das Newton festgelegt: <strong>1 N</strong> ist die Kraft, die einen Körper der Masse 1 kg mit 1 m/s² beschleunigt, 1 N = 1 kg · m/s². Ohne Kraft ist a = 0 — das Trägheitsgesetz aus Abschnitt 1.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Kinderwagen</span>
+      Caroline schiebt einen Kinderwagen (m = 20 kg) mit 30 N an; die Reibung sei vernachlässigbar. a = F : m = 30 N : 20 kg = 1,5 m/s². Nach 2 s ist er v = a · t = 1,5 m/s² · 2 s = 3 m/s schnell.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Kraft macht schneller, nicht „schnell“</span>
+      Eine gleichbleibende Kraft erzeugt keine gleichbleibende Geschwindigkeit, sondern eine gleichbleibende <em>Beschleunigung</em>: Der Wagen wird immer schneller, solange gezogen wird. Lässt die Kraft nach, rollt er mit der erreichten Geschwindigkeit weiter.
+    </div>
+    <div class="quiz" id="quiz-kraft-bewegung"></div>
+  </section>
+
+  <!-- 4. Reibung -->
+  <section class="card" id="sec-reibung">
+    <h2>4. Reibungskräfte</h2>
+    <p>Michael zieht eine 4 kg schwere Kiste über den Boden. Gegen die Zugkraft F wirkt die <span class="term">Reibungskraft</span> F<sub>R</sub>. Solange die Kiste ruht, ist es <span class="term">Haftreibung</span>: Sie ist genau so groß wie die Zugkraft, aber höchstens 16 N (gemessen). Rutscht die Kiste, wirkt die kleinere <span class="term">Gleitreibung</span> von 10 N. Auf Rollen wirkt nur die <span class="term">Rollreibung</span>. Was übrig bleibt, die <span class="term">resultierende Kraft</span> F<sub>res</sub> = F − F<sub>R</sub>, beschleunigt die Kiste. Jede Stellung des Reglers ist ein neuer Versuch mit ruhender Kiste.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zugkraft F: <input type="range" id="rb-f" min="0" max="24" step="1" value="12" style="vertical-align:middle;width:12rem"> <span id="rb-f-anzeige" class="wert farbe-rot"></span></label>
+        <label>Unterlage:
+          <select id="rb-art" class="eingabe" style="padding:0.4rem">
+            <option value="boden" selected>Kiste auf dem Boden</option>
+            <option value="rollen">Kiste auf Rollen</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="rb-mount"></div>
+      <div class="th-bilanz" id="rb-bilanz"></div>
+      <div id="rb-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Drei Arten von Reibung</span>
+      <ul>
+        <li><strong>Haftreibung</strong> hält einen ruhenden Körper fest. Sie ist so groß wie die Kraft, die an ihm zieht — bis zu einem Höchstwert.</li>
+        <li><strong>Gleitreibung</strong> bremst einen rutschenden Körper. Sie ist kleiner als die größte Haftreibung: Ist die Kiste einmal in Bewegung, geht es leichter.</li>
+        <li><strong>Rollreibung</strong> ist noch viel kleiner — deshalb erfand man das Rad.</li>
+      </ul>
+      Reibung hängt von den Oberflächen ab und davon, wie stark der Körper auf die Unterlage drückt. Bewegt sich die Kiste, gilt F<sub>res</sub> = F − F<sub>R</sub> und a = F<sub>res</sub> : m.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die rutschende Kiste</span>
+      Michael zieht mit 18 N, mehr als die größte Haftreibung von 16 N: Die Kiste rutscht. F<sub>res</sub> = 18 N − 10 N = 8 N, also a = 8 N : 4 kg = 2 m/s².
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Haftreibung ist keine feste Zahl</span>
+      Zieht Michael mit 6 N und die Kiste rührt sich nicht, ist die Haftreibung 6 N — nicht 16 N. Wäre sie 16 N, bliebe eine Kraft von 10 N nach hinten, und die Kiste müsste auf Michael zurutschen. 16 N ist nur der Höchstwert.
+    </div>
+    <div class="quiz" id="quiz-reibung"></div>
+  </section>
+
+  <!-- 5. Gewichtskraft -->
+  <section class="card" id="sec-gewichtskraft">
+    <h2>5. Schwerkraft und Masse</h2>
+    <p>Die Erde zieht jeden Körper an. Diese Kraft heißt <span class="term">Gewichtskraft</span> F<sub>G</sub>. Sie ist proportional zur Masse; der Faktor heißt <span class="term">Ortsfaktor</span> g und hängt davon ab, wo man ist: auf der Erde 9,81 N/kg (Newton je Kilogramm), auf dem Mond nur 1,62 N/kg. Eine Balkenwaage vergleicht Massen, ein Federkraftmesser misst Kräfte. Wähle Ort und Masse.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Masse m: <input type="range" id="gk-m" min="0.5" max="20" step="0.5" value="5" style="vertical-align:middle;width:12rem"> <span id="gk-m-anzeige" class="wert farbe-blau"></span></label>
+        <label>Ort:
+          <select id="gk-ort" class="eingabe" style="padding:0.4rem">
+            <option value="erde" selected>Erde</option>
+            <option value="mond">Mond</option>
+            <option value="mars">Mars</option>
+            <option value="jupiter">Jupiter</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="gk-mount"></div>
+      <div class="th-bilanz" id="gk-bilanz"></div>
+      <div id="gk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Gewichtskraft und Masse</span>
+      <div class="formula-block">F<sub>G</sub> = m · g &nbsp;&nbsp;&nbsp; g<sub>Erde</sub> = 9,81 <span class="bruch"><span class="z">N</span><span class="n">kg</span></span> &nbsp;&nbsp; g<sub>Mond</sub> = 1,62 <span class="bruch"><span class="z">N</span><span class="n">kg</span></span></div>
+      Die Masse eines Körpers ist überall gleich, seine Gewichtskraft nicht. Fällt ein Körper frei, beschleunigt ihn seine Gewichtskraft: a = F<sub>G</sub> : m = g. Deshalb fallen ohne Luftwiderstand alle Körper gleich schnell, auf der Erde mit 9,81 m/s² — denn 1 N/kg = 1 m/s².
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Astronaut</span>
+      Ein Astronaut hat mit Anzug eine Masse von 150 kg. Auf der Erde: F<sub>G</sub> = 150 kg · 9,81 N/kg = 1471,5 N. Auf dem Mond: F<sub>G</sub> = 150 kg · 1,62 N/kg = 243 N — etwa so viel wie ein 25-kg-Rucksack auf der Erde. Seine Masse bleibt 150 kg: Anschieben und Abbremsen sind auf dem Mond genauso schwer.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Kilogramm ist keine Kraft</span>
+      Im Alltag sagt man „Ich wiege 50 kg“. Physikalisch ist 50 kg die Masse; die Gewichtskraft ist 50 kg · 9,81 N/kg = 490,5 N. Auf dem Mond zeigte eine Federwaage, die in kg beschriftet ist, nur noch rund 8,3 kg an — obwohl die Masse dieselbe ist.
+    </div>
+    <p class="hinweis-box">💡 <strong>Schwerelosigkeit:</strong> Astronauten in der Raumstation schweben, obwohl die Erde sie dort noch fast so stark anzieht wie am Boden. Station und Astronauten fallen gemeinsam um die Erde herum — nichts drückt sie gegen den Boden.</p>
+    <div class="quiz" id="quiz-gewichtskraft"></div>
+  </section>
+
+  <!-- 6. Kräfte zusammensetzen -->
+  <section class="card" id="sec-kraefte-addieren">
+    <h2>6. Zusammenwirken von Kräften</h2>
+    <p>Petra und Caroline ziehen gemeinsam einen Schlitten, jede an ihrem eigenen Seil. Die beiden Kräfte F<sub>1</sub> und F<sub>2</sub> kann man durch eine einzige Kraft ersetzen, die dasselbe bewirkt: die resultierende Kraft F<sub>res</sub>. Man findet sie wie bei den Geschwindigkeiten in Thema 1 mit Pfeilen: Beide Pfeile beginnen am Schlitten; ergänzt man sie zu einem Parallelogramm, ist dessen Diagonale die resultierende Kraft. Ein Kästchen steht für 20 N. Stell die Kräfte und den Winkel zwischen den Seilen ein.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>F<sub>1</sub>: <input type="range" id="ka-f1" min="20" max="100" step="10" value="80" style="vertical-align:middle;width:8rem"> <span id="ka-f1-anzeige" class="wert farbe-rot"></span></label>
+        <label>F<sub>2</sub>: <input type="range" id="ka-f2" min="20" max="100" step="10" value="60" style="vertical-align:middle;width:8rem"> <span id="ka-f2-anzeige" class="wert farbe-orange"></span></label>
+        <label>Winkel: <input type="range" id="ka-w" min="0" max="180" step="15" value="60" style="vertical-align:middle;width:8rem"> <span id="ka-w-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="ka-mount"></div>
+      <div class="th-bilanz" id="ka-bilanz"></div>
+      <div id="ka-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Kräfte zusammensetzen</span>
+      <ul>
+        <li>Gleiche Richtung: F<sub>res</sub> = F<sub>1</sub> + F<sub>2</sub>.</li>
+        <li>Entgegengesetzte Richtung: F<sub>res</sub> = F<sub>1</sub> − F<sub>2</sub>, in Richtung der größeren Kraft.</li>
+        <li>Andere Winkel: Kräfteparallelogramm maßstäblich zeichnen, die Diagonale messen.</li>
+      </ul>
+      Ist F<sub>res</sub> = 0, herrscht <strong>Kräftegleichgewicht</strong>: Der Körper bleibt in Ruhe oder bewegt sich gleichförmig weiter — wie ohne Kraft.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Tauziehen</span>
+      Links ziehen Thomas mit 250 N und Johannes mit 200 N, rechts Michael mit 300 N und Simone mit 180 N. Links: 450 N, rechts: 480 N. F<sub>res</sub> = 480 N − 450 N = 30 N nach rechts — die rechte Mannschaft gewinnt langsam an Boden.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — schräge Kräfte nicht einfach addieren</span>
+      Ziehen beide mit 60 N und die Seile bilden 120°, ist F<sub>res</sub> nicht 120 N, sondern nur 60 N: Ein großer Teil der Kräfte hebt sich auf. Je größer der Winkel, desto kleiner die resultierende Kraft.
+    </div>
+    <div class="quiz" id="quiz-kraefte-addieren"></div>
+  </section>
+
+  <!-- 7. Wechselwirkung -->
+  <section class="card" id="sec-wechselwirkung">
+    <h2>7. Das Wechselwirkungsprinzip</h2>
+    <p>Simone und Thomas stehen auf Skateboards und stoßen sich voneinander ab. Simone drückt 0,5 s lang mit der Kraft F gegen Thomas — und spürt selbst, wie Thomas mit derselben Kraft zurückdrückt. Beide werden beschleunigt, nach Abschnitt 3 mit a = F : m, und rollen danach gleichförmig auseinander. Ändere die Massen und die Kraft.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>m<sub>Simone</sub>: <input type="range" id="ww-m1" min="30" max="90" step="5" value="50" style="vertical-align:middle;width:7rem"> <span id="ww-m1-anzeige" class="wert farbe-violett"></span></label>
+        <label>m<sub>Thomas</sub>: <input type="range" id="ww-m2" min="30" max="90" step="5" value="75" style="vertical-align:middle;width:7rem"> <span id="ww-m2-anzeige" class="wert farbe-blau"></span></label>
+        <label>Kraft F: <input type="range" id="ww-f" min="50" max="300" step="25" value="150" style="vertical-align:middle;width:7rem"> <span id="ww-f-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Zeit t: <input type="range" id="ww-t" min="0" max="3" step="0.25" value="0.25" style="vertical-align:middle;width:14rem"> <span id="ww-t-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="ww-mount"></div>
+      <div class="th-bilanz" id="ww-bilanz"></div>
+      <div id="ww-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Wechselwirkungsprinzip</span>
+      Übt ein Körper A auf einen Körper B eine Kraft aus, so übt B auf A eine gleich große, entgegengesetzt gerichtete Kraft aus:
+      <div class="formula-block">F<sub>A auf B</sub> = − F<sub>B auf A</sub></div>
+      Die beiden Kräfte greifen an <em>verschiedenen</em> Körpern an. Deshalb heben sie sich nicht auf: Jede beschleunigt ihren Körper. Der leichtere wird stärker beschleunigt; nach dem Abstoßen ist m · v für beide gleich groß.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Abstoßen mit 150 N</span>
+      Simone (50 kg) und Thomas (75 kg) drücken 0,5 s lang mit 150 N. Simone: a = 150 N : 50 kg = 3 m/s², danach v = 3 m/s² · 0,5 s = 1,5 m/s. Thomas: a = 150 N : 75 kg = 2 m/s², v = 1 m/s. Probe: 50 kg · 1,5 m/s = 75 kg · 1 m/s = 75 kg · m/s.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Wechselwirkung ist kein Kräftegleichgewicht</span>
+      Ein Buch liegt auf dem Tisch: Seine Gewichtskraft und die Kraft des Tisches nach oben greifen <em>beide am Buch</em> an und sind im Gleichgewicht. Die Wechselwirkungspartnerin der Gewichtskraft ist eine andere Kraft: Das Buch zieht die Erde mit gleich großer Kraft an.
+    </div>
+    <div class="quiz" id="quiz-wechselwirkung"></div>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="koerper-in-bewegung.html#sec-beschleunigung">Der beschleunigten Bewegung</a> aus Thema 1 — a = Δv : Δt, v = a · t und s = ½ · a · t² beschreiben, <em>wie</em> sich ein Körper bewegt; F = m · a sagt, <em>warum</em>.</li>
+      <li><strong>Baut auf:</strong> <a href="koerper-in-bewegung.html#sec-vektoren">Den Vektoren</a> aus Thema 1 — Kräfte setzt man mit Pfeilen zusammen wie Geschwindigkeiten.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">Proportionalen Zuordnungen</a> — Verlängerung und Kraft (Hooke), Gewichtskraft und Masse, Beschleunigung und Kraft.</li>
+      <li><strong>Gleiche Struktur:</strong> Federkonstante D, Ortsfaktor g und Masse m sind Proportionalitätsfaktoren: F = D · s, F<sub>G</sub> = m · g, F = m · a.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="kraftwandler.html">Thema 3 „Werkzeuge erleichtern die Arbeit“</a> — mit schiefer Ebene, Hebel und Flaschenzug hebt man eine große Gewichtskraft mit einer kleinen Kraft, muss dafür aber einen längeren Weg gehen.</li>
+      <li><strong>Führt weiter zu:</strong> Dem Basiskonzept Wechselwirkung in anderen Themenfeldern: Auch magnetische und elektrische Kräfte treten immer paarweise auf.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Geschwindigkeit, Mittelwert, Beschleunigung und Diagramme der Bewegungen; Trägheit, Kraft und Federkraftmesser, F = m · a, Reibung, Gewichtskraft, Kräfte zusammensetzen und Wechselwirkung; schiefe Ebene, Arbeit, Hebel und Flaschenzug — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Videoanalyse und Anhalteweg stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 49,05. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-traegheit">Ich kann das Trägheitsgesetz anwenden und erklären, was die Masse mit der Trägheit zu tun hat.</li>
+      <li data-abschnitt="sec-kraft-messen">Ich kann Kräfte als Pfeile darstellen und mit einem Federkraftmesser messen.</li>
+      <li data-abschnitt="sec-kraft-bewegung">Ich kann mit F = m · a rechnen und erklären, was 1 Newton ist.</li>
+      <li data-abschnitt="sec-reibung">Ich kann Haft-, Gleit- und Rollreibung unterscheiden und ihre Wirkung berechnen.</li>
+      <li data-abschnitt="sec-gewichtskraft">Ich kann die Gewichtskraft berechnen und von der Masse unterscheiden.</li>
+      <li data-abschnitt="sec-kraefte-addieren">Ich kann mehrere Kräfte zu einer resultierenden Kraft zusammensetzen.</li>
+      <li data-abschnitt="sec-wechselwirkung">Ich kann das Wechselwirkungsprinzip anwenden und vom Kräftegleichgewicht unterscheiden.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="kraefte-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Dynamische Prozesse</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="kraefte.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Körper in Bewegung</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 8</a><span class="sep">/</span>
+  <a href="index.html">Dynamische Prozesse</a><span class="sep">/</span>
+  1. Körper in Bewegung
+</nav>
+<header class="page-header">
+  <h1>Körper in Bewegung</h1>
+  <p>Ein Selbstlernpfad: gleichförmige Bewegung und Geschwindigkeit, Messungenauigkeiten, Durchschnitts- und Momentangeschwindigkeit, Geschwindigkeit als Vektor und die gleichmäßig beschleunigte Bewegung — mit Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Ein Radfahrer rollt gleichmäßig dahin, ein Auto fährt an der Ampel los, ein Boot treibt auf dem Fluss ab. Um Bewegungen zu beschreiben, misst man Wege und Zeiten — und rechnet daraus Geschwindigkeiten und Beschleunigungen. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>eine <span class="term">gleichförmige Bewegung</span> im Zeit-Weg-Diagramm darstellen und ihre <span class="term">Geschwindigkeit</span> berechnen und umrechnen</li>
+      <li>aus einer Messreihe den <span class="term">Mittelwert</span> bilden und die <span class="term">Messungenauigkeit</span> angeben</li>
+      <li><span class="term">Durchschnittsgeschwindigkeit</span> und <span class="term">Momentangeschwindigkeit</span> unterscheiden</li>
+      <li>Geschwindigkeiten als <span class="term">Vektoren</span> mit Pfeilen darstellen und zusammensetzen</li>
+      <li>die <span class="term">Beschleunigung</span> berechnen und den Weg einer gleichmäßig beschleunigten Bewegung aus dem Zeit-Geschwindigkeit-Diagramm bestimmen</li>
+      <li>eine Bewegung aus Einzelbildern einer <span class="term">Videoanalyse</span> auswerten <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">proportionale Zuordnungen</a>, das <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/01-daten-und-haeufigkeiten/index.html#sec-mittelwerte">arithmetische Mittel</a> und den <a href="../../../mathematik/grundwissen-5-10/02-geometrie/07-flaechenberechnungen/index.html#sec-dreieck">Flächeninhalt eines Dreiecks</a>.</p>
+  </section>
+
+  <!-- 1. Gleichförmige Bewegung -->
+  <section class="card" id="sec-gleichfoermig">
+    <h2>1. Einfache Bewegungen: die gleichförmige Bewegung</h2>
+    <p>Wer etwas misst, vergleicht es mit einer <span class="term">Einheit</span>: Eine Strecke von 24 m ist 24-mal so lang wie ein Meter. Jede physikalische Größe ist ein Produkt aus <span class="term">Zahlenwert</span> und Einheit, 24 m = 24 · 1 m. Ohne Einheit ist die Angabe nichts wert — 24 was?</p>
+    <p>Simone fährt mit dem Fahrrad auf einer geraden Straße. Den zurückgelegten Weg nennt man s und misst ihn in Metern (m), die Zeit t in Sekunden (s). Kommt in jeder Sekunde gleich viel Weg dazu, bewegt sie sich <span class="term">gleichförmig</span>. Ihre Geschwindigkeit v gibt an, wie viel Weg in einer Sekunde dazukommt: v = s : t, gemessen in Metern je Sekunde (m/s). Im Alltag misst man Geschwindigkeiten in Kilometern je Stunde (km/h). Ändere Geschwindigkeit und Zeit: Die Marken auf der Straße zeigen, wo Simone nach jeder vollen Sekunde war.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Geschwindigkeit v: <input type="range" id="gf-v" min="1" max="10" step="0.5" value="4" style="vertical-align:middle;width:11rem"> <span id="gf-v-anzeige" class="wert farbe-blau"></span></label>
+        <label>Zeit t: <input type="range" id="gf-t" min="0" max="10" step="0.5" value="6" style="vertical-align:middle;width:11rem"> <span id="gf-t-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="gf-mount"></div>
+      <div class="th-bilanz" id="gf-bilanz"></div>
+      <div id="gf-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Gleichförmige Bewegung</span>
+      Bei einer gleichförmigen Bewegung kommt in gleichen Zeiten gleich viel Weg dazu: Der Weg ist proportional zur Zeit, im Zeit-Weg-Diagramm liegen alle Punkte auf einer Geraden durch den Ursprung. Je steiler die Gerade, desto größer die Geschwindigkeit:
+      <div class="formula-block">v = <span class="bruch gross"><span class="z">s</span><span class="n">t</span></span> &nbsp;&nbsp; s = v · t &nbsp;&nbsp; t = <span class="bruch gross"><span class="z">s</span><span class="n">v</span></span> &nbsp;&nbsp;&nbsp; 1 <span class="bruch"><span class="z">m</span><span class="n">s</span></span> = 3,6 <span class="bruch"><span class="z">km</span><span class="n">h</span></span></div>
+      Warum 3,6? In einer Stunde (3600 s) kommt man mit 1 m/s 3600 m = 3,6 km weit.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein ICE auf freier Strecke</span>
+      Ein ICE fährt gleichförmig mit 300 km/h. In m/s: 300 : 3,6 ≈ 83,33 m/s. In einer Minute (60 s) legt er s = v · t = 83,33 m/s · 60 s ≈ 5000 m = 5 km zurück — so viel wie ein Fußgänger in einer Stunde.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — beim Umrechnen teilen, nicht malnehmen</span>
+      Von km/h nach m/s wird durch 3,6 geteilt: 36 km/h sind 10 m/s. Wer malnimmt, erhält 129,6 m/s — schneller als ein Rennwagen. Probe: Die Zahl in m/s ist immer die kleinere.
+    </div>
+    <div class="quiz" id="quiz-gleichfoermig"></div>
+  </section>
+
+  <!-- 2. Messungenauigkeiten -->
+  <section class="card" id="sec-messfehler">
+    <h2>2. Messungenauigkeiten berücksichtigen</h2>
+    <p>Petra läuft 50 m, und zehn Mitschülerinnen und Mitschüler stoppen gleichzeitig die Zeit. Keine zwei Stoppuhren zeigen dasselbe: Jeder drückt beim Start und beim Ziel etwas zu früh oder zu spät. Solche <span class="term">zufälligen Fehler</span> streuen nach beiden Seiten. Deshalb misst man mehrmals und bildet den <span class="term">Mittelwert</span> t̄ (gelesen „t quer“): alle Messwerte addieren und durch ihre Anzahl teilen. Die größte Abweichung eines Messwerts vom Mittelwert heißt hier <span class="term">Messunsicherheit</span> u. Nimm eine Messung nach der anderen dazu.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Anzahl der Messungen: <input type="range" id="mf-n" min="1" max="10" step="1" value="10" style="vertical-align:middle;width:12rem"> <span id="mf-n-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="mf-mount"></div>
+      <div class="th-bilanz" id="mf-bilanz"></div>
+      <div id="mf-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Mittelwert und Messunsicherheit</span>
+      Aus n Messwerten t<sub>1</sub>, t<sub>2</sub>, …, t<sub>n</sub>:
+      <div class="formula-block">t̄ = <span class="bruch gross"><span class="z">t<sub>1</sub> + t<sub>2</sub> + … + t<sub>n</sub></span><span class="n">n</span></span> &nbsp;&nbsp;&nbsp; Ergebnis: t = t̄ ± u</div>
+      u ist die größte Abweichung eines Messwerts vom Mittelwert. Der wahre Wert liegt mit großer Sicherheit zwischen t̄ − u und t̄ + u. Ein Ergebnis gibt man nicht genauer an, als gemessen wurde.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — eine Kugel auf der Rollbahn</span>
+      Eine Kugel rollt eine 2,0 m lange Bahn hinab. Fünf Messungen: 1,4 s; 1,6 s; 1,5 s; 1,3 s; 1,7 s.<br>
+      t̄ = (1,4 + 1,6 + 1,5 + 1,3 + 1,7) s : 5 = 7,5 s : 5 = 1,5 s. Die größte Abweichung ist 0,2 s, also t = (1,5 ± 0,2) s.<br>
+      Mittlere Geschwindigkeit: v = 2,0 m : 1,5 s ≈ 1,33 m/s; sie liegt zwischen 2,0 m : 1,7 s ≈ 1,18 m/s und 2,0 m : 1,3 s ≈ 1,54 m/s.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Taschenrechner misst nicht genauer</span>
+      50 m : 8,0 s = 6,25 m/s — aber die Zeit ist nur auf Zehntelsekunden bekannt und schwankt um 0,3 s. „6,250 m/s“ täuscht eine Genauigkeit vor, die es nicht gibt. Sinnvoll ist v ≈ 6,3 m/s, mit so vielen Ziffern wie die Zeit. Und: Ein <em>systematischer</em> Fehler — eine Stoppuhr, die immer zu spät startet — verschwindet auch im Mittelwert nicht.
+    </div>
+    <div class="quiz" id="quiz-messfehler"></div>
+  </section>
+
+  <!-- 3. Durchschnitts- und Momentangeschwindigkeit -->
+  <section class="card" id="sec-momentan">
+    <h2>3. Die Geschwindigkeit ändert sich</h2>
+    <p>Michael fährt mit dem Auto los, fährt eine Weile gleichmäßig und bremst an der nächsten Ampel. Die Kurve im Diagramm ist aus einer Messung entstanden. Für eine Änderung schreibt man in der Physik den griechischen Buchstaben Δ („Delta“): Δt ist eine Zeitspanne, Δs der Weg, der in ihr dazukommt. Die <span class="term">Durchschnittsgeschwindigkeit</span> in dieser Zeitspanne ist Δs : Δt. Der Tacho zeigt dagegen die <span class="term">Momentangeschwindigkeit</span> — wie schnell das Auto in genau einem Augenblick ist. Wähle einen Zeitpunkt und mach die Zeitspanne immer kleiner.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zeitpunkt t: <input type="range" id="mo-t" min="0" max="19.5" step="0.5" value="2" style="vertical-align:middle;width:11rem"> <span id="mo-t-anzeige" class="wert farbe-orange"></span></label>
+        <label>Zeitspanne Δt: <input type="range" id="mo-dt" min="0" max="5" step="1" value="0" style="vertical-align:middle;width:9rem"> <span id="mo-dt-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="mo-mount"></div>
+      <div class="th-bilanz" id="mo-bilanz"></div>
+      <div id="mo-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Durchschnitts- und Momentangeschwindigkeit</span>
+      Die Durchschnittsgeschwindigkeit in einer Zeitspanne Δt ist
+      <div class="formula-block">v = <span class="bruch gross"><span class="z">Δs</span><span class="n">Δt</span></span></div>
+      Im Zeit-Weg-Diagramm ist sie die Steigung der Strecke zwischen Anfang und Ende der Zeitspanne. Macht man Δt sehr klein, erhält man die Momentangeschwindigkeit: Sie gibt an, wie steil die Kurve in diesem Augenblick ist. Eine gekrümmte Kurve heißt: Die Geschwindigkeit ändert sich.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Michaels ganze Fahrt</span>
+      Nach 20 s steht Michael an der Ampel, 225 m vom Start. Seine Durchschnittsgeschwindigkeit: v = 225 m : 20 s = 11,25 m/s = 40,5 km/h. Der Tacho hat dabei alles zwischen 0 und 15 m/s = 54 km/h angezeigt — aber nie 11,25 m/s lange festgehalten.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Durchschnitt zweier Geschwindigkeiten</span>
+      Caroline fährt 60 km mit 60 km/h hin und dieselben 60 km mit 40 km/h zurück. Ihre Durchschnittsgeschwindigkeit ist nicht 50 km/h: Hin braucht sie 1 h, zurück 1,5 h, also v = 120 km : 2,5 h = 48 km/h. Sie fährt länger langsam als schnell.
+    </div>
+    <div class="quiz" id="quiz-momentan"></div>
+  </section>
+
+  <!-- 4. Vektoren -->
+  <section class="card" id="sec-vektoren">
+    <h2>4. Vektoren: Geschwindigkeit hat eine Richtung</h2>
+    <p>Mit 3 m/s nach Norden ist etwas anderes als mit 3 m/s nach Süden. Größen, zu denen eine Richtung gehört, heißen <span class="term">vektorielle Größen</span> oder kurz <span class="term">Vektoren</span>. Man zeichnet sie als Pfeil: Die Länge gibt den Betrag an (hier: ein Kästchen für 1 m/s), die Spitze die Richtung. Johannes rudert über einen Fluss. Sein Boot fährt mit v<sub>B</sub> gegenüber dem Wasser, das Wasser fließt mit v<sub>F</sub> nach rechts. Wie schnell und wohin bewegt sich das Boot gegenüber dem Ufer? Man hängt die Pfeile aneinander: Der Pfeil vom Anfang bis zur letzten Spitze ist die Gesamtgeschwindigkeit v. Der Winkel gibt an, wohin der Bug zeigt: 0° mit der Strömung, 180° gegen sie.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Boot v<sub>B</sub>: <input type="range" id="ve-vb" min="1" max="5" step="0.5" value="3" style="vertical-align:middle;width:8rem"> <span id="ve-vb-anzeige" class="wert farbe-blau"></span></label>
+        <label>Fluss v<sub>F</sub>: <input type="range" id="ve-vf" min="0.5" max="3" step="0.5" value="1.5" style="vertical-align:middle;width:8rem"> <span id="ve-vf-anzeige" class="wert farbe-orange"></span></label>
+        <label>Winkel: <input type="range" id="ve-w" min="0" max="180" step="15" value="90" style="vertical-align:middle;width:8rem"> <span id="ve-w-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="ve-mount"></div>
+      <div class="th-bilanz" id="ve-bilanz"></div>
+      <div id="ve-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Vektoren zusammensetzen</span>
+      Zwei Geschwindigkeiten setzt man zusammen, indem man ihre Pfeile aneinanderhängt.
+      <ul>
+        <li>Gleiche Richtung: Die Beträge werden addiert, v = v<sub>1</sub> + v<sub>2</sub>.</li>
+        <li>Entgegengesetzte Richtung: Der kleinere Betrag wird vom größeren abgezogen; v zeigt in die Richtung des größeren.</li>
+        <li>Andere Richtungen: Pfeile maßstäblich zeichnen und die Länge des Ergebnispfeils messen.</li>
+      </ul>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Flugzeug im Wind</span>
+      Ein Flugzeug fliegt mit 250 km/h gegenüber der Luft. Bei 50 km/h Gegenwind kommt es gegenüber dem Boden mit 250 km/h − 50 km/h = 200 km/h voran, bei Rückenwind mit 300 km/h. Für 600 km braucht es also 3 h gegen den Wind und 2 h mit ihm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Beträge nur bei gleicher Richtung addieren</span>
+      Rudert Johannes mit 3 m/s quer zur Strömung von 1,5 m/s, ist das Boot nicht 4,5 m/s schnell. Der Ergebnispfeil ist gemessen etwa 3,4 Kästchen lang: v ≈ 3,4 m/s — und das Boot treibt dabei schräg flussabwärts.
+    </div>
+    <div class="quiz" id="quiz-vektoren"></div>
+  </section>
+
+  <!-- 5. Beschleunigte Bewegung -->
+  <section class="card" id="sec-beschleunigung">
+    <h2>5. Die gleichmäßig beschleunigte Bewegung</h2>
+    <p>Ein Auto fährt an der Ampel an. Seine Geschwindigkeit wächst in jeder Sekunde um denselben Betrag — es bewegt sich <span class="term">gleichmäßig beschleunigt</span>. Die <span class="term">Beschleunigung</span> a gibt an, um wie viel die Geschwindigkeit je Sekunde zunimmt: a = Δv : Δt, wobei Δv die Änderung der Geschwindigkeit in der Zeitspanne Δt ist. Ihre Einheit ist (m/s) : s = m/s² („Meter je Sekunde zum Quadrat“). Oben siehst du, wo das Auto nach jeder vollen Sekunde war, unten links das Zeit-Geschwindigkeit-Diagramm, rechts das Zeit-Weg-Diagramm.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Beschleunigung a: <input type="range" id="be-a" min="0.5" max="4" step="0.5" value="2" style="vertical-align:middle;width:10rem"> <span id="be-a-anzeige" class="wert farbe-blau"></span></label>
+        <label>Zeit t: <input type="range" id="be-t" min="0" max="6" step="0.5" value="4" style="vertical-align:middle;width:10rem"> <span id="be-t-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="be-mount"></div>
+      <div class="th-bilanz" id="be-bilanz"></div>
+      <div id="be-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Gleichmäßig beschleunigte Bewegung aus dem Stand</span>
+      <div class="formula-block">a = <span class="bruch gross"><span class="z">Δv</span><span class="n">Δt</span></span> &nbsp;&nbsp;&nbsp; v = a · t &nbsp;&nbsp;&nbsp; s = <span class="bruch gross"><span class="z">1</span><span class="n">2</span></span> · v · t = <span class="bruch gross"><span class="z">1</span><span class="n">2</span></span> · a · t²</div>
+      Im Zeit-Geschwindigkeit-Diagramm ist die Linie eine Ursprungsgerade. Der zurückgelegte Weg ist der Flächeninhalt unter ihr — ein Dreieck mit der Grundseite t und der Höhe v. Im Zeit-Weg-Diagramm wird die Kurve deshalb immer steiler. Beim Bremsen nimmt die Geschwindigkeit ab: Δv und a sind dann negativ.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — von 0 auf 100 km/h</span>
+      Ein Auto beschleunigt in 10 s aus dem Stand auf 100 km/h. In m/s: 100 : 3,6 ≈ 27,78 m/s.<br>
+      a = Δv : Δt = 27,78 m/s : 10 s ≈ 2,78 m/s². Weg: s = ½ · v · t = ½ · 27,78 m/s · 10 s ≈ 138,89 m.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — doppelte Zeit, vierfacher Weg</span>
+      Bei a = 2 m/s² ist das Auto nach 2 s 4 m weit, nach 4 s aber 16 m — nicht 8 m. In der doppelten Zeit ist auch die Geschwindigkeit doppelt so groß; das Dreieck unter der Geraden wird doppelt so breit und doppelt so hoch. Der Weg ist nicht proportional zur Zeit.
+    </div>
+    <div class="quiz" id="quiz-beschleunigung"></div>
+  </section>
+
+  <!-- 6. Videoanalyse (optional) -->
+  <section class="card optional-teil" id="sec-videoanalyse">
+    <h2>6. Videoanalyse von Bewegungen <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Dieser Abschnitt zeigt eine Arbeitsweise: wie man eine Bewegung aus einem Video auswertet. Du kannst ihn überspringen und bei den <a href="#sec-vernetzung">Zusammenhängen</a> weitermachen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+    <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Petra filmt eine Kugel, die eine schräge Rinne hinabrollt. Die Kamera nimmt zehn Bilder je Sekunde auf, also alle 0,1 s eines. Legt man die Bilder übereinander, sieht man die Kugel an vielen Orten zugleich. Aus den Orten liest man ab, wie weit die Kugel von Bild zu Bild kommt, und daraus ihre Geschwindigkeit: v ≈ Δs : 0,1 s. Geh die Bilder eines nach dem anderen durch.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Bild: <input type="range" id="va-k" min="0" max="10" step="1" value="5" style="vertical-align:middle;width:14rem"> <span id="va-k-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="va-mount"></div>
+      <div class="th-bilanz" id="va-bilanz"></div>
+      <div id="va-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Auswerten einer Videoanalyse</span>
+      Ort in jedem Bild ablesen, Abstand Δs zum vorigen Bild bilden, v ≈ Δs : Δt rechnen und im Zeit-Geschwindigkeit-Diagramm in der Mitte der Zeitspanne eintragen. Liegen die Punkte auf einer Geraden durch den Ursprung, ist die Bewegung gleichmäßig beschleunigt; ihre Steigung ist die Beschleunigung. Bei gleichförmiger Bewegung wären alle Abstände gleich.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwei Bildabstände</span>
+      Von Bild 3 nach Bild 4 kommt die Kugel 4,2 cm weit: v ≈ 4,2 cm : 0,1 s = 42 cm/s = 0,42 m/s. Von Bild 4 nach Bild 5 sind es 5,4 cm, also 0,54 m/s. In 0,1 s nimmt die Geschwindigkeit um 0,12 m/s zu: a ≈ 0,12 m/s : 0,1 s = 1,2 m/s².
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Ort und Abstand nicht verwechseln</span>
+      In Bild 5 ist die Kugel 15 cm vom Start entfernt — das ist der Ort, nicht der Weg in 0,1 s. Wer 15 cm : 0,1 s rechnet, erhält 1,5 m/s statt 0,54 m/s.
+    </div>
+    <div class="quiz" id="quiz-videoanalyse"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>7. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">Proportionalen Zuordnungen</a> — bei der gleichförmigen Bewegung ist der Weg proportional zur Zeit, v ist der Proportionalitätsfaktor.</li>
+      <li><strong>Baut auf:</strong> Dem <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/01-daten-und-haeufigkeiten/index.html#sec-mittelwerte">arithmetischen Mittel</a> — der Mittelwert einer Messreihe gleicht zufällige Fehler aus.</li>
+      <li><strong>Baut auf:</strong> Dem <a href="../../../mathematik/grundwissen-5-10/02-geometrie/07-flaechenberechnungen/index.html#sec-dreieck">Flächeninhalt eines Dreiecks</a> — der Weg einer beschleunigten Bewegung ist die Dreiecksfläche unter der Geraden im Zeit-Geschwindigkeit-Diagramm.</li>
+      <li><strong>Gleiche Struktur:</strong> Die <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/05-lineare-funktionen/index.html#sec-steigung">Steigung einer Geraden</a> — die Geschwindigkeit ist die Steigung im Zeit-Weg-Diagramm, die Beschleunigung die Steigung im Zeit-Geschwindigkeit-Diagramm.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="kraefte.html">Thema 2 „Wie Kräfte wirken“</a> — warum sich eine Geschwindigkeit überhaupt ändert: Dazu braucht es eine Kraft, und F = m · a verbindet sie mit der Beschleunigung. Kräfte sind wie Geschwindigkeiten Vektoren.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="kraftwandler.html#sec-autofahren">Thema 3 „Werkzeuge erleichtern die Arbeit“</a> — im optionalen Abschnitt über das Autofahren wird aus der Dreiecksfläche unter der Bremsgeraden der Bremsweg.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>8. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Geschwindigkeit, Mittelwert, Beschleunigung und Diagramme der Bewegungen; Trägheit, Kraft und Federkraftmesser, F = m · a, Reibung, Gewichtskraft, Kräfte zusammensetzen und Wechselwirkung; schiefe Ebene, Arbeit, Hebel und Flaschenzug — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Videoanalyse und Anhalteweg stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>9. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 13,89. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-gleichfoermig">Ich kann eine gleichförmige Bewegung im Zeit-Weg-Diagramm darstellen, ihre Geschwindigkeit berechnen und zwischen m/s und km/h umrechnen.</li>
+      <li data-abschnitt="sec-messfehler">Ich kann aus einer Messreihe den Mittelwert bilden und die Messungenauigkeit angeben.</li>
+      <li data-abschnitt="sec-momentan">Ich kann Durchschnittsgeschwindigkeit und Momentangeschwindigkeit unterscheiden und berechnen.</li>
+      <li data-abschnitt="sec-vektoren">Ich kann Geschwindigkeiten als Pfeile darstellen und zusammensetzen.</li>
+      <li data-abschnitt="sec-beschleunigung">Ich kann die Beschleunigung berechnen und den Weg aus dem Zeit-Geschwindigkeit-Diagramm bestimmen.</li>
+      <li data-abschnitt="sec-videoanalyse">Ich kann eine Bewegung aus den Einzelbildern einer Videoanalyse auswerten. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="koerper-in-bewegung-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Dynamische Prozesse</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="koerper-in-bewegung.js?v=1"></script>
+</body>
+</html>

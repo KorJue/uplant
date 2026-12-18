@@ -17,6 +17,7 @@ nach, bevor er etwas erfindet:
 | Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
 | Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt — ebenso je ein LK-Abschnitt in den Themen 1–6; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
 | Thermische Ausdehnung (Physik, Klasse 8, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
+| Dynamische Prozesse (Physik, Klasse 8, Themenfeld 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm und zwei Skatern; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -593,7 +594,8 @@ und Induktion, Kosmos und Forschung, Wärmetransporte und ihre Beeinflussung, Ge
 Energiebilanzen und Wirkungsgrade, Sensoren im Alltag, Praxis und Forschung —, steht mit allen Teilkapiteln, Methoden- und
 Blickpunktseiten in `physik/themenfelder-7-10.md`. Eine neue Physikeinheit nimmt Titel, Teilkapitel und Reihenfolge von dort;
 welche Klassenstufe ein Themenfeld bekommt, sagt das Verzeichnis nicht — das legt der Projektinhaber fest (bisher: Thermische
-Ausdehnung in Klasse 8). Weicht eine Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel
+Ausdehnung in Klasse 8; Dynamische Prozesse ebenfalls in Klasse 8, als Annahme neben Themenfeld 3 — der Projektinhaber hat
+sie noch nicht bestätigt). Weicht eine Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel
 hinausgehen).
 
 Die **Physikseiten** (`physik/`, bisher Klasse 8: die Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
@@ -634,6 +636,31 @@ Bewegungsenergie ist proportional zu T, ohne die Formel der Bewegungsenergie —
 auf eine spätere Seite und jedes „Thema N“ eines späteren Themas nur unter „Führt weiter zu“ stehen und dass ein Titel
 nach „Thema N“ der aus dem Menü ist; `test-arbeitsblaetter.js` sucht mit `SPAETER` nach Stoff späterer Themen. Wer die
 Reihenfolge noch einmal ändert, stellt das Menü um und lässt diese Prüfungen zeigen, was nachzuziehen ist.
+
+Die zweite Physikeinheit, **Dynamische Prozesse** (`physik/klasse-8/dynamische-prozesse/`, Themenfeld 4 „Dynamische
+Phänomene — Bewegungsänderungen“ im Basiskonzept Wechselwirkung, Kapitel 4 des Verzeichnisses), folgt demselben Bauplan mit
+eigenen Dateien: `seite.js` (Kopie mit den Einheiten der Mechanik in `parseZahl()` — m/s, km/h, m/s², N, N/cm, N/kg, J … — und
+vierstelligen Zahlen ohne Tausenderpunkt), `gemeinsam.js` (Ortsfaktoren, Diagramme, Pfeile mit Rolle auf der Linie, Federn, Wagen,
+Strecken mit `data-wert-x` und Skalen mit `data-wert`), `lernpfad.css` (Präfix `dp-`), Formelsammlung `dp`. Die drei Seiten sind
+die drei Kapitel des Buchs: 1 Körper in Bewegung (gleichförmig, Messungenauigkeit, Durchschnitt und Momentangeschwindigkeit,
+Vektoren, gleichmäßig beschleunigt; optional Videoanalyse), 2 Wie Kräfte wirken (Trägheit, Kräfte messen, F = m · a mit der
+Festlegung des Newton, Reibung, Gewichtskraft, Kräfte zusammensetzen, Wechselwirkung), 3 Werkzeuge erleichtern die Arbeit
+(schiefe Ebene, goldene Regel und Arbeit, Hebel, Flaschenzug; optional Anhalteweg). Methode- und Blickpunktseiten sind in die
+Abschnitte eingearbeitet (Messen in Abschnitt 1, Schwerelosigkeit als Hinweis), die Videoanalyse und das Autofahren sind die
+optionalen Abschnitte. **Kein Vorgriff auf die Mathematik:** Die s-t-Kurve der beschleunigten Bewegung heißt nirgends Parabel,
+schräge Pfeillängen und die Diagonale des Kräfteparallelogramms sind „gemessen“ (Pythagoras kommt in Klasse 9), und die Kraft an
+der schiefen Ebene ist ein Messergebnis (F · l = F_G · h), keine Kräftezerlegung (ähnliche Dreiecke kommen ebenfalls in Klasse 9) —
+die Prüfungen suchen nach Parabel, Pythagoras, Hangabtrieb, sin und cos. Das Newton wird in Abschnitt 2 von Thema 2 als Einheit
+genannt und erst in Abschnitt 3 über F = m · a festgelegt; die Reibungswerte sind gemessen, weil die Gewichtskraft erst in
+Abschnitt 5 kommt. Gemessene Werte (die Wege am gedrehten Hebel) stehen auf Millimeter gerundet da, und die Bilanz rechnet ihre
+Produkte mit genau diesen Zahlen — sie sagt dazu, dass F₁ · Weg und F₂ · Weg nur bis auf das Runden gleich sind, statt mit
+ungerundeten Werten eine Gleichheit vorzuführen, die die angezeigten Zahlen nicht zeigen. Wo eine Beschriftung zwangsläufig auf
+Linien liegt (die Arbeit im Bild der gleich großen Rechtecke), stellt die Klasse `dp-frei` sie mit einem Rand in Hintergrundfarbe
+frei. `pruefeGeruest()` nimmt für die zweite Einheit `einheit`, `einheitKarte` und `praefix` (ohne Angabe: Thermische Ausdehnung).
+Die Prüfungen stehen in `tests/physik/test-koerper-in-bewegung.js`, `test-kraefte.js`, `test-kraftwandler.js`; die
+Arbeitsblätter baut `tools/arbeitsblatt/dp-arbeitsblaetter.py` mit den Setz- und Zeichenhelfern von `ta-arbeitsblaetter.py`
+(per `importlib` geladen — wer dort einen Helfer ändert, baut beide Einheiten neu), geprüft von
+`tests/physik/test-dp-arbeitsblaetter.js`.
 
 Ebenfalls geteilt ist `mathematik/terme.js`: die **Termaufgaben** (Ableitung,
 f′ und f″, Stammfunktion als Term eintippen) mit beliebig vielen Funktionen.

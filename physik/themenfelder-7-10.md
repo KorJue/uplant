@@ -90,6 +90,14 @@ Grundwissen (128) · Überprüfe dich selbst (130) · Basiskonzepte (131)
 
 Grundwissen (194) · Überprüfe dich selbst (196) · Basiskonzepte (197)
 
+> **Auf uplant:** die Einheit `physik/klasse-8/dynamische-prozesse/` (Klasse 8 als Annahme neben Thema 3 — noch nicht
+> bestätigt) mit den drei Kapiteln als Seiten: 1 Körper in Bewegung, 2 Wie Kräfte wirken, 3 Werkzeuge erleichtern die Arbeit.
+> Die Teilkapitel sind die Abschnitte, in der Reihenfolge des Buchs. Die Methodenseiten stecken in den Abschnitten (Messen
+> von Größen in Abschnitt 1, Messungenauigkeiten als Abschnitt 2, Vektoren als Abschnitt 4, Kräfte addieren in Abschnitt 6
+> von Thema 2); die Videoanalyse ist ein optionaler Abschnitt. Von den Blickpunkten steht „Schwerelosigkeit“ als Hinweis bei
+> der Gewichtskraft und „Kräfte und Energie beim Autofahren“ als optionaler Abschnitt (Anhalteweg) in Thema 3; „Muskeln“ und
+> „Flaschenzug“ gehen in den Abschnitten Arbeit und Flaschenzug auf.
+
 ## 5. Atombau und ionisierende Strahlung (S. 198)
 
 1. **Atome und ihre Strahlung**
