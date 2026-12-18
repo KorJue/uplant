@@ -87,18 +87,19 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   await gibEin(code(8 * FACH.Physik));
   pruefe(gleich(await sichtbar("/index.html"), ["physik/index.html"]), "Physik Klasse 8: auf der Startseite ist nicht genau die Physik-Karte zu sehen");
   pruefe((await sichtbar("/physik/index.html")).includes("klasse-8/index.html"), "Physik Klasse 8: die Karte „Klasse 8“ unter Physik bleibt verborgen");
-  pruefe((await sichtbar("/physik/klasse-8/index.html")).includes("thermische-ausdehnung/index.html"), "Physik Klasse 8: die Karte „Thermische Ausdehnung“ bleibt verborgen");
-  pruefe(gleich(await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html"), ["laengenausdehnung.html", "gasgesetze.html", "aggregatzustaende.html"]), "Physik Klasse 8: die drei Themen sind nicht alle zu sehen");
+  pruefe(gleich(await sichtbar("/physik/klasse-8/index.html"), ["thermische-ausdehnung/index.html", "dynamische-prozesse/index.html"]), "Physik Klasse 8: die Karten „Thermische Ausdehnung“ und „Dynamische Prozesse“ sind nicht beide zu sehen");
+  pruefe(gleich(await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html"), ["laengenausdehnung.html", "gasgesetze.html", "aggregatzustaende.html"]), "Physik Klasse 8: die drei Themen der Thermischen Ausdehnung sind nicht alle zu sehen");
+  pruefe(gleich(await sichtbar("/physik/klasse-8/dynamische-prozesse/index.html"), ["koerper-in-bewegung.html", "kraefte.html", "kraftwandler.html"]), "Physik Klasse 8: die drei Themen der Dynamischen Prozesse sind nicht alle zu sehen");
   pruefe((await sichtbar("/mathematik/index.html")).length === 0, "Physik Klasse 8: Mathematik ist mit freigeschaltet");
 
   // Mathematik Klasse 8 (8 × 1) zeigt keine Physik.
   await gibEin(code(8 * FACH.Mathematik));
-  pruefe((await sichtbar("/physik/index.html")).length === 0 && (await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 0, "Mathematik Klasse 8: Physik ist mit freigeschaltet");
+  pruefe((await sichtbar("/physik/index.html")).length === 0 && (await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 0 && (await sichtbar("/physik/klasse-8/dynamische-prozesse/index.html")).length === 0, "Mathematik Klasse 8: Physik ist mit freigeschaltet");
   pruefe((await sichtbar("/mathematik/index.html")).includes("klasse-8/index.html"), "Mathematik Klasse 8: die Karte „Klasse 8“ unter Mathematik bleibt verborgen");
 
   // Das ganze Fach Physik schaltet auch Physik Klasse 8 frei.
   await gibEin(code(FACH.Physik));
-  pruefe((await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 3, "Physik: der Fach-Code zeigt die Themen der Klasse 8 nicht");
+  pruefe((await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 3 && (await sichtbar("/physik/klasse-8/dynamische-prozesse/index.html")).length === 3, "Physik: der Fach-Code zeigt die Themen der Klasse 8 nicht");
 
   for (const s of page.stoerungen) pruefe(false, s);
   await browser.close();

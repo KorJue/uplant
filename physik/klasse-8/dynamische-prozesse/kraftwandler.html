@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Werkzeuge erleichtern die Arbeit</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 8</a><span class="sep">/</span>
+  <a href="index.html">Dynamische Prozesse</a><span class="sep">/</span>
+  3. Werkzeuge erleichtern die Arbeit
+</nav>
+<header class="page-header">
+  <h1>Werkzeuge erleichtern die Arbeit</h1>
+  <p>Ein Selbstlernpfad: schiefe Ebene, goldene Regel der Mechanik und Arbeit, Hebel, Rollen und Flaschenzug — mit Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Ein schweres Fass rollt man über eine Rampe auf den Lastwagen, eine Kiste hebelt man mit einer Brechstange an, auf der Baustelle zieht ein Flaschenzug die Last nach oben. Solche <span class="term">Kraftwandler</span> machen die nötige Kraft kleiner — aber nichts ist umsonst. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>die Kraft an einer <span class="term">schiefen Ebene</span> berechnen</li>
+      <li>die <span class="term">goldene Regel der Mechanik</span> erklären und die <span class="term">Arbeit</span> W = F · s berechnen</li>
+      <li>mit dem <span class="term">Hebelgesetz</span> rechnen</li>
+      <li>feste und lose Rollen unterscheiden und mit dem <span class="term">Flaschenzug</span> rechnen</li>
+      <li>den <span class="term">Anhalteweg</span> eines Autos aus Reaktionsweg und Bremsweg bestimmen <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="kraefte.html">Thema 2</a> die <a href="kraefte.html#sec-gewichtskraft">Gewichtskraft</a> und das <a href="kraefte.html#sec-kraefte-addieren">Zusammensetzen von Kräften</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">antiproportionale Zuordnungen</a>.</p>
+  </section>
+
+  <!-- 1. Schiefe Ebene -->
+  <section class="card" id="sec-schiefe-ebene">
+    <h2>1. Kleine Kräfte, lange Wege: die schiefe Ebene</h2>
+    <p>Michael will ein Fass auf eine Ladefläche bringen, die h = 1 m hoch ist. Das Fass hat die Gewichtskraft F<sub>G</sub>; senkrecht hochheben müsste er es mit genau dieser Kraft. Über eine Rampe der Länge l genügt eine kleinere Kraft F — dafür ist der Weg länger. Messungen ohne Reibung zeigen: Das Produkt aus Kraft und Weg ist bei jeder Rampe gleich. Rechts siehst du es als Rechteck im Kraft-Weg-Diagramm.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Rampe l: <input type="range" id="se-l" min="1" max="5" step="0.25" value="2" style="vertical-align:middle;width:10rem"> <span id="se-l-anzeige" class="wert farbe-blau"></span></label>
+        <label>Fass F<sub>G</sub>: <input type="range" id="se-fg" min="200" max="800" step="50" value="600" style="vertical-align:middle;width:10rem"> <span id="se-fg-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="se-mount"></div>
+      <div class="th-bilanz" id="se-bilanz"></div>
+      <div id="se-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Schiefe Ebene</span>
+      Zieht man einen Körper ohne Reibung eine schiefe Ebene der Länge l auf die Höhe h hinauf, braucht man die Kraft
+      <div class="formula-block">F = F<sub>G</sub> · <span class="bruch gross"><span class="z">h</span><span class="n">l</span></span> &nbsp;&nbsp;&nbsp; F · l = F<sub>G</sub> · h</div>
+      Doppelte Rampenlänge: halbe Kraft. Kraft und Weg sind antiproportional.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — eine Rollstuhlrampe</span>
+      Ein Rollstuhl mit Fahrer hat die Gewichtskraft 900 N. Eine Rampe überwindet 0,5 m Höhe auf 6 m Länge. Ohne Reibung: F = 900 N · 0,5 m : 6 m = 75 N — weniger als ein Zehntel der Gewichtskraft. Dafür ist der Weg zwölfmal so lang wie die Höhe.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Länge der Rampe, nicht ihr Abstand am Boden</span>
+      In F = F<sub>G</sub> · h : l ist l die Länge der schrägen Rampe, auf der das Fass rollt — nicht der Abstand zwischen ihrem Anfang und der Ladefläche am Boden. Der ist kürzer.
+    </div>
+    <div class="quiz" id="quiz-schiefe-ebene"></div>
+  </section>
+
+  <!-- 2. Goldene Regel und Arbeit -->
+  <section class="card" id="sec-arbeit">
+    <h2>2. Die goldene Regel der Mechanik — und die Arbeit</h2>
+    <p>Bei der schiefen Ebene war Kraft · Weg immer gleich. Das gilt für jedes Werkzeug, mit dem man eine Last hebt. Man nennt das Produkt aus Kraft und Weg die <span class="term">mechanische Arbeit</span> W (von englisch <em>work</em>): W = F · s, wenn die Kraft in Richtung des Weges wirkt. Ihre Einheit ist das <span class="term">Joule</span> (J): 1 J = 1 N · m. Eine Last mit der Gewichtskraft F<sub>G</sub> soll um h gehoben werden. Ein Werkzeug teilt die Kraft durch n — wie weit muss man dann ziehen?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Last F<sub>G</sub>: <input type="range" id="ar-fg" min="100" max="1000" step="50" value="600" style="vertical-align:middle;width:8rem"> <span id="ar-fg-anzeige" class="wert farbe-orange"></span></label>
+        <label>Höhe h: <input type="range" id="ar-h" min="0.5" max="3" step="0.5" value="2" style="vertical-align:middle;width:8rem"> <span id="ar-h-anzeige" class="wert farbe-violett"></span></label>
+        <label>Kraft geteilt durch n: <input type="range" id="ar-n" min="1" max="6" step="1" value="3" style="vertical-align:middle;width:8rem"> <span id="ar-n-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ar-mount"></div>
+      <div class="th-bilanz" id="ar-bilanz"></div>
+      <div id="ar-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Goldene Regel der Mechanik</span>
+      Was man an Kraft spart, muss man an Weg zusetzen. Die Arbeit bleibt gleich:
+      <div class="formula-block">W = F · s &nbsp;&nbsp;&nbsp; 1 J = 1 N · m &nbsp;&nbsp;&nbsp; Hubarbeit: W = F<sub>G</sub> · h</div>
+      Im Kraft-Weg-Diagramm ist die Arbeit der Flächeninhalt des Rechtecks unter der Kraft. Kein Werkzeug verkleinert die Arbeit — mit Reibung wird sie sogar größer. Arbeit braucht Energie: Muskeln bekommen sie aus der Nahrung, Motoren aus dem Treibstoff.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Petra auf der Treppe</span>
+      Petra (50 kg) steigt eine Treppe 3 m hoch. Ihre Gewichtskraft: F<sub>G</sub> = 50 kg · 9,81 N/kg = 490,5 N. Hubarbeit: W = F<sub>G</sub> · h = 490,5 N · 3 m = 1471,5 J. Ob sie langsam geht oder rennt, ob die Treppe steil ist oder flach — die Arbeit ist dieselbe.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nur die Kraft in Wegrichtung zählt</span>
+      Trägt Johannes eine Kiste waagerecht über den Schulhof, hält er sie mit einer Kraft nach oben, bewegt sie aber waagerecht. Hubarbeit verrichtet er dabei nicht: Die Kiste wird nicht höher. Anstrengend ist es trotzdem — seine Muskeln brauchen Energie, um die Kiste zu halten.
+    </div>
+    <div class="quiz" id="quiz-arbeit"></div>
+  </section>
+
+  <!-- 3. Hebel -->
+  <section class="card" id="sec-hebel">
+    <h2>3. Kraftwandler: der Hebel</h2>
+    <p>Ein <span class="term">Hebel</span> ist eine Stange, die sich um einen Drehpunkt drehen kann. Links hängt eine Last F<sub>2</sub> im Abstand a<sub>2</sub> vom Drehpunkt — dem <span class="term">Lastarm</span>. Rechts drückt man mit der Kraft F<sub>1</sub> im Abstand a<sub>1</sub> — dem <span class="term">Kraftarm</span>. Die Seite rechnet aus, welche Kraft den Hebel im Gleichgewicht hält. Dreh ihn dann ein Stück und vergleiche die Wege beider Enden.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Last F<sub>2</sub>: <input type="range" id="he-f2" min="50" max="400" step="50" value="300" style="vertical-align:middle;width:7rem"> <span id="he-f2-anzeige" class="wert farbe-orange"></span></label>
+        <label>Lastarm a<sub>2</sub>: <input type="range" id="he-a2" min="0.25" max="1.5" step="0.25" value="0.5" style="vertical-align:middle;width:7rem"> <span id="he-a2-anzeige" class="wert farbe-orange"></span></label>
+        <label>Kraftarm a<sub>1</sub>: <input type="range" id="he-a1" min="0.5" max="2" step="0.25" value="1.5" style="vertical-align:middle;width:7rem"> <span id="he-a1-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Hebel drehen: <input type="range" id="he-w" min="0" max="20" step="2" value="0" style="vertical-align:middle;width:12rem"> <span id="he-w-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="he-mount"></div>
+      <div class="th-bilanz" id="he-bilanz"></div>
+      <div id="he-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Hebelgesetz</span>
+      Ein Hebel ist im Gleichgewicht, wenn Kraft mal Kraftarm gleich Last mal Lastarm ist:
+      <div class="formula-block">F<sub>1</sub> · a<sub>1</sub> = F<sub>2</sub> · a<sub>2</sub> &nbsp;&nbsp;&nbsp; F<sub>1</sub> = F<sub>2</sub> · <span class="bruch gross"><span class="z">a<sub>2</sub></span><span class="n">a<sub>1</sub></span></span></div>
+      Ein langer Kraftarm macht die Kraft klein. Dafür bewegt sich das lange Ende beim Drehen weiter als das kurze, im Verhältnis a<sub>1</sub> : a<sub>2</sub> — die goldene Regel gilt auch hier. Liegen Kraft und Last auf verschiedenen Seiten des Drehpunkts, heißt der Hebel <em>zweiseitig</em> (Wippe, Brechstange), auf derselben Seite <em>einseitig</em> (Schubkarre, Nussknacker).
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Brechstange</span>
+      Johannes hebt mit einer Brechstange einen Stein an, der mit 1200 N auf die kurze Seite drückt: Lastarm 10 cm, Kraftarm 1,2 m = 120 cm. F<sub>1</sub> = 1200 N · 10 cm : 120 cm = 100 N. Hebt sich der Stein um 1 cm, drückt Johannes das Ende um 12 cm hinunter: 100 N · 12 cm = 1200 N · 1 cm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Arm wird vom Drehpunkt aus gemessen</span>
+      Der Kraftarm ist der Abstand vom Drehpunkt bis zur Stelle, an der die Kraft angreift — nicht die ganze Länge der Stange und nicht der Abstand zur Last. Und: Ein langer Arm verkleinert die Kraft, nicht die Arbeit.
+    </div>
+    <div class="quiz" id="quiz-hebel"></div>
+  </section>
+
+  <!-- 4. Flaschenzug -->
+  <section class="card" id="sec-flaschenzug">
+    <h2>4. Kraftwandler: Rollen und Flaschenzug</h2>
+    <p>Eine <span class="term">feste Rolle</span> hängt an der Decke und lenkt nur das Seil um: Die Kraft bleibt gleich groß, zeigt aber in eine bequemere Richtung. Eine <span class="term">lose Rolle</span> hängt mit der Last im Seil. Dann tragen zwei Seilstücke die Last, jedes nur die Hälfte. Ein <span class="term">Flaschenzug</span> verbindet mehrere feste und lose Rollen. Stell die Zahl n der tragenden Seilstücke ein und hebe die Last um h.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Tragende Seilstücke n: <input type="range" id="fz-n" min="1" max="6" step="1" value="4" style="vertical-align:middle;width:8rem"> <span id="fz-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>Last F<sub>G</sub>: <input type="range" id="fz-fg" min="100" max="600" step="50" value="600" style="vertical-align:middle;width:8rem"> <span id="fz-fg-anzeige" class="wert farbe-orange"></span></label>
+        <label>Höhe h: <input type="range" id="fz-h" min="0" max="1" step="0.1" value="0.5" style="vertical-align:middle;width:8rem"> <span id="fz-h-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="th-wrap" id="fz-mount"></div>
+      <div class="th-bilanz" id="fz-bilanz"></div>
+      <div id="fz-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Flaschenzug</span>
+      Tragen n Seilstücke die Last (ohne Reibung und ohne das Gewicht der Rollen), gilt:
+      <div class="formula-block">F = <span class="bruch gross"><span class="z">F<sub>G</sub></span><span class="n">n</span></span> &nbsp;&nbsp;&nbsp; s = n · h &nbsp;&nbsp;&nbsp; F · s = F<sub>G</sub> · h</div>
+      Eine feste Rolle allein hat n = 1, eine lose Rolle n = 2. Wird die Last um h gehoben, wird jedes tragende Seilstück um h kürzer — insgesamt muss man n · h Seil ziehen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Klavier wird hochgezogen</span>
+      Ein Klavier hat die Gewichtskraft 2400 N. Ein Flaschenzug mit sechs tragenden Seilstücken: F = 2400 N : 6 = 400 N. Soll das Klavier 5 m hoch, müssen s = 6 · 5 m = 30 m Seil gezogen werden. Arbeit: 400 N · 30 m = 12.000 J = 2400 N · 5 m.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das Zugseil trägt nicht mit</span>
+      Gezählt werden nur die Seilstücke, an denen die lose Rolle mit der Last hängt. Das Seilstück, das von der obersten festen Rolle zur Hand führt, lenkt nur um — es wird nicht mitgezählt.
+    </div>
+    <div class="quiz" id="quiz-flaschenzug"></div>
+  </section>
+
+  <!-- 5. Autofahren (optional) -->
+  <section class="card optional-teil" id="sec-autofahren">
+    <h2>5. Kräfte und Wege beim Autofahren: der Anhalteweg <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Dieser Abschnitt ist ein Blick in den Straßenverkehr. Du kannst ihn überspringen und bei den <a href="#sec-vernetzung">Zusammenhängen</a> weitermachen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+    <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Taucht vor Caroline plötzlich ein Hindernis auf, vergeht etwa 1 s, bis ihr Fuß auf der Bremse ist — die <span class="term">Reaktionszeit</span>. In dieser Zeit fährt das Auto ungebremst weiter: der <span class="term">Reaktionsweg</span>. Dann bremst es gleichmäßig, auf trockener Straße mit etwa 8 m/s², auf nasser mit etwa 5 m/s². Den <span class="term">Bremsweg</span> liest man wie in Thema 1 als Dreiecksfläche im Zeit-Geschwindigkeit-Diagramm ab. Zusammen ergeben beide den <span class="term">Anhalteweg</span>.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Geschwindigkeit: <input type="range" id="au-v" min="30" max="130" step="10" value="50" style="vertical-align:middle;width:12rem"> <span id="au-v-anzeige" class="wert farbe-blau"></span></label>
+        <label>Straße:
+          <select id="au-strasse" class="eingabe" style="padding:0.4rem">
+            <option value="trocken" selected>trocken (8 m/s²)</option>
+            <option value="nass">nass (5 m/s²)</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="au-mount"></div>
+      <div class="th-bilanz" id="au-bilanz"></div>
+      <div id="au-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Anhalteweg</span>
+      Reaktionsweg s<sub>R</sub> = v · t<sub>R</sub>; Bremszeit t<sub>B</sub> = v : a; Bremsweg s<sub>B</sub> = ½ · v · t<sub>B</sub> (Dreiecksfläche); Anhalteweg = s<sub>R</sub> + s<sub>B</sub>. Die Bremskraft ist nach Thema 2 F = m · a.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — 50 km/h in der Stadt</span>
+      50 km/h ≈ 13,89 m/s. Reaktionsweg: 13,89 m/s · 1 s ≈ 13,89 m. Bremszeit auf trockener Straße: 13,89 m/s : 8 m/s² ≈ 1,74 s, Bremsweg ½ · 13,89 m/s · 1,74 s ≈ 12,06 m. Anhalteweg ≈ 25,95 m.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — doppelte Geschwindigkeit, vierfacher Bremsweg</span>
+      Bei doppelter Geschwindigkeit dauert das Bremsen doppelt so lange, und das Dreieck ist doppelt so hoch und doppelt so breit: Der Bremsweg wird viermal so lang. Bei 100 km/h statt 50 km/h sind es auf trockener Straße etwa 48 m statt 12 m.
+    </div>
+    <div class="quiz" id="quiz-autofahren"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>6. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="kraefte.html#sec-gewichtskraft">Der Gewichtskraft</a> aus Thema 2 — sie ist die Last, die gehoben wird: F<sub>G</sub> = m · g.</li>
+      <li><strong>Baut auf:</strong> <a href="kraefte.html#sec-kraefte-addieren">Dem Zusammensetzen von Kräften</a> aus Thema 2 — an der losen Rolle tragen zwei Seilkräfte gemeinsam die Last.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">Antiproportionalen Zuordnungen</a> — Kraft und Weg bei gleicher Arbeit, Kraft und Arm beim Hebel.</li>
+      <li><strong>Gleiche Struktur:</strong> Wie beim Weg unter der Geraden im <a href="koerper-in-bewegung.html#sec-beschleunigung">Zeit-Geschwindigkeit-Diagramm</a> aus Thema 1 ist die Arbeit eine Fläche: das Rechteck unter der Kraft im Kraft-Weg-Diagramm. Der optionale Abschnitt über das Autofahren nutzt beides.</li>
+      <li><strong>Führt weiter zu:</strong> Den Energiebilanzen und Wirkungsgraden — Arbeit überträgt Energie, und mit Reibung kommt weniger an, als man hineinsteckt.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>7. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Geschwindigkeit, Mittelwert, Beschleunigung und Diagramme der Bewegungen; Trägheit, Kraft und Federkraftmesser, F = m · a, Reibung, Gewichtskraft, Kräfte zusammensetzen und Wechselwirkung; schiefe Ebene, Arbeit, Hebel und Flaschenzug — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Videoanalyse und Anhalteweg stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>8. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 245,25. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-schiefe-ebene">Ich kann die Kraft an einer schiefen Ebene berechnen.</li>
+      <li data-abschnitt="sec-arbeit">Ich kann die goldene Regel der Mechanik erklären und die Arbeit berechnen.</li>
+      <li data-abschnitt="sec-hebel">Ich kann mit dem Hebelgesetz rechnen.</li>
+      <li data-abschnitt="sec-flaschenzug">Ich kann feste und lose Rollen unterscheiden und mit dem Flaschenzug rechnen.</li>
+      <li data-abschnitt="sec-autofahren">Ich kann den Anhalteweg eines Autos aus Reaktionsweg und Bremsweg bestimmen. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="kraftwandler-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Dynamische Prozesse</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="kraftwandler.js?v=1"></script>
+</body>
+</html>

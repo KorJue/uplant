@@ -10,6 +10,7 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | --- | --- | --- |
 | `tm` | die fünf Termseiten der Klasse 8 (`tm-arbeitsblaetter.py`) | `mathematik/klasse-8/terme/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `ta` | die drei Physikseiten „Thermische Ausdehnung“ der Klasse 8 (`ta-arbeitsblaetter.py`, eigener Bauplan, siehe unten) | `physik/klasse-8/thermische-ausdehnung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `dp` | die drei Physikseiten „Dynamische Prozesse“ der Klasse 8 (`dp-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-8/dynamische-prozesse/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `st` | die acht Themen der Wahrscheinlichkeitsrechnung, MSS 13 (`st-arbeitsblaetter.py`, zwei Seiten, siehe unten) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 | `an` | die acht Lernpfade der Analysis, MSS 11 (`an-arbeitsblaetter.py`, zwei oder drei Seiten, Terme statt Tabellen, siehe unten) | `mathematik/mss11/01-analysis/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 
@@ -83,6 +84,18 @@ Blättern zur Lernkontrolle der Terme:
 cd tools/arbeitsblatt
 python3 ta-arbeitsblaetter.py        # → arbeitsblatt-ta<k>[-loesung].html, ta-blaetter.txt
 node blatt.js ta                     # jede Seite messen, dann die sechs PDFs schreiben
+```
+
+Die Blätter zur Einheit **„Dynamische Prozesse“** (`dp-arbeitsblaetter.py`) folgen demselben Bauplan und laden dessen Setz-
+und Zeichenhelfer (`dokument`, `aufgabe`, `Lueckentext`, `w`, `Achsen` …) per `importlib` aus `ta-arbeitsblaetter.py` — eine
+Änderung dort wirkt auf beide Einheiten, danach gehören `node blatt.js ta` und `node blatt.js dp` und beide Prüfungen in den
+Lauf. Dazu kommen Kästchenfelder zum Zeichnen von Pfeilen (`kaestchen()`, ein Kästchen 5 mm, Pfeile als `g[data-pfeil]` mit
+Anfang und Ende in Kästchen). Die Ortsfaktoren liest das Skript aus der Seite „Wie Kräfte wirken“; jede Aufgabe „Finde den
+Fehler“ nimmt die Fehler aus den Achtung-Kästen ihrer Abschnitte. Geprüft von `tests/physik/test-dp-arbeitsblaetter.js`.
+
+```bash
+python3 dp-arbeitsblaetter.py        # → arbeitsblatt-dp<k>[-loesung].html, dp-blaetter.txt
+node blatt.js dp
 ```
 
 
