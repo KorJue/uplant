@@ -9,7 +9,7 @@
 //   * jede HTML- und Skriptdatei unter mathematik/ und physik/ (auch die Hinweise für Lehrkräfte),
 //   * die Quellen der Formelsammlungen und Arbeitsblätter unter tools/,
 //   * jedes PDF unter mathematik/ und physik/ (Text über pdftotext).
-// Ausgenommen sind echte Personen (Carl Friedrich Gauß, der Psychologe Karl Duncker) und Literaturangaben
+// Ausgenommen sind echte Personen (Carl Friedrich Gauß, der Psychologe Karl Duncker, der Physiker Hans Christian Ørsted) und Literaturangaben
 // („Fritz, A.“ ist ein Nachname mit Initiale).
 
 "use strict";
@@ -35,7 +35,7 @@ const VERBOTEN = (
   "Mattis Jannik Jannis Robin Samuel Lotta Lotte Fabian Florian Julian Philipp Sebastian Dominik Patrick Christian Andreas " +
   "Markus Nico Niko Valentin Vincent Adrian Aaron Deniz Emre Leyla Murat Omar Yasin Zeynep Daniel Benjamin Jonathan Marlene Helena"
 ).split(" ");
-const AUSNAHMEN = [/Carl Friedrich Gauß/g, /Karl Duncker/g, /\b[A-ZÄÖÜ][a-zäöüß]+, [A-Z]\./g];
+const AUSNAHMEN = [/Carl Friedrich Gauß/g, /Karl Duncker/g, /Hans Christian Ørsted/g, /\b[A-ZÄÖÜ][a-zäöüß]+, [A-Z]\./g];
 // Ein Name als ganzes Wort, auch im Genitiv (Lenas, Jonas’) — nicht als Teil eines Bindestrichworts.
 const NAME = new RegExp(`(?<![\\wäöüßÄÖÜ-])(${VERBOTEN.join("|")})(?:s|’)?(?![\\wäöüßÄÖÜ-])`, "g");
 

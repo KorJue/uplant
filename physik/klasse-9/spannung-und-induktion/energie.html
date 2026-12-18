@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bereitstellung und Nutzung von Energie</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 9</a><span class="sep">/</span>
+  <a href="index.html">Spannung und Induktion</a><span class="sep">/</span>
+  3. Bereitstellung und Nutzung von Energie
+</nav>
+<header class="page-header">
+  <h1>Bereitstellung und Nutzung von Energie</h1>
+  <p>Ein Selbstlernpfad: wie ein Kraftwerk elektrische Energie bereitstellt und wie viel davon verloren geht, was eine Solaranlage im Jahr liefert, wie man Energie speichert und was das Verbrennen mit der Luft macht — mit Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Hinter der Steckdose steht ein Kraftwerk mit einem Generator aus <a href="induktion.html">Thema 2</a>. Was treibt ihn an, wie viel der eingesetzten Energie kommt als elektrische Energie heraus, und was geschieht mit dem Rest? Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>die <span class="term">Energiekette</span> eines Verbrennungskraftwerks beschreiben und mit dem <span class="term">Wirkungsgrad</span> rechnen</li>
+      <li>den Jahresertrag einer <span class="term">Solaranlage</span> in <span class="term">Kilowattstunden</span> berechnen und mit dem Verbrauch eines Haushalts vergleichen</li>
+      <li>erklären, warum Energie gespeichert werden muss, und die Energie eines <span class="term">Pumpspeicherkraftwerks</span> berechnen</li>
+      <li>eine Messreihe zum <span class="term">Kohlenstoffdioxid</span> in der Luft auswerten und den Einfluss des Menschen beschreiben</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="induktion.html">Thema 2</a> den <a href="induktion.html#sec-generator">Generator</a> und den <a href="induktion.html#sec-transformator">Transformator</a>, aus <a href="elektrostatik.html">Thema 1</a> W = U · I · t, aus der Klasse 8 die <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-arbeit">Arbeit beim Heben</a> W = F<sub>G</sub> · h mit F<sub>G</sub> = m · g und aus der Mathematik die <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/02-prozent-und-zinsrechnung/index.html">Prozentrechnung</a>.</p>
+  </section>
+
+  <!-- 1. Verbrennungskraftwerke -->
+  <section class="card" id="sec-kraftwerk">
+    <h2>1. Verbrennungskraftwerke</h2>
+    <p>In einem Kohle- oder Gaskraftwerk wird ein Brennstoff verbrannt. Die frei werdende Wärme verdampft im Kessel Wasser; der Dampf treibt eine <span class="term">Turbine</span> an, und die Turbine dreht den Generator. Das ist eine <span class="term">Energiekette</span>: chemische Energie → thermische Energie → Bewegungsenergie → elektrische Energie. Hinter der Turbine muss der Dampf wieder zu Wasser werden; die Wärme, die er dabei abgibt, trägt der Kühlturm in die Umgebung. Der <span class="term">Wirkungsgrad η</span> (griechisch eta) gibt an, welcher Anteil der eingesetzten Energie W<sub>ein</sub> als nutzbare Energie W<sub>nutz</sub> herauskommt. Wie schnell ein Kraftwerk Energie liefert, sagt die <span class="term">Leistung</span> P = W : t in <span class="term">Watt</span>: 1 W = 1 J/s, 1 MW (Megawatt) = 1.000.000 W, und 1 MJ (Megajoule) = 1.000.000 J. Die Anteile im Bild sind typische, gerundete Werte.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Kraftwerk:
+          <select id="kw-art" class="eingabe" style="padding:0.4rem">
+            <option value="braunkohle" selected>Braunkohlekraftwerk</option>
+            <option value="steinkohle">Steinkohlekraftwerk</option>
+            <option value="gud">Gas-und-Dampf-Kraftwerk</option>
+            <option value="kern">Kernkraftwerk (zum Vergleich)</option>
+          </select>
+        </label>
+        <label>eingesetzt in 1 s: W<sub>ein</sub> = <input type="range" id="kw-ein" min="500" max="3000" step="250" value="2500" style="vertical-align:middle;width:9rem"> <span id="kw-ein-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="kw-mount"></div>
+      <div class="th-bilanz" id="kw-bilanz"></div>
+      <div id="kw-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Wirkungsgrad</span>
+      <div class="formula-block">η = <span class="bruch gross"><span class="z">W<sub>nutz</sub></span><span class="n">W<sub>ein</sub></span></span> &nbsp;&nbsp;&nbsp; W<sub>nutz</sub> = η · W<sub>ein</sub> &nbsp;&nbsp;&nbsp; Leistung P = <span class="bruch gross"><span class="z">W</span><span class="n">t</span></span>, 1 W = 1 J/s</div>
+      Energie geht nicht verloren: Was nicht als elektrische Energie herauskommt, wird als Wärme an die Umgebung abgegeben (Abgas, Kühlturm). Ein Wirkungsgrad ist deshalb immer kleiner als 1 (100 %).
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein großes Braunkohlekraftwerk</span>
+      In jeder Sekunde werden 2500 MJ chemische Energie eingesetzt, der Wirkungsgrad ist 40 %. Nutzbar sind W<sub>nutz</sub> = 0,40 · 2500 MJ = 1000 MJ je Sekunde — eine elektrische Leistung von 1000 MW. Die anderen 1500 MJ je Sekunde gehen als Wärme an die Umgebung, die meisten davon über den Kühlturm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — „verbrauchte“ Energie ist nicht weg</span>
+      Man sagt, ein Kraftwerk „verbraucht“ Kohle und „verliert“ Energie. Genau genommen wird Energie nur umgewandelt: Die Summe aus nutzbarer Energie und Abwärme ist so groß wie die eingesetzte Energie. Verloren ist die Abwärme nur für den Zweck — nutzt man sie zum Heizen (Kraft-Wärme-Kopplung), steigt der Anteil, der genutzt wird.
+    </div>
+    <p class="hinweis-box">💡 Hochspannung: Vom Kraftwerk zur Stadt setzen Transformatoren die Spannung auf bis zu 380.000 V herauf. Bei gleicher Energie je Sekunde ist die Stromstärke dann viel kleiner (U<sub>1</sub> · I<sub>1</sub> = U<sub>2</sub> · I<sub>2</sub> aus Thema 2), und die Leitungen erwärmen sich weniger. Warum ein Draht bei großer Stromstärke warm wird, kommt im Themenfeld zum elektrischen Stromkreis.</p>
+    <div class="quiz" id="quiz-kraftwerk"></div>
+  </section>
+
+  <!-- 2. Regenerative Energiequellen -->
+  <section class="card" id="sec-regenerativ">
+    <h2>2. Regenerative Energiequellen</h2>
+    <p>Sonne, Wind und Wasser liefern Energie, ohne dass ein Vorrat verbraucht wird — <span class="term">regenerative</span> (erneuerbare) Energiequellen. Eine <span class="term">Solaranlage</span> (Photovoltaik) wandelt Licht direkt in elektrische Energie. Für Energiemengen im Haushalt rechnet man in <span class="term">Kilowattstunden</span>: 1 kWh ist die Energie, die ein Gerät mit 1 kW = 1000 W in einer Stunde umsetzt, 1 kWh = 1000 W · 3600 s = 3.600.000 J. In Deutschland treffen im Jahr (a) auf jeden Quadratmeter etwa 1000 kWh Sonnenenergie. Module wandeln davon etwa 20 % um; nach den Verlusten in Kabeln und Wechselrichter bleiben für die ganze Anlage etwa 16 %. Stell die Fläche A der Anlage und ihren Wirkungsgrad ein. Die Anteile der Monate und der Verbrauch eines Haushalts mit drei Personen (3500 kWh im Jahr) sind Modellwerte.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Fläche A: <input type="range" id="pv-a" min="10" max="60" step="5" value="30" style="vertical-align:middle;width:9rem"> <span id="pv-a-anzeige" class="wert farbe-orange"></span></label>
+        <label>Wirkungsgrad der Anlage:
+          <select id="pv-eta" class="eingabe" style="padding:0.4rem">
+            <option value="0.12">12 %</option>
+            <option value="0.16" selected>16 %</option>
+            <option value="0.2">20 %</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="pv-mount"></div>
+      <div class="th-bilanz" id="pv-bilanz"></div>
+      <div id="pv-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Ertrag einer Solaranlage</span>
+      <div class="formula-block">W<sub>Jahr</sub> = 1000 <span class="bruch gross"><span class="z">kWh</span><span class="n">m² · a</span></span> · A · η &nbsp;&nbsp;&nbsp; 1 kWh = 3.600.000 J</div>
+      Ein <strong>Plusenergiehaus</strong> erzeugt im Jahr mehr Energie, als es verbraucht. Im Sommer liefert die Anlage aber viel mehr, im Winter viel weniger, als gebraucht wird — die Energie muss zwischen den Jahreszeiten ausgeglichen werden.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Hausdach</span>
+      30 m² Dachfläche, Wirkungsgrad 16 %: W<sub>Jahr</sub> = 1000 kWh/m² · 30 m² · 0,16 = 4800 kWh. Das sind mehr als die 3500 kWh, die der Haushalt im Jahr braucht. Im Dezember kommen aber nur 2,5 % davon, 120 kWh — der Haushalt braucht in diesem Monat 367,5 kWh.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — kW und kWh</span>
+      Kilowatt (kW) ist eine Leistung: wie schnell Energie umgesetzt wird. Kilowattstunde (kWh) ist eine Energie: Leistung mal Zeit. Ein Wasserkocher mit 2 kW setzt in einer halben Stunde 2 kW · 0,5 h = 1 kWh um — nicht „2 kWh pro Stunde“.
+    </div>
+    <div class="quiz" id="quiz-regenerativ"></div>
+  </section>
+
+  <!-- 3. Bereitstellung: Speicher -->
+  <section class="card" id="sec-speicher">
+    <h2>3. Bereitstellung von Energie</h2>
+    <p>Elektrische Energie muss in dem Augenblick bereitstehen, in dem sie gebraucht wird; Sonne und Wind richten sich aber nicht danach. Deshalb braucht man <span class="term">Speicher</span>. Ein <span class="term">Pumpspeicherkraftwerk</span> pumpt mit überschüssiger elektrischer Energie Wasser in ein hoch gelegenes Becken. Wird Energie gebraucht, fließt das Wasser durch Turbinen zurück, die Generatoren antreiben. Gespeichert ist die Energie, die beim Heben in das Wasser gesteckt wurde: W = F<sub>G</sub> · h = m · g · h aus der Klasse 8, mit g = 9,81 N/kg. 1 m³ Wasser hat die Masse 1000 kg; 1 MWh (Megawattstunde) sind 1000 kWh. Von der Energie, die das Pumpen braucht, kommen etwa 75 % zurück.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Wasser im oberen Becken: <input type="range" id="ps-v" min="1" max="12" step="1" value="12" style="vertical-align:middle;width:8rem"> <span id="ps-v-anzeige" class="wert farbe-blau"></span></label>
+        <label>Höhenunterschied h: <input type="range" id="ps-h" min="100" max="600" step="50" value="300" style="vertical-align:middle;width:8rem"> <span id="ps-h-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="th-wrap" id="ps-mount"></div>
+      <div class="th-bilanz" id="ps-bilanz"></div>
+      <div id="ps-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Gespeicherte Energie</span>
+      <div class="formula-block">W = m · g · h &nbsp;&nbsp;&nbsp; zurück: W<sub>nutz</sub> = η · W mit η ≈ 75 %</div>
+      Doppelte Wassermenge oder doppelter Höhenunterschied: doppelte Energie. Weitere Speicher sind Akkus (chemische Energie), Wasserstoff aus überschüssigem Strom und Wärmespeicher.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein großes Pumpspeicherwerk</span>
+      12 Millionen m³ Wasser, also m = 1,2 · 10<sup>10</sup> kg, liegen 300 m höher: W = 1,2 · 10<sup>10</sup> kg · 9,81 N/kg · 300 m ≈ 3,53 · 10<sup>13</sup> J. Geteilt durch 3.600.000 J je kWh sind das 9.810.000 kWh = 9810 MWh. Zurück kommen 0,75 · 9810 MWh ≈ 7358 MWh — so viel brauchen etwa 767.000 Haushalte an einem Tag.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein Speicher erzeugt keine Energie</span>
+      Ein Pumpspeicherwerk gibt weniger Energie ab, als es zum Pumpen braucht. Es lohnt sich trotzdem, weil es die Energie aus Zeiten mit Überschuss in Zeiten mit Mangel verschiebt.
+    </div>
+    <div class="quiz" id="quiz-speicher"></div>
+  </section>
+
+  <!-- 4. Der Einfluss des Menschen -->
+  <section class="card" id="sec-klima">
+    <h2>4. Der Einfluss des Menschen</h2>
+    <p>Beim Verbrennen von Kohle, Öl und Gas entsteht <span class="term">Kohlenstoffdioxid</span> (CO₂). Es hält einen Teil der Wärmestrahlung der Erde zurück — der <span class="term">Treibhauseffekt</span>. Seit 1958 misst eine Station auf dem Vulkan Mauna Loa auf Hawaii, weit weg von Städten und Fabriken, den Anteil von CO₂ in der Luft. Er wird in <span class="term">ppm</span> angegeben (parts per million): 1 ppm heißt, eines von einer Million Teilchen der Luft ist ein CO₂-Teilchen. Die Punkte sind Jahresmittelwerte, auf ganze ppm gerundet. <strong>Methode: Messwerte interpretieren.</strong> Wähle einen Zeitraum und lies ab, um wie viel ppm der Anteil im Mittel je Jahr gestiegen ist.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zeitraum: <input type="range" id="co-k" min="0" max="6" step="1" value="0" style="vertical-align:middle;width:10rem"> <span id="co-k-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="co-mount"></div>
+      <div class="th-bilanz" id="co-bilanz"></div>
+      <div id="co-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Messwerte interpretieren</span>
+      <div class="formula-block">mittlerer Anstieg = <span class="bruch gross"><span class="z">Zunahme</span><span class="n">Zeitraum</span></span> &nbsp;&nbsp;&nbsp; zum Beispiel <span class="bruch gross"><span class="z">390 ppm − 370 ppm</span><span class="n">10 a</span></span> = 2 ppm je Jahr</div>
+      Der CO₂-Anteil steigt seit Beginn der Messungen, und von Jahrzehnt zu Jahrzehnt immer schneller. Über wenige Jahre schwankt der Anstieg — deshalb vergleicht man lange, gleich lange Zeiträume. Messwerte zeigen, <em>dass</em> und <em>wie</em> etwas geschieht; dass das zusätzliche CO₂ aus dem Verbrennen stammt, zeigen weitere Messungen. Weniger fossile Brennstoffe zu verbrennen — durch regenerative Energiequellen, Speicher und Sparen — ist die <strong>energetische Erneuerung</strong> (Energiewende).
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie viel CO₂ aus 1 kg Kohlenstoff?</span>
+      Aus einem Kohlenstoffatom (12 u) und einem Sauerstoffmolekül (2 · 16 u = 32 u) entsteht ein CO₂-Molekül mit 44 u. Aus 12 g Kohlenstoff werden also 44 g CO₂, aus 1 kg Kohlenstoff 44 : 12 kg ≈ 3,67 kg CO₂ — mehr als das Dreifache, weil der Sauerstoff aus der Luft dazukommt.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Steigung ist nicht Wert</span>
+      Von 1960 bis 1970 stieg der Anteil um 9 ppm, von 2010 bis 2020 um 24 ppm. Ein größerer Anteil heißt nicht automatisch ein schnellerer Anstieg — dafür muss man die Zunahme durch den Zeitraum teilen und die Ergebnisse vergleichen.
+    </div>
+    <div class="quiz" id="quiz-klima"></div>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>5. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="induktion.html#sec-generator">Dem Generator</a> aus Thema 2 — er wandelt in jedem Kraftwerk Bewegungsenergie in elektrische Energie.</li>
+      <li><strong>Baut auf:</strong> <a href="induktion.html#sec-transformator">Dem Transformator</a> aus Thema 2 — er setzt die Spannung für die Fernleitungen herauf und für die Haushalte herab.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-arbeit">Der Arbeit beim Heben</a> aus der Klasse 8 — im Pumpspeicher ist W = m · g · h gespeichert.</li>
+      <li><strong>Baut auf:</strong> <a href="../atombau-und-strahlung/kernenergie.html#sec-kraftwerk">Dem Kernkraftwerk</a> aus dem Themenfeld Atombau und Strahlung — dort liefert die Kernspaltung die Wärme für dieselbe Energiekette.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/02-prozent-und-zinsrechnung/index.html">Der Prozentrechnung</a> — der Wirkungsgrad ist ein Prozentsatz: W<sub>nutz</sub> = η · W<sub>ein</sub>.</li>
+      <li><strong>Führt weiter zu:</strong> Den Themenfeldern zum elektrischen Stromkreis und zu Energiebilanzen und Wirkungsgraden — dort kommen Widerstand, Leitungsverluste und Energieflussdiagramme ganzer Geräte dazu.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>6. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Ladung, Spannung und Strom; Elektromagnet, Induktion, Transformator, Generator und Wechselspannung; Kraftwerk und Wirkungsgrad, Photovoltaik und Kilowattstunde, Pumpspeicher und der Anstieg des Kohlenstoffdioxids — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>7. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 11,5. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-kraftwerk">Ich kann die Energiekette eines Verbrennungskraftwerks beschreiben und mit dem Wirkungsgrad rechnen.</li>
+      <li data-abschnitt="sec-regenerativ">Ich kann den Jahresertrag einer Solaranlage in Kilowattstunden berechnen und mit dem Verbrauch eines Haushalts vergleichen.</li>
+      <li data-abschnitt="sec-speicher">Ich kann erklären, warum Energie gespeichert werden muss, und die Energie eines Pumpspeicherkraftwerks berechnen.</li>
+      <li data-abschnitt="sec-klima">Ich kann eine Messreihe zum Kohlenstoffdioxid auswerten und den Einfluss des Menschen beschreiben.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="energie-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Spannung und Induktion</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="energie.js?v=1"></script>
+</body>
+</html>

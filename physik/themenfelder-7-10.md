@@ -25,7 +25,7 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 3 | Thermische Ausdehnung in Experiment und Modell | 3. Thermische Ausdehnung in Experiment und Modell | 8 | `physik/klasse-8/thermische-ausdehnung/` |
 | TF 4 | Dynamische Phänomene (Kräfte und Bewegung) | 4. Dynamische Prozesse | 8 | `physik/klasse-8/dynamische-prozesse/` |
 | TF 5 | Atombau und Strahlung | 5. Atombau und ionisierende Strahlung | 9 | `physik/klasse-9/atombau-und-strahlung/` |
-| TF 6 | Spannung und Induktion | 6. Spannung und Induktion | 9 | — |
+| TF 6 | Spannung und Induktion | 6. Spannung und Induktion | 9 | `physik/klasse-9/spannung-und-induktion/` |
 | TF 7 | Kosmos und Forschung | 7. Kosmos und Forschung | offen | — |
 | TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | offen | — |
 | TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | offen | — |
@@ -164,6 +164,15 @@ Grundwissen (238) · Überprüfe dich selbst (240) · Basiskonzepte (241)
    - Die energetische Erneuerung (292) · Methode: Podiumsdiskussion ▣ (294)
 
 Grundwissen (296) · Überprüfe dich selbst (298) · Basiskonzepte (299)
+
+> **Auf uplant:** die Einheit `physik/klasse-9/spannung-und-induktion/` (Klasse 9) mit den drei Kapiteln als Seiten: 1 Elektrostatik,
+> 2 Induktion und Elektromagnetismus, 3 Bereitstellung und Nutzung von Energie. Die Teilkapitel sind die Abschnitte, in der
+> Reihenfolge des Buchs; die Methode „Analogien bilden“ ist die Wasseranalogie zur Spannung, der Blickpunkt „Gewitterblitze“ das
+> Beispiel dazu, „Elektromagnete — vielfältig im Einsatz“ und „Gitarrenphysik“ stecken im Magnetfeld und in der Induktion,
+> „Wechselspannung“ im Generator. Im dritten Kapitel sind „Verbrennungskraftwerke“, „Regenerative Energiequellen“ (mit dem
+> Plusenergiehaus), „Bereitstellung von Energie“ (Speicher) und „Der Einfluss des Menschen“ (Methode „Messwerte interpretieren“ an
+> der CO₂-Messreihe) je ein Abschnitt; „Die energetische Erneuerung“ steht im letzten Abschnitt, die Podiumsdiskussion in den
+> Hinweisen für Lehrkräfte. Widerstand und Ohmsches Gesetz fehlen bewusst: Sie gehören zu TF 9.
 
 ## 7. Kosmos und Forschung (S. 300) — TF 7
 

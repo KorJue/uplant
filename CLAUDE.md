@@ -19,6 +19,7 @@ nach, bevor er etwas erfindet:
 | Thermische Ausdehnung (Physik, Klasse 8, TF 3, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
 | Dynamische Prozesse (Physik, Klasse 8, TF 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm und zwei Skatern; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
 | Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall; Strahlenschutz mit 1 : d², Massendefekt und E = Δm · c², Kettenreaktion als Baum, Abklingen des Abfalls) | `physik/klasse-9/atombau-und-strahlung/` |
+| Spannung und Induktion (Physik, Klasse 9, TF 6, drei Seiten: Elektrostatik mit Ballon und Pullover, Kraftpfeilen ~ Q₁ · Q₂, Spannung als Energie je Coulomb mit Wasseranalogie und Stromkreis mit beiden Richtungen; Induktion mit Spule als Stabmagnet und rechter Hand, Magnet mit zwei Geschwindigkeiten durch die Spule, Transformator mit Energiebilanz und Generator mit Wechselspannung ohne Sinus; Energie mit Energieflussdiagramm, Solaranlage Monat für Monat, Pumpspeicher und CO₂-Messreihe) | `physik/klasse-9/spannung-und-induktion/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -681,6 +682,22 @@ das Abstandsgesetz über die doppelt so breite und doppelt so hohe Fläche begr�
 (E = Δm · c²) und Kreisflächen sind Voraussetzung. Was Modell ist, sagt die Seite dazu: die Absorberanteile, die halbierende
 Bleiplatte, der Kern höchstens 20-mal kleiner als das Atom. `pruefeGeruest()` nimmt dafür `klasse: 9`. Die Prüfungen stehen in
 `tests/physik/test-atome-und-strahlung.js`, `test-kernenergie.js` und `test-as-arbeitsblaetter.js`.
+
+Die zweite Einheit der Klasse 9, **Spannung und Induktion** (`physik/klasse-9/spannung-und-induktion/`, TF 6, Kapitel 6 des
+Verzeichnisses), hat drei Seiten nach den drei Kapiteln des Buchs: 1 Elektrostatik (Ladung, Spannung, Ladung und Strom), 2 Induktion
+und Elektromagnetismus (Magnetfeld, Induktion, Transformator, Elektromotor und Generator), 3 Bereitstellung und Nutzung von Energie
+(Verbrennungskraftwerke, regenerative Energiequellen, Speicher, Einfluss des Menschen). Eigene Dateien wie bei Atombau und Strahlung:
+`seite.js` (Einheiten der Elektrizitätslehre in `parseZahl()`: C, nC, V, A, J, W, kWh, Hz, ppm …), `gemeinsam.js` (Diagramme, Pfeile,
+Balken, `zehner()`), `lernpfad.css` (Präfix `si-`, Feldlinien, Windungen, Magnetpole, Energieflussbänder `si-fluss`), Formelsammlung
+`si`, Arbeitsblätter `si`. **Kein Vorgriff:** kein Widerstand, kein Ohmsches Gesetz und keine Schaltungen (TF 9) — die Prüfungen suchen
+danach, außer unter „Führt weiter zu“; die Kurven der Induktions- und der Wechselspannung werden gezeichnet und abgelesen, aber nie
+Sinus genannt (Klasse 10); Hertz und Periodendauer kommen erst im Abschnitt Generator, der Transformator nennt die Wechselspannung
+vorher nur als „Spannung, die ständig die Richtung wechselt“. **Modelle mit festen Zahlen:** Induktion U_max = 0,002 V · N · v : (1 m/s)
+mit Höchst- und Tiefstwert 0,1 m Weg auseinander, Generator U_max = 0,04 V · N · f : (1 Hz); die Seiten nennen beide als Modell, und die
+Prüfung verlangt dazu, dass der Spannungsstoß bei doppelter Geschwindigkeit dieselbe Fläche hat. Die Anteile der Kraftwerke und der
+Monate sind typische, gerundete Werte, die CO₂-Werte die Jahresmittel vom Mauna Loa auf ganze ppm — und die Seite sagt nur, was diese
+Zahlen zeigen (von Jahrzehnt zu Jahrzehnt schneller, die letzten drei Jahre etwas langsamer). Die Prüfungen stehen in
+`tests/physik/test-elektrostatik.js`, `test-induktion.js`, `test-energie.js` und `test-si-arbeitsblaetter.js`.
 
 Ebenfalls geteilt ist `mathematik/terme.js`: die **Termaufgaben** (Ableitung,
 f′ und f″, Stammfunktion als Term eintippen) mit beliebig vielen Funktionen.

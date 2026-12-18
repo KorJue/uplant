@@ -11,6 +11,7 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | `tm` | die fünf Termseiten der Klasse 8 (`tm-arbeitsblaetter.py`) | `mathematik/klasse-8/terme/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `ta` | die drei Physikseiten „Thermische Ausdehnung“ der Klasse 8 (`ta-arbeitsblaetter.py`, eigener Bauplan, siehe unten) | `physik/klasse-8/thermische-ausdehnung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `dp` | die drei Physikseiten „Dynamische Prozesse“ der Klasse 8 (`dp-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-8/dynamische-prozesse/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `si` | die drei Physikseiten „Spannung und Induktion“ der Klasse 9 (`si-arbeitsblaetter.py`, Bauplan wie `as`) | `physik/klasse-9/spannung-und-induktion/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `as` | die zwei Physikseiten „Atombau und ionisierende Strahlung“ der Klasse 9 (`as-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-9/atombau-und-strahlung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `st` | die acht Themen der Wahrscheinlichkeitsrechnung, MSS 13 (`st-arbeitsblaetter.py`, zwei Seiten, siehe unten) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 | `an` | die acht Lernpfade der Analysis, MSS 11 (`an-arbeitsblaetter.py`, zwei oder drei Seiten, Terme statt Tabellen, siehe unten) | `mathematik/mss11/01-analysis/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
@@ -108,6 +109,18 @@ an den Feldmitten (`data-nuklid`, Pfeile als `g[data-von]`), die Kettenreaktion 
 ```bash
 python3 as-arbeitsblaetter.py        # → arbeitsblatt-as<k>[-loesung].html, as-blaetter.txt
 node blatt.js as
+```
+
+Die Blätter zur Einheit **„Spannung und Induktion“** der Klasse 9 (`si-arbeitsblaetter.py`) folgen demselben Bauplan: je Seite
+eine Aufgabe zu jedem Abschnitt und „Finde den Fehler“. Was die Prüfung zurückliest, tragen die Figuren als Attribute: Bänder des
+Energieflussdiagramms und Monatsbalken als `rect[data-rechteck]` (JSON mit Art und Wert, `html.escape` — sonst bricht das
+Attribut an den Anführungszeichen), die Stromrichtung auf der Spule und der Nordpol als `line[data-rolle]`, die Stromrichtungen im
+Kreis als `g[data-von][data-nach]`. Die Kurven der Induktions- und der Wechselspannung heißen nirgends Sinus. Geprüft von
+`tests/physik/test-si-arbeitsblaetter.js`.
+
+```bash
+python3 si-arbeitsblaetter.py        # → arbeitsblatt-si<k>[-loesung].html, si-blaetter.txt
+node blatt.js si
 ```
 
 
