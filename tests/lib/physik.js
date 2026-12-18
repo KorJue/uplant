@@ -122,12 +122,13 @@ async function pruefeQuizze(page, pruefe, anzahl, RICHTIG) {
 //      ohneAbsolut: [ids ohne absolute Temperatur], formeln: [Formeln, die in der Quelle der Formelsammlung stehen],
 //      optional: [ids der optionalen Abschnitte], optionalKaesten: [Überschriften ihrer Kästen in der Formelsammlung],
 //      nurOptional: Ausdruck für Stoff optionaler Abschnitte (auch anderer Seiten), groessen: [[Zeichen, Erklärung]],
-//      einheit: Ordner der Einheit unter physik/klasse-8/, einheitKarte: ihr Titel im Menü der Klasse,
-//      praefix: Präfix ihrer Formelsammlung — ohne Angabe die Einheit „Thermische Ausdehnung“ }
+//      einheit: Ordner der Einheit unter physik/klasse-<klasse>/, einheitKarte: ihr Titel im Menü der Klasse,
+//      praefix: Präfix ihrer Formelsammlung — ohne Angabe die Einheit „Thermische Ausdehnung“; klasse: 8 oder 9,
+//      ohne Angabe 8 }
 // Die Reihenfolge der Themen liest die Prüfung aus dem Menü der Einheit (<einheit>/index.html).
 async function pruefeGeruest(page, pruefe, o) {
-  const einheit = o.einheit || "thermische-ausdehnung";
-  const PDF = `physik/klasse-8/${einheit}/formelsammlung.pdf`;
+  const einheit = o.einheit || "thermische-ausdehnung", klasse = o.klasse || 8;
+  const PDF = `physik/klasse-${klasse}/${einheit}/formelsammlung.pdf`;
   const QUELLE = `tools/formelsammlung/formelsammlung-${o.praefix || "ta"}-quelle.html`;
   const folge = await page.evaluate(() => [...document.querySelectorAll("main section[id]")].map((s) => s.id));
   const soll = [...o.abschnitte, "sec-vernetzung", "sec-formelsammlung", "sec-uebungen", "sec-selbsteinschaetzung"];
@@ -149,7 +150,7 @@ async function pruefeGeruest(page, pruefe, o) {
   // zieht diese Prüfung mit. Verweise auf eine spätere Seite und „Thema N“ eines späteren Themas stehen nur unter
   // „Führt weiter zu“ in der Vernetzung; die eigene Nummer nennt die Seite nicht als „Thema“, und wo ein Titel dabeisteht
   // („Thema 1 „Längenausdehnung““), ist es der aus dem Menü.
-  const menue = fs.readFileSync(path.join(WURZEL, `physik/klasse-8/${einheit}/index.html`), "utf8");
+  const menue = fs.readFileSync(path.join(WURZEL, `physik/klasse-${klasse}/${einheit}/index.html`), "utf8");
   const themen = [...menue.matchAll(/<a class="menu-card"[^>]*href="([^"]+)"[^>]*>\s*<h2>(\d+)\. ([^<]+)<\/h2>/g)]
     .map((m) => ({ datei: m[1], nr: Number(m[2]), titel: m[3].trim() }));
   const eigen = themen.find((t) => o.seite.endsWith("/" + t.datei));
@@ -200,11 +201,12 @@ async function pruefeGeruest(page, pruefe, o) {
     pruefe(antwort.ok(), `Gerüst: der Verweis „${href}“ führt ins Leere (${antwort.status()})`);
     if (ziel.hash) pruefe((await antwort.text()).includes(`id="${ziel.hash.slice(1)}"`), `Gerüst: die Sprungmarke in „${href}“ gibt es nicht`);
   }
-  // Menükarten: Startseite → Physik → Klasse 8 → Einheit → Thema, jede mit hidden und data-section, nur Titel.
-  // Unterhalb der Physik-Karte gehört alles zum Bereich „Physik Klasse 8“ — sein Code ist (Jahr + 8 × 2) × Monat.
-  const karten = [["index.html", "physik/index.html", "2 Physik", "physik"], ["physik/index.html", "klasse-8/index.html", "Klasse 8"],
-    ["physik/klasse-8/index.html", `${einheit}/index.html`, o.einheitKarte || "1. Thermische Ausdehnung"], ...o.karten];
-  for (const [datei, href, titel, bereich = "physik-klasse-8"] of karten) {
+  // Menükarten: Startseite → Physik → Klasse → Einheit → Thema, jede mit hidden und data-section, nur Titel.
+  // Unterhalb der Physik-Karte gehört alles zum Bereich der Klasse („Physik Klasse 8“: Code (Jahr + 8 × 2) × Monat,
+  // „Physik Klasse 9“: (Jahr + 9 × 2) × Monat).
+  const karten = [["index.html", "physik/index.html", "2 Physik", "physik"], ["physik/index.html", `klasse-${klasse}/index.html`, `Klasse ${klasse}`],
+    [`physik/klasse-${klasse}/index.html`, `${einheit}/index.html`, o.einheitKarte || "1. Thermische Ausdehnung"], ...o.karten];
+  for (const [datei, href, titel, bereich = `physik-klasse-${klasse}`] of karten) {
     const menue = fs.readFileSync(path.join(WURZEL, datei), "utf8");
     const karte = menue.match(new RegExp(`<a class="menu-card"[^>]*href="${href.replace(/[.]/g, "\\.")}"[^>]*>([\\s\\S]*?)<\\/a>`));
     pruefe(!!karte && /\bhidden\b/.test(karte[0]) && karte[0].includes(`data-section="${bereich}"`) && karte[1].includes(`<h2>${titel}</h2>`), `Gerüst: die Menükarte „${titel}“ in ${datei} fehlt, ist unvollständig oder gehört nicht zum Bereich ${bereich}`);
@@ -294,8 +296,9 @@ async function pruefeGeruest(page, pruefe, o) {
 
 // ---------- Ablauf ----------
 // Hell: alle fachlichen Teile; dunkel: Kontrast. In beiden Modi die Notation und Skriptfehler.
-// UPLANT_NUR=teil1,teil2 beschränkt auf einzelne Teile (für Gegenproben).
-async function fuehreAus(bericht, seite, teile, striche) {
+// UPLANT_NUR=teil1,teil2 beschränkt auf einzelne Teile (für Gegenproben). vorDunkel(page) stellt vor der Kontrastmessung Regler
+// so, dass auch Farben zu sehen sind, die erst bei bestimmten Stellungen erscheinen (gemessen wird nur, was sichtbar ist).
+async function fuehreAus(bericht, seite, teile, striche, vorDunkel) {
   const { pruefe } = bericht;
   const NUR = (process.env.UPLANT_NUR || "").split(",").map((t) => t.trim()).filter(Boolean);
   const will = (t) => NUR.length === 0 || NUR.includes(t);
@@ -314,6 +317,7 @@ async function fuehreAus(bericht, seite, teile, striche) {
       }
     } else if (will("dunkel")) {
       await oeffneOptionale(page);
+      if (vorDunkel) await vorDunkel(page);
       await pruefeKontrast(page, bericht, "dunkel");
       await pruefeStrichKontrast(page, bericht, "dunkel, Kurven und Linien", striche);
     }

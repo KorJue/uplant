@@ -5,16 +5,40 @@ Es stammt aus einem Physik-Schulbuch für Rheinland-Pfalz, dessen Kapitel die **
 tragen; übergeben als Bildschirmfoto. Neue Physikeinheiten auf uplant folgen diesen Themenfeldern, ihren Teilkapiteln und
 ihrer Reihenfolge (CLAUDE.md, § 5, „Physikseiten“).
 
-Was das Bild **nicht** sagt: welche Klassenstufe welches Themenfeld behandelt. Bisher entschieden ist nur „Thermische
-Ausdehnung in Experiment und Modell“ für Klasse 8 (siehe unten). Der Lehrplan selbst war aus dieser Umgebung nicht abrufbar.
+Was das Bild **nicht** sagt: welche Klassenstufe welches Themenfeld behandelt. Das legt der Projektinhaber fest (18.12.2026):
+TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 und TF 6 in Klasse 9; für TF 7 bis TF 12 steht die Klasse noch aus. Der Lehrplan selbst war aus
+dieser Umgebung nicht abrufbar.
 
 Jedes Kapitel endet mit **Grundwissen**, **Überprüfe dich selbst** und **Basiskonzepte**. Neben den Lernseiten gibt es
 **Methode**-Seiten (Arbeitsweisen) und **Blickpunkt**-Seiten (Anwendung, Vertiefung). Ein ▣ markiert Einträge, die im
 Buch ein Mediensymbol tragen (digitales Zusatzangebot). Die Zahl hinter einem Eintrag ist die Buchseite.
 
+## Index der Themenfelder (TF)
+
+Abkürzung im Projekt des Projektinhabers: **TF x**. TF x ist Kapitel x dieses Verzeichnisses; der Kurzname ist der des
+Projektinhabers, der Kapiteltitel der des Buchs.
+
+| TF | Kurzname | Kapitel im Verzeichnis | Klasse | Auf uplant |
+| --- | --- | --- | --- | --- |
+| TF 1 | Akustische Phänomene (Schall) | 1. Akustische Phänomene | 7 | — |
+| TF 2 | Optische Phänomene an Grenzflächen | 2. Optische Phänomene an Grenzflächen | 7 | — |
+| TF 3 | Thermische Ausdehnung in Experiment und Modell | 3. Thermische Ausdehnung in Experiment und Modell | 8 | `physik/klasse-8/thermische-ausdehnung/` |
+| TF 4 | Dynamische Phänomene (Kräfte und Bewegung) | 4. Dynamische Prozesse | 8 | `physik/klasse-8/dynamische-prozesse/` |
+| TF 5 | Atombau und Strahlung | 5. Atombau und ionisierende Strahlung | 9 | `physik/klasse-9/atombau-und-strahlung/` |
+| TF 6 | Spannung und Induktion | 6. Spannung und Induktion | 9 | — |
+| TF 7 | Kosmos und Forschung | 7. Kosmos und Forschung | offen | — |
+| TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | offen | — |
+| TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | offen | — |
+| TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | offen | — |
+| TF 11 | Sensoren | 11. Sensoren im Alltag | offen | — |
+| TF 12 | Experimentieren / praxisbezogene Anwendung | 12. Praxis und Forschung | offen | — |
+
+TF 4 heißt im Lehrplan „Dynamische Phänomene — Bewegungsänderungen“ (Basiskonzept Wechselwirkung); so nennen es die Hinweise für
+Lehrkräfte der Einheit.
+
 ---
 
-## 1. Akustische Phänomene (S. 10)
+## 1. Akustische Phänomene (S. 10) — TF 1, Klasse 7
 
 1. **Wie entsteht Schall**
    - Schall umgibt uns überall (12) · Methode: Wir fertigen ein Protokoll an (14)
@@ -27,7 +51,7 @@ Buch ein Mediensymbol tragen (digitales Zusatzangebot). Die Zahl hinter einem Ei
 
 Grundwissen (38) · Überprüfe dich selbst (40) · Basiskonzepte (41)
 
-## 2. Optische Phänomene an Grenzflächen (S. 42)
+## 2. Optische Phänomene an Grenzflächen (S. 42) — TF 2, Klasse 7
 
 1. **Wie breitet Licht sich aus?**
    - Lichtausbreitung und Sehen (44) · Methode: Das Lichtstrahlenmodell (46)
@@ -49,7 +73,7 @@ Grundwissen (38) · Überprüfe dich selbst (40) · Basiskonzepte (41)
 
 Grundwissen (98) · Überprüfe dich selbst (100) · Basiskonzepte (101)
 
-## 3. Thermische Ausdehnung in Experiment und Modell (S. 102)
+## 3. Thermische Ausdehnung in Experiment und Modell (S. 102) — TF 3, Klasse 8
 
 1. **Temperatur und Teilchenmodell**
    - Temperaturen richtig messen (104) · Methode: Richtig messen mit dem Thermometer (106)
@@ -67,7 +91,7 @@ Grundwissen (128) · Überprüfe dich selbst (130) · Basiskonzepte (131)
 > Amontons und die allgemeine Gasgleichung stehen nicht darin („Festkörper und Gase dehnen sich aus“ umfasst nur die
 > Ausdehnung, also Gay-Lussac).
 
-## 4. Dynamische Prozesse (S. 132)
+## 4. Dynamische Prozesse (S. 132) — TF 4, Klasse 8
 
 - Methode: Messen von physikalischen Größen (134)
 
@@ -90,15 +114,15 @@ Grundwissen (128) · Überprüfe dich selbst (130) · Basiskonzepte (131)
 
 Grundwissen (194) · Überprüfe dich selbst (196) · Basiskonzepte (197)
 
-> **Auf uplant:** die Einheit `physik/klasse-8/dynamische-prozesse/` (Klasse 8 als Annahme neben Thema 3 — noch nicht
-> bestätigt) mit den drei Kapiteln als Seiten: 1 Körper in Bewegung, 2 Wie Kräfte wirken, 3 Werkzeuge erleichtern die Arbeit.
+> **Auf uplant:** die Einheit `physik/klasse-8/dynamische-prozesse/` (Klasse 8, vom Projektinhaber bestätigt) mit den drei
+> Kapiteln als Seiten: 1 Körper in Bewegung, 2 Wie Kräfte wirken, 3 Werkzeuge erleichtern die Arbeit.
 > Die Teilkapitel sind die Abschnitte, in der Reihenfolge des Buchs. Die Methodenseiten stecken in den Abschnitten (Messen
 > von Größen in Abschnitt 1, Messungenauigkeiten als Abschnitt 2, Vektoren als Abschnitt 4, Kräfte addieren in Abschnitt 6
 > von Thema 2); die Videoanalyse ist ein optionaler Abschnitt. Von den Blickpunkten steht „Schwerelosigkeit“ als Hinweis bei
 > der Gewichtskraft und „Kräfte und Energie beim Autofahren“ als optionaler Abschnitt (Anhalteweg) in Thema 3; „Muskeln“ und
 > „Flaschenzug“ gehen in den Abschnitten Arbeit und Flaschenzug auf.
 
-## 5. Atombau und ionisierende Strahlung (S. 198)
+## 5. Atombau und ionisierende Strahlung (S. 198) — TF 5, Klasse 9
 
 1. **Atome und ihre Strahlung**
    - Atom und Elektron (200) · Blickpunkt: Atommodelle (202)
@@ -114,7 +138,14 @@ Grundwissen (194) · Überprüfe dich selbst (196) · Basiskonzepte (197)
 
 Grundwissen (238) · Überprüfe dich selbst (240) · Basiskonzepte (241)
 
-## 6. Spannung und Induktion (S. 242)
+> **Auf uplant:** die Einheit `physik/klasse-9/atombau-und-strahlung/` (Klasse 9) mit den zwei Kapiteln als Seiten: 1 Atome und ihre
+> Strahlung, 2 Nutzen und Gefahren der Kernenergie. Die Teilkapitel sind die Abschnitte, in der Reihenfolge des Buchs; die Methode
+> „Arbeiten mit der Nuklidkarte“ ist ein eigener Abschnitt (Zerfallsgleichungen und Nuklidkarte), der Blickpunkt „Atommodelle“ steckt
+> im Streuversuch, „Natürliche und zivilisatorische Strahlung“ und „Strahlenmedizin“ beim Strahlenschutz, „Bindungsenergie“ als
+> Massendefekt bei der Kernfusion, „Nutzung der Kernenergie“ im Abschnitt Kraftwerk und Abfall. „Bausteine der Materie“ (Quarks)
+> fehlt: Es geht über den Lehrplan der Klasse 9 hinaus.
+
+## 6. Spannung und Induktion (S. 242) — TF 6, Klasse 9
 
 1. **Elektrostatik**
    - Die elektrische Ladung (244)
@@ -134,7 +165,7 @@ Grundwissen (238) · Überprüfe dich selbst (240) · Basiskonzepte (241)
 
 Grundwissen (296) · Überprüfe dich selbst (298) · Basiskonzepte (299)
 
-## 7. Kosmos und Forschung (S. 300)
+## 7. Kosmos und Forschung (S. 300) — TF 7
 
 1. **Die Erde – ein Planet im Sonnensystem**
    - Jahreszeiten (302) · Methode: Umgang mit Simulationen ▣ (304)
@@ -146,7 +177,7 @@ Grundwissen (296) · Überprüfe dich selbst (298) · Basiskonzepte (299)
 
 Grundwissen (326) · Überprüfe dich selbst (328) · Basiskonzepte (329)
 
-## 8. Wärmetransporte und ihre Beeinflussung (S. 330)
+## 8. Wärmetransporte und ihre Beeinflussung (S. 330) — TF 8
 
 1. **Energie wird übertragen**
    - Thermische Energieübertragung (332) · Blickpunkt: Thermischer Energietransport im Alltag (338) ·
@@ -160,7 +191,7 @@ Grundwissen (326) · Überprüfe dich selbst (328) · Basiskonzepte (329)
 
 Grundwissen (358) · Überprüfe dich selbst (360) · Basiskonzepte (361)
 
-## 9. Gesetzmäßigkeiten im elektrischen Stromkreis (S. 362)
+## 9. Gesetzmäßigkeiten im elektrischen Stromkreis (S. 362) — TF 9
 
 1. **Größen des elektrischen Stromkreises**
    - Die elektrische Stromstärke (364) · Methode: Stromstärke richtig messen (368) · Methode: Sicher mit Strom umgehen (369)
@@ -174,7 +205,7 @@ Grundwissen (358) · Überprüfe dich selbst (360) · Basiskonzepte (361)
 
 Grundwissen (394) · Überprüfe dich selbst (396) · Basiskonzepte (397)
 
-## 10. Energiebilanzen und Wirkungsgrade (S. 398)
+## 10. Energiebilanzen und Wirkungsgrade (S. 398) — TF 10
 
 1. **Speicherung und Umwandlung von Energie**
    - Mechanische Energieformen (400) · Blickpunkt: Bilanzieren mit dem Energiekontenmodell (404) ·
@@ -188,7 +219,7 @@ Grundwissen (394) · Überprüfe dich selbst (396) · Basiskonzepte (397)
 
 Grundwissen (426) · Überprüfe dich selbst (428) · Basiskonzepte (429)
 
-## 11. Sensoren im Alltag (S. 430)
+## 11. Sensoren im Alltag (S. 430) — TF 11
 
 1. **Erweiterung der menschlichen Sinne**
    - Wie fühlen Sensoren? (432)
@@ -199,7 +230,7 @@ Grundwissen (426) · Überprüfe dich selbst (428) · Basiskonzepte (429)
 
 Grundwissen (448) · Überprüfe dich selbst (450) · Basiskonzepte (451)
 
-## 12. Praxis und Forschung (S. 452)
+## 12. Praxis und Forschung (S. 452) — TF 12
 
 1. **Theoretische Grundlagen** (Methodenteil)
    - Messen von physikalischen Größen (454)

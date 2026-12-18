@@ -126,7 +126,7 @@
   // Bereiche mit Fach und Klasse für die Code-Berechnung (siehe berechneCode unten). Das Fach ist die
   // Menü-Nummer auf dieser Startseite (Mathematik 1, Physik 2, NaWi 3, MINT 4); die Klasse fehlt bei einem
   // ganzen Fach. Daraus die Kennzahl: Klasse × Fach, ohne Klasse das Fach allein. Mathematik Klasse 8 ist also
-  // 8 × 1 = 8, Physik Klasse 8 ist 8 × 2 = 16. Grundwissen 5–10 trägt die Klasse 510. "office-tools" ist
+  // 8 × 1 = 8, Physik Klasse 8 ist 8 × 2 = 16, Physik Klasse 9 ist 9 × 2 = 18. Grundwissen 5–10 trägt die Klasse 510. "office-tools" ist
   // bewusst 0, weil es keinem Fach und keiner Klasse entspricht. Hier anpassen/ergänzen, wenn ein Bereich
   // dazukommt — tests/test-zugangscodes.js rechnet die Kennzahlen nach und lehnt doppelte ab.
   //
@@ -142,7 +142,7 @@
   // Leere laufen".
   var SECTIONS = [
     { key: "mathematik", label: "Mathematik", fach: 1, bundle: ["mathematik", "klasse-8", "klasse-10", "mss11", "mss12", "mss13", "grundwissen510"] },
-    { key: "physik", label: "Physik", fach: 2, bundle: ["physik", "physik-klasse-8"] },
+    { key: "physik", label: "Physik", fach: 2, bundle: ["physik", "physik-klasse-8", "physik-klasse-9"] },
     { key: "nawi", label: "NaWi", fach: 3 },
     { key: "mint", label: "MINT", fach: 4 },
     { key: "office-tools", label: "Office-Tools", fach: 0 },
@@ -153,6 +153,7 @@
     { key: "mss13", label: "MSS 13", fach: 1, klasse: 13, bundle: ["mss13", "mathematik"] },
     { key: "grundwissen510", label: "Grundwissen Klasse 5-10", fach: 1, klasse: 510, bundle: ["grundwissen510", "mathematik"] },
     { key: "physik-klasse-8", label: "Physik Klasse 8", fach: 2, klasse: 8, bundle: ["physik-klasse-8", "physik"] },
+    { key: "physik-klasse-9", label: "Physik Klasse 9", fach: 2, klasse: 9, bundle: ["physik-klasse-9", "physik"] },
   ];
   // Kennzahl eines Bereichs: Klasse × Fach, bei einem ganzen Fach das Fach allein.
   SECTIONS.forEach(function (s) { s.nummer = s.klasse ? s.klasse * s.fach : s.fach; });

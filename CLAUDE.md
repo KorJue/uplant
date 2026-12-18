@@ -16,8 +16,9 @@ nach, bevor er etwas erfindet:
 | Körper (Klasse 8, fünf Seiten, Raumpunkte, Schrägbild, Netze, Zylinder) | `mathematik/klasse-8/koerper/` |
 | Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
 | Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt — ebenso je ein LK-Abschnitt in den Themen 1–6; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
-| Thermische Ausdehnung (Physik, Klasse 8, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
-| Dynamische Prozesse (Physik, Klasse 8, Themenfeld 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm und zwei Skatern; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
+| Thermische Ausdehnung (Physik, Klasse 8, TF 3, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
+| Dynamische Prozesse (Physik, Klasse 8, TF 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm und zwei Skatern; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
+| Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall; Strahlenschutz mit 1 : d², Massendefekt und E = Δm · c², Kettenreaktion als Baum, Abklingen des Abfalls) | `physik/klasse-9/atombau-und-strahlung/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -243,7 +244,7 @@ Freigeschaltet wird auf der Startseite mit einem vierstelligen Code, der jeden M
   0 sind die Office-Tools.
 * **Eine neue Klasse eines Fachs** bekommt auf der Startseite einen Eintrag in `SECTIONS` mit
   `fach` und `klasse` (die Kennzahl Klasse × Fach rechnet die Seite daraus) und einen eigenen
-  Bereich: `<fach>-klasse-<n>` (bisher `physik-klasse-8`; die Mathematik-Bereiche heißen aus
+  Bereich: `<fach>-klasse-<n>` (bisher `physik-klasse-8` und `physik-klasse-9` mit 9 × 2 = 18; die Mathematik-Bereiche heißen aus
   Altbestand `klasse-8`, `mss11` …). Alle Menükarten **unterhalb** der Fach-Karte tragen dann
   diesen Bereich in `data-section`; die Fach-Karte auf der Startseite behält den Fach-Bereich.
 * **Keine Kennzahl doppelt:** Zwei Bereiche mit derselben Kennzahl hätten jeden Monat denselben
@@ -592,13 +593,16 @@ Rheinland-Pfalz, dessen zwölf Kapitel die Themenfelder des Lehrplans tragen —
 Grenzflächen, Thermische Ausdehnung in Experiment und Modell, Dynamische Prozesse, Atombau und ionisierende Strahlung, Spannung
 und Induktion, Kosmos und Forschung, Wärmetransporte und ihre Beeinflussung, Gesetzmäßigkeiten im elektrischen Stromkreis,
 Energiebilanzen und Wirkungsgrade, Sensoren im Alltag, Praxis und Forschung —, steht mit allen Teilkapiteln, Methoden- und
-Blickpunktseiten in `physik/themenfelder-7-10.md`. Eine neue Physikeinheit nimmt Titel, Teilkapitel und Reihenfolge von dort;
-welche Klassenstufe ein Themenfeld bekommt, sagt das Verzeichnis nicht — das legt der Projektinhaber fest (bisher: Thermische
-Ausdehnung in Klasse 8; Dynamische Prozesse ebenfalls in Klasse 8, als Annahme neben Themenfeld 3 — der Projektinhaber hat
-sie noch nicht bestätigt). Weicht eine Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel
-hinausgehen).
+Blickpunktseiten in `physik/themenfelder-7-10.md`. Eine neue Physikeinheit nimmt Titel, Teilkapitel und Reihenfolge von dort.
+Der Projektinhaber kürzt die Themenfelder mit **„TF 1“ bis „TF 12“** ab; TF x ist Kapitel x des Verzeichnisses (Index mit den
+Kurznamen des Projektinhabers am Anfang der Datei). Die Klassenstufen sagt das Verzeichnis nicht, sie legt der Projektinhaber fest:
+**TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 und TF 6 in Klasse 9** (also Thermische Ausdehnung und
+Dynamische Prozesse unter `physik/klasse-8/`, Atombau und ionisierende Strahlung und Spannung und Induktion unter
+`physik/klasse-9/`); für TF 7 bis TF 12 steht die Klasse noch aus und wird erfragt, nicht angenommen. Eine Einheit für Klasse 7
+braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
+Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel hinausgehen).
 
-Die **Physikseiten** (`physik/`, bisher Klasse 8: die Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
+Die **Physikseiten** (`physik/`, Klasse 8 und 9; hier zuerst am Beispiel der Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
 Bauplan und derselben Arbeitsanweisung wie die Mathematikseiten: Kontrollfrage je Abschnitt, Vernetzung,
 Formelsammlung als gerechnetes PDF, acht Übungsaufgaben über `mountUebungsaufgaben()`, Selbsteinschätzung,
 Hinweise für Lehrkräfte (dort mit dem Lehrplan Physik und den Bildungsstandards Physik), Menükarten mit
@@ -637,7 +641,7 @@ auf eine spätere Seite und jedes „Thema N“ eines späteren Themas nur unter
 nach „Thema N“ der aus dem Menü ist; `test-arbeitsblaetter.js` sucht mit `SPAETER` nach Stoff späterer Themen. Wer die
 Reihenfolge noch einmal ändert, stellt das Menü um und lässt diese Prüfungen zeigen, was nachzuziehen ist.
 
-Die zweite Physikeinheit, **Dynamische Prozesse** (`physik/klasse-8/dynamische-prozesse/`, Themenfeld 4 „Dynamische
+Die zweite Physikeinheit, **Dynamische Prozesse** (`physik/klasse-8/dynamische-prozesse/`, TF 4, Themenfeld „Dynamische
 Phänomene — Bewegungsänderungen“ im Basiskonzept Wechselwirkung, Kapitel 4 des Verzeichnisses), folgt demselben Bauplan mit
 eigenen Dateien: `seite.js` (Kopie mit den Einheiten der Mechanik in `parseZahl()` — m/s, km/h, m/s², N, N/cm, N/kg, J … — und
 vierstelligen Zahlen ohne Tausenderpunkt), `gemeinsam.js` (Ortsfaktoren, Diagramme, Pfeile mit Rolle auf der Linie, Federn, Wagen,
@@ -661,6 +665,22 @@ Die Prüfungen stehen in `tests/physik/test-koerper-in-bewegung.js`, `test-kraef
 Arbeitsblätter baut `tools/arbeitsblatt/dp-arbeitsblaetter.py` mit den Setz- und Zeichenhelfern von `ta-arbeitsblaetter.py`
 (per `importlib` geladen — wer dort einen Helfer ändert, baut beide Einheiten neu), geprüft von
 `tests/physik/test-dp-arbeitsblaetter.js`.
+
+Die erste Einheit der **Klasse 9**, **Atombau und ionisierende Strahlung** (`physik/klasse-9/atombau-und-strahlung/`, TF 5, Kapitel 5
+des Verzeichnisses, Bereich `physik-klasse-9`), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Atome und ihre Strahlung
+(Streuversuch, Atomkern, Nachweis mit dem Zählrohr, Strahlungsarten, Zerfallsgleichungen und Nuklidkarte, Halbwertszeit), 2 Nutzen
+und Gefahren der Kernenergie (Strahlenschutz, Kernfusion, Kernspaltung und Kettenreaktion, Kraftwerk und Abfall). Eigene Dateien wie
+bei den Dynamischen Prozessen: `seite.js` (Einheiten der Kernphysik in `parseZahl()`: Bq, Sv, mSv, µSv, u, a, d, Impulse/min …),
+`gemeinsam.js` (Elemente, Nuklidschreibweise `nuklid()`, Zufall mit festem Startwert `zufall()`, Poisson-Impulse, `zehner()` für
+die wissenschaftliche Schreibweise), `lernpfad.css` (Präfix `as-`), Formelsammlung `as`, Arbeitsblätter `as`. **Zufall mit festem
+Startwert:** Streuversuch, Zählrohr und Zerfall würfeln, aber dieselbe Einstellung zeigt immer dasselbe Bild, mehr Teilchen sind
+dieselben und neue dazu, und ein anderes Nuklid ändert beim Zerfall nur die Zeitachse; die Prüfungen verlangen dazu, dass die
+Ergebnisse zur Verteilung passen (Trefferquote, Poisson, Halbierung im Mittel). **Kein Vorgriff auf die Mathematik:** Die
+Halbwertszeit wird nur für ganze Vielfache von T gerechnet und als Punkte gezeichnet (die Exponentialfunktion kommt in Klasse 10),
+das Abstandsgesetz über die doppelt so breite und doppelt so hohe Fläche begründet (nicht über die Kugeloberfläche). Zehnerpotenzen
+(E = Δm · c²) und Kreisflächen sind Voraussetzung. Was Modell ist, sagt die Seite dazu: die Absorberanteile, die halbierende
+Bleiplatte, der Kern höchstens 20-mal kleiner als das Atom. `pruefeGeruest()` nimmt dafür `klasse: 9`. Die Prüfungen stehen in
+`tests/physik/test-atome-und-strahlung.js`, `test-kernenergie.js` und `test-as-arbeitsblaetter.js`.
 
 Ebenfalls geteilt ist `mathematik/terme.js`: die **Termaufgaben** (Ableitung,
 f′ und f″, Stammfunktion als Term eintippen) mit beliebig vielen Funktionen.

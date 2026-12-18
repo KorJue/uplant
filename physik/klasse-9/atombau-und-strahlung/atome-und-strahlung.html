@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atome und ihre Strahlung</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 9</a><span class="sep">/</span>
+  <a href="index.html">Atombau und ionisierende Strahlung</a><span class="sep">/</span>
+  1. Atome und ihre Strahlung
+</nav>
+<header class="page-header">
+  <h1>Atome und ihre Strahlung</h1>
+  <p>Ein Selbstlernpfad: der Streuversuch, Protonen und Neutronen im Kern, ionisierende Strahlung messen, α-, β- und γ-Strahlung, Zerfallsgleichungen in der Nuklidkarte und die Halbwertszeit — mit Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Alles um dich herum besteht aus Atomen — winzigen Teilchen, die man nicht sehen kann. Trotzdem weiß man genau, wie sie gebaut sind, und man weiß, dass manche Atome von selbst Strahlung aussenden. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>erklären, wie der <span class="term">Streuversuch</span> zeigt, dass ein Atom aus einem winzigen Kern und einer Hülle besteht</li>
+      <li>den Aufbau eines Atomkerns aus <span class="term">Protonen</span> und <span class="term">Neutronen</span> beschreiben und Nuklide und <span class="term">Isotope</span> angeben</li>
+      <li>ionisierende Strahlung mit dem <span class="term">Zählrohr</span> messen und die <span class="term">Nullrate</span> berücksichtigen</li>
+      <li><span class="term">α-, β- und γ-Strahlung</span> unterscheiden und sagen, wovon sie abgeschirmt werden</li>
+      <li><span class="term">Zerfallsgleichungen</span> aufstellen und Zerfälle in der <span class="term">Nuklidkarte</span> verfolgen</li>
+      <li>mit der <span class="term">Halbwertszeit</span> rechnen</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst das <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Teilchenmodell</a> aus der Klasse 8, aus der Mathematik den <a href="../../../mathematik/grundwissen-5-10/02-geometrie/10-kreisberechnungen/index.html#sec-flaeche">Flächeninhalt des Kreises</a>, <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-begriff">Potenzen</a> und das <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/02-zufall-und-wahrscheinlichkeit/index.html#sec-grosse-zahlen">Gesetz der großen Zahlen</a>.</p>
+  </section>
+
+  <!-- 1. Streuversuch -->
+  <section class="card" id="sec-streuversuch">
+    <h2>1. Atom und Elektron: der Streuversuch</h2>
+    <p>Es gibt zwei Arten <span class="term">elektrischer Ladung</span>: positive und negative. Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an. Jedes Atom enthält negativ geladene <span class="term">Elektronen</span> — winzige Teilchen, die man aus Metallen herauslösen kann. Weil das ganze Atom nicht geladen ist, muss es ebenso viel positive Ladung tragen. Aber wo sitzt sie?</p>
+    <p>Ernest Rutherford ließ 1909 bis 1911 schnelle, positiv geladene <span class="term">α-Teilchen</span> (Alphateilchen), die ein radioaktiver Stoff aussendet, auf eine hauchdünne Goldfolie prallen. Fast alle flogen gerade hindurch; nur sehr wenige wurden stark abgelenkt, etwa eines von 8000 prallte sogar zurück. Das Modell unten zeigt, warum: Ein α-Teilchen wird nur abgelenkt, wenn es den winzigen positiven <span class="term">Atomkern</span> trifft — die Abstoßung wirft es zur Seite. Links siehst du ein Atom von vorn, wie es die Teilchen sehen: Der <span class="term">Atomradius r<sub>A</sub></span> ist der Radius des ganzen Atoms, der <span class="term">Kernradius r<sub>K</sub></span> der des Kerns. Stell ein, wie groß der Kern ist, und schieß Teilchen darauf.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Kernradius r<sub>K</sub>: <input type="range" id="sv-k" min="0" max="4" step="1" value="2" style="vertical-align:middle;width:9rem"> <span id="sv-k-anzeige" class="wert farbe-rot"></span></label>
+        <label>α-Teilchen: <input type="range" id="sv-n" min="100" max="2000" step="100" value="500" style="vertical-align:middle;width:9rem"> <span id="sv-n-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="sv-mount"></div>
+      <div class="th-bilanz" id="sv-bilanz"></div>
+      <div id="sv-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Kern-Hülle-Modell</span>
+      Ein Atom besteht aus einem winzigen, positiv geladenen <strong>Kern</strong>, in dem fast die ganze Masse steckt, und einer <strong>Hülle</strong> aus negativ geladenen Elektronen. Dazwischen ist leerer Raum. Der Kern ist etwa 100.000-mal kleiner als das Atom. Ein α-Teilchen, das auf ein Atom zufliegt, trifft den Kern mit der Wahrscheinlichkeit
+      <div class="formula-block">P = <span class="bruch gross"><span class="z">π · r<sub>K</sub>²</span><span class="n">π · r<sub>A</sub>²</span></span> = <span class="bruch gross"><span class="z">r<sub>K</sub>²</span><span class="n">r<sub>A</sub>²</span></span></div>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie leer ist ein Atom?</span>
+      Ist der Kern ein Zehntel so groß wie das Atom, trifft jedes hundertste Teilchen: (1 : 10)² = 1 : 100 = 1 %. Beim echten Atom ist der Kern etwa 100.000-mal kleiner. Wäre ein Atom so groß wie ein Fußballstadion mit 200 m Durchmesser, wäre der Kern 200 m : 100.000 = 2 mm groß — ein Stecknadelkopf in der Mitte des Spielfelds.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Zeichnung ist nicht maßstäblich</span>
+      Im Modell ist der Kern höchstens 20-mal kleiner als das Atom, damit man überhaupt Treffer sieht. Beim echten Atom wären es 100.000-mal — der Kern wäre nicht zu sehen, und unter Milliarden Teilchen träfe kaum eines. Rutherford brauchte deshalb eine Folie aus Tausenden Lagen von Atomen und sehr viele Teilchen.
+    </div>
+    <div class="quiz" id="quiz-streuversuch"></div>
+  </section>
+
+  <!-- 2. Atomkern -->
+  <section class="card" id="sec-atomkern">
+    <h2>2. Der Atomkern hat eine Struktur</h2>
+    <p>Der Kern ist aus zwei Sorten von Teilchen gebaut, den <span class="term">Nukleonen</span> (Kernbausteinen): <span class="term">Protonen</span> tragen eine positive Ladung, so groß wie die eines Elektrons, <span class="term">Neutronen</span> sind ungeladen. Beide sind fast gleich schwer und rund 1800-mal so schwer wie ein Elektron. Die Zahl der Protonen heißt <span class="term">Ordnungszahl Z</span>; sie bestimmt, welches Element es ist. Die Zahl der Neutronen heißt <span class="term">Neutronenzahl N</span>, die Zahl aller Nukleonen <span class="term">Massenzahl A</span>. Nicht jeder Kern hält zusammen: Instabile Kerne zerfallen von selbst. Wie lange es dauert, bis die Hälfte von ihnen zerfallen ist, heißt <span class="term">Halbwertszeit</span> — mehr dazu in Abschnitt 6. Zeiten stehen dabei in min, in d für Tag (lateinisch <em>dies</em>) und in a für Jahr (<em>annus</em>). Baue ein Atom aus Protonen, Neutronen und Elektronen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Protonen: <input type="range" id="ak-z" min="1" max="10" step="1" value="6" style="vertical-align:middle;width:8rem"> <span id="ak-z-anzeige" class="wert farbe-rot"></span></label>
+        <label>Neutronen: <input type="range" id="ak-n" min="0" max="12" step="1" value="6" style="vertical-align:middle;width:8rem"> <span id="ak-n-anzeige" class="wert"></span></label>
+        <label>Elektronen: <input type="range" id="ak-e" min="0" max="12" step="1" value="6" style="vertical-align:middle;width:8rem"> <span id="ak-e-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ak-mount"></div>
+      <div class="th-bilanz" id="ak-bilanz"></div>
+      <div id="ak-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Nuklide und Isotope</span>
+      Ein Atomkern mit Z Protonen und N Neutronen hat die Massenzahl
+      <div class="formula-block">A = Z + N &nbsp;&nbsp;&nbsp; Schreibweise: <span class="nuklid"><span class="nk-zahlen"><sup>A</sup><sub>Z</sub></span>X</span>, zum Beispiel <span class="nuklid"><span class="nk-zahlen"><sup>14</sup><sub>6</sub></span>C</span> oder „Kohlenstoff-14“</div>
+      Eine Kernsorte mit festem Z und N heißt <strong>Nuklid</strong>. Kerne mit gleicher Ordnungszahl, aber verschiedener Neutronenzahl sind <strong>Isotope</strong> desselben Elements — chemisch verhalten sie sich gleich. Ein neutrales Atom hat so viele Elektronen wie Protonen; fehlen Elektronen oder sind es zu viele, ist es ein geladenes <strong>Ion</strong>. Manche Nuklide sind stabil, die übrigen sind <strong>instabil</strong> und zerfallen: Sie sind radioaktiv.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwei Isotope des Urans</span>
+      Uran hat die Ordnungszahl Z = 92. Uran-238 hat N = A − Z = 238 − 92 = 146 Neutronen, Uran-235 nur 235 − 92 = 143. Beide sind Uran, weil beide 92 Protonen haben; das neutrale Atom hat 92 Elektronen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Elektronen zählen nicht zur Massenzahl</span>
+      Die Massenzahl zählt nur die Nukleonen im Kern. Ein Ion hat dieselbe Massenzahl wie das neutrale Atom: Wer Elektronen hinzufügt oder wegnimmt, ändert die Ladung, nicht das Element und nicht die Massenzahl.
+    </div>
+    <div class="quiz" id="quiz-atomkern"></div>
+  </section>
+
+  <!-- 3. Nachweis -->
+  <section class="card" id="sec-nachweis">
+    <h2>3. Ionisierende Strahlung nachweisen</h2>
+    <p>Instabile Kerne senden beim Zerfall Strahlung aus. Trifft sie auf Atome, kann sie Elektronen aus deren Hülle schlagen: Aus den Atomen werden Ionen. Deshalb heißt sie <span class="term">ionisierende Strahlung</span>. Sehen, hören oder fühlen kann man sie nicht. Ein <span class="term">Geiger-Müller-Zählrohr</span> macht sie hörbar: In ihm ist ein Gas, und jedes Teilchen, das darin Ionen erzeugt, löst einen kurzen Stromstoß aus, einen <span class="term">Impuls</span> — der Lautsprecher knackt. Die Zahl der Impulse je Minute heißt <span class="term">Zählrate</span> (Einheit Impulse/min). Auch ganz ohne Präparat knackt es ab und zu, denn Strahlung aus dem Boden, der Luft und dem Weltall ist immer da: Die Zählrate ohne Präparat heißt <span class="term">Nullrate</span>. Hier beträgt sie im Mittel 24 Impulse/min. Miss mehrmals und verschieden lange.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Präparat:
+          <select id="zr-praeparat" class="eingabe" style="padding:0.4rem">
+            <option value="kein">kein Präparat</option>
+            <option value="schwach" selected>schwaches Präparat</option>
+            <option value="stark">starkes Präparat</option>
+          </select>
+        </label>
+        <label>Messzeit: <input type="range" id="zr-t" min="1" max="10" step="1" value="2" style="vertical-align:middle;width:8rem"> <span id="zr-t-anzeige" class="wert farbe-blau"></span></label>
+        <label>Messung Nr.: <input type="range" id="zr-nr" min="1" max="5" step="1" value="1" style="vertical-align:middle;width:6rem"> <span id="zr-nr-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="zr-mount"></div>
+      <div class="th-bilanz" id="zr-bilanz"></div>
+      <div id="zr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Zählrate und Nullrate</span>
+      <div class="formula-block">Zählrate = <span class="bruch gross"><span class="z">Zahl der Impulse</span><span class="n">Messzeit</span></span> &nbsp;&nbsp;&nbsp; Nettozählrate = Zählrate − Nullrate</div>
+      Die Zahl der Impulse schwankt von Messung zu Messung, weil jeder Zerfall zufällig ist. Je länger man misst, desto mehr Impulse zählt man und desto weniger schwankt die Zählrate — das Gesetz der großen Zahlen. Was vom Präparat kommt, ist die <strong>Nettozählrate</strong>: die Zählrate ohne die Nullrate.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Johannes misst</span>
+      Ohne Präparat zählt Johannes 72 Impulse in 3 min: Nullrate 72 : 3 min = 24 Impulse/min. Mit Präparat zählt er 900 Impulse in 3 min: Zählrate 900 : 3 min = 300 Impulse/min. Vom Präparat stammen 300 − 24 = 276 Impulse/min.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Nullrate gehört abgezogen</span>
+      Die Zählrate mit Präparat enthält die Nullrate immer mit. Wer sie nicht abzieht, überschätzt das Präparat — bei einem schwachen Präparat sehr deutlich. Und: Eine einzige kurze Messung kann weit vom Mittel abweichen; lieber länger oder mehrmals messen.
+    </div>
+    <div class="quiz" id="quiz-nachweis"></div>
+  </section>
+
+  <!-- 4. Strahlungsarten -->
+  <section class="card" id="sec-strahlungsarten">
+    <h2>4. Strahlungsarten: α, β und γ</h2>
+    <p>Radioaktive Stoffe senden drei Arten von Strahlung aus. <span class="term">α-Strahlung</span> besteht aus α-Teilchen: Das sind Heliumkerne aus 2 Protonen und 2 Neutronen, zweifach positiv geladen. <span class="term">β-Strahlung</span> besteht aus schnellen Elektronen, die aus dem Kern kommen. <span class="term">γ-Strahlung</span> (Gammastrahlung) ist energiereiche elektromagnetische Strahlung wie Licht, aber unsichtbar; sie hat keine Ladung und keine Masse. Wie weit die Strahlung kommt, prüft man mit einem <span class="term">Absorber</span> — einer Platte zwischen Präparat und Zählrohr, die Strahlung zurückhält. Wähle eine Strahlung und einen Absorber.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Strahlung:
+          <select id="ab-art" class="eingabe" style="padding:0.4rem">
+            <option value="alpha" selected>α-Strahler</option>
+            <option value="beta">β-Strahler</option>
+            <option value="gamma">γ-Strahler</option>
+          </select>
+        </label>
+        <label>Absorber:
+          <select id="ab-absorber" class="eingabe" style="padding:0.4rem">
+            <option value="0" selected>keiner</option>
+            <option value="1">ein Blatt Papier</option>
+            <option value="2">5 mm Aluminium</option>
+            <option value="3">1 cm Blei</option>
+            <option value="4">5 cm Blei</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="ab-mount"></div>
+      <div class="th-bilanz" id="ab-bilanz"></div>
+      <div id="ab-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Die drei Strahlungsarten</span>
+      <table class="as-tabelle">
+        <tr><th></th><th>α-Strahlung</th><th>β-Strahlung</th><th>γ-Strahlung</th></tr>
+        <tr><th>Was ist das?</th><td>Heliumkerne <span class="nuklid"><span class="nk-zahlen"><sup>4</sup><sub>2</sub></span>He</span></td><td>Elektronen <span class="nuklid"><span class="nk-zahlen"><sup>0</sup><sub>−1</sub></span>e</span> aus dem Kern</td><td>elektromagnetische Strahlung</td></tr>
+        <tr><th>Ladung</th><td>zweifach positiv</td><td>einfach negativ</td><td>keine</td></tr>
+        <tr><th>Reichweite in Luft</th><td>wenige Zentimeter</td><td>einige Meter</td><td>sehr groß, wird nur schwächer</td></tr>
+        <tr><th>Abgeschirmt durch</th><td>ein Blatt Papier</td><td>wenige Millimeter Aluminium</td><td>dickes Blei oder Beton — nur geschwächt</td></tr>
+      </table>
+      Alle drei Arten ionisieren. α-Teilchen ionisieren am stärksten und kommen deshalb am wenigsten weit.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — welche Strahlung ist es?</span>
+      Petra misst bei einer Nullrate von 24 Impulse/min: ohne Absorber 624 Impulse/min, hinter Papier 624, hinter 5 mm Aluminium 606, hinter 1 cm Blei 324. Ohne die Nullrate bleiben 600, 600, 582 und 300 Impulse/min. Papier und Aluminium halten fast nichts zurück, Blei halbiert die Nettozählrate: Das Präparat sendet γ-Strahlung aus.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — bestrahlt heißt nicht radioaktiv</span>
+      Ein Absorber, der Strahlung zurückhält, wird davon nicht selbst radioaktiv, und ein durchleuchteter Koffer am Flughafen auch nicht: Radioaktiv ist nur ein Stoff, dessen Kerne zerfallen. Und γ-Strahlung wird von Blei nur geschwächt, nie ganz verschluckt.
+    </div>
+    <div class="quiz" id="quiz-strahlungsarten"></div>
+  </section>
+
+  <!-- 5. Nuklidkarte -->
+  <section class="card" id="sec-nuklidkarte">
+    <h2>5. Zerfallsgleichungen und die Nuklidkarte</h2>
+    <p>Sendet ein Kern ein α-Teilchen aus, verliert er 2 Protonen und 2 Neutronen. Beim β-Zerfall wandelt sich im Kern ein Neutron in ein Proton und ein Elektron um, und das Elektron fliegt davon. Beide Male entsteht ein anderes Element: Aus dem <span class="term">Mutterkern</span> wird ein <span class="term">Tochterkern</span>. In einer <span class="term">Zerfallsgleichung</span> bleiben die Summe der Massenzahlen (oben) und die Summe der Ladungen (unten) gleich. Die <span class="term">Nuklidkarte</span> ordnet alle Nuklide nach Neutronenzahl N (nach rechts) und Ordnungszahl Z (nach oben). Uran-238 zerfällt in 14 Schritten bis zum stabilen Blei-206 — verfolge die <span class="term">Zerfallsreihe</span>.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zerfallsschritt: <input type="range" id="nk-schritt" min="0" max="14" step="1" value="0" style="vertical-align:middle;width:14rem"> <span id="nk-schritt-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="nk-mount"></div>
+      <div class="th-bilanz" id="nk-bilanz"></div>
+      <div id="nk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Zerfallsgleichungen</span>
+      <div class="formula-block">α-Zerfall: <span class="nuklid"><span class="nk-zahlen"><sup>A</sup><sub>Z</sub></span>X</span> → <span class="nuklid"><span class="nk-zahlen"><sup>A−4</sup><sub>Z−2</sub></span>Y</span> + <span class="nuklid"><span class="nk-zahlen"><sup>4</sup><sub>2</sub></span>He</span> &nbsp;&nbsp;&nbsp; β-Zerfall: <span class="nuklid"><span class="nk-zahlen"><sup>A</sup><sub>Z</sub></span>X</span> → <span class="nuklid"><span class="nk-zahlen"><sup>A</sup><sub>Z+1</sub></span>Y</span> + <span class="nuklid"><span class="nk-zahlen"><sup>0</sup><sub>−1</sub></span>e</span></div>
+      In der Nuklidkarte springt ein α-Zerfall zwei Felder nach links und zwei nach unten, ein β-Zerfall ein Feld nach links und eines nach oben. Bei γ-Strahlung bleibt der Kern, wo er ist: Er gibt nur Energie ab.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Radium und Kohlenstoff</span>
+      Radium-226 (Z = 88) ist ein α-Strahler: <span class="nuklid"><span class="nk-zahlen"><sup>226</sup><sub>88</sub></span>Ra</span> → <span class="nuklid"><span class="nk-zahlen"><sup>222</sup><sub>86</sub></span>Rn</span> + <span class="nuklid"><span class="nk-zahlen"><sup>4</sup><sub>2</sub></span>He</span>; oben 226 = 222 + 4, unten 88 = 86 + 2. Es entsteht das Edelgas Radon. Kohlenstoff-14 (Z = 6) ist ein β-Strahler: <span class="nuklid"><span class="nk-zahlen"><sup>14</sup><sub>6</sub></span>C</span> → <span class="nuklid"><span class="nk-zahlen"><sup>14</sup><sub>7</sub></span>N</span> + <span class="nuklid"><span class="nk-zahlen"><sup>0</sup><sub>−1</sub></span>e</span>; oben 14 = 14 + 0, unten 6 = 7 + (−1). Es entsteht Stickstoff.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das β-Elektron kommt aus dem Kern</span>
+      Das Elektron der β-Strahlung stammt nicht aus der Hülle: Im Kern wird ein Neutron zu einem Proton. Deshalb steigt die Ordnungszahl um 1, während die Massenzahl gleich bleibt.
+    </div>
+    <div class="quiz" id="quiz-nuklidkarte"></div>
+  </section>
+
+  <!-- 6. Halbwertszeit -->
+  <section class="card" id="sec-halbwertszeit">
+    <h2>6. Radioaktiver Zerfall und Halbwertszeit</h2>
+    <p>Wann ein einzelner instabiler Kern zerfällt, kann niemand vorhersagen — es ist Zufall, wie bei einem Münzwurf. Für viele Kerne gilt aber ein festes Gesetz: Nach einer bestimmten Zeit ist die Hälfte zerfallen. Diese Zeit heißt <span class="term">Halbwertszeit T</span>; sie ist für jedes Nuklid anders. Im Modell entscheidet für jeden der 400 Kerne in jeder Halbwertszeit ein Münzwurf, ob er zerfällt. Die Zeit steht in Halbwertszeiten: k ist die Zahl der vergangenen Halbwertszeiten, also t = k · T.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Nuklid:
+          <select id="hw-nuklid" class="eingabe" style="padding:0.4rem">
+            <option value="iod" selected>Iod-131 (T = 8 d)</option>
+            <option value="radon">Radon-222 (T = 3,8 d)</option>
+            <option value="caesium">Cäsium-137 (T = 30 a)</option>
+            <option value="kohlenstoff">Kohlenstoff-14 (T = 5730 a)</option>
+          </select>
+        </label>
+        <label>Halbwertszeiten k: <input type="range" id="hw-k" min="0" max="8" step="1" value="2" style="vertical-align:middle;width:10rem"> <span id="hw-k-anzeige" class="wert farbe-blau"></span></label>
+        <label>Versuch Nr.: <input type="range" id="hw-nr" min="1" max="5" step="1" value="1" style="vertical-align:middle;width:6rem"> <span id="hw-nr-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="hw-mount"></div>
+      <div class="th-bilanz" id="hw-bilanz"></div>
+      <div id="hw-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Halbwertszeit</span>
+      Nach jeder Halbwertszeit T ist von den noch vorhandenen Kernen die Hälfte zerfallen. Nach k Halbwertszeiten, also nach der Zeit t = k · T, ist noch
+      <div class="formula-block">Anzahl = Anfangsanzahl · (½)<sup>k</sup></div>
+      übrig: nach einer Halbwertszeit die Hälfte, nach zwei ein Viertel, nach drei ein Achtel. Ebenso nimmt die <strong>Aktivität</strong> ab — die Zahl der Zerfälle je Sekunde, gemessen in <strong>Becquerel</strong> (1 Bq = 1 Zerfall je Sekunde).
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie alt ist das Holz?</span>
+      Lebende Pflanzen nehmen ständig Kohlenstoff-14 auf; nach ihrem Tod zerfällt er mit T = 5730 a. In einem Holzstück aus einer Ausgrabung ist nur noch ein Viertel des Kohlenstoff-14 da: ¼ = (½)², also sind k = 2 Halbwertszeiten vergangen. Alter: 2 · 5730 a = 11.460 a.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nach zwei Halbwertszeiten ist nicht alles weg</span>
+      Nach einer Halbwertszeit ist die Hälfte zerfallen, aber in der zweiten zerfällt nur die Hälfte des Rests: Übrig bleibt ein Viertel, nicht nichts. Und ob ein bestimmter Kern zerfällt, weiß niemand — das Gesetz gilt nur für viele Kerne.
+    </div>
+    <div class="quiz" id="quiz-halbwertszeit"></div>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>7. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Dem Teilchenmodell</a> aus der Klasse 8 — jetzt bekommen die Teilchen einen inneren Aufbau aus Kern und Hülle.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/02-geometrie/10-kreisberechnungen/index.html#sec-flaeche">Dem Flächeninhalt des Kreises</a> — die Trefferwahrscheinlichkeit im Streuversuch ist ein Verhältnis zweier Kreisflächen.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-begriff">Potenzen</a> — nach k Halbwertszeiten ist (½)<sup>k</sup> übrig.</li>
+      <li><strong>Gleiche Struktur:</strong> Wie beim <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/02-zufall-und-wahrscheinlichkeit/index.html#sec-grosse-zahlen">Gesetz der großen Zahlen</a> ist der einzelne Zerfall Zufall, die Zählrate bei langer Messung und die Halbwertszeit bei vielen Kernen aber verlässlich.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="kernenergie.html">Thema 2 „Nutzen und Gefahren der Kernenergie“</a> — wie man sich vor Strahlung schützt und wie Kernspaltung und Kernfusion Energie freisetzen.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>8. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Kern-Hülle-Modell, Nuklide und Isotope, Zählrate und Nullrate, die drei Strahlungsarten, Zerfallsgleichungen mit der Nuklidkarte und die Halbwertszeit; Dosis und Strahlenschutz, Kernfusion mit dem Massendefekt, Kernspaltung und Kettenreaktion und die Lagerung radioaktiver Abfälle — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>9. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 13,75. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-streuversuch">Ich kann erklären, wie der Streuversuch zeigt, dass ein Atom aus einem winzigen Kern und einer Hülle besteht.</li>
+      <li data-abschnitt="sec-atomkern">Ich kann den Aufbau eines Atomkerns aus Protonen und Neutronen beschreiben und Nuklide und Isotope angeben.</li>
+      <li data-abschnitt="sec-nachweis">Ich kann ionisierende Strahlung mit dem Zählrohr messen und die Nullrate berücksichtigen.</li>
+      <li data-abschnitt="sec-strahlungsarten">Ich kann α-, β- und γ-Strahlung unterscheiden und sagen, wovon sie abgeschirmt werden.</li>
+      <li data-abschnitt="sec-nuklidkarte">Ich kann Zerfallsgleichungen aufstellen und Zerfälle in der Nuklidkarte verfolgen.</li>
+      <li data-abschnitt="sec-halbwertszeit">Ich kann mit der Halbwertszeit rechnen.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="atome-und-strahlung-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Atombau und ionisierende Strahlung</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="atome-und-strahlung.js?v=1"></script>
+</body>
+</html>

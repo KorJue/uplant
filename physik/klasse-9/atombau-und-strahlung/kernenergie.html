@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutzen und Gefahren der Kernenergie</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 9</a><span class="sep">/</span>
+  <a href="index.html">Atombau und ionisierende Strahlung</a><span class="sep">/</span>
+  2. Nutzen und Gefahren der Kernenergie
+</nav>
+<header class="page-header">
+  <h1>Nutzen und Gefahren der Kernenergie</h1>
+  <p>Ein Selbstlernpfad: Strahlenschäden und Strahlenschutz, Kernfusion und Massendefekt, Kernspaltung und Kettenreaktion, Kraftwerk und radioaktiver Abfall — mit Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Ionisierende Strahlung kann Körperzellen schädigen — und Atomkerne enthalten ungeheuer viel Energie: In der Sonne verschmelzen sie, im Kernkraftwerk werden sie gespalten. Diese Seite zeigt beides: wovor man sich schützen muss und woher die Energie kommt. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>erklären, wie Strahlung schadet, die <span class="term">Dosis</span> berechnen und die Regeln des <span class="term">Strahlenschutzes</span> anwenden</li>
+      <li>die <span class="term">Kernfusion</span> beschreiben und ihre Energie über den <span class="term">Massendefekt</span> und E = m · c² berechnen</li>
+      <li>die <span class="term">Kernspaltung</span> beschreiben und erklären, wann eine <span class="term">Kettenreaktion</span> wächst, gleich bleibt oder abbricht</li>
+      <li>beschreiben, wie ein <span class="term">Kernkraftwerk</span> arbeitet, und abschätzen, wie lange radioaktiver Abfall strahlt</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="atome-und-strahlung.html">Thema 1</a> den <a href="atome-und-strahlung.html#sec-atomkern">Aufbau des Atomkerns</a>, die <a href="atome-und-strahlung.html#sec-strahlungsarten">Strahlungsarten</a>, die <a href="atome-und-strahlung.html#sec-nuklidkarte">Zerfallsgleichungen</a> und die <a href="atome-und-strahlung.html#sec-halbwertszeit">Halbwertszeit</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-zehnerpotenzen">Zehnerpotenzen</a>.</p>
+  </section>
+
+  <!-- 1. Strahlenschutz -->
+  <section class="card" id="sec-strahlenschutz">
+    <h2>1. Strahlenschäden und Strahlenschutz</h2>
+    <p>Ionisierende Strahlung kann in Körperzellen Moleküle zerstören, auch das Erbgut. Meist repariert die Zelle den Schaden; manchmal bleibt er, und Jahre später kann Krebs entstehen. Wie viel Strahlung ein Mensch aufnimmt, misst die <span class="term">Dosis</span> in <span class="term">Sievert</span> (Sv); kleinere Einheiten sind das <span class="term">Millisievert</span> (1 mSv = 0,001 Sv) und das <span class="term">Mikrosievert</span> (1 µSv = 0,001 mSv). Erst sehr große Mengen Strahlung in kurzer Zeit, mehr als 1000 mSv, machen sofort krank. Die <span class="term">Dosisleistung</span> ist die Dosis je Stunde, etwa in µSv/h. Ein kleines Präparat, das γ-Strahlung aussendet, hat hier in 1 m Abstand die Dosisleistung 40 µSv/h. Stell ein, wie weit du weg bist, wie lange du bleibst und wie viele Bleiplatten von 1 cm Dicke dazwischen stehen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Abstand d: <input type="range" id="ss-d" min="0.5" max="4" step="0.5" value="1" style="vertical-align:middle;width:8rem"> <span id="ss-d-anzeige" class="wert farbe-blau"></span></label>
+        <label>Aufenthalt t: <input type="range" id="ss-t" min="5" max="120" step="5" value="30" style="vertical-align:middle;width:8rem"> <span id="ss-t-anzeige" class="wert farbe-orange"></span></label>
+        <label>Bleiplatten: <input type="range" id="ss-blei" min="0" max="4" step="1" value="0" style="vertical-align:middle;width:6rem"> <span id="ss-blei-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="ss-mount"></div>
+      <div class="th-bilanz" id="ss-bilanz"></div>
+      <div id="ss-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Strahlenschutz</span>
+      Dosis = Dosisleistung · Zeit. Für ein kleines γ-Präparat gilt:
+      <div class="formula-block">Dosisleistung in d = Dosisleistung in 1 m · <span class="bruch gross"><span class="z">(1 m)²</span><span class="n">d²</span></span> &nbsp;&nbsp;&nbsp; doppelter Abstand: ein Viertel</div>
+      Die vier Regeln des Strahlenschutzes: <strong>Abstand</strong> halten, <strong>Abschirmung</strong> nutzen, <strong>Aufenthaltsdauer</strong> kurz halten, <strong>Aktivität</strong> so klein wie möglich wählen. In Deutschland nimmt jeder Mensch aus natürlichen Quellen (Boden, Radon in der Luft, Weltall, Nahrung) im Mittel etwa 2,1 mSv im Jahr auf. Für die Bevölkerung darf durch künstliche Strahlung höchstens 1 mSv im Jahr dazukommen; die Medizin ist davon ausgenommen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwei Meter Abstand</span>
+      In 2 m Abstand ist die Dosisleistung 40 µSv/h · 1 : 2² = 40 µSv/h : 4 = 10 µSv/h. Wer dort 30 min = 0,5 h bleibt, nimmt 10 µSv/h · 0,5 h = 5 µSv auf. Das sind 5 : 2100 ≈ 0,24 % der natürlichen Jahresdosis von 2100 µSv.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — doppelter Abstand, ein Viertel der Dosis</span>
+      Wie das Licht einer Lampe verteilt sich die Strahlung bei doppeltem Abstand auf eine Fläche, die doppelt so breit und doppelt so hoch ist — also viermal so groß. Die Dosisleistung sinkt deshalb auf ein Viertel, nicht auf die Hälfte. Abstand ist deshalb der wirksamste und billigste Schutz.
+    </div>
+    <p class="hinweis-box">💡 Strahlung in der Medizin: Röntgenbilder zeigen Knochen, Strahlentherapie zerstört Krebszellen, und radioaktive Stoffe mit kurzer Halbwertszeit machen sichtbar, wie Organe arbeiten. Auch hier gilt: so wenig Dosis wie möglich, so viel wie nötig.</p>
+    <div class="quiz" id="quiz-strahlenschutz"></div>
+  </section>
+
+  <!-- 2. Kernfusion -->
+  <section class="card" id="sec-fusion">
+    <h2>2. Kernfusion — die Energiequelle der Sonne</h2>
+    <p>In der Sonne ist es im Inneren 15 Millionen Grad heiß. Dort verschmelzen Wasserstoffkerne über mehrere Zwischenschritte zu Heliumkernen: <span class="term">Kernfusion</span>. Erstaunlich ist: Der Heliumkern ist leichter als die Wasserstoffkerne, aus denen er entsteht. Massen von Atomen misst man in der <span class="term">atomaren Masseneinheit u</span>; ein Nukleon hat etwa die Masse 1 u. Die fehlende Masse heißt <span class="term">Massendefekt Δm</span>. Sie ist nicht verloren, sondern zu Energie geworden. Albert Einstein hat 1905 gezeigt, wie viel: Ist c die <span class="term">Lichtgeschwindigkeit</span>, rund 300.000 km/s = 3 · 10<sup>8</sup> m/s, dann gilt E = m · c². Wähle eine Fusion und die Masse des Brennstoffs m.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Fusion:
+          <select id="fu-art" class="eingabe" style="padding:0.4rem">
+            <option value="sonne" selected>in der Sonne: 4 Wasserstoff → Helium</option>
+            <option value="reaktor">im Fusionsreaktor: Deuterium + Tritium → Helium + Neutron</option>
+          </select>
+        </label>
+        <label>Brennstoff m: <input type="range" id="fu-m" min="1" max="20" step="1" value="1" style="vertical-align:middle;width:8rem"> <span id="fu-m-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="fu-mount"></div>
+      <div class="th-bilanz" id="fu-bilanz"></div>
+      <div id="fu-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Massendefekt und Energie</span>
+      Bei der Kernfusion sind die neuen Kerne zusammen leichter als die alten. Der Massendefekt Δm wird zu Energie:
+      <div class="formula-block">Δm = Masse vorher − Masse nachher &nbsp;&nbsp;&nbsp; E = Δm · c² &nbsp;&nbsp;&nbsp; c = 3 · 10<sup>8</sup> m/s</div>
+      Rechnet man mit Δm in kg, kommt E in Joule heraus: 1 kg · (m/s)² = 1 N · m = 1 J. In der Sonne wird 0,7 % der Masse des Wasserstoffs zu Energie, im Fusionsreaktor 0,4 % der Masse von Deuterium und Tritium — Wasserstoffisotopen mit einem und zwei Neutronen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Gramm Wasserstoff</span>
+      Verschmilzt 1 g Wasserstoff zu Helium, werden 0,712 % zu Energie: Δm = 0,00712 g = 0,00000712 kg = 7,12 · 10<sup>−6</sup> kg. E = 7,12 · 10<sup>−6</sup> kg · (3 · 10<sup>8</sup> m/s)² = 7,12 · 10<sup>−6</sup> · 9 · 10<sup>16</sup> J ≈ 6,41 · 10<sup>11</sup> J. Benzin liefert beim Verbrennen etwa 43 Millionen J = 4,3 · 10<sup>7</sup> J je kg: 6,41 · 10<sup>11</sup> J : 4,3 · 10<sup>7</sup> J/kg ≈ 14.900 kg Benzin.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — c steht im Quadrat und in m/s</span>
+      E = Δm · c² verlangt c² = (3 · 10<sup>8</sup> m/s)² = 9 · 10<sup>16</sup> m²/s² und Δm in Kilogramm. Wer mit c statt c², mit km/s oder mit Gramm rechnet, liegt um viele Zehnerpotenzen daneben.
+    </div>
+    <div class="quiz" id="quiz-fusion"></div>
+  </section>
+
+  <!-- 3. Kernspaltung -->
+  <section class="card" id="sec-spaltung">
+    <h2>3. Kernspaltung und Kettenreaktion</h2>
+    <p>Otto Hahn und Fritz Straßmann entdeckten 1938, dass ein Urankern zerplatzt, wenn er ein langsames Neutron einfängt: <span class="term">Kernspaltung</span>. Uran-235 spaltet sich zum Beispiel in Barium-141 und Krypton-92, dabei werden drei Neutronen frei. Auch hier sind die Bruchstücke leichter als der Kern vorher, und der Massendefekt wird zu Energie. Die freien Neutronen können weitere Kerne spalten — eine <span class="term">Kettenreaktion</span>. Wie sie verläuft, hängt davon ab, wie viele der drei Neutronen einer Spaltung wieder einen Kern spalten. Jede Reihe im Bild ist eine <span class="term">Generation</span> von Spaltungen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Wirksame Neutronen je Spaltung w: <input type="range" id="ks-w" min="0" max="3" step="1" value="2" style="vertical-align:middle;width:7rem"> <span id="ks-w-anzeige" class="wert farbe-blau"></span></label>
+        <label>Generation g: <input type="range" id="ks-g" min="0" max="4" step="1" value="3" style="vertical-align:middle;width:7rem"> <span id="ks-g-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="ks-mount"></div>
+      <div class="th-bilanz" id="ks-bilanz"></div>
+      <div id="ks-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Kernspaltung</span>
+      <div class="formula-block"><span class="nuklid"><span class="nk-zahlen"><sup>235</sup><sub>92</sub></span>U</span> + <span class="nuklid"><span class="nk-zahlen"><sup>1</sup><sub>0</sub></span>n</span> → <span class="nuklid"><span class="nk-zahlen"><sup>141</sup><sub>56</sub></span>Ba</span> + <span class="nuklid"><span class="nk-zahlen"><sup>92</sup><sub>36</sub></span>Kr</span> + 3 <span class="nuklid"><span class="nk-zahlen"><sup>1</sup><sub>0</sub></span>n</span></div>
+      Oben 235 + 1 = 141 + 92 + 3, unten 92 + 0 = 56 + 36 + 0. Löst jede Spaltung im Mittel w weitere aus, finden in Generation g w<sup>g</sup> Spaltungen statt. Ist w größer als 1, wächst die Kettenreaktion lawinenartig — so in einer Atombombe. Ist w = 1, bleibt sie gleichmäßig — so im Kernkraftwerk. Ist w kleiner als 1, bricht sie ab.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Energie einer Spaltung</span>
+      Vorher: 235,0439 u + 1,0087 u = 236,0526 u. Nachher: 140,9144 u + 91,9262 u + 3 · 1,0087 u = 235,8667 u. Massendefekt: Δm = 0,1859 u, das sind 0,0788 % der Masse. Wird 1 g Uran-235 ganz gespalten, verschwinden 0,000788 g = 7,88 · 10<sup>−7</sup> kg, und es werden E = 7,88 · 10<sup>−7</sup> kg · 9 · 10<sup>16</sup> m²/s² ≈ 7,09 · 10<sup>10</sup> J frei — so viel wie beim Verbrennen von etwa 1650 kg Benzin.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Neutronen gehören in die Gleichung</span>
+      Das einfangene Neutron steht links, die freigesetzten rechts. Wer sie weglässt, bekommt oben keine Gleichung: 235 ist nicht 141 + 92. Neutronen haben die Massenzahl 1 und die Ladung 0.
+    </div>
+    <div class="quiz" id="quiz-spaltung"></div>
+  </section>
+
+  <!-- 4. Kraftwerk und Abfall -->
+  <section class="card" id="sec-kraftwerk">
+    <h2>4. Nutzung der Kernenergie: Kraftwerk und Abfall</h2>
+    <p>Im <span class="term">Kernreaktor</span> eines Kraftwerks läuft die Kettenreaktion gleichmäßig: <span class="term">Steuerstäbe</span> fangen so viele Neutronen ein, dass jede Spaltung im Mittel genau eine weitere auslöst. Die Energie der Spaltungen erhitzt Wasser, der Dampf treibt eine Turbine, und ein Generator wandelt die Bewegung in elektrische Energie um. Übrig bleiben die Spaltprodukte, und aus Uran entsteht auch Plutonium. Dieser Abfall ist stark radioaktiv und muss sicher gelagert werden, bis er abgeklungen ist. Deutschland hat 2023 seine letzten Kernkraftwerke abgeschaltet — der Abfall bleibt. Die Aktivität einer Probe des Abfalls sei anfangs 1.000.000 Bq; wähle ein Nuklid und lass Halbwertszeiten vergehen (d steht für Tag, a für Jahr).</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Nuklid im Abfall:
+          <select id="kw-nuklid" class="eingabe" style="padding:0.4rem">
+            <option value="iod">Iod-131 (T = 8 d)</option>
+            <option value="strontium">Strontium-90 (T = 28,8 a)</option>
+            <option value="caesium" selected>Cäsium-137 (T = 30 a)</option>
+            <option value="plutonium">Plutonium-239 (T = 24.110 a)</option>
+          </select>
+        </label>
+        <label>Halbwertszeiten k: <input type="range" id="kw-k" min="0" max="10" step="1" value="3" style="vertical-align:middle;width:10rem"> <span id="kw-k-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="kw-mount"></div>
+      <div class="th-bilanz" id="kw-bilanz"></div>
+      <div id="kw-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Kraftwerk und Abfall</span>
+      Im Kernkraftwerk wird die Energie der Kernspaltung über heißes Wasser, Dampf, Turbine und Generator zu elektrischer Energie. Die Kettenreaktion wird mit Steuerstäben bei w = 1 gehalten. Radioaktiver Abfall klingt nur mit seiner Halbwertszeit ab: Nach 10 Halbwertszeiten ist die Aktivität auf (½)<sup>10</sup> = 1 : 1024 gesunken, also auf weniger als ein Tausendstel. Für Plutonium-239 sind das 241.100 Jahre — deshalb sucht Deutschland ein Endlager tief im Gestein.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Cäsium-137 nach 90 Jahren</span>
+      90 a sind 90 : 30 = 3 Halbwertszeiten. Eine Probe mit 1.000.000 Bq hat danach noch 1.000.000 Bq · (½)³ = 1.000.000 Bq : 8 = 125.000 Bq — ein Achtel. Cäsium-137 entstand auch beim Unfall von Tschernobyl 1986; ein Teil davon ist heute noch im Boden.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Abfall wird nicht von selbst harmlos, wenn man wartet, bis „die Hälfte“ weg ist</span>
+      Nach einer Halbwertszeit strahlt der Abfall noch halb so stark. Ob er ungefährlich ist, hängt davon ab, wie stark er anfangs war: Ein Abfall mit sehr großer Aktivität braucht viele Halbwertszeiten, bis wenig übrig ist.
+    </div>
+    <div class="quiz" id="quiz-kraftwerk"></div>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>5. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="atome-und-strahlung.html#sec-strahlungsarten">Den Strahlungsarten</a> aus Thema 1 — vor γ-Strahlung schützt nur Abstand, dicke Abschirmung und kurze Aufenthaltsdauer.</li>
+      <li><strong>Baut auf:</strong> <a href="atome-und-strahlung.html#sec-nuklidkarte">Den Zerfallsgleichungen</a> aus Thema 1 — auch bei Spaltung und Fusion bleiben Massenzahl und Ladung erhalten.</li>
+      <li><strong>Baut auf:</strong> <a href="atome-und-strahlung.html#sec-halbwertszeit">Der Halbwertszeit</a> aus Thema 1 — sie bestimmt, wie lange der Abfall strahlt.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-zehnerpotenzen">Zehnerpotenzen</a> — c² = 9 · 10<sup>16</sup> m²/s² und die Energie der Kernreaktionen.</li>
+      <li><strong>Gleiche Struktur:</strong> Die Kettenreaktion wächst mit w<sup>g</sup> wie eine Potenz — und die Halbwertszeit ist dieselbe Potenz rückwärts, (½)<sup>k</sup>.</li>
+      <li><strong>Führt weiter zu:</strong> Den Energiebilanzen und Wirkungsgraden — wie viel der Energie eines Kraftwerks als elektrische Energie ankommt.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>6. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Kern-Hülle-Modell, Nuklide und Isotope, Zählrate und Nullrate, die drei Strahlungsarten, Zerfallsgleichungen mit der Nuklidkarte und die Halbwertszeit; Dosis und Strahlenschutz, Kernfusion mit dem Massendefekt, Kernspaltung und Kettenreaktion und die Lagerung radioaktiver Abfälle — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>7. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,0188. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-strahlenschutz">Ich kann erklären, wie Strahlung schadet, die Dosis berechnen und die Regeln des Strahlenschutzes anwenden.</li>
+      <li data-abschnitt="sec-fusion">Ich kann die Kernfusion beschreiben und ihre Energie über den Massendefekt und E = m · c² berechnen.</li>
+      <li data-abschnitt="sec-spaltung">Ich kann die Kernspaltung beschreiben und erklären, wann eine Kettenreaktion wächst, gleich bleibt oder abbricht.</li>
+      <li data-abschnitt="sec-kraftwerk">Ich kann beschreiben, wie ein Kernkraftwerk arbeitet, und abschätzen, wie lange radioaktiver Abfall strahlt.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="kernenergie-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Atombau und ionisierende Strahlung</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="kernenergie.js?v=1"></script>
+</body>
+</html>
