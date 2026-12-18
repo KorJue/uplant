@@ -6,7 +6,7 @@ tragen; übergeben als Bildschirmfoto. Neue Physikeinheiten auf uplant folgen di
 ihrer Reihenfolge (CLAUDE.md, § 5, „Physikseiten“).
 
 Was das Bild **nicht** sagt: welche Klassenstufe welches Themenfeld behandelt. Das legt der Projektinhaber fest (18.12.2026):
-TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8; für TF 5 bis TF 12 steht die Klasse noch aus. Der Lehrplan selbst war aus
+TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 und TF 6 in Klasse 9; für TF 7 bis TF 12 steht die Klasse noch aus. Der Lehrplan selbst war aus
 dieser Umgebung nicht abrufbar.
 
 Jedes Kapitel endet mit **Grundwissen**, **Überprüfe dich selbst** und **Basiskonzepte**. Neben den Lernseiten gibt es
@@ -24,8 +24,8 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 2 | Optische Phänomene an Grenzflächen | 2. Optische Phänomene an Grenzflächen | 7 | — |
 | TF 3 | Thermische Ausdehnung in Experiment und Modell | 3. Thermische Ausdehnung in Experiment und Modell | 8 | `physik/klasse-8/thermische-ausdehnung/` |
 | TF 4 | Dynamische Phänomene (Kräfte und Bewegung) | 4. Dynamische Prozesse | 8 | `physik/klasse-8/dynamische-prozesse/` |
-| TF 5 | Atombau und Strahlung | 5. Atombau und ionisierende Strahlung | offen | — |
-| TF 6 | Spannung und Induktion | 6. Spannung und Induktion | offen | — |
+| TF 5 | Atombau und Strahlung | 5. Atombau und ionisierende Strahlung | 9 | `physik/klasse-9/atombau-und-strahlung/` |
+| TF 6 | Spannung und Induktion | 6. Spannung und Induktion | 9 | — |
 | TF 7 | Kosmos und Forschung | 7. Kosmos und Forschung | offen | — |
 | TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | offen | — |
 | TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | offen | — |
@@ -122,7 +122,7 @@ Grundwissen (194) · Überprüfe dich selbst (196) · Basiskonzepte (197)
 > der Gewichtskraft und „Kräfte und Energie beim Autofahren“ als optionaler Abschnitt (Anhalteweg) in Thema 3; „Muskeln“ und
 > „Flaschenzug“ gehen in den Abschnitten Arbeit und Flaschenzug auf.
 
-## 5. Atombau und ionisierende Strahlung (S. 198) — TF 5
+## 5. Atombau und ionisierende Strahlung (S. 198) — TF 5, Klasse 9
 
 1. **Atome und ihre Strahlung**
    - Atom und Elektron (200) · Blickpunkt: Atommodelle (202)
@@ -138,7 +138,14 @@ Grundwissen (194) · Überprüfe dich selbst (196) · Basiskonzepte (197)
 
 Grundwissen (238) · Überprüfe dich selbst (240) · Basiskonzepte (241)
 
-## 6. Spannung und Induktion (S. 242) — TF 6
+> **Auf uplant:** die Einheit `physik/klasse-9/atombau-und-strahlung/` (Klasse 9) mit den zwei Kapiteln als Seiten: 1 Atome und ihre
+> Strahlung, 2 Nutzen und Gefahren der Kernenergie. Die Teilkapitel sind die Abschnitte, in der Reihenfolge des Buchs; die Methode
+> „Arbeiten mit der Nuklidkarte“ ist ein eigener Abschnitt (Zerfallsgleichungen und Nuklidkarte), der Blickpunkt „Atommodelle“ steckt
+> im Streuversuch, „Natürliche und zivilisatorische Strahlung“ und „Strahlenmedizin“ beim Strahlenschutz, „Bindungsenergie“ als
+> Massendefekt bei der Kernfusion, „Nutzung der Kernenergie“ im Abschnitt Kraftwerk und Abfall. „Bausteine der Materie“ (Quarks)
+> fehlt: Es geht über den Lehrplan der Klasse 9 hinaus.
+
+## 6. Spannung und Induktion (S. 242) — TF 6, Klasse 9
 
 1. **Elektrostatik**
    - Die elektrische Ladung (244)

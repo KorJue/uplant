@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Atombau und ionisierende Strahlung</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.regeln td.f { white-space: nowrap; width: 27%; }
+  .gr { text-transform: none; }
+  sub { font-size: 75%; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Atombau und ionisierende Strahlung — Atome und ihre Strahlung<span class="klein">Physik · Klasse 9 · Thema 1</span></h1>
+  <div class="grid">
+
+    <div class="box wide merk">
+      <h2>Kern-Hülle-Modell und Streuversuch</h2>
+      <div class="zwei">
+        <div><figure>[[FIG1]]</figure></div>
+        <div>
+          <p>Ladungen: gleichnamige stoßen sich ab, ungleichnamige ziehen sich an. Ein Atom: winziger, positiver <b>Kern</b> mit fast der ganzen Masse, <b>Hülle</b> aus negativen Elektronen, dazwischen leerer Raum. Der Kern ist etwa 100.000-mal kleiner als das Atom.</p>
+          <p class="zentral f gross">P = <span class="bruch"><span class="z">r<sub>K</sub>²</span><span class="n">r<sub>A</sub>²</span></span></p>
+          <p>Trefferwahrscheinlichkeit eines α-Teilchens (Verhältnis der Kreisflächen). <b>Modell:</b> (1 : 10)² = 1 : 100. <b>Stadion</b> mit 200 m Durchmesser: Kern 200 m : 100.000 = 2 mm.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Nuklide und Isotope</h2>
+      <p class="zentral f gross">A = Z + N</p>
+      [[FIG2]]
+      <p style="margin-top:0.8mm">Z Protonen (Ordnungszahl, bestimmt das Element), N Neutronen, A Nukleonen (Massenzahl). Isotope: gleiches Z, anderes N. Ion: Elektronenzahl ≠ Z. <b>Uran:</b> 238 − 92 = 146 und 235 − 92 = 143 Neutronen.</p>
+    </div>
+
+    <div class="box">
+      <h2>Zählrate und Nullrate</h2>
+      <p class="zentral f gross">Zählrate = <span class="bruch"><span class="z">Impulse</span><span class="n">Messzeit</span></span></p>
+      <p class="zentral f">Nettozählrate = Zählrate − Nullrate</p>
+      <p>Ionisierende Strahlung schlägt Elektronen aus Atomen. Das Geiger-Müller-Zählrohr zählt Impulse. Nullrate: Strahlung der Umgebung ohne Präparat. Jede Messung schwankt — länger messen. <b>Johannes:</b> 900 : 3 = 300 Impulse/min, netto 300 − 24 = 276 Impulse/min.</p>
+    </div>
+
+    <div class="box">
+      <h2>Strahlungsarten</h2>
+      <figure>[[FIG3]]</figure>
+      <p><b class="be">α:</b> Heliumkern <sup>4</sup><sub>2</sub>He, +2, Papier. <b class="kr">β:</b> Elektron aus dem Kern, −1, wenige mm Aluminium. <b class="ra">γ:</b> elektromagnetisch, ungeladen, nur geschwächt. Bestrahlte Körper werden nicht radioaktiv. <b>Petra:</b> 624 − 24 = 600 und 324 − 24 = 300 — Blei halbiert: γ.</p>
+    </div>
+
+    <div class="box wide">
+      <h2>Zerfallsgleichungen und Nuklidkarte</h2>
+      <div class="zwei">
+        <div><figure>[[FIG4]]</figure></div>
+        <div>
+          <p class="zentral f">α: <sup>A</sup><sub>Z</sub>X → <sup>A−4</sup><sub>Z−2</sub>Y + <sup>4</sup><sub>2</sub>He &nbsp;&nbsp; β: <sup>A</sup><sub>Z</sub>X → <sup>A</sup><sub>Z+1</sub>Y + <sup>0</sup><sub>−1</sub>e</p>
+          <p>Oben (Massenzahlen) und unten (Ladungen) bleibt die Summe gleich. β: Im Kern wird ein Neutron zum Proton. Nuklidkarte (N nach rechts, Z nach oben): α zwei Felder nach links unten, β ein Feld nach links oben, γ bleibt.</p>
+          <p><b>Radium-226 → Radon-222:</b> 226 = 222 + 4, 88 = 86 + 2. <b>Kohlenstoff-14 → Stickstoff-14:</b> 14 = 14 + 0, 6 = 7 + (−1). Uran-238 zerfällt in 14 Schritten zu Blei-206.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box merk">
+      <h2>Halbwertszeit</h2>
+      <figure>[[FIG5]]</figure>
+      <p class="zentral f gross">Anzahl = Anfangsanzahl · (½)<sup>k</sup> &nbsp; t = k · T</p>
+      <p>Nach jeder Halbwertszeit T ist die Hälfte des Rests zerfallen; der einzelne Zerfall ist Zufall. Aktivität in Becquerel: 1 Bq = 1 Zerfall je Sekunde. <b>Holz</b> mit ¼ des C-14: k = 2, Alter 2 · 5730 = 11.460 a.</p>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 9 · Atombau und ionisierende Strahlung · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Nutzen und Gefahren der Kernenergie<span class="klein">Physik · Klasse 9 · Thema 2</span></h1>
+  <div class="grid">
+
+    <div class="box wide merk">
+      <h2>Dosis und Strahlenschutz</h2>
+      <div class="zwei">
+        <div><figure>[[FIG6]]</figure></div>
+        <div>
+          <p class="zentral f gross">Dosis = Dosisleistung · Zeit &nbsp;&nbsp; Dosisleistung ~ <span class="bruch"><span class="z">1</span><span class="n">d²</span></span></p>
+          <p>Einheit Sievert: 1 Sv = 1000 mSv, 1 mSv = 1000 µSv; Dosisleistung in µSv/h. Doppelter Abstand: ein Viertel. Vier Regeln: <b>Abstand</b>, <b>Abschirmung</b>, <b>Aufenthaltsdauer</b>, <b>Aktivität</b>. Natürliche Jahresdosis in Deutschland etwa 2,1 mSv; zusätzlich für die Bevölkerung höchstens 1 mSv im Jahr.</p>
+          <p><b>40 µSv/h in 1 m:</b> in 2 m 40 : 2² = 10 µSv/h, in 30 min 10 · 0,5 = 5 µSv.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box warn">
+      <h2>Strahlenschäden</h2>
+      <p>Ionisierende Strahlung zerstört Moleküle in den Zellen, auch das Erbgut. Meist repariert die Zelle den Schaden; bleibt er, kann Jahre später Krebs entstehen. Mehr als 1000 mSv in kurzer Zeit machen sofort strahlenkrank. Am gefährlichsten im Körper: α-Strahler, die eingeatmet oder gegessen werden (Radon in der Atemluft), denn α-Teilchen ionisieren am stärksten.</p>
+      <p>Genutzt wird Strahlung in der Medizin: Röntgenbilder, Strahlentherapie gegen Krebs, radioaktive Stoffe mit kurzer Halbwertszeit zur Untersuchung von Organen.</p>
+    </div>
+
+    <div class="box">
+      <h2>Kernfusion und Massendefekt</h2>
+      <p class="zentral f gross">Δm = m<sub>vorher</sub> − m<sub>nachher</sub> &nbsp; E = Δm · c²</p>
+      <p>c = 3 · 10<sup>8</sup> m/s, Δm in kg, E in J. Atommassen in u (1 u ≈ Masse eines Nukleons). <b>Sonne:</b> 4 · 1,007825 = 4,0313 u, 4,0313 − 4,002602 = 0,028698 u, das sind 0,712 %.</p>
+      <p><b>1 g Wasserstoff:</b> 7,12 · 10<sup>−6</sup> kg · 9 · 10<sup>16</sup> m²/s² ≈ 6,41 · 10<sup>11</sup> J.</p>
+    </div>
+
+    <div class="box">
+      <h2>Massen bei der Fusion</h2>
+      [[FIG7]]
+      <p style="margin-top:0.8mm">Die Kerne nachher sind leichter; die fehlende Masse ist zu Energie geworden. Benzin liefert etwa 4,3 · 10<sup>7</sup> J je kg.</p>
+    </div>
+
+    <div class="box">
+      <h2>Kernspaltung und Kettenreaktion</h2>
+      <figure>[[FIG8]]</figure>
+      <p class="zentral f"><sup>235</sup><sub>92</sub>U + <sup>1</sup><sub>0</sub>n → <sup>141</sup><sub>56</sub>Ba + <sup>92</sup><sub>36</sub>Kr + 3 <sup>1</sup><sub>0</sub>n</p>
+      <p>235 + 1 = 141 + 92 + 3 und 92 + 0 = 56 + 36 + 0. Generation g: w<sup>g</sup> Spaltungen; w &gt; 1 wächst (Bombe), w = 1 gleichmäßig (Kraftwerk), w &lt; 1 bricht ab. <b>w = 2:</b> 1 + 2 + 4 + 8 = 15 bis g = 3.</p>
+    </div>
+
+    <div class="box">
+      <h2>Kraftwerk und Abfall</h2>
+      [[FIG9]]
+      <p style="margin-top:0.8mm">Steuerstäbe halten w = 1. Energie der Spaltung → heißes Wasser → Dampf → Turbine → Generator. Nach 10 Halbwertszeiten ist weniger als ein Tausendstel übrig. <b>Cäsium-137:</b> nach 90 a noch 1.000.000 : 8 = 125.000 Bq von 1.000.000 Bq. <b>Plutonium-239:</b> 10 · 24.110 = 241.100 a.</p>
+    </div>
+
+    <div class="box wide">
+      <h2>Größen und Einheiten</h2>
+      <table>
+        <tr><th>Größe</th><th>Zeichen</th><th>Einheit</th><th>Größe</th><th>Zeichen</th><th>Einheit</th></tr>
+        <tr><td class="l">Ordnungszahl (Protonen)</td><td>Z</td><td>—</td><td class="l">Halbwertszeit</td><td>T</td><td>s, min, h, d (Tag), a (Jahr)</td></tr>
+        <tr><td class="l">Neutronenzahl</td><td>N</td><td>—</td><td class="l">Dosis</td><td></td><td>Sv, mSv, µSv</td></tr>
+        <tr><td class="l">Massenzahl (Nukleonen)</td><td>A</td><td>—</td><td class="l">Dosisleistung</td><td></td><td>µSv/h</td></tr>
+        <tr><td class="l">Zählrate</td><td></td><td>Impulse/min</td><td class="l">Masse von Atomen</td><td>m</td><td>u (atomare Masseneinheit)</td></tr>
+        <tr><td class="l">Aktivität</td><td></td><td>Bq = Zerfälle je Sekunde</td><td class="l">Energie</td><td>E</td><td>J = kg · m²/s²</td></tr>
+      </table>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 9 · Atombau und ionisierende Strahlung · Seite 2 von 2</p>
+</div>
+</body>
+</html>

@@ -39,8 +39,8 @@ const selbstGefunden = (teil, basis = "mathematik/klasse-8") => {
     .filter((n) => n.endsWith(".html") && fs.readFileSync(path.join(dir, n), "utf-8").includes('id="exercises-mount"'))
     .sort().map((n) => `/${path.posix.join(basis, teil, n)}`);
 };
-// Die Physikseiten der Klasse 8 sind gebaut wie die Mathematikseiten der Klasse 8 (ein Satz je Ziel). Sie stehen
-// in Ordnern je Einheit (thermische-ausdehnung/ …) — deshalb wird rekursiv gesucht.
+// Die Physikseiten (Klasse 8, Klasse 9) sind gebaut wie die Mathematikseiten der Klasse 8 (ein Satz je Ziel). Sie stehen
+// in Ordnern je Klasse und Einheit (klasse-8/thermische-ausdehnung/ …) — deshalb wird rekursiv gesucht.
 function physikSeiten(dir, out = []) {
   for (const e of (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }) : [])) {
     const voll = path.join(dir, e.name);
@@ -53,7 +53,7 @@ const KLASSE_8 = [
   ...["flaecheninhalte", "grundkonstruktionen", "satz-des-thales", "kreis", "zusammengesetzte-figuren"].map((n) => `/mathematik/klasse-8/geometrie/${n}.html`),
   ...selbstGefunden("terme"),
   ...selbstGefunden("koerper"),
-  ...physikSeiten(path.join(WURZEL, "physik", "klasse-8")),
+  ...physikSeiten(path.join(WURZEL, "physik")),
 ];
 // Die MSS-Lernpfade: jede Seite unter mss11/mss13 mit Übungsaufgaben. Ihre Sätze stehen je Abschnitt,
 // nicht je Ziel aus „Worum geht es hier?“ — die Anzahl wird dort nicht verglichen.

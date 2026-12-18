@@ -11,6 +11,7 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | `tm` | die fünf Termseiten der Klasse 8 (`tm-arbeitsblaetter.py`) | `mathematik/klasse-8/terme/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `ta` | die drei Physikseiten „Thermische Ausdehnung“ der Klasse 8 (`ta-arbeitsblaetter.py`, eigener Bauplan, siehe unten) | `physik/klasse-8/thermische-ausdehnung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `dp` | die drei Physikseiten „Dynamische Prozesse“ der Klasse 8 (`dp-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-8/dynamische-prozesse/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `as` | die zwei Physikseiten „Atombau und ionisierende Strahlung“ der Klasse 9 (`as-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-9/atombau-und-strahlung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `st` | die acht Themen der Wahrscheinlichkeitsrechnung, MSS 13 (`st-arbeitsblaetter.py`, zwei Seiten, siehe unten) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 | `an` | die acht Lernpfade der Analysis, MSS 11 (`an-arbeitsblaetter.py`, zwei oder drei Seiten, Terme statt Tabellen, siehe unten) | `mathematik/mss11/01-analysis/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 
@@ -96,6 +97,17 @@ Fehler“ nimmt die Fehler aus den Achtung-Kästen ihrer Abschnitte. Geprüft vo
 ```bash
 python3 dp-arbeitsblaetter.py        # → arbeitsblatt-dp<k>[-loesung].html, dp-blaetter.txt
 node blatt.js dp
+```
+
+Die Blätter zur Einheit **„Atombau und ionisierende Strahlung“** der Klasse 9 (`as-arbeitsblaetter.py`) laden dieselben Helfer
+aus `ta-arbeitsblaetter.py`. Nuklide stehen mit Massenzahl über der Ordnungszahl (`nk()`), die Kerne nach k Halbwertszeiten
+als Punkte ohne Kurve — die Exponentialfunktion kommt in der Mathematik erst in Klasse 10 —, die Nuklidkarte als Feld mit Marken
+an den Feldmitten (`data-nuklid`, Pfeile als `g[data-von]`), die Kettenreaktion als Baum mit `data-gen`. Geprüft von
+`tests/physik/test-as-arbeitsblaetter.js`.
+
+```bash
+python3 as-arbeitsblaetter.py        # → arbeitsblatt-as<k>[-loesung].html, as-blaetter.txt
+node blatt.js as
 ```
 
 
