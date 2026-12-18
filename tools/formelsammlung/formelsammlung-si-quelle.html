@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Spannung und Induktion</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.regeln td.f { white-space: nowrap; width: 27%; }
+  .gr { text-transform: none; }
+  sub { font-size: 75%; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Spannung und Induktion — Elektrostatik, Induktion und Elektromagnetismus<span class="klein">Physik · Klasse 9 · Themen 1 und 2</span></h1>
+  <div class="grid">
+
+    <div class="box merk">
+      <h2>Elektrische Ladung</h2>
+      <figure>[[FIG1]]</figure>
+      <p class="zentral f gross">Q = N · e &nbsp;&nbsp; e = 1,6 · 10<sup>−19</sup> C</p>
+      <p>Beim Reiben wandern nur Elektronen. Elektronenüberschuss: negativ, Elektronenmangel: positiv; die Summe bleibt null. Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an; die Kraft wächst mit beiden Ladungen. Einheit Coulomb (C), 1 nC = 10<sup>−9</sup> C. <b>Ballon:</b> 5 · 10<sup>10</sup> · 1,6 · 10<sup>−19</sup> C = 8 · 10<sup>−9</sup> C, also 5 · 1,6 = 8 nC.</p>
+    </div>
+
+    <div class="box">
+      <h2>Spannung</h2>
+      <figure>[[FIG2]]</figure>
+      <p class="zentral f gross">U = <span class="bruch"><span class="z">W</span><span class="n">Q</span></span> &nbsp;&nbsp; W = Q · U &nbsp;&nbsp; 1 V = 1 J/C</p>
+      <p>Die Spannung ist die Energie, die jedes Coulomb von der Spannungsquelle mitbekommt. Analogie: Pumpe ↔ Spannungsquelle, Höhe ↔ Spannung, Wassermenge ↔ Ladung. <b>Flachbatterie:</b> 2 · 4,5 = 9 J für 2 C. <b>Blitz:</b> 10 · 100.000.000 = 1.000.000.000 J.</p>
+    </div>
+
+    <div class="box">
+      <h2>Ladung und Strom</h2>
+      <figure>[[FIG3]]</figure>
+      <p class="zentral f gross">I = <span class="bruch"><span class="z">Q</span><span class="n">t</span></span> &nbsp;&nbsp; Q = I · t &nbsp;&nbsp; W = U · I · t</p>
+      <p>Stromstärke in Ampere: 1 A = 1 C/s. Der Strom wird nicht verbraucht, umgewandelt wird die Energie. <b>Lämpchen:</b> 0,5 · 60 = 30 C in einer Minute. <b>12 V, 2 A, 1 min:</b> 12 · 2 · 60 = 1440 J.</p>
+    </div>
+
+    <div class="box">
+      <h2>Elektromagnet</h2>
+      <figure>[[FIG4]]</figure>
+      <p class="zentral f gross">Stärke des Feldes ~ N · I</p>
+      <p>Um jeden Strom liegt ein Magnetfeld; eine Spule wirkt wie ein Stabmagnet, mit Eisenkern viel stärker. Innen laufen die Feldlinien vom Süd- zum Nordpol, außen zurück. Umpolen tauscht die Pole. <b>Gleich stark:</b> 200 · 1,5 = 300 und 600 · 0,5 = 300.</p>
+    </div>
+
+    <div class="box merk">
+      <h2>Induktion</h2>
+      <figure>[[FIG5]]</figure>
+      <p class="zentral f">U<sub>max</sub> ~ N · v &nbsp;&nbsp; Modell: U<sub>max</sub> = 0,002 V · N · <span class="bruch"><span class="z">v</span><span class="n">1 m/s</span></span></p>
+      <p>Ändert sich das Magnetfeld in einer Spule, wird eine Spannung induziert; ein ruhender Magnet induziert nichts. Hinein und heraus: verschiedene Vorzeichen. <b>400 Windungen, 0,5 m/s:</b> 0,002 · 400 · 0,5 = 0,4 V; Höchst- bis Tiefstwert 0,1 : 0,5 = 0,2 s. Doppelt so schnell: doppelt so hoch, halb so lang.</p>
+    </div>
+
+    <div class="box">
+      <h2>Transformator</h2>
+      <p class="zentral f gross"><span class="bruch"><span class="z">U<sub>2</sub></span><span class="n">U<sub>1</sub></span></span> = <span class="bruch"><span class="z">N<sub>2</sub></span><span class="n">N<sub>1</sub></span></span> &nbsp; <span class="bruch"><span class="z">I<sub>2</sub></span><span class="n">I<sub>1</sub></span></span> = <span class="bruch"><span class="z">N<sub>1</sub></span><span class="n">N<sub>2</sub></span></span> &nbsp; U<sub>1</sub> · I<sub>1</sub> = U<sub>2</sub> · I<sub>2</sub></p>
+      [[FIG6]]
+      <p style="margin-top:0.8mm">Zwei Spulen auf einem Eisenkern, nur mit Wechselspannung. Spannung im Verhältnis der Windungszahlen, Stromstärke umgekehrt; die Energie bleibt. <b>Beispiel:</b> 230 · 60 : 1200 = 11,5 V. <b>Ladegerät 230 V → 5 V:</b> primär 2 : 46 ≈ 0,043 A bei 2 A.</p>
+    </div>
+
+    <div class="box full">
+      <h2>Elektromotor, Generator und Wechselspannung</h2>
+      <div class="zwei">
+        <div><figure>[[FIG7]]</figure></div>
+        <div>
+          <p class="zentral f gross">T = <span class="bruch"><span class="z">1</span><span class="n">f</span></span> &nbsp;&nbsp; f in Hertz: 1 Hz = 1 je Sekunde &nbsp;&nbsp; U<sub>max</sub> ~ N · f</p>
+          <p>Generator: Eine Spule dreht sich im Magnetfeld, das Feld in ihr ändert sich ständig, es entsteht eine Wechselspannung (zwei Richtungswechsel je Umdrehung); Bewegungsenergie → elektrische Energie. Elektromotor: umgekehrt, der Stromwender (Kommutator) polt nach jeder halben Umdrehung um. Von der Kante gesehen ist U = 0, von vorn am größten.</p>
+          <p><b>Netz:</b> 1 : 50 = 0,02 s = 20 ms, 100 Richtungswechsel je Sekunde. <b>Modell</b> U<sub>max</sub> = 0,04 V · N · f : (1 Hz): 0,04 · 100 · 50 = 200 V.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 9 · Spannung und Induktion · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Bereitstellung und Nutzung von Energie<span class="klein">Physik · Klasse 9 · Thema 3</span></h1>
+  <div class="grid">
+
+    <div class="box full merk">
+      <h2>Kraftwerk und Wirkungsgrad</h2>
+      <div class="zwei">
+        <div><figure>[[FIG8]]</figure></div>
+        <div>
+          <p class="zentral f gross"><span class="gr">η</span> = <span class="bruch"><span class="z">W<sub>nutz</sub></span><span class="n">W<sub>ein</sub></span></span> &nbsp; W<sub>nutz</sub> = η · W<sub>ein</sub> &nbsp; P = <span class="bruch"><span class="z">W</span><span class="n">t</span></span></p>
+          <p>Energiekette: chemische Energie → thermische Energie (Kessel) → Bewegungsenergie (Turbine) → elektrische Energie (Generator). Abwärme über Abgas und Kühlturm; Energie geht nicht verloren, sie wird umgewandelt. Leistung in Watt: 1 W = 1 J/s, 1 MW = 1.000.000 W.</p>
+          <p><b>Braunkohle, 2500 MJ je Sekunde:</b> 0,40 · 2500 = 1000 MJ, also 1000 MW; Abwärme 250 + 1200 + 50 = 1500 MJ.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Solaranlage und Kilowattstunde</h2>
+      <figure>[[FIG10]]</figure>
+      <p class="zentral f">W<sub>Jahr</sub> = 1000 <span class="bruch"><span class="z">kWh</span><span class="n">m² · a</span></span> · A · η &nbsp;&nbsp; 1 kWh = 1000 · 3600 = 3.600.000 J</p>
+      <p>kW ist eine Leistung, kWh eine Energie. <b>30 m², 16 %:</b> 1000 · 30 · 0,16 = 4800 kWh im Jahr, mehr als 3500 kWh Verbrauch (Plusenergiehaus) — aber in 5 Monaten zu wenig.</p>
+    </div>
+
+    <div class="box">
+      <h2>Speicher</h2>
+      <p class="zentral f gross">W = m · g · h &nbsp;&nbsp; W<sub>nutz</sub> ≈ 0,75 · W</p>
+      <p>Energie muss bereitstehen, wenn sie gebraucht wird. Pumpspeicherkraftwerk: Wasser hochpumpen, bei Bedarf durch Turbinen zurück. 1 m³ Wasser: 1000 kg; g = 9,81 N/kg; 1 MWh = 1000 kWh. Weitere Speicher: Akkus, Wasserstoff, Wärmespeicher. Ein Speicher erzeugt keine Energie.</p>
+      <p><b>12 Mio. m³, 300 m:</b> 1,2 · 10<sup>10</sup> kg · 9,81 N/kg · 300 m ≈ 3,53 · 10<sup>13</sup> J = 9810 MWh; zurück 0,75 · 9810 = 7357,5 MWh.</p>
+    </div>
+
+    <div class="box">
+      <h2>Kraftwerke im Vergleich</h2>
+      [[FIG9]]
+      <p style="margin-top:0.8mm">Typische, gerundete Wirkungsgrade. Hochspannung bis 380.000 V: bei gleicher Energie je Sekunde kleinere Stromstärke, weniger Erwärmung der Leitungen.</p>
+    </div>
+
+    <div class="box">
+      <h2>Der Einfluss des Menschen</h2>
+      <figure>[[FIG11]]</figure>
+      <p class="zentral f">mittlerer Anstieg = <span class="bruch"><span class="z">Zunahme</span><span class="n">Zeitraum</span></span></p>
+      <p>CO₂ aus dem Verbrennen hält Wärmestrahlung zurück (Treibhauseffekt). Messreihe Mauna Loa, Jahresmittel in ppm: von Jahrzehnt zu Jahrzehnt schnellerer Anstieg. <b>2000 bis 2010:</b> (390 − 370) : 10 = 2 ppm je Jahr. <b>1 kg Kohlenstoff:</b> 44 : 12 ≈ 3,67 kg CO₂.</p>
+    </div>
+
+    <div class="box wide">
+      <h2>Größen und Einheiten</h2>
+      <table>
+        <tr><th>Größe</th><th>Zeichen</th><th>Einheit</th><th>Größe</th><th>Zeichen</th><th>Einheit</th></tr>
+        <tr><td class="l">Ladung</td><td>Q</td><td>C (Coulomb), nC</td><td class="l">Frequenz</td><td>f</td><td>Hz = 1/s</td></tr>
+        <tr><td class="l">Spannung</td><td>U</td><td>V = J/C (Volt)</td><td class="l">Periodendauer</td><td>T</td><td>s, ms</td></tr>
+        <tr><td class="l">Stromstärke</td><td>I</td><td>A = C/s (Ampere)</td><td class="l">Wirkungsgrad</td><td>η (eta)</td><td>— (%)</td></tr>
+        <tr><td class="l">Energie</td><td>W</td><td>J, kJ, MJ, kWh</td><td class="l">Leistung</td><td>P</td><td>W = J/s (Watt), kW, MW</td></tr>
+        <tr><td class="l">Windungszahl</td><td>N</td><td>—</td><td class="l">CO₂-Anteil</td><td></td><td>ppm (Teilchen je Million)</td></tr>
+      </table>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 9 · Spannung und Induktion · Seite 2 von 2</p>
+</div>
+</body>
+</html>

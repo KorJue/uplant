@@ -98,8 +98,9 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   await gibEin(code(9 * FACH.Physik));
   pruefe(gleich(await sichtbar("/index.html"), ["physik/index.html"]), "Physik Klasse 9: auf der Startseite ist nicht genau die Physik-Karte zu sehen");
   pruefe(gleich(await sichtbar("/physik/index.html"), ["klasse-9/index.html"]), "Physik Klasse 9: unter Physik ist nicht genau die Karte „Klasse 9“ zu sehen");
-  pruefe(gleich(await sichtbar("/physik/klasse-9/index.html"), ["atombau-und-strahlung/index.html"]), "Physik Klasse 9: die Karte „Atombau und ionisierende Strahlung“ ist nicht zu sehen");
+  pruefe(gleich(await sichtbar("/physik/klasse-9/index.html"), ["atombau-und-strahlung/index.html", "spannung-und-induktion/index.html"]), "Physik Klasse 9: die Karten „Atombau und ionisierende Strahlung“ und „Spannung und Induktion“ sind nicht beide zu sehen");
   pruefe(gleich(await sichtbar("/physik/klasse-9/atombau-und-strahlung/index.html"), ["atome-und-strahlung.html", "kernenergie.html"]), "Physik Klasse 9: die zwei Themen von Atombau und ionisierende Strahlung sind nicht beide zu sehen");
+  pruefe(gleich(await sichtbar("/physik/klasse-9/spannung-und-induktion/index.html"), ["elektrostatik.html", "induktion.html", "energie.html"]), "Physik Klasse 9: die drei Themen von Spannung und Induktion sind nicht alle zu sehen");
   pruefe((await sichtbar("/physik/klasse-8/index.html")).length === 0 && (await sichtbar("/mathematik/index.html")).length === 0, "Physik Klasse 9: Klasse 8 oder Mathematik ist mit freigeschaltet");
 
   // Mathematik Klasse 8 (8 × 1) zeigt keine Physik.
@@ -110,7 +111,7 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   // Das ganze Fach Physik schaltet auch Physik Klasse 8 frei.
   await gibEin(code(FACH.Physik));
   pruefe((await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 3 && (await sichtbar("/physik/klasse-8/dynamische-prozesse/index.html")).length === 3, "Physik: der Fach-Code zeigt die Themen der Klasse 8 nicht");
-  pruefe((await sichtbar("/physik/klasse-9/atombau-und-strahlung/index.html")).length === 2, "Physik: der Fach-Code zeigt die Themen der Klasse 9 nicht");
+  pruefe((await sichtbar("/physik/klasse-9/atombau-und-strahlung/index.html")).length === 2 && (await sichtbar("/physik/klasse-9/spannung-und-induktion/index.html")).length === 3, "Physik: der Fach-Code zeigt die Themen der Klasse 9 nicht");
 
   for (const s of page.stoerungen) pruefe(false, s);
   await browser.close();

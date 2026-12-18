@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Induktion und Elektromagnetismus</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 9</a><span class="sep">/</span>
+  <a href="index.html">Spannung und Induktion</a><span class="sep">/</span>
+  2. Induktion und Elektromagnetismus
+</nav>
+<header class="page-header">
+  <h1>Induktion und Elektromagnetismus</h1>
+  <p>Ein Selbstlernpfad: Magnetfelder um Ströme und Spulen, Spannung durch bewegte Magnete, der Transformator, Elektromotor und Generator — mit Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Ein Strom macht einen Draht zum Magneten — und ein Magnet, den man bewegt, erzeugt einen Strom. Auf diesen beiden Entdeckungen beruhen der Elektromotor in jedem Gerät, der Generator in jedem Kraftwerk und das Ladegerät am Handy. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>das <span class="term">Magnetfeld</span> eines Stroms und einer <span class="term">Spule</span> beschreiben und sagen, wovon die Stärke eines <span class="term">Elektromagneten</span> abhängt</li>
+      <li>erklären, wann durch <span class="term">elektromagnetische Induktion</span> eine Spannung entsteht und wovon sie abhängt</li>
+      <li>mit dem <span class="term">Transformator</span> Spannungen und Stromstärken umrechnen</li>
+      <li>beschreiben, wie <span class="term">Generator</span> und <span class="term">Elektromotor</span> arbeiten, und mit Frequenz und Periodendauer der <span class="term">Wechselspannung</span> rechnen</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="elektrostatik.html">Thema 1</a> die <a href="elektrostatik.html#sec-spannung">Spannung</a> und die <a href="elektrostatik.html#sec-strom">Stromstärke</a> mit W = U · I · t, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">antiproportionale Zuordnungen</a>.</p>
+  </section>
+
+  <!-- 1. Magnetfeld -->
+  <section class="card" id="sec-magnetfeld">
+    <h2>1. Magnetfelder durch elektrischen Strom</h2>
+    <p>Hans Christian Ørsted bemerkte 1820, dass eine Kompassnadel ausschlägt, wenn neben ihr Strom durch einen Draht fließt. Um jeden Strom liegt ein <span class="term">Magnetfeld</span>; seine <span class="term">Feldlinien</span> umschließen den Draht wie Ringe. Wickelt man den Draht zu einer <span class="term">Spule</span>, addieren sich die Felder der Windungen: Die Spule wirkt wie ein Stabmagnet mit Nordpol und Südpol. Die Zahl der Windungen heißt N. Mit Eisen im Inneren wird das Feld noch viel stärker — ein <span class="term">Elektromagnet</span>, den man ein- und ausschalten kann. Stell Windungszahl, Stromstärke und Stromrichtung ein; die Zahl der gezeichneten Feldlinien steht für die Stärke des Feldes.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Windungen N: <input type="range" id="mf-n" min="100" max="400" step="100" value="200" style="vertical-align:middle;width:8rem"> <span id="mf-n-anzeige" class="wert farbe-orange"></span></label>
+        <label>Stromstärke I: <input type="range" id="mf-i" min="0" max="2" step="0.5" value="1" style="vertical-align:middle;width:8rem"> <span id="mf-i-anzeige" class="wert farbe-blau"></span></label>
+        <label>Stromrichtung:
+          <select id="mf-richtung" class="eingabe" style="padding:0.4rem">
+            <option value="1" selected>vorwärts</option>
+            <option value="-1">umgekehrt</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="mf-mount"></div>
+      <div class="th-bilanz" id="mf-bilanz"></div>
+      <div id="mf-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Elektromagnet</span>
+      Ein Strom ist von einem Magnetfeld umgeben. Eine Spule wirkt wie ein Stabmagnet; ihr Feld ist umso stärker, je mehr Windungen sie hat und je größer der Strom ist:
+      <div class="formula-block">Stärke des Feldes ~ N · I &nbsp;&nbsp;&nbsp; mit Eisenkern viel stärker</div>
+      Kehrt man die Stromrichtung um, tauschen Nordpol und Südpol die Plätze. Ohne Strom ist der Elektromagnet aus.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwei Elektromagnete</span>
+      Spule A hat 200 Windungen und führt 1,5 A, Spule B hat 600 Windungen und führt 0,5 A. N · I ist bei beiden 300: 200 · 1,5 = 300 und 600 · 0,5 = 300 — gleich lange Spulen ohne Eisenkern sind gleich stark. Ein Lasthebemagnet auf dem Schrottplatz hat einen Eisenkern und viele Windungen; schaltet man den Strom ab, fällt das Eisen herunter.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das Feld kommt vom Strom, nicht vom Draht</span>
+      Ein Draht aus Kupfer ist kein Magnet: Erst der Strom in ihm erzeugt das Magnetfeld. Und Feldlinien sind ein Bild für das Feld, keine Fäden — zwischen den gezeichneten Linien ist das Feld auch da.
+    </div>
+    <div class="quiz" id="quiz-magnetfeld"></div>
+  </section>
+
+  <!-- 2. Induktion -->
+  <section class="card" id="sec-induktion">
+    <h2>2. Die elektromagnetische Induktion</h2>
+    <p>Michael Faraday fand 1831 das Umgekehrte: Bewegt man einen Magneten in eine Spule hinein oder aus ihr heraus, zeigt ein Spannungsmessgerät an den Enden der Spule eine Spannung an. Das heißt <span class="term">elektromagnetische Induktion</span>, die Spannung <span class="term">Induktionsspannung</span>. Entscheidend ist, dass sich das Magnetfeld in der Spule <em>ändert</em>: Ruht der Magnet, ist die Spannung null. Lass den Magneten mit der Geschwindigkeit v durch die Spule laufen und schieb die Zeit t weiter. Die Kurve darunter ist die berechnete Messkurve eines Modells; ihr größter Wert, der <span class="term">Höchstwert</span>, ist dort U<sub>max</sub> = 0,002 V · N · v : (1 m/s).</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Windungen N: <input type="range" id="in-n" min="200" max="800" step="200" value="400" style="vertical-align:middle;width:7rem"> <span id="in-n-anzeige" class="wert farbe-orange"></span></label>
+        <label>Geschwindigkeit v:
+          <select id="in-v" class="eingabe" style="padding:0.4rem">
+            <option value="0.5" selected>langsam, 0,5 m/s</option>
+            <option value="1">schnell, 1 m/s</option>
+          </select>
+        </label>
+        <label>Zeit t: <input type="range" id="in-t" min="0" max="1.2" step="0.05" value="0.45" style="vertical-align:middle;width:10rem"> <span id="in-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="in-mount"></div>
+      <div class="th-bilanz" id="in-bilanz"></div>
+      <div id="in-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Induktion</span>
+      Ändert sich das Magnetfeld in einer Spule, wird in ihr eine Spannung induziert. Sie ist umso größer,
+      <div class="formula-block">je mehr Windungen die Spule hat &nbsp;&nbsp;&nbsp; und je schneller sich das Feld ändert</div>
+      Hinein und heraus haben die Spannungen verschiedene Vorzeichen. Doppelte Windungszahl: doppelte Spannung. Doppelte Geschwindigkeit: doppelte Spannung, aber nur halb so lange.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — doppelt so schnell</span>
+      Im Modell zeigt die Spule mit 400 Windungen beim langsamen Magneten (0,5 m/s) höchstens U<sub>max</sub> = 0,002 V · 400 · 0,5 = 0,4 V. Mit 800 Windungen sind es 2 · 0,4 V = 0,8 V, ebenso beim schnellen Magneten (1 m/s) mit 400 Windungen — dort aber nur halb so lange: Zwischen Höchst- und Tiefstwert liegen 0,1 s statt 0,2 s. Mit 800 Windungen und dem schnellen Magneten: 4 · 0,4 V = 1,6 V.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein ruhender Magnet induziert nichts</span>
+      Auch ein sehr starker Magnet, der ruhig in der Spule liegt, erzeugt keine Spannung. Es kommt auf die Änderung an: hinein, heraus, stärker, schwächer — nicht auf das Feld selbst.
+    </div>
+    <p class="hinweis-box">💡 Gitarrenphysik: Unter den Stahlsaiten einer E-Gitarre sitzen Tonabnehmer — Spulen um kleine Magnete. Schwingt eine Saite, ändert sie das Magnetfeld, und in der Spule entsteht eine Spannung im Takt des Tons.</p>
+    <div class="quiz" id="quiz-induktion"></div>
+  </section>
+
+  <!-- 3. Transformator -->
+  <section class="card" id="sec-transformator">
+    <h2>3. Der Transformator</h2>
+    <p>Ein <span class="term">Transformator</span> besteht aus zwei Spulen auf einem gemeinsamen Eisenkern. An der <span class="term">Primärspule</span> (N<sub>1</sub> Windungen) liegt eine <span class="term">Wechselspannung</span> U<sub>1</sub> — eine Spannung, die ständig ihre Richtung wechselt wie die aus der Steckdose (mehr dazu in Abschnitt 4). Ihr Strom erzeugt im Eisenkern ein Magnetfeld, das sich ständig ändert, und das induziert in der <span class="term">Sekundärspule</span> (N<sub>2</sub> Windungen) die Spannung U<sub>2</sub>. An der Sekundärspule hängt ein Gerät, durch das der Strom I<sub>2</sub> fließt; I<sub>1</sub> ist der Strom in der Primärspule.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>N<sub>1</sub>: <input type="range" id="tr-n1" min="100" max="1000" step="100" value="500" style="vertical-align:middle;width:7rem"> <span id="tr-n1-anzeige" class="wert farbe-orange"></span></label>
+        <label>N<sub>2</sub>: <input type="range" id="tr-n2" min="50" max="2000" step="50" value="250" style="vertical-align:middle;width:7rem"> <span id="tr-n2-anzeige" class="wert farbe-violett"></span></label>
+        <label>U<sub>1</sub>:
+          <select id="tr-u1" class="eingabe" style="padding:0.4rem">
+            <option value="230" selected>230 V</option>
+            <option value="12">12 V</option>
+          </select>
+        </label>
+        <label>I<sub>2</sub>: <input type="range" id="tr-i2" min="0.1" max="2" step="0.1" value="1" style="vertical-align:middle;width:6rem"> <span id="tr-i2-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="tr-mount"></div>
+      <div class="th-bilanz" id="tr-bilanz"></div>
+      <div id="tr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Transformator</span>
+      Bei einem Transformator ohne Verluste gilt:
+      <div class="formula-block"><span class="bruch gross"><span class="z">U<sub>2</sub></span><span class="n">U<sub>1</sub></span></span> = <span class="bruch gross"><span class="z">N<sub>2</sub></span><span class="n">N<sub>1</sub></span></span> &nbsp;&nbsp;&nbsp; <span class="bruch gross"><span class="z">I<sub>2</sub></span><span class="n">I<sub>1</sub></span></span> = <span class="bruch gross"><span class="z">N<sub>1</sub></span><span class="n">N<sub>2</sub></span></span> &nbsp;&nbsp;&nbsp; U<sub>1</sub> · I<sub>1</sub> = U<sub>2</sub> · I<sub>2</sub></div>
+      Die Spannungen stehen im Verhältnis der Windungszahlen, die Stromstärken umgekehrt: Was an Spannung gewonnen wird, geht an Stromstärke verloren. In jeder Sekunde kommt auf der einen Seite so viel Energie an, wie auf der anderen hineingeht (W = U · I · t aus Thema 1).
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Ladegerät</span>
+      Ein Ladegerät macht aus 230 V die 5 V für ein Handy: N<sub>2</sub> : N<sub>1</sub> = 5 : 230 = 1 : 46. Mit 2300 Windungen primär braucht es 2300 : 46 = 50 Windungen sekundär. Lädt das Handy mit 2 A, fließen primär nur 2 A : 46 ≈ 0,043 A.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — mit Gleichspannung geht es nicht</span>
+      An einer Batterie arbeitet ein Transformator nicht: Ihr Strom erzeugt ein Magnetfeld, das sich nicht ändert, und ein Feld, das sich nicht ändert, induziert nichts. Und ein Transformator vergrößert nie die Energie — wo die Spannung steigt, sinkt die Stromstärke.
+    </div>
+    <div class="quiz" id="quiz-transformator"></div>
+  </section>
+
+  <!-- 4. Generator und Motor -->
+  <section class="card" id="sec-generator">
+    <h2>4. Elektromotor und Generator</h2>
+    <p>In einem <span class="term">Generator</span> dreht sich eine Spule zwischen den Polen eines Magneten. Dabei ändert sich das Magnetfeld in der Spule ständig, und es wird eine Spannung induziert, die zweimal je Umdrehung ihre Richtung wechselt: eine <span class="term">Wechselspannung</span>. Die Zahl der Umdrehungen je Sekunde ist die <span class="term">Frequenz f</span> in <span class="term">Hertz</span> (Hz): 1 Hz = 1 je Sekunde. Eine Umdrehung dauert die <span class="term">Periodendauer T</span>. Der größte Wert der Spannung heißt <span class="term">Scheitelwert</span> U<sub>max</sub>; im Modell ist U<sub>max</sub> = 0,04 V · N · f : (1 Hz). Stell Frequenz und Windungen ein und dreh die Zeit weiter.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Frequenz f:
+          <select id="ge-f" class="eingabe" style="padding:0.4rem">
+            <option value="10">10 Hz</option>
+            <option value="25" selected>25 Hz</option>
+            <option value="50">50 Hz</option>
+          </select>
+        </label>
+        <label>Windungen N: <input type="range" id="ge-n" min="50" max="200" step="50" value="100" style="vertical-align:middle;width:7rem"> <span id="ge-n-anzeige" class="wert farbe-orange"></span></label>
+        <label>Zeit t: <input type="range" id="ge-t" min="0" max="100" step="2.5" value="10" style="vertical-align:middle;width:10rem"> <span id="ge-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ge-mount"></div>
+      <div class="th-bilanz" id="ge-bilanz"></div>
+      <div id="ge-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Generator, Motor, Wechselspannung</span>
+      Ein Generator wandelt Bewegungsenergie in elektrische Energie, ein Elektromotor umgekehrt: Fließt Strom durch eine drehbare Spule im Magnetfeld, wird sie gedreht. Ein <strong>Stromwender</strong> (Kommutator) polt den Strom nach jeder halben Umdrehung um, damit sie sich weiterdreht.
+      <div class="formula-block">T = <span class="bruch gross"><span class="z">1</span><span class="n">f</span></span> &nbsp;&nbsp;&nbsp; Netz in Europa: f = 50 Hz, T = 0,02 s = 20 ms</div>
+      Schnellere Drehung und mehr Windungen geben eine größere Spannung: U<sub>max</sub> ~ N · f.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Steckdose</span>
+      Die Spannung im Netz wechselt mit 50 Hz: Eine Periode dauert T = 1 : 50 Hz = 0,02 s = 20 ms, in jeder Sekunde wechselt die Richtung 100-mal. Im Modell gibt eine Spule mit 100 Windungen bei 50 Hz U<sub>max</sub> = 0,04 V · 100 · 50 = 200 V.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Wechselspannung ist nicht immer null</span>
+      Die Wechselspannung wechselt ihre Richtung, aber im Mittel null zu sein heißt nicht, dass sie nichts bewirkt: Ein Lämpchen leuchtet bei beiden Richtungen. Und ein Generator erzeugt keine Energie aus nichts — er braucht die Bewegungsenergie, die ihn dreht.
+    </div>
+    <div class="quiz" id="quiz-generator"></div>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>5. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="elektrostatik.html#sec-strom">Dem elektrischen Strom</a> aus Thema 1 — er erzeugt das Magnetfeld, und W = U · I · t zeigt, dass ein Transformator keine Energie gewinnt.</li>
+      <li><strong>Baut auf:</strong> <a href="elektrostatik.html#sec-spannung">Der Spannung</a> aus Thema 1 — die Induktionsspannung gibt den Ladungen Energie mit wie eine Batterie.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">Antiproportionalen Zuordnungen</a> — beim Transformator Stromstärke und Windungszahl, beim Generator Periodendauer und Frequenz.</li>
+      <li><strong>Gleiche Struktur:</strong> Wie beim Flaschenzug aus der Klasse 8 gewinnt man an einer Größe, was man an der anderen verliert — dort Kraft gegen Weg, hier Spannung gegen Stromstärke.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="energie.html">Thema 3 „Bereitstellung und Nutzung von Energie“</a> — im Kraftwerk treibt eine Turbine den Generator, und Transformatoren bringen die Energie über weite Strecken.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>6. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Ladung, Spannung und Strom; Elektromagnet, Induktion, Transformator, Generator und Wechselspannung; Kraftwerk und Wirkungsgrad, Photovoltaik und Kilowattstunde, Pumpspeicher und der Anstieg des Kohlenstoffdioxids — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>7. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 11,5. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-magnetfeld">Ich kann das Magnetfeld eines Stroms und einer Spule beschreiben und sagen, wovon die Stärke eines Elektromagneten abhängt.</li>
+      <li data-abschnitt="sec-induktion">Ich kann erklären, wann durch elektromagnetische Induktion eine Spannung entsteht und wovon sie abhängt.</li>
+      <li data-abschnitt="sec-transformator">Ich kann mit dem Transformator Spannungen und Stromstärken umrechnen.</li>
+      <li data-abschnitt="sec-generator">Ich kann beschreiben, wie Generator und Elektromotor arbeiten, und mit Frequenz und Periodendauer rechnen.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="induktion-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Spannung und Induktion</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="induktion.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektrostatik</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 9</a><span class="sep">/</span>
+  <a href="index.html">Spannung und Induktion</a><span class="sep">/</span>
+  1. Elektrostatik
+</nav>
+<header class="page-header">
+  <h1>Elektrostatik</h1>
+  <p>Ein Selbstlernpfad: elektrische Ladung, Spannung als Energie je Ladung und Strom als bewegte Ladung — mit Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Ein Luftballon, an einem Pullover gerieben, bleibt an der Wand kleben; im Dunkeln knistert es beim Ausziehen eines Pullovers. Dahinter steckt dasselbe wie hinter der Batterie und der Steckdose: elektrische Ladung, die getrennt wird und wieder fließen will. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>erklären, wie Körper durch <span class="term">Ladungstrennung</span> geladen werden, und die <span class="term">Ladung</span> Q in Coulomb angeben</li>
+      <li>die <span class="term">Spannung</span> als Energie je Ladung beschreiben und mit W = Q · U rechnen</li>
+      <li>den <span class="term">elektrischen Strom</span> als bewegte Ladung beschreiben und mit I = Q : t und W = U · I · t rechnen</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus der Einheit „Atombau und ionisierende Strahlung“ die <a href="../atombau-und-strahlung/atome-und-strahlung.html#sec-atomkern">Protonen und Elektronen</a>, aus der Klasse 8 die <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-arbeit">Arbeit und das Joule</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-zehnerpotenzen">Zehnerpotenzen</a>.</p>
+  </section>
+
+  <!-- 1. Ladung -->
+  <section class="card" id="sec-ladung">
+    <h2>1. Die elektrische Ladung</h2>
+    <p>Jedes Atom hat im Kern positiv geladene Protonen und in der Hülle ebenso viele negativ geladene Elektronen — nach außen ist es ungeladen. Reibt man zwei Stoffe aneinander, gehen Elektronen von einem zum anderen über: Reibt Caroline einen Luftballon am Pullover, bekommt der Ballon Elektronen dazu und ist negativ geladen, dem Pullover fehlen sie, er ist positiv geladen. Das ist <span class="term">Ladungstrennung</span>: Ladung entsteht nicht und verschwindet nicht, sie wird nur getrennt. Gemessen wird die <span class="term">Ladung Q</span> in <span class="term">Coulomb</span> (C). Ein Elektron trägt die <span class="term">Elementarladung e</span> = 1,6 · 10<sup>−19</sup> C, ein Proton ebenso viel positiv. Bekommt der Ballon N Elektronen, ist seine Ladung Q = −N · e. Kleinere Einheit: 1 <span class="term">Nanocoulomb</span> (nC) = 10<sup>−9</sup> C. Im Modell bringt jeder Reibstrich 10<sup>10</sup> Elektronen auf den Ballon; jedes Zeichen im Bild steht für so viele.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Reibstriche: <input type="range" id="la-n" min="0" max="8" step="1" value="3" style="vertical-align:middle;width:10rem"> <span id="la-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>Der Ballon kommt
+          <select id="la-nah" class="eingabe" style="padding:0.4rem">
+            <option value="pullover" selected>zum Pullover</option>
+            <option value="ballon">zu einem zweiten, ebenso geriebenen Ballon</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="la-mount"></div>
+      <div class="th-bilanz" id="la-bilanz"></div>
+      <div id="la-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Elektrische Ladung</span>
+      Es gibt positive und negative Ladung. Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an — je größer die Ladungen und je kleiner der Abstand, desto stärker. Bei der Ladungstrennung bleibt die Summe der Ladungen gleich.
+      <div class="formula-block">Q = N · e &nbsp;&nbsp;&nbsp; e = 1,6 · 10<sup>−19</sup> C &nbsp;&nbsp;&nbsp; Q<sub>Ballon</sub> + Q<sub>Pullover</sub> = 0</div>
+      N ist die Zahl der übertragenen Elektronen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — fünf Reibstriche</span>
+      Fünf Reibstriche bringen 5 · 10<sup>10</sup> Elektronen auf den Ballon. Seine Ladung: Q = −5 · 10<sup>10</sup> · 1,6 · 10<sup>−19</sup> C = −8 · 10<sup>−9</sup> C = −8 nC. Der Pullover hat +8 nC; zusammen sind es 0 nC wie vorher.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — beim Reiben wandern nur Elektronen</span>
+      Positiv geladen wird der Pullover nicht, weil er Protonen bekommt: Die sitzen fest in den Atomkernen. Ihm fehlen Elektronen. Und wer reibt, „erzeugt“ keine Ladung — er trennt sie nur.
+    </div>
+    <div class="quiz" id="quiz-ladung"></div>
+  </section>
+
+  <!-- 2. Spannung -->
+  <section class="card" id="sec-spannung">
+    <h2>2. Ladungstrennung führt zu Spannung</h2>
+    <p>Getrennte Ladungen ziehen sich an. Wer sie trotzdem trennt, muss Arbeit verrichten — wie beim Hochpumpen von Wasser gegen die Gewichtskraft. Diese Energie geben die Ladungen wieder ab, wenn sie zurückfließen, etwa durch ein Lämpchen. Eine Batterie, ein Akku oder ein Kraftwerk ist eine <span class="term">Spannungsquelle</span>: Sie trennt Ladungen. Wie viel Energie W sie jedem Coulomb mitgibt, heißt <span class="term">Spannung U</span>; ihre Einheit ist das <span class="term">Volt</span> (V): 1 V = 1 J/C. Wie bei einer <span class="term">Analogie</span> zeigt das Bild links den Wasserkreislauf daneben: Die Pumpe hebt Wasser auf die Höhe h, die Energie je Kilogramm ist g · h mit g = 9,81 N/kg.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Spannungsquelle:
+          <select id="sp-quelle" class="eingabe" style="padding:0.4rem">
+            <option value="1.5">Batterie, 1,5 V</option>
+            <option value="4.5">Flachbatterie, 4,5 V</option>
+            <option value="12" selected>Autobatterie, 12 V</option>
+            <option value="230">Steckdose, 230 V</option>
+          </select>
+        </label>
+        <label>Ladung Q: <input type="range" id="sp-q" min="0.5" max="5" step="0.5" value="2" style="vertical-align:middle;width:9rem"> <span id="sp-q-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="sp-mount"></div>
+      <div class="th-bilanz" id="sp-bilanz"></div>
+      <div id="sp-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Spannung</span>
+      Die Spannung ist die Energie, die eine Spannungsquelle jeder Ladung mitgibt:
+      <div class="formula-block">U = <span class="bruch gross"><span class="z">W</span><span class="n">Q</span></span> &nbsp;&nbsp;&nbsp; W = Q · U &nbsp;&nbsp;&nbsp; 1 V = 1 <span class="bruch gross"><span class="z">J</span><span class="n">C</span></span></div>
+      Analogie: Spannungsquelle ↔ Pumpe, Spannung ↔ Höhenunterschied, Ladung ↔ Wassermenge, Lämpchen ↔ Wasserrad.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Blitz</span>
+      Bei einem Gewitter trennen Aufwinde die Ladungen in der Wolke. Ein Blitz kann eine Spannung von 100 Millionen Volt haben und eine Ladung von etwa 10 C transportieren: W = Q · U = 10 C · 100.000.000 V = 1.000.000.000 J — eine Milliarde Joule in einem Augenblick.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Spannung ist nicht die Energie selbst</span>
+      Eine Autobatterie und die kleine Batterie im Funksender eines Garagentors haben beide 12 V. Wie viel Energie insgesamt abgegeben wird, hängt aber davon ab, wie viel Ladung fließt: W = Q · U. Die Spannung sagt nur, wie viel Energie jedes Coulomb mitbekommt.
+    </div>
+    <div class="quiz" id="quiz-spannung"></div>
+  </section>
+
+  <!-- 3. Strom -->
+  <section class="card" id="sec-strom">
+    <h2>3. Ladung und Strom</h2>
+    <p>Verbindet man die beiden Pole einer Spannungsquelle mit einem Draht, fließt Ladung: ein <span class="term">elektrischer Strom</span>. In Metallen bewegen sich dabei die Elektronen, vom Minuspol zum Pluspol. Die Richtung vom Plus- zum Minuspol heißt <span class="term">technische Stromrichtung</span>. Wie viel Ladung in jeder Sekunde durch den Draht fließt, ist die <span class="term">Stromstärke I</span>; ihre Einheit ist das <span class="term">Ampere</span> (A): 1 A = 1 C/s. Stell die Stromstärke ein, die Zeit t und die Spannungsquelle.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Stromstärke I: <input type="range" id="st-i" min="0.1" max="2" step="0.1" value="0.5" style="vertical-align:middle;width:8rem"> <span id="st-i-anzeige" class="wert farbe-blau"></span></label>
+        <label>Zeit t: <input type="range" id="st-t" min="1" max="60" step="1" value="20" style="vertical-align:middle;width:8rem"> <span id="st-t-anzeige" class="wert farbe-orange"></span></label>
+        <label>Spannung U:
+          <select id="st-u" class="eingabe" style="padding:0.4rem">
+            <option value="1.5">1,5 V</option>
+            <option value="4.5" selected>4,5 V</option>
+            <option value="12">12 V</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="st-mount"></div>
+      <div class="th-bilanz" id="st-bilanz"></div>
+      <div id="st-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Stromstärke</span>
+      <div class="formula-block">I = <span class="bruch gross"><span class="z">Q</span><span class="n">t</span></span> &nbsp;&nbsp;&nbsp; Q = I · t &nbsp;&nbsp;&nbsp; 1 A = 1 <span class="bruch gross"><span class="z">C</span><span class="n">s</span></span></div>
+      Mit W = Q · U aus Abschnitt 2 gibt die Spannungsquelle in der Zeit t die Energie
+      <div class="formula-block">W = U · I · t</div>
+      ab. Bei 1 A fließen in jeder Sekunde 1 C : 1,6 · 10<sup>−19</sup> C = 6,25 · 10<sup>18</sup> Elektronen durch den Draht.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — eine Taschenlampe</span>
+      Eine Taschenlampe an 4,5 V zieht 0,3 A. In 10 min = 600 s fließt Q = 0,3 A · 600 s = 180 C, und die Batterie gibt W = 4,5 V · 0,3 A · 600 s = 810 J ab.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Strom wird nicht verbraucht</span>
+      Ein Lämpchen verbraucht keinen Strom: Durch den Draht zum Lämpchen fließt genauso viel Ladung wie durch den Draht zurück. Was das Lämpchen umwandelt, ist die Energie, die die Ladung mitbringt.
+    </div>
+    <div class="quiz" id="quiz-strom"></div>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>4. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../atombau-und-strahlung/atome-und-strahlung.html#sec-atomkern">Protonen und Elektronen</a> aus der Einheit „Atombau und ionisierende Strahlung“ — beim Laden wandern nur die Elektronen.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-arbeit">Der Arbeit</a> aus der Klasse 8 — wie beim Heben wird beim Trennen von Ladungen Arbeit verrichtet; W = Q · U entspricht W = m · g · h.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-zehnerpotenzen">Zehnerpotenzen</a> — die Elementarladung e = 1,6 · 10<sup>−19</sup> C.</li>
+      <li><strong>Gleiche Struktur:</strong> Q = I · t wie s = v · t: Die Ladung wächst bei gleicher Stromstärke gleichmäßig mit der Zeit, eine Ursprungsgerade.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="induktion.html">Thema 2 „Induktion und Elektromagnetismus“</a> — Ströme erzeugen Magnetfelder, und bewegte Magnete erzeugen Spannungen.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>5. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Ladung, Spannung und Strom; Elektromagnet, Induktion, Transformator, Generator und Wechselspannung; Kraftwerk und Wirkungsgrad, Photovoltaik und Kilowattstunde, Pumpspeicher und der Anstieg des Kohlenstoffdioxids — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>6. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 2,25. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-ladung">Ich kann erklären, wie Körper durch Ladungstrennung geladen werden, und die Ladung in Coulomb angeben.</li>
+      <li data-abschnitt="sec-spannung">Ich kann die Spannung als Energie je Ladung beschreiben und mit W = Q · U rechnen.</li>
+      <li data-abschnitt="sec-strom">Ich kann den elektrischen Strom als bewegte Ladung beschreiben und mit I = Q : t und W = U · I · t rechnen.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="elektrostatik-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Spannung und Induktion</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="elektrostatik.js?v=1"></script>
+</body>
+</html>
