@@ -103,8 +103,9 @@ node blatt.js dp
 Die Blätter zur Einheit **„Atombau und ionisierende Strahlung“** der Klasse 9 (`as-arbeitsblaetter.py`) laden dieselben Helfer
 aus `ta-arbeitsblaetter.py`. Nuklide stehen mit Massenzahl über der Ordnungszahl (`nk()`), die Kerne nach k Halbwertszeiten
 als Punkte ohne Kurve — die Exponentialfunktion kommt in der Mathematik erst in Klasse 10 —, die Nuklidkarte als Feld mit Marken
-an den Feldmitten (`data-nuklid`, Pfeile als `g[data-von]`), die Kettenreaktion als Baum mit `data-gen`. Geprüft von
-`tests/physik/test-as-arbeitsblaetter.js`.
+an den Feldmitten (`data-nuklid`, Pfeile als `g[data-von]`), die Kettenreaktion als Baum mit `data-gen`. Blatt 2 hat eine Aufgabe zu
+jedem Abschnitt von Thema 2; die beiden optionalen (Tschernobyl, Fusionsforschung) stehen gestrichelt hinter allen Pflichtaufgaben,
+obwohl Tschernobyl auf der Seite vor der Fusion kommt. Geprüft von `tests/physik/test-as-arbeitsblaetter.js`.
 
 ```bash
 python3 as-arbeitsblaetter.py        # → arbeitsblatt-as<k>[-loesung].html, as-blaetter.txt

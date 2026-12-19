@@ -3,7 +3,8 @@
 //
 // Die Blätter werden für die Prüfung neu erzeugt (in einen eigenen Ordner) und von außen geprüft — mit eigenen Formeln.
 // Die Teile wie bei test-dp-arbeitsblaetter.js (verweise, pdf, layout, aufbau, luecken, werte, figuren, optional, vorgriff);
-// die Figuren sind die dieser Einheit: Kerne nach k Halbwertszeiten als Punkte (keine Kurve), Ausschnitt der Nuklidkarte
+// Thema 2 hat zwei optionale Abschnitte (Tschernobyl mitten auf der Seite, Fusionsforschung am Ende), deren Aufgaben
+// gestrichelt hinter allen Pflichtaufgaben stehen. Die Figuren sind die dieser Einheit: Kerne nach k Halbwertszeiten als Punkte (keine Kurve), Ausschnitt der Nuklidkarte
 // mit den ersten drei Zerfällen von Uran-238, Dosisleistung über dem Abstand, Kettenreaktion in Generationen.
 //
 // Teile einzeln: UPLANT_NUR=werte,figuren …
@@ -33,8 +34,8 @@ const SPAETER = {
   "atome-und-strahlung": /Sievert|Dosis|Kernfusion|Kernspaltung|Kettenreaktion|Massendefekt|Kraftwerk|Endlager/,
   kernenergie: null,
 };
-// Die Einheit hat keine optionalen Abschnitte: Dieses Muster trifft nie.
-const NUR_OPTIONAL = { "atome-und-strahlung": /(?!)/, kernenergie: /(?!)/ };
+// Stoff der optionalen Abschnitte (Tschernobyl, Fusionsforschung) gehört nur in die optionalen Aufgaben; Thema 1 hat keine.
+const NUR_OPTIONAL = { "atome-und-strahlung": /(?!)/, kernenergie: /Tschernobyl|ITER|NIF|JET|Gewinnfaktor|Q = /u };
 
 const zahlAus = (s) => Number(String(s).replace(/−/g, "-").replace(/\s/g, "").replace(",", "."));
 const nahe = (a, b, eps) => Math.abs(a - b) <= eps;
@@ -69,6 +70,11 @@ const FORMEL = {
   generation: (g) => g.w ** g.g,
   gesamt: (g) => Array.from({ length: g.g + 1 }, (_, i) => g.w ** i).reduce((a, b) => a + b, 0),
   zeit: (g) => g.k * g.T,
+  energiedosis: (g) => g.E / g.m,
+  aequivalenz: (g) => (g.wR * g.E) / g.m,
+  risiko: (g) => (5 * g.H) / 1000,          // in Prozent: 5 % je Sievert, H in mSv
+  faelle: (g) => g.N * 0.05 * (g.H / 1000),
+  quotient: (g) => g.a / g.b,
 };
 
 // ---------- SVG zurücklesen ----------
@@ -265,9 +271,12 @@ function welt(achsen) {
         pruefe(lage(A.aufgaben[i]) >= Math.min(...A.aufgaben[i - 1].abschnitt.map((x) => erarbeitung.indexOf(x))),
           `${wo}: Aufgabe ${i + 1} steht vor dem Abschnitt von Aufgabe ${i}`);
       }
-      // Aufgabe k gehört zu Abschnitt k (Bauplan); nur „Finde den Fehler“ fasst mehrere zusammen.
+      // Aufgabe k gehört zu Abschnitt k (Bauplan); nur „Finde den Fehler“ fasst mehrere zusammen. Optionale Aufgaben stehen
+      // hinter allen Pflichtaufgaben — liegt ein optionaler Abschnitt mitten auf der Seite (Tschernobyl), folgen die
+      // Pflichtaufgaben den Pflichtabschnitten und danach die optionalen Aufgaben den optionalen Abschnitten.
       const eigene = A.aufgaben.filter((a) => !/Finde den Fehler/.test(a.text));
-      pruefe(eigene.length === erarbeitung.length && eigene.every((a, i) => a.abschnitt.length === 1 && a.abschnitt[0] === erarbeitung[i]),
+      const folge = [...erarbeitung.filter((ab) => !optionale.includes(ab)), ...erarbeitung.filter((ab) => optionale.includes(ab))];
+      pruefe(eigene.length === erarbeitung.length && eigene.every((a, i) => a.abschnitt.length === 1 && a.abschnitt[0] === folge[i]),
         `${wo}: die Aufgaben gehören nicht der Reihe nach zu den Abschnitten (${eigene.map((a) => a.abschnitt.join("+")).join(", ")})`);
       const soll = A.aufgaben.map((a) => `Aufgabe ${a.nr}`);
       pruefe(JSON.stringify(L.ueberschriften) === JSON.stringify(soll), `${wo}: Lösungsblatt hat ${L.ueberschriften.join(", ")} statt ${soll.join(", ")}`);
