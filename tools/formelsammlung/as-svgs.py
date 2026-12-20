@@ -3,10 +3,11 @@
 
 Jede Figur wird aus denselben Größen gerechnet wie die Lernseiten: Streuversuch mit Trefferquote (r_K : r_A)², Isotope
 mit A = Z + N, Abschirmung mit den Modellanteilen der Seite, die Uran-Radium-Reihe in der Nuklidkarte, Halbieren nach
-jeder Halbwertszeit, Abstandsgesetz, Massendefekt aus Atommassen, Kettenreaktion w^g und Abklingen des Abfalls. Das
-Skript prüft dabei, was die Formelsammlung behauptet — Erhaltung von Massenzahl und Ladung, 8 α- und 6 β-Zerfälle,
-1 : d², Δm = vorher − nachher — und rechnet die Zahlen im Text der Quelle nach (wie dp-svgs.py). Stimmt etwas nicht,
-bricht es ab.
+jeder Halbwertszeit, die Dosisleiter mit Früh- und Spätschäden, Abstandsgesetz, Massendefekt der Spaltung und der
+Fusion aus Atommassen, Kettenreaktion w^g, Abklingen des Abfalls und der Gewinnfaktor der Fusionsversuche. Das Skript
+prüft dabei, was die Formelsammlung behauptet — Erhaltung von Massenzahl und Ladung, 8 α- und 6 β-Zerfälle, 1 : d²,
+Δm = vorher − nachher, Q = heraus : hinein — und rechnet die Zahlen im Text der Quelle nach (wie dp-svgs.py). Stimmt
+etwas nicht, bricht es ab.
 
     python3 as-svgs.py      schreibt as-figuren.txt (eine Zeichnung oder Tabelle je Zeile)
 """
@@ -22,6 +23,8 @@ SYMBOL = {82: "Pb", 83: "Bi", 84: "Po", 86: "Rn", 88: "Ra", 90: "Th", 91: "Pa", 
 REIHE = [(92, 238, "a"), (90, 234, "b"), (91, 234, "b"), (92, 234, "a"), (90, 230, "a"), (88, 226, "a"), (86, 222, "a"), (84, 218, "a"),
          (82, 214, "b"), (83, 214, "b"), (84, 214, "a"), (82, 210, "b"), (83, 210, "b"), (84, 210, "a"), (82, 206, "s")]
 MASSE = {"H1": 1.007825, "H2": 2.014102, "H3": 3.016049, "He4": 4.002602, "n": 1.008665}
+# Spaltung auf vier Stellen wie auf der Seite.
+M4 = {"U235": 235.0439, "n": 1.0087, "Ba141": 140.9144, "Kr92": 91.9262, "Xe140": 139.9216, "Sr94": 93.9154}
 C = 3e8
 
 
@@ -270,6 +273,69 @@ def tabelle_abklingen():
     return "<table>" + kopf + "".join(reihen) + "</table>"
 
 
+# ---------- Figur 10: Dosisleiter mit Früh- und Spätschäden ----------
+
+def fig_leiter():
+    """Waagerecht von 0,01 mSv bis 10.000 mSv, jede Zehnerpotenz gleich weit (wie auf der Seite, dort senkrecht)."""
+    B_, H_ = 300.0, 70.0
+    setze_flaeche(B_, H_)
+    x0, x1, ya = 14.0, 290.0, 30.0
+    dek = (x1 - x0) / 6
+    X = lambda h: x0 + (math.log10(h) + 2) * dek
+    t = [lin((x0, ya), (x1, ya), SCHWARZ, 0.7)]
+    for k in range(-2, 5):
+        h = 10.0 ** k
+        t.append(lin((X(h), ya), (X(h), ya + 2.5), SCHWARZ, 0.6))
+        t.append(txt(X(h), ya + 8.5, de(h, 2 if h < 0.1 else (1 if h < 1 else 0)), GRAU, 5.0))
+    gleich(X(10000) - X(1000), X(1) - X(0.1), "gleich weite Zehnerpotenzen")
+    t.append(txt(x1, ya + 15, "Äquivalenzdosis H in mSv, jeder große Strich: zehnmal so viel", GRAU, 5.0, 400, "end"))
+    # Über der Leiter die Beispiele in drei Zeilen: 2,1 mSv, 10 mSv und 20 mSv liegen so dicht, dass ihre Beschriftungen in
+    # einer Zeile ineinanderliefen (geschätzte Breiten: 93–149, 137–167 und 142–190 Punkte).
+    for h, name, yt in [(0.02, "Röntgen Lunge", 21), (0.1, "Flug New York", 7), (2.1, "natürlich im Jahr", 21), (10, "CT Bauch", 14), (20, "Grenzwert Beruf", 7)]:
+        t.append(lin((X(h), ya), (X(h), yt + 1.5), GRAU, 0.4, "1.5 1.2"))
+        t.append(txt(X(h), yt, f"{name} {de(h, 2 if h < 0.1 else (1 if h % 1 else 0))}", GRAU, 4.8))
+    # Darunter die Bänder: Spätschäden über die ganze Leiter, Frühschäden ab 500 mSv.
+    t.append(rect(x0, ya + 18, x1 - x0, 7, ORANGE, "#fdebd3", 0.5))
+    t.append(txt((x0 + X(500)) / 2, ya + 23.5, "Spätschäden: bei jeder Dosis möglich, Risiko ≈ 5 % je Sv", ORANGE, 4.8, 700))
+    t.append(rect(X(500), ya + 27, x1 - X(500), 7, ROT, "#f4c7c3", 0.5))
+    t.append(txt(X(500) - 2, ya + 32.5, "Frühschäden ab etwa 500 mSv", ROT, 4.8, 700, "end"))
+    gleich(round(X(500) - X(100), 3), round(dek * math.log10(5), 3), "500 mSv an ihrer Stelle")
+    return svg(B_, H_, t)
+
+
+# ---------- Tabelle 11: Massendefekt der Spaltung ----------
+
+def tabelle_spaltung():
+    spaltungen = [("Ba-141 + Kr-92 + 3 n", [M4["Ba141"], M4["Kr92"]] + [M4["n"]] * 3, (141, 92, 3), (56, 36)),
+                  ("Xe-140 + Sr-94 + 2 n", [M4["Xe140"], M4["Sr94"]] + [M4["n"]] * 2, (140, 94, 2), (54, 38))]
+    vor = round(M4["U235"] + M4["n"], 4)
+    gleich(vor, 236.0526, "vorher")
+    kopf = "<tr><th>U-235 + n →</th><th>vorher in u</th><th>nachher in u</th><th>Δm in u</th><th>Anteil am Urankern</th></tr>"
+    reihen = []
+    for name, nach_l, (a1, a2, k), (z1, z2) in spaltungen:
+        assert a1 + a2 + k == 236 and z1 + z2 == 92, f"{name}: Massenzahl oder Ladung nicht erhalten"
+        nach = round(sum(nach_l), 4)
+        dm = round(vor - nach, 4)
+        assert dm > 0, f"{name}: kein Massendefekt"
+        reihen.append(f"<tr><td class='l'>{name}</td><td>{de(vor, 4)}</td><td>{de(nach, 4)}</td><td class='b'>{de(dm, 4)}</td><td>{de(100 * dm / M4['U235'], 4)} %</td></tr>")
+    gleich(round(vor - round(M4["Ba141"] + M4["Kr92"] + 3 * M4["n"], 4), 4), 0.1859, "Δm Barium")
+    return "<table>" + kopf + "".join(reihen) + "</table>"
+
+
+# ---------- Tabelle 12: Gewinnfaktor der Fusionsversuche ----------
+
+def tabelle_gewinn():
+    versuche = [("JET 1997 (Tokamak)", 16, 24, "MW"), ("NIF 2022 (Laser)", 3.15, 2.05, "MJ"), ("NIF 2025 (Laser)", 8.6, 2.08, "MJ"), ("ITER, Ziel (Tokamak)", 500, 50, "MW")]
+    kopf = "<tr><th>Versuch</th><th>hinein</th><th>heraus</th><th>Q</th></tr>"
+    reihen = []
+    for name, heraus, hinein, e in versuche:
+        q = heraus / hinein
+        reihen.append(f"<tr><td class='l'>{name}</td><td>{de(hinein, 2 if hinein % 1 else 0)} {e}</td><td>{de(heraus, 2 if heraus % 1 else 0)} {e}</td><td class='b'>{'' if abs(q - round(q, 2)) < 1e-9 else '≈ '}{de(q, 2) if abs(q - round(q)) > 1e-9 else de(q, 0)}</td></tr>")
+    gleich(500 / 50, 10, "ITER Q = 10")
+    assert 16 / 24 < 1 < 3.15 / 2.05, "erst NIF gewinnt mehr, als hineingeht"
+    return "<table>" + kopf + "".join(reihen) + "</table>"
+
+
 # ---------- Die Zahlen im Text der Quelle ----------
 
 def wert(ausdruck):
@@ -298,12 +364,23 @@ RECHNUNGEN = [
     ("1 + 2 + 4 + 8", "15", 1e-9),
     ("1.000.000 : 8", "125.000", 1e-9),
     ("10 · 24.110", "241.100", 1e-9),
+    ("0,16 : 80", "0,002", 1e-9),
+    ("20 · 2", "40", 1e-9),
+    ("0,05 · 0,01", "0,0005", 1e-9),
+    ("0,1859 : 235,0439", "0,000791", 2e-6),
+    ("0,05 · 0,12", "0,006", 1e-9),
+    ("10 · 8", "80", 1e-9),
+    ("0,712 : 0,0791", "9", 0.05),
 ]
 # Gleichungen, deren beide Seiten Summen sind (Zerfalls- und Spaltgleichungen).
 BILANZEN = ["226 = 222 + 4", "88 = 86 + 2", "14 = 14 + 0", "235 + 1 = 141 + 92 + 3", "92 + 0 = 56 + 36 + 0"]
 # Rechnungen mit Zehnerpotenzen stehen als HTML in der Quelle: (Ausschnitt, Wert links, Ergebnis, Toleranz).
 ZEHNER = [("7,12 · 10<sup>−6</sup> kg · 9 · 10<sup>16</sup> m²/s² ≈ 6,41 · 10<sup>11</sup> J", 7.12e-6 * 9e16, 6.41e11, 0.005e11),
-          ("0,712 %", (4 * MASSE["H1"] - MASSE["He4"]) / (4 * MASSE["H1"]) * 100, 0.712, 0.0005)]
+          ("0,712 %", (4 * MASSE["H1"] - MASSE["He4"]) / (4 * MASSE["H1"]) * 100, 0.712, 0.0005),
+          ("7,91 · 10<sup>−7</sup> kg · 9 · 10<sup>16</sup> m²/s² ≈ 7,12 · 10<sup>10</sup> J", 7.91e-7 * 9e16, 7.12e10, 0.005e10),
+          ("7,12 · 10<sup>10</sup> J, so viel wie 1660 kg Benzin", 7.12e10 / 4.3e7, 1660, 5),
+          ("6,9 · 10<sup>7</sup> J : (9 · 10<sup>16</sup> m²/s²) ≈ 7,67 · 10<sup>−10</sup> kg", 6.9e7 / 9e16, 7.67e-10, 0.005e-10),
+          ("verschmolzen ≈ 0,2 mg", 6.9e7 / 9e16 / ((MASSE["H2"] + MASSE["H3"] - MASSE["He4"] - MASSE["n"]) / (MASSE["H2"] + MASSE["H3"])) * 1e6, 0.2, 0.01)]
 
 
 def pruefe_quelle():
@@ -328,7 +405,8 @@ def pruefe_quelle():
     return len(RECHNUNGEN) + len(BILANZEN) + len(ZEHNER)
 
 
-FIGUREN = [fig_streuung, tabelle_isotope, fig_abschirmung, fig_nuklidkarte, fig_halbwertszeit, fig_abstand, tabelle_fusion, fig_kette, tabelle_abklingen]
+FIGUREN = [fig_streuung, tabelle_isotope, fig_abschirmung, fig_nuklidkarte, fig_halbwertszeit, fig_abstand, tabelle_fusion, fig_kette, tabelle_abklingen,
+           fig_leiter, tabelle_spaltung, tabelle_gewinn]
 
 if __name__ == "__main__":
     print(f"{pruefe_quelle()} Rechnungen der Quelle nachgerechnet")

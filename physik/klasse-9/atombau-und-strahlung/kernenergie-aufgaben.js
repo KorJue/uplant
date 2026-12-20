@@ -1,8 +1,10 @@
 // Die acht Übungsaufgaben zu „Nutzen und Gefahren der Kernenergie“ — zwei je Stufe:
-//   einfach   — Dosis aus Dosisleistung und Zeit (1); fehlendes Bruchstück einer Kernspaltung (3)
-//   mittel    — Abstandsgesetz (1); Massendefekt einer Fusion (2)
-//   schwierig — Masse aus der freigesetzten Energie, mit Probe (2); Spaltungen einer Kettenreaktion zählen (3)
-//   komplex   — Abklingzeit radioaktiven Abfalls, mit Probe (4); höchste Aufenthaltsdauer am Präparat (1)
+//   einfach   — Äquivalenzdosis aus Energie, Masse und Strahlungsart (1); fehlendes Bruchstück einer Kernspaltung (4)
+//   mittel    — zusätzliche Krebsfälle aus Dosis und Risiko je Sievert (2); Massendefekt einer Fusion (8)
+//   schwierig — Masse aus der freigesetzten Energie, mit Probe (4); Spaltungen einer Kettenreaktion zählen (5)
+//   komplex   — Abklingzeit radioaktiven Abfalls, mit Probe (6); höchste Aufenthaltsdauer am Präparat (3)
+// Jeder Pflichtabschnitt hat damit eine Aufgabe; das Abstandsgesetz steckt in der Aufenthaltsdauer. Die optionalen
+// Abschnitte 7 und 9 haben keine.
 //
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen. Massen in u wie auf der Seite.
@@ -16,33 +18,38 @@ const zwei = (x) => num(r2(x), 2);
 const hinweisAus = (liste, tol = TOL) => (roh, w) => (liste.find(([x]) => Number.isFinite(x) && trifft(w, x, tol + 1e-9)) || [0, ""])[1];
 const werteVon = (soll, fehler) => [soll, ...fehler.map((f) => f[0])];
 
-// ---------- E1: Dosis ----------
+// ---------- E1: Äquivalenzdosis ----------
 
-function e1Fehler({ R, t }) {
+const ARTEN = [["α", 20], ["β", 1], ["γ", 1]];
+function e1Fehler({ E, m, w }) {
   return [
-    [R * t, "Die Minuten müssen erst in Stunden umgerechnet werden: Die Dosisleistung gilt je Stunde."],
-    [(R * 60) / t, "Dosis = Dosisleistung · Zeit — malnehmen, nicht teilen."],
-    [R, "Das ist die Dosisleistung, also die Dosis in einer ganzen Stunde. Gefragt ist die Dosis in der angegebenen Zeit."],
+    [w === 20 ? E / m : NaN, "Das ist die Energiedosis D in mGy. Bei α-Strahlung zählt sie 20-fach: H = 20 · D."],
+    [w === 1 ? (20 * E) / m : NaN, "Der Faktor 20 gilt nur für α-Strahlung. Für β- und γ-Strahlung ist w<sub>R</sub> = 1, also H = D."],
+    [(w * m) / E, "Umgekehrt geteilt: D = E : m, die Energie je Kilogramm."],
+    [w * E * m, "Mit der Masse malgenommen: Die Energiedosis ist die Energie je Kilogramm, D = E : m."],
+    [w === 20 ? E / m / 20 : NaN, "Durch 20 geteilt: Der Wichtungsfaktor wird malgenommen, H = w<sub>R</sub> · D."],
   ];
 }
 const E1_KANDIDATEN = spaeter(() => {
   const l = [];
-  for (const R of [2, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60]) for (const t of [10, 15, 20, 30, 45, 90, 120, 150, 180]) if (glatt((R * t) / 60, 2)) l.push({ R, t });
+  for (const [art, w] of ARTEN) for (const E of [2, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 50, 60]) for (const m of [10, 20, 25, 40, 50, 80]) {
+    if (glatt((w * E) / m, 2)) l.push({ art, w, E, m });
+  }
   return l;
 });
 const E1 = {
   schwierigkeit: "einfach",
-  titel: "Wie groß ist die Dosis?",
-  abschnitt: "sec-strahlenschutz",
+  titel: "Wie groß ist die Äquivalenzdosis?",
+  abschnitt: "sec-dosis",
   generate() {
-    const k = ohneKollision(E1_KANDIDATEN(), (k) => werteVon((k.R * k.t) / 60, e1Fehler(k)), 0.02);
-    const { R, t } = k, D = (R * t) / 60;
+    const k = ohneKollision(E1_KANDIDATEN(), (k) => werteVon((k.w * k.E) / k.m, e1Fehler(k)), 0.02);
+    const { art, w, E, m } = k, D = E / m, H = w * D;
     return {
-      promptHtml: `An einem Arbeitsplatz beträgt die Dosisleistung ${R} µSv/h. Thomas arbeitet dort ${t} min. Welche Dosis (in µSv) nimmt er auf?`,
-      correct: r2(D), tolerance: TOL,
+      promptHtml: `Ein Körperteil mit der Masse ${m} kg nimmt durch ${art}-Strahlung die Energie ${E} mJ auf. Wie groß ist die Äquivalenzdosis (in mSv)?`,
+      correct: r2(H), tolerance: TOL,
       hinweis: hinweisAus(e1Fehler(k)),
-      tipps: ["Dosis = Dosisleistung · Zeit.", `Die Zeit in Stunden: ${t} min = ${bruch(String(t), "60")} h.`],
-      musterloesungHtml: `t = ${t} min = ${num(t / 60, 4)} h<br>Dosis = ${R} µSv/h · ${num(t / 60, 4)} h = <strong>${zwei(D)} µSv</strong>`,
+      tipps: ["Erst die Energiedosis: D = E : m, in mJ/kg = mGy.", `Dann H = w<sub>R</sub> · D mit w<sub>R</sub> = ${w} für ${art}-Strahlung.`],
+      musterloesungHtml: `D = ${E} mJ : ${m} kg = ${num(D, 4)} mGy<br>H = w<sub>R</sub> · D = ${w} · ${num(D, 4)} mGy = <strong>${zwei(H)} mSv</strong>`,
     };
   },
 };
@@ -77,35 +84,37 @@ const E2 = {
   },
 };
 
-// ---------- M1: Abstandsgesetz ----------
+// ---------- M1: zusätzliche Krebsfälle ----------
 
-function m1Fehler({ R1, d1, d2 }) {
+function m1Fehler({ N, H }) {
   return [
-    [(R1 * d1) / d2, "Linear gerechnet: Die Dosisleistung sinkt mit dem Quadrat des Abstands, (d₁ : d₂)²."],
-    [R1 * (d2 / d1) ** 2, "Umgekehrt: Weiter weg wird die Dosisleistung kleiner, nicht größer."],
-    [d1 === 1 ? NaN : R1 / (d2 * d2), "Bezogen auf 1 m statt auf den ersten Abstand: Rechne mit (d₁ : d₂)²."],
+    [N * 0.05 * H, "Die Dosis steht in mSv. Das Risiko gilt je Sievert: erst umrechnen, 1 mSv = 0,001 Sv."],
+    [(N * 5 * H) / 1000, "5 % sind 0,05, nicht 5 — sonst kämen mehr Fälle heraus, als Menschen da sind."],
+    [(5 * H) / 1000, "Das ist das zusätzliche Risiko je Person in Prozent. Gefragt ist, wie viele von den Menschen es im Mittel trifft."],
+    [(N * 0.05 * H) / 1e6, "Zweimal umgerechnet: 1 mSv = 0,001 Sv, nicht 0,000001 Sv."],
   ];
 }
 const M1_KANDIDATEN = spaeter(() => {
   const l = [];
-  for (const R1 of [12, 16, 20, 36, 40, 48, 64, 80, 100, 144, 200]) for (const d1 of [0.5, 1, 2]) for (const d2 of [1, 1.5, 2, 3, 4, 5]) {
-    if (d2 > d1 && glatt(R1 * (d1 / d2) ** 2, 2)) l.push({ R1, d1, d2 });
+  for (const N of [1000, 2000, 4000, 5000, 10000, 20000, 40000, 50000, 100000]) for (const H of [2, 4, 5, 10, 20, 40, 50, 100, 200]) {
+    const f = (N * 0.05 * H) / 1000;
+    if (glatt(f, 1) && f >= 0.5) l.push({ N, H });
   }
   return l;
 });
 const M1 = {
   schwierigkeit: "mittel",
-  titel: "Weiter weg",
-  abschnitt: "sec-strahlenschutz",
+  titel: "Wie viele zusätzliche Krebsfälle?",
+  abschnitt: "sec-schaeden",
   generate() {
-    const k = ohneKollision(M1_KANDIDATEN(), (k) => werteVon(k.R1 * (k.d1 / k.d2) ** 2, m1Fehler(k)), 0.02);
-    const { R1, d1, d2 } = k, R2 = R1 * (d1 / d2) ** 2;
+    const k = ohneKollision(M1_KANDIDATEN(), (k) => werteVon((k.N * 0.05 * k.H) / 1000, m1Fehler(k)), 0.11);
+    const { N, H } = k, sv = H / 1000, f = N * 0.05 * sv;
     return {
-      promptHtml: `In ${num(d1, 1)} m Abstand von einem kleinen γ-Präparat beträgt die Dosisleistung ${R1} µSv/h. Wie groß ist sie in ${num(d2, 1)} m Abstand (in µSv/h)?`,
-      correct: r2(R2), tolerance: TOL,
-      hinweis: hinweisAus(m1Fehler(k)),
-      tipps: ["Die Dosisleistung nimmt mit dem Quadrat des Abstands ab.", `Neue Dosisleistung = alte · (${num(d1, 1)} m : ${num(d2, 1)} m)²`],
-      musterloesungHtml: `${R1} µSv/h · (${num(d1, 1)} : ${num(d2, 1)})² = ${R1} µSv/h · ${num((d1 / d2) ** 2, 4)} = <strong>${zwei(R2)} µSv/h</strong>`,
+      promptHtml: `${num(N)} Menschen nehmen je die Äquivalenzdosis ${H} mSv zusätzlich auf. Das Risiko, später an Krebs zu sterben, steigt um 5 % je Sievert. Wie viele zusätzliche Krebstodesfälle erwartet man unter ihnen im Mittel?`,
+      correct: f, tolerance: 0.051,
+      hinweis: hinweisAus(m1Fehler(k), 0.051),
+      tipps: [`Die Dosis in Sievert: ${H} mSv = ${num(sv, 3)} Sv.`, "Zusätzliches Risiko je Person = 5 % · H in Sv; dann mit der Zahl der Menschen malnehmen."],
+      musterloesungHtml: `H = ${H} mSv = ${num(sv, 3)} Sv; Risiko je Person: 0,05 · ${num(sv, 3)} = ${num(0.05 * sv, 5)} = ${num(5 * sv, 3)} %<br>Fälle: ${num(N)} · ${num(0.05 * sv, 5)} = <strong>${num(f, 1)}</strong><br>Frühschäden gibt es bei ${H} mSv nicht — die Dosis liegt unter etwa 500 mSv.`,
     };
   },
 };
@@ -156,18 +165,18 @@ function s1Fehler({ E }) {
 }
 const S1_KANDIDATEN = spaeter(() => {
   const l = [];
-  for (const q of [1.8, 2.7, 3.6, 4.5, 5.4, 6.3, 7.2, 8.1, 9]) for (const p of [13, 14, 15, 16]) l.push({ q, p, E: q * 10 ** p, wer: pick(["ein Kernkraftwerk in einem Jahr", "ein Fusionsreaktor in einem Jahr", "eine Wasserstoffbombe"]) });
+  for (const q of [1.8, 2.7, 3.6, 4.5, 5.4, 6.3, 7.2, 8.1, 9]) for (const p of [13, 14, 15, 16]) l.push({ q, p, E: q * 10 ** p });
   return l;
 });
 const S1 = {
   schwierigkeit: "schwierig",
   titel: "Wie viel Masse wurde zu Energie?",
-  abschnitt: "sec-fusion",
+  abschnitt: "sec-spaltung",
   generate() {
     const k = ohneKollision(S1_KANDIDATEN(), (k) => werteVon((k.E / C2) * 1000, s1Fehler(k)).map((x) => Math.log10(x)), 0.01);
-    const { E, wer } = k, dmKg = E / C2, dmG = dmKg * 1000;
+    const { E } = k, dmKg = E / C2, dmG = dmKg * 1000;
     return {
-      promptHtml: `Bei Kernreaktionen setzt ${wer} die Energie E = ${zehner(E, 1)} J frei. Wie viel Masse (in g) ist dabei zu Energie geworden? Rechne mit c = 3 · 10<sup>8</sup> m/s.`,
+      promptHtml: `In einem Kernreaktor setzen Kernspaltungen die Energie E = ${zehner(E, 1)} J frei. Wie viel Masse (in g) ist dabei zu Energie geworden? Rechne mit c = 3 · 10<sup>8</sup> m/s.`,
       correct: r2(dmG), tolerance: Math.max(TOL, dmG * 1e-6),
       hinweis: (roh, w) => (s1Fehler(k).find(([x]) => Number.isFinite(w) && Math.abs(w - x) <= Math.max(TOL, Math.abs(x) * 1e-6)) || [0, ""])[1],
       tipps: ["E = Δm · c², also Δm = E : c².", "c² = (3 · 10<sup>8</sup> m/s)² = 9 · 10<sup>16</sup> m²/s². Das Ergebnis ist in kg — dann in g umrechnen."],
@@ -191,7 +200,7 @@ const S2_KANDIDATEN = [2, 3].flatMap((w) => [3, 4, 5, 6, 7].map((g) => ({ w, g }
 const S2 = {
   schwierigkeit: "schwierig",
   titel: "Wie viele Spaltungen?",
-  abschnitt: "sec-spaltung",
+  abschnitt: "sec-kettenreaktion",
   generate() {
     const k = ohneKollision(S2_KANDIDATEN, (k) => werteVon((k.w ** (k.g + 1) - 1) / (k.w - 1), s2Fehler(k)), 0.5);
     const { w, g } = k, gen = Array.from({ length: g + 1 }, (_, i) => w ** i), gesamt = gen.reduce((a, b) => a + b, 0);

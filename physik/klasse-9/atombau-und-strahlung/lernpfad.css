@@ -535,3 +535,40 @@ text.as-frei { paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; s
 :root[data-theme="dark"] .as-kern-voll { fill: #ffbf6e; }
 :root[data-theme="dark"] .as-punkt.hohl { fill: none; stroke: #9aa4b1; }
 :root[data-theme="dark"] .as-kern-zerfallen { stroke: #8b949e; }
+
+/* ---------- Kernenergie: Dosis, Dosisleiter, Reaktor, Fusionsversuche ----------
+   Säulen der Äquivalenzdosis in den Farben der Strahlungsarten (α orange, β blau, γ violett); Spätschäden orange,
+   Frühschäden rot, die Zone ohne Frühschäden nur gestrichelt umrandet. */
+.as-balken.alpha { fill: #b3650a; fill-opacity: 0.85; }
+.as-balken.beta { fill: #1d4ed8; fill-opacity: 0.85; }
+.as-balken.gamma { fill: #6d28d9; fill-opacity: 0.85; }
+.as-balken.blass { fill-opacity: 0.3; }
+.as-zelle { fill: #fdecec; fill-opacity: 0.6; stroke: #b3261e; stroke-width: 1.2; stroke-opacity: 0.6; }
+.as-spurlinie { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.as-spurlinie.alpha { stroke: #b3650a; stroke-width: 2.6; }  .as-spurlinie.beta { stroke: #1d4ed8; }  .as-spurlinie.gamma { stroke: #6d28d9; stroke-dasharray: 5 3; }
+.as-ion { fill: #b3261e; stroke: var(--card-bg); stroke-width: 0.6; }
+.as-spaet { fill: #b3650a; stroke: none; }
+.as-frueh { fill: #b3261e; stroke: none; }
+.as-keine { fill: none; stroke: #9aa4b1; stroke-width: 1; stroke-dasharray: 4 3; }
+.as-marke-linie { stroke: #157347; stroke-width: 3; stroke-linecap: round; }
+.as-marke-dreieck { fill: #157347; }
+.as-kanal { fill: #bfdbfe; fill-opacity: 0.8; stroke: #1d4ed8; stroke-width: 0.8; }
+.as-dampf { fill: #ffffff; stroke: #1d4ed8; stroke-width: 1; }
+.as-stab { fill: #1f2328; }
+.as-graphit { fill: #9aa4b1; stroke: #59636e; stroke-width: 0.8; }
+
+:root[data-theme="dark"] .as-balken.alpha { fill: #ffbf6e; }
+:root[data-theme="dark"] .as-balken.beta { fill: #8ab4ff; }
+:root[data-theme="dark"] .as-balken.gamma { fill: #c4a7ff; }
+:root[data-theme="dark"] .as-zelle { fill: #3a1c1c; stroke: #ff8a8a; }
+:root[data-theme="dark"] .as-spurlinie.alpha { stroke: #ffbf6e; }  :root[data-theme="dark"] .as-spurlinie.beta { stroke: #8ab4ff; }  :root[data-theme="dark"] .as-spurlinie.gamma { stroke: #c4a7ff; }
+:root[data-theme="dark"] .as-ion { fill: #ff8a8a; }
+:root[data-theme="dark"] .as-spaet { fill: #ffbf6e; }
+:root[data-theme="dark"] .as-frueh { fill: #ff8a8a; }
+:root[data-theme="dark"] .as-keine { stroke: #8b949e; }
+:root[data-theme="dark"] .as-marke-linie { stroke: #6fd68f; }
+:root[data-theme="dark"] .as-marke-dreieck { fill: #6fd68f; }
+:root[data-theme="dark"] .as-kanal { fill: #1e3a5f; stroke: #8ab4ff; }
+:root[data-theme="dark"] .as-dampf { fill: #e6e8eb; stroke: #8ab4ff; }
+:root[data-theme="dark"] .as-stab { fill: #e6e8eb; }
+:root[data-theme="dark"] .as-graphit { fill: #59636e; stroke: #9aa4b1; }

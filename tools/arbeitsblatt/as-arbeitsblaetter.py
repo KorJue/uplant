@@ -4,7 +4,8 @@
 Derselbe Bauplan wie bei den Einheiten der Klasse 8 (ta-arbeitsblaetter.py, nach der Vorlage des Projektinhabers): ein
 Arbeitsblatt über zwei Seiten DIN A4 hoch — Fachbegriffe zum Einsetzen, nummerierte Aufgaben zu jedem Abschnitt der
 Seite mit Abbildungen, Tabellen und Koordinatensystemen, ein Merke-Kasten, „Finde den Fehler“ mit den typischen Fehlern
-aus den Achtung-Kästen und Hinweise zum Nachschlagen im Lernpfad — und ein Lösungsblatt über eine Seite.
+aus den Achtung-Kästen und Hinweise zum Nachschlagen im Lernpfad — und ein Lösungsblatt über eine Seite. Aufgaben zu
+optionalen Abschnitten (Tschernobyl, Fusionsforschung) stehen gestrichelt hinter allen Pflichtaufgaben.
 
 Setzen und Zeichnen übernimmt das Skript von ta-arbeitsblaetter.py (dieselben Helfer, dasselbe Aussehen). Jede Zahl
 einer Lösung entsteht hier aus den Angaben der Aufgabe, trägt sie als data-Attribute (w()) und wird von
@@ -31,6 +32,7 @@ de, w, dokument, begriffe_kasten, aufgabe, bruch, Lueckentext, linien, teil, fig
 svg, linie, kasten, kreis, text, pfeil, Achsen, nachschlagen = (TA.svg, TA.linie, TA.kasten, TA.kreis, TA.text, TA.pfeil, TA.Achsen, TA.nachschlagen)
 SCHWARZ, GRAU, HELLGRAU, BLAU, ROT, GRUEN, ORANGE = TA.SCHWARZ, TA.GRAU, TA.HELLGRAU, TA.BLAU, TA.ROT, TA.GRUEN, TA.ORANGE
 VIOLETT = "#6d28d9"
+OPTIONAL = TA.OPTIONAL
 f = TA.f
 
 
@@ -251,92 +253,134 @@ def abb_kette(generationen, skala=1.0):
 
 
 def blatt2():
-    titel = "Nutzen und Gefahren der Kernenergie – Strahlenschutz, Kernfusion, Kernspaltung, Abfall"
-    begriffe = ["Dosis", "Sievert", "Abstand", "Abschirmung", "Aufenthaltsdauer", "Aktivität", "Kernfusion", "Massendefekt",
-                "Kernspaltung", "Kettenreaktion", "Steuerstäbe", "Turbine", "Generator", "Endlager"]
-    l1 = Lueckentext(["Wie viel Strahlung ein Mensch aufnimmt, misst die ", (16, "Dosis"), " in ", (16, "Sievert"), ". Die vier Regeln des Strahlenschutzes: ",
-                      (16, "Abstand"), ", ", (20, "Abschirmung"), ", ", (24, "Aufenthaltsdauer"), " und ", (16, "Aktivität"), "."], begriffe)
-    l2 = Lueckentext(["Bei der ", (20, "Kernfusion"), " verschmelzen leichte Kerne; der ", (22, "Massendefekt"), " wird zu Energie."], begriffe)
-    l3 = Lueckentext(["Bei der ", (22, "Kernspaltung"), " werden Neutronen frei, die weitere Kerne spalten können: eine ", (24, "Kettenreaktion"), "."], begriffe)
-    l4 = Lueckentext(["Im Kernkraftwerk halten ", (20, "Steuerstäbe"), " die Kettenreaktion gleichmäßig. Der Dampf treibt eine ", (16, "Turbine"), ", ein ",
-                      (18, "Generator"), " erzeugt elektrische Energie. Der Abfall muss in ein ", (16, "Endlager"), "."], begriffe)
-    # 1: Abstandsgesetz
+    titel = "Nutzen und Gefahren der Kernenergie – Dosis, Strahlenschäden, Kernspaltung, Kraftwerk, Kernfusion"
+    begriffe = ["Energiedosis", "Gray", "Äquivalenzdosis", "Sievert", "Frühschäden", "Spätschäden", "Schwelle", "Abstand", "Abschirmung",
+                "Aufenthaltsdauer", "Aktivität", "Kernspaltung", "Massendefekt", "Kettenreaktion", "Kernfusion"]
+    l1 = Lueckentext(["Die aufgenommene Energie je Kilogramm ist die ", (22, "Energiedosis"), " in ", (12, "Gray"), "; die ", (24, "Äquivalenzdosis"),
+                      " in ", (14, "Sievert"), " bewertet sie nach der Strahlungsart."], begriffe)
+    l2 = Lueckentext([(18, "Frühschäden"), " gibt es erst oberhalb einer ", (14, "Schwelle"), "; für ", (18, "Spätschäden"), " gibt es keine."], begriffe)
+    l3 = Lueckentext(["Die vier Regeln des Strahlenschutzes: ", (16, "Abstand"), ", ", (20, "Abschirmung"), ", ", (24, "Aufenthaltsdauer"), " und ", (16, "Aktivität"), "."], begriffe)
+    l4 = Lueckentext(["Bei der ", (22, "Kernspaltung"), " sind die Teilchen nachher leichter; der ", (22, "Massendefekt"), " wird zu Energie."], begriffe)
+    l5 = Lueckentext(["Freie Neutronen spalten weitere Kerne: eine ", (24, "Kettenreaktion"), "."], begriffe)
+    l7 = Lueckentext(["Bei der ", (20, "Kernfusion"), " verschmelzen leichte Kerne."], begriffe)
+    # 1: Äquivalenzdosis
+    E1, m1 = 4, 20                # mJ, kg
+    # 2: Früh- und Spätschäden
+    dosen2 = [0.02, 10, 800, 5000]
+    H2, N2 = 20, 10000
+    # 3: Abstandsgesetz
     D1, ds, t1, d1t = 36, [1, 2, 3, 4], 30, 3
     tab1 = ('<table data-tabelle="abstand"><tr><th>Abstand d in m</th>' + "".join(f'<td class="mitte">{d}</td>' for d in ds) + "</tr>"
             '<tr><th>Dosisleistung in µSv/h</th>' + f'<td class="mitte">{D1}</td>' + '<td class="leer"></td>' * (len(ds) - 1) + "</tr></table>")
-    # 2: Fusion D + T
+    # 4: Spaltung, Massen auf vier Stellen wie auf der Seite
+    mU, mN4, mXe, mSr = 235.0439, 1.0087, 139.9216, 93.9154
+    A1, k3 = 140, 2               # Xenon-140, zwei Neutronen
+    # 6: Abfall
+    T4, A4, k4 = 30, 800000, 4    # Cäsium-137
+    # 7: Fusion D + T
     mD, mT, mHe, mn = 2.014102, 3.016049, 4.002602, 1.008665
     m2 = 2                        # g Brennstoff
-    # 3: Spaltung
-    A1, k3 = 140, 2               # Xenon-140, zwei Neutronen
-    # 4: Abfall
-    T4, A4, k4 = 30, 800000, 4    # Cäsium-137
+    tab2 = ('<table data-tabelle="schaeden"><tr><th>Äquivalenzdosis, kurz hintereinander</th>' + "".join(f'<td class="mitte">{de(h, 2 if h < 1 else 0)} mSv</td>' for h in dosen2) + "</tr>"
+            '<tr><th>Frühschäden? Wenn ja, welche?</th>' + '<td class="leer"></td>' * len(dosen2) + "</tr></table>")
 
     s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
-          + aufgabe(1, "Abstand halten", "sec-strahlenschutz",
+          + aufgabe(1, "Energiedosis und Äquivalenzdosis", "sec-dosis",
+                    f"<p>Strahlungs-Wichtungsfaktor w<sub>R</sub>: 20 für α-Strahlung, 1 für β- und γ-Strahlung.</p>"
+                    + teil("a", f"Ein Körperteil mit {m1} kg nimmt durch α-Strahlung die Energie {E1} mJ auf. Berechne die Energiedosis D und die Äquivalenzdosis H.") + linien(2)
+                    + teil("b", "Wie groß wäre H, wenn dieselbe Energie von γ-Strahlung käme? Warum zählt α-Strahlung stärker?") + linien(1)
+                    + teil("c", l1.blatt()))
+          + aufgabe(2, "Früh- und Spätschäden", "sec-schaeden",
+                    teil("a", "Trage ein, ob und welche Frühschäden zu erwarten sind (Schwelle etwa 500 mSv).") + tab2
+                    + teil("b", f"Simone bekommt bei einer Untersuchung zusätzlich {H2} mSv. Um wie viel Prozent steigt ihr Risiko, später an Krebs zu sterben (etwa 5 % je Sievert)? Wie viele von {tausend(N2)} Menschen mit dieser Dosis trifft es im Mittel?") + linien(2)
+                    + teil("c", l2.blatt()))
+          + aufgabe(3, "Abstand halten", "sec-strahlenschutz",
                     f"<p>Ein kleines γ-Präparat hat in 1 m Abstand die Dosisleistung {D1} µSv/h.</p>" + tab1
                     + '<div class="neben"><div>'
                     + teil("a", "Ergänze die Tabelle und trage die Werte als Punkte in Abb. 1 ein.") + linien(1)
                     + teil("b", f"Thomas arbeitet {t1} min lang in {d1t} m Abstand. Welche Dosis nimmt er auf?") + linien(2)
-                    + teil("c", l1.blatt()) + '</div><div style="flex: 0 0 82mm">' + figur(abb_abstand(), "Abb. 1: Dosisleistung und Abstand") + "</div></div>")
-          + aufgabe(2, "Kernfusion", "sec-fusion",
-                    f"<p>Im Fusionsreaktor reagieren Deuterium ({de(mD, 6)} u) und Tritium ({de(mT, 6)} u) zu Helium-4 ({de(mHe, 6)} u) und einem Neutron ({de(mn, 6)} u).</p>"
-                    + teil("a", "Berechne den Massendefekt Δm in u und in Prozent der Masse vorher.") + linien(2)
-                    + teil("b", f"Wie viel Energie wird frei, wenn {m2} g Brennstoff so verschmelzen? Rechne mit c = 3 · 10<sup>8</sup> m/s und gib das Ergebnis in Milliarden Joule an.") + linien(2)
-                    + teil("c", l2.blatt()) + linien(1)))
-    s2 = ('<div class="merke"><p><b>Merke:</b> Dosis = Dosisleistung · Zeit; doppelter Abstand: ein Viertel der Dosisleistung. Massendefekt Δm = Masse vorher − Masse nachher, E = Δm · c² '
-          'mit c = 3 · 10<sup>8</sup> m/s. In Spalt- und Fusionsgleichungen bleiben Massenzahl und Ladung erhalten. Kettenreaktion: w<sup>g</sup> Spaltungen in Generation g. '
-          'Abfall: nach k Halbwertszeiten (½)<sup>k</sup> der Aktivität.</p></div>'
-          + aufgabe(3, "Kernspaltung und Kettenreaktion", "sec-spaltung",
+                    + teil("c", l3.blatt()) + '</div><div style="flex: 0 0 82mm">' + figur(abb_abstand(), "Abb. 1: Dosisleistung und Abstand") + "</div></div>")
+          + aufgabe(4, "Kernspaltung und Massendefekt", "sec-spaltung",
+                    teil("a", f"Ergänze die Spaltgleichung: {nk(235, 92, 'U')} + {nk(1, 0, 'n')} → {nk(A1, 54, 'Xe')} + {nk('?', '?', 'Sr')} + {k3} {nk(1, 0, 'n')}") + linien(1)
+                    + teil("b", f"Massen: Uran-235 {de(mU, 4)} u, Neutron {de(mN4, 4)} u, Xenon-140 {de(mXe, 4)} u, Strontium-94 {de(mSr, 4)} u. Berechne den Massendefekt Δm.") + linien(2)
+                    + teil("c", l4.blatt())))
+    s2 = ('<div class="merke"><p><b>Merke:</b> D = E : m, H = w<sub>R</sub> · D. Frühschäden ab etwa 500 mSv, Spätschäden ohne Schwelle (etwa 5 % je Sv). '
+          'Δm = vorher − nachher, E = Δm · c², c = 3 · 10<sup>8</sup> m/s. Generation g: w<sup>g</sup> Spaltungen.</p></div>'
+          + aufgabe(5, "Kettenreaktion", "sec-kettenreaktion",
                     '<div class="neben"><div>'
-                    + teil("a", f"Ergänze die Spaltgleichung: {nk(235, 92, 'U')} + {nk(1, 0, 'n')} → {nk(A1, 54, 'Xe')} + {nk('?', '?', 'Sr')} + {k3} {nk(1, 0, 'n')}") + linien(2)
-                    + teil("b", "In Abb. 2 löst jede Spaltung 3 weitere aus. Zeichne Generation 2 fertig. Wie viele Spaltungen sind es in Generation 3, wie viele in den Generationen 0 bis 3 zusammen?") + linien(2)
-                    + teil("c", l3.blatt() + " Wie viele Neutronen jeder Spaltung dürfen im Kraftwerk im Mittel eine neue Spaltung auslösen?") + linien(1)
-                    + '</div><div style="flex: 0 0 80mm">' + figur(abb_kette(1), "Abb. 2: Kettenreaktion") + "</div></div>")
-          + aufgabe(4, "Kraftwerk und Abfall", "sec-kraftwerk",
-                    teil("a", l4.blatt()) + linien(1)
-                    + teil("b", f"Eine Probe Cäsium-137 (Halbwertszeit {T4} a) hat die Aktivität {tausend(A4)} Bq. Welche Aktivität hat sie nach {k4 * T4} a?") + linien(2)
-                    + teil("c", "Nach wie vielen Halbwertszeiten ist weniger als ein Tausendstel der Aktivität übrig? Wie viele Jahre sind das bei Plutonium-239 (24.110 a)?") + linien(3))
-          + aufgabe(5, "Finde den Fehler", "sec-strahlenschutz sec-fusion sec-spaltung sec-kraftwerk",
-                    teil("a", "Caroline sagt: „Wenn ich doppelt so weit weggehe, bekomme ich die halbe Dosis.“") + linien(2)
-                    + teil("b", "Michael rechnet E = Δm · c mit Δm = 0,001 kg und c = 3 · 10<sup>8</sup> m/s.") + linien(2)
-                    + teil("c", f"Petra schreibt für die Spaltung aus Aufgabe 3: 235 = {A1} + A, also A = {235 - A1}.") + linien(2)
-                    + teil("d", "Johannes meint: „Nach einer Halbwertszeit ist der Abfall ungefährlich.“") + linien(2))
+                    + teil("a", "In Abb. 2 löst jede Spaltung 3 weitere aus. Zeichne Generation 2 fertig. Wie viele Spaltungen sind es in Generation 3, wie viele in den Generationen 0 bis 3 zusammen?") + linien(1)
+                    + teil("b", l5.blatt() + " Wie viele Neutronen jeder Spaltung dürfen im Kraftwerk im Mittel eine neue Spaltung auslösen?") + linien(1)
+                    + '</div><div style="flex: 0 0 64mm">' + figur(abb_kette(1, 0.8), "Abb. 2: Kettenreaktion") + "</div></div>")
+          + aufgabe(6, "Kraftwerk und Abfall", "sec-kraftwerk",
+                    teil("a", f"Eine Probe Cäsium-137 (Halbwertszeit {T4} a) hat die Aktivität {tausend(A4)} Bq. Welche Aktivität hat sie nach {k4 * T4} a?") + linien(1)
+                    + teil("b", "Nach wie vielen Halbwertszeiten ist weniger als ein Tausendstel übrig? Wie viele Jahre sind das bei Plutonium-239 (24.110 a)?") + linien(1))
+          + aufgabe(7, "Kernfusion", "sec-fusion",
+                    teil("a", f"Deuterium ({de(mD, 6)} u) und Tritium ({de(mT, 6)} u) verschmelzen zu Helium-4 ({de(mHe, 6)} u) und einem Neutron ({de(mn, 6)} u). Berechne Δm in u und in Prozent der Masse vorher.") + linien(1)
+                    + teil("b", f"Wie viel Energie wird frei, wenn {m2} g Brennstoff so verschmelzen? Rechne mit c = 3 · 10<sup>8</sup> m/s und gib das Ergebnis in Milliarden Joule an.") + linien(1)
+                    + teil("c", l7.blatt() + " Wie viel mal so viel Energie liefert ein Gramm wie bei der Spaltung von Uran-235 (0,0791 %)? ______"))
+          + aufgabe(8, "Finde den Fehler", "sec-dosis sec-schaeden sec-strahlenschutz sec-spaltung sec-kettenreaktion sec-kraftwerk sec-fusion",
+                    teil("a", "Caroline sagt: „1 mGy α-Strahlung sind 1 mSv.“") + linien(1)
+                    + teil("b", "Johannes meint: „Unter 500 mSv gibt es überhaupt kein Risiko.“") + linien(1)
+                    + teil("c", "Michael sagt: „Wenn ich doppelt so weit weggehe, bekomme ich die halbe Dosis.“") + linien(1)
+                    + teil("d", "Petra rechnet E = Δm · c mit Δm = 0,001 kg und c = 3 · 10<sup>8</sup> m/s.") + linien(1))
+          + aufgabe(9, "Die Katastrophe von Tschernobyl", "sec-tschernobyl",
+                    teil("a", "Dampf fängt weniger Neutronen ein als Wasser. Erkläre, warum die Leistung stieg, als immer mehr Kühlwasser verdampfte.") + linien(1)
+                    + teil("b", "Aufräumarbeiter nahmen im Mittel 120 mSv auf. Um wie viel Prozent stieg ihr Risiko, später an Krebs zu sterben?") + linien(1), optional=True)
+          + aufgabe(10, "ITER und die Fusionsforschung", "sec-fusionsforschung",
+                    teil("a", "Berechne Q: NIF 2022 setzte 3,15 MJ frei, die Laser steckten 2,05 MJ hinein; ITER soll 500 MW aus 50 MW Heizleistung machen. Warum ist Q > 1 noch kein Kraftwerk, wenn die Laser von NIF rund 300 MJ aus dem Netz brauchten?") + linien(2), optional=True)
           + nachschlagen([
-              ("Lernpfad „Nutzen und Gefahren der Kernenergie“, Abschnitte 1 und 2", "– Abstand, Aufenthaltsdauer und Bleiplatten; Massen vor und nach der Fusion", None),
-              ("Abschnitte 3 und 4", "– Kettenreaktion als Baum, Abklingen des Abfalls über zehn Halbwertszeiten", None)],
+              ("Lernpfad „Nutzen und Gefahren der Kernenergie“, Abschnitte 1 bis 3", "– Zellen mit dichter und lockerer Spur, Dosisleiter, Abstand und Bleiplatten", None),
+              ("Abschnitte 4 bis 9", "– Massen vor und nach der Spaltung, Kettenreaktion als Baum, Abklingen des Abfalls, Fusion; optional Tschernobyl und Fusionsforschung", None)],
               "Nachschlagen und Ausprobieren im Lernpfad:"))
 
     # ---- Lösungsblatt ----
+    D_1 = E1 / m1
+    frueh = {0.02: "nein", 10: "nein", 800: "ja: verändertes Blutbild", 5000: "ja: Lebensgefahr"}
+    zeilen2 = "".join(f"<td>{frueh[h]}</td>" for h in dosen2)
     pk = [(d, D1 / d ** 2) for d in ds]
     zeilen1 = "".join(f"<td>{w(D1 / d ** 2, de(D1 / d ** 2, 2), 'abstand', D1=D1, d=d)}</td>" for d in ds)
     dl = D1 / d1t ** 2
+    vor4, nach4 = [mU, mN4], [mXe, mSr, mN4, mN4]
+    dm4 = sum(vor4) - sum(nach4)
+    gleich(round(dm4, 4), 0.1982, "Massendefekt Xenon und Strontium")
     vor, nach = mD + mT, mHe + mn
     dm = vor - nach
     gleich(round(dm, 6), 0.018884, "Massendefekt D + T")
     E = m2 / 1000 * (dm / vor) * 9e16
+    proz = round(100 * dm / vor, 4)
     A2 = 236 - A1 - k3
     A4e = A4 / 2 ** k4
     loesung = (f"<h1>Lösungen – {titel}</h1>"
-               + '<h2>Aufgabe 1</h2><div class="neben"><div><table><tr><th>d in m</th>' + "".join(f"<td>{d}</td>" for d in ds) + "</tr><tr><th>µSv/h</th>" + zeilen1 + "</tr></table>"
+               + f"<h2>Aufgabe 1</h2><p><b>a)</b> D = {E1} mJ : {m1} kg = " + w(D_1, de(D_1, 1), "energiedosis", E=E1, m=m1) + " mGy; H = 20 · D = "
+               + w(20 * D_1, de(20 * D_1, 0), "aequivalenz", wR=20, E=E1, m=m1) + " mSv. <b>b)</b> γ: H = 1 · D = " + w(D_1, de(D_1, 1), "aequivalenz", wR=1, E=E1, m=m1)
+               + f" mSv; α-Teilchen ionisieren auf kurzem Weg sehr dicht. <b>c)</b> {l1.loesung()}.</p>"
+               + "<h2>Aufgabe 2</h2><table><tr><th>Dosis</th>" + "".join(f"<td>{de(h, 2 if h < 1 else 0)} mSv</td>" for h in dosen2) + "</tr><tr><th>Frühschäden</th>" + zeilen2 + "</tr></table>"
+               + f"<p><b>b)</b> 5 % · {de(H2 / 1000, 2)} = " + w(5 * H2 / 1000, de(5 * H2 / 1000, 1), "risiko", H=H2) + " %; von " + tausend(N2) + " Menschen im Mittel "
+               + w(N2 * 0.05 * H2 / 1000, de(N2 * 0.05 * H2 / 1000, 0), "faelle", N=N2, H=H2) + f". <b>c)</b> {l2.loesung()}.</p>"
+               + '<h2>Aufgabe 3</h2><div class="neben"><div><table><tr><th>d in m</th>' + "".join(f"<td>{d}</td>" for d in ds) + "</tr><tr><th>µSv/h</th>" + zeilen1 + "</tr></table>"
                + f"<p><b>b)</b> In {d1t} m: {D1} : {d1t}² = " + w(dl, de(dl, 0), "abstand", D1=D1, d=d1t) + f" µSv/h; Dosis in {t1} min: "
                + w(dl * t1 / 60, de(dl * t1 / 60, 0), "dosis", dl=dl, t=t1, zwischen=("dl",)) + " µSv. "
-               + f"<b>c)</b> {l1.loesung()}.</p></div>" + '<div style="flex: 0 0 64mm">' + figur(abb_abstand(pk, 0.78), "Doppelter Abstand: ein Viertel") + "</div></div>"
-               + "<h2>Aufgabe 2</h2><p><b>a)</b> vorher " + w(vor, de(vor, 6), "summe", werte=[mD, mT]) + " u, nachher " + w(nach, de(nach, 6), "summe", werte=[mHe, mn])
-               + " u, Δm = " + w(dm, de(dm, 6), "massendefekt", vor=[mD, mT], nach=[mHe, mn]) + " u, das sind " + w(100 * dm / vor, de(100 * dm / vor, 3), "prozent", vor=[mD, mT], nach=[mHe, mn]) + " %. "
-               + f"<b>b)</b> Δm = {m2} g · {de(100 * dm / vor, 3)} % ≈ {de(m2 * dm / vor, 6)} g; E = Δm · c² ≈ " + w(E / 1e9, de(E / 1e9, 1), "energie", m=m2, vor=[mD, mT], nach=[mHe, mn])
-               + f" Milliarden J. <b>c)</b> {l2.loesung()}.</p>"
-               + "<h2>Aufgabe 3</h2><div class=\"neben\"><div><p><b>a)</b> oben: 235 + 1 = " + f"{A1} + A + {k3}, also A = " + w(A2, de(A2, 0), "spaltprodukt", A1=A1, k=k3)
+               + f"<b>c)</b> {l3.loesung()}.</p></div>" + '<div style="flex: 0 0 55mm">' + figur(abb_abstand(pk, 0.64), "Doppelter Abstand: ein Viertel") + "</div></div>"
+               + "<h2>Aufgabe 4</h2><p><b>a)</b> oben: 235 + 1 = " + f"{A1} + A + {k3}, also A = " + w(A2, de(A2, 0), "spaltprodukt", A1=A1, k=k3)
                + "; unten: 92 + 0 = 54 + Z, also Z = " + w(38, "38", "differenz", a=92, b=54) + f": {nk(A2, 38, 'Sr')}. "
-               + "<b>b)</b> Generation 3: 3³ = " + w(27, "27", "generation", w=3, g=3) + " Spaltungen; zusammen 1 + 3 + 9 + 27 = " + w(40, "40", "gesamt", w=3, g=3)
-               + f". <b>c)</b> {l3.loesung()}; genau eines (w = 1).</p></div>" + '<div style="flex: 0 0 60mm">' + figur(abb_kette(2, 0.74), "Generation 2: 3 · 3 = 9 Spaltungen") + "</div></div>"
-               + f"<h2>Aufgabe 4</h2><p><b>a)</b> {l4.loesung()}. <b>b)</b> {k4 * T4} a sind {k4} Halbwertszeiten: {tausend(A4)} Bq · (½)<sup>{k4}</sup> = "
-               + w(A4e, tausend(A4e), "rest", N0=A4, k=k4) + " Bq. <b>c)</b> Nach 10 Halbwertszeiten: (½)<sup>10</sup> = 1 : 1024; bei Plutonium-239 10 · 24.110 a = "
+               + "<b>b)</b> vorher " + w(sum(vor4), de(sum(vor4), 4), "summe", werte=vor4) + " u, nachher " + w(sum(nach4), de(sum(nach4), 4), "summe", werte=nach4)
+               + " u, Δm = " + w(dm4, de(dm4, 4), "massendefekt", vor=vor4, nach=nach4) + f" u. <b>c)</b> {l4.loesung()}.</p>"
+               + '<h2>Aufgabe 5</h2><div class="neben"><div><p><b>a)</b> Generation 3: 3³ = ' + w(27, "27", "generation", w=3, g=3) + " Spaltungen; zusammen 1 + 3 + 9 + 27 = " + w(40, "40", "gesamt", w=3, g=3)
+               + f". <b>b)</b> {l5.loesung()}; genau eines (w = 1).</p></div>" + '<div style="flex: 0 0 48mm">' + figur(abb_kette(2, 0.58), "Generation 2: 3 · 3 = 9") + "</div></div>"
+               + f"<h2>Aufgabe 6</h2><p><b>a)</b> {k4 * T4} a sind {k4} Halbwertszeiten: {tausend(A4)} Bq · (½)<sup>{k4}</sup> = "
+               + w(A4e, tausend(A4e), "rest", zwischen=("k",), N0=A4, k=k4) + " Bq. <b>b)</b> Nach 10 Halbwertszeiten: (½)<sup>10</sup> = 1 : 1024; bei Plutonium-239 10 · 24.110 a = "
                + w(241100, tausend(241100), "zeit", zwischen=("k",), k=10, T=24110) + " a.</p>"
-               + "<h2>Aufgabe 5</h2><p><b>a)</b> Doppelter Abstand: ein Viertel, nicht die Hälfte — die Fläche, auf die sich die Strahlung verteilt, ist doppelt so breit und doppelt so hoch. "
-               + "<b>b)</b> c steht im Quadrat: E = 0,001 kg · (3 · 10<sup>8</sup> m/s)² = 9 · 10<sup>13</sup> J. "
-               + f"<b>c)</b> Die Neutronen fehlen: links 235 + 1, rechts {A1} + A + {k3}, also A = {A2}. "
-               + "<b>d)</b> Nach einer Halbwertszeit strahlt der Abfall noch halb so stark; erst nach vielen Halbwertszeiten ist wenig übrig.</p>")
+               + "<h2>Aufgabe 7</h2><p><b>a)</b> vorher " + w(vor, de(vor, 6), "summe", werte=[mD, mT]) + " u, nachher " + w(nach, de(nach, 6), "summe", werte=[mHe, mn])
+               + " u, Δm = " + w(dm, de(dm, 6), "massendefekt", vor=[mD, mT], nach=[mHe, mn]) + " u, das sind " + w(100 * dm / vor, de(100 * dm / vor, 4), "prozent", vor=[mD, mT], nach=[mHe, mn]) + " %. "
+               + f"<b>b)</b> Δm = {m2} g · {de(proz, 4)} % ≈ {de(m2 * dm / vor, 6)} g; E = Δm · c² ≈ " + w(E / 1e9, de(E / 1e9, 1), "energie", m=m2, vor=[mD, mT], nach=[mHe, mn])
+               + f" Milliarden J. <b>c)</b> {l7.loesung()}; {de(proz, 4)} : 0,0791 ≈ " + w(proz / 0.0791, de(proz / 0.0791, 1), "quotient", a=proz, b=0.0791) + "-mal so viel.</p>"
+               + "<h2>Aufgabe 8</h2><p><b>a)</b> Bei α-Strahlung ist w<sub>R</sub> = 20: 1 mGy sind 20 mSv. "
+               + "<b>b)</b> Unter etwa 500 mSv gibt es keine Frühschäden; Spätschäden haben keine Schwelle, ihr Risiko ist nur klein. "
+               + "<b>c)</b> Doppelter Abstand: ein Viertel, nicht die Hälfte — die Strahlung verteilt sich auf eine doppelt so breite und doppelt so hohe Fläche. "
+               + "<b>d)</b> c steht im Quadrat: E = 0,001 kg · (3 · 10<sup>8</sup> m/s)² = 9 · 10<sup>13</sup> J.</p>"
+               + f"<h2>Aufgabe 9 {OPTIONAL}</h2><p><b>a)</b> Wird weniger eingefangen, löst jede Spaltung mehr als eine weitere aus: w &gt; 1, die Leistung wächst, macht mehr Dampf und wächst weiter. "
+               + "<b>b)</b> 5 % · 0,12 = " + w(5 * 120 / 1000, de(5 * 120 / 1000, 1), "risiko", H=120) + " %.</p>"
+               + f"<h2>Aufgabe 10 {OPTIONAL}</h2><p><b>a)</b> NIF: Q = 3,15 : 2,05 ≈ " + w(3.15 / 2.05, de(3.15 / 2.05, 2), "quotient", a=3.15, b=2.05) + "; ITER: Q = 500 : 50 = "
+               + w(10, "10", "quotient", a=500, b=50) + ". Q vergleicht nur mit der Energie im Brennstoff; die Laser brauchten fast hundertmal so viel aus dem Netz, und ein Kraftwerk muss alle Verluste wieder hereinholen.</p>")
     return {"seite": "kernenergie", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
 
 
