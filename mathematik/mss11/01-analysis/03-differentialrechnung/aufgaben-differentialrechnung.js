@@ -835,9 +835,13 @@ function generateM6() {
 }
 // schwierig: Produkt zweier Polynome — Produktregel, Musterlösung mit Probe durch Ausmultiplizieren.
 function generateS6() {
-  const faktor = () => { const g = zufall([1, 2, 3]); return [pot(zufall(KLEIN), g), pot(zufall(KOEFF), zufall(bereich(0, g - 1)))]; };
-  const gl = [produkt(faktor(), faktor())];
-  return ableitungsAufgabe(zufall([true, false]) ? [...gl, pot(zufall(KOEFF), zufall([1, 2]))] : gl);
+  const faktor = () => { const g = zufall([1, 2, 3]), a = zufall(KLEIN); return { g, a, glieder: [pot(a, g), pot(zufall(KOEFF), zufall(bereich(0, g - 1)))] }; };
+  const U = faktor(), V = faktor(), gl = [produkt(U.glieder, V.glieder)];
+  if (zufall([true, false])) return ableitungsAufgabe(gl);
+  // Sind beide Faktoren linear, darf ein x²-Glied dahinter das x² des Produkts nicht gerade aufheben: Aus
+  // (−3x + 4)(−2x − 2) − 6x² bliebe −2x − 8, die Ableitung wäre eine bloße Zahl und die Produktregel überflüssig.
+  const e = zufall([1, 2]), hebtAuf = U.g + V.g === e ? -U.a * V.a : NaN;
+  return ableitungsAufgabe([...gl, pot(zufall(KOEFF.filter((k) => k !== hebtAuf)), e)]);
 }
 // komplex: Produkte mit Wurzeln und negativen Hochzahlen — dort hilft kein schnelles Ausmultiplizieren
 // im Kopf, die Produktregel ist der direkte Weg.

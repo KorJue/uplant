@@ -202,6 +202,9 @@ function termDeuter(bericht, name, art) {
     const abw1 = vergleiche(L[0], ableitungNum(f), 2e-6, mitA);
     bericht.pruefe(!abw1, `${name}: „${L1}“ ist nicht die Ableitung der Angabe ${abw1} — „${frage}“`);
     if (art === "ableitung") {
+      // Eine Ableitung, die nur aus einer Zahl besteht, ist entartet — (−3x + 4)(−2x − 2) − 6x² ist linear —, und
+      // „Bis auf eine Konstante“ ist dort nicht von einem falschen Faktor zu unterscheiden.
+      bericht.pruefe(XS.some((x) => !nahe(L[0](x, 1), L[0](XS[0], 1), 1e-9)), `${name}: die Ableitung „${L1}“ ist konstant — „${frage}“`);
       return {
         richtig: L1,
         falsch: [[roh.angabe, "noch nicht abgeleitet"], [`2*(${L1})`, "Bis auf einen Faktor"], [`-(${L1})`, "Vorzeichenfehler"], [`${L1} + 3`, "Bis auf eine Konstante"]],
