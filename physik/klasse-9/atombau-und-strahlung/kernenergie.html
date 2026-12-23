@@ -19,18 +19,15 @@
 </nav>
 <header class="page-header">
   <h1>Nutzen und Gefahren der Kernenergie</h1>
-  <p>Ein Selbstlernpfad: Energiedosis und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz, Kernspaltung, Kettenreaktion, Kraftwerk und radioaktiver Abfall, Kernfusion — dazu optional die Katastrophe von Tschernobyl und die Fusionsforschung, mit Kontrollfragen und acht Übungsaufgaben.</p>
+  <p>Ein Selbstlernpfad: Kernspaltung und Massendefekt, Kettenreaktion, Kraftwerk und radioaktiver Abfall, Kernfusion — dazu optional die Katastrophe von Tschernobyl und die Fusionsforschung, mit Kontrollfragen und acht Übungsaufgaben.</p>
 </header>
 
 <main class="menu-main">
 
   <section class="card">
     <h2>Worum geht es hier?</h2>
-    <p>Ionisierende Strahlung kann Körperzellen schädigen — und Atomkerne enthalten ungeheuer viel Energie: Im Kernkraftwerk werden sie gespalten, in der Sonne verschmelzen sie. Diese Seite zeigt beides: wovor man sich schützen muss und woher die Energie kommt. Am Ende kannst du:</p>
+    <p>Atomkerne enthalten ungeheuer viel Energie: Im Kernkraftwerk werden sie gespalten, in der Sonne verschmelzen sie. Diese Seite zeigt, woher die Energie kommt und wie man sie nutzt — und welche Gefahren radioaktiver Abfall und Unfälle mit sich bringen. Am Ende kannst du:</p>
     <ul class="lern-intro-list">
-      <li>die <span class="term">Energiedosis</span> in Gray und die <span class="term">Äquivalenzdosis</span> in Sievert berechnen und erklären, warum α-Strahlung stärker zählt</li>
-      <li><span class="term">Frühschäden</span> und <span class="term">Spätschäden</span> unterscheiden und das zusätzliche Krebsrisiko einer Dosis abschätzen</li>
-      <li>die Regeln des <span class="term">Strahlenschutzes</span> anwenden: Abstand, Abschirmung, Aufenthaltsdauer</li>
       <li>die <span class="term">Kernspaltung</span> beschreiben und ihre Energie über den <span class="term">Massendefekt</span> und E = Δm · c² berechnen</li>
       <li>erklären, wann eine <span class="term">Kettenreaktion</span> wächst, gleich bleibt oder abbricht</li>
       <li>beschreiben, wie ein <span class="term">Kernkraftwerk</span> arbeitet, und abschätzen, wie lange radioaktiver Abfall strahlt</li>
@@ -38,105 +35,12 @@
       <li>die <span class="term">Kernfusion</span> in der Sonne und im Fusionsreaktor beschreiben und mit der Kernspaltung vergleichen</li>
       <li>den <span class="term">Gewinnfaktor</span> von Fusionsexperimenten wie <span class="term">ITER</span> berechnen und einordnen <span class="optional-marke">optional</span></li>
     </ul>
-    <p class="hinweis-box">💡 Du brauchst aus <a href="atome-und-strahlung.html">Thema 1</a> den <a href="atome-und-strahlung.html#sec-atomkern">Aufbau des Atomkerns</a>, die <a href="atome-und-strahlung.html#sec-strahlungsarten">Strahlungsarten</a>, die <a href="atome-und-strahlung.html#sec-nuklidkarte">Zerfallsgleichungen</a> und die <a href="atome-und-strahlung.html#sec-halbwertszeit">Halbwertszeit</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-zehnerpotenzen">Zehnerpotenzen</a>.</p>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="atome-und-strahlung.html">Thema 1</a> den <a href="atome-und-strahlung.html#sec-atomkern">Aufbau des Atomkerns</a>, die <a href="atome-und-strahlung.html#sec-nuklidkarte">Zerfallsgleichungen</a> und die <a href="atome-und-strahlung.html#sec-halbwertszeit">Halbwertszeit</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-zehnerpotenzen">Zehnerpotenzen</a>. Der optionale Abschnitt 4 benutzt dazu die <a href="atome-und-strahlung.html#sec-schaeden">Früh- und Spätschäden</a> aus Thema 1.</p>
   </section>
 
-  <!-- 1. Energiedosis und Äquivalenzdosis -->
-  <section class="card" id="sec-dosis">
-    <h2>1. Energiedosis und Äquivalenzdosis</h2>
-    <p>Ionisierende Strahlung gibt beim Weg durch den Körper Energie ab: Sie ionisiert Atome und zerstört Moleküle, auch das Erbgut in den Zellen. Wie viel Energie E ein Körper der Masse m aufnimmt, misst die <span class="term">Energiedosis D</span> = E : m. Ihre Einheit ist das <span class="term">Gray (Gy)</span>: 1 Gy = 1 J/kg, ein Joule je Kilogramm. Kleinere Einheiten sind das <span class="term">Millijoule</span> (1 mJ = 0,001 J) und das <span class="term">Milligray</span> (1 mGy = 0,001 Gy). Doch dieselbe Energie schadet nicht immer gleich: Ein α-Teilchen gibt seine ganze Energie auf einem Weg von wenigen hundertstel Millimetern ab und zerstört in einer Zelle viele Moleküle dicht nebeneinander — das kann die Zelle kaum reparieren. Deshalb bewertet man die Energiedosis mit dem <span class="term">Strahlungs-Wichtungsfaktor w<sub>R</sub></span> (R für die Strahlung): 20 für α-Strahlung, 1 für β- und γ-Strahlung. So entsteht die <span class="term">Äquivalenzdosis H</span> = w<sub>R</sub> · D (auch Äquivalentdosis genannt). Ihre Einheit ist das <span class="term">Sievert (Sv)</span>; kleinere Einheiten sind das <span class="term">Millisievert</span> (1 mSv = 0,001 Sv) und das <span class="term">Mikrosievert</span> (1 µSv = 0,001 mSv). Stell ein, wie viel Energie der Körper aufnimmt und wie schwer er ist.</p>
-    <div class="widget">
-      <div class="btn-row">
-        <label>Aufgenommene Energie E: <input type="range" id="dq-e" min="1" max="100" step="1" value="20" style="vertical-align:middle;width:9rem"> <span id="dq-e-anzeige" class="wert farbe-orange"></span></label>
-        <!-- Die Masse in Stufen: Mit 10, 20, 25, 40, 50, 80 und 100 kg geht E : m für jedes ganze E in Millijoule auf
-             höchstens vier Nachkommastellen auf — die Bilanz zeigt dann genaue Werte, und 20 · D passt zu D. -->
-        <label>Masse m: <input type="range" id="dq-m" min="0" max="6" step="1" value="4" style="vertical-align:middle;width:7rem"> <span id="dq-m-anzeige" class="wert farbe-blau"></span></label>
-      </div>
-      <div class="th-wrap" id="dq-mount"></div>
-      <div class="th-bilanz" id="dq-bilanz"></div>
-      <div id="dq-text" class="event-result"></div>
-    </div>
-    <div class="wissen-box">
-      <span class="box-label">Energiedosis und Äquivalenzdosis</span>
-      <div class="formula-block">D = <span class="bruch gross"><span class="z">E</span><span class="n">m</span></span> in Gy = J/kg &nbsp;&nbsp;&nbsp; H = w<sub>R</sub> · D in Sv</div>
-      Die Energiedosis sagt, wie viel Energie jedes Kilogramm aufnimmt; die Äquivalenzdosis sagt, wie stark diese Energie dem Körper schadet. Der Strahlungs-Wichtungsfaktor w<sub>R</sub> ist für α-Strahlung 20, für β-, γ- und Röntgenstrahlung 1, für Neutronen je nach ihrer Energie 2,5 bis 20. Wenn von „Dosis“ die Rede ist, ist meist die Äquivalenzdosis in Sievert gemeint.
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — dieselbe Energie, verschiedene Strahlung</span>
-      Ein Mensch mit 80 kg nimmt durch γ-Strahlung die Energie 0,16 J auf. D = 0,16 J : 80 kg = 0,002 Gy = 2 mGy, H = 1 · 2 mGy = 2 mSv — etwa so viel, wie ein Mensch in Deutschland im Mittel in einem Jahr aus natürlichen Quellen aufnimmt (2,1 mSv). Käme dieselbe Energie als α-Strahlung, wären es H = 20 · 2 mGy = 40 mSv.
-    </div>
-    <div class="achtung-box">
-      <span class="box-label">Achtung — Gray und Sievert sind nicht dasselbe</span>
-      Gray misst die aufgenommene Energie je Kilogramm, Sievert die Wirkung auf den Körper. Nur bei β- und γ-Strahlung sind die Zahlenwerte gleich. Bei α-Strahlung ist die Äquivalenzdosis 20-mal so groß wie die Energiedosis: 1 mGy α-Strahlung sind 20 mSv.
-    </div>
-    <div class="quiz" id="quiz-dosis"></div>
-  </section>
-
-  <!-- 2. Früh- und Spätschäden -->
-  <section class="card" id="sec-schaeden">
-    <h2>2. Früh- und Spätschäden</h2>
-    <p>Strahlung schadet auf zwei Arten. Nimmt der ganze Körper in kurzer Zeit eine sehr große Dosis auf, sterben so viele Zellen, dass man innerhalb von Stunden bis Wochen krank wird: <span class="term">Frühschäden</span>, die <span class="term">Strahlenkrankheit</span>. Sie treten erst oberhalb einer <span class="term">Schwellendosis</span> von etwa 500 mSv auf, und je größer die Dosis, desto schwerer sind sie. Kleine Dosen machen nicht krank — aber eine einzelne veränderte Zelle kann Jahre oder Jahrzehnte später zu Krebs werden, und Schäden am Erbgut könnten an Kinder weitergegeben werden: <span class="term">Spätschäden</span>. Für sie gibt es keine Schwelle. Mit der Dosis wächst nur die Wahrscheinlichkeit, nicht die Schwere: Nach heutiger Schätzung steigt das Risiko, später an Krebs zu sterben, um etwa 5 % je Sievert. Auf der Dosisleiter unten ist jeder große Strich zehnmal so viel wie der vorige — so passen ein Röntgenbild und eine tödliche Dosis in ein Bild. Schieb die Äquivalenzdosis H, die der ganze Körper kurz hintereinander aufnimmt, die Leiter hinauf.</p>
-    <div class="widget">
-      <div class="btn-row">
-        <!-- Stufen 1, 2, 5, 10, … von 0,01 mSv bis 10.000 mSv: Auf der Leiter liegen die Zehnerpotenzen gleich weit auseinander. -->
-        <label>Äquivalenzdosis H: <input type="range" id="sd-h" min="0" max="18" step="1" value="9" style="vertical-align:middle;width:12rem"> <span id="sd-h-anzeige" class="wert farbe-blau"></span></label>
-      </div>
-      <div class="th-wrap" id="sd-mount"></div>
-      <div class="th-bilanz" id="sd-bilanz"></div>
-      <div id="sd-text" class="event-result"></div>
-    </div>
-    <div class="wissen-box">
-      <span class="box-label">Früh- und Spätschäden</span>
-      <strong>Frühschäden</strong> (Strahlenkrankheit) treten erst oberhalb einer Schwellendosis auf, kurz nachdem der ganze Körper die Dosis aufgenommen hat: ab etwa 500 mSv ein verändertes Blutbild, ab etwa 1000 mSv Übelkeit und Erbrechen, ab etwa 3000 mSv Haarausfall. Bei etwa 4000 mSv stirbt ohne Behandlung die Hälfte der Betroffenen. Je größer die Dosis, desto schwerer der Schaden.
-      <strong>Spätschäden</strong> (Krebs, Leukämie, Schäden am Erbgut) zeigen sich erst nach Jahren. Es gibt keine Schwelle; mit der Dosis wächst die Wahrscheinlichkeit:
-      <div class="formula-block">zusätzliches Risiko, an Krebs zu sterben ≈ 5 % je Sievert · H</div>
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — eine Computertomographie</span>
-      Eine Computertomographie (CT) des Bauchs bringt etwa 10 mSv = 0,01 Sv. Frühschäden: keine, denn 10 mSv liegen weit unter 500 mSv. Spätschäden: Das Risiko steigt um 5 % · 0,01 = 0,05 %. Von 10.000 Menschen mit dieser Untersuchung sterben deshalb im Mittel 10.000 · 0,05 % = 5 zusätzlich an Krebs. Zum Vergleich: Ohnehin stirbt in Deutschland fast jeder vierte Mensch an Krebs. Deshalb wird eine CT nur gemacht, wenn ihr Nutzen größer ist als dieses kleine Risiko.
-    </div>
-    <div class="achtung-box">
-      <span class="box-label">Achtung — unter der Schwelle heißt nicht ohne Risiko</span>
-      Unterhalb von etwa 500 mSv gibt es keine Frühschäden, Spätschäden bleiben aber möglich: Sie haben keine Schwelle. Auch Grenzwerte schließen das Risiko nicht aus, sie halten es klein. Umgekehrt macht eine Röntgenaufnahme nicht strahlenkrank — dafür ist ihre Dosis mehr als zehntausendmal zu klein.
-    </div>
-    <div class="quiz" id="quiz-schaeden"></div>
-  </section>
-
-  <!-- 3. Strahlenschutz -->
-  <section class="card" id="sec-strahlenschutz">
-    <h2>3. Strahlenschutz</h2>
-    <p>Weil auch kleine Dosen ein kleines Risiko für Spätschäden bedeuten, hält man jede Dosis so klein wie möglich. Die <span class="term">Dosisleistung</span> ist die Dosis je Stunde, etwa in µSv/h; die Dosis ist dann Dosisleistung mal Zeit. Ein kleines Präparat, das γ-Strahlung aussendet, hat hier in 1 m Abstand die Dosisleistung 40 µSv/h. Stell ein, wie weit du weg bist, wie lange du bleibst und wie viele Bleiplatten von 1 cm Dicke dazwischen stehen.</p>
-    <div class="widget">
-      <div class="btn-row">
-        <label>Abstand d: <input type="range" id="ss-d" min="0.5" max="4" step="0.5" value="1" style="vertical-align:middle;width:8rem"> <span id="ss-d-anzeige" class="wert farbe-blau"></span></label>
-        <label>Aufenthalt t: <input type="range" id="ss-t" min="5" max="120" step="5" value="30" style="vertical-align:middle;width:8rem"> <span id="ss-t-anzeige" class="wert farbe-orange"></span></label>
-        <label>Bleiplatten: <input type="range" id="ss-blei" min="0" max="4" step="1" value="0" style="vertical-align:middle;width:6rem"> <span id="ss-blei-anzeige" class="wert"></span></label>
-      </div>
-      <div class="th-wrap" id="ss-mount"></div>
-      <div class="th-bilanz" id="ss-bilanz"></div>
-      <div id="ss-text" class="event-result"></div>
-    </div>
-    <div class="wissen-box">
-      <span class="box-label">Strahlenschutz</span>
-      Dosis = Dosisleistung · Zeit. Für ein kleines γ-Präparat gilt:
-      <div class="formula-block">Dosisleistung in d = Dosisleistung in 1 m · <span class="bruch gross"><span class="z">(1 m)²</span><span class="n">d²</span></span> &nbsp;&nbsp;&nbsp; doppelter Abstand: ein Viertel</div>
-      Die vier Regeln des Strahlenschutzes: <strong>Abstand</strong> halten, <strong>Abschirmung</strong> nutzen, <strong>Aufenthaltsdauer</strong> kurz halten, <strong>Aktivität</strong> so klein wie möglich wählen. In Deutschland nimmt jeder Mensch aus natürlichen Quellen (Boden, Radon in der Luft, Weltall, Nahrung) im Mittel etwa 2,1 mSv im Jahr auf. Für die Bevölkerung darf durch künstliche Strahlung höchstens 1 mSv im Jahr dazukommen; die Medizin ist davon ausgenommen.
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — zwei Meter Abstand</span>
-      In 2 m Abstand ist die Dosisleistung 40 µSv/h · 1 : 2² = 40 µSv/h : 4 = 10 µSv/h. Wer dort 30 min = 0,5 h bleibt, nimmt 10 µSv/h · 0,5 h = 5 µSv auf. Das sind 5 : 2100 ≈ 0,24 % der natürlichen Jahresdosis von 2100 µSv.
-    </div>
-    <div class="achtung-box">
-      <span class="box-label">Achtung — doppelter Abstand, ein Viertel der Dosis</span>
-      Wie das Licht einer Lampe verteilt sich die Strahlung bei doppeltem Abstand auf eine Fläche, die doppelt so breit und doppelt so hoch ist — also viermal so groß. Die Dosisleistung sinkt deshalb auf ein Viertel, nicht auf die Hälfte. Abstand ist deshalb der wirksamste und billigste Schutz.
-    </div>
-    <p class="hinweis-box">💡 Strahlung in der Medizin: Röntgenbilder zeigen Knochen, Strahlentherapie zerstört Krebszellen, und radioaktive Stoffe mit kurzer Halbwertszeit machen sichtbar, wie Organe arbeiten. Auch hier gilt: so wenig Dosis wie möglich, so viel wie nötig.</p>
-    <div class="quiz" id="quiz-strahlenschutz"></div>
-  </section>
-
-  <!-- 4. Kernspaltung und Massendefekt -->
+  <!-- 1. Kernspaltung und Massendefekt -->
   <section class="card" id="sec-spaltung">
-    <h2>4. Kernspaltung und Massendefekt</h2>
+    <h2>1. Kernspaltung und Massendefekt</h2>
     <p>Otto Hahn und Fritz Straßmann entdeckten 1938, dass ein Urankern zerplatzt, wenn er ein langsames Neutron einfängt; Lise Meitner und Otto Frisch erklärten kurz darauf, was dabei geschieht: <span class="term">Kernspaltung</span>. Uran-235 spaltet sich zum Beispiel in Barium-141 und Krypton-92, dabei werden drei Neutronen frei. Erstaunlich ist: Die Bruchstücke sind zusammen leichter als der Kern vorher. Massen von Atomen misst man in der <span class="term">atomaren Masseneinheit u</span>; ein Nukleon hat etwa die Masse 1 u. Die fehlende Masse heißt <span class="term">Massendefekt Δm</span>. Sie ist nicht verloren, sondern zu Energie geworden. Albert Einstein hat 1905 gezeigt, wie viel: Ist c die <span class="term">Lichtgeschwindigkeit</span>, rund 300.000 km/s = 3 · 10<sup>8</sup> m/s, dann gilt E = m · c². Wähle eine Spaltung und die Masse m des Urans, das gespalten wird.</p>
     <div class="widget">
       <div class="btn-row">
@@ -174,9 +78,9 @@
     <div class="quiz" id="quiz-spaltung"></div>
   </section>
 
-  <!-- 5. Kettenreaktion -->
+  <!-- 2. Kettenreaktion -->
   <section class="card" id="sec-kettenreaktion">
-    <h2>5. Kettenreaktion</h2>
+    <h2>2. Kettenreaktion</h2>
     <p>Die Neutronen, die bei einer Spaltung frei werden, können weitere Urankerne spalten — eine <span class="term">Kettenreaktion</span>. Wie sie verläuft, hängt davon ab, wie viele der drei Neutronen einer Spaltung wieder einen Kern spalten; die übrigen werden eingefangen oder entweichen. Jede Reihe im Bild ist eine <span class="term">Generation</span> von Spaltungen.</p>
     <div class="widget">
       <div class="btn-row">
@@ -202,10 +106,10 @@
     <div class="quiz" id="quiz-kettenreaktion"></div>
   </section>
 
-  <!-- 6. Kraftwerk und Abfall -->
+  <!-- 3. Kraftwerk und Abfall -->
   <section class="card" id="sec-kraftwerk">
-    <h2>6. Nutzung der Kernenergie: Kraftwerk und Abfall</h2>
-    <p>Im <span class="term">Kernreaktor</span> eines Kraftwerks läuft die Kettenreaktion gleichmäßig: <span class="term">Steuerstäbe</span> fangen so viele Neutronen ein, dass jede Spaltung im Mittel genau eine weitere auslöst. Die Energie der Spaltungen erhitzt Wasser, der Dampf treibt eine Turbine, und ein Generator wandelt die Bewegung in elektrische Energie um. Übrig bleiben die Spaltprodukte, und aus Uran entsteht auch Plutonium. Dieser Abfall ist stark radioaktiv und muss sicher gelagert werden, bis er abgeklungen ist. Deutschland hat 2023 seine letzten Kernkraftwerke abgeschaltet — der Abfall bleibt. Die Aktivität einer Probe des Abfalls sei anfangs 1.000.000 Bq; wähle ein Nuklid und lass Halbwertszeiten vergehen (d steht für Tag, a für Jahr).</p>
+    <h2>3. Nutzung der Kernenergie: Kraftwerk und Abfall</h2>
+    <p>Im <span class="term">Kernreaktor</span> eines Kraftwerks läuft die Kettenreaktion gleichmäßig: <span class="term">Steuerstäbe</span> fangen so viele Neutronen ein, dass jede Spaltung im Mittel genau eine weitere auslöst. Die Energie der Spaltungen erhitzt Wasser, der Dampf treibt eine Turbine, und ein Generator wandelt die Bewegung in elektrische Energie um. Übrig bleiben die Spaltprodukte, und aus Uran entsteht auch Plutonium. Dieser Abfall ist stark radioaktiv und muss sicher gelagert werden, bis er abgeklungen ist. Deutschland hat 2023 seine letzten Kernkraftwerke abgeschaltet — der Abfall bleibt. Die Aktivität einer Probe des Abfalls sei anfangs 1.000.000 Bq, also eine Million Zerfälle je Sekunde; wähle ein Nuklid und lass Halbwertszeiten vergehen (d steht für Tag, a für Jahr).</p>
     <div class="widget">
       <div class="btn-row">
         <label>Nuklid im Abfall:
@@ -228,7 +132,7 @@
     </div>
     <div class="beispiel-box">
       <span class="box-label">Durchgerechnet — Cäsium-137 nach 90 Jahren</span>
-      90 a sind 90 : 30 = 3 Halbwertszeiten. Eine Probe mit 1.000.000 Bq hat danach noch 1.000.000 Bq · (½)³ = 1.000.000 Bq : 8 = 125.000 Bq — ein Achtel. Cäsium-137 entstand auch beim Unfall von Tschernobyl 1986, von dem der optionale Abschnitt 7 erzählt; ein Teil davon ist heute noch im Boden.
+      90 a sind 90 : 30 = 3 Halbwertszeiten. Eine Probe mit 1.000.000 Bq hat danach noch 1.000.000 Bq · (½)³ = 1.000.000 Bq : 8 = 125.000 Bq — ein Achtel. Cäsium-137 entstand auch beim Unfall von Tschernobyl 1986, von dem der optionale Abschnitt 4 erzählt; ein Teil davon ist heute noch im Boden.
     </div>
     <div class="achtung-box">
       <span class="box-label">Achtung — Abfall wird nicht von selbst harmlos, wenn man wartet, bis „die Hälfte“ weg ist</span>
@@ -237,10 +141,10 @@
     <div class="quiz" id="quiz-kraftwerk"></div>
   </section>
 
-  <!-- 7. Tschernobyl (optional) -->
+  <!-- 4. Tschernobyl (optional) -->
   <section class="card optional-teil" id="sec-tschernobyl">
-    <h2>7. Die Katastrophe von Tschernobyl <span class="optional-marke">optional</span></h2>
-    <p class="optional-hinweis">Dieser Abschnitt erzählt vom schwersten Unfall in einem Kernkraftwerk und wendet dabei die Abschnitte 1 bis 6 an. Du kannst ihn überspringen und bei der <a href="#sec-fusion">Kernfusion</a> weitermachen — nichts Späteres baut darauf auf.</p>
+    <h2>4. Die Katastrophe von Tschernobyl <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Dieser Abschnitt erzählt vom schwersten Unfall in einem Kernkraftwerk. Er wendet die Abschnitte 1 bis 3 an und aus Thema 1 die <a href="atome-und-strahlung.html#sec-dosis">Äquivalenzdosis</a> und die <a href="atome-und-strahlung.html#sec-schaeden">Früh- und Spätschäden</a>. Du kannst ihn überspringen und bei der <a href="#sec-fusion">Kernfusion</a> weitermachen — nichts Späteres baut darauf auf.</p>
     <details class="optional-inhalt">
     <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
     <p>Am 26. April 1986 um 1:23 Uhr explodierte Block 4 des Kernkraftwerks Tschernobyl in der Ukraine, die damals zur Sowjetunion gehörte. Der Reaktor hatte eine Bauart, die heute nicht mehr gebaut wird: Seine Neutronen wurden von Graphit abgebremst, gekühlt wurde er mit Wasser — und im Wasser werden Neutronen eingefangen. Verdampft das Wasser, fängt der Dampf weniger Neutronen ein, und jede Spaltung löst mehr weitere aus. Bei kleiner Leistung war der Reaktor dadurch schwer zu steuern. Seine Leistung, die Energie je Sekunde, misst man in <span class="term">Megawatt</span>: 1 MW = 1.000.000 W, eine Million Joule je Sekunde. Geh die Nacht Schritt für Schritt durch.</p>
@@ -254,7 +158,7 @@
     </div>
     <div class="wissen-box">
       <span class="box-label">Die Folgen</span>
-      Radioaktive Stoffe, vor allem Iod-131 und Cäsium-137, stiegen mit dem Brand in die Luft, und der Wind trug sie über ganz Europa. Die Stadt Prypjat mit 49.000 Menschen wurde 36 Stunden nach dem Unfall geräumt, im Jahr 1986 insgesamt rund 115.000 Menschen aus einer Zone von 30 km um das Kraftwerk. Die Tabelle stellt die Dosen der Betroffenen auf die Dosisleiter aus Abschnitt 2.
+      Radioaktive Stoffe, vor allem Iod-131 und Cäsium-137, stiegen mit dem Brand in die Luft, und der Wind trug sie über ganz Europa. Die Stadt Prypjat mit 49.000 Menschen wurde 36 Stunden nach dem Unfall geräumt, im Jahr 1986 insgesamt rund 115.000 Menschen aus einer Zone von 30 km um das Kraftwerk. Die Tabelle ordnet die Dosen der Betroffenen auf der <a href="atome-und-strahlung.html#sec-schaeden">Dosisleiter</a> ein. Zur Erinnerung: Die Äquivalenzdosis misst man in <span class="term">Millisievert</span> (1 mSv = 0,001 Sv). Frühschäden gibt es ab etwa 500 mSv, und das Risiko, später an Krebs zu sterben, steigt um etwa 5 % je Sievert.
       <table class="as-tabelle" id="tc-tabelle">
         <tr><th>Wer?</th><th>Dosis</th><th>Frühschäden?</th><th>zusätzliches Krebsrisiko je Person</th></tr>
         <tr><td>134 Einsatzkräfte in der Unfallnacht</td><td>800 bis 16.000 mSv</td><td>ja: Strahlenkrankheit, 28 starben in den ersten Monaten</td><td>—</td></tr>
@@ -262,7 +166,7 @@
         <tr><td>115.000 Menschen aus der 30-km-Zone</td><td>im Mittel 30 mSv</td><td>nein</td><td>5 % · 0,03 = 0,15 %</td></tr>
         <tr><td>Menschen in Deutschland im Jahr 1986</td><td>im Mittel 0,11 mSv</td><td>nein</td><td>5 % · 0,00011 = 0,00055 %</td></tr>
       </table>
-      Bei den Einsatzkräften waren es fast nur β- und γ-Strahlung: Dort ist 1 mGy = 1 mSv. Iod sammelt sich in der Schilddrüse. Von den Menschen, die 1986 Kinder oder Jugendliche waren und in den stark betroffenen Gebieten lebten, erkrankten bis 2015 fast 20.000 an Schilddrüsenkrebs — etwa jeder vierte Fall geht nach Schätzung der Vereinten Nationen auf die Strahlung zurück, vor allem auf Iod-131 in der Milch. Im Süden Deutschlands, im Bayerischen Wald und südlich der Donau, regnete Cäsium-137 mit bis zu 100.000 Bq je Quadratmeter Boden ab; Pilze und Wild von dort enthalten bis heute messbar Cäsium.
+      Bei den Einsatzkräften waren es fast nur β- und γ-Strahlung, die in der Äquivalenzdosis einfach zählt. Iod sammelt sich in der Schilddrüse. Von den Menschen, die 1986 Kinder oder Jugendliche waren und in den stark betroffenen Gebieten lebten, erkrankten bis 2015 fast 20.000 an Schilddrüsenkrebs — etwa jeder vierte Fall geht nach Schätzung der Vereinten Nationen auf die Strahlung zurück, vor allem auf Iod-131 in der Milch. Im Süden Deutschlands, im Bayerischen Wald und südlich der Donau, regnete Cäsium-137 mit bis zu 100.000 Bq je Quadratmeter Boden ab; Pilze und Wild von dort enthalten bis heute messbar Cäsium.
     </div>
     <div class="beispiel-box">
       <span class="box-label">Durchgerechnet — Iod und Cäsium nach dem Unfall</span>
@@ -276,10 +180,10 @@
     </details>
   </section>
 
-  <!-- 8. Kernfusion -->
+  <!-- 5. Kernfusion -->
   <section class="card" id="sec-fusion">
-    <h2>8. Kernfusion — die Energiequelle der Sonne</h2>
-    <p>Auch beim Verschmelzen sehr leichter Kerne wird Masse zu Energie: <span class="term">Kernfusion</span>. In der Sonne ist es im Inneren 15 Millionen °C heiß. Dort sind die Kerne so schnell, dass sie sich trotz ihrer positiven Ladung, mit der sie einander abstoßen, nahe genug kommen und verschmelzen: Wasserstoffkerne werden über mehrere Zwischenschritte zu Heliumkernen. Der Heliumkern ist leichter als die Wasserstoffkerne, aus denen er entsteht — der Massendefekt aus Abschnitt 4 wird nach E = Δm · c² zu Energie. Wähle eine Fusion und die Masse des Brennstoffs m.</p>
+    <h2>5. Kernfusion — die Energiequelle der Sonne</h2>
+    <p>Auch beim Verschmelzen sehr leichter Kerne wird Masse zu Energie: <span class="term">Kernfusion</span>. In der Sonne ist es im Inneren 15 Millionen °C heiß. Dort sind die Kerne so schnell, dass sie sich trotz ihrer positiven Ladung, mit der sie einander abstoßen, nahe genug kommen und verschmelzen: Wasserstoffkerne werden über mehrere Zwischenschritte zu Heliumkernen. Der Heliumkern ist leichter als die Wasserstoffkerne, aus denen er entsteht — der Massendefekt aus Abschnitt 1 wird nach E = Δm · c² zu Energie. Wähle eine Fusion und die Masse des Brennstoffs m.</p>
     <div class="widget">
       <div class="btn-row">
         <label>Fusion:
@@ -310,9 +214,9 @@
     <div class="quiz" id="quiz-fusion"></div>
   </section>
 
-  <!-- 9. Fusionsforschung (optional) -->
+  <!-- 6. Fusionsforschung (optional) -->
   <section class="card optional-teil" id="sec-fusionsforschung">
-    <h2>9. ITER und die Fusionsforschung heute <span class="optional-marke">optional</span></h2>
+    <h2>6. ITER und die Fusionsforschung heute <span class="optional-marke">optional</span></h2>
     <p class="optional-hinweis">Dieser Abschnitt ist ein Blick in die Forschung, Stand 2026. Du kannst ihn überspringen und bei den <a href="#sec-vernetzung">Zusammenhängen</a> weitermachen — nichts Späteres baut darauf auf.</p>
     <details class="optional-inhalt">
     <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
@@ -350,12 +254,13 @@
 
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
-    <h2>10. Zusammenhänge</h2>
+    <h2>7. Zusammenhänge</h2>
     <ul class="vernetzung-liste">
-      <li><strong>Baut auf:</strong> <a href="atome-und-strahlung.html#sec-strahlungsarten">Den Strahlungsarten</a> aus Thema 1 — α-Teilchen ionisieren am dichtesten und zählen deshalb in der Äquivalenzdosis 20-fach; vor γ-Strahlung schützen nur Abstand, dicke Abschirmung und kurze Aufenthaltsdauer.</li>
+      <li><strong>Baut auf:</strong> <a href="atome-und-strahlung.html#sec-atomkern">Dem Aufbau des Atomkerns</a> aus Thema 1 — die Nukleonen ordnen sich bei Spaltung und Fusion neu an, keines geht verloren.</li>
       <li><strong>Baut auf:</strong> <a href="atome-und-strahlung.html#sec-nuklidkarte">Den Zerfallsgleichungen</a> aus Thema 1 — auch bei Spaltung und Fusion bleiben Massenzahl und Ladung erhalten.</li>
       <li><strong>Baut auf:</strong> <a href="atome-und-strahlung.html#sec-halbwertszeit">Der Halbwertszeit</a> aus Thema 1 — sie bestimmt, wie lange der Abfall strahlt.</li>
-      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-zehnerpotenzen">Zehnerpotenzen</a> — c² = 9 · 10<sup>16</sup> m²/s², die Energie der Kernreaktionen und die Dosisleiter, auf der jeder große Strich zehnmal so viel ist.</li>
+      <li><strong>Baut auf:</strong> <a href="atome-und-strahlung.html#sec-schaeden">Den Früh- und Spätschäden</a> aus Thema 1 — der optionale Abschnitt über Tschernobyl ordnet damit die Dosen der Betroffenen ein.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-zehnerpotenzen">Zehnerpotenzen</a> — c² = 9 · 10<sup>16</sup> m²/s² und die Energie der Kernreaktionen.</li>
       <li><strong>Gleiche Struktur:</strong> Die Kettenreaktion wächst mit w<sup>g</sup> wie eine Potenz — und die Halbwertszeit ist dieselbe Potenz rückwärts, (½)<sup>k</sup>.</li>
       <li><strong>Gleiche Struktur:</strong> Spaltung und Fusion setzen beide Energie über den Massendefekt frei, E = Δm · c² — die Fusion je Gramm ein Vielfaches.</li>
       <li><strong>Führt weiter zu:</strong> Den Energiebilanzen und Wirkungsgraden — wie viel der Energie eines Kraftwerks als elektrische Energie ankommt.</li>
@@ -364,8 +269,8 @@
 
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
-    <h2>11. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Kern-Hülle-Modell, Nuklide und Isotope, Zählrate und Nullrate, die drei Strahlungsarten, Zerfallsgleichungen mit der Nuklidkarte und die Halbwertszeit; Energiedosis und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz, Kernspaltung mit dem Massendefekt, Kettenreaktion, Kraftwerk und Abfall und die Kernfusion — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Tschernobyl und Fusionsforschung stehen gestrichelt darin.</p>
+    <h2>8. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Kern-Hülle-Modell, Nuklide und Isotope, Zählrate und Nullrate, die drei Strahlungsarten, Zerfallsgleichungen mit der Nuklidkarte, die Halbwertszeit, Energiedosis und Äquivalenzdosis, Früh- und Spätschäden und Strahlenschutz; Kernspaltung mit dem Massendefekt, Kettenreaktion, Kraftwerk und Abfall und die Kernfusion — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Tschernobyl und Fusionsforschung stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -373,7 +278,7 @@
 
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
-    <h2>12. Übungsaufgaben</h2>
+    <h2>9. Übungsaufgaben</h2>
     <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,0188. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
     <div id="exercises-mount"></div>
@@ -384,10 +289,7 @@
     <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
     <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
     <ul class="se-liste" id="se-liste">
-      <li data-abschnitt="sec-dosis">Ich kann die Energiedosis in Gray und die Äquivalenzdosis in Sievert berechnen und erklären, warum α-Strahlung stärker zählt.</li>
-      <li data-abschnitt="sec-schaeden">Ich kann Früh- und Spätschäden unterscheiden und das zusätzliche Krebsrisiko einer Dosis abschätzen.</li>
-      <li data-abschnitt="sec-strahlenschutz">Ich kann die Regeln des Strahlenschutzes anwenden: Abstand, Abschirmung, Aufenthaltsdauer.</li>
-      <li data-abschnitt="sec-spaltung">Ich kann die Kernspaltung beschreiben und ihre Energie über den Massendefekt und E = m · c² berechnen.</li>
+      <li data-abschnitt="sec-spaltung">Ich kann die Kernspaltung beschreiben und ihre Energie über den Massendefekt und E = Δm · c² berechnen.</li>
       <li data-abschnitt="sec-kettenreaktion">Ich kann erklären, wann eine Kettenreaktion wächst, gleich bleibt oder abbricht.</li>
       <li data-abschnitt="sec-kraftwerk">Ich kann beschreiben, wie ein Kernkraftwerk arbeitet, und abschätzen, wie lange radioaktiver Abfall strahlt.</li>
       <li data-abschnitt="sec-tschernobyl">Ich kann den Ablauf und die Folgen der Katastrophe von Tschernobyl erklären. <span class="optional-marke">optional</span></li>
@@ -408,6 +310,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="kernenergie.js?v=2"></script>
+<script type="module" src="kernenergie.js?v=3"></script>
 </body>
 </html>

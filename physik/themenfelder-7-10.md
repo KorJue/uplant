@@ -139,14 +139,15 @@ Grundwissen (194) · Überprüfe dich selbst (196) · Basiskonzepte (197)
 Grundwissen (238) · Überprüfe dich selbst (240) · Basiskonzepte (241)
 
 > **Auf uplant:** die Einheit `physik/klasse-9/atombau-und-strahlung/` (Klasse 9) mit den zwei Kapiteln als Seiten: 1 Atome und ihre
-> Strahlung, 2 Nutzen und Gefahren der Kernenergie. Die Teilkapitel sind die Abschnitte, in der Reihenfolge des Buchs; die Methode
+> Strahlung, 2 Nutzen und Gefahren der Kernenergie. Die Teilkapitel sind die Abschnitte, bis auf die Abweichungen unten in der Reihenfolge des Buchs; die Methode
 > „Arbeiten mit der Nuklidkarte“ ist ein eigener Abschnitt (Zerfallsgleichungen und Nuklidkarte), der Blickpunkt „Atommodelle“ steckt
 > im Streuversuch, „Natürliche und zivilisatorische Strahlung“ auf der Dosisleiter und „Strahlenmedizin“ beim Strahlenschutz,
 > „Bindungsenergie“ als Hinweis bei der Kernfusion, „Nutzung der Kernenergie“ im Abschnitt Kraftwerk und Abfall. „Bausteine der
 > Materie“ (Quarks) fehlt: Es geht über den Lehrplan der Klasse 9 hinaus.
 >
 > **Abweichungen im zweiten Kapitel** (Vorgabe des Projektinhabers, 19.12.2026): Die Strahlenschäden sind drei Abschnitte —
-> Energiedosis und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz. Die **Kernspaltung steht vor der Kernfusion**: Sie führt
+> Energiedosis und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz —, und sie stehen seit dem 23.12.2026 am Ende des **ersten**
+> Kapitels, hinter Strahlungsarten und Halbwertszeit, weil sie zur Strahlung gehören; das zweite beginnt mit der Kernspaltung. Die **Kernspaltung steht vor der Kernfusion**: Sie führt
 > den Massendefekt ein, Kettenreaktion und Kraftwerk schließen an, die Fusion vergleicht danach je Gramm mit der Spaltung. Dazu
 > kommen zwei optionale Abschnitte, die das Buch nicht hat: die Katastrophe von Tschernobyl (nach dem Kraftwerk) und ITER mit der
 > aktuellen Fusionsforschung (nach der Fusion).

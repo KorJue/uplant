@@ -18,7 +18,7 @@ nach, bevor er etwas erfindet:
 | Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt — ebenso je ein LK-Abschnitt in den Themen 1–6; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
 | Thermische Ausdehnung (Physik, Klasse 8, TF 3, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
 | Dynamische Prozesse (Physik, Klasse 8, TF 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm und zwei Skatern; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
-| Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall; Energiedosis und Äquivalenzdosis an Zellen mit dichter und lockerer Spur, Früh- und Spätschäden auf der Dosisleiter, Strahlenschutz mit 1 : d², Kernspaltung mit Massendefekt und E = Δm · c² vor der Fusion, Kettenreaktion als Baum, Abklingen des Abfalls; optional die Nacht von Tschernobyl Schritt für Schritt und der Gewinnfaktor Q von JET, NIF und ITER) | `physik/klasse-9/atombau-und-strahlung/` |
+| Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall, Energiedosis und Äquivalenzdosis an Zellen mit dichter und lockerer Spur, Früh- und Spätschäden auf der Dosisleiter, Strahlenschutz mit 1 : d²; Kernspaltung mit Massendefekt und E = Δm · c² vor der Fusion, Kettenreaktion als Baum, Abklingen des Abfalls; optional die Nacht von Tschernobyl Schritt für Schritt und der Gewinnfaktor Q von JET, NIF und ITER) | `physik/klasse-9/atombau-und-strahlung/` |
 | Spannung und Induktion (Physik, Klasse 9, TF 6, drei Seiten: Elektrostatik mit Ballon und Pullover, Kraftpfeilen ~ Q₁ · Q₂, Spannung als Energie je Coulomb mit Wasseranalogie und Stromkreis mit beiden Richtungen; Induktion mit Spule als Stabmagnet und rechter Hand, Magnet mit zwei Geschwindigkeiten durch die Spule, Transformator mit Energiebilanz und Generator mit Wechselspannung ohne Sinus; Energie mit Energieflussdiagramm, Solaranlage Monat für Monat, Pumpspeicher und CO₂-Messreihe) | `physik/klasse-9/spannung-und-induktion/` |
 
 ## Arbeitsablauf für eine neue Seite
@@ -669,16 +669,20 @@ Arbeitsblätter baut `tools/arbeitsblatt/dp-arbeitsblaetter.py` mit den Setz- un
 
 Die erste Einheit der **Klasse 9**, **Atombau und ionisierende Strahlung** (`physik/klasse-9/atombau-und-strahlung/`, TF 5, Kapitel 5
 des Verzeichnisses, Bereich `physik-klasse-9`), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Atome und ihre Strahlung
-(Streuversuch, Atomkern, Nachweis mit dem Zählrohr, Strahlungsarten, Zerfallsgleichungen und Nuklidkarte, Halbwertszeit), 2 Nutzen
-und Gefahren der Kernenergie (Energiedosis und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz, Kernspaltung und Massendefekt,
-Kettenreaktion, Kraftwerk und Abfall, optional Tschernobyl, Kernfusion, optional ITER und die Fusionsforschung). **Spaltung vor Fusion**
+(Streuversuch, Atomkern, Nachweis mit dem Zählrohr, Strahlungsarten, Zerfallsgleichungen und Nuklidkarte, Halbwertszeit, Energiedosis
+und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz), 2 Nutzen und Gefahren der Kernenergie (Kernspaltung und Massendefekt,
+Kettenreaktion, Kraftwerk und Abfall, optional Tschernobyl, Kernfusion, optional ITER und die Fusionsforschung). **Dosis und
+Strahlenschutz stehen bei der Strahlung** (Vorgabe des Projektinhabers, im Buch eröffnen sie das zweite Kapitel): Sie bauen auf
+Strahlungsarten und Aktivität auf, die Kernspaltung braucht sie nicht. Die erste Seite hat deshalb neun Abschnitte, zwölf
+Übungsaufgaben (drei je Stufe) und ein Arbeitsblatt über drei Seiten mit zweiseitigem Lösungsblatt; die Formelsammlung bleibt
+zweiseitig, ihre zweite Seite beginnt mit „Thema 1, Fortsetzung“. **Spaltung vor Fusion**
 (Vorgabe des Projektinhabers, anders als im Buch): Die Kernspaltung führt den Massendefekt und E = Δm · c² ein, das Kraftwerk schließt an,
 die Fusion vergleicht je Gramm mit der Spaltung. Die Dosis wird zuerst als Energiedosis D = E : m in Gray eingeführt, dann als
 Äquivalenzdosis H = w_R · D in Sievert (w_R = 20 für α, 1 für β und γ); die Früh- und Spätschäden stehen auf einer **Dosisleiter**, auf der
 jede Zehnerpotenz gleich weit über der vorigen liegt (kein Logarithmus — „jeder große Strich ist zehnmal so viel“): Frühschäden ab etwa
-500 mSv mit wachsender Schwere, Spätschäden ohne Schwelle mit etwa 5 % je Sievert. **Optional** sind Tschernobyl (Abschnitt 7, mitten auf
-der Seite, die Nacht nach INSAG-7 Schritt für Schritt: Steuerstäbe, Dampf, w &gt; 1, dazu die Dosen der Betroffenen nach UNSCEAR) und die
-Fusionsforschung (Abschnitt 9, Stand 2026: JET, NIF, ITER, Wendelstein 7-X); ihre Zahlen stehen mit Quelle in den Kommentaren und werden
+500 mSv mit wachsender Schwere, Spätschäden ohne Schwelle mit etwa 5 % je Sievert. **Optional** sind Tschernobyl (Abschnitt 4 der zweiten Seite, mitten
+darauf, die Nacht nach INSAG-7 Schritt für Schritt: Steuerstäbe, Dampf, w &gt; 1, dazu die Dosen der Betroffenen nach UNSCEAR auf der Dosisleiter aus Thema 1, mit
+kurzer Erinnerung an Millisievert und Schwelle) und die Fusionsforschung (Abschnitt 6, Stand 2026: JET, NIF, ITER, Wendelstein 7-X); ihre Zahlen stehen mit Quelle in den Kommentaren und werden
 von der Prüfung gegen eigene Angaben gehalten. Auf dem Arbeitsblatt stehen die optionalen Aufgaben hinter allen Pflichtaufgaben, auch
 die zu Tschernobyl, das auf der Seite vor der Fusion kommt. Eigene Dateien wie
 bei den Dynamischen Prozessen: `seite.js` (Einheiten der Kernphysik in `parseZahl()`: Bq, Gy, mGy, Sv, mSv, µSv, u, a, d, MW, MJ, Impulse/min …),

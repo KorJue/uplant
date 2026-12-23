@@ -12,6 +12,12 @@
 //   5. NUKLIDKARTE: eigene Zerfallsreihe (Erhaltung, 8 α, 6 β), Felder an ihrem Platz in N und Z, Pfeile, Bilanz.
 //   6. HALBWERTSZEIT: Kerne gezählt, jede Halbwertszeit halbiert im Mittel (Binomialverteilung), ein zerfallener Kern bleibt
 //      zerfallen, Punkte im Diagramm, Bilanz.
+//   7. DOSIS: D = E : m in mGy, H = w_R · D mit w_R = 20 (α), 1 (β, γ); Säulen aus dem Bild, Achse in Stufen, dichte Spur
+//      der α-Teilchen in der Zelle.
+//   8. SCHÄDEN: die Dosisleiter (jede Zehnerpotenz gleich weit) aus dem Bild zurückgelesen, die Marke auf jeder Stufe,
+//      Beispiele und Frühschäden an ihren Werten, Risiko 5 % je Sv, Frühschäden ab 500 mSv.
+//   9. STRAHLENSCHUTZ: Dosisleistung 40 µSv/h · (1 m : d)² · (½)^Bleiplatten, Dosis über die Zeit, Kurven und Punkt; die
+//      Bleiplatte halbiert dieselbe γ-Strahlung wie in Abschnitt 4.
 //   Dazu die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst und der Dunkelmodus.
 
 "use strict";
@@ -19,7 +25,7 @@
 const { neuerBericht } = require("../lib/pruefen");
 const { setzeRegler } = require("../lib/seite");
 const { pruefeAufgabe } = require("../lib/aufgaben");
-const { nahe, z, r2, trifft, lies, welt, pkt, rolle, kasten, waehle, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
+const { nahe, z, r2, trifft, lies, welt, weltY, pfad, pkt, rolle, kasten, waehle, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
 
 const bericht = neuerBericht();
 const { pruefe } = bericht;
@@ -264,26 +270,159 @@ async function halbwertszeit(page) {
   pruefe(bsp.includes("2 · 5730 a = 11.460 a") && bsp.includes("¼ = (½)²") && 2 * 5730 === 11460, "Halbwertszeit: das Beispiel rechnet falsch");
 }
 
+const innerText = (page, sel) => page.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText : ""; }, sel);
+// Eine Regler- oder Auswahlstellung, die die Prüfung braucht, muss sich auch einstellen lassen.
+async function stelle(page, id, wert) {
+  const v = await setzeRegler(page, id, wert);
+  pruefe(nahe(v, wert, 1e-9), `Regler ${id}: lässt sich nicht auf ${wert} stellen (steht auf ${v})`);
+  return v;
+}
+// Rechtecke mit allen data-Attributen (lies() kennt nur einige).
+const rechtecke = (page, sel) => page.evaluate((s) => [...document.querySelectorAll(`${s} rect[data-rolle]`)].map((e) => ({
+  ...e.dataset, x: Number(e.getAttribute("x")), y: Number(e.getAttribute("y")), b: Number(e.getAttribute("width")), h: Number(e.getAttribute("height")) })), sel);
+
+// ════════════════ 7. Energiedosis und Äquivalenzdosis ════════════════
+
+const MASSEN_DQ = [10, 20, 25, 40, 50, 80, 100];
+const WR = { alpha: 20, beta: 1, gamma: 1 };
+async function dosis(page) {
+  for (const Ew of [1, 20, 37, 100]) for (let mi = 0; mi < MASSEN_DQ.length; mi++) {
+    const E = await stelle(page, "dq-e", Ew), m = MASSEN_DQ[await stelle(page, "dq-m", mi)], wo = `Dosis E = ${E} mJ, m = ${m} kg`;
+    const D = E / m;
+    pruefe(z(await innerText(page, "#dq-m-anzeige")) === m || (await innerText(page, "#dq-m-anzeige")) === `${m} kg`, `${wo}: die Anzeige nennt nicht ${m} kg`);
+    const B = (r) => rolle(page, "#dq-bilanz", r);
+    // Die Massenstufen lassen E : m auf höchstens vier Stellen aufgehen — die Bilanz zeigt genaue Werte.
+    pruefe(nahe(z(await B("d")), D, 1e-9) && nahe(z(await B("h-alpha")), 20 * D, 1e-9) && nahe(z(await B("h-beta")), D, 1e-9), `${wo}: die Bilanz nennt D = ${await B("d")}, H = ${await B("h-alpha")} und ${await B("h-beta")} statt ${D}, ${20 * D} und ${D}`);
+    const s = await lies(page, '#dq-mount g[data-diagramm="dosis"]'), w = weltY(s);
+    const R = await rechtecke(page, '#dq-mount g[data-diagramm="dosis"]');
+    // Die Bildpunkte stehen auf zwei Stellen: 0,02 Bildpunkte Spiel von 120 für die ganze Achse.
+    const ymax = Math.max(...s.gitter.map((g) => g.wert)), tol = (ymax / 120) * 0.02;
+    for (const art of Object.keys(WR)) {
+      const ed = R.find((r) => r.rolle === "energiedosis" && r.art === art), aq = R.find((r) => r.rolle === "aequivalenzdosis" && r.art === art);
+      pruefe(!!ed && !!aq && nahe(w.Y(ed.y), D, tol) && nahe(w.Y(ed.y + ed.h), 0, tol) && nahe(w.Y(aq.y), WR[art] * D, tol) && nahe(w.Y(aq.y + aq.h), 0, tol),
+        `${wo}: die Säulen für ${art} zeigen nicht D = ${D} und H = ${WR[art] * D}`);
+    }
+    // Die Achse reicht bis zur nächsten Stufe 1, 2, 5 · 10^k über der α-Säule — nicht weiter.
+    const max = Math.max(...s.gitter.map((g) => g.wert)), stufen = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
+    pruefe(max === stufen.find((x) => x >= 20 * D - 1e-9), `${wo}: die Achse reicht bis ${max} statt bis zur Stufe über ${20 * D}`);
+  }
+  // Die Spur: α ionisiert dicht und endet in der Zelle, β und γ treffen in der Zelle nur wenig.
+  const sp = await page.evaluate(() => {
+    const ion = (a) => [...document.querySelectorAll(`#dq-mount circle[data-rolle="ion"][data-art="${a}"]`)].map((c) => [Number(c.getAttribute("cx")), Number(c.getAttribute("cy"))]);
+    const zelle = (a) => { const c = document.querySelector(`#dq-mount circle[data-rolle="zelle"][data-art="${a}"]`); return [Number(c.getAttribute("cx")), Number(c.getAttribute("cy")), Number(c.getAttribute("r"))]; };
+    const spurEnde = (a) => { const d = document.querySelector(`#dq-mount path[data-rolle="spur"][data-art="${a}"]`).getAttribute("d").match(/-?\d+(\.\d+)?/g).map(Number); return d.slice(-2); };
+    return Object.fromEntries(["alpha", "beta", "gamma"].map((a) => [a, { ion: ion(a), zelle: zelle(a), ende: spurEnde(a) }]));
+  });
+  const drin = ([x, y], [cx, cy, r]) => Math.hypot(x - cx, y - cy) < r;
+  pruefe(sp.alpha.ion.length >= 3 * sp.beta.ion.length && sp.beta.ion.length === sp.gamma.ion.length && sp.alpha.ion.every((p) => drin(p, sp.alpha.zelle)), "Dosis: die α-Spur ionisiert nicht dichter als β und γ oder liegt nicht in der Zelle");
+  pruefe(drin(sp.alpha.ende, sp.alpha.zelle) && !drin(sp.beta.ende, sp.beta.zelle) && !drin(sp.gamma.ende, sp.gamma.zelle), "Dosis: die α-Spur endet nicht in der Zelle, oder β und γ enden darin");
+  const bsp = await kasten(page, "sec-dosis");
+  pruefe(bsp.includes("0,16 J : 80 kg = 0,002 Gy = 2 mGy") && nahe(0.16 / 80, 0.002, 1e-12) && bsp.includes("H = 20 · 2 mGy = 40 mSv") && bsp.includes("(2,1 mSv)"), "Dosis: das Beispiel rechnet falsch");
+}
+
+// ════════════════ 8. Früh- und Spätschäden ════════════════
+
+// Eigene Werte: Schwelle der Frühschäden (Blutbild ab 0,5 Sv, Strahlenkrankheit ab 1 Sv, Hälfte stirbt ohne Behandlung bei
+// etwa 4 Sv), Risiko 5 % je Sv, Beispiele der Leiter (Bundesamt für Strahlenschutz).
+const STUFEN = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
+const FRUEH = [[500, "Blutbild verändert"], [1000, "Strahlenkrankheit"], [4000, "Lebensgefahr"]];
+const BEISPIELE = { 0.02: "Röntgenbild der Lunge", 0.1: "New York", 2.1: "natürliche Strahlung", 10: "CT des Bauchs", 20: "Grenzwert im Beruf" };
+async function schaeden(page) {
+  for (let i = 0; i < STUFEN.length; i++) {
+    const h = STUFEN[await stelle(page, "sd-h", i)], wo = `Schäden H = ${h} mSv`;
+    const s = await lies(page, '#sd-mount g[data-diagramm="leiter"]');
+    // Die Leiter zurücklesen: Die Marken der Zehnerpotenzen liegen gleich weit auseinander, dazwischen 2 und 5 an ihrer Stelle.
+    const g = s.gitter.filter((x) => nahe(Math.log10(x.wert), Math.round(Math.log10(x.wert)), 1e-9)).sort((a, b) => a.wert - b.wert);
+    const schritt = (g[0].y - g[g.length - 1].y) / (Math.log10(g[g.length - 1].wert) - Math.log10(g[0].wert));
+    const Hwert = (py) => 10 ** (Math.log10(g[0].wert) + (g[0].y - py) / schritt);
+    pruefe(g.length === 7 && g.every((x, j) => j === 0 || nahe(g[j - 1].y - x.y, schritt, 0.05)), `${wo}: die Zehnerpotenzen der Leiter liegen nicht gleich weit auseinander`);
+    pruefe(s.gitter.every((x) => nahe(Hwert(x.y) / x.wert, 1, 0.003)), `${wo}: die Zwischenmarken 2 und 5 liegen nicht an ihrem Wert`);
+    const mk = s.linien.find((l) => l.rolle === "jetzt");
+    pruefe(!!mk && nahe(Hwert(mk.y1) / h, 1, 0.003), `${wo}: die Marke steht bei ${mk ? Hwert(mk.y1).toPrecision(4) : "—"} mSv`);
+    if (i === 0) {
+      for (const p of s.pfade.filter((x) => x.rolle === "beispiel")) {
+        const wert = Hwert(p.z[1]), name = Object.entries(BEISPIELE).find(([v]) => nahe(Number(v) / wert, 1, 0.003));
+        pruefe(!!name, `${wo}: ein Beispiel der Leiter steht bei ${wert.toPrecision(3)} mSv, das keinem bekannten Wert entspricht`);
+      }
+      pruefe(s.pfade.filter((x) => x.rolle === "beispiel").length === Object.keys(BEISPIELE).length, `${wo}: nicht alle Beispiele auf der Leiter`);
+      const R = await rechtecke(page, '#sd-mount g[data-diagramm="leiter"]');
+      const fr = R.filter((r) => r.rolle === "frueh").sort((a, b) => Number(a.von) - Number(b.von));
+      pruefe(fr.length === 3 && fr.every((r, j) => Number(r.von) === FRUEH[j][0] && nahe(Hwert(r.y + r.h) / FRUEH[j][0], 1, 0.003) && nahe(Hwert(r.y) / Number(r.bis), 1, 0.003)), `${wo}: die Frühschäden stehen nicht ab 500, 1000 und 4000 mSv`);
+      const keine = R.find((r) => r.rolle === "keine"), spaet = R.filter((r) => r.rolle === "spaet");
+      pruefe(!!keine && nahe(Hwert(keine.y) / 500, 1, 0.003) && nahe(Hwert(keine.y + keine.h) / 0.01, 1, 0.003), `${wo}: „keine Frühschäden“ reicht nicht von 0,01 bis 500 mSv`);
+      pruefe(spaet.length === 6 && nahe(Hwert(Math.min(...spaet.map((r) => r.y))) / 10000, 1, 0.003) && nahe(Hwert(Math.max(...spaet.map((r) => r.y + r.h))) / 0.01, 1, 0.003), `${wo}: die Spätschäden reichen nicht über die ganze Leiter`);
+      const deckung = await page.evaluate(() => [...document.querySelectorAll('#sd-mount rect[data-rolle="spaet"]')].map((r) => Number(r.getAttribute("fill-opacity"))));
+      pruefe(deckung.every((x, j) => j === 0 || x > deckung[j - 1]), "Schäden: die Spätschäden werden nach oben nicht kräftiger, obwohl sie wahrscheinlicher werden");
+    }
+    const B = (r) => rolle(page, "#sd-bilanz", r);
+    pruefe(trifft(await B("risiko"), (5 * h) / 1000, 5) && trifft(await B("faelle"), 1e6 * 0.05 * (h / 1000), 1), `${wo}: das Risiko ${await B("risiko")} % oder die ${await B("faelle")} Fälle stimmen nicht`);
+    const soll = h < 500 ? "keine" : [...FRUEH].reverse().find(([a]) => h >= a)[1];
+    pruefe((await B("frueh")) === soll, `${wo}: Frühschäden „${await B("frueh")}“ statt „${soll}“`);
+    const q = h / 2.1, bil = await innerText(page, "#sd-bilanz");
+    pruefe(h >= 2.1 ? trifft(await B("fach"), q, 1) && (/etwa das/.test(bil) === !nahe(q * 10, Math.round(q * 10), 1e-6)) : trifft(await B("prozent-natur"), 100 * q, 2), `${wo}: der Vergleich mit 2,1 mSv stimmt nicht — „${bil.split("\n")[0]}“`);
+    const t = await innerText(page, "#sd-text");
+    pruefe(h < 500 ? /keine Frühschäden/.test(t) : !/keine Frühschäden/.test(t), `${wo}: der Text sagt etwas anderes über Frühschäden als die Leiter — „${t}“`);
+  }
+  const bsp = await kasten(page, "sec-schaeden");
+  pruefe(bsp.includes("10 mSv = 0,01 Sv") && bsp.includes("5 % · 0,01 = 0,05 %") && bsp.includes("10.000 · 0,05 % = 5") && nahe(10000 * 0.0005, 5, 1e-9), "Schäden: das Beispiel rechnet falsch");
+  const acht = await kasten(page, "sec-schaeden", "achtung-box");
+  pruefe(/mehr als zehntausendmal/.test(acht) && 500 / 0.02 > 10000, "Schäden: der Vergleich Röntgenbild und Schwelle stimmt nicht");
+}
+
+// ════════════════ 9. Strahlenschutz ════════════════
+
+async function strahlenschutz(page) {
+  for (const [dw, tw, bw] of [[1, 30, 0], [2, 30, 1], [0.5, 5, 0], [4, 120, 4], [3, 45, 2], [1.5, 60, 3]]) {
+    const d = await stelle(page, "ss-d", dw), t = await stelle(page, "ss-t", tw), b = await stelle(page, "ss-blei", bw), wo = `Strahlenschutz d = ${d} m, ${t} min, ${b} Platten`;
+    const ohne = 40 / (d * d), dl = ohne / 2 ** b, dosis = (dl * t) / 60;
+    const B = (r) => rolle(page, "#ss-bilanz", r);
+    pruefe(trifft(await B("ohne"), ohne, 2) && (b === 0 || trifft(await B("dl"), dl, 2)) && trifft(await B("dosis"), dosis, 2) && trifft(await B("anteil"), (100 * dosis) / 2100, 2), `${wo}: die Bilanz stimmt nicht`);
+    const D = await lies(page, '#ss-mount g[data-diagramm="dosisleistung"]'), w = welt(D);
+    const k0 = pfad(D, w, "ohne-blei"), k1 = pfad(D, w, "mit-blei");
+    // Verglichen wird im Wert, nicht im Produkt y · d²: Sonst wüchse das Runden der Bildpunkte mit d² · 2^Platten mit.
+    pruefe(k0.length > 100 && k0.every(([x, y]) => nahe(y, 40 / (x * x), 0.06)), `${wo}: die blasse Kurve ist nicht 40 µSv/h · (1 m : d)²`);
+    pruefe(b === 0 ? k1.length === 0 : k1.length > 100 && k1.every(([x, y]) => nahe(y, 40 / (x * x) / 2 ** b, 0.06)), `${wo}: die Kurve mit Blei fehlt oder ist nicht um (½)^${b} kleiner`);
+    const [p] = pkt(D, w, "jetzt");
+    pruefe(!!p && nahe(p[0], d, 0.01) && nahe(p[1], dl, 0.2), `${wo}: der Punkt steht nicht bei (${d} | ${dl.toFixed(2)})`);
+    const s = await lies(page, "#ss-mount");
+    const ab = s.linien.find((l) => l.rolle === "abstand"), mensch = s.punkte.find((x) => x.rolle === "person"), quelle = s.punkte.find((x) => x.rolle === "praeparat");
+    pruefe(!!ab && !!mensch && !!quelle && nahe((mensch.x - quelle.x) / d, 110, 0.05) && nahe(ab.x2 - ab.x1, d * 110, 0.05), `${wo}: die Person steht nicht maßstäblich ${d} m vom Präparat`);
+    pruefe(s.rects.filter((r) => r.rolle === "bleiplatte").length === b, `${wo}: nicht ${b} Bleiplatten gezeichnet`);
+  }
+  // Der Text sagt, die Bleiplatte halbiere γ-Strahlung „wie in Abschnitt 4“: Dort bleiben hinter 1 cm Blei 50 %, hier hinter
+  // einer Platte die Hälfte der Dosisleistung.
+  await waehle(page, "ab-art", "gamma"); await waehle(page, "ab-absorber", "3");
+  await stelle(page, "ss-d", 1); await stelle(page, "ss-blei", 1);
+  const einePlatte = z(await rolle(page, "#ss-bilanz", "dl")) / z(await rolle(page, "#ss-bilanz", "ohne"));
+  pruefe(nahe(z(await rolle(page, "#ab-bilanz", "anteil")) / 100, einePlatte, 1e-9) && /1 cm Blei/.test(await innerText(page, "#ab-bilanz")), `Strahlenschutz: eine Bleiplatte lässt ${einePlatte} durch, 1 cm Blei in Abschnitt 4 ${await rolle(page, "#ab-bilanz", "anteil")} %`);
+  const bsp = await kasten(page, "sec-strahlenschutz");
+  pruefe(bsp.includes("40 µSv/h : 4 = 10 µSv/h") && bsp.includes("10 µSv/h · 0,5 h = 5 µSv") && bsp.includes("5 : 2100 ≈ 0,24 %") && nahe(5 / 2100 * 100, 0.238, 0.001), "Strahlenschutz: das Beispiel rechnet falsch");
+}
+
 // ════════════════ Kontrollfragen ════════════════
 
 async function quizze(page) {
-  await pruefeQuizze(page, pruefe, 6, {
+  await pruefeQuizze(page, pruefe, 9, {
     "quiz-streuversuch": (o) => /fast leer/.test(o) && /winzigen Kern/.test(o),
     "quiz-atomkern": (o) => o === `${ELEMENT[6][1]}-${6 + 8}`,
     "quiz-nachweis": (o) => nahe(z(o.match(/[\d.]+/)[0]), 1320 / 5 - 120 / 5, 1e-9),
     "quiz-strahlungsarten": (o) => o === "α-Strahlung",
     "quiz-nuklidkarte": (o) => /links/.test(o) && /oben/.test(o) && /^Ein Feld/.test(o),
     "quiz-halbwertszeit": (o) => o === String(1000 / 2 ** (24 / 8)),
+    "quiz-dosis": (o) => o === `${20 * 1} mSv`,
+    "quiz-schaeden": (o) => /keine Schwelle|eine Schwelle gibt es nicht/.test(o) && /Wahrscheinlichkeit/.test(o),
+    "quiz-strahlenschutz": (o) => o === "Sie sinkt auf ein Neuntel",
   });
 }
 
 // ════════════════ Übungsaufgaben ════════════════
 
 // Gemessen mit werkzeug-streuung.js (UPLANT_ZUEGE=20): verschieden in 200 Würfen und geschätzte Größe des Vorrats —
-// E1 19/200 (n ≈ 19), E2 191/200 (n ≈ 2145), M1 131/200 (n ≈ 218), M2 19/200 (n ≈ 19), S1 12/200 (n ≈ 12), S2 10/200 (n ≈ 10),
-// K1 148/200 (n ≈ 313), K2 7/200 (n ≈ 7). Wenige Fälle bei E1, M2, S2 und K2: Es sind echte Nuklide mit ihren echten Zerfällen.
+// E1 19/200 (n ≈ 19), E2 191/200 (n ≈ 2145), E3 131/200 (n ≈ 218), M1 131/200 (n ≈ 218), M2 19/200 (n ≈ 19), M3 31/200 (n ≈ 31),
+// S1 12/200 (n ≈ 12), S2 10/200 (n ≈ 10), S3 49/200 (n ≈ 50), K1 148/200 (n ≈ 313), K2 7/200 (n ≈ 7), K3 77/200 (n ≈ 85).
+// Wenige Fälle bei E1, M2, S2 und K2: Es sind echte Nuklide mit ihren echten Zerfällen.
 const RUNDEN = 20;
-const SCHRANKE = [7, 17, 14, 7, 5, 5, 15, 3];
+const SCHRANKE = [7, 17, 14, 14, 7, 8, 5, 5, 10, 15, 3, 12];
 const TOL = 0.0051;
 const zehner = (s) => z(s.replace(/\s/g, ""));
 
@@ -302,6 +441,12 @@ async function aufgaben(page) {
       const t = Number(m[1]), N = z(m[2]), R0 = Number(m[3]);
       return { richtig: r2(N / t - R0), toleranz: TOL, falsch: [[N / t, "Zählrate mit der Nullrate"], [N - R0, "Erst durch die Messzeit teilen"], [(N - R0) / t, "nicht von der Zahl der Impulse"], [N / t + R0, "abgezogen, nicht addiert"]] };
     }],
+    ["E3 Äquivalenzdosis", (f) => {
+      const m = f.match(/Masse (\d+) kg nimmt durch (α|β|γ)-Strahlung die Energie (\d+) mJ auf/);
+      if (!m) return null;
+      const kg = Number(m[1]), w = m[2] === "α" ? 20 : 1, E = Number(m[3]), D = E / kg;
+      return { richtig: r2(w * D), toleranz: TOL, falsch: [[w === 20 ? D : NaN, "Energiedosis D"], [w === 1 ? 20 * D : NaN, "nur für α-Strahlung"], [(w * kg) / E, "Umgekehrt geteilt"], [w * E * kg, "Mit der Masse malgenommen"], [w === 20 ? D / 20 : NaN, "Durch 20 geteilt"]] };
+    }],
     ["M1 Restmenge", (f) => {
       const m = f.match(/enthält (\d+) mg (\S+) \(Halbwertszeit ([\d,]+) (d|a)\)\. .* nach ([\d,.]+) (d|a) noch nicht zerfallen/);
       if (!m) return null;
@@ -317,6 +462,13 @@ async function aufgaben(page) {
       return alpha
         ? { felder: [A - 4, Z - 2], toleranz: 0.01, falschFelder: [[0, A - 2, "trägt 4 Nukleonen davon"], [0, A, "bleibt die Massenzahl nicht gleich"], [0, A + 4, "Die Massenzahl sinkt"], [1, Z + 2, "Die Ladung des Kerns sinkt"], [1, Z - 4, "Es gehen 2, nicht 4"], [1, Z, "Z sinkt um 2"]] }
         : { felder: [A, Z + 1], toleranz: 0.01, falschFelder: [[0, A - 1, "Massenzahl 0"], [0, A + 1, "bleibt A gleich"], [1, Z - 1, "Umgekehrt"], [1, Z, "Z steigt um 1"]] };
+    }],
+    ["M3 Krebsfälle", (f) => {
+      const m = f.match(/^([\d.]+) Menschen nehmen je die Äquivalenzdosis (\d+) mSv zusätzlich auf\. Das Risiko, später an Krebs zu sterben, steigt um 5 % je Sievert/);
+      if (!m) return null;
+      const N = z(m[1]), H = Number(m[2]), f0 = N * 0.05 * (H / 1000);
+      pruefe(H < 500, `M3: ${H} mSv liegen über der Schwelle der Frühschäden — dann gilt die Rechnung mit 5 % je Sv nicht allein`);
+      return { richtig: f0, toleranz: 0.051, falsch: [[N * 0.05 * H, "erst umrechnen"], [(N * 5 * H) / 1000, "5 % sind 0,05"], [(5 * H) / 1000, "Risiko je Person in Prozent"], [(N * 0.05 * H) / 1e6, "Zweimal umgerechnet"]] };
     }],
     ["S1 Alter", (f) => {
       const m = f.match(/nur noch ([\d,]+) % .*\(Halbwertszeit ([\d.,]+) (a|d)\)/) || f.match(/\(Halbwertszeit ([\d.,]+) (a|d)\) hat nur noch ([\d,]+) %/) || f.match(/\(Halbwertszeit ([\d.,]+) (a|d)\) ist nur noch ([\d,]+) %/);
@@ -337,6 +489,14 @@ async function aufgaben(page) {
       return { felder: [na, nb], toleranz: 0.01, falschFelder: [[0, am - at, "senkt die Massenzahl um 4"], [0, (am - at) / 2, "durch 4 teilen, nicht durch 2"], [1, zm - zt, "auch durch die α-Zerfälle"], [1, 2 * na + (zm - zt), "Vorzeichen"]],
         pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `S2: keine Probe — „${frage}“`) };
     }],
+    ["S3 Abstand", (f) => {
+      const m = f.match(/in 1 m Abstand die Dosisleistung ([\d.]+) µSv\/h\. In welchem Abstand \(in m\) beträgt sie nur noch (\d+) µSv\/h/);
+      if (!m) return null;
+      const R1 = z(m[1]), R2 = Number(m[2]), q = R1 / R2, d = Math.sqrt(q);
+      pruefe(nahe(d, Math.round(d), 1e-9) && d > 1, `S3: ${R1} : ${R2} ist keine Quadratzahl größer als 1`);
+      return { richtig: Math.round(d), toleranz: TOL, falsch: [[q, "Linear gerechnet"], [nahe(d, 2, 1e-9) ? NaN : q / 2, "nicht 2 · d"], [1 / d, "Umgekehrt"]],
+        pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `S3: keine Probe — „${frage}“`) };
+    }],
     ["K1 Zählrate später", (f) => {
       const m = f.match(/Präparat (\S+) \(Halbwertszeit ([\d,]+) (d|a)\) zeigt das Zählrohr ([\d.]+) Impulse\/min, die Nullrate beträgt (\d+) Impulse\/min\. .* nach ([\d,.]+) (d|a)\?/);
       if (!m) return null;
@@ -353,6 +513,14 @@ async function aufgaben(page) {
       pruefe(ART[`${zw[0]}/${zw[1]}`] === m[5], `K2: der Zwischenkern ${zw[1]}/${zw[0]} ist kein ${m[5]}-Strahler`);
       return { felder: [Z - 1, N - 3], toleranz: 0.01, falschFelder: [[0, Z - 2, "Der β-Zerfall fehlt"], [0, Z + 1, "Der α-Zerfall fehlt"], [0, Z - 3, "es sinkt nicht"], [1, N - 2, "Der β-Zerfall fehlt"], [1, N - 4, "nicht 4"], [1, N - 1, "Der α-Zerfall fehlt"]] };
     }],
+    ["K3 Aufenthaltsdauer", (f) => {
+      const m = f.match(/in 1 m Abstand die Dosisleistung (\d+) µSv\/h\. Caroline arbeitet in (\d) m Abstand (ohne Abschirmung|hinter (\d) Bleiplatten?).* höchstens (\d+) µSv/);
+      if (!m) return null;
+      const R1 = Number(m[1]), d = Number(m[2]), n = m[4] ? Number(m[4]) : 0, D = Number(m[5]);
+      const dl = R1 / (d * d) / 2 ** n, t = (D / dl) * 60;
+      return { richtig: r2(t), toleranz: TOL, falsch: [[d === 1 ? NaN : (D / (R1 / d / 2 ** n)) * 60, "im Quadrat"], [n === 0 ? NaN : (D / (R1 / (d * d))) * 60, "Bleiplatten fehlen"], [D / dl, "in Stunden"], [d === 1 ? NaN : (D / (R1 / 2 ** n)) * 60, "in 1 m gerechnet"]],
+        pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `K3: keine Probe — „${frage}“`) };
+    }],
   ];
   for (let i = 0; i < auf.length; i++) {
     const [name, deute] = auf[i];
@@ -362,13 +530,14 @@ async function aufgaben(page) {
 
 // ════════════════ Gerüst ════════════════
 
-const ABSCHNITTE = ["sec-streuversuch", "sec-atomkern", "sec-nachweis", "sec-strahlungsarten", "sec-nuklidkarte", "sec-halbwertszeit"];
+const ABSCHNITTE = ["sec-streuversuch", "sec-atomkern", "sec-nachweis", "sec-strahlungsarten", "sec-nuklidkarte", "sec-halbwertszeit", "sec-dosis", "sec-schaeden", "sec-strahlenschutz"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 6, brot: "1. Atome und ihre Strahlung",
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 9, brot: "1. Atome und ihre Strahlung",
     klasse: 9, einheit: "atombau-und-strahlung", einheitKarte: "1. Atombau und ionisierende Strahlung", praefix: "as",
     karten: [["physik/klasse-9/atombau-und-strahlung/index.html", "atome-und-strahlung.html", "1. Atome und ihre Strahlung"]],
-    formeln: ["A = Z + N", "Nettozählrate = Zählrate − Nullrate", "Anzahl = Anfangsanzahl · (½)k", "Kern-Hülle-Modell und Streuversuch", "Zerfallsgleichungen und Nuklidkarte", "Halbwertszeit", "Strahlungsarten"],
+    formeln: ["A = Z + N", "Nettozählrate = Zählrate − Nullrate", "Anzahl = Anfangsanzahl · (½)k", "Kern-Hülle-Modell und Streuversuch", "Zerfallsgleichungen und Nuklidkarte", "Halbwertszeit", "Strahlungsarten",
+      "D = E : m", "H = wR · D", "Dosis = Dosisleistung · Zeit", "5 % je Sievert", "Energiedosis und Äquivalenzdosis", "Früh- und Spätschäden", "Strahlenschutz"],
     groessen: [
       ["rA", /Der Atomradius rA ist der Radius des ganzen Atoms/],
       ["rK", /der Kernradius rK der des Kerns/],
@@ -381,21 +550,38 @@ async function geruest(page) {
       ["T", /Halbwertszeit T/],
       ["k", /k ist die Zahl der vergangenen Halbwertszeiten/],
       ["Bq", /Becquerel \(1 Bq/],
+      ["E", /Wie viel Energie E ein Körper der Masse m aufnimmt/],
+      ["D", /Energiedosis D/],
+      ["Gy", /Gray \(Gy\)/],
+      ["mJ", /Millijoule \(1 mJ/],
+      ["mGy", /Milligray \(1 mGy/],
+      ["wR", /Strahlungs-Wichtungsfaktor wR/],
+      ["H", /Äquivalenzdosis H/],
+      ["Sv", /Sievert \(Sv\)/],
+      ["mSv", /Millisievert \(1 mSv/],
+      ["µSv", /Mikrosievert \(1 µSv/],
+      ["µSv/h", /Dosisleistung ist die Dosis je Stunde, etwa in µSv\/h/],
     ],
   });
-  // Kein Vorgriff auf Thema 2 und auf Klasse 10: keine Dosis, keine Kernspaltung, keine Exponentialfunktion.
+  // Kein Vorgriff auf Thema 2 und auf Klasse 10: keine Kernspaltung, kein Massendefekt, keine Exponentialfunktion, kein
+  // Logarithmus auf der Dosisleiter. Und keiner auf der Seite selbst: Dosis und Strahlenschäden kommen erst in Abschnitt 7.
   const text = await page.evaluate(() => { const k = document.querySelector("main").cloneNode(true); k.querySelector("#sec-vernetzung").remove(); k.querySelector("#sec-formelsammlung").remove(); return k.innerText; });
-  const m = text.match(/Sievert|Dosis|Kernspaltung|Kernfusion|Kettenreaktion|Massendefekt|Exponentialfunktion|\be\^|\blog/);
+  const m = text.match(/Kernspaltung|Kernfusion|Kettenreaktion|Massendefekt|Tschernobyl|Exponentialfunktion|[Ll]ogarithm|\be\^|\blog/);
   pruefe(!m, `Gerüst: „${m && m[0]}“ greift vor — auf Thema 2 oder die Mathematik der Klasse 10`);
+  const vorher = await page.evaluate((ids) => ids.map((id) => document.getElementById(id).textContent).join(" "), ABSCHNITTE.slice(0, 6));
+  const v = vorher.match(/\b[a-zäöü]*[Dd]osis|Sievert|\bGray\b|Krebs|Strahlenkrankheit|[Ss]pätschäden/);
+  pruefe(!v, `Gerüst: „${v && v[0]}“ steht schon vor Abschnitt 7`);
 }
 
 fuehreAus(bericht, SEITE, [
   ["geruest", geruest], ["streuversuch", streuversuch], ["atomkern", atomkern], ["nachweis", nachweis], ["strahlungsarten", strahlungsarten],
-  ["nuklidkarte", nuklidkarte], ["halbwertszeit", halbwertszeit], ["quizze", quizze], ["aufgaben", aufgaben],
-], ".as-kurve, .as-achse, .as-pfeil, .as-bahn, .as-impuls, .as-strahl, .as-seil", async (page) => {
+  ["nuklidkarte", nuklidkarte], ["halbwertszeit", halbwertszeit],
+  ["dosis", dosis], ["schaeden", schaeden], ["strahlenschutz", strahlenschutz], ["quizze", quizze], ["aufgaben", aufgaben],
+], ".as-kurve, .as-achse, .as-pfeil, .as-bahn, .as-impuls, .as-strahl, .as-seil, .as-spurlinie, .as-marke-linie", async (page) => {
   // Im Dunkeln auch die Farben, die erst bei bestimmten Stellungen erscheinen: ein instabiles Ion (Rot, Violett), Pfeile in der
-  // Nuklidkarte, abgelenkte Bahnen.
+  // Nuklidkarte, abgelenkte Bahnen, die kräftige Kurve mit Blei.
   await setzeRegler(page, "ak-z", 6); await setzeRegler(page, "ak-n", 8); await setzeRegler(page, "ak-e", 5);
   await setzeRegler(page, "nk-schritt", 5);
   await setzeRegler(page, "sv-k", 0);
+  await setzeRegler(page, "ss-blei", 2);
 });

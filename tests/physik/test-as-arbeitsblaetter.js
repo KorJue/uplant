@@ -3,6 +3,7 @@
 //
 // Die Blätter werden für die Prüfung neu erzeugt (in einen eigenen Ordner) und von außen geprüft — mit eigenen Formeln.
 // Die Teile wie bei test-dp-arbeitsblaetter.js (verweise, pdf, layout, aufbau, luecken, werte, figuren, optional, vorgriff);
+// Blatt 1 mit seinen neun Abschnitten geht über drei Seiten (Lösungen zwei), Blatt 2 über zwei (Lösungen eine).
 // Thema 2 hat zwei optionale Abschnitte (Tschernobyl mitten auf der Seite, Fusionsforschung am Ende), deren Aufgaben
 // gestrichelt hinter allen Pflichtaufgaben stehen. Die Figuren sind die dieser Einheit: Kerne nach k Halbwertszeiten als Punkte (keine Kurve), Ausschnitt der Nuklidkarte
 // mit den ersten drei Zerfällen von Uran-238, Dosisleistung über dem Abstand, Kettenreaktion in Generationen.
@@ -29,12 +30,15 @@ const SEITEN = ["atome-und-strahlung", "kernenergie"];
 const OHNE_AUFGABE = { "atome-und-strahlung": [], kernenergie: [] };
 // Keine Verweise nach außen: Die Blätter verweisen auf die Abschnitte des Lernpfads.
 const GEPRUEFTE_LINKS = new Set([]);
-// Kein Vorgriff: Thema 1 kennt weder Dosis noch Kernspaltung, Kernfusion oder Kraftwerk.
+// Kein Vorgriff: Thema 1 kennt weder Kernspaltung noch Kernfusion, Kettenreaktion oder Kraftwerk.
+// (Dosis, Strahlenschäden und Strahlenschutz gehören zu Thema 1.)
 const SPAETER = {
-  "atome-und-strahlung": /Sievert|Dosis|Kernfusion|Kernspaltung|Kettenreaktion|Massendefekt|Kraftwerk|Endlager/,
+  "atome-und-strahlung": /Kernfusion|Kernspaltung|Kettenreaktion|Massendefekt|Kraftwerk|Endlager|Tschernobyl/,
   kernenergie: null,
 };
 // Stoff der optionalen Abschnitte (Tschernobyl, Fusionsforschung) gehört nur in die optionalen Aufgaben; Thema 1 hat keine.
+// Seiten je Blatt: Arbeitsblatt, Lösungsblatt.
+const UMFANG = { "atome-und-strahlung": [3, 2], kernenergie: [2, 1] };
 const NUR_OPTIONAL = { "atome-und-strahlung": /(?!)/, kernenergie: /Tschernobyl|ITER|NIF|JET|Gewinnfaktor|Q = /u };
 
 const zahlAus = (s) => Number(String(s).replace(/−/g, "-").replace(/\s/g, "").replace(",", "."));
@@ -75,6 +79,10 @@ const FORMEL = {
   risiko: (g) => (5 * g.H) / 1000,          // in Prozent: 5 % je Sievert, H in mSv
   faelle: (g) => g.N * 0.05 * (g.H / 1000),
   quotient: (g) => g.a / g.b,
+  // Bezogen auf den Urankern: Das auslösende Neutron stammt aus einer Spaltung davor.
+  uranprozent: (g) => (100 * (summe(g.vor) - summe(g.nach))) / g.U,
+  uranenergie: (g) => ((g.m / 1000) * ((summe(g.vor) - summe(g.nach)) / g.U) * 9e16) / 1e9,
+  benzin: (g) => ((g.m / 1000) * ((summe(g.vor) - summe(g.nach)) / g.U) * 9e16) / 4.3e7,
 };
 
 // ---------- SVG zurücklesen ----------
@@ -224,7 +232,7 @@ function welt(achsen) {
 
     // ---------- pdf ----------
     if (teil("pdf")) {
-      for (const [art, z, blatt, seitenSoll] of [["Arbeitsblatt", ziel.a, A, 2], ["Lösungsblatt", ziel.l, L, 1]]) {
+      for (const [art, z, blatt, seitenSoll] of [["Arbeitsblatt", ziel.a, A, UMFANG[seite][0]], ["Lösungsblatt", ziel.l, L, UMFANG[seite][1]]]) {
         const p = path.join(WURZEL, z);
         if (!fs.existsSync(p)) { pruefe(false, `${wo}: ${z} fehlt`); continue; }
         const info = execFileSync("pdfinfo", [p], { encoding: "utf8" });
@@ -363,15 +371,16 @@ function welt(achsen) {
         // α: N − 2, Z − 2; β: N − 1, Z + 1.
         pruefe(146 - 2 === 144 && 92 - 2 === 90 && 144 - 1 === 143 && 90 + 1 === 91, `${wo}: die Reihe verletzt die Zerfallsregeln`);
         pruefe(A.abb.nuklidkarte.pfeile.length === 0, `${wo}: im Arbeitsblatt sind die Pfeile schon gezeichnet`);
+        const ab = L.abb.abstand, ap = inWelt(ab, ab.messpunkte);
+        pruefe(ap.length === 4 && ap.every(([x, y]) => nahe(y * x * x, 36, 0.3)), `${wo}: die Punkte liegen nicht auf 36 µSv/h · (1 m : d)²`);
+        pruefe(A.abb.abstand.messpunkte.length === 0, `${wo}: im Arbeitsblatt sind die Punkte schon eingezeichnet`);
       }
       if (seite === "kernenergie") {
-        const abb = L.abb.abstand, mp = inWelt(abb, abb.messpunkte);
-        pruefe(mp.length === 4 && mp.every(([x, y]) => nahe(y * x * x, 36, 0.3)), `${wo}: die Punkte liegen nicht auf 36 µSv/h · (1 m : d)²`);
-        pruefe(A.abb.abstand.messpunkte.length === 0, `${wo}: im Arbeitsblatt sind die Punkte schon eingezeichnet`);
         const zaehl = (gen, g) => gen.filter((x) => x === g).length;
         pruefe(zaehl(A.abb.kette.generationen, 0) === 1 && zaehl(A.abb.kette.generationen, 1) === 3 && A.abb.kette.generationen.length === 4, `${wo}: im Arbeitsblatt steht die Kette nicht bis Generation 1 (1 + 3)`);
         pruefe([0, 1, 2].every((g) => zaehl(L.abb.kette.generationen, g) === 3 ** g) && L.abb.kette.generationen.length === 13, `${wo}: im Lösungsblatt steht die Kette nicht bis Generation 2 (1 + 3 + 9)`);
-      }    }
+      }
+    }
     // ---------- optional ----------
     if (teil("optional")) {
       for (const [i, a] of A.aufgaben.entries()) {

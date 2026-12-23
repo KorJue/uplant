@@ -536,7 +536,7 @@ text.as-frei { paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; s
 :root[data-theme="dark"] .as-punkt.hohl { fill: none; stroke: #9aa4b1; }
 :root[data-theme="dark"] .as-kern-zerfallen { stroke: #8b949e; }
 
-/* ---------- Kernenergie: Dosis, Dosisleiter, Reaktor, Fusionsversuche ----------
+/* ---------- Dosis und Dosisleiter (Seite 1), Reaktor und Fusionsversuche (Seite 2) ----------
    Säulen der Äquivalenzdosis in den Farben der Strahlungsarten (α orange, β blau, γ violett); Spätschäden orange,
    Frühschäden rot, die Zone ohne Frühschäden nur gestrichelt umrandet. */
 .as-balken.alpha { fill: #b3650a; fill-opacity: 0.85; }
