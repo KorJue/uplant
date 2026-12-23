@@ -1,16 +1,15 @@
 // Die acht Übungsaufgaben zu „Nutzen und Gefahren der Kernenergie“ — zwei je Stufe:
-//   einfach   — Äquivalenzdosis aus Energie, Masse und Strahlungsart (1); fehlendes Bruchstück einer Kernspaltung (4)
-//   mittel    — zusätzliche Krebsfälle aus Dosis und Risiko je Sievert (2); Massendefekt einer Fusion (8)
-//   schwierig — Masse aus der freigesetzten Energie, mit Probe (4); Spaltungen einer Kettenreaktion zählen (5)
-//   komplex   — Abklingzeit radioaktiven Abfalls, mit Probe (6); höchste Aufenthaltsdauer am Präparat (3)
-// Jeder Pflichtabschnitt hat damit eine Aufgabe; das Abstandsgesetz steckt in der Aufenthaltsdauer. Die optionalen
-// Abschnitte 7 und 9 haben keine.
+//   einfach   — fehlendes Bruchstück einer Kernspaltung (1); Spaltungen in einer Generation der Kettenreaktion (2)
+//   mittel    — Massendefekt einer Fusion (5); Energie aus verschmolzenem Wasserstoff (5)
+//   schwierig — Masse aus der freigesetzten Energie, mit Probe (1); alle Spaltungen einer Kettenreaktion zählen (2)
+//   komplex   — Abklingzeit radioaktiven Abfalls, mit Probe (3); Uranverbrauch eines Reaktors, mit Probe (1 und 3)
+// Jeder Pflichtabschnitt hat damit zwei Aufgaben; die optionalen Abschnitte 4 und 6 haben keine.
 //
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen. Massen in u wie auf der Seite.
 
 import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=1";
-import { bruch, nuklid, zehner, SYMBOL } from "./gemeinsam.js?v=1";
+import { nuklid, zehner, SYMBOL } from "./gemeinsam.js?v=1";
 
 const TOL = 0.0051;
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -18,118 +17,75 @@ const zwei = (x) => num(r2(x), 2);
 const hinweisAus = (liste, tol = TOL) => (roh, w) => (liste.find(([x]) => Number.isFinite(x) && trifft(w, x, tol + 1e-9)) || [0, ""])[1];
 const werteVon = (soll, fehler) => [soll, ...fehler.map((f) => f[0])];
 
-// ---------- E1: Äquivalenzdosis ----------
-
-const ARTEN = [["α", 20], ["β", 1], ["γ", 1]];
-function e1Fehler({ E, m, w }) {
-  return [
-    [w === 20 ? E / m : NaN, "Das ist die Energiedosis D in mGy. Bei α-Strahlung zählt sie 20-fach: H = 20 · D."],
-    [w === 1 ? (20 * E) / m : NaN, "Der Faktor 20 gilt nur für α-Strahlung. Für β- und γ-Strahlung ist w<sub>R</sub> = 1, also H = D."],
-    [(w * m) / E, "Umgekehrt geteilt: D = E : m, die Energie je Kilogramm."],
-    [w * E * m, "Mit der Masse malgenommen: Die Energiedosis ist die Energie je Kilogramm, D = E : m."],
-    [w === 20 ? E / m / 20 : NaN, "Durch 20 geteilt: Der Wichtungsfaktor wird malgenommen, H = w<sub>R</sub> · D."],
-  ];
-}
-const E1_KANDIDATEN = spaeter(() => {
-  const l = [];
-  for (const [art, w] of ARTEN) for (const E of [2, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 50, 60]) for (const m of [10, 20, 25, 40, 50, 80]) {
-    if (glatt((w * E) / m, 2)) l.push({ art, w, E, m });
-  }
-  return l;
-});
-const E1 = {
-  schwierigkeit: "einfach",
-  titel: "Wie groß ist die Äquivalenzdosis?",
-  abschnitt: "sec-dosis",
-  generate() {
-    const k = ohneKollision(E1_KANDIDATEN(), (k) => werteVon((k.w * k.E) / k.m, e1Fehler(k)), 0.02);
-    const { art, w, E, m } = k, D = E / m, H = w * D;
-    return {
-      promptHtml: `Ein Körperteil mit der Masse ${m} kg nimmt durch ${art}-Strahlung die Energie ${E} mJ auf. Wie groß ist die Äquivalenzdosis (in mSv)?`,
-      correct: r2(H), tolerance: TOL,
-      hinweis: hinweisAus(e1Fehler(k)),
-      tipps: ["Erst die Energiedosis: D = E : m, in mJ/kg = mGy.", `Dann H = w<sub>R</sub> · D mit w<sub>R</sub> = ${w} für ${art}-Strahlung.`],
-      musterloesungHtml: `D = ${E} mJ : ${m} kg = ${num(D, 4)} mGy<br>H = w<sub>R</sub> · D = ${w} · ${num(D, 4)} mGy = <strong>${zwei(H)} mSv</strong>`,
-    };
-  },
-};
-
-// ---------- E2: das fehlende Bruchstück ----------
+// ---------- E1: das fehlende Bruchstück ----------
 
 // Spaltungen von Uran-235: erstes Bruchstück [Name, Z, A], zweites [Name, Z, A], Zahl der freien Neutronen.
 const SPALTUNGEN = [[["Barium", 56, 141], ["Krypton", 36, 92], 3], [["Barium", 56, 144], ["Krypton", 36, 89], 3], [["Xenon", 54, 140], ["Strontium", 38, 94], 2],
   [["Cäsium", 55, 137], ["Rubidium", 37, 96], 3], [["Tellur", 52, 134], ["Zirconium", 40, 100], 2], [["Xenon", 54, 144], ["Strontium", 38, 90], 2], [["Iod", 53, 131], ["Yttrium", 39, 102], 3]];
-const E2_KANDIDATEN = SPALTUNGEN.map(([b1, b2, k]) => ({ b1, b2, k }));
-function e2Fehler({ b1, k }) {
+const E1_KANDIDATEN = SPALTUNGEN.map(([b1, b2, k]) => ({ b1, b2, k }));
+function e1Fehler({ b1, k }) {
   return [
     [235 - b1[2] - k, "Das eingefangene Neutron fehlt: Links stehen 235 + 1 = 236 Nukleonen."],
     [236 - b1[2], "Die freigesetzten Neutronen fehlen: Auch sie tragen je eine Massenzahl 1."],
     [236 - b1[2] - 1, `Es werden ${k} Neutronen frei, nicht eines — jedes zählt mit der Massenzahl 1.`],
   ];
 }
-const E2 = {
+const E1 = {
   schwierigkeit: "einfach",
   titel: "Das zweite Bruchstück",
   abschnitt: "sec-spaltung",
   generate() {
-    const k = ohneKollision(E2_KANDIDATEN, (k) => werteVon(236 - k.b1[2] - k.k, e2Fehler(k)), 0.5);
+    const k = ohneKollision(E1_KANDIDATEN, (k) => werteVon(236 - k.b1[2] - k.k, e1Fehler(k)), 0.5);
     const { b1, b2 } = k, A2 = 236 - b1[2] - k.k;
     return {
       promptHtml: `Ein Kern Uran-235 fängt ein Neutron ein und spaltet sich in ${b1[0]}-${b1[2]}, ein zweites Bruchstück und ${k.k} Neutronen. Welche Massenzahl hat das zweite Bruchstück?`,
       correct: A2, tolerance: 0.01,
-      hinweis: hinweisAus(e2Fehler(k), 0.01),
+      hinweis: hinweisAus(e1Fehler(k), 0.01),
       tipps: ["Die Massenzahlen müssen links und rechts dieselbe Summe ergeben.", `Links: 235 + 1. Rechts: ${b1[2]} + A + ${k.k} · 1.`],
       musterloesungHtml: `${nuklid(235, 92, "U")} + ${nuklid(1, 0, "n")} → ${nuklid(b1[2], b1[1], SYMBOL[b1[1]])} + ${nuklid("A", 92 - b1[1], SYMBOL[92 - b1[1]])} + ${k.k} ${nuklid(1, 0, "n")}<br>oben: 235 + 1 = ${b1[2]} + A + ${k.k} → A = 236 − ${b1[2]} − ${k.k} = <strong>${A2}</strong> (${b2[0]}-${A2}, Ordnungszahl 92 − ${b1[1]} = ${92 - b1[1]})`,
     };
   },
 };
 
-// ---------- M1: zusätzliche Krebsfälle ----------
+// ---------- E2: Spaltungen in einer Generation ----------
 
-function m1Fehler({ N, H }) {
+function e2Fehler({ n, w, g }) {
   return [
-    [N * 0.05 * H, "Die Dosis steht in mSv. Das Risiko gilt je Sievert: erst umrechnen, 1 mSv = 0,001 Sv."],
-    [(N * 5 * H) / 1000, "5 % sind 0,05, nicht 5 — sonst kämen mehr Fälle heraus, als Menschen da sind."],
-    [(5 * H) / 1000, "Das ist das zusätzliche Risiko je Person in Prozent. Gefragt ist, wie viele von den Menschen es im Mittel trifft."],
-    [(N * 0.05 * H) / 1e6, "Zweimal umgerechnet: 1 mSv = 0,001 Sv, nicht 0,000001 Sv."],
+    [n * w * g, `Linear gerechnet: Es kommen nicht in jeder Generation gleich viele Spaltungen dazu — jede hat ${w}-mal so viele wie die vorige.`],
+    [n * w ** (g - 1), `Eine Generation zu wenig: Von Generation 0 bis Generation ${g} wird ${g}-mal mit ${w} malgenommen.`],
+    [n * w ** (g + 1), `Eine Generation zu viel: Von Generation 0 bis Generation ${g} wird ${g}-mal mit ${w} malgenommen.`],
+    [n === 1 ? NaN : w ** g, `Am Anfang steht nicht eine Spaltung, es sind ${n}: ${w}<sup>${g}</sup> noch mit ${n} malnehmen.`],
   ];
 }
-const M1_KANDIDATEN = spaeter(() => {
-  const l = [];
-  for (const N of [1000, 2000, 4000, 5000, 10000, 20000, 40000, 50000, 100000]) for (const H of [2, 4, 5, 10, 20, 40, 50, 100, 200]) {
-    const f = (N * 0.05 * H) / 1000;
-    if (glatt(f, 1) && f >= 0.5) l.push({ N, H });
-  }
-  return l;
-});
-const M1 = {
-  schwierigkeit: "mittel",
-  titel: "Wie viele zusätzliche Krebsfälle?",
-  abschnitt: "sec-schaeden",
+const E2_KANDIDATEN = spaeter(() => [1, 2, 4, 5, 10, 20].flatMap((n) => [2, 3].flatMap((w) => [3, 4, 5, 6].map((g) => ({ n, w, g })))));
+const E2 = {
+  schwierigkeit: "einfach",
+  titel: "Spaltungen in einer Generation",
+  abschnitt: "sec-kettenreaktion",
   generate() {
-    const k = ohneKollision(M1_KANDIDATEN(), (k) => werteVon((k.N * 0.05 * k.H) / 1000, m1Fehler(k)), 0.11);
-    const { N, H } = k, sv = H / 1000, f = N * 0.05 * sv;
+    const k = ohneKollision(E2_KANDIDATEN(), (k) => werteVon(k.n * k.w ** k.g, e2Fehler(k)), 0.5);
+    const { n, w, g } = k, reihe = Array.from({ length: g + 1 }, (_, i) => num(n * w ** i)).join(" → ");
     return {
-      promptHtml: `${num(N)} Menschen nehmen je die Äquivalenzdosis ${H} mSv zusätzlich auf. Das Risiko, später an Krebs zu sterben, steigt um 5 % je Sievert. Wie viele zusätzliche Krebstodesfälle erwartet man unter ihnen im Mittel?`,
-      correct: f, tolerance: 0.051,
-      hinweis: hinweisAus(m1Fehler(k), 0.051),
-      tipps: [`Die Dosis in Sievert: ${H} mSv = ${num(sv, 3)} Sv.`, "Zusätzliches Risiko je Person = 5 % · H in Sv; dann mit der Zahl der Menschen malnehmen."],
-      musterloesungHtml: `H = ${H} mSv = ${num(sv, 3)} Sv; Risiko je Person: 0,05 · ${num(sv, 3)} = ${num(0.05 * sv, 5)} = ${num(5 * sv, 3)} %<br>Fälle: ${num(N)} · ${num(0.05 * sv, 5)} = <strong>${num(f, 1)}</strong><br>Frühschäden gibt es bei ${H} mSv nicht — die Dosis liegt unter etwa 500 mSv.`,
+      promptHtml: `Eine Kettenreaktion beginnt in Generation 0 mit ${n === 1 ? "1 Spaltung" : `${n} Spaltungen`}. Jede Spaltung löst ${w} weitere aus. Wie viele Spaltungen finden in Generation ${g} statt?`,
+      correct: n * w ** g, tolerance: 0.01,
+      hinweis: hinweisAus(e2Fehler(k), 0.01),
+      tipps: [`Generation 1 hat ${w}-mal so viele Spaltungen wie Generation 0, Generation 2 wieder ${w}-mal so viele …`, `Nimm ${g}-mal mit ${w} mal.`],
+      musterloesungHtml: `${reihe}<br>${n === 1 ? "" : `${n} · `}${w}<sup>${g}</sup> = ${n === 1 ? "" : `${n} · ${num(w ** g)} = `}<strong>${num(n * w ** g)}</strong> Spaltungen in Generation ${g}`,
     };
   },
 };
 
-// ---------- M2: Massendefekt einer Fusion ----------
+// ---------- M1: Massendefekt einer Fusion ----------
 
 const MASSEN = { D: ["Deuterium", 2.014102], T: ["Tritium", 3.016049], He3: ["Helium-3", 3.016029], He4: ["Helium-4", 4.002602], n: ["Neutron", 1.008665], H: ["Wasserstoff-1", 1.007825], Li7: ["Lithium-7", 7.016003] };
 // Echte Reaktionen leichter Kerne: die beiden Zweige von D + D, der letzte Schritt in der Sonne (He-3 + He-3) und Lithium-7 mit
 // einem Proton, die erste künstliche Kernumwandlung mit beschleunigten Teilchen (1932).
 const FUSIONEN = [[["D", "T"], ["He4", "n"]], [["D", "D"], ["He3", "n"]], [["D", "D"], ["T", "H"]], [["D", "He3"], ["He4", "H"]], [["T", "T"], ["He4", "n", "n"]],
   [["He3", "He3"], ["He4", "H", "H"]], [["Li7", "H"], ["He4", "He4"]]];
-const M2_KANDIDATEN = FUSIONEN.map(([vor, nach]) => ({ vor, nach }));
+const M1_KANDIDATEN = FUSIONEN.map(([vor, nach]) => ({ vor, nach }));
 const summe = (l) => l.reduce((a, x) => a + MASSEN[x][1], 0);
 const r6 = (x) => Math.round(x * 1e6) / 1e6;
-function m2Fehler({ vor, nach }) {
+function m1Fehler({ vor, nach }) {
   return [
     [r6(summe(vor) - summe(nach.slice(0, -1))), `Das letzte Teilchen nachher (${MASSEN[nach[nach.length - 1]][0]}) fehlt: Alle Teilchen nachher zählen mit.`],
     [r6(summe(nach) - summe(vor)), "Umgekehrt: Vorher ist die Masse größer, Δm = vorher − nachher."],
@@ -137,18 +93,51 @@ function m2Fehler({ vor, nach }) {
   ];
 }
 const lesbar = (l) => l.map((x) => `${MASSEN[x][0]} (${num(MASSEN[x][1], 6)} u)`).join(" + ");
-const M2 = {
+const M1 = {
   schwierigkeit: "mittel",
   titel: "Massendefekt einer Fusion",
   abschnitt: "sec-fusion",
   generate() {
-    const k = pick(M2_KANDIDATEN), { vor, nach } = k, dm = r6(summe(vor) - summe(nach));
+    const k = pick(M1_KANDIDATEN), { vor, nach } = k, dm = r6(summe(vor) - summe(nach));
     return {
       promptHtml: `Bei einer Kernfusion reagieren ${lesbar(vor)} zu ${lesbar(nach)}. Wie groß ist der Massendefekt (in u)?`,
       correct: dm, tolerance: 0.0000051,
-      hinweis: hinweisAus(m2Fehler(k), 0.0000051),
+      hinweis: hinweisAus(m1Fehler(k), 0.0000051),
       tipps: ["Massendefekt = Masse vorher − Masse nachher.", "Zähle alle Teilchen auf jeder Seite zusammen, auch Neutronen."],
       musterloesungHtml: `vorher: ${vor.map((x) => num(MASSEN[x][1], 6)).join(" u + ")} u = ${num(summe(vor), 6)} u<br>nachher: ${nach.map((x) => num(MASSEN[x][1], 6)).join(" u + ")} u = ${num(summe(nach), 6)} u<br>Δm = ${num(summe(vor), 6)} u − ${num(summe(nach), 6)} u = <strong>${num(dm, 6)} u</strong>`,
+    };
+  },
+};
+
+// ---------- M2: Energie aus verschmolzenem Wasserstoff ----------
+
+// In der Sonne werden 0,7 % der Masse zu Energie: Aus 1 mg Wasserstoff werden 0,007 mg = 7 · 10⁻⁹ kg, das sind 6,3 · 10⁸ J.
+// Gefragt ist in Millionen J, dann geht die Rechnung ohne Zehnerpotenz im Eingabefeld auf.
+const jeMg = 0.007 * 1e-6 * 9e16 / 1e6;   // Millionen J je mg Wasserstoff: 630
+function m2Fehler({ m }) {
+  const E = m * jeMg;
+  return [
+    [E * 100, "0,7 % sind 0,007, nicht 0,7: Durch 100 teilen."],
+    [E / 0.007, "Nicht die ganze Masse wird zu Energie, nur 0,7 % davon."],
+    [E * 1000, "Milligramm in Kilogramm: 1 mg = 0,000001 kg = 10<sup>−6</sup> kg, nicht 10<sup>−3</sup> kg."],
+    [m * 0.007 * 1e-6 * 3e8, "c steht in E = Δm · c² im Quadrat: mit 9 · 10<sup>16</sup> m²/s² malnehmen, nicht mit 3 · 10<sup>8</sup> m/s."],
+    [E * 1e6, "Das ist die Energie in Joule. Gefragt ist sie in Millionen Joule: durch 1.000.000 teilen."],
+  ];
+}
+const M2_KANDIDATEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50].map((m) => ({ m }));
+const M2 = {
+  schwierigkeit: "mittel",
+  titel: "Energie aus Wasserstoff",
+  abschnitt: "sec-fusion",
+  generate() {
+    const k = ohneKollision(M2_KANDIDATEN, (k) => werteVon(k.m * jeMg, m2Fehler(k)), 0.02);
+    const { m } = k, E = Math.round(m * jeMg), dmMg = m * 0.007;
+    return {
+      promptHtml: `Im Inneren der Sonne verschmelzen ${m} mg Wasserstoff zu Helium. Dabei werden 0,7 % der Masse zu Energie. Wie viel Energie (in Millionen J) wird frei? Rechne mit c = 3 · 10<sup>8</sup> m/s.`,
+      correct: E, tolerance: 0.51,
+      hinweis: (roh, w) => (m2Fehler(k).find(([x]) => Number.isFinite(w) && Math.abs(w - x) <= Math.max(1e-9, Math.abs(x) * 1e-3)) || [0, ""])[1],
+      tipps: ["Erst der Massendefekt: Δm = m · 0,007, dann in Kilogramm umrechnen (1 mg = 10<sup>−6</sup> kg).", "E = Δm · c² mit c² = 9 · 10<sup>16</sup> m²/s². Eine Million J sind 10<sup>6</sup> J."],
+      musterloesungHtml: `Δm = ${m} mg · 0,007 = ${num(dmMg, 3)} mg = ${zehner(dmMg * 1e-6, 2)} kg<br>E = Δm · c² = ${zehner(dmMg * 1e-6, 2)} kg · 9 · 10<sup>16</sup> m²/s² = ${zehner(E * 1e6, 3)} J = <strong>${num(E)} Millionen J</strong>`,
     };
   },
 };
@@ -246,39 +235,36 @@ const K1 = {
   },
 };
 
-// ---------- K2: höchste Aufenthaltsdauer ----------
+// ---------- K2: Uranverbrauch eines Reaktors ----------
 
-function k2Fehler({ R1, d, n, D }) {
-  const mit = (R1 / (d * d)) / 2 ** n;
+// Gerechnet wird mit 0,08 % (auf der Seite „knapp 0,08 %“): Dann geht alles auf — je Milliarde Joule in jeder Sekunde und je
+// Tag 1,2 kg. Das trifft die Größe eines wirklichen Reaktors (rund 3 bis 4 Milliarden Joule je Sekunde, gut 3 kg am Tag).
+const TAG = 86400;
+function k2Fehler({ P, t }) {
+  const m = (P * 1e9 * t * TAG) / 9e16 / 0.0008;
   return [
-    [d === 1 ? NaN : (D / ((R1 / d) / 2 ** n)) * 60, "Der Abstand wirkt im Quadrat: Die Dosisleistung in d ist die in 1 m mal (1 m : d)²."],
-    [n === 0 ? NaN : (D / (R1 / (d * d))) * 60, "Die Bleiplatten fehlen: Jede halbiert die Dosisleistung."],
-    [D / mit, "Das ist die Zeit in Stunden. Gefragt ist sie in Minuten: mal 60."],
-    [d === 1 ? NaN : (D / (R1 / 2 ** n)) * 60, "Mit der Dosisleistung in 1 m gerechnet — im größeren Abstand ist sie kleiner."],
+    [m * 0.0008, "Das ist der Massendefekt. Er ist nur 0,08 % des gespaltenen Urans: noch durch 0,0008 teilen."],
+    [m / 60, "Die Zeit gehört in Sekunden: 1 d = 24 · 60 · 60 s = 86.400 s, nicht 24 · 60."],
+    [m * 1000, "Das ist die Masse in Gramm. Gefragt ist sie in Kilogramm."],
+    [m / 100, "0,08 % sind 0,0008, nicht 0,08."],
+    [t === 1 ? NaN : m / t, `Das reicht für einen Tag. Gefragt ist nach ${t} Tagen.`],
   ];
 }
-const K2_KANDIDATEN = spaeter(() => {
-  const l = [];
-  for (const R1 of [20, 40, 80, 160]) for (const d of [1, 2, 4]) for (const n of [0, 1, 2]) for (const D of [5, 10, 20, 50]) {
-    const t = (D / ((R1 / (d * d)) / 2 ** n)) * 60;
-    if (glatt(t, 2) && t <= 2400) l.push({ R1, d, n, D });
-  }
-  return l;
-});
+const K2_KANDIDATEN = spaeter(() => [1, 1.5, 2, 2.5, 3, 3.5, 4].flatMap((P) => [1, 2, 5, 7, 10, 30].map((t) => ({ P, t }))));
 const K2 = {
   schwierigkeit: "komplex",
-  titel: "Wie lange darf man bleiben?",
-  abschnitt: "sec-strahlenschutz",
+  titel: "Wie viel Uran verbraucht der Reaktor?",
+  abschnitt: ["sec-spaltung", "sec-kraftwerk"],
   generate() {
-    const k = ohneKollision(K2_KANDIDATEN(), (k) => werteVon((k.D / ((k.R1 / (k.d * k.d)) / 2 ** k.n)) * 60, k2Fehler(k)), 0.02);
-    const { R1, d, n, D } = k, dl = (R1 / (d * d)) / 2 ** n, t = (D / dl) * 60;
-    const blei = n === 0 ? "ohne Abschirmung" : n === 1 ? "hinter 1 Bleiplatte, die die Dosisleistung halbiert" : `hinter ${n} Bleiplatten, von denen jede die Dosisleistung halbiert`;
+    const soll = ({ P, t }) => 1.2 * P * t;
+    const k = ohneKollision(K2_KANDIDATEN(), (k) => werteVon(soll(k), k2Fehler(k)).map((x) => Math.log10(x)), 0.004);
+    const { P, t } = k, E = P * 1e9 * t * TAG, dm = E / 9e16, m = soll(k);
     return {
-      promptHtml: `Ein kleines γ-Präparat hat in 1 m Abstand die Dosisleistung ${R1} µSv/h. Caroline arbeitet in ${d} m Abstand ${blei}. Wie lange (in min) darf sie bleiben, wenn ihre Dosis höchstens ${D} µSv betragen soll?`,
-      correct: r2(t), tolerance: TOL,
-      hinweis: hinweisAus(k2Fehler(k)),
-      tipps: ["Erst die Dosisleistung an ihrem Platz: · (1 m : d)², dann für jede Bleiplatte halbieren.", "Zeit = Dosis : Dosisleistung — in Stunden, dann in Minuten."],
-      musterloesungHtml: `Dosisleistung: ${R1} µSv/h · (1 : ${d})²${n ? ` · (½)<sup>${n}</sup>` : ""} = ${num(dl, 4)} µSv/h<br>Zeit: ${D} µSv : ${num(dl, 4)} µSv/h = ${num(D / dl, 4)} h = <strong>${zwei(t)} min</strong><br>Probe: ${num(dl, 4)} µSv/h · ${num(D / dl, 4)} h = ${D} µSv ✓`,
+      promptHtml: `In einem Kernreaktor setzen die Spaltungen in jeder Sekunde ${zehner(P * 1e9, 1)} J frei. Wie viel Uran-235 (in kg) wird in ${t === 1 ? "1 Tag" : `${t} Tagen`} gespalten? 0,08 % seiner Masse werden zu Energie; rechne mit c = 3 · 10<sup>8</sup> m/s.`,
+      correct: Math.round(m * 100) / 100, tolerance: TOL,
+      hinweis: (roh, w) => (k2Fehler(k).find(([x]) => Number.isFinite(w) && Math.abs(w - x) <= Math.abs(x) * 2e-3) || [0, ""])[1],
+      tipps: ["Erst die Energie: Energie je Sekunde mal Zeit in Sekunden (1 d = 86.400 s).", "Δm = E : c². Das sind 0,08 % der gespaltenen Masse: Uran = Δm : 0,0008."],
+      musterloesungHtml: `E = ${zehner(P * 1e9, 1)} J/s · ${t === 1 ? "" : `${t} · `}86.400 s = ${zehner(E, 4)} J<br>Δm = E : c² = ${zehner(E, 4)} J : (9 · 10<sup>16</sup> m²/s²) = ${zehner(dm, 3)} kg<br>Uran: ${zehner(dm, 3)} kg : 0,0008 = <strong>${num(m, 2)} kg</strong><br>Probe: ${num(m, 2)} kg · 0,0008 · 9 · 10<sup>16</sup> m²/s² = ${zehner(m * 0.0008 * 9e16, 4)} J ✓`,
     };
   },
 };

@@ -19,14 +19,14 @@
 </nav>
 <header class="page-header">
   <h1>Atome und ihre Strahlung</h1>
-  <p>Ein Selbstlernpfad: der Streuversuch, Protonen und Neutronen im Kern, ionisierende Strahlung messen, α-, β- und γ-Strahlung, Zerfallsgleichungen in der Nuklidkarte und die Halbwertszeit — mit Kontrollfragen und acht Übungsaufgaben.</p>
+  <p>Ein Selbstlernpfad: der Streuversuch, Protonen und Neutronen im Kern, ionisierende Strahlung messen, α-, β- und γ-Strahlung, Zerfallsgleichungen in der Nuklidkarte, die Halbwertszeit, Energiedosis und Äquivalenzdosis, Früh- und Spätschäden und der Strahlenschutz — mit Kontrollfragen und zwölf Übungsaufgaben.</p>
 </header>
 
 <main class="menu-main">
 
   <section class="card">
     <h2>Worum geht es hier?</h2>
-    <p>Alles um dich herum besteht aus Atomen — winzigen Teilchen, die man nicht sehen kann. Trotzdem weiß man genau, wie sie gebaut sind, und man weiß, dass manche Atome von selbst Strahlung aussenden. Am Ende kannst du:</p>
+    <p>Alles um dich herum besteht aus Atomen — winzigen Teilchen, die man nicht sehen kann. Trotzdem weiß man genau, wie sie gebaut sind, und man weiß, dass manche Atome von selbst Strahlung aussenden. Diese Strahlung kann Körperzellen schädigen — auch darum geht es: wie man den Schaden misst und wie man sich schützt. Am Ende kannst du:</p>
     <ul class="lern-intro-list">
       <li>erklären, wie der <span class="term">Streuversuch</span> zeigt, dass ein Atom aus einem winzigen Kern und einer Hülle besteht</li>
       <li>den Aufbau eines Atomkerns aus <span class="term">Protonen</span> und <span class="term">Neutronen</span> beschreiben und Nuklide und <span class="term">Isotope</span> angeben</li>
@@ -34,6 +34,9 @@
       <li><span class="term">α-, β- und γ-Strahlung</span> unterscheiden und sagen, wovon sie abgeschirmt werden</li>
       <li><span class="term">Zerfallsgleichungen</span> aufstellen und Zerfälle in der <span class="term">Nuklidkarte</span> verfolgen</li>
       <li>mit der <span class="term">Halbwertszeit</span> rechnen</li>
+      <li>die <span class="term">Energiedosis</span> in Gray und die <span class="term">Äquivalenzdosis</span> in Sievert berechnen und erklären, warum α-Strahlung stärker zählt</li>
+      <li><span class="term">Frühschäden</span> und <span class="term">Spätschäden</span> unterscheiden und das zusätzliche Krebsrisiko einer Dosis abschätzen</li>
+      <li>die Regeln des <span class="term">Strahlenschutzes</span> anwenden: Abstand, Abschirmung, Aufenthaltsdauer</li>
     </ul>
     <p class="hinweis-box">💡 Du brauchst das <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Teilchenmodell</a> aus der Klasse 8, aus der Mathematik den <a href="../../../mathematik/grundwissen-5-10/02-geometrie/10-kreisberechnungen/index.html#sec-flaeche">Flächeninhalt des Kreises</a>, <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-begriff">Potenzen</a> und das <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/02-zufall-und-wahrscheinlichkeit/index.html#sec-grosse-zahlen">Gesetz der großen Zahlen</a>.</p>
   </section>
@@ -250,22 +253,115 @@
     <div class="quiz" id="quiz-halbwertszeit"></div>
   </section>
 
+  <!-- 7. Energiedosis und Äquivalenzdosis -->
+  <section class="card" id="sec-dosis">
+    <h2>7. Energiedosis und Äquivalenzdosis</h2>
+    <p>Ionisierende Strahlung gibt beim Weg durch den Körper Energie ab: Sie ionisiert Atome und zerstört Moleküle, auch das Erbgut in den Zellen. Wie viel Energie E ein Körper der Masse m aufnimmt, misst die <span class="term">Energiedosis D</span> = E : m. Ihre Einheit ist das <span class="term">Gray (Gy)</span>: 1 Gy = 1 J/kg, ein Joule je Kilogramm. Kleinere Einheiten sind das <span class="term">Millijoule</span> (1 mJ = 0,001 J) und das <span class="term">Milligray</span> (1 mGy = 0,001 Gy). Doch dieselbe Energie schadet nicht immer gleich: α-Teilchen ionisieren am stärksten (Abschnitt 4): Im Körper geben sie ihre ganze Energie auf einem Weg von wenigen hundertstel Millimetern ab und zerstören in einer Zelle viele Moleküle dicht nebeneinander — das kann die Zelle kaum reparieren. Deshalb bewertet man die Energiedosis mit dem <span class="term">Strahlungs-Wichtungsfaktor w<sub>R</sub></span> (R für die Strahlung): 20 für α-Strahlung, 1 für β- und γ-Strahlung. So entsteht die <span class="term">Äquivalenzdosis H</span> = w<sub>R</sub> · D (auch Äquivalentdosis genannt). Ihre Einheit ist das <span class="term">Sievert (Sv)</span>; kleinere Einheiten sind das <span class="term">Millisievert</span> (1 mSv = 0,001 Sv) und das <span class="term">Mikrosievert</span> (1 µSv = 0,001 mSv). Stell ein, wie viel Energie der Körper aufnimmt und wie schwer er ist.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Aufgenommene Energie E: <input type="range" id="dq-e" min="1" max="100" step="1" value="20" style="vertical-align:middle;width:9rem"> <span id="dq-e-anzeige" class="wert farbe-orange"></span></label>
+        <!-- Die Masse in Stufen: Mit 10, 20, 25, 40, 50, 80 und 100 kg geht E : m für jedes ganze E in Millijoule auf
+             höchstens vier Nachkommastellen auf — die Bilanz zeigt dann genaue Werte, und 20 · D passt zu D. -->
+        <label>Masse m: <input type="range" id="dq-m" min="0" max="6" step="1" value="4" style="vertical-align:middle;width:7rem"> <span id="dq-m-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="dq-mount"></div>
+      <div class="th-bilanz" id="dq-bilanz"></div>
+      <div id="dq-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Energiedosis und Äquivalenzdosis</span>
+      <div class="formula-block">D = <span class="bruch gross"><span class="z">E</span><span class="n">m</span></span> in Gy = J/kg &nbsp;&nbsp;&nbsp; H = w<sub>R</sub> · D in Sv</div>
+      Die Energiedosis sagt, wie viel Energie jedes Kilogramm aufnimmt; die Äquivalenzdosis sagt, wie stark diese Energie dem Körper schadet. Der Strahlungs-Wichtungsfaktor w<sub>R</sub> ist für α-Strahlung 20, für β-, γ- und Röntgenstrahlung 1, für Neutronen je nach ihrer Energie 2,5 bis 20. Wenn von „Dosis“ die Rede ist, ist meist die Äquivalenzdosis in Sievert gemeint.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — dieselbe Energie, verschiedene Strahlung</span>
+      Ein Mensch mit 80 kg nimmt durch γ-Strahlung die Energie 0,16 J auf. D = 0,16 J : 80 kg = 0,002 Gy = 2 mGy, H = 1 · 2 mGy = 2 mSv — etwa so viel, wie ein Mensch in Deutschland im Mittel in einem Jahr aus natürlichen Quellen aufnimmt (2,1 mSv). Käme dieselbe Energie als α-Strahlung, wären es H = 20 · 2 mGy = 40 mSv.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Gray und Sievert sind nicht dasselbe</span>
+      Gray misst die aufgenommene Energie je Kilogramm, Sievert die Wirkung auf den Körper. Nur bei β- und γ-Strahlung sind die Zahlenwerte gleich. Bei α-Strahlung ist die Äquivalenzdosis 20-mal so groß wie die Energiedosis: 1 mGy α-Strahlung sind 20 mSv.
+    </div>
+    <div class="quiz" id="quiz-dosis"></div>
+  </section>
+
+  <!-- 8. Früh- und Spätschäden -->
+  <section class="card" id="sec-schaeden">
+    <h2>8. Früh- und Spätschäden</h2>
+    <p>Strahlung schadet auf zwei Arten. Nimmt der ganze Körper in kurzer Zeit eine sehr große Dosis auf, sterben so viele Zellen, dass man innerhalb von Stunden bis Wochen krank wird: <span class="term">Frühschäden</span>, die <span class="term">Strahlenkrankheit</span>. Sie treten erst oberhalb einer <span class="term">Schwellendosis</span> von etwa 500 mSv auf, und je größer die Dosis, desto schwerer sind sie. Kleine Dosen machen nicht krank — aber eine einzelne veränderte Zelle kann Jahre oder Jahrzehnte später zu Krebs werden, und Schäden am Erbgut könnten an Kinder weitergegeben werden: <span class="term">Spätschäden</span>. Für sie gibt es keine Schwelle. Mit der Dosis wächst nur die Wahrscheinlichkeit, nicht die Schwere: Nach heutiger Schätzung steigt das Risiko, später an Krebs zu sterben, um etwa 5 % je Sievert. Auf der Dosisleiter unten ist jeder große Strich zehnmal so viel wie der vorige — so passen ein Röntgenbild und eine tödliche Dosis in ein Bild. Schieb die Äquivalenzdosis H, die der ganze Körper kurz hintereinander aufnimmt, die Leiter hinauf.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <!-- Stufen 1, 2, 5, 10, … von 0,01 mSv bis 10.000 mSv: Auf der Leiter liegen die Zehnerpotenzen gleich weit auseinander. -->
+        <label>Äquivalenzdosis H: <input type="range" id="sd-h" min="0" max="18" step="1" value="9" style="vertical-align:middle;width:12rem"> <span id="sd-h-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="sd-mount"></div>
+      <div class="th-bilanz" id="sd-bilanz"></div>
+      <div id="sd-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Früh- und Spätschäden</span>
+      <strong>Frühschäden</strong> (Strahlenkrankheit) treten erst oberhalb einer Schwellendosis auf, kurz nachdem der ganze Körper die Dosis aufgenommen hat: ab etwa 500 mSv ein verändertes Blutbild, ab etwa 1000 mSv Übelkeit und Erbrechen, ab etwa 3000 mSv Haarausfall. Bei etwa 4000 mSv stirbt ohne Behandlung die Hälfte der Betroffenen. Je größer die Dosis, desto schwerer der Schaden.
+      <strong>Spätschäden</strong> (Krebs, Leukämie, Schäden am Erbgut) zeigen sich erst nach Jahren. Es gibt keine Schwelle; mit der Dosis wächst die Wahrscheinlichkeit:
+      <div class="formula-block">zusätzliches Risiko, an Krebs zu sterben ≈ 5 % je Sievert · H</div>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — eine Computertomographie</span>
+      Eine Computertomographie (CT) des Bauchs bringt etwa 10 mSv = 0,01 Sv. Frühschäden: keine, denn 10 mSv liegen weit unter 500 mSv. Spätschäden: Das Risiko steigt um 5 % · 0,01 = 0,05 %. Von 10.000 Menschen mit dieser Untersuchung sterben deshalb im Mittel 10.000 · 0,05 % = 5 zusätzlich an Krebs. Zum Vergleich: Ohnehin stirbt in Deutschland fast jeder vierte Mensch an Krebs. Deshalb wird eine CT nur gemacht, wenn ihr Nutzen größer ist als dieses kleine Risiko.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — unter der Schwelle heißt nicht ohne Risiko</span>
+      Unterhalb von etwa 500 mSv gibt es keine Frühschäden, Spätschäden bleiben aber möglich: Sie haben keine Schwelle. Auch Grenzwerte schließen das Risiko nicht aus, sie halten es klein. Umgekehrt macht eine Röntgenaufnahme nicht strahlenkrank — dafür ist ihre Dosis mehr als zehntausendmal zu klein.
+    </div>
+    <div class="quiz" id="quiz-schaeden"></div>
+  </section>
+
+  <!-- 9. Strahlenschutz -->
+  <section class="card" id="sec-strahlenschutz">
+    <h2>9. Strahlenschutz</h2>
+    <p>Weil auch kleine Dosen ein kleines Risiko für Spätschäden bedeuten, hält man jede Dosis so klein wie möglich. Die <span class="term">Dosisleistung</span> ist die Dosis je Stunde, etwa in µSv/h; die Dosis ist dann Dosisleistung mal Zeit. Ein kleines Präparat, das γ-Strahlung aussendet, hat hier in 1 m Abstand die Dosisleistung 40 µSv/h. Stell ein, wie weit du weg bist, wie lange du bleibst und wie viele Bleiplatten dazwischen stehen. Jede ist 1 cm dick und halbiert γ-Strahlung, wie in Abschnitt 4.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Abstand d: <input type="range" id="ss-d" min="0.5" max="4" step="0.5" value="1" style="vertical-align:middle;width:8rem"> <span id="ss-d-anzeige" class="wert farbe-blau"></span></label>
+        <label>Aufenthalt t: <input type="range" id="ss-t" min="5" max="120" step="5" value="30" style="vertical-align:middle;width:8rem"> <span id="ss-t-anzeige" class="wert farbe-orange"></span></label>
+        <label>Bleiplatten: <input type="range" id="ss-blei" min="0" max="4" step="1" value="0" style="vertical-align:middle;width:6rem"> <span id="ss-blei-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="ss-mount"></div>
+      <div class="th-bilanz" id="ss-bilanz"></div>
+      <div id="ss-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Strahlenschutz</span>
+      Dosis = Dosisleistung · Zeit. Für ein kleines γ-Präparat gilt:
+      <div class="formula-block">Dosisleistung in d = Dosisleistung in 1 m · <span class="bruch gross"><span class="z">(1 m)²</span><span class="n">d²</span></span> &nbsp;&nbsp;&nbsp; doppelter Abstand: ein Viertel</div>
+      Die vier Regeln des Strahlenschutzes: <strong>Abstand</strong> halten, <strong>Abschirmung</strong> nutzen, <strong>Aufenthaltsdauer</strong> kurz halten, <strong>Aktivität</strong> so klein wie möglich wählen. In Deutschland nimmt jeder Mensch aus natürlichen Quellen (Boden, Radon in der Luft, Weltall, Nahrung) im Mittel etwa 2,1 mSv im Jahr auf. Für die Bevölkerung darf durch künstliche Strahlung höchstens 1 mSv im Jahr dazukommen; die Medizin ist davon ausgenommen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwei Meter Abstand</span>
+      In 2 m Abstand ist die Dosisleistung 40 µSv/h · 1 : 2² = 40 µSv/h : 4 = 10 µSv/h. Wer dort 30 min = 0,5 h bleibt, nimmt 10 µSv/h · 0,5 h = 5 µSv auf. Das sind 5 : 2100 ≈ 0,24 % der natürlichen Jahresdosis von 2100 µSv.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — doppelter Abstand, ein Viertel der Dosis</span>
+      Wie das Licht einer Lampe verteilt sich die Strahlung bei doppeltem Abstand auf eine Fläche, die doppelt so breit und doppelt so hoch ist — also viermal so groß. Die Dosisleistung sinkt deshalb auf ein Viertel, nicht auf die Hälfte. Abstand ist deshalb der wirksamste und billigste Schutz.
+    </div>
+    <p class="hinweis-box">💡 Strahlung in der Medizin: Röntgenbilder zeigen Knochen, Strahlentherapie zerstört Krebszellen, und radioaktive Stoffe mit kurzer Halbwertszeit machen sichtbar, wie Organe arbeiten. Auch hier gilt: so wenig Dosis wie möglich, so viel wie nötig.</p>
+    <div class="quiz" id="quiz-strahlenschutz"></div>
+  </section>
+
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
-    <h2>7. Zusammenhänge</h2>
+    <h2>10. Zusammenhänge</h2>
     <ul class="vernetzung-liste">
       <li><strong>Baut auf:</strong> <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Dem Teilchenmodell</a> aus der Klasse 8 — jetzt bekommen die Teilchen einen inneren Aufbau aus Kern und Hülle.</li>
       <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/02-geometrie/10-kreisberechnungen/index.html#sec-flaeche">Dem Flächeninhalt des Kreises</a> — die Trefferwahrscheinlichkeit im Streuversuch ist ein Verhältnis zweier Kreisflächen.</li>
-      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-begriff">Potenzen</a> — nach k Halbwertszeiten ist (½)<sup>k</sup> übrig.</li>
-      <li><strong>Gleiche Struktur:</strong> Wie beim <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/02-zufall-und-wahrscheinlichkeit/index.html#sec-grosse-zahlen">Gesetz der großen Zahlen</a> ist der einzelne Zerfall Zufall, die Zählrate bei langer Messung und die Halbwertszeit bei vielen Kernen aber verlässlich.</li>
-      <li><strong>Führt weiter zu:</strong> <a href="kernenergie.html">Thema 2 „Nutzen und Gefahren der Kernenergie“</a> — wie man sich vor Strahlung schützt und wie Kernspaltung und Kernfusion Energie freisetzen.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-begriff">Potenzen</a> — nach k Halbwertszeiten ist (½)<sup>k</sup> übrig, und auf der Dosisleiter ist jeder große Strich zehnmal so viel wie der vorige.</li>
+      <li><strong>Gleiche Struktur:</strong> Wie beim <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/02-zufall-und-wahrscheinlichkeit/index.html#sec-grosse-zahlen">Gesetz der großen Zahlen</a> ist der einzelne Zerfall Zufall, die Zählrate bei langer Messung und die Halbwertszeit bei vielen Kernen aber verlässlich. Genauso die Spätschäden: Wen es trifft, weiß niemand, wie viele es unter vielen Menschen im Mittel sind, lässt sich abschätzen.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="kernenergie.html">Thema 2 „Nutzen und Gefahren der Kernenergie“</a> — wie Kernspaltung und Kernfusion Energie freisetzen und was mit dem radioaktiven Abfall geschieht.</li>
     </ul>
   </section>
 
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
-    <h2>8. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Kern-Hülle-Modell, Nuklide und Isotope, Zählrate und Nullrate, die drei Strahlungsarten, Zerfallsgleichungen mit der Nuklidkarte und die Halbwertszeit; Energiedosis und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz, Kernspaltung mit dem Massendefekt, Kettenreaktion, Kraftwerk und Abfall und die Kernfusion — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte der zweiten Seite stehen gestrichelt darin.</p>
+    <h2>11. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Kern-Hülle-Modell, Nuklide und Isotope, Zählrate und Nullrate, die drei Strahlungsarten, Zerfallsgleichungen mit der Nuklidkarte, die Halbwertszeit, Energiedosis und Äquivalenzdosis, Früh- und Spätschäden und Strahlenschutz; Kernspaltung mit dem Massendefekt, Kettenreaktion, Kraftwerk und Abfall und die Kernfusion — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte der zweiten Seite stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -273,8 +369,8 @@
 
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
-    <h2>9. Übungsaufgaben</h2>
-    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <h2>12. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 13,75. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -290,6 +386,9 @@
       <li data-abschnitt="sec-strahlungsarten">Ich kann α-, β- und γ-Strahlung unterscheiden und sagen, wovon sie abgeschirmt werden.</li>
       <li data-abschnitt="sec-nuklidkarte">Ich kann Zerfallsgleichungen aufstellen und Zerfälle in der Nuklidkarte verfolgen.</li>
       <li data-abschnitt="sec-halbwertszeit">Ich kann mit der Halbwertszeit rechnen.</li>
+      <li data-abschnitt="sec-dosis">Ich kann die Energiedosis in Gray und die Äquivalenzdosis in Sievert berechnen und erklären, warum α-Strahlung stärker zählt.</li>
+      <li data-abschnitt="sec-schaeden">Ich kann Früh- und Spätschäden unterscheiden und das zusätzliche Krebsrisiko einer Dosis abschätzen.</li>
+      <li data-abschnitt="sec-strahlenschutz">Ich kann die Regeln des Strahlenschutzes anwenden: Abstand, Abschirmung, Aufenthaltsdauer.</li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -305,6 +404,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="atome-und-strahlung.js?v=1"></script>
+<script type="module" src="atome-und-strahlung.js?v=2"></script>
 </body>
 </html>

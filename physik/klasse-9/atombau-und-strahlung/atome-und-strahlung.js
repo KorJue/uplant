@@ -9,11 +9,23 @@
 //   5. Zerfallsgleichungen und Nuklidkarte: Erhaltung von Massenzahl und Ladung, Zerfallsreihe U-238 → Pb-206
 //   6. Halbwertszeit: Münzwurfmodell mit 400 Kernen, Anzahl = Anfangsanzahl · (½)^k nur für ganze k — die
 //      Exponentialfunktion kommt in der Mathematik erst in Klasse 10, deshalb gibt es keine Kurve dazwischen.
+//   7. Energiedosis D = E : m in Gray, Äquivalenzdosis H = w_R · D in Sievert (w_R = 20 für α, 1 für β und γ — α ionisiert
+//      am dichtesten, Abschnitt 4)
+//   8. Früh- und Spätschäden auf der Dosisleiter (Zehnerpotenzen gleich weit auseinander — kein Logarithmus, der kommt erst
+//      in Klasse 10): Schwelle etwa 500 mSv für Frühschäden, keine Schwelle und etwa 5 % je Sievert für Spätschäden
+//   9. Strahlenschutz: Dosisleistung, Abstand (1 : d² — begründet mit der doppelt so breiten und doppelt so hohen Fläche,
+//      nicht mit der Kugeloberfläche, die in der Mathematik erst in Klasse 10 kommt), Abschirmung mit Halbierung je
+//      Bleiplatte (dieselbe Modellzahl wie in Abschnitt 4: 1 cm Blei halbiert γ), Aufenthaltsdauer
+// Die Abschnitte 7 bis 9 standen im Buch und zuerst auch hier auf der zweiten Seite; sie gehören zur Strahlung selbst
+// (Vorgabe des Projektinhabers), die zweite Seite beginnt deshalb mit der Kernspaltung.
 // Die Übungsaufgaben stehen in atome-und-strahlung-aufgaben.js.
 
 import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { diagramm, punkt, balken, pfeil, zufall, impulsZeiten, SYMBOL, NAME, nuklid } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./atome-und-strahlung-aufgaben.js?v=1";
+import { bruch, diagramm, linienzug, kurvePunkte, punkt, balken, pfeil, zufall, impulsZeiten, SYMBOL, NAME, nuklid } from "./gemeinsam.js?v=1";
+import { AUFGABEN } from "./atome-und-strahlung-aufgaben.js?v=2";
+
+// „≈ “ vor einer gerundeten Zahl, nichts vor einer genauen — für Sätze wie „das sind 12,5 %“.
+const etwa = (x, st) => (zeichen(x, st) === "=" ? "" : "≈ ");
 
 // ================= 1. Streuversuch =================
 
@@ -323,6 +335,192 @@ function renderHalbwertszeit() {
     : `Nach ${k} Halbwertszeiten (${num(k * nu.T, 1)} ${nu.einheit}) sind ${num(anzahl(k))} Kerne übrig — erwartet waren ${num(erw, 2)}. Die Münzwürfe weichen etwas ab, je weniger Kerne übrig sind, desto stärker. Ein anderes Nuklid ändert nur die Zeitachse, nicht die Halbierung.`);
 }
 
+// Text mit tiefgestelltem Teil in einer Zeichnung: teile = [["α: w"], ["R", true], [" = 20"]].
+function textMitIndex(x, y, teile, attrs = {}) {
+  const t = svgEl("text", Object.assign({ x, y, "text-anchor": "middle" }, attrs));
+  for (const [s, tief] of teile) {
+    const sp = svgEl("tspan", tief ? { "baseline-shift": "sub", "font-size": "80%" } : {});
+    sp.textContent = s;
+    t.appendChild(sp);
+  }
+  return t;
+}
+
+// ================= 7. Energiedosis und Äquivalenzdosis =================
+
+// Massen in Stufen: E : m geht für jedes ganze E (mJ) auf höchstens vier Nachkommastellen auf.
+export const MASSEN_DQ = [10, 20, 25, 40, 50, 80, 100];
+export const WR = [["α", 20, "alpha"], ["β", 1, "beta"], ["γ", 1, "gamma"]];
+// Die Achse wächst in Stufen 1, 2, 5 mit der größten Säule (α: 20 · D); dazwischen bleibt sie stehen.
+const ACHSE_DQ = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
+
+function renderDosis() {
+  const E = reglerZahl("dq-e"), m = MASSEN_DQ[reglerZahl("dq-m")];
+  setzeText("dq-e-anzeige", `${E} mJ`);
+  setzeText("dq-m-anzeige", `${m} kg`);
+  const D = E / m;   // mJ/kg = mGy
+  const svg = flaeche(600, 350, "Energiedosis und Äquivalenzdosis");
+  const ymax = ACHSE_DQ.find((s) => s >= 20 * D - 1e-9);
+  const G = diagramm(svg, { name: "dosis", x0: 80, y0: 186, b: 480, h: 120, xmin: 0, xmax: 3, ymin: 0, ymax, ySchritt: ymax / 5, yStellen: 2, xName: "", yName: "grau: Energiedosis D in mGy, farbig: Äquivalenzdosis H in mSv" });
+  WR.forEach(([name, w, art], i) => {
+    const x = i + 0.5, cx = G.X(x), cy = 84;
+    balken(G, x - 0.13, D, 0.22, { class: "as-balken null", "data-rolle": "energiedosis", "data-art": art });
+    balken(G, x + 0.13, w * D, 0.22, { class: `as-balken ${art}`, "data-rolle": "aequivalenzdosis", "data-art": art });
+    G.g.appendChild(textMitIndex(cx, 186 + 120 + 18, [[`${name}-Strahlung: w`], ["R", true], [` = ${w}`]], { class: "as-achsentext" }));
+    // Oben eine Zelle mit der Spur eines Teilchens: Jeder Punkt ist ein ionisiertes Molekül (Modell, nicht maßstäblich).
+    // α endet nach kurzem Weg in der Zelle und ionisiert dicht, β und γ ziehen durch und treffen in dieser Zelle nur wenig.
+    svg.appendChild(svgEl("circle", { cx, cy, r: 46, class: "as-zelle", "data-rolle": "zelle", "data-art": art }));
+    svg.appendChild(svgText(cx, cy - 54, `${name}-Strahlung`, { class: "as-text" }));
+    let spur, ionen;
+    if (art === "alpha") {
+      spur = `M ${cx - 72} ${cy + 18} L ${cx + 10} ${cy - 4}`;
+      ionen = Array.from({ length: 16 }, (_, j) => { const s = 0.5 + j / 30; return [cx - 72 + 82 * s + (j % 2 ? 2 : -2), cy + 18 - 22 * s + (j % 2 ? -3 : 3)]; });
+    } else if (art === "beta") {
+      spur = `M ${cx - 72} ${cy - 20} L ${cx - 30} ${cy - 6} L ${cx + 4} ${cy - 22} L ${cx + 36} ${cy + 10} L ${cx + 72} ${cy + 2}`;
+      ionen = [[cx - 30, cy - 6], [cx + 4, cy - 22], [cx + 28, cy + 2]];
+    } else {
+      spur = `M ${cx - 72} ${cy + 6} L ${cx + 72} ${cy - 6}`;
+      ionen = [[cx - 26, cy + 4], [cx + 6, cy + 1.5], [cx + 34, cy - 0.5]];
+    }
+    svg.appendChild(svgEl("path", { d: spur, class: `as-spurlinie ${art}`, "data-rolle": "spur", "data-art": art }));
+    ionen.forEach(([ix, iy]) => svg.appendChild(svgEl("circle", { cx: ix.toFixed(2), cy: iy.toFixed(2), r: 2.4, class: "as-ion", "data-rolle": "ion", "data-art": art })));
+    svg.appendChild(svgText(cx, cy + 62, art === "alpha" ? "dichte Spur" : "lockere Spur", { class: "as-klein" }));
+  });
+  zeige("dq-mount", svg);
+  const st = 4;
+  setzeHtml("dq-bilanz",
+    `Energiedosis: D = ${bruch("E", "m")} = ${bruch(`${E} mJ`, `${m} kg`)} ${zeichen(D, st)} <strong data-rolle="d">${num(D, st)}</strong> mGy &nbsp; (1 mJ/kg = 1 mGy)<br>` +
+    `Äquivalenzdosis H = w<sub>R</sub> · D: &nbsp; α: 20 · ${num(D, st)} mGy = <strong data-rolle="h-alpha">${num(20 * D, st)}</strong> mSv &nbsp; β und γ: 1 · ${num(D, st)} mGy = <strong data-rolle="h-beta">${num(D, st)}</strong> mSv`);
+  setzeText("dq-text", `Jedes Kilogramm des Körpers nimmt ${num(D, st)} mJ auf. Bei β- und γ-Strahlung ist das die Äquivalenzdosis ${num(D, st)} mSv; dieselbe Energie als α-Strahlung zählt 20-mal so viel: ${num(20 * D, st)} mSv. ${m <= 25 ? "Bei kleiner Masse verteilt sich dieselbe Energie auf weniger Kilogramm — die Dosis ist größer." : "Mehr Masse verteilt dieselbe Energie auf mehr Kilogramm — die Dosis ist kleiner."}`);
+}
+
+// ================= 8. Früh- und Spätschäden =================
+
+export const STUFEN_H = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
+export const RISIKO = 0.05;      // zusätzliches Risiko, an Krebs zu sterben, je Sievert (Schätzung für kleine und mittlere Dosen)
+export const SCHWELLE = 500;     // mSv: darunter keine Frühschäden
+export const NATUR_MSV = 2.1;    // natürliche Jahresdosis in Deutschland
+export const BEISPIELE = [[0.02, "Röntgenbild der Lunge"], [0.1, "Flug nach New York und zurück"], [2.1, "natürliche Strahlung im Jahr"],
+  [10, "CT des Bauchs"], [20, "Grenzwert im Beruf je Jahr"]];
+export const FRUEH = [[500, 1000, "Blutbild verändert"], [1000, 4000, "Strahlenkrankheit"], [4000, 10000, "Lebensgefahr"]];
+
+// Die Dosisleiter: senkrecht, 0,01 mSv unten, 10.000 mSv oben, jede Zehnerpotenz gleich weit über der vorigen.
+// Gerechnet wird mit dem Wert, die Lage auf der Leiter ist nur Anzeige: Y(h) = unten − (Zehnerexponent + 2) · Stufe.
+const LX = 118, LU = 322, LO = 34, DEKADE = (LU - LO) / 6;
+const leiterY = (h) => LU - (Math.log10(h) + 2) * DEKADE;
+
+function leiter(svg, mitBeispielen = true) {
+  const g = svgEl("g", { "data-diagramm": "leiter" });
+  svg.appendChild(g);
+  g.appendChild(svgEl("line", { x1: LX, x2: LX, y1: LO - 6, y2: LU, class: "as-achse" }));
+  for (let k = -2; k <= 4; k++) {
+    for (const f of [1, 2, 5]) {
+      const h = f * 10 ** k;
+      if (h > 10000) continue;
+      const y = leiterY(h).toFixed(2);
+      g.appendChild(svgEl("line", { x1: f === 1 ? LX - 7 : LX - 4, x2: LX, y1: y, y2: y, class: "as-achse", "data-wert": String(h) }));
+      if (f === 1) g.appendChild(svgText(LX - 10, Number(y) + 4, `${num(h, 2)} mSv`, { class: "as-achsentext", "text-anchor": "end" }));
+    }
+  }
+  if (mitBeispielen) {
+    // Die Beschriftungen von 10 mSv und 20 mSv lägen 14 Bildpunkte auseinander — knapp genug; sie rücken je 3 Bildpunkte
+    // nach außen, die Linie zeigt weiter genau auf den Wert.
+    const versatz = { 10: 4, 20: -3 };
+    for (const [h, text] of BEISPIELE) {
+      const y = leiterY(h), yt = y + (versatz[h] || 0);
+      g.appendChild(svgEl("path", { d: `M ${LX} ${y.toFixed(2)} L ${LX + 12} ${y.toFixed(2)} L ${LX + 18} ${yt.toFixed(2)}`, class: "as-hilfe", "data-rolle": "beispiel", "data-wert-msv": String(h) }));
+      g.appendChild(svgText(LX + 21, yt + 4, `${text} (${num(h, 2)} mSv)`, { class: "as-klein", "text-anchor": "start" }));
+    }
+  }
+  // Rechts zwei Säulen: Spätschäden bei jeder Dosis (je Zehnerpotenz kräftiger, weil wahrscheinlicher), Frühschäden erst ab
+  // der Schwelle (je Stufe kräftiger, weil schwerer).
+  const SX = 378, FX = 418, B = 22;
+  for (let k = -2; k < 4; k++) {
+    g.appendChild(svgEl("rect", { x: SX, y: leiterY(10 ** (k + 1)).toFixed(2), width: B, height: DEKADE.toFixed(2), class: "as-spaet", "fill-opacity": (0.12 + 0.11 * (k + 2)).toFixed(2), "data-rolle": "spaet" }));
+  }
+  // Die Beschriftung links neben der Säule: Auf der kräftigen Farbe oben wäre sie im Dunkeln kaum zu lesen.
+  g.appendChild(svgText(SX - 6, (LU + LO) / 2, "Spätschäden: bei jeder Dosis möglich", { class: "as-klein", transform: `rotate(-90 ${SX - 6} ${(LU + LO) / 2})` }));
+  g.appendChild(svgEl("rect", { x: FX, y: leiterY(SCHWELLE).toFixed(2), width: B, height: (LU - leiterY(SCHWELLE)).toFixed(2), class: "as-keine", "data-rolle": "keine" }));
+  const ym = (LU + leiterY(SCHWELLE)) / 2;
+  g.appendChild(svgText(FX + B / 2 + 4, ym, "keine Frühschäden", { class: "as-klein", transform: `rotate(-90 ${FX + B / 2 + 4} ${ym})` }));
+  FRUEH.forEach(([a, b, text], i) => {
+    g.appendChild(svgEl("rect", { x: FX, y: leiterY(b).toFixed(2), width: B, height: (leiterY(a) - leiterY(b)).toFixed(2), class: "as-frueh", "fill-opacity": (0.3 + 0.3 * i).toFixed(2), "data-rolle": "frueh", "data-von": String(a), "data-bis": String(b) }));
+    // Ohne die Schwellen im Text: Sie stehen links an der Leiter, und mit ihnen ragte die Beschriftung über den Rand.
+    g.appendChild(svgText(FX + B + 6, (leiterY(a) + leiterY(b)) / 2 + 4, text, { class: "as-klein", "text-anchor": "start" }));
+  });
+  g.appendChild(svgText(FX + B + 6, leiterY(SCHWELLE) + 18, "Frühschäden erst ab", { class: "as-klein", "text-anchor": "start" }));
+  g.appendChild(svgText(FX + B + 6, leiterY(SCHWELLE) + 31, "etwa 500 mSv", { class: "as-klein", "text-anchor": "start" }));
+  return { g, SX, FX, B };
+}
+// Die eingestellte Dosis: Dreieck an der Leiter und ein Strich quer durch beide Säulen.
+function marke(L, h, rolle = "jetzt") {
+  const y = leiterY(h);
+  L.g.appendChild(svgEl("path", { d: `M ${LX - 1} ${y.toFixed(2)} L ${LX - 12} ${(y - 6).toFixed(2)} L ${LX - 12} ${(y + 6).toFixed(2)} Z`, class: "as-marke-dreieck" }));
+  L.g.appendChild(svgEl("line", { x1: L.SX - 8, x2: L.FX + L.B + 4, y1: y.toFixed(2), y2: y.toFixed(2), class: "as-marke-linie", "data-rolle": rolle, "data-dosis": String(h) }));
+}
+
+export const fruehschaden = (h) => (h < SCHWELLE ? "keine" : (FRUEH.find(([a, b]) => h >= a && h < b) || FRUEH[FRUEH.length - 1])[2]);
+
+function renderSchaeden() {
+  const h = STUFEN_H[reglerZahl("sd-h")], sv = h / 1000;
+  setzeText("sd-h-anzeige", `${num(h, 2)} mSv`);
+  const svg = flaeche(600, 344, "Früh- und Spätschäden auf der Dosisleiter");
+  const L = leiter(svg);
+  marke(L, h);
+  zeige("sd-mount", svg);
+  const risiko = RISIKO * sv * 100, faelle = 1e6 * RISIKO * sv;
+  const q = h / NATUR_MSV;
+  const vergleich = h >= NATUR_MSV ? `${zeichen(q, 1) === "=" ? "das" : "etwa das"} <span data-rolle="fach">${num(q, 1)}</span>-Fache` : `${etwa(100 * q, 2)}<span data-rolle="prozent-natur">${num(100 * q, 2)}</span> %`;
+  setzeHtml("sd-bilanz",
+    `H = ${num(h, 2)} mSv = ${num(sv, 5)} Sv — ${vergleich} der natürlichen Jahresdosis von 2,1 mSv<br>` +
+    `Spätschäden: zusätzliches Risiko, an Krebs zu sterben ≈ 5 % je Sv · ${num(sv, 5)} Sv = <strong data-rolle="risiko">${num(risiko, 5)}</strong> % — von 1.000.000 Menschen mit dieser Dosis im Mittel <strong data-rolle="faelle">${num(faelle, 1)}</strong>${h >= 1000 ? " (bei so großen Dosen ist die Schätzung unsicher)" : ""}<br>` +
+    `Frühschäden: <strong data-rolle="frueh">${fruehschaden(h)}</strong>${h < SCHWELLE ? " (unter etwa 500 mSv)" : ""}`);
+  setzeText("sd-text", h < SCHWELLE
+    ? `${num(h, 2)} mSv liegen unter der Schwelle von etwa 500 mSv: keine Frühschäden. Spätschäden sind möglich, aber selten — im Mittel trifft es ${num(faelle, 1)} von einer Million Menschen mit dieser Dosis.`
+    : h < 1000 ? "Über der Schwelle: Das Blutbild verändert sich — ein Frühschaden, der nach Stunden bis Tagen zu sehen ist. Dazu wächst das Risiko für Spätschäden."
+      : h < 4000 ? `Strahlenkrankheit: Übelkeit und Erbrechen nach wenigen Stunden${h >= 3000 ? ", dazu Haarausfall" : ", ab etwa 3000 mSv auch Haarausfall"}. Je größer die Dosis, desto schwerer verläuft sie.`
+        : "Lebensgefahr: Bei etwa 4000 mSv stirbt ohne Behandlung die Hälfte der Betroffenen innerhalb von zwei Monaten, bei noch größeren Dosen fast jeder. Hier stehen die Frühschäden im Vordergrund.");
+}
+
+// ================= 9. Strahlenschutz =================
+
+export const DL_1M = 40;           // Dosisleistung des Modellpräparats in 1 m Abstand, µSv/h
+export const NATUR = 2100;         // natürliche Jahresdosis in Deutschland, µSv (2,1 mSv)
+
+export const dosisleistung = (d, blei) => (DL_1M / (d * d)) / 2 ** blei;
+
+function renderStrahlenschutz() {
+  const d = reglerZahl("ss-d"), t = reglerZahl("ss-t"), blei = reglerZahl("ss-blei");
+  setzeText("ss-d-anzeige", `${num(d, 1)} m`);
+  setzeText("ss-t-anzeige", `${t} min`);
+  setzeText("ss-blei-anzeige", String(blei));
+  const ohne = DL_1M / (d * d), dl = dosisleistung(d, blei), dosis = dl * (t / 60);
+  const svg = flaeche(600, 330, "Dosisleistung und Abstand");
+  // Oben die Szene, 110 Bildpunkte je Meter: Präparat links, Person im Abstand d, Bleiplatten dicht am Präparat.
+  const PX = 110, x0 = 40, yb = 96;
+  svg.appendChild(svgEl("line", { x1: 20, x2: 580, y1: yb, y2: yb, class: "as-boden" }));
+  svg.appendChild(svgEl("circle", { cx: x0, cy: yb - 12, r: 8, class: "as-koerper orange", "data-rolle": "praeparat" }));
+  // Die Platten sind nicht maßstäblich (1 cm wäre gut 1 Bildpunkt); 6 Bildpunkte je Platte lassen bei 0,5 m noch Platz bis zur Person.
+  for (let i = 0; i < blei; i++) svg.appendChild(svgEl("rect", { x: x0 + 14 + i * 6, y: yb - 46, width: 5, height: 46, class: "as-absorber blei", "data-rolle": "bleiplatte" }));
+  const xp = x0 + d * PX;
+  // Eine Person als einfache Figur, die Füße auf dem Boden.
+  svg.appendChild(svgEl("circle", { cx: xp, cy: yb - 54, r: 7, class: "as-koerper", "data-rolle": "person" }));
+  svg.appendChild(svgEl("path", { d: `M ${xp} ${yb - 47} L ${xp} ${yb - 22} M ${xp - 10} ${yb - 40} L ${xp + 10} ${yb - 40} M ${xp} ${yb - 22} L ${xp - 8} ${yb} M ${xp} ${yb - 22} L ${xp + 8} ${yb}`, class: "as-seil" }));
+  svg.appendChild(svgEl("line", { x1: x0, x2: xp, y1: yb + 14, y2: yb + 14, class: "as-hilfe", "data-rolle": "abstand", "data-wert-m": String(d) }));
+  svg.appendChild(svgText((x0 + xp) / 2, yb + 28, `d = ${num(d, 1)} m`, { class: "as-blau-text" }));
+  // Unten die Dosisleistung über dem Abstand: blass ohne Blei, kräftig mit den eingestellten Platten.
+  const D = diagramm(svg, { name: "dosisleistung", x0: 80, y0: 150, b: 470, h: 130, xmin: 0, xmax: 4, ymin: 0, ymax: 160, xSchritt: 0.5, ySchritt: 40, xStellen: 1, yStellen: 0, xName: "Abstand d in m", yName: "Dosisleistung in µSv/h" });
+  linienzug(D, kurvePunkte((x) => DL_1M / (x * x), 0.5, 4, 140), { class: "as-kurve blass", "data-rolle": "ohne-blei" });
+  if (blei) linienzug(D, kurvePunkte((x) => dosisleistung(x, blei), 0.5, 4, 140), { class: "as-kurve", "data-rolle": "mit-blei" });
+  punkt(D, d, dl, "as-punkt", { "data-rolle": "jetzt" });
+  zeige("ss-mount", svg);
+  setzeHtml("ss-bilanz",
+    `Dosisleistung in ${num(d, 1)} m: ${DL_1M} µSv/h · ${bruch("(1 m)²", `(${num(d, 1)} m)²`)} ${zeichen(ohne, 2)} <strong data-rolle="ohne">${num(ohne, 2)}</strong> µSv/h` +
+    (blei ? `, hinter ${blei} Bleiplatte${blei > 1 ? "n" : ""}: · (½)<sup>${blei}</sup> ${zeichen(dl, 2)} <strong data-rolle="dl">${num(dl, 2)}</strong> µSv/h` : "") + `<br>` +
+    `Dosis in ${t} min: ${num(dl, 2)} µSv/h · ${bruch(String(t), "60")} h ${zeichen(dosis, 2)} <strong data-rolle="dosis">${num(dosis, 2)}</strong> µSv, das sind ${etwa((100 * dosis) / NATUR, 2)}<strong data-rolle="anteil">${num((100 * dosis) / NATUR, 2)}</strong> % der natürlichen Jahresdosis von ${num(NATUR)} µSv`);
+  setzeText("ss-text", `${d === 1 ? "In 1 m Abstand" : `In ${num(d, 1)} m Abstand`} ist die Dosisleistung ${d > 1 ? `${num(d * d, 2)}-mal kleiner als in 1 m` : d < 1 ? `${num(1 / (d * d), 2)}-mal so groß wie in 1 m` : "40 µSv/h"}${blei ? `, jede Bleiplatte halbiert sie noch einmal` : ""}. Wer kürzer bleibt, nimmt im selben Verhältnis weniger auf.`);
+}
+
 // ================= Kontrollfragen =================
 
 const QUIZZE = {
@@ -362,6 +560,24 @@ const QUIZZE = {
     correct: 2,
     explain: "24 d sind 3 Halbwertszeiten: 1000 · (½)³ = 1000 : 8 = 125. Nach zwei Halbwertszeiten wären es 250; 333 entsteht, wenn man durch 3 teilt statt dreimal zu halbieren.",
   },
+  "quiz-dosis": {
+    q: "Zwei Strahlenquellen geben an dasselbe Gewebe dieselbe Energiedosis 1 mGy ab, eine mit γ-, eine mit α-Strahlung. Wie groß ist die Äquivalenzdosis der α-Strahlung?",
+    options: ["1 mSv", "20 mSv", "0,05 mSv", "21 mSv"],
+    correct: 1,
+    explain: "H = w_R · D = 20 · 1 mGy = 20 mSv. Bei γ-Strahlung wären es 1 · 1 mGy = 1 mSv. α-Teilchen geben ihre Energie auf sehr kurzem Weg ab und zerstören dabei dicht nebeneinander viele Moleküle — deshalb zählen sie 20-fach, nicht 20-mal weniger.",
+  },
+  "quiz-schaeden": {
+    q: "Welche Aussage über Spätschäden durch Strahlung stimmt?",
+    options: ["Sie treten erst oberhalb einer Schwellendosis von etwa 500 mSv auf", "Je größer die Dosis, desto schwerer verläuft der Krebs", "Ihre Wahrscheinlichkeit wächst mit der Dosis; eine Schwelle gibt es nicht", "Sie zeigen sich wenige Stunden nach der Bestrahlung"],
+    correct: 2,
+    explain: "Spätschäden wie Krebs haben keine Schwelle: Auch eine kleine Dosis erhöht das Risiko ein wenig, um etwa 5 % je Sievert. Die Schwere hängt nicht von der Dosis ab. Eine Schwelle und eine Schwere, die mit der Dosis wächst, haben die Frühschäden — und nur sie zeigen sich nach Stunden bis Wochen.",
+  },
+  "quiz-strahlenschutz": {
+    q: "Du gehst von 1 m auf 3 m Abstand zu einem kleinen γ-Präparat. Wie ändert sich die Dosisleistung?",
+    options: ["Sie sinkt auf ein Drittel", "Sie sinkt auf ein Neuntel", "Sie bleibt gleich", "Sie sinkt auf ein Sechstel"],
+    correct: 1,
+    explain: "Die Dosisleistung nimmt mit dem Quadrat des Abstands ab: Dreifacher Abstand heißt 3² = 9-mal kleiner. Ein Drittel wäre ein lineares Gesetz — Abstand wirkt stärker.",
+  },
 };
 
 // ================= Start =================
@@ -373,6 +589,9 @@ const REGLER = [
   [["ab-art", "ab-absorber"], renderAbschirmung],
   [["nk-schritt"], renderNuklidkarte],
   [["hw-nuklid", "hw-k", "hw-nr"], renderHalbwertszeit],
+  [["dq-e", "dq-m"], renderDosis],
+  [["sd-h"], renderSchaeden],
+  [["ss-d", "ss-t", "ss-blei"], renderStrahlenschutz],
 ];
 for (const [ids, render] of REGLER) {
   ids.forEach((id) => {

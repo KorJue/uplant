@@ -1,8 +1,13 @@
-// Die acht Übungsaufgaben zu „Atome und ihre Strahlung“ — zwei je Stufe:
-//   einfach   — Neutronen aus Massen- und Ordnungszahl (2); Nettozählrate (3)
-//   mittel    — Restmenge nach k Halbwertszeiten (6); Tochterkern nach α- oder β-Zerfall (5)
-//   schwierig — Alter aus dem Restanteil, mit Probe (6); α- und β-Zerfälle einer Zerfallsreihe zählen (5)
-//   komplex   — Zählrate eines zerfallenden Präparats mit Nullrate (3 und 6); Endkern nach zwei Zerfällen (2 und 5)
+// Die zwölf Übungsaufgaben zu „Atome und ihre Strahlung“ — drei je Stufe, die ersten beiden zu Atomkern, Messung und Zerfall
+// (Abschnitte 2 bis 6), die dritte zu Dosis, Strahlenschäden und Strahlenschutz (7 bis 9):
+//   einfach   — Neutronen aus Massen- und Ordnungszahl (2); Nettozählrate (3); Äquivalenzdosis aus Energie, Masse und
+//               Strahlungsart (7)
+//   mittel    — Restmenge nach k Halbwertszeiten (6); Tochterkern nach α- oder β-Zerfall (5); zusätzliche Krebsfälle aus Dosis
+//               und Risiko je Sievert (8)
+//   schwierig — Alter aus dem Restanteil, mit Probe (6); α- und β-Zerfälle einer Zerfallsreihe zählen (5); Abstand aus der
+//               Dosisleistung, mit Probe (9)
+//   komplex   — Zählrate eines zerfallenden Präparats mit Nullrate (3 und 6); Endkern nach zwei Zerfällen (2 und 5); höchste
+//               Aufenthaltsdauer am Präparat, mit Probe (9)
 //
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen. Die Nuklide sind echte, mit ihren echten Zerfallsarten.
@@ -79,6 +84,42 @@ const E2 = {
   },
 };
 
+// ---------- E3: Äquivalenzdosis ----------
+
+const ARTEN = [["α", 20], ["β", 1], ["γ", 1]];
+function e3Fehler({ E, m, w }) {
+  return [
+    [w === 20 ? E / m : NaN, "Das ist die Energiedosis D in mGy. Bei α-Strahlung zählt sie 20-fach: H = 20 · D."],
+    [w === 1 ? (20 * E) / m : NaN, "Der Faktor 20 gilt nur für α-Strahlung. Für β- und γ-Strahlung ist w<sub>R</sub> = 1, also H = D."],
+    [(w * m) / E, "Umgekehrt geteilt: D = E : m, die Energie je Kilogramm."],
+    [w * E * m, "Mit der Masse malgenommen: Die Energiedosis ist die Energie je Kilogramm, D = E : m."],
+    [w === 20 ? E / m / 20 : NaN, "Durch 20 geteilt: Der Wichtungsfaktor wird malgenommen, H = w<sub>R</sub> · D."],
+  ];
+}
+const E3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const [art, w] of ARTEN) for (const E of [2, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 50, 60]) for (const m of [10, 20, 25, 40, 50, 80]) {
+    if (glatt((w * E) / m, 2)) l.push({ art, w, E, m });
+  }
+  return l;
+});
+const E3 = {
+  schwierigkeit: "einfach",
+  titel: "Wie groß ist die Äquivalenzdosis?",
+  abschnitt: "sec-dosis",
+  generate() {
+    const k = ohneKollision(E3_KANDIDATEN(), (k) => werteVon((k.w * k.E) / k.m, e3Fehler(k)), 0.02);
+    const { art, w, E, m } = k, D = E / m, H = w * D;
+    return {
+      promptHtml: `Ein Körperteil mit der Masse ${m} kg nimmt durch ${art}-Strahlung die Energie ${E} mJ auf. Wie groß ist die Äquivalenzdosis (in mSv)?`,
+      correct: r2(H), tolerance: TOL,
+      hinweis: hinweisAus(e3Fehler(k)),
+      tipps: ["Erst die Energiedosis: D = E : m, in mJ/kg = mGy.", `Dann H = w<sub>R</sub> · D mit w<sub>R</sub> = ${w} für ${art}-Strahlung.`],
+      musterloesungHtml: `D = ${E} mJ : ${m} kg = ${num(D, 4)} mGy<br>H = w<sub>R</sub> · D = ${w} · ${num(D, 4)} mGy = <strong>${zwei(H)} mSv</strong>`,
+    };
+  },
+};
+
 // ---------- M1: Restmenge nach k Halbwertszeiten ----------
 
 const HW = [["Iod-131", 8, "d", "Tage"], ["Radon-222", 3.8, "d", "Tage"], ["Cobalt-60", 5.3, "a", "Jahre"], ["Cäsium-137", 30, "a", "Jahre"], ["Kohlenstoff-14", 5730, "a", "Jahre"]];
@@ -144,6 +185,41 @@ const M2 = {
   },
 };
 
+// ---------- M3: zusätzliche Krebsfälle ----------
+
+function m3Fehler({ N, H }) {
+  return [
+    [N * 0.05 * H, "Die Dosis steht in mSv. Das Risiko gilt je Sievert: erst umrechnen, 1 mSv = 0,001 Sv."],
+    [(N * 5 * H) / 1000, "5 % sind 0,05, nicht 5 — sonst kämen mehr Fälle heraus, als Menschen da sind."],
+    [(5 * H) / 1000, "Das ist das zusätzliche Risiko je Person in Prozent. Gefragt ist, wie viele von den Menschen es im Mittel trifft."],
+    [(N * 0.05 * H) / 1e6, "Zweimal umgerechnet: 1 mSv = 0,001 Sv, nicht 0,000001 Sv."],
+  ];
+}
+const M3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const N of [1000, 2000, 4000, 5000, 10000, 20000, 40000, 50000, 100000]) for (const H of [2, 4, 5, 10, 20, 40, 50, 100, 200]) {
+    const f = (N * 0.05 * H) / 1000;
+    if (glatt(f, 1) && f >= 0.5) l.push({ N, H });
+  }
+  return l;
+});
+const M3 = {
+  schwierigkeit: "mittel",
+  titel: "Wie viele zusätzliche Krebsfälle?",
+  abschnitt: "sec-schaeden",
+  generate() {
+    const k = ohneKollision(M3_KANDIDATEN(), (k) => werteVon((k.N * 0.05 * k.H) / 1000, m3Fehler(k)), 0.11);
+    const { N, H } = k, sv = H / 1000, f = N * 0.05 * sv;
+    return {
+      promptHtml: `${num(N)} Menschen nehmen je die Äquivalenzdosis ${H} mSv zusätzlich auf. Das Risiko, später an Krebs zu sterben, steigt um 5 % je Sievert. Wie viele zusätzliche Krebstodesfälle erwartet man unter ihnen im Mittel?`,
+      correct: f, tolerance: 0.051,
+      hinweis: hinweisAus(m3Fehler(k), 0.051),
+      tipps: [`Die Dosis in Sievert: ${H} mSv = ${num(sv, 3)} Sv.`, "Zusätzliches Risiko je Person = 5 % · H in Sv; dann mit der Zahl der Menschen malnehmen."],
+      musterloesungHtml: `H = ${H} mSv = ${num(sv, 3)} Sv; Risiko je Person: 0,05 · ${num(sv, 3)} = ${num(0.05 * sv, 5)} = ${num(5 * sv, 3)} %<br>Fälle: ${num(N)} · ${num(0.05 * sv, 5)} = <strong>${num(f, 1)}</strong><br>Frühschäden gibt es bei ${H} mSv nicht — die Dosis liegt unter etwa 500 mSv.`,
+    };
+  },
+};
+
 // ---------- S1: Alter aus dem Restanteil ----------
 
 const S1_ART = [
@@ -202,6 +278,39 @@ const S2 = {
       ],
       tipps: ["Nur α-Zerfälle ändern die Massenzahl, jeder um 4.", "Jeder α-Zerfall senkt Z um 2, jeder β-Zerfall hebt es um 1."],
       musterloesungHtml: `α-Zerfälle: (${am} − ${at}) : 4 = <strong>${na}</strong><br>Ohne β-Zerfälle wäre Z = ${zm} − ${na} · 2 = ${zm - 2 * na}, es soll aber ${zt} sein: <strong>${nb}</strong> β-Zerfälle<br>Probe: A = ${am} − ${na} · 4 = ${at}, Z = ${zm} − ${2 * na} + ${nb} = ${zt} ✓`,
+    };
+  },
+};
+
+// ---------- S3: Abstand aus der Dosisleistung ----------
+
+function s3Fehler({ R1, R2, d }) {
+  const q = R1 / R2;
+  return [
+    [q, `Linear gerechnet: Die Dosisleistung sinkt mit dem Quadrat des Abstands. ${num(R1)} : ${num(R2)} = ${num(q)} ist d², nicht d.`],
+    [d === 2 ? NaN : q / 2, `${num(q)} ist d · d, nicht 2 · d: Gesucht ist die Zahl, die mit sich selbst malgenommen ${num(q)} ergibt.`],
+    [1 / d, "Umgekehrt: Eine kleinere Dosisleistung gibt es nur weiter weg als 1 m."],
+  ];
+}
+// Quadratzahlen als Verhältnis: d² = R1 : R2 geht im Kopf auf.
+const S3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const d of [2, 3, 4, 5, 6, 7, 8]) for (const R2 of [1, 2, 3, 4, 5, 8, 10, 20]) if (R2 * d * d <= 500) l.push({ d, R2, R1: R2 * d * d });
+  return l;
+});
+const S3 = {
+  schwierigkeit: "schwierig",
+  titel: "Wie weit muss man weg?",
+  abschnitt: "sec-strahlenschutz",
+  generate() {
+    const k = ohneKollision(S3_KANDIDATEN(), (k) => werteVon(k.d, s3Fehler(k)), 0.02);
+    const { d, R1, R2 } = k, q = R1 / R2;
+    return {
+      promptHtml: `Ein kleines γ-Präparat hat in 1 m Abstand die Dosisleistung ${num(R1)} µSv/h. In welchem Abstand (in m) beträgt sie nur noch ${num(R2)} µSv/h?`,
+      correct: d, tolerance: TOL,
+      hinweis: hinweisAus(s3Fehler(k)),
+      tipps: ["Wie vielmal kleiner soll die Dosisleistung werden? Teile die beiden Werte.", "Im Abstand d (in Metern) ist die Dosisleistung d²-mal kleiner als in 1 m. Welche Zahl ergibt mit sich selbst malgenommen dieses Vielfache?"],
+      musterloesungHtml: `${num(R1)} µSv/h : ${num(R2)} µSv/h = ${num(q)}: Die Dosisleistung soll ${num(q)}-mal kleiner werden, also ist d² = ${num(q)}.<br>${d} · ${d} = ${num(q)}, also <strong>d = ${d} m</strong><br>Probe: ${num(R1)} µSv/h : ${d}² = ${num(R1)} µSv/h : ${num(q)} = ${num(R2)} µSv/h ✓`,
     };
   },
 };
@@ -270,4 +379,41 @@ const K2 = {
   },
 };
 
-export const AUFGABEN = [E1, E2, M1, M2, S1, S2, K1, K2];
+// ---------- K3: höchste Aufenthaltsdauer ----------
+
+function k3Fehler({ R1, d, n, D }) {
+  const mit = (R1 / (d * d)) / 2 ** n;
+  return [
+    [d === 1 ? NaN : (D / ((R1 / d) / 2 ** n)) * 60, "Der Abstand wirkt im Quadrat: Die Dosisleistung in d ist die in 1 m mal (1 m : d)²."],
+    [n === 0 ? NaN : (D / (R1 / (d * d))) * 60, "Die Bleiplatten fehlen: Jede halbiert die Dosisleistung."],
+    [D / mit, "Das ist die Zeit in Stunden. Gefragt ist sie in Minuten: mal 60."],
+    [d === 1 ? NaN : (D / (R1 / 2 ** n)) * 60, "Mit der Dosisleistung in 1 m gerechnet — im größeren Abstand ist sie kleiner."],
+  ];
+}
+const K3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const R1 of [20, 40, 80, 160]) for (const d of [1, 2, 4]) for (const n of [0, 1, 2]) for (const D of [5, 10, 20, 50]) {
+    const t = (D / ((R1 / (d * d)) / 2 ** n)) * 60;
+    if (glatt(t, 2) && t <= 2400) l.push({ R1, d, n, D });
+  }
+  return l;
+});
+const K3 = {
+  schwierigkeit: "komplex",
+  titel: "Wie lange darf man bleiben?",
+  abschnitt: "sec-strahlenschutz",
+  generate() {
+    const k = ohneKollision(K3_KANDIDATEN(), (k) => werteVon((k.D / ((k.R1 / (k.d * k.d)) / 2 ** k.n)) * 60, k3Fehler(k)), 0.02);
+    const { R1, d, n, D } = k, dl = (R1 / (d * d)) / 2 ** n, t = (D / dl) * 60;
+    const blei = n === 0 ? "ohne Abschirmung" : n === 1 ? "hinter 1 Bleiplatte, die die Dosisleistung halbiert" : `hinter ${n} Bleiplatten, von denen jede die Dosisleistung halbiert`;
+    return {
+      promptHtml: `Ein kleines γ-Präparat hat in 1 m Abstand die Dosisleistung ${R1} µSv/h. Caroline arbeitet in ${d} m Abstand ${blei}. Wie lange (in min) darf sie bleiben, wenn ihre Dosis höchstens ${D} µSv betragen soll?`,
+      correct: r2(t), tolerance: TOL,
+      hinweis: hinweisAus(k3Fehler(k)),
+      tipps: ["Erst die Dosisleistung an ihrem Platz: · (1 m : d)², dann für jede Bleiplatte halbieren.", "Zeit = Dosis : Dosisleistung — in Stunden, dann in Minuten."],
+      musterloesungHtml: `Dosisleistung: ${R1} µSv/h · (1 : ${d})²${n ? ` · (½)<sup>${n}</sup>` : ""} = ${num(dl, 4)} µSv/h<br>Zeit: ${D} µSv : ${num(dl, 4)} µSv/h = ${num(D / dl, 4)} h = <strong>${zwei(t)} min</strong><br>Probe: ${num(dl, 4)} µSv/h · ${num(D / dl, 4)} h = ${D} µSv ✓`,
+    };
+  },
+};
+
+export const AUFGABEN = [E1, E2, E3, M1, M2, M3, S1, S2, S3, K1, K2, K3];
