@@ -117,7 +117,7 @@ const ohneTags = (s) => s.replace(/<[^>]+>/g, "").replace(/&(gt|lt|amp|nbsp|quot
       // Grundwissen und Klasse 8: „Ich kann/erkenne/weiß …“. Die MSS-Seiten schreiben je Abschnitt einen
       // Satz in der ersten Person („Ich integriere Produkte nicht Faktor für Faktor.“). Kein \b nach dem
       // Verb: Hinter „ß“ sieht JavaScript keine Wortgrenze.
-      const muster = MSS.includes(p) ? /^(\(LK\) )?Ich [a-zäöüß]+[ ,]/ : /^Ich (kann|erkenne|weiß)[ ,]/;
+      const muster = MSS.includes(p) ? /^Ich [a-zäöüß]+[ ,]/ : /^Ich (kann|erkenne|weiß)[ ,]/;
       pruefe(muster.test(text) && /[.!?]$/.test(text), `${p}: „${text}“ ist kein vollständiger Ich-kann-Satz`);
     }
     pruefe(new Set(punkte.map((x) => x.text)).size === punkte.length, `${p}: ein Ich-kann-Satz steht doppelt`);

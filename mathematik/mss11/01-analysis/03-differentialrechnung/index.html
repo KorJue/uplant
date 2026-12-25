@@ -15,10 +15,10 @@
   <a href="../../../index.html">1 Mathematik</a><span class="sep">/</span>
   <a href="../../index.html">MSS 11</a><span class="sep">/</span>
   <a href="../index.html">01 Analysis</a><span class="sep">/</span>
-  2.1 Differentialrechnung
+  Differentialrechnung
 </nav>
 <header class="page-header">
-  <h1>Differentialrechnung</h1>
+  <h1>Differentialrechnung <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h1>
   <p>Ein Selbstlernpfad: Wie schnell ändert sich etwas — nicht im Durchschnitt, sondern genau jetzt? Daraus entsteht die Ableitung. Mit beweglichen Darstellungen, Kontrollfragen und achtundzwanzig Übungsaufgaben.</p>
 </header>
 
@@ -42,14 +42,14 @@
       <li><span class="term">Nullstellen mit Vielfachheit</span> bestimmen — durch Ausklammern, Substitution und das Abspalten einer Nullstelle mit <span class="term">Polynomdivision</span> oder <span class="term">Koeffizientenvergleich</span></li>
       <li>am Graphen von f′ ablesen, wo f steigt, fällt und <span class="term">Hoch- und Tiefpunkte</span> hat, und Extremstelle, Extremwert und Extrempunkt unterscheiden</li>
     </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Alle Abschnitte gehören zu beiden Kursen. Weiter geht es in <a href="../03b-weitere-funktionen-ableiten/index.html">Thema 2.2</a>: mit der e-Funktion und dem natürlichen Logarithmus für beide Kurse, mit Sinus und Kosinus, Ketten- und Quotientenregel im Leistungskurs.</p>
     <p>Die Seite folgt der Schreibweise von <strong>Elemente der Mathematik</strong>: Differenzenquotient <span class="bruch"><span class="z">f(x) − f(x₀)</span><span class="n">x − x₀</span></span>, Ableitung f′(x₀) als Grenzwert für x → x₀. Die h-Methode steht überall als Alternative in einem eigenen Reiter daneben.</p>
     <p class="hinweis-box">💡 Du brauchst aus <a href="../02-grenzwerte-und-stetigkeit/index.html">Thema 1.2</a> den <a href="../02-grenzwerte-und-stetigkeit/index.html#sec-stelle">Grenzwert an einer Stelle</a>, aus der Mittelstufe die <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/05-lineare-funktionen/index.html#sec-steigung">Steigung einer Geraden</a>, die <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/04-terme/index.html#sec-binomisch">binomischen Formeln</a>, die <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/08-quadratische-funktionen/index.html#sec-pq">pq-Formel</a> und die <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/08-quadratische-funktionen/index.html#sec-scheitelform">Scheitelpunktform</a> einer verschobenen Parabel.</p>
-    <p class="kurs-hinweis"><span class="kurs-marke gk">Grund- und Leistungskurs</span> Diese Seite enthält, was beide Kurse brauchen. Im Leistungskurs geht es in <a href="../03b-weitere-funktionen-ableiten/index.html">Thema 2.2</a> weiter: e-Funktion und natürlicher Logarithmus, Sinus und Kosinus, Ketten- und Quotientenregel — und wie man solche Funktionen untersucht.</p>
   </section>
 
   <!-- 1. Mittlere Änderungsrate -->
   <section class="card" id="sec-mittlere">
-    <h2>1. Mittlere Änderungsrate und Sekantensteigung</h2>
+    <h2>1. Mittlere Änderungsrate und Sekantensteigung <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Wie stark ändert sich f(x) = x², wenn x wächst? Von x = 1 bis x = 2 nimmt f(x) um 4 − 1 = 3 zu, von x = 2 bis x = 3 schon um 9 − 4 = 5 — der Graph wird immer steiler. Ein Maß dafür ist der Quotient aus der Änderung von f und der Änderung von x, die <span class="term">mittlere Änderungsrate</span>. Im Graphen ist er die Steigung der Geraden durch die beiden Punkte — der <span class="term">Sekante</span>. Das Steigungsdreieck kennst du von den linearen Funktionen. Die Normalparabel begleitet dich über die ganze Seite: An ihr wird in den Abschnitten 2 und 3 die Ableitung entwickelt und in den Abschnitten 5 und 6 zur Ableitungsfunktion ausgebaut. Wähle das Intervall [a; b].</p>
     <div class="widget">
       <div class="btn-row">
@@ -88,7 +88,7 @@
 
   <!-- 2. Lokale Änderungsrate -->
   <section class="card" id="sec-lokal">
-    <h2>2. Lokale Änderungsrate: von der Sekante zur Tangente</h2>
+    <h2>2. Lokale Änderungsrate: von der Sekante zur Tangente <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Die mittlere Änderungsrate hängt vom Intervall ab: Bei f(x) = x² ist sie auf [1; 2] gleich 3, auf [1; 1,5] nur noch 2,5. Wie steil ist der Graph <em>an der Stelle</em> 1 selbst? Beim fallenden Stein ist das die Geschwindigkeit in einem Augenblick — die Momentangeschwindigkeit, die ein Tacho anzeigt. Man bekommt sie, indem man das Intervall immer kleiner macht. Man hält den Punkt P(x₀ | f(x₀)) fest und nimmt einen zweiten Punkt Q(x | f(x)) auf dem Graphen. Das Steigungsdreieck der Sekante PQ hat die Grundseite x − x₀ und die Höhe f(x) − f(x₀) — genau wie in Abschnitt 1, nur heißen die Stellen jetzt x₀ und x. Lass x gegen x₀ laufen, von rechts und von links: Die Sekanten drehen sich in eine Grenzlage.</p>
     <div class="widget">
       <div class="reiter reiter-widget" data-reiter="lr">
@@ -133,7 +133,7 @@
 
   <!-- 3. Ableitung an einer Stelle -->
   <section class="card" id="sec-ableitung">
-    <h2>3. Die Ableitung an einer Stelle — und das Funktionenmikroskop</h2>
+    <h2>3. Die Ableitung an einer Stelle — und das Funktionenmikroskop <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Die lokale Änderungsrate bekommt jetzt einen Namen: <span class="term">Ableitung</span>. Es gibt noch eine dritte Sicht auf dieselbe Zahl. Vergrößere einen immer kleineren Ausschnitt um P, so als ob du den Graphen unter ein Mikroskop legst. Der Graph wird dabei immer gerader und ist schließlich von der Tangente nicht mehr zu unterscheiden. Die Ableitung ist die Steigung, die der Graph „im Kleinen“ hat. Stell eine starke Vergrößerung ein und probiere auch die Stellen ±1 bei |x² − 1|.</p>
     <div class="widget">
       <div class="btn-row">
@@ -193,7 +193,7 @@
 
   <!-- 4. Im Sachzusammenhang -->
   <section class="card" id="sec-sachzusammenhang">
-    <h2>4. Im Sachzusammenhang: Änderung, mittlere und momentane Änderungsrate</h2>
+    <h2>4. Im Sachzusammenhang: Änderung, mittlere und momentane Änderungsrate <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>In Anwendungen steht hinter x und f(x) eine Größe mit Einheit: eine Zeit in Minuten (min) oder Stunden (h), eine Wassermenge in Litern (l), eine Temperatur in Grad Celsius (°C), eine Stückzahl oder ein Betrag in Euro (€). Für eine Temperatur schreibt man meist ϑ (gelesen „theta“) statt f. Dann hat jeder der drei Ausdrücke f(b) − f(a), <span class="bruch"><span class="z">f(b) − f(a)</span><span class="n">b − a</span></span> und f′(x₀) eine eigene Bedeutung — und eine eigene Einheit. Wähle eine Situation, ein Intervall [a; b] und eine Stelle; unter der Zeichnung stehen die drei Ausdrücke als Sätze.</p>
     <div class="widget">
       <div class="btn-row">
@@ -236,7 +236,7 @@
 
   <!-- 5. Grafisches Differenzieren -->
   <section class="card" id="sec-grafisch">
-    <h2>5. Grafisches Differenzieren: Die Ableitungsfunktion entsteht</h2>
+    <h2>5. Grafisches Differenzieren: Die Ableitungsfunktion entsteht <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Zu jeder Stelle x₀ gehört eine Tangentensteigung f′(x₀). Ordnet man jeder Stelle x diese Zahl zu, entsteht eine neue Funktion — die <span class="term">Ableitungsfunktion</span> f′. Ihren Graphen kann man zeichnen, ohne eine Formel zu kennen: Lege an P die Tangente und gehe vom Berührpunkt <strong>eine Einheit nach rechts</strong>. Wie weit die Tangente dabei steigt oder fällt, ist f′(x₀). Diesen Wert trägst du unten als Punkt (x₀ | f′(x₀)) ein. Fahre mit x₀ über den Graphen.</p>
     <div class="widget">
       <div class="btn-row">
@@ -276,7 +276,7 @@
 
   <!-- 6. Potenzregel -->
   <section class="card" id="sec-potenz">
-    <h2>6. Von f′(3) zur Ableitungsfunktion — und die Potenzregel</h2>
+    <h2>6. Von f′(3) zur Ableitungsfunktion — und die Potenzregel <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Abschnitt 5 hat für f(x) = x² die Vermutung f′(x) = 2x geliefert. Bewiesen wird sie in drei Schritten: erst an einer konkreten Stelle, dann an einer beliebigen, aber festen Stelle x₀ — und weil die Rechnung für jede Stelle gleich aussieht, entsteht daraus die Ableitungsfunktion.</p>
     <div class="beispiel-box">
       <span class="box-label">Die Ableitungsfunktion von f(x) = x² in drei Schritten</span>
@@ -320,7 +320,7 @@
 
   <!-- 7. Faktor- und Summenregel -->
   <section class="card" id="sec-regeln">
-    <h2>7. Faktorregel und Summenregel</h2>
+    <h2>7. Faktorregel und Summenregel <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Mit der Potenzregel allein kann man 3x² oder x³ + x² noch nicht ableiten. Zwei Regeln schließen die Lücke, und beide sieht man am Steigungsdreieck der Breite 1. Streckt man einen Graphen mit dem Faktor k in y-Richtung, wird jedes Steigungsdreieck k-mal so hoch. Addiert man zwei Funktionen, stapeln sich ihre Steigungsdreiecke übereinander.</p>
     <div class="widget">
       <div class="btn-row">
@@ -358,7 +358,7 @@
 
   <!-- 8. Produktregel -->
   <section class="card" id="sec-produkt">
-    <h2>8. Die Produktregel</h2>
+    <h2>8. Die Produktregel <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Wie leitet man ein Produkt u(x) · v(x) ab, etwa (x² + 1)(x³ − 2x)? Man könnte erst ausmultiplizieren — bei langen Faktoren ist das mühsam, und bei Faktoren wie √x geht es gar nicht ohne Weiteres. Die naheliegende Vermutung „(u · v)′ = u′ · v′“ ist falsch: Schon x · x = x² hätte dann die Ableitung 1 · 1 = 1 statt 2x. Es hilft dasselbe Bild wie beim Quadrat in Abschnitt 6: Ein Rechteck mit den Seiten u(x) und v(x) wächst, wenn x um h wächst, um zwei Streifen und eine kleine Ecke. Mach h klein.</p>
     <div class="widget">
       <div class="btn-row">
@@ -390,7 +390,7 @@
 
   <!-- 9. Regeln kombinieren, Fehler finden -->
   <section class="card" id="sec-kombinieren">
-    <h2>9. Regeln kombinieren — und Fehler finden</h2>
+    <h2>9. Regeln kombinieren — und Fehler finden <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Die meisten Funktionen brauchen mehrere Regeln auf einmal. Vor dem Ableiten lohnt ein Blick auf den Bau des Terms: Wurzeln und x im Nenner schreibst du erst als Potenzen, eine Summe leitest du Summand für Summand ab, ein konstanter Faktor bleibt stehen, ein Produkt braucht die Produktregel — oder du multiplizierst vorher aus. Sechs Lernende haben je eine Funktion abgeleitet. Wähle eine Lösung, lies sie Zeile für Zeile und klicke auf die erste Zeile, die falsch ist — oder auf „Alles richtig“.</p>
     <div class="widget">
       <div class="btn-row">
@@ -432,7 +432,7 @@
 
   <!-- 10. Tangente, Normale, Winkel -->
   <section class="card" id="sec-tangente">
-    <h2>10. Tangente und Normale, Steigungs- und Schnittwinkel</h2>
+    <h2>10. Tangente und Normale, Steigungs- und Schnittwinkel <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Mit f′(x₀) kennt man die Steigung der Tangente. Weil sie durch P(x₀ | f(x₀)) geht, kennt man auch ihre Gleichung. Die <span class="term">Normale</span> steht in P senkrecht auf der Tangente. Welche Steigung hat sie? Dreh das Steigungsdreieck der Tangente um 90° um P: Aus „1 nach rechts, m nach oben“ wird „m nach links, 1 nach oben“. Die Normale hat also die Steigung <span class="bruch"><span class="z">1</span><span class="n">−m</span></span> = −<span class="bruch"><span class="z">1</span><span class="n">m</span></span>.</p>
     <div class="widget">
       <div class="btn-row">
@@ -479,7 +479,7 @@
 
   <!-- 11. Differenzierbarkeit -->
   <section class="card" id="sec-differenzierbar">
-    <h2>11. Differenzierbarkeit: Wann gibt es keine Ableitung?</h2>
+    <h2>11. Differenzierbarkeit: Wann gibt es keine Ableitung? <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Nicht jede Funktion hat an jeder Stelle eine Ableitung. Entscheidend ist, ob die Differenzenquotienten von links und von rechts gegen <em>dieselbe endliche</em> Zahl gehen. Die erste Funktion besteht aus einer Parabel links von 2 und einer Geraden mit der Steigung m ab 2. Die Gerade setzt immer im Punkt (2 | 3) an, f ist also stetig. Gibt es auch keinen Knick?</p>
     <div class="widget">
       <div class="btn-row">
@@ -518,7 +518,7 @@
 
   <!-- 12. Ganzrationale Funktionen -->
   <section class="card" id="sec-ganzrational">
-    <h2>12. Ganzrationale Funktionen: Grad, Verhalten für x → ±∞, Symmetrie</h2>
+    <h2>12. Ganzrationale Funktionen: Grad, Verhalten für x → ±∞, Symmetrie <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Die Funktionen, die man mit Potenz-, Faktor- und Summenregel ableiten kann, heißen <span class="term">ganzrationale Funktionen</span>. Sie sind die wichtigsten Gegenstände der Funktionsuntersuchung in <a href="../04-funktionsuntersuchung/index.html">Thema 3.1</a>. Zwei Eigenschaften liest man direkt am Term ab: wie der Graph ganz außen verläuft und ob er symmetrisch ist. Zoome heraus — oder klappe den Graphen an der y-Achse um und dreh ihn um den Ursprung.</p>
     <div class="widget">
       <div class="btn-row">
@@ -572,7 +572,7 @@
 
   <!-- 13. Verschieben, strecken, spiegeln -->
   <section class="card" id="sec-verschieben">
-    <h2>13. Graphen verschieben, strecken und spiegeln</h2>
+    <h2>13. Graphen verschieben, strecken und spiegeln <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Aus der Mittelstufe kennst du die Scheitelpunktform: Der Graph von g(x) = a(x − c)² + d ist eine verschobene und gestreckte Normalparabel. Das geht mit jedem Graphen. Vier Zahlen a, b, c und d verändern f zu g(x) = a · f(b · (x − c)) + d. Stell sie ein und lass mit dem Regler „Schritt“ eine Abbildung nach der anderen ablaufen: Der gestrichelte Graph ist f, der blaue der Stand nach diesem Schritt, und der violette Punkt zeigt, wohin ein Punkt des Graphen wandert.</p>
     <div class="widget">
       <div class="btn-row">
@@ -621,7 +621,7 @@
 
   <!-- 14. Nullstellen -->
   <section class="card" id="sec-nullstellen">
-    <h2>14. Nullstellen ganzrationaler Funktionen und ihre Vielfachheit</h2>
+    <h2>14. Nullstellen ganzrationaler Funktionen und ihre Vielfachheit <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Ist ein Funktionsterm als Produkt von Linearfaktoren geschrieben, liest man die Nullstellen sofort ab: Ein Produkt ist genau dann 0, wenn ein Faktor 0 ist. Der Exponent eines Faktors verrät außerdem, <em>wie</em> der Graph durch die x-Achse geht. Schiebe die beiden Nullstellen, ändere ihre Vielfachheiten und lass sie zusammenfallen.</p>
     <div class="widget">
       <div class="formula-block" style="text-align:center" id="ns-term"></div>
@@ -662,7 +662,7 @@
 
   <!-- 15. Polynomdivision und Koeffizientenvergleich -->
   <section class="card" id="sec-polynomdivision">
-    <h2>15. Eine Nullstelle abspalten: Polynomdivision und Koeffizientenvergleich</h2>
+    <h2>15. Eine Nullstelle abspalten: Polynomdivision und Koeffizientenvergleich <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Bei f(x) = x³ − 2x² − 5x + 6 hilft weder Ausklammern noch Substitution. Kennt man aber <em>eine</em> Nullstelle x<sub>N</sub>, lässt sich der Linearfaktor (x − x<sub>N</sub>) abspalten, und es bleibt ein Term vom Grad 2 — den löst die pq-Formel. Eine ganzzahlige Nullstelle findet man durch Probieren: Hat f ganzzahlige Koeffizienten und den Leitkoeffizienten 1, ist jede ganzzahlige Nullstelle ein Teiler des Absolutglieds. Wähle einen Teiler t und gehe die Rechnung Schritt für Schritt durch — als Polynomdivision oder als Koeffizientenvergleich.</p>
     <div class="widget">
       <div class="btn-row">
@@ -710,7 +710,7 @@
 
   <!-- 16. f und f′ -->
   <section class="card" id="sec-monotonie">
-    <h2>16. f und f′: Monotonie, Hoch- und Tiefpunkte</h2>
+    <h2>16. f und f′: Monotonie, Hoch- und Tiefpunkte <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Jetzt fügt sich alles zusammen. Oben steht der Graph von f, unten der von f′. Wo f′ positiv ist, steigt f (grün), wo f′ negativ ist, fällt f (orange). An den Nullstellen von f′ liegen die Kandidaten für Hoch- und Tiefpunkte — aber nicht jeder Kandidat ist einer. Fahre mit x₀ durch und achte darauf, ob f′ an einer Nullstelle das Vorzeichen wechselt.</p>
     <div class="widget">
       <div class="btn-row">
@@ -755,7 +755,7 @@
 
   <!-- 17. Stolperstelle -->
   <section class="card" id="sec-stolperstelle">
-    <h2>17. Stolperstelle: Berührt eine Tangente den Graphen nur in einem Punkt?</h2>
+    <h2>17. Stolperstelle: Berührt eine Tangente den Graphen nur in einem Punkt? <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Michael sagt: „Eine Tangente hat mit dem Graphen genau einen Punkt gemeinsam — so haben wir es beim Kreis gelernt.“ Caroline sagt: „Bei f(x) = 0,5x³ − 1,5x schneidet die Tangente den Graphen noch ein zweites Mal.“ Schiebe x₀ und zähle die gemeinsamen Punkte.</p>
     <div class="widget">
       <div class="btn-row">
@@ -783,7 +783,7 @@
       <li><strong>Baut auf:</strong> Der <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/08-quadratische-funktionen/index.html#sec-scheitelform">Scheitelpunktform</a> verschobener und gestreckter Parabeln — Abschnitt 13 überträgt Verschieben, Strecken und Spiegeln auf beliebige Graphen.</li>
       <li><strong>Gleiche Struktur:</strong> Wie die <a href="../01-folgen-und-reihen/index.html#sec-unendlich">unendliche Reihe</a> der Grenzwert ihrer Partialsummen ist, ist die Ableitung der Grenzwert ihrer Differenzenquotienten: Erst etwas Endliches berechnen, dann einen Grenzübergang machen.</li>
       <li><strong>Führt weiter zu:</strong> Der <a href="../04-funktionsuntersuchung/index.html">Funktionsuntersuchung</a> (Thema 3.1) — mit der <a href="../04-funktionsuntersuchung/index.html#sec-hoehere">zweiten Ableitung</a> kommen Krümmung, Wende- und Sattelpunkte dazu, dann Funktionenscharen, Steckbriefaufgaben und Extremwertprobleme. Abschnitt 16 ist der Anfang davon. Die Polynomdivision aus Abschnitt 15 liefert dort die Nullstellen, das Verschieben und Strecken aus Abschnitt 13 kehrt bei den Funktionenscharen wieder, und wo keine Nullstelle zu raten ist, hilft das <a href="../04-funktionsuntersuchung/index.html#sec-newton">Newton-Verfahren</a>.</li>
-      <li><strong>Führt weiter zu:</strong> Der <a href="../03b-weitere-funktionen-ableiten/index.html">Ableitung weiterer Funktionen</a> (Thema 2.2, Leistungskurs) — mit der e-Funktion, die mit ihrer eigenen Ableitung übereinstimmt, mit Sinus und Kosinus und mit der Kettenregel für Verkettungen.</li>
+      <li><strong>Führt weiter zu:</strong> Der <a href="../03b-weitere-funktionen-ableiten/index.html">Ableitung weiterer Funktionen</a> (Thema 2.2; mit e-Funktionen auch Grundkurs, sonst Leistungskurs) — mit der e-Funktion, die mit ihrer eigenen Ableitung übereinstimmt, mit Sinus und Kosinus und mit der Kettenregel für Verkettungen.</li>
       <li><strong>Führt weiter zu:</strong> Der <a href="../05-integralrechnung/index.html">Integralrechnung</a> (Thema 4.1) — sie kehrt das Ableiten um: Zu f′ wird f gesucht.</li>
       <li><strong>Führt weiter zu:</strong> Dem <a href="../06-anwendungsaufgaben/index.html#sec-faelle">Faktencheck</a> (Thema 5) — „Die Abschnittskontrolle“ (Fall 2.1 a) trennt mittlere und momentane Änderungsrate, „Überholen an der Kuppe“ (Fall 2.1 b) braucht eine Tangente durch einen Punkt außerhalb des Graphen. Ableitungen stecken auch in den komplexen Fällen K 2, K 3 und K 4.</li>
     </ul>

@@ -1,7 +1,7 @@
-// Selbstlernpfad „Ableitung weiterer Funktionen“ (MSS 11, Analysis, Thema 2.2 — Leistungskurs).
+// Selbstlernpfad „Ableitung weiterer Funktionen“ (MSS 11, Analysis, Thema 2.2 — Grund- und Leistungskurs).
 // Vanilla-JS, kein Build. Setzt Thema 2.1 fort; was nach dem rheinland-pfälzischen Lehrplan auch
 // zum Grundfach gehört (a · e^(kx), Produkte damit, e^(kx) = c), trägt auf der Seite die Marke
-// „GK + LK“ und benutzt nur, was ebenfalls so markiert ist.
+// „GK + LK“ und benutzt nur, was ebenfalls so markiert ist; die Abschnitte nur für den Leistungskurs sind eingeklappt.
 //
 // Didaktische Reihenfolge — jede Stufe benutzt nur, was davor steht:
 //    1. b^x und die Zahl e            (Differenzenquotient + Potenzgesetz b^(x+h) = b^x · b^h; c_b nur
@@ -28,8 +28,8 @@
 // Farbcodierung wie in Thema 2.1: Graph f blau, Sekante und zweites Stück orange, Tangente und f′
 // grün, Steigungsdreieck violett, Warnung (falsche Regel) rot, Hilfslinien grau.
 
-import { mountUebungsaufgaben } from "../../../aufgaben.js?v=3";
-import { AUFGABEN, parseZahl } from "./aufgaben-weitere-funktionen-ableiten.js?v=1";
+import { mountUebungsaufgaben } from "../../../aufgaben.js?v=4";
+import { AUFGABEN, parseZahl } from "./aufgaben-weitere-funktionen-ableiten.js?v=2";
 
 // ---------- Helfer (dieselben wie in Thema 2.1 — Änderungen dort bekommt diese Seite nicht mit) ----------
 

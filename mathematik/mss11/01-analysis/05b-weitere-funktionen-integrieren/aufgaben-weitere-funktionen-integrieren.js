@@ -1,7 +1,7 @@
 // Die vierundzwanzig Übungsaufgaben zu „Integration weiterer Funktionen“ (Thema 4.2) — sechs je Stufe.
 // Was nach dem rheinland-pfälzischen Lehrplan nur zum Leistungsfach gehört (sin und cos, die lineare
-// Verkettung, ln als Stammfunktion von 1/x, uneigentliche Integrale und Rotationskörper), trägt im Titel
-// „(LK)“; die übrigen Aufgaben brauchen nur a · e^(kx), den Ansatz für p(x) · e^(kx) und den
+// Verkettung, ln als Stammfunktion von 1/x, uneigentliche Integrale und Rotationskörper), gehört zu
+// einem LK-Abschnitt; die übrigen Aufgaben brauchen nur a · e^(kx), den Ansatz für p(x) · e^(kx) und den
 // natürlichen Logarithmus zum Lösen von e^(kx) = c.
 //
 //   einfach   — ∫ a · e^(kx), Sinus und Kosinus über Vielfache von π/2 (LK), ∫ c/x mit Grenzen eⁿ (LK),
@@ -900,27 +900,27 @@ function generateK6() {
 
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Integral einer e-Funktion", abschnitt: "sec-ekx", generate: generateE1 },
-  { schwierigkeit: "einfach", titel: "Sinus und Kosinus (LK)", abschnitt: "sec-sinus", generate: generateE2 },
-  { schwierigkeit: "einfach", titel: "Integral von c/x (LK)", abschnitt: "sec-ln", generate: generateE3 },
-  { schwierigkeit: "einfach", titel: "Uneigentliches Integral in zwei Schritten (LK)", abschnitt: "sec-uneigentlich", generate: generateE4 },
+  { schwierigkeit: "einfach", titel: "Sinus und Kosinus", abschnitt: "sec-sinus", generate: generateE2 },
+  { schwierigkeit: "einfach", titel: "Integral von c/x", abschnitt: "sec-ln", generate: generateE3 },
+  { schwierigkeit: "einfach", titel: "Uneigentliches Integral in zwei Schritten", abschnitt: "sec-uneigentlich", generate: generateE4 },
   { schwierigkeit: "einfach", titel: "Stammfunktion durch einen Punkt", abschnitt: "sec-ekx", generate: generateE5 },
   { schwierigkeit: "einfach", titel: "Stammfunktion: e-Funktionen", abschnitt: "sec-ekx", generate: generateE6, wuerfelText: "🎲 Neue Funktion" },
   { schwierigkeit: "mittel", titel: "Stammfunktion per Ansatz", abschnitt: "sec-ansatz", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Zufluss mit abklingender Rate", abschnitt: "sec-bestand", generate: generateM2 },
-  { schwierigkeit: "mittel", titel: "Lineare Verkettung (LK)", abschnitt: "sec-verkettung", generate: generateM3 },
-  { schwierigkeit: "mittel", titel: "Polstelle am Rand (LK)", abschnitt: "sec-uneigentlich", generate: generateM4 },
-  { schwierigkeit: "mittel", titel: "Obere Grenze bei c/x (LK)", abschnitt: "sec-ln", generate: generateM5 },
+  { schwierigkeit: "mittel", titel: "Lineare Verkettung", abschnitt: "sec-verkettung", generate: generateM3 },
+  { schwierigkeit: "mittel", titel: "Polstelle am Rand", abschnitt: "sec-uneigentlich", generate: generateM4 },
+  { schwierigkeit: "mittel", titel: "Obere Grenze bei c/x", abschnitt: "sec-ln", generate: generateM5 },
   { schwierigkeit: "mittel", titel: "Stammfunktion: Produkte mit e", abschnitt: "sec-ansatz", generate: generateM6, wuerfelText: "🎲 Neue Funktion" },
   { schwierigkeit: "schwierig", titel: "Fläche unter x · e^(−kx)", abschnitt: "sec-ansatz", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Mittlere Temperatur", abschnitt: "sec-bestand", generate: generateS2 },
-  { schwierigkeit: "schwierig", titel: "Rotationsvolumen (LK)", abschnitt: "sec-rotation", generate: generateS3 },
-  { schwierigkeit: "schwierig", titel: "Uneigentliches Integral (LK)", abschnitt: "sec-uneigentlich", generate: generateS4 },
-  { schwierigkeit: "schwierig", titel: "Unendlich langer Rotationskörper (LK)", abschnitt: "sec-rotation", generate: generateS5 },
-  { schwierigkeit: "schwierig", titel: "Stammfunktion: Sinus, Kosinus und 1/x (LK)", abschnitt: "sec-verkettung", generate: generateS6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "schwierig", titel: "Rotationsvolumen", abschnitt: "sec-rotation", generate: generateS3 },
+  { schwierigkeit: "schwierig", titel: "Uneigentliches Integral", abschnitt: "sec-uneigentlich", generate: generateS4 },
+  { schwierigkeit: "schwierig", titel: "Unendlich langer Rotationskörper", abschnitt: "sec-rotation", generate: generateS5 },
+  { schwierigkeit: "schwierig", titel: "Stammfunktion: Sinus, Kosinus und 1/x", abschnitt: "sec-verkettung", generate: generateS6, wuerfelText: "🎲 Neue Funktion" },
   { schwierigkeit: "komplex", titel: "Größter Bestand bei abklingendem Zufluss", abschnitt: "sec-bestand", generate: generateK1 },
-  { schwierigkeit: "komplex", titel: "Rotationskörper unter einer e-Funktion (LK)", abschnitt: "sec-rotation", generate: generateK2 },
-  { schwierigkeit: "komplex", titel: "Kugelschicht (LK)", abschnitt: "sec-rotation", generate: generateK3 },
-  { schwierigkeit: "komplex", titel: "Unbegrenzte Fläche zwischen zwei Graphen (LK)", abschnitt: "sec-uneigentlich", generate: generateK4 },
-  { schwierigkeit: "komplex", titel: "Grenze aus einer unbegrenzten Fläche (LK)", abschnitt: "sec-uneigentlich", generate: generateK5 },
-  { schwierigkeit: "komplex", titel: "Stammfunktion: Verkettung und Umformen (LK)", abschnitt: "sec-verkettung", generate: generateK6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "komplex", titel: "Rotationskörper unter einer e-Funktion", abschnitt: "sec-rotation", generate: generateK2 },
+  { schwierigkeit: "komplex", titel: "Kugelschicht", abschnitt: "sec-rotation", generate: generateK3 },
+  { schwierigkeit: "komplex", titel: "Unbegrenzte Fläche zwischen zwei Graphen", abschnitt: "sec-uneigentlich", generate: generateK4 },
+  { schwierigkeit: "komplex", titel: "Grenze aus einer unbegrenzten Fläche", abschnitt: "sec-uneigentlich", generate: generateK5 },
+  { schwierigkeit: "komplex", titel: "Stammfunktion: Verkettung und Umformen", abschnitt: "sec-verkettung", generate: generateK6, wuerfelText: "🎲 Neue Funktion" },
 ];

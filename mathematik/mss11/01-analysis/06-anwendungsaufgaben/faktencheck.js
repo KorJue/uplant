@@ -382,8 +382,8 @@ function renderFall() {
   const merksatzFrei = ansicht.stufe !== 3 || st.geloest;
   const ampel = AMPEL.map((a) => `<button type="button" class="fc-ampel-btn${st.ampel === a.wert ? " fc-ampel-aktiv" : ""}" data-ampel="${a.wert}">${a.icon} ${a.text}</button>`).join("");
   const lkHinweis = fall.kurs === "lk"
-    ? `<p class="kurs-hinweis"><span class="kurs-marke lk">LK</span> Dieser Fall braucht Leistungskursstoff.${stand.kurs === "gk" ? " Im Grundkurs ist sein Buchstabe geschenkt — lösen darfst du ihn trotzdem." : ""}</p>`
-    : `<p class="kurs-hinweis"><span class="kurs-marke gk">GK + LK</span> Dieser Fall kommt mit Grundkursstoff aus.</p>`;
+    ? `<p class="kurs-hinweis"><span class="kurs-marke lk" title="nur Leistungskurs">LK</span> Dieser Fall braucht Leistungskursstoff.${stand.kurs === "gk" ? " Im Grundkurs ist sein Buchstabe geschenkt — lösen darfst du ihn trotzdem." : ""}</p>`
+    : `<p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Dieser Fall kommt mit Grundkursstoff aus.</p>`;
   fallBox.innerHTML = `
     <h3 class="fc-titel">${fall.icon} Fall ${fall.nr}: ${fall.titel}</h3>
     ${lkHinweis}
@@ -747,7 +747,7 @@ function renderLandkarte() {
       <td><a href="#sec-faelle" data-gehe="${FAELLE.indexOf(f)}">${f.titel}</a></td>
       <td>${f.mathe}</td>
       <td>${f.kompetenzen.map((k) => `<a href="${KAPITEL[k][0]}" title="${KAPITEL[k][1]}">${k}</a>`).join(", ")}</td>
-      <td>${f.kurs === "lk" ? '<span class="kurs-marke lk">LK</span>' : '<span class="kurs-marke gk">GK + LK</span>'}</td>
+      <td>${f.kurs === "lk" ? '<span class="kurs-marke lk" title="nur Leistungskurs">LK</span>' : '<span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span>'}</td>
     </tr>`).join("");
   box.innerHTML = `<table class="fc-tabelle fc-landkarte">
       <thead><tr><th>Fall</th><th>Behauptung</th><th>Mathematischer Kern</th><th>Kapitel</th><th>Kurs</th></tr></thead>

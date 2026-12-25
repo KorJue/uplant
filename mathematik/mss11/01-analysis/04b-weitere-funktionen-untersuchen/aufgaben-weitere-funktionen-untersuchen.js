@@ -1,6 +1,6 @@
 // Die vierundzwanzig Übungsaufgaben zu „Untersuchung weiterer Funktionen“ (Thema 3.2) — sechs je Stufe.
 // Was nach dem rheinland-pfälzischen Lehrplan nur zum Leistungsfach gehört (sin und cos, Ketten- und
-// Quotientenregel, die Funktion ln), trägt im Titel „(LK)“; die übrigen Aufgaben brauchen nur
+// Quotientenregel, die Funktion ln), gehört zu einem LK-Abschnitt oder trägt kurs: "lk"; die übrigen brauchen nur
 // p(x) · e^(kx), die Produktregel und den natürlichen Logarithmus zum Lösen von e^(kx) = c.
 //
 //   einfach   — f″(0) bei (ax + b) · e^(kx), Asymptote und y-Achsenabschnitt, Tiefpunkt von
@@ -831,26 +831,26 @@ function generateK5() {
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Zweite Ableitung an der Stelle 0", abschnitt: "sec-zweite", generate: generateE1 },
   { schwierigkeit: "einfach", titel: "Asymptote und y-Achsenabschnitt", abschnitt: "sec-schema", generate: generateE2 },
-  { schwierigkeit: "einfach", titel: "Tiefpunkt einer ln-Funktion (LK)", abschnitt: "sec-ln", generate: generateE3 },
+  { schwierigkeit: "einfach", titel: "Tiefpunkt einer ln-Funktion", abschnitt: "sec-ln", generate: generateE3 },
   { schwierigkeit: "einfach", titel: "Beschränktes Wachstum", abschnitt: "sec-wachstum", generate: generateE4 },
-  { schwierigkeit: "einfach", titel: "Wendepunkt der Glockenkurve (LK)", abschnitt: "sec-glocke", generate: generateE5 },
+  { schwierigkeit: "einfach", titel: "Wendepunkt der Glockenkurve", abschnitt: "sec-glocke", generate: generateE5 },
   { schwierigkeit: "einfach", titel: "f′ und f″: e-Funktionen", abschnitt: "sec-zweite", generate: generateE6, wuerfelText: "🎲 Neue Funktion" },
   { schwierigkeit: "mittel", titel: "Wendepunkt", abschnitt: "sec-schema", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Krümmungsintervall", abschnitt: "sec-schema", generate: generateM2 },
-  { schwierigkeit: "mittel", titel: "Extrempunkte mit Sinus und Kosinus (LK)", abschnitt: "sec-trig", generate: generateM3 },
+  { schwierigkeit: "mittel", titel: "Extrempunkte mit Sinus und Kosinus", abschnitt: "sec-trig", generate: generateM3 },
   { schwierigkeit: "mittel", titel: "Scharparameter aus dem Hochpunkt", abschnitt: "sec-scharen", generate: generateM4 },
-  { schwierigkeit: "mittel", titel: "Logistisches Wachstum (LK)", abschnitt: "sec-wachstum", generate: generateM5 },
+  { schwierigkeit: "mittel", titel: "Logistisches Wachstum", abschnitt: "sec-wachstum", kurs: "lk", generate: generateM5 },
   { schwierigkeit: "mittel", titel: "f′ und f″: Produkte mit e", abschnitt: "sec-zweite", generate: generateM6, wuerfelText: "🎲 Neue Funktion" },
   { schwierigkeit: "schwierig", titel: "Hoch- und Tiefpunkt", abschnitt: "sec-schema", generate: generateS1 },
   { schwierigkeit: "schwierig", titel: "Größtes Rechteck unter einer e-Funktion", abschnitt: "sec-optimierung", generate: generateS2 },
-  { schwierigkeit: "schwierig", titel: "Hochpunkt einer ln-Funktion (LK)", abschnitt: "sec-ln", generate: generateS3 },
-  { schwierigkeit: "schwierig", titel: "Gedämpfte Schwingung (LK)", abschnitt: "sec-schwingung", generate: generateS4 },
+  { schwierigkeit: "schwierig", titel: "Hochpunkt einer ln-Funktion", abschnitt: "sec-ln", generate: generateS3 },
+  { schwierigkeit: "schwierig", titel: "Gedämpfte Schwingung", abschnitt: "sec-schwingung", generate: generateS4 },
   { schwierigkeit: "schwierig", titel: "Ortskurve der Wendepunkte", abschnitt: "sec-scharen", generate: generateS5 },
-  { schwierigkeit: "schwierig", titel: "f′ und f″: Sinus und Kosinus (LK)", abschnitt: "sec-trig", generate: generateS6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "schwierig", titel: "f′ und f″: Sinus und Kosinus", abschnitt: "sec-trig", generate: generateS6, wuerfelText: "🎲 Neue Funktion" },
   { schwierigkeit: "komplex", titel: "Funktion aus dem Extrempunkt bestimmen", abschnitt: "sec-schema", generate: generateK1 },
-  { schwierigkeit: "komplex", titel: "Größtes Rechteck unter dem Kosinus (LK)", abschnitt: "sec-trig", generate: generateK2 },
+  { schwierigkeit: "komplex", titel: "Größtes Rechteck unter dem Kosinus", abschnitt: "sec-trig", generate: generateK2 },
   { schwierigkeit: "komplex", titel: "Wirkstoffkonzentration", abschnitt: "sec-wachstum", generate: generateK3 },
-  { schwierigkeit: "komplex", titel: "Funktion mit ln vollständig untersuchen (LK)", abschnitt: "sec-ln", generate: generateK4 },
+  { schwierigkeit: "komplex", titel: "Funktion mit ln vollständig untersuchen", abschnitt: "sec-ln", generate: generateK4 },
   { schwierigkeit: "komplex", titel: "Wendetangente", abschnitt: "sec-schema", generate: generateK5 },
-  { schwierigkeit: "komplex", titel: "f′ und f″: Verkettung und Funktionenschar (LK)", abschnitt: ["sec-scharen", "sec-trig"], generate: generateK6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "komplex", titel: "f′ und f″: Verkettung und Funktionenschar", abschnitt: ["sec-scharen", "sec-trig"], generate: generateK6, wuerfelText: "🎲 Neue Funktion" },
 ];

@@ -82,7 +82,7 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   über `groessen` in `pruefeGeruest()`.
 * **Optionale Inhalte** gestrichelt, Überschrift sichtbar, der Rest eingeklappt — auf der Seite, in der
   Formelsammlung und auf dem Arbeitsblatt gleich (§ 4, „Optionale Inhalte“).
-* **Grund- und Leistungskurs auf einer Seite** (alle Themen der MSS 13): Was nur der Leistungskurs braucht, steht in
+* **Grund- und Leistungskurs auf einer Seite** (alle Themen der MSS 13, in der MSS 11 die Themen 2.2, 3.2 und 4.2): Was nur der Leistungskurs braucht, steht in
   eigenen, **eingeklappten** Abschnitten mit der Kursmarke „LK“, violett umrandet — auf der Seite, an den Übungsaufgaben
   und in der Formelsammlung gleich; kein Grundkurs-Abschnitt baut darauf auf (§ 4, „Inhalte nur für den Leistungskurs“).
 * **Seitenende in fester Reihenfolge:** Vernetzung, Formelsammlung, Übungsaufgaben,
@@ -430,7 +430,7 @@ bleibt stehen, darunter ein kurzer Hinweis zum Überspringen, und **alles Weiter
 
 ### Inhalte nur für den Leistungskurs
 
-Seiten für beide Kurse (Vorgabe des Projektinhabers, alle Themen der MSS 13) unterscheiden Grund- und
+Seiten für beide Kurse (Vorgabe des Projektinhabers, alle Themen der MSS 13 und die Themen 2.2, 3.2 und 4.2 der MSS 11) unterscheiden Grund- und
 Leistungskurs **durch ausklappbare Inhalte**: Was beide Kurse brauchen, steht offen da; was nur der Leistungskurs
 braucht, ist gebaut wie ein optionaler Teil, aber **violett und durchgezogen** umrandet (links breiter), damit „nur
 Leistungskurs“ nicht wie „optional für alle“ aussieht. Gemeinsam in `assets/site.css`:
@@ -446,7 +446,8 @@ Leistungskurs“ nicht wie „optional für alle“ aussieht. Gemeinsam in `asse
 </section>
 ```
 
-* **Die Leistungskursabschnitte stehen am Ende** der Erarbeitung, nach allen Grundkurs-Abschnitten. Kein
+* **Die Leistungskursabschnitte stehen am Ende** der Erarbeitung, nach allen Grundkurs-Abschnitten (MSS 13; in der MSS 11 stehen sie
+  an ihrer Stelle, siehe § 5). Kein
   Grundkurs-Abschnitt verweist auf sie (weder „Abschnitt 5“ noch ein Sprung zu ihrer `id`); umgekehrt dürfen sie auf
   alles davor bauen. Vernetzung und Kurshinweis sagen „nur Leistungskurs“, wo sie LK-Stoff nennen.
 * In „Worum geht es hier?“ steht ein **Kurshinweis** (`<p class="kurs-hinweis">` mit `kurs-marke gk` „GK + LK“), der
@@ -737,18 +738,30 @@ also gehören alle diese Prüfungen danach in den Lauf. Bei linearem Exponenten
 nennt die Musterlösung (e^(kx))′ = k · e^(kx), nicht die Kettenregel — die hat
 der Grundkurs nicht.
 
-**Grund- und Leistungskurs (MSS 11, Analysis):** x.1 ist Grundkursstoff, den auch
-der Leistungskurs braucht, x.2 nur Leistungskurs (rheinland-pfälzischer Lehrplan:
-Kettenregel, sin/cos, Quotientenregel, ln-Funktion). Abschnitte tragen
-`<span class="kurs-marke gk|lk">`; ein Grundkurs-Abschnitt stützt sich nie auf
-einen LK-Abschnitt, und LK-Funktionen in seiner Auswahl tragen „(LK)“ — beides
-prüfen `test-weitere-funktionen-ableiten.js`, `test-weitere-funktionen-untersuchen.js` und
+**Grund- und Leistungskurs (MSS 11, Analysis):** 1.1, 1.2 und die x.1-Seiten sind Stoff
+für beide Kurse. Die x.2-Seiten haben **beides**: Abschnitte für beide Kurse (Funktionen mit
+e) und Abschnitte nur für den Leistungskurs (rheinland-pfälzischer Lehrplan: Kettenregel,
+sin/cos, Quotientenregel, ln-Funktion). **Was ein Abschnitt ist, sagt seine Überschrift, und
+alles andere folgt daraus** (Vorgabe des Projektinhabers, vorher stand 2.2 im Menü unter „LK“,
+obwohl neun von fünfzehn Abschnitten zu beiden Kursen gehören): Jede Abschnittsüberschrift
+trägt `<span class="kurs-marke gk|lk" title="…">` mit „GK + LK“ oder „LK“; Menükarte und
+Seitentitel tragen „GK + LK“ und dazu „LK“, wenn die Seite LK-Abschnitte hat; der Kurshinweis
+steht direkt hinter den Zielen und zählt die Abschnitte jedes Kurses auf; LK-Ziele stehen
+hinter den übrigen; die Formelsammlung nennt den Kurs im Kopf und zeichnet LK-Kästen violett.
+Die LK-Abschnitte sind gebaut wie in der MSS 13 (`leistungskurs-teil`, violett, eingeklappt),
+stehen aber an ihrer Stelle zwischen den übrigen, weil spätere Abschnitte nach dem Schema der
+Funktionsuntersuchung geordnet sind. Menükarte, Seitentitel, Brotkrumen und Titelzeile nennen
+denselben Titel. `tests/mss11/test-kursmarken.js` hält alles gegeneinander. Ein Abschnitt für
+beide Kurse stützt sich nie auf einen LK-Abschnitt, und LK-Funktionen in seiner Auswahl tragen
+„(LK)“ — beides prüfen `test-weitere-funktionen-ableiten.js`, `test-weitere-funktionen-untersuchen.js` und
 `test-weitere-funktionen-integrieren.js`; `test-integralrechnung.js` wacht zusätzlich darüber, dass 4.1
 weder in den Abschnitten noch in den Aufgaben Leistungskurs-Stoff (sin, cos, e-Funktion, ln, Verkettung) benutzt.
 Die x.2-Seiten stellen jeden Abschnitt ausdrücklich neben die ganzrationalen
 Funktionen (Kasten `.unterschied-box`) und sagen in `.rechenweg-box`, welcher
 Rechenweg wo erklärt ist; ein Rechenweg mit LK-Mitteln in einem GK-Abschnitt trägt
-die Klasse `lk`. LK-Aufgaben tragen „(LK)“ im Titel.
+die Klasse `lk`. LK-Aufgaben erkennt `mathematik/aufgaben.js` am Abschnitt (violett, Marke „LK“);
+übt eine Aufgabe LK-Stoff in einem Abschnitt für beide Kurse (Sinusgleichung bei den Nullstellen),
+trägt sie `kurs: "lk"`. Der Titel nennt den Kurs nie.
 
 **Differentialrechnung (2.1) nach der Ich-kann-Liste des Leistungskurses** (Vorgabe des Projektinhabers, Kursarbeit zur
 Ableitung): Die Seite hat 17 Abschnitte. Dazugekommen sind Änderungsraten im Sachzusammenhang (Änderung, mittlere und

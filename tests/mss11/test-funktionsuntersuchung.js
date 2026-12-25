@@ -197,7 +197,7 @@ async function geruest(page) {
     if (anker) pruefe((await antwort.text()).includes(`id="${anker}"`), `Gerüst: Sprungmarke „${anker}“ fehlt in ${ziel}`);
   }
   const menue = fs.readFileSync(path.join(WURZEL, "mathematik/mss11/01-analysis/index.html"), "utf-8");
-  pruefe(/data-section="mss11" href="04-funktionsuntersuchung\/index.html" hidden>\s*<span[^>]*>[^<]*<\/span>\s*<h2>3\.1 Untersuchung ganzrationaler Funktionen <span class="kurs-marke gk">GK \+ LK<\/span>/.test(menue),
+  pruefe(/data-section="mss11" href="04-funktionsuntersuchung\/index.html" hidden>\s*<span[^>]*>[^<]*<\/span>\s*<h2>3\.1 Untersuchung ganzrationaler Funktionen <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK \+ LK<\/span>/.test(menue),
     "Menü: Karte „3.1 Untersuchung ganzrationaler Funktionen“ fehlt, trägt keine GK-Marke oder ist nicht mit data-section/hidden versehen");
   // Die Nachbarthemen verweisen hierher — und nicht mehr auf ein „Thema 5“.
   for (const t of ["02-grenzwerte-und-stetigkeit", "03-differentialrechnung"]) {

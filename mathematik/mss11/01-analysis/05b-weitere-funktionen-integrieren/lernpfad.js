@@ -1,5 +1,5 @@
-// Selbstlernpfad „Integration weiterer Funktionen“ (MSS 11, Analysis, Thema 4.2 — Leistungskurs, die
-// Abschnitte zur e-Funktion auch Grundkurs). Vanilla-JS, kein Build.
+// Selbstlernpfad „Integration weiterer Funktionen“ (MSS 11, Analysis, Thema 4.2 — Grund- und
+// Leistungskurs: e-Funktionen für beide, alles Weitere eingeklappt nur für den Leistungskurs). Vanilla-JS, kein Build.
 //
 // Didaktische Reihenfolge — jede Stufe benutzt nur, was davor steht; die Grundkurs-Abschnitte (1–4, 10)
 // kommen ohne die Leistungskurs-Abschnitte (5–9) aus:
@@ -21,8 +21,8 @@
 // Farbcodierung: f blau, Stammfunktion grün, der falsche Versuch rot gestrichelt; orientierte Fläche
 // über der Achse grün, darunter orange; Tangenten violett; Zuwachs und Asymptote rot.
 
-import { mountUebungsaufgaben } from "../../../aufgaben.js?v=3";
-import { AUFGABEN, parseZahl } from "./aufgaben-weitere-funktionen-integrieren.js?v=1";
+import { mountUebungsaufgaben } from "../../../aufgaben.js?v=4";
+import { AUFGABEN, parseZahl } from "./aufgaben-weitere-funktionen-integrieren.js?v=2";
 
 
 // ---------- Helfer ----------
