@@ -5,9 +5,9 @@ Es stammt aus einem Physik-Schulbuch für Rheinland-Pfalz, dessen Kapitel die **
 tragen; übergeben als Bildschirmfoto. Neue Physikeinheiten auf uplant folgen diesen Themenfeldern, ihren Teilkapiteln und
 ihrer Reihenfolge (CLAUDE.md, § 5, „Physikseiten“).
 
-Was das Bild **nicht** sagt: welche Klassenstufe welches Themenfeld behandelt. Das legt der Projektinhaber fest (18.12.2026):
-TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 und TF 6 in Klasse 9; für TF 7 bis TF 12 steht die Klasse noch aus. Der Lehrplan selbst war aus
-dieser Umgebung nicht abrufbar.
+Was das Bild **nicht** sagt: welche Klassenstufe welches Themenfeld behandelt. Das legt der Projektinhaber fest (18. und
+25.12.2026): TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 in Klasse 10; für TF 9 bis TF 12
+steht die Klasse noch aus. Der Lehrplan selbst war aus dieser Umgebung nicht abrufbar.
 
 Jedes Kapitel endet mit **Grundwissen**, **Überprüfe dich selbst** und **Basiskonzepte**. Neben den Lernseiten gibt es
 **Methode**-Seiten (Arbeitsweisen) und **Blickpunkt**-Seiten (Anwendung, Vertiefung). Ein ▣ markiert Einträge, die im
@@ -26,8 +26,8 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 4 | Dynamische Phänomene (Kräfte und Bewegung) | 4. Dynamische Prozesse | 8 | `physik/klasse-8/dynamische-prozesse/` |
 | TF 5 | Atombau und Strahlung | 5. Atombau und ionisierende Strahlung | 9 | `physik/klasse-9/atombau-und-strahlung/` |
 | TF 6 | Spannung und Induktion | 6. Spannung und Induktion | 9 | `physik/klasse-9/spannung-und-induktion/` |
-| TF 7 | Kosmos und Forschung | 7. Kosmos und Forschung | offen | — |
-| TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | offen | — |
+| TF 7 | Kosmos und Forschung | 7. Kosmos und Forschung | 9 | `physik/klasse-9/kosmos-und-forschung/` |
+| TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | 10 | — |
 | TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | offen | — |
 | TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | offen | — |
 | TF 11 | Sensoren | 11. Sensoren im Alltag | offen | — |
@@ -181,7 +181,7 @@ Grundwissen (296) · Überprüfe dich selbst (298) · Basiskonzepte (299)
 > der CO₂-Messreihe) je ein Abschnitt; „Die energetische Erneuerung“ steht im letzten Abschnitt, die Podiumsdiskussion in den
 > Hinweisen für Lehrkräfte. Widerstand und Ohmsches Gesetz fehlen bewusst: Sie gehören zu TF 9.
 
-## 7. Kosmos und Forschung (S. 300) — TF 7
+## 7. Kosmos und Forschung (S. 300) — TF 7, Klasse 9
 
 1. **Die Erde – ein Planet im Sonnensystem**
    - Jahreszeiten (302) · Methode: Umgang mit Simulationen ▣ (304)
@@ -193,7 +193,14 @@ Grundwissen (296) · Überprüfe dich selbst (298) · Basiskonzepte (299)
 
 Grundwissen (326) · Überprüfe dich selbst (328) · Basiskonzepte (329)
 
-## 8. Wärmetransporte und ihre Beeinflussung (S. 330) — TF 8
+> **Auf uplant:** die Einheit `physik/klasse-9/kosmos-und-forschung/` (Klasse 9) mit den zwei Kapiteln als Seiten. 1 Die Erde – ein
+> Planet im Sonnensystem: „Jahreszeiten“ sind drei Abschnitte (Tag und Jahr mit dem Umlauf, Jahreszeiten durch die schräge Achse,
+> Einstrahlung), „Licht und Schatten im Weltraum“ zwei (Mondphasen, Finsternisse). 2 Ein Blick ins Universum: Sonnensystem im Maßstab,
+> Gravitation, Lichtjahr, Fernrohre mit der Methode „Mit Informationen kritisch umgehen“, Leben der Sterne. Gravitation und Lichtjahr sind
+> eigene Abschnitte, weil beide Kapitel sie brauchen, ohne sie im Verzeichnis zu nennen. Die Blickpunkte „Der Urknall“ und „Weltbilder“
+> sind die beiden optionalen Abschnitte am Ende; „Umgang mit Simulationen“ steht in den Hinweisen für Lehrkräfte.
+
+## 8. Wärmetransporte und ihre Beeinflussung (S. 330) — TF 8, Klasse 10
 
 1. **Energie wird übertragen**
    - Thermische Energieübertragung (332) · Blickpunkt: Thermischer Energietransport im Alltag (338) ·

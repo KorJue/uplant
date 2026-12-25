@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ein Blick ins Universum</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 9</a><span class="sep">/</span>
+  <a href="index.html">Kosmos und Forschung</a><span class="sep">/</span>
+  2. Ein Blick ins Universum
+</nav>
+<header class="page-header">
+  <h1>Ein Blick ins Universum</h1>
+  <p>Ein Selbstlernpfad: das Sonnensystem im Maßstab, die Gravitation, Lichtjahre, Fernrohre und das Leben der Sterne — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben. Optional: der Urknall und die alten Weltbilder.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Die Erde ist einer von acht Planeten, die Sonne einer von mehr als 100 Milliarden Sternen der Milchstraße. Wie groß ist das alles, was hält es zusammen, und woher wissen wir das? Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>das <span class="term">Sonnensystem</span> in einem maßstäblichen Modell beschreiben</li>
+      <li>mit der <span class="term">Gravitation</span> erklären, warum Monde, Planeten und Satelliten auf ihrer Bahn bleiben</li>
+      <li>Entfernungen in <span class="term">Lichtjahren</span> angeben und als Blick in die Vergangenheit deuten</li>
+      <li>begründen, warum große <span class="term">Fernrohre</span> mehr sehen, und Meldungen über das Weltall prüfen</li>
+      <li>den <span class="term">Lebenslauf eines Sterns</span> beschreiben und seine Lebensdauer berechnen</li>
+      <li>erklären, was mit dem <span class="term">Urknall</span> gemeint ist und worauf er sich stützt <span class="optional-marke">optional</span></li>
+      <li>das geozentrische und das heliozentrische <span class="term">Weltbild</span> an der Marsschleife vergleichen <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst <a href="erde.html#sec-umlauf">Tag, Jahr und Astronomische Einheit</a> aus Thema 1, aus der Klasse 8 die <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-traegheit">Trägheit</a> und die <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-gewichtskraft">Gewichtskraft</a>, für die Sterne die <a href="../atombau-und-strahlung/kernenergie.html#sec-fusion">Kernfusion</a>.</p>
+  </section>
+
+  <!-- 1. Unser Sonnensystem im Maßstab -->
+  <section class="card" id="sec-sonnensystem">
+    <h2>1. Unser Sonnensystem im Maßstab</h2>
+    <p>Acht Planeten laufen um die Sonne, alle in derselben Richtung und fast in derselben Ebene. Die vier inneren — Merkur, Venus, Erde, Mars — sind klein und aus Gestein. Jupiter und Saturn sind Gasplaneten, Uranus und Neptun Eisriesen. Dazwischen und dahinter ziehen Zwergplaneten wie Pluto, Asteroiden und Kometen. Bilder zeigen fast nie Größen und Abstände zugleich richtig: Es geht nicht auf ein Blatt. In einem Modell im Freien geht es. Wähle einen Planeten und wie groß der Ball sein soll, der die Sonne darstellt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Planet: <input type="range" id="ss-p" min="0" max="7" step="1" value="2" style="vertical-align:middle;width:10rem"> <span id="ss-p-anzeige" class="wert farbe-blau"></span></label>
+        <label>Sonne als Ball mit Durchmesser: <input type="range" id="ss-d" min="5" max="100" step="1" value="14" style="vertical-align:middle;width:10rem"> <span id="ss-d-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="ss-mount"></div>
+      <div class="th-bilanz" id="ss-bilanz"></div>
+      <div id="ss-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Unser Sonnensystem</span>
+      Von innen nach außen: <strong>Merkur, Venus, Erde, Mars</strong> (Gesteinsplaneten), <strong>Jupiter, Saturn</strong> (Gasplaneten), <strong>Uranus, Neptun</strong> (Eisriesen). Ein <strong>Stern</strong> wie die Sonne leuchtet selbst, ein <strong>Planet</strong> läuft um einen Stern und wird von ihm beleuchtet, ein <strong>Mond</strong> läuft um einen Planeten. Im Modell werden alle Längen durch dieselbe Zahl geteilt:
+      <div class="formula-block">Länge im Modell = wirkliche Länge · <span class="bruch gross"><span class="z">Durchmesser der Modellsonne</span><span class="n">Durchmesser der Sonne</span></span></div>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Erde neben einem Handball</span>
+      Die Sonne (1.392.700 km) ist ein Ball mit 14 cm Durchmesser. 1 cm im Modell sind 1.392.700 km : 14 ≈ 99.479 km. Die Erde (am Äquator gemessen): 12.756 km : 99.479 km ≈ 0,128 cm, also 1,28 mm. Ihr Abstand: 149.600.000 km : 99.479 km ≈ 1504 cm, also 15,0 m. Neptun läge 453,9 m entfernt, der nächste Stern rund 4000 km.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Bilder mit zwei Maßstäben</span>
+      In fast jedem Bild vom Sonnensystem sind die Planeten tausendfach zu groß oder die Abstände viel zu klein. Auch die Zeichnung hier braucht zwei Maßstäbe: oben für die Größen, unten für die Abstände. Frag bei jedem Bild: Was ist maßstäblich, und was nicht?
+    </div>
+    <div class="quiz" id="quiz-sonnensystem"></div>
+  </section>
+
+  <!-- 2. Gravitation: Umlaufen heißt ständig fallen -->
+  <section class="card" id="sec-gravitation">
+    <h2>2. Gravitation: Umlaufen heißt ständig fallen</h2>
+    <p>Alle Körper ziehen sich gegenseitig an: Das ist die <span class="term">Gravitation</span>. Auf der Erde kennst du sie als Gewichtskraft. Sie reicht weit in den Weltraum und wird mit dem Abstand schwächer: Doppelt so weit vom Erdmittelpunkt ist sie nur noch ein Viertel so groß. Isaac Newton hat sich vor über 300 Jahren eine Kanone auf einem sehr hohen Berg vorgestellt. Ohne Anziehung flöge die Kugel wegen ihrer Trägheit geradeaus. Mit Anziehung fällt sie von dieser Geraden weg — der orange Pfeil zeigt, wie weit. Wähle, wie schnell sie waagerecht abgeschossen wird, und lass die Zeit laufen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Geschwindigkeit: <input type="range" id="gr-v" min="0" max="11.5" step="0.1" value="5" style="vertical-align:middle;width:10rem"> <span id="gr-v-anzeige" class="wert farbe-blau"></span></label>
+        <label>Zeit: <input type="range" id="gr-t" min="0" max="240" step="1" value="12" style="vertical-align:middle;width:10rem"> <span id="gr-t-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="gr-mount"></div>
+      <div class="th-bilanz" id="gr-bilanz"></div>
+      <div id="gr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Warum Monde, Planeten und Satelliten nicht herunterfallen</span>
+      Ein Körper auf einer Umlaufbahn <strong>fällt ständig</strong> — aber er ist zur Seite so schnell, dass er immer am Himmelskörper vorbeifällt. Zwei Dinge gehören dazu: die <strong>Trägheit</strong> (er flöge geradeaus) und die <strong>Gravitation</strong> (sie lenkt ihn zur Mitte). Nahe an der Erde braucht man 7,7 km/s für den Umlauf und 10,9 km/s, um ihr ganz zu entkommen. Die Sonne hält so die Planeten, die Erde den Mond. Je weiter außen ein Planet läuft, desto schwächer ist die Anziehung und desto langsamer ist er:
+      <table class="kf-tabelle">
+        <tr><th></th><th>Merkur</th><th>Venus</th><th>Erde</th><th>Mars</th><th>Jupiter</th><th>Saturn</th><th>Uranus</th><th>Neptun</th></tr>
+        <tr><th>Umlaufzeit in Jahren</th><td>0,24</td><td>0,62</td><td>1,00</td><td>1,88</td><td>11,9</td><td>29,4</td><td>83,7</td><td>163,7</td></tr>
+        <tr><th>Geschwindigkeit in km/s</th><td>47,4</td><td>35,0</td><td>29,8</td><td>24,1</td><td>13,1</td><td>9,7</td><td>6,8</td><td>5,4</td></tr>
+      </table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Raumstation</span>
+      Die Internationale Raumstation fliegt 400 km hoch, ihre Bahn hat also den Radius 6371 km + 400 km = 6771 km. Umfang: 2 · π · 6771 km ≈ 42.543 km. Mit 7,67 km/s braucht sie dafür 42.543 km : 7,67 km/s ≈ 5547 s ≈ 92 min. An einem Tag umrundet sie die Erde gut 15-mal.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — schwerelos heißt nicht ohne Gravitation</span>
+      In 400 km Höhe ist die Gewichtskraft noch fast 90 % so groß wie am Boden. Die Astronauten schweben, weil sie und die Station gemeinsam fallen. Ohne Gravitation flöge die Station geradeaus davon.
+    </div>
+    <div class="quiz" id="quiz-gravitation"></div>
+  </section>
+
+  <!-- 3. Lichtjahre: weit hinaus und weit zurück -->
+  <section class="card" id="sec-lichtjahr">
+    <h2>3. Lichtjahre: weit hinaus und weit zurück</h2>
+    <p>Jenseits des Sonnensystems werden Kilometer unhandlich. Man nimmt den Weg, den Licht in einem Jahr zurücklegt: das <span class="term">Lichtjahr (Lj)</span>. Mit 300.000 km/s · 365,25 · 86.400 s sind das 9,47 · 10¹² km, rund 9,5 Billionen Kilometer. Unsere <span class="term">Galaxie</span>, die Milchstraße, ist eine Scheibe aus mehr als 100 Milliarden Sternen mit etwa 100.000 Lichtjahren Durchmesser. Geh die Leiter der Entfernungen hinauf.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Ziel: <input type="range" id="lj-z" min="0" max="7" step="1" value="3" style="vertical-align:middle;width:14rem"> <span id="lj-z-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="lj-mount"></div>
+      <div class="th-bilanz" id="lj-bilanz"></div>
+      <div id="lj-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Das Lichtjahr</span>
+      Ein <strong>Lichtjahr ist eine Länge</strong>, keine Zeit:
+      <div class="formula-block">1 Lj ≈ 9,47 · 10<sup>12</sup> km</div>
+      Das Licht eines Sterns in 100 Lj Entfernung war 100 Jahre unterwegs. Wer weit hinausschaut, schaut in die Vergangenheit.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — mit einer Raumsonde zum nächsten Stern</span>
+      Proxima Centauri ist 4,2 Lj entfernt: 4,2 · 9,47 · 10<sup>12</sup> km ≈ 3,98 · 10<sup>13</sup> km. Die Sonde Voyager 1 fliegt mit 17 km/s, Licht mit 300.000 km/s, also 300.000 : 17 ≈ 17.647-mal so schnell. Voyager bräuchte 4,2 Jahre · 17.647 ≈ 74.100 Jahre.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Zehnerleiter</span>
+      Auf der Leiter ist jeder Strich zehnmal so weit weg wie der davor. Proxima Centauri steht dort nur wenige Striche hinter Neptun — wirklich ist er fast 9000-mal so weit weg. Auf einer gewöhnlichen Achse läge das ganze Sonnensystem in einem Punkt.
+    </div>
+    <div class="quiz" id="quiz-lichtjahr"></div>
+  </section>
+
+  <!-- 4. Das Weltall erforschen: Fernrohre und gute Quellen -->
+  <section class="card" id="sec-teleskope">
+    <h2>4. Das Weltall erforschen: Fernrohre und gute Quellen</h2>
+    <p>Fast alles, was wir über das Weltall wissen, hat uns Licht verraten. Ein Fernrohr (Teleskop) sammelt es mit einer großen Linse oder einem großen Spiegel. Entscheidend ist die <span class="term">Öffnung</span>: der Durchmesser der Fläche, durch die Licht hineinkommt. Die Pupille deines Auges ist im Dunkeln etwa 7 mm weit. Vergrößere die Öffnung Schritt für Schritt und beobachte, welche Sterne sichtbar werden.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Durchmesser der Öffnung: <input type="range" id="te-k" min="1" max="8" step="1" value="2" style="vertical-align:middle;width:10rem"> <span id="te-k-anzeige" class="wert farbe-blau"></span></label>
+        <label>Vergleich mit dem Auge:
+          <select id="te-g" class="eingabe" style="padding:0.4rem">
+            <option value="0">Fernglas (50 mm)</option>
+            <option value="1" selected>Schulteleskop (200 mm)</option>
+            <option value="2">Hubble (2,4 m)</option>
+            <option value="3">James Webb (6,5 m)</option>
+            <option value="4">Extremely Large Telescope (39 m)</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="te-mount"></div>
+      <div class="th-bilanz" id="te-bilanz"></div>
+      <div id="te-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Große Fernrohre sammeln mehr Licht</span>
+      Das gesammelte Licht wächst mit der <strong>Fläche</strong> der Öffnung, also mit dem Quadrat des Durchmessers:
+      <div class="formula-block">so vielmal so viel Licht = <span class="bruch gross"><span class="z">Durchmesser 1</span><span class="n">Durchmesser 2</span></span> · <span class="bruch gross"><span class="z">Durchmesser 1</span><span class="n">Durchmesser 2</span></span></div>
+      Die Lufthülle lässt nur sichtbares Licht und Radiowellen gut durch. Für Infrarot-, Ultraviolett- und Röntgenstrahlung braucht man <strong>Weltraumteleskope</strong>. Raumsonden fliegen selbst hin, aber bisher nur innerhalb des Sonnensystems und ein Stück darüber hinaus. In Chile baut die Europäische Südsternwarte das größte Spiegelteleskop der Welt mit 39 m Öffnung; das erste Licht ist für 2029 geplant (Stand 2026).
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — stimmt das? Mars so groß wie der Vollmond</span>
+      Jeden Sommer wieder kursiert die Nachricht, der Mars werde „so groß wie der Vollmond“ am Himmel stehen. Prüfe sie: Wie groß etwas wirkt, sagt das Verhältnis Durchmesser : Abstand. Mond: 3474 km : 384.400 km ≈ 0,00904. Mars, so nah wie möglich: 6792 km : 55.800.000 km ≈ 0,000122. Der Mond wirkt also 0,00904 : 0,000122 ≈ 74-mal so groß. Die Nachricht ist falsch — ohne Fernrohr bleibt der Mars ein heller Punkt.
+    </div>
+    <p class="hinweis-box">💡 <strong>Mit Informationen kritisch umgehen:</strong> <em>Wer</em> sagt es — eine Forschungseinrichtung, eine Redaktion oder jemand Unbekanntes? <em>Woher</em> weiß er es — ist eine Messung oder Quelle genannt? <em>Wann</em> war das — ist die Meldung alt? <em>Passt es</em> zu dem, was du selbst nachrechnen kannst? Und bei Bildern: Ist es ein Foto, eine Messung in falschen Farben oder eine Zeichnung?</p>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Vergrößern allein hilft nicht</span>
+      Ein billiges Fernrohr mit „500-facher Vergrößerung“ und 5 cm Öffnung zeigt nur einen großen, dunklen, verwaschenen Fleck. Und: Doppelte Öffnung heißt viermal so viel Licht, nicht doppelt so viel.
+    </div>
+    <div class="quiz" id="quiz-teleskope"></div>
+  </section>
+
+  <!-- 5. Das Leben der Sterne -->
+  <section class="card" id="sec-sterne">
+    <h2>5. Das Leben der Sterne</h2>
+    <p>Sterne entstehen aus Gaswolken, leuchten durch Kernfusion und enden, wenn ihr Brennstoff verbraucht ist. Wie lange das dauert und was übrig bleibt, hängt fast nur von einer Größe ab: ihrer <span class="term">Masse</span>. Man misst sie in <span class="term">Sonnenmassen</span>. Wie viel Energie ein Stern in jeder Sekunde abstrahlt, heißt <span class="term">Leuchtkraft</span>; wir geben sie als Vielfaches der Sonne an. Wähle die Masse und geh durch das Leben des Sterns.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Masse: <input type="range" id="st-m" min="0" max="4" step="1" value="1" style="vertical-align:middle;width:10rem"> <span id="st-m-anzeige" class="wert farbe-blau"></span></label>
+        <label>Lebensabschnitt: <input type="range" id="st-p" min="0" max="4" step="1" value="2" style="vertical-align:middle;width:10rem"> <span id="st-p-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="st-mount"></div>
+      <div class="th-bilanz" id="st-bilanz"></div>
+      <div id="st-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Lebenslauf eines Sterns</span>
+      Gaswolke → junger Stern → Hauptzeit (Wasserstoff wird zu Helium) → Riese → Ende. Den größten Teil seines Lebens verbringt ein Stern in der <strong>Hauptzeit</strong>:
+      <div class="formula-block">Hauptzeit = 10 Milliarden Jahre · <span class="bruch gross"><span class="z">Masse</span><span class="n">Leuchtkraft</span></span> &nbsp;&nbsp;&nbsp; (beides im Vergleich zur Sonne)</div>
+      <strong>Bis etwa 8 Sonnenmassen</strong> bleibt am Ende ein Weißer Zwerg. <strong>Darüber</strong> explodiert der Stern als Supernova; übrig bleibt ein Neutronenstern, bei sehr schweren Sternen ein Schwarzes Loch. Kohlenstoff, Sauerstoff und Eisen in deinem Körper sind in Sternen entstanden.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein schwerer Stern lebt kurz</span>
+      Ein Stern hat 16 Sonnenmassen und strahlt 16.000-mal so viel Energie ab wie die Sonne. Hauptzeit: 10 Milliarden Jahre · 16 : 16.000 = 10 Milliarden Jahre : 1000 = 10 Millionen Jahre. Von den so schweren Sternen, die wir heute sehen, gab es noch keinen, als die Dinosaurier ausstarben (vor 66 Millionen Jahren). Die Sonne ist 4,6 Milliarden Jahre alt und hat noch etwa 10 − 4,6 = 5,4 Milliarden Jahre vor sich.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Sonne explodiert nicht</span>
+      Für eine Supernova ist die Sonne viel zu leicht. Sie wird zum Roten Riesen und endet als Weißer Zwerg. Und ein Schwarzes Loch saugt nicht alles in der Umgebung ein: Aus der Ferne zieht es nicht stärker an als der Stern, aus dem es entstanden ist.
+    </div>
+    <div class="quiz" id="quiz-sterne"></div>
+  </section>
+
+  <!-- 6. Der Urknall (optional) -->
+  <section class="card optional-teil" id="sec-urknall">
+    <h2>6. Der Urknall <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Ein Blick auf die Geschichte des ganzen Weltalls. Du kannst ihn überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>1929 verglich Edwin Hubble die Entfernungen von Galaxien mit den Geschwindigkeiten, mit denen sie sich von uns entfernen. Das Ergebnis: Je weiter weg, desto schneller — und zwar im selben Verhältnis. Heutige Messungen ergeben rund 22 km/s für jede Million Lichtjahre. Lass den Film rückwärts laufen: Stell die Abstände von heute (100 %) nach und nach auf null.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Abstände: <input type="range" id="uk-s" min="0" max="100" step="5" value="100" style="vertical-align:middle;width:12rem"> <span id="uk-s-anzeige" class="wert farbe-blau"></span></label>
+        <label>Entfernung der Galaxie heute: <input type="range" id="uk-d" min="100" max="800" step="100" value="400" style="vertical-align:middle;width:10rem"> <span id="uk-d-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="uk-mount"></div>
+      <div class="th-bilanz" id="uk-bilanz"></div>
+      <div id="uk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Die Ausdehnung des Weltalls</span>
+      Die Geschwindigkeit, mit der sich eine Galaxie entfernt, ist <strong>proportional zu ihrer Entfernung</strong>. Rückwärts gerechnet war alles einmal dicht beieinander: Das nennt man den <strong>Urknall</strong>. Genauere Rechnungen, die auch die Änderung der Geschwindigkeit berücksichtigen, ergeben ein Alter von <strong>13,8 Milliarden Jahren</strong>. Eine zweite Spur ist die schwache Reststrahlung, die 1964 entdeckt wurde: Sie kommt aus allen Richtungen und stammt aus der Zeit, als das Weltall 380.000 Jahre alt war.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie lange ist es her?</span>
+      Eine Galaxie ist 400 Millionen Lj entfernt und bewegt sich mit 22 · 400 = 8800 km/s von uns weg. Licht bräuchte für die Strecke 400 Millionen Jahre; die Galaxie ist 300.000 : 8800 ≈ 34,1-mal so langsam: 400 Millionen Jahre · 34,1 ≈ 13,6 Milliarden Jahre.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — keine Explosion in einen leeren Raum</span>
+      Der Urknall war kein Knall an einem Ort. Der Raum selbst dehnt sich aus, überall zugleich. Sterne, Galaxien und wir selbst werden dabei nicht größer: Gravitation und Kräfte zwischen den Atomen halten uns zusammen.
+    </div>
+    <div class="quiz" id="quiz-urknall"></div>
+    </details>
+  </section>
+
+  <!-- 7. Weltbilder: Wer steht in der Mitte? (optional) -->
+  <section class="card optional-teil" id="sec-weltbilder">
+    <h2>7. Weltbilder: Wer steht in der Mitte? <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Wie sich die Vorstellung vom Kosmos geändert hat. Du kannst ihn überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Fast 1500 Jahre lang galt das <span class="term">geozentrische Weltbild</span> des Ptolemäus: Die Erde ruht in der Mitte. Es hatte ein Problem. Der Mars wandert Nacht für Nacht vor den Sternen in eine Richtung — aber alle gut zwei Jahre kehrt er für einige Wochen um. 1543 setzte Nikolaus Kopernikus die Sonne in die Mitte: das <span class="term">heliozentrische Weltbild</span>. Sieh dir dieselbe Bewegung aus beiden Sichten an.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>In der Mitte:
+          <select id="wb-m" class="eingabe" style="padding:0.4rem">
+            <option value="sonne" selected>die Sonne (Kopernikus)</option>
+            <option value="erde">die Erde (Ptolemäus)</option>
+          </select>
+        </label>
+        <label>Zeit: <input type="range" id="wb-t" min="0" max="780" step="5" value="390" style="vertical-align:middle;width:12rem"> <span id="wb-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="wb-mount"></div>
+      <div class="th-bilanz" id="wb-bilanz"></div>
+      <div id="wb-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Vom Glauben zum Messen</span>
+      Im <strong>geozentrischen</strong> Weltbild muss der Mars Schleifen fliegen. Im <strong>heliozentrischen</strong> entsteht die Schleife nur für uns, weil die Erde ihn innen überholt — ohne zusätzliche Annahmen. Galileo Galilei sah 1610 mit dem Fernrohr Monde, die um den Jupiter laufen: Nicht alles dreht sich um die Erde. Johannes Kepler erkannte 1609, dass die Bahnen Ellipsen sind, und Isaac Newton erklärte sie 1687 mit der Gravitation. Heute wissen wir: Auch die Sonne ist nicht die Mitte des Weltalls.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wann überholt die Erde den Mars wieder?</span>
+      Die Erde schafft am Tag 360° : 365,25 ≈ 0,9856°, der Mars 360° : 687 ≈ 0,5240°. Der Vorsprung wächst am Tag um 0,4616°. Für eine ganze Runde, 360°, braucht sie 360° : 0,4616° ≈ 780 Tage, gut zwei Jahre.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — beide Bilder beschreiben dieselben Beobachtungen</span>
+      Von der Erde aus sieht man wirklich, wie der Mars umkehrt. Kopernikus hat nicht die Beobachtung geändert, sondern die Erklärung. Welche besser ist, entscheiden Einfachheit und neue Messungen — nicht das Alter eines Buches oder wer es geschrieben hat.
+    </div>
+    <div class="quiz" id="quiz-weltbilder"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="erde.html">Thema 1 „Die Erde – ein Planet im Sonnensystem“</a> — Astronomische Einheit, Lichtlaufzeit und Umlauf.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-gewichtskraft">Trägheit und Gewichtskraft</a> aus der Klasse 8 — zusammen ergeben sie die Umlaufbahn.</li>
+      <li><strong>Baut auf:</strong> <a href="../atombau-und-strahlung/kernenergie.html#sec-fusion">Der Kernfusion</a> — sie lässt die Sterne leuchten.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/02-geometrie/08-aehnlichkeit/index.html#sec-streckung">Der zentrischen Streckung</a> — alle Längen eines Modells werden mit demselben Faktor verkleinert.</li>
+      <li><strong>Gleiche Struktur:</strong> Die Zehnerleiter der Entfernungen ist gebaut wie die <a href="../atombau-und-strahlung/atome-und-strahlung.html#sec-schaeden">Dosisleiter</a> — jeder Strich ist zehnmal so viel.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Tag und Jahr, Jahreszeiten, Mittagshöhe und Einstrahlung, Mondphasen und Finsternisse; das Sonnensystem mit seinen Planeten, Gravitation und Umlauf, Lichtjahr und Entfernungen, Fernrohre und das Leben der Sterne — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Kästen zum Urknall und zu den Weltbildern stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 15,4. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-sonnensystem">Ich kann das Sonnensystem in einem maßstäblichen Modell beschreiben.</li>
+      <li data-abschnitt="sec-gravitation">Ich kann mit der Gravitation erklären, warum Monde, Planeten und Satelliten auf ihrer Bahn bleiben.</li>
+      <li data-abschnitt="sec-lichtjahr">Ich kann Entfernungen in Lichtjahren angeben und als Blick in die Vergangenheit deuten.</li>
+      <li data-abschnitt="sec-teleskope">Ich kann begründen, warum große Fernrohre mehr sehen, und Meldungen über das Weltall prüfen.</li>
+      <li data-abschnitt="sec-sterne">Ich kann den Lebenslauf eines Sterns beschreiben und seine Lebensdauer berechnen.</li>
+      <li data-abschnitt="sec-urknall">Ich kann erklären, was mit dem Urknall gemeint ist und worauf er sich stützt. <span class="optional-marke">optional</span></li>
+      <li data-abschnitt="sec-weltbilder">Ich kann das geozentrische und das heliozentrische Weltbild an der Marsschleife vergleichen. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="universum-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Kosmos und Forschung</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="universum.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Kosmos und Forschung</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1.zweites { margin-top: 2.4mm; }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.regeln td.f { white-space: nowrap; width: 27%; }
+  .gr { text-transform: none; }
+  sub { font-size: 75%; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Kosmos und Forschung — Die Erde – ein Planet im Sonnensystem<span class="klein">Physik · Klasse 9 · Thema 1</span></h1>
+  <div class="grid">
+
+    <div class="box">
+      <h2>Tag, Jahr und Lichtlaufzeit</h2>
+      <p>Die Erde dreht sich in 24 Stunden (h) einmal um ihre Achse: <b>Tag und Nacht</b>. Sie läuft in 365,25 Tagen einmal um die Sonne: ein <b>Jahr</b>.</p>
+      <p class="zentral f gross">1 AE = 149,6 Millionen km</p>
+      <p>Astronomische Einheit: mittlerer Abstand Erde–Sonne. Licht legt in jeder Sekunde (s) 300.000 km zurück.</p>
+      <p class="zentral f">Lichtlaufzeit = <span class="bruch"><span class="z">Entfernung</span><span class="n">Lichtgeschwindigkeit</span></span></p>
+      <p class="rechnung"><b>Sonne → Erde:</b> 149.600.000 km : 300.000 km/s ≈ 499 s, 499 s ≈ 8,3 min.</p>
+    </div>
+
+    <div class="box wide merk">
+      <h2>Jahreszeiten</h2>
+      <div class="zwei">
+        <div><figure>[[FIG1]]</figure></div>
+        <div>
+          <p>Die Erdachse ist um <b>23,4°</b> geneigt und behält ihre Richtung bei. Im Juni ist die Nordhalbkugel zur Sonne geneigt, im Dezember die Südhalbkugel. Der Abstand zur Sonne ist nicht der Grund: Anfang Januar ist er am kleinsten.</p>
+          <p class="zentral f gross">Taglänge = 24 h · Anteil des Breitenkreises im Licht</p>
+          <p>φ (Phi): geografische Breite eines Orts. δ (Delta): Breitenkreis, über dem die Sonne mittags senkrecht steht. <b>Mainz, 50° Nord:</b> im Juni 24 h · 67,2 % ≈ 16,1 h, im Dezember 24 h · 32,8 % ≈ 7,9 h.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box wide">
+      <h2>Mittagshöhe und Einstrahlung</h2>
+      <div class="zwei">
+        <div><figure>[[FIG3]]</figure></div>
+        <div>
+          <p class="zentral f gross">Mittagshöhe = 90° − (φ − δ)</p>
+          <p class="zentral f">Leistung je m² = 1000 W : beleuchtete Bodenfläche</p>
+          <p>Für Orte nördlich von δ. Je tiefer die Sonne steht, desto größer ist die Fläche, auf die sich dasselbe Licht verteilt.</p>
+          <p class="rechnung"><b>Mainz, Juni:</b> 90° − (50° − 23,4°) = 63,4°, 1000 W : 1,12 m² ≈ 893 W je m². <b>Dezember:</b> 90° − (50° + 23,4°) = 16,6°, 1000 W : 3,50 m² ≈ 286 W je m².</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Zwei Gründe für den Sommer</h2>
+      <ul>
+        <li><b>Lange Tage:</b> Der größere Teil des Breitenkreises liegt im Licht.</li>
+        <li><b>Hoher Sonnenstand:</b> Das Licht trifft steil auf wenig Boden.</li>
+      </ul>
+      <p>Auf der Südhalbkugel ist es zur gleichen Zeit umgekehrt. Jenseits der Polarkreise (66,6° Nord und Süd) geht die Sonne im Sommer tagelang nicht unter und im Winter tagelang nicht auf.</p>
+    </div>
+
+    <div class="box full">
+      <h2>Taglänge und Mittagshöhe an drei Orten (ohne Lufthülle)</h2>
+      [[FIG2]]
+    </div>
+
+    <div class="box wide">
+      <h2>Mondphasen</h2>
+      <figure class="m62">[[FIG4]]</figure>
+      <p style="margin-top:0.8mm">Die Sonne beleuchtet immer eine Hälfte des Mondes; wir sehen davon je nach Stellung alles, einen Teil oder nichts. Von Neumond zu Neumond <b>29,5 Tage</b>, von einer der vier Phasen zur nächsten 29,5 : 4 = 7,375 Tage. Zunehmend ist von uns aus die rechte Seite hell, abnehmend die linke. Mit dem Schatten der Erde haben die Phasen nichts zu tun.</p>
+    </div>
+
+    <div class="box merk">
+      <h2>Finsternisse</h2>
+      <p><b>Sonnenfinsternis:</b> nur bei Neumond, der Schatten des Mondes trifft die Erde. <b>Mondfinsternis:</b> nur bei Vollmond, der Mond läuft durch den Schatten der Erde.</p>
+      <p>Die Mondbahn ist um etwa 5° gegen die Erdbahn geneigt. Meist geht der Schatten deshalb vorbei; nur etwa alle halbe Jahre passt es.</p>
+    </div>
+
+    <div class="box wide">
+      <h2>Länge des Kernschattens (Strahlensatz)</h2>
+      <div class="zwei">
+        <div><figure>[[FIG5]]</figure></div>
+        <div>
+          <p class="zentral f">Länge = <span class="bruch"><span class="z">Durchmesser des Körpers · Abstand zur Sonne</span><span class="n">Durchmesser der Sonne − Durchmesser des Körpers</span></span></p>
+          <p>Durchmesser: Sonne 1.392.700 km, Erde 12.742 km (im Mittel), Mond 3474 km. Der Kernschatten der Erde ist rund 1381 Tausend km lang, der des Mondes nur etwa 374 Tausend km — er erreicht die Erde gerade so.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box warn">
+      <h2>Warum passt der Mond genau?</h2>
+      <p>Die Sonne ist 1.392.700 km : 3474 km ≈ 401-mal so groß wie der Mond, aber auch 149.600.000 km : 384.400 km ≈ 389-mal so weit weg. Deshalb wirken beide fast gleich groß.</p>
+      <p><b>Nie ohne geprüfte Finsternisbrille in die Sonne sehen</b> — auch nicht auf eine schmale Sichel.</p>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 9 · Kosmos und Forschung · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Kosmos und Forschung — Ein Blick ins Universum<span class="klein">Physik · Klasse 9 · Thema 2</span></h1>
+  <div class="grid">
+
+    <div class="box full">
+      <h2>Unser Sonnensystem</h2>
+      [[FIG6]]
+      <p style="margin-top:0.8mm">Gesteinsplaneten: Merkur, Venus, Erde, Mars. Gasplaneten: Jupiter, Saturn. Eisriesen: Uranus, Neptun. <b>Modell:</b> alle Längen durch dieselbe Zahl teilen. Sonne 14 cm: 1.392.700 km : 14 ≈ 99.479 km sind 1 cm; Erde 12.756 km : 99.479 km ≈ 0,128 cm.</p>
+    </div>
+
+    <div class="box wide merk">
+      <h2>Gravitation und Umlauf</h2>
+      <div class="zwei">
+        <div><figure class="m88">[[FIG7]]</figure></div>
+        <div>
+          <p>Alle Körper ziehen sich an; doppelt so weit vom Mittelpunkt ist die Anziehung ein Viertel so groß. Ein Körper auf einer Umlaufbahn <b>fällt ständig</b>, ist aber zur Seite so schnell, dass er immer vorbeifällt: Trägheit und Gravitation zusammen.</p>
+          <p class="zentral f gross">v = <span class="bruch"><span class="z">2 · π · r</span><span class="n">Umlaufzeit</span></span></p>
+          <p>v Bahngeschwindigkeit, r Radius der Bahn. Je weiter außen, desto langsamer. Schwerelos heißt: gemeinsam fallen.</p>
+          <p class="rechnung"><b>Raumstation</b>, 400 km hoch: 2 · π · 6771 km ≈ 42.543 km, 42.543 km : 7,67 km/s ≈ 5547 s, 5547 s ≈ 92 min.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Fernrohre</h2>
+      <figure class="m88">[[FIG9]]</figure>
+      <p class="zentral f">so vielmal so viel Licht = <span class="bruch"><span class="z">Durchmesser 1</span><span class="n">Durchmesser 2</span></span> · <span class="bruch"><span class="z">Durchmesser 1</span><span class="n">Durchmesser 2</span></span></p>
+      <p>Gesammelt wird mit der Fläche der Öffnung. <b>20 cm gegen 5 cm:</b> (20 : 5)² = 16-mal so viel. Weltraumteleskope sehen auch Strahlung, die die Lufthülle zurückhält.</p>
+    </div>
+
+    <div class="box wide">
+      <h2>Lichtjahr (Lj)</h2>
+      <div class="zwei">
+        <div><figure>[[FIG8]]</figure></div>
+        <div>
+          <p>Das Lichtjahr ist eine <b>Länge</b>: der Weg des Lichts in einem Jahr.</p>
+          <p class="zentral f gross">1 Lj ≈ 9,47 Billionen km = 9,47 · 10<sup>12</sup> km</p>
+          <p>Weit hinausschauen heißt in die Vergangenheit schauen. <b>Proxima Centauri:</b> 4,2 Lj, also 4,2 · 9,47 Billionen km ≈ 39,8 Billionen km. Licht ist 300.000 km/s : 17 km/s ≈ 17.647-mal so schnell wie die Sonde Voyager 1.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Entfernung und Zeit</h2>
+      <ul>
+        <li><b>Sonne:</b> 1 AE, Licht gut 8 Minuten.</li>
+        <li><b>Neptun:</b> 30 AE, Licht gut 4 Stunden.</li>
+        <li><b>Nächster Stern:</b> 4,2 Lj.</li>
+        <li><b>Milchstraße:</b> etwa 100.000 Lj Durchmesser, mehr als 100 Milliarden Sterne.</li>
+        <li><b>Andromedagalaxie:</b> 2,5 Millionen Lj.</li>
+      </ul>
+    </div>
+
+    <div class="box wide merk">
+      <h2>Das Leben der Sterne</h2>
+      <div class="zwei">
+        <div>[[FIG10]]<p class="bu">Masse und Leuchtkraft als Vielfache der Sonne</p></div>
+        <div>
+          <p>Gaswolke → junger Stern → <b>Hauptzeit</b> (Wasserstoff wird zu Helium) → Riese → Ende.</p>
+          <p class="zentral f gross">Hauptzeit = 10 Milliarden Jahre · <span class="bruch"><span class="z">Masse</span><span class="n">Leuchtkraft</span></span></p>
+          <p>Leuchtkraft: abgestrahlte Energie je Sekunde. Bis etwa 8 Sonnenmassen bleibt ein Weißer Zwerg, darüber explodiert der Stern als Supernova. Die Sonne ist 4,6 Milliarden Jahre alt und explodiert nicht.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Meldungen prüfen</h2>
+      <ul>
+        <li><b>Wer</b> sagt es — Forschung, Redaktion, Unbekannt?</li>
+        <li><b>Woher</b> weiß er es — Messung oder Quelle genannt?</li>
+        <li><b>Wann</b> war das — ist die Meldung alt?</li>
+        <li><b>Passt es</b> zur eigenen Rechnung? Wie groß etwas wirkt, sagt Durchmesser : Abstand.</li>
+        <li><b>Bild:</b> Foto, falsche Farben oder Zeichnung?</li>
+      </ul>
+    </div>
+
+    <div class="box optional">
+      <h2>Der Urknall <span class="optional-marke">optional</span></h2>
+      <p>Je weiter eine Galaxie entfernt ist, desto schneller entfernt sie sich: 22 km/s je Million Lichtjahre. Rückwärts gerechnet war alles einmal dicht beieinander. Alter des Weltalls: <b>13,8 Milliarden Jahre</b>.</p>
+      <p><b>400 Millionen Lj:</b> 22 · 400 = 8800 km/s; bei gleicher Geschwindigkeit 13,6 Milliarden Jahre unterwegs. Der Raum selbst dehnt sich aus, eine Mitte gibt es nicht.</p>
+    </div>
+
+    <div class="box wide optional">
+      <h2>Weltbilder <span class="optional-marke">optional</span></h2>
+      <div class="zwei">
+        <div><figure class="m72">[[FIG11]]</figure></div>
+        <div>
+          <p><b>Geozentrisch</b> (Ptolemäus): Die Erde ruht in der Mitte, der Mars muss Schleifen fliegen. <b>Heliozentrisch</b> (Kopernikus, 1543): Die Sonne steht in der Mitte; die Schleife entsteht nur für uns, wenn die Erde den Mars innen überholt.</p>
+          <p>Vorsprung der Erde am Tag 0,4616°, also alle 360° : 0,4616° ≈ 780 Tage. Galilei sah 1610 Monde um den Jupiter laufen, Kepler erkannte 1609 Ellipsen als Bahnen, Newton erklärte sie 1687 mit der Gravitation.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 9 · Kosmos und Forschung · Seite 2 von 2</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Erde – ein Planet im Sonnensystem</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 9</a><span class="sep">/</span>
+  <a href="index.html">Kosmos und Forschung</a><span class="sep">/</span>
+  1. Die Erde – ein Planet im Sonnensystem
+</nav>
+<header class="page-header">
+  <h1>Die Erde – ein Planet im Sonnensystem</h1>
+  <p>Ein Selbstlernpfad: Tag und Jahr, Jahreszeiten, die Kraft der Sonne im Sommer und im Winter, Mondphasen und Finsternisse — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Warum wird es abends dunkel, im Winter kalt und der Mond mal rund, mal schmal? Die Antworten stecken in drei Bewegungen: Die Erde dreht sich, sie läuft um die Sonne, und der Mond läuft um die Erde. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li><span class="term">Tag und Nacht</span> und das <span class="term">Jahr</span> mit den Bewegungen der Erde erklären und Lichtlaufzeiten berechnen</li>
+      <li>die <span class="term">Jahreszeiten</span> mit der schrägen Erdachse erklären und Taglängen bestimmen</li>
+      <li>die <span class="term">Mittagshöhe</span> der Sonne berechnen und begründen, warum sie im Sommer stärker wärmt</li>
+      <li>die <span class="term">Mondphasen</span> erklären und voraussagen</li>
+      <li>begründen, wann es eine <span class="term">Sonnen- oder Mondfinsternis</span> gibt — und warum nicht jeden Monat</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst die <a href="../../klasse-8/dynamische-prozesse/koerper-in-bewegung.html#sec-gleichfoermig">gleichförmige Bewegung</a> aus der Klasse 8 (Weg = Geschwindigkeit · Zeit), aus der Mathematik den <a href="../../../mathematik/grundwissen-5-10/02-geometrie/10-kreisberechnungen/index.html#sec-umfang">Umfang des Kreises</a> und die <a href="../../../mathematik/grundwissen-5-10/02-geometrie/08-aehnlichkeit/index.html#sec-strahlensaetze">Strahlensätze</a>.</p>
+  </section>
+
+  <!-- 1. Tag und Jahr: Die Erde dreht sich und läuft um die Sonne -->
+  <section class="card" id="sec-umlauf">
+    <h2>1. Tag und Jahr: Die Erde dreht sich und läuft um die Sonne</h2>
+    <p>Die Erde ist eine Kugel mit 12.742 km Durchmesser. Sie dreht sich in 24 Stunden (h) einmal um ihre <span class="term">Achse</span>, die durch Nord- und Südpol geht: Das ist ein Tag. Beleuchtet ist immer nur die Hälfte, die zur Sonne zeigt. Zugleich läuft die Erde um die Sonne; für einen Umlauf braucht sie ein Jahr, 365,25 Tage. Ihre Bahn ist fast ein Kreis. Der mittlere Abstand zur Sonne ist 149,6 Millionen Kilometer; er heißt <span class="term">Astronomische Einheit (AE)</span>. Licht legt in jeder Sekunde (s) 300.000 km zurück, das ist die <span class="term">Lichtgeschwindigkeit</span>, 300.000 km/s. Wähle einen Tag und eine Uhrzeit.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Tag im Jahr: <input type="range" id="um-n" min="0" max="364" step="1" value="79" style="vertical-align:middle;width:10rem"> <span id="um-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>Uhrzeit in Mainz: <input type="range" id="um-h" min="0" max="24" step="1" value="9" style="vertical-align:middle;width:8rem"> <span id="um-h-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="um-mount"></div>
+      <div class="th-bilanz" id="um-bilanz"></div>
+      <div id="um-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Tag, Jahr und Astronomische Einheit</span>
+      Die Erde dreht sich in <strong>24 Stunden</strong> einmal um ihre Achse: Tag und Nacht. Sie läuft in <strong>365,25 Tagen</strong> einmal um die Sonne: ein Jahr. Weil ein Kalenderjahr nur 365 Tage hat, bekommt fast jedes vierte Jahr einen Schalttag.
+      <div class="formula-block">1 AE = 149,6 Millionen km &nbsp;&nbsp;&nbsp; Lichtlaufzeit = <span class="bruch gross"><span class="z">Entfernung</span><span class="n">Lichtgeschwindigkeit</span></span></div>
+      Das Licht der Sonne braucht bis zu uns gut 8 Minuten.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie schnell ist die Erde?</span>
+      Die Bahn ist ein Kreis mit dem Radius 149,6 Millionen km. Ihr Umfang ist 2 · π · 149,6 Millionen km ≈ 940 Millionen km. Dafür braucht die Erde 365,25 · 86.400 s ≈ 31.560.000 s. Bahngeschwindigkeit: 940.000.000 km : 31.560.000 s ≈ 29,8 km/s. In der Zeit, in der du diesen Satz liest, sind das etwa 150 km.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Sonne geht nicht wirklich auf</span>
+      Es sieht aus, als wandere die Sonne jeden Tag von Osten über Süden nach Westen. In Wirklichkeit dreht sich die Erde von Westen nach Osten, und wir drehen uns mit. Und: Ein Umlauf dauert ein Jahr, nicht einen Tag — Tag und Nacht kommen von der Drehung, nicht vom Umlauf.
+    </div>
+    <div class="quiz" id="quiz-umlauf"></div>
+  </section>
+
+  <!-- 2. Jahreszeiten: Die Erdachse steht schräg -->
+  <section class="card" id="sec-jahreszeiten">
+    <h2>2. Jahreszeiten: Die Erdachse steht schräg</h2>
+    <p>Die Erdachse steht nicht senkrecht auf der Bahn, sondern um 23,4° geneigt, und sie behält ihre Richtung das ganze Jahr bei. Im Juni ist deshalb die Nordhalbkugel zur Sonne geneigt, im Dezember die Südhalbkugel. Wie weit ein Ort vom Äquator entfernt ist, sagt seine <span class="term">geografische Breite φ</span> (Phi): Der Äquator hat φ = 0°, der Nordpol 90° Nord, Mainz liegt bei 50° Nord. Alle Orte mit derselben Breite bilden einen <span class="term">Breitenkreis</span>. Den Breitenkreis, über dem die Sonne mittags gerade senkrecht steht, nennen wir <span class="term">δ</span> (Delta). Wie lang der Tag ist, liest man am Breitenkreis ab: Liegt die Hälfte im Licht, sind Tag und Nacht gleich lang. Wähle einen Tag und einen Breitenkreis.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Tag: <input type="range" id="jz-m" min="0" max="11" step="1" value="5" style="vertical-align:middle;width:10rem"> <span id="jz-m-anzeige" class="wert farbe-blau"></span></label>
+        <label>Breitenkreis φ: <input type="range" id="jz-b" min="-80" max="80" step="10" value="50" style="vertical-align:middle;width:10rem"> <span id="jz-b-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="jz-mount"></div>
+      <div class="th-bilanz" id="jz-bilanz"></div>
+      <div id="jz-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Wie die Jahreszeiten entstehen</span>
+      Die Erdachse ist um <strong>23,4°</strong> geneigt und behält ihre Richtung bei. Im Juni ist die Nordhalbkugel zur Sonne geneigt: lange Tage, hoher Sonnenstand — Sommer. Im Dezember ist sie von der Sonne weg geneigt: Winter. Auf der Südhalbkugel ist es umgekehrt. Am 21. März und am 23. September sind Tag und Nacht überall gleich lang.
+      <div class="formula-block">Taglänge = 24 h · Anteil des Breitenkreises im Licht</div>
+      Jenseits der Polarkreise (66,6° Nord und Süd) geht die Sonne im Sommer tagelang nicht unter und im Winter tagelang nicht auf.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Mainz im Juni und im Dezember</span>
+      Am 21. Juni liegen 67,2 % des 50. Breitenkreises im Licht: Taglänge 24 h · 67,2 % ≈ 16,1 h, die Nacht dauert 24 h − 16,1 h = 7,9 h. Am 21. Dezember ist es umgekehrt: 32,8 % im Licht, 24 h · 32,8 % ≈ 7,9 h Tag und 16,1 h Nacht.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nicht der Abstand macht die Jahreszeiten</span>
+      Viele glauben, im Sommer sei die Erde näher an der Sonne. Stell in Abschnitt 1 den 3. Januar und den 4. Juli ein: Im Januar ist der Abstand mit 147,1 Millionen km am kleinsten, im Juli mit 152,1 Millionen km am größten. Und wäre der Abstand schuld, hätten Nord- und Südhalbkugel zur gleichen Zeit Sommer.
+    </div>
+    <p class="hinweis-box">💡 <strong>Umgang mit Simulationen:</strong> Frag bei jedem bewegten Bild dreierlei. <em>Was ist maßstäblich?</em> Hier die Winkel, nicht die Größen und Abstände. <em>Was fehlt?</em> Die Lufthülle: Sie lenkt das Licht ein wenig um die Erde herum. <em>Passt das Ergebnis zur Wirklichkeit?</em> Im Kalender dauert der 21. Juni in Mainz etwa 16,4 h statt 16,1 h — die Lufthülle und die Größe der Sonnenscheibe machen den Unterschied.</p>
+    <div class="quiz" id="quiz-jahreszeiten"></div>
+  </section>
+
+  <!-- 3. Flach oder steil: Warum die Sonne im Sommer stärker wärmt -->
+  <section class="card" id="sec-einstrahlung">
+    <h2>3. Flach oder steil: Warum die Sonne im Sommer stärker wärmt</h2>
+    <p>Lange Tage sind nur der eine Grund für den Sommer. Der andere ist der Winkel, unter dem das Licht auftrifft. Wie hoch die Sonne mittags steht, sagt die <span class="term">Mittagshöhe</span>: der Winkel zwischen Sonnenlicht und Boden. Quer zum Licht gemessen bringt die Sonne bei klarem Himmel auf jeden Quadratmeter etwa 1000 Watt (W), also in jeder Sekunde 1000 Joule Energie. Trifft ein Bündel von 1 m Breite und 1 m Tiefe schräg auf, verteilt es sich auf mehr Boden. Wähle Tag und Breitenkreis und miss den beleuchteten Boden.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Tag: <input type="range" id="es-m" min="0" max="11" step="1" value="5" style="vertical-align:middle;width:10rem"> <span id="es-m-anzeige" class="wert farbe-blau"></span></label>
+        <label>Breitenkreis φ: <input type="range" id="es-b" min="0" max="60" step="10" value="50" style="vertical-align:middle;width:10rem"> <span id="es-b-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="es-mount"></div>
+      <div class="th-bilanz" id="es-bilanz"></div>
+      <div id="es-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Mittagshöhe und Leistung je Quadratmeter</span>
+      <div class="formula-block">Mittagshöhe = 90° − (φ − δ) &nbsp;&nbsp;&nbsp; für Orte nördlich von δ</div>
+      Am 21. Juni ist δ = 23,4°, am 21. Dezember δ = −23,4° (südlich des Äquators), am 21. März und 23. September δ = 0°. Je tiefer die Sonne steht, desto größer ist die Fläche, auf die sich dasselbe Licht verteilt:
+      <div class="formula-block">Leistung je m² = <span class="bruch gross"><span class="z">1000 W</span><span class="n">beleuchtete Bodenfläche</span></span></div>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Mainz im Juni und im Dezember</span>
+      21. Juni: Mittagshöhe 90° − (50° − 23,4°) = 63,4°. Das Bündel beleuchtet 1,12 m² (gemessen): 1000 W : 1,12 m² ≈ 893 W je m². 21. Dezember: 90° − (50° + 23,4°) = 16,6°, 3,50 m² (gemessen), 1000 W : 3,50 m² ≈ 286 W je m². Mittags kommt im Juni also gut dreimal so viel an — und der Tag ist gut doppelt so lang.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Sonne strahlt im Winter nicht schwächer</span>
+      Die Sonne liefert das ganze Jahr über fast gleich viel. Was sich ändert, ist die Fläche, auf die sich ihr Licht bei uns verteilt. Deshalb stellt man Solarmodule schräg auf: So trifft das Licht auch im Winter möglichst senkrecht auf.
+    </div>
+    <div class="quiz" id="quiz-einstrahlung"></div>
+  </section>
+
+  <!-- 4. Licht und Schatten im Weltraum: die Mondphasen -->
+  <section class="card" id="sec-mondphasen">
+    <h2>4. Licht und Schatten im Weltraum: die Mondphasen</h2>
+    <p>Der Mond leuchtet nicht selbst: Er wird von der Sonne beleuchtet, immer genau eine Hälfte. Er läuft in 27,3 Tagen einmal um die Erde. Weil die Erde in dieser Zeit weiterwandert, dauert es etwas länger, 29,5 Tage, bis er wieder gleich zur Sonne steht. Je nachdem, wo er gerade ist, sehen wir von seiner hellen Hälfte alles, einen Teil oder nichts: die <span class="term">Mondphasen</span>. Lass die Tage seit Neumond vergehen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zeit seit Neumond: <input type="range" id="mp-t" min="0" max="29.5" step="0.5" value="5" style="vertical-align:middle;width:14rem"> <span id="mp-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="mp-mount"></div>
+      <div class="th-bilanz" id="mp-bilanz"></div>
+      <div id="mp-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Mondphasen</span>
+      Neumond → zunehmender Halbmond → Vollmond → abnehmender Halbmond → Neumond: Ein Durchgang dauert <strong>29,5 Tage</strong>, von einer der vier Phasen zur nächsten vergehen etwa 7,4 Tage. Bei <strong>Neumond</strong> steht der Mond zwischen Sonne und Erde, bei <strong>Vollmond</strong> der Sonne gegenüber. Nimmt er zu, ist von uns aus die rechte Seite hell, nimmt er ab, die linke. Der Mond dreht sich bei jedem Umlauf genau einmal um sich selbst — deshalb sehen wir immer dieselbe Seite.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wann ist wieder Vollmond?</span>
+      Heute ist zunehmender Halbmond. Bis Vollmond vergeht ein Viertel von 29,5 Tagen: 29,5 : 4 = 7,375, also gut 7 Tage. Bis zum übernächsten Vollmond sind es 7,375 + 29,5 = 36,875, knapp 37 Tage.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Mondphasen sind nicht der Schatten der Erde</span>
+      Die dunkle Seite des Halbmonds ist einfach die Seite, auf der dort gerade Nacht ist. Die Erde wirft ihren Schatten immer von der Sonne weg; der Mond kommt ihm nur bei Vollmond nahe. Dann kann es eine Mondfinsternis geben — der nächste Abschnitt.
+    </div>
+    <div class="quiz" id="quiz-mondphasen"></div>
+  </section>
+
+  <!-- 5. Sonnen- und Mondfinsternis -->
+  <section class="card" id="sec-finsternisse">
+    <h2>5. Sonnen- und Mondfinsternis</h2>
+    <p>Erde und Mond werfen Schatten in den Weltraum. Im <span class="term">Kernschatten</span> ist die Sonne ganz verdeckt, im <span class="term">Halbschatten</span> nur teilweise. Steht der Mond bei Neumond genau zwischen Sonne und Erde, trifft sein Schatten die Erde: <span class="term">Sonnenfinsternis</span>. Steht die Erde bei Vollmond genau zwischen Sonne und Mond, taucht der Mond in ihren Schatten: <span class="term">Mondfinsternis</span>. Meist passt es nicht genau. Die Mondbahn ist gegen die Erdbahn um etwa 5° geneigt, der Mond steht deshalb bis zu 35.000 km über oder unter der Ebene der Erdbahn. Außerdem ist er mal 357.000 km, mal 405.000 km entfernt. Verändere beides.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Finsternis:
+          <select id="fi-art" class="eingabe" style="padding:0.4rem">
+            <option value="sonne" selected>Sonnenfinsternis (Neumond)</option>
+            <option value="mond">Mondfinsternis (Vollmond)</option>
+          </select>
+        </label>
+        <label>Abstand Erde–Mond: <input type="range" id="fi-e" min="357" max="405" step="3" value="363" style="vertical-align:middle;width:9rem"> <span id="fi-e-anzeige" class="wert farbe-orange"></span></label>
+        <label>Mond über der Ebene: <input type="range" id="fi-y" min="0" max="35" step="1" value="0" style="vertical-align:middle;width:9rem"> <span id="fi-y-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="fi-mount"></div>
+      <div class="th-bilanz" id="fi-bilanz"></div>
+      <div id="fi-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Finsternisse</span>
+      <strong>Sonnenfinsternis:</strong> nur bei Neumond; der Schatten des Mondes trifft die Erde. <strong>Mondfinsternis:</strong> nur bei Vollmond; der Mond läuft durch den Schatten der Erde. Beides gibt es nur, wenn der Mond dabei nahe an der Ebene der Erdbahn steht — das ist etwa alle halbe Jahre der Fall. Die Länge eines Kernschattens folgt aus dem Strahlensatz:
+      <div class="formula-block">Länge = <span class="bruch gross"><span class="z">Durchmesser des Körpers · Abstand zur Sonne</span><span class="n">Durchmesser der Sonne − Durchmesser des Körpers</span></span></div>
+      Eine Mondfinsternis sieht die ganze Nachtseite der Erde, eine totale Sonnenfinsternis nur ein schmaler Streifen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — warum der Mond die Sonne genau verdeckt</span>
+      Die Sonne hat 1.392.700 km Durchmesser, der Mond 3474 km: Die Sonne ist 1.392.700 : 3474 ≈ 401-mal so groß. Sie ist aber auch 149.600.000 km : 384.400 km ≈ 389-mal so weit weg wie der Mond im Mittel. Deshalb wirken beide am Himmel fast gleich groß — ein Zufall. In Deutschland ist die nächste Sonnenfinsternis am 2. August 2027 nur teilweise zu sehen, eine totale erst wieder am 3. September 2081. Eine totale Mondfinsternis gibt es am 31. Dezember 2028.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nie ohne Schutz in die Sonne sehen</span>
+      Auch wenn nur noch eine schmale Sichel der Sonne zu sehen ist, verletzt ihr Licht die Augen für immer. Eine Sonnenbrille genügt nicht. Man braucht eine geprüfte Finsternisbrille oder beobachtet das Bild der Sonne hinter einem kleinen Loch in einem Karton. Eine Mondfinsternis darf man mit bloßem Auge ansehen.
+    </div>
+    <div class="quiz" id="quiz-finsternisse"></div>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>6. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/koerper-in-bewegung.html#sec-gleichfoermig">Der gleichförmigen Bewegung</a> aus der Klasse 8 — Weg, Zeit und Geschwindigkeit der Erde und des Lichts.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/02-geometrie/08-aehnlichkeit/index.html#sec-strahlensaetze">Den Strahlensätzen</a> — aus ihnen folgen die Länge des Kernschattens und die scheinbare Größe von Sonne und Mond.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/02-geometrie/10-kreisberechnungen/index.html#sec-umfang">Dem Umfang des Kreises</a> — er gibt die Länge der Erdbahn.</li>
+      <li><strong>Gleiche Struktur:</strong> Dasselbe Licht auf mehr Fläche — so wird auch <a href="../atombau-und-strahlung/atome-und-strahlung.html#sec-strahlenschutz">die Strahlung eines Präparats</a> mit dem Abstand schwächer.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="universum.html">Thema 2 „Ein Blick ins Universum“</a> — die anderen Planeten, die Kraft, die sie auf ihrer Bahn hält, und die Sterne.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>7. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Tag und Jahr, Jahreszeiten, Mittagshöhe und Einstrahlung, Mondphasen und Finsternisse; das Sonnensystem mit seinen Planeten, Gravitation und Umlauf, Lichtjahr und Entfernungen, Fernrohre und das Leben der Sterne — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Kästen zum Urknall und zu den Weltbildern stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>8. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 63,4. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-umlauf">Ich kann Tag und Nacht und das Jahr mit den Bewegungen der Erde erklären und Lichtlaufzeiten berechnen.</li>
+      <li data-abschnitt="sec-jahreszeiten">Ich kann die Jahreszeiten mit der schrägen Erdachse erklären und Taglängen bestimmen.</li>
+      <li data-abschnitt="sec-einstrahlung">Ich kann die Mittagshöhe der Sonne berechnen und begründen, warum sie im Sommer stärker wärmt.</li>
+      <li data-abschnitt="sec-mondphasen">Ich kann die Mondphasen erklären und voraussagen.</li>
+      <li data-abschnitt="sec-finsternisse">Ich kann begründen, wann es eine Sonnen- oder Mondfinsternis gibt und warum nicht jeden Monat.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="erde-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Kosmos und Forschung</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="erde.js?v=1"></script>
+</body>
+</html>
