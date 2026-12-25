@@ -13,6 +13,7 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | `dp` | die drei Physikseiten „Dynamische Prozesse“ der Klasse 8 (`dp-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-8/dynamische-prozesse/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `si` | die drei Physikseiten „Spannung und Induktion“ der Klasse 9 (`si-arbeitsblaetter.py`, Bauplan wie `as`) | `physik/klasse-9/spannung-und-induktion/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `kf` | die zwei Physikseiten „Kosmos und Forschung“ der Klasse 9 (`kf-arbeitsblaetter.py`, Bauplan wie `as`) | `physik/klasse-9/kosmos-und-forschung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `wt` | die zwei Physikseiten „Wärmetransporte und ihre Beeinflussung“ der Klasse 10 (`wt-arbeitsblaetter.py`, Bauplan wie `kf`) | `physik/klasse-10/waermetransporte/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `as` | die zwei Physikseiten „Atombau und ionisierende Strahlung“ der Klasse 9 (`as-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-9/atombau-und-strahlung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `st` | die acht Themen der Wahrscheinlichkeitsrechnung, MSS 13 (`st-arbeitsblaetter.py`, zwei Seiten, siehe unten) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 | `an` | die acht Lernpfade der Analysis, MSS 11 (`an-arbeitsblaetter.py`, zwei oder drei Seiten, Terme statt Tabellen, siehe unten) | `mathematik/mss11/01-analysis/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
@@ -134,6 +135,16 @@ rechnen; was zum Messen da ist (die Länge des beleuchteten Bodens), ist maßst�
 ```bash
 python3 kf-arbeitsblaetter.py        # → arbeitsblatt-kf<k>[-loesung].html, kf-blaetter.txt
 node blatt.js kf
+```
+
+Die Blätter zur Einheit **„Wärmetransporte und ihre Beeinflussung“** der Klasse 10 (`wt-arbeitsblaetter.py`) folgen demselben Bauplan, je
+zwei Seiten mit einer Lösungsseite. Energie steht oft als Rechteck da (`rect[data-rechteck]`, darin die Rolle als `koerper`: beim Mischen Breite c · m und
+Höhe Temperatur, beim höchstmöglichen Wirkungsgrad Breite S und Höhe T), Ablesewerte liegen auf dem feinen Gitter der Figur. Geprüft von
+`tests/physik/test-wt-arbeitsblaetter.js`.
+
+```bash
+python3 wt-arbeitsblaetter.py        # → arbeitsblatt-wt<k>[-loesung].html, wt-blaetter.txt
+node blatt.js wt
 ```
 
 

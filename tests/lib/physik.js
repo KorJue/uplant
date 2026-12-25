@@ -148,7 +148,7 @@ async function pruefeQuizze(page, pruefe, anzahl, RICHTIG) {
 //      optional: [ids der optionalen Abschnitte], optionalKaesten: [Überschriften ihrer Kästen in der Formelsammlung],
 //      nurOptional: Ausdruck für Stoff optionaler Abschnitte (auch anderer Seiten), groessen: [[Zeichen, Erklärung]],
 //      einheit: Ordner der Einheit unter physik/klasse-<klasse>/, einheitKarte: ihr Titel im Menü der Klasse,
-//      praefix: Präfix ihrer Formelsammlung — ohne Angabe die Einheit „Thermische Ausdehnung“; klasse: 8 oder 9,
+//      praefix: Präfix ihrer Formelsammlung — ohne Angabe die Einheit „Thermische Ausdehnung“; klasse: 8, 9 oder 10,
 //      ohne Angabe 8 }
 // Die Reihenfolge der Themen liest die Prüfung aus dem Menü der Einheit (<einheit>/index.html).
 async function pruefeGeruest(page, pruefe, o) {

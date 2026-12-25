@@ -27,7 +27,7 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 5 | Atombau und Strahlung | 5. Atombau und ionisierende Strahlung | 9 | `physik/klasse-9/atombau-und-strahlung/` |
 | TF 6 | Spannung und Induktion | 6. Spannung und Induktion | 9 | `physik/klasse-9/spannung-und-induktion/` |
 | TF 7 | Kosmos und Forschung | 7. Kosmos und Forschung | 9 | `physik/klasse-9/kosmos-und-forschung/` |
-| TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | 10 | — |
+| TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | 10 | `physik/klasse-10/waermetransporte/` |
 | TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | offen | — |
 | TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | offen | — |
 | TF 11 | Sensoren | 11. Sensoren im Alltag | offen | — |
@@ -213,6 +213,17 @@ Grundwissen (326) · Überprüfe dich selbst (328) · Basiskonzepte (329)
    - Entropie – eine neue Größe (354) · Blickpunkt: Leben trotz Entropieerzeugung (356)
 
 Grundwissen (358) · Überprüfe dich selbst (360) · Basiskonzepte (361)
+
+> **Auf uplant:** die Einheit `physik/klasse-10/waermetransporte/` (Klasse 10) mit den zwei Kapiteln als Seiten. 1 Energie wird
+> übertragen: „Thermische Energieübertragung“ sind drei Abschnitte (drei Wege, Wärmeleitung und Dämmung, Wärmestrahlung), der Blickpunkt
+> „Eine dünne Decke kann Leben retten“ steckt in der Strahlung, „Thermischer Energietransport im Alltag“ in der Thermoskanne; „Die
+> spezifische Wärmekapazität“ sind zwei (Wärmekapazität, Mischen), „Der Versuch von R. Mayer und J. P. Joule“ ist der optionale Abschnitt.
+> 2 Energieumwandlungen: „Energie und irreversible Vorgänge“ sind zwei Abschnitte (nur in eine Richtung, der Zufall gibt die Richtung vor),
+> dann „Thermische Maschinen“ und „Entropie“ mit dem höchstmöglichen Wirkungsgrad als eigenem Abschnitt; „Leben trotz
+> Entropieerzeugung“ steht als Hinweis bei der Entropie, der Stirlingmotor ist optional.
+>
+> **Abweichung:** Der Blickpunkt „Kühlschrank und Wärmepumpe“ steht nicht im ersten, sondern als optionaler Abschnitt am Ende des zweiten
+> Kapitels: Die höchstmögliche Leistungszahl folgt aus derselben Entropiebilanz wie der höchstmögliche Wirkungsgrad.
 
 ## 9. Gesetzmäßigkeiten im elektrischen Stromkreis (S. 362) — TF 9
 

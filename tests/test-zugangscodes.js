@@ -53,6 +53,8 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   pruefe(!!pk8 && pk8.fach === FACH.Physik && pk8.klasse === 8 && pk8.kennzahl === 16, "Startseite: der Bereich Physik Klasse 8 fehlt oder rechnet nicht mit 8 × 2");
   const pk9 = bereiche.find((b) => b.key === "physik-klasse-9");
   pruefe(!!pk9 && pk9.fach === FACH.Physik && pk9.klasse === 9 && pk9.kennzahl === 18, "Startseite: der Bereich Physik Klasse 9 fehlt oder rechnet nicht mit 9 × 2");
+  const pk10 = bereiche.find((b) => b.key === "physik-klasse-10");
+  pruefe(!!pk10 && pk10.fach === FACH.Physik && pk10.klasse === 10 && pk10.kennzahl === 20, "Startseite: der Bereich Physik Klasse 10 fehlt oder rechnet nicht mit 10 × 2");
   const mk8 = bereiche.find((b) => b.key === "klasse-8");
   pruefe(!!mk8 && mk8.fach === FACH.Mathematik && mk8.klasse === 8, "Startseite: Mathematik Klasse 8 rechnet nicht mit 8 × 1");
   // Das Beispiel aus CLAUDE.md.
@@ -93,8 +95,8 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   pruefe(gleich(await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html"), ["laengenausdehnung.html", "gasgesetze.html", "aggregatzustaende.html"]), "Physik Klasse 8: die drei Themen der Thermischen Ausdehnung sind nicht alle zu sehen");
   pruefe(gleich(await sichtbar("/physik/klasse-8/dynamische-prozesse/index.html"), ["koerper-in-bewegung.html", "kraefte.html", "kraftwandler.html"]), "Physik Klasse 8: die drei Themen der Dynamischen Prozesse sind nicht alle zu sehen");
   // Eine Karte der Klasse 9 mit dem Bereich „physik“ statt „physik-klasse-9“ wäre hier zu sehen: Jeder Klassen-Code schaltet das Fach mit frei.
-  for (const seite of ["/physik/klasse-9/index.html", "/physik/klasse-9/atombau-und-strahlung/index.html", "/physik/klasse-9/spannung-und-induktion/index.html", "/physik/klasse-9/kosmos-und-forschung/index.html"])
-    pruefe((await sichtbar(seite)).length === 0, `Physik Klasse 8: auf ${seite} ist eine Karte der Klasse 9 mit freigeschaltet`);
+  for (const seite of ["/physik/klasse-9/index.html", "/physik/klasse-9/atombau-und-strahlung/index.html", "/physik/klasse-9/spannung-und-induktion/index.html", "/physik/klasse-9/kosmos-und-forschung/index.html", "/physik/klasse-10/index.html", "/physik/klasse-10/waermetransporte/index.html"])
+    pruefe((await sichtbar(seite)).length === 0, `Physik Klasse 8: auf ${seite} ist eine Karte einer anderen Klasse mit freigeschaltet`);
   pruefe((await sichtbar("/mathematik/index.html")).length === 0, "Physik Klasse 8: Mathematik ist mit freigeschaltet");
 
   // Physik Klasse 9 (9 × 2): der ganze Weg bis zu den Themen, Klasse 8 nicht.
@@ -107,6 +109,14 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   pruefe(gleich(await sichtbar("/physik/klasse-9/kosmos-und-forschung/index.html"), ["erde.html", "universum.html"]), "Physik Klasse 9: die zwei Themen von Kosmos und Forschung sind nicht beide zu sehen");
   pruefe((await sichtbar("/physik/klasse-8/index.html")).length === 0 && (await sichtbar("/mathematik/index.html")).length === 0, "Physik Klasse 9: Klasse 8 oder Mathematik ist mit freigeschaltet");
 
+  // Physik Klasse 10 (10 × 2): der ganze Weg bis zu den Themen, Klasse 8 und 9 und Mathematik Klasse 10 nicht.
+  await gibEin(code(10 * FACH.Physik));
+  pruefe(gleich(await sichtbar("/index.html"), ["physik/index.html"]), "Physik Klasse 10: auf der Startseite ist nicht genau die Physik-Karte zu sehen");
+  pruefe(gleich(await sichtbar("/physik/index.html"), ["klasse-10/index.html"]), "Physik Klasse 10: unter Physik ist nicht genau die Karte „Klasse 10“ zu sehen");
+  pruefe(gleich(await sichtbar("/physik/klasse-10/index.html"), ["waermetransporte/index.html"]), "Physik Klasse 10: die Karte „Wärmetransporte und ihre Beeinflussung“ ist nicht genau die sichtbare Karte");
+  pruefe(gleich(await sichtbar("/physik/klasse-10/waermetransporte/index.html"), ["energietransport.html", "energieumwandlungen.html"]), "Physik Klasse 10: die zwei Themen der Wärmetransporte sind nicht beide zu sehen");
+  pruefe((await sichtbar("/physik/klasse-8/index.html")).length === 0 && (await sichtbar("/physik/klasse-9/index.html")).length === 0 && (await sichtbar("/mathematik/index.html")).length === 0, "Physik Klasse 10: eine andere Klasse oder Mathematik ist mit freigeschaltet");
+
   // Mathematik Klasse 8 (8 × 1) zeigt keine Physik.
   await gibEin(code(8 * FACH.Mathematik));
   pruefe((await sichtbar("/physik/index.html")).length === 0 && (await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 0 && (await sichtbar("/physik/klasse-8/dynamische-prozesse/index.html")).length === 0, "Mathematik Klasse 8: Physik ist mit freigeschaltet");
@@ -116,6 +126,7 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   await gibEin(code(FACH.Physik));
   pruefe((await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 3 && (await sichtbar("/physik/klasse-8/dynamische-prozesse/index.html")).length === 3, "Physik: der Fach-Code zeigt die Themen der Klasse 8 nicht");
   pruefe((await sichtbar("/physik/klasse-9/atombau-und-strahlung/index.html")).length === 2 && (await sichtbar("/physik/klasse-9/spannung-und-induktion/index.html")).length === 3 && (await sichtbar("/physik/klasse-9/kosmos-und-forschung/index.html")).length === 2, "Physik: der Fach-Code zeigt die Themen der Klasse 9 nicht");
+  pruefe((await sichtbar("/physik/klasse-10/waermetransporte/index.html")).length === 2, "Physik: der Fach-Code zeigt die Themen der Klasse 10 nicht");
 
   for (const s of page.stoerungen) pruefe(false, s);
   await browser.close();

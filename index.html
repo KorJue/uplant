@@ -142,7 +142,7 @@
   // Leere laufen".
   var SECTIONS = [
     { key: "mathematik", label: "Mathematik", fach: 1, bundle: ["mathematik", "klasse-8", "klasse-10", "mss11", "mss12", "mss13", "grundwissen510"] },
-    { key: "physik", label: "Physik", fach: 2, bundle: ["physik", "physik-klasse-8", "physik-klasse-9"] },
+    { key: "physik", label: "Physik", fach: 2, bundle: ["physik", "physik-klasse-8", "physik-klasse-9", "physik-klasse-10"] },
     { key: "nawi", label: "NaWi", fach: 3 },
     { key: "mint", label: "MINT", fach: 4 },
     { key: "office-tools", label: "Office-Tools", fach: 0 },
@@ -154,6 +154,7 @@
     { key: "grundwissen510", label: "Grundwissen Klasse 5-10", fach: 1, klasse: 510, bundle: ["grundwissen510", "mathematik"] },
     { key: "physik-klasse-8", label: "Physik Klasse 8", fach: 2, klasse: 8, bundle: ["physik-klasse-8", "physik"] },
     { key: "physik-klasse-9", label: "Physik Klasse 9", fach: 2, klasse: 9, bundle: ["physik-klasse-9", "physik"] },
+    { key: "physik-klasse-10", label: "Physik Klasse 10", fach: 2, klasse: 10, bundle: ["physik-klasse-10", "physik"] },
   ];
   // Kennzahl eines Bereichs: Klasse × Fach, bei einem ganzen Fach das Fach allein.
   SECTIONS.forEach(function (s) { s.nummer = s.klasse ? s.klasse * s.fach : s.fach; });
@@ -174,7 +175,7 @@
   // ist (2026 + 8 × 2) × 11 = 22462, Code 2462. Wer Fach und Klasse kennt, kann den aktuellen Code
   // jederzeit selbst im Kopf oder mit einem Taschenrechner ausrechnen.
   //
-  // Die verwendeten Kennzahlen (0, 1, 2, 3, 4, 8, 10, 11, 12, 13, 15, 16, 510) sind paarweise verschieden
+  // Die verwendeten Kennzahlen (0, 1, 2, 3, 4, 8, 10, 11, 12, 13, 15, 16, 18, 20, 510) sind paarweise verschieden
   // und unterscheiden sich um höchstens 510 (510 minus 0), der Monat ist höchstens 12 — zwei Bereiche
   // können sich im selben Monat also um höchstens 510 × 12 = 6120 unterscheiden. Das ist immer kleiner
   // als 10000, weshalb die Kürzung auf vier Ziffern zwei verschiedene Bereiche im selben Monat nie

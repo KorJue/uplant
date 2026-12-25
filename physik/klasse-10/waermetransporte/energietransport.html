@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energie wird übertragen</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Wärmetransporte und ihre Beeinflussung</a><span class="sep">/</span>
+  1. Energie wird übertragen
+</nav>
+<header class="page-header">
+  <h1>Energie wird übertragen</h1>
+  <p>Ein Selbstlernpfad: Wärmeleitung, Konvektion und Strahlung, Dämmung, Wärmekapazität, Mischtemperatur und Thermoskanne — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben. Optional: der Versuch von Joule.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Tee wird kalt, ein Haus verliert im Winter Energie, die Sonne wärmt durch den leeren Weltraum hindurch. Immer wird Energie übertragen, und immer von selbst vom Warmen zum Kalten. Wie geschieht das, wie viel ist es, und wie bremst man es? Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li><span class="term">Wärmeleitung, Konvektion und Wärmestrahlung</span> unterscheiden und die übertragene Energie berechnen</li>
+      <li>berechnen, wie viel Energie durch eine Wand oder ein Fenster fließt, und erklären, warum <span class="term">Dämmstoffe</span> dämmen</li>
+      <li>begründen, warum heiße Körper viel stärker <span class="term">strahlen</span> und wie eine Rettungsdecke schützt</li>
+      <li>mit der <span class="term">spezifischen Wärmekapazität</span> berechnen, wie viel Energie ein Körper zum Erwärmen braucht</li>
+      <li>die <span class="term">Mischtemperatur</span> zweier Körper berechnen</li>
+      <li>an der <span class="term">Thermoskanne</span> zeigen, wie man alle drei Wege unterbricht</li>
+      <li>erklären, was die Versuche von Mayer und <span class="term">Joule</span> über die Energie gezeigt haben <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus der Klasse 8 das <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Teilchenmodell</a>, die <a href="../../klasse-8/thermische-ausdehnung/gasgesetze.html#sec-gay-lussac">Kelvin-Skala</a> und die <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-uebergaenge">Energie zum Erwärmen von Wasser</a>, aus der Klasse 9 <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-kraftwerk">Leistung und Wirkungsgrad</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">proportionale</a> und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">umgekehrt proportionale Zuordnungen</a>.</p>
+  </section>
+
+  <!-- 1. Drei Wege der Energie -->
+  <section class="card" id="sec-wege">
+    <h2>1. Drei Wege der Energie</h2>
+    <p>Wo zwei Körper verschieden warm sind, fließt Energie — von selbst immer vom wärmeren zum kälteren. Die übertragene Energie heißt E und wird in Joule (J) oder Kilojoule (kJ) gemessen; in Klasse 8 stand dafür auch Q. Wie viel Energie in jeder Sekunde fließt, sagt der <span class="term">Energiestrom</span> P in Watt (W): 1 W = 1 J/s. Es gibt drei Wege. Wähle einen und lass die Zeit t laufen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Weg:
+          <select id="wg-w" class="eingabe" style="padding:0.4rem">
+            <option value="leitung" selected>Wärmeleitung</option>
+            <option value="konvektion">Konvektion</option>
+            <option value="strahlung">Wärmestrahlung</option>
+          </select>
+        </label>
+        <label>Zeit: <input type="range" id="wg-t" min="0" max="60" step="1" value="10" style="vertical-align:middle;width:12rem"> <span id="wg-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="wg-mount"></div>
+      <div class="th-bilanz" id="wg-bilanz"></div>
+      <div id="wg-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Leitung, Konvektion, Strahlung</span>
+      <strong>Wärmeleitung:</strong> Teilchen stoßen ihre Nachbarn an. Die Energie wandert, der Stoff bleibt.<br>
+      <strong>Konvektion:</strong> Ein strömendes Gas oder eine strömende Flüssigkeit nimmt die Energie mit.<br>
+      <strong>Wärmestrahlung:</strong> Jeder Körper sendet Strahlung aus. Sie braucht keinen Stoff und kommt auch durch leeren Raum.
+      <div class="formula-block">P = <span class="bruch gross"><span class="z">E</span><span class="n">t</span></span> &nbsp;&nbsp;&nbsp; E = P · t</div>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Heizkörper</span>
+      Ein Heizkörper gibt 1200 W ab. In einer Stunde (3600 s) sind das E = P · t = 1200 J/s · 3600 s = 4.320.000 J = 4320 kJ. In Kilowattstunden: 1,2 kW · 1 h = 1,2 kWh.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Kälte fließt nicht</span>
+      Durch ein offenes Fenster kommt keine „Kälte“ herein. Kalte Luft strömt herein und warme hinaus — mit ihr geht Energie nach draußen. Auch Metall ist nicht kälter als Holz im selben Zimmer: Es leitet nur die Energie deiner Hand schneller weg.
+    </div>
+    <div class="quiz" id="quiz-wege"></div>
+  </section>
+
+  <!-- 2. Wärmeleitung durch eine Wand: Wie Dämmung wirkt -->
+  <section class="card" id="sec-leitung">
+    <h2>2. Wärmeleitung durch eine Wand: Wie Dämmung wirkt</h2>
+    <p>Im Winter fließt Energie durch die Wand nach außen. Wie viel, hängt von vier Dingen ab: von der Fläche A, von der Dicke d der Wand, vom Temperaturunterschied ΔT zwischen ihren beiden Oberflächen und vom Stoff. Wie gut ein Stoff leitet, sagt seine <span class="term">Wärmeleitfähigkeit</span> λ (Lambda) in W/(m·K). Die Zeichnung zeigt 1 m² Wand; ihre Innenseite ist 20 °C warm. Verändere nacheinander Stoff, Dicke und Außentemperatur.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Stoff:
+          <select id="wd-s" class="eingabe" style="padding:0.4rem">
+            <option value="Beton">Beton (λ = 2)</option>
+            <option value="Ziegel" selected>Ziegel (λ = 0,8)</option>
+            <option value="Holz">Holz (λ = 0,13)</option>
+            <option value="Mineralwolle">Mineralwolle (λ = 0,035)</option>
+          </select>
+        </label>
+        <label>Dicke: <input type="range" id="wd-d" min="5" max="40" step="1" value="20" style="vertical-align:middle;width:10rem"> <span id="wd-d-anzeige" class="wert farbe-orange"></span></label>
+        <label>Temperatur außen: <input type="range" id="wd-a" min="-15" max="15" step="1" value="0" style="vertical-align:middle;width:10rem"> <span id="wd-a-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="wd-mount"></div>
+      <div class="th-bilanz" id="wd-bilanz"></div>
+      <div id="wd-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Wärmeleitung durch ein Bauteil</span>
+      Der Energiestrom ist proportional zur Fläche und zum Temperaturunterschied und umgekehrt proportional zur Dicke:
+      <div class="formula-block">P = λ · A · <span class="bruch gross"><span class="z">ΔT</span><span class="n">d</span></span></div>
+      Dazu kommen an jeder Wand zwei dünne Luftschichten, die auch bremsen, und oft mehrere Baustoffe. Für das ganze Bauteil gibt man deshalb eine einzige Zahl an, den <strong>U-Wert</strong> in W/(m²·K). Jetzt zählen die Lufttemperaturen innen und außen:
+      <div class="formula-block">P = U · A · ΔT</div>
+      <table class="wt-tabelle">
+        <tr><th>Stoff</th><th>Kupfer</th><th>Stahl</th><th>Beton</th><th>Glas</th><th>Ziegel</th><th>Holz</th><th>Mineralwolle</th><th>ruhende Luft</th></tr>
+        <tr><th>λ in W/(m·K)</th><td>380</td><td>50</td><td>2</td><td>1</td><td>0,8</td><td>0,13</td><td>0,035</td><td>0,025</td></tr>
+      </table>
+      <table class="wt-tabelle">
+        <tr><th>Bauteil</th><th>Fenster, eine Scheibe</th><th>Fenster, drei Scheiben</th><th>alte Ziegelwand</th><th>gedämmte Wand</th></tr>
+        <tr><th>U in W/(m²·K)</th><td>5,8</td><td>0,8</td><td>1,6</td><td>0,2</td></tr>
+      </table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Zimmer mit Außenwand</span>
+      Die Außenwand eines Zimmers ist 12 m² groß, innen sind es 20 °C, außen −5 °C, also ΔT = 25 K. Alte Ziegelwand: P = 1,6 W/(m²·K) · 12 m² · 25 K = 480 W. Gedämmt: P = 0,2 · 12 · 25 W = 60 W. Die Dämmung spart 420 W; an einem Tag sind das 420 W · 24 h = 10.080 Wh ≈ 10,1 kWh.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Dämmstoff ist kein Heizstoff</span>
+      Ein Wollpullover „macht nicht warm“. Er hält die Energie fest, die dein Körper abgibt. Um einen Eisblock gewickelt, hält er ihn kalt. Die Wirkung kommt von der ruhenden Luft zwischen den Fasern: Luft leitet schlecht, darf aber nicht strömen — sonst trägt die Konvektion die Energie davon.
+    </div>
+    <div class="quiz" id="quiz-leitung"></div>
+  </section>
+
+  <!-- 3. Wärmestrahlung: Eine dünne Decke kann Leben retten -->
+  <section class="card" id="sec-strahlung">
+    <h2>3. Wärmestrahlung: Eine dünne Decke kann Leben retten</h2>
+    <p>Jeder Körper strahlt, auch du. Bei Zimmertemperatur ist es unsichtbares Infrarot, erst ab etwa 500 °C glüht ein Körper sichtbar. Die Kurve zeigt, wie viel Watt ein matter Körper je Quadratmeter abstrahlt. Umgekehrt nimmt er Strahlung aus seiner Umgebung auf. Eine <span class="term">Rettungsdecke</span> ist eine hauchdünne Folie mit einer Metallschicht: Sie wirft etwa 90 % der Strahlung zurück. Rechne mit einer Körperoberfläche von 1,8 m².</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Oberfläche (Haut, Kleidung): <input type="range" id="st-o" min="10" max="35" step="1" value="30" style="vertical-align:middle;width:8rem"> <span id="st-o-anzeige" class="wert farbe-orange"></span></label>
+        <label>Umgebung: <input type="range" id="st-u" min="-20" max="30" step="1" value="5" style="vertical-align:middle;width:8rem"> <span id="st-u-anzeige" class="wert farbe-blau"></span></label>
+        <label>Rettungsdecke:
+          <select id="st-d" class="eingabe" style="padding:0.4rem">
+            <option value="ohne" selected>ohne</option>
+            <option value="mit">mit</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="st-mount"></div>
+      <div class="th-bilanz" id="st-bilanz"></div>
+      <div id="st-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Strahlung und Temperatur</span>
+      Die Strahlung wächst mit der <strong>vierten Potenz der Kelvin-Temperatur</strong> T = ϑ + 273,15 K. Doppelte Kelvin-Temperatur heißt 2 · 2 · 2 · 2 = 16-mal so viel Strahlung:
+      <div class="formula-block"><span class="bruch gross"><span class="z">Strahlung bei T<sub>2</sub></span><span class="n">Strahlung bei T<sub>1</sub></span></span> = (<span class="bruch gross"><span class="z">T<sub>2</sub></span><span class="n">T<sub>1</sub></span></span>)<sup>4</sup></div>
+      Matte und dunkle Flächen strahlen stark ab und nehmen Strahlung gut auf. Blanke Metallflächen tun beides kaum: Sie werfen die Strahlung zurück.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — nach dem Unfall</span>
+      Die Oberfläche der Kleidung ist 25 °C warm, die Umgebung 0 °C. Aus der Kurve: 448 W/m² ab, 316 W/m² auf, Unterschied 132 W/m². Bei 1,8 m² sind das 132 · 1,8 ≈ 238 W — mehr als doppelt so viel, wie der Körper in Ruhe erzeugt (etwa 100 W). Mit Folie bleibt ein Zehntel: rund 24 W.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — mit Kelvin rechnen</span>
+      Von 20 °C auf 40 °C verdoppelt sich nur die Celsius-Zahl. In Kelvin sind es 293 K und 313 K, der Faktor ist 1,068. Die Strahlung wächst also auf das 1,068<sup>4</sup> ≈ 1,30-Fache, nicht auf das 16-Fache.
+    </div>
+    <p class="hinweis-box">💡 Dieselbe Strahlung entscheidet über das Klima: Die Erde strahlt Infrarot in den Weltraum, Treibhausgase halten einen Teil davon zurück — siehe <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-klima">Einfluss des Menschen</a> in der Klasse 9.</p>
+    <div class="quiz" id="quiz-strahlung"></div>
+  </section>
+
+  <!-- 4. Die spezifische Wärmekapazität -->
+  <section class="card" id="sec-waermekapazitaet">
+    <h2>4. Die spezifische Wärmekapazität</h2>
+    <p>Wie stark sich ein Körper erwärmt, hängt nicht nur von der Energie ab. Ein elektrischer Heizstab gibt fest 200 W ab und steckt in einer Probe mit der Masse m; sie beginnt bei 20 °C. Verluste sind nicht mitgerechnet. Wähle den Stoff und vergleiche mit der grauen Geraden für Wasser.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Stoff:
+          <select id="wk-s" class="eingabe" style="padding:0.4rem">
+            <option value="Wasser">Wasser</option>
+            <option value="Speiseöl">Speiseöl</option>
+            <option value="Aluminium" selected>Aluminium</option>
+            <option value="Sand">Sand</option>
+            <option value="Eisen">Eisen</option>
+          </select>
+        </label>
+        <label>Masse: <input type="range" id="wk-m" min="1" max="3" step="0.5" value="1" style="vertical-align:middle;width:7rem"> <span id="wk-m-anzeige" class="wert farbe-violett"></span></label>
+        <label>Zeit: <input type="range" id="wk-t" min="0" max="10" step="0.5" value="5" style="vertical-align:middle;width:10rem"> <span id="wk-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="wk-mount"></div>
+      <div class="th-bilanz" id="wk-bilanz"></div>
+      <div id="wk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Energie zum Erwärmen</span>
+      Die <strong>spezifische Wärmekapazität</strong> c sagt, wie viel Energie 1 kg eines Stoffs braucht, um 1 K wärmer zu werden. Doppelte Masse oder doppelter Temperaturanstieg: doppelte Energie.
+      <div class="formula-block">E = c · m · ΔT</div>
+      <table class="wt-tabelle">
+        <tr><th>Stoff</th><th>Wasser</th><th>Eis</th><th>Speiseöl</th><th>Luft</th><th>Aluminium</th><th>Sand</th><th>Eisen</th><th>Kupfer</th><th>Blei</th></tr>
+        <tr><th>c in kJ/(kg·K)</th><td>4,19</td><td>2,1</td><td>2</td><td>1</td><td>0,9</td><td>0,84</td><td>0,45</td><td>0,39</td><td>0,13</td></tr>
+      </table>
+      Beim Abkühlen gibt der Körper dieselbe Energie wieder ab. Sie steckt in der Bewegung seiner Teilchen und in ihren Bindungen; zusammen heißt das <strong>innere Energie</strong>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Wasser im Wasserkocher</span>
+      1,5 kg Wasser sollen von 15 °C auf 100 °C: ΔT = 85 K. E = 4,19 kJ/(kg·K) · 1,5 kg · 85 K ≈ 534 kJ. Ein Wasserkocher mit 2 kW liefert 2 kJ je Sekunde und braucht mindestens 534 kJ : 2 kJ/s = 267 s, knapp viereinhalb Minuten.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Temperatur ist nicht Energie</span>
+      Eine Wunderkerze sprüht Funken mit über 1000 °C, und doch verbrennst du dich kaum: Die Funken haben fast keine Masse. Eine Badewanne mit 38 °C enthält viel mehr innere Energie. Die Temperatur sagt, in welche Richtung Energie fließt — nicht, wie viel da ist.
+    </div>
+    <p class="hinweis-box">💡 Weil Wasser so viel Energie je Kilogramm speichert, sind Sommer und Winter am Meer milder als im Landesinneren, und Heizungen und Motorkühler arbeiten mit Wasser.</p>
+    <div class="quiz" id="quiz-waermekapazitaet"></div>
+  </section>
+
+  <!-- 5. Mischen: Was der eine abgibt, nimmt der andere auf -->
+  <section class="card" id="sec-mischen">
+    <h2>5. Mischen: Was der eine abgibt, nimmt der andere auf</h2>
+    <p>Ein heißer Körper kommt in Wasser mit 15 °C. Der Temperaturunterschied gleicht sich aus. Im Bild ist jeder Körper ein Rechteck: Die Breite ist c · m — so viele Kilojoule braucht er für 1 K —, die Höhe ist die Temperatur ϑ. Sinkt das eine Rechteck, steigt das andere. Schiebe den Ausgleich von 0 % auf 100 % und vergleiche die beiden Flächen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Heißer Körper:
+          <select id="mi-s" class="eingabe" style="padding:0.4rem">
+            <option value="Wasser" selected>Wasser</option>
+            <option value="Aluminium">Aluminium</option>
+            <option value="Eisen">Eisen</option>
+          </select>
+        </label>
+        <label>Masse: <input type="range" id="mi-m1" min="0.2" max="1" step="0.1" value="0.5" style="vertical-align:middle;width:6rem"> <span id="mi-m1-anzeige" class="wert farbe-orange"></span></label>
+        <label>Temperatur: <input type="range" id="mi-t1" min="40" max="95" step="5" value="90" style="vertical-align:middle;width:6rem"> <span id="mi-t1-anzeige" class="wert farbe-orange"></span></label>
+        <label>Masse des Wassers: <input type="range" id="mi-m2" min="0.2" max="1" step="0.1" value="0.8" style="vertical-align:middle;width:6rem"> <span id="mi-m2-anzeige" class="wert farbe-blau"></span></label>
+        <label>Ausgleich: <input type="range" id="mi-a" min="0" max="100" step="5" value="40" style="vertical-align:middle;width:10rem"> <span id="mi-a-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="mi-mount"></div>
+      <div class="th-bilanz" id="mi-bilanz"></div>
+      <div id="mi-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Mischtemperatur</span>
+      Geht nichts an die Umgebung verloren, ist die abgegebene Energie so groß wie die aufgenommene:
+      <div class="formula-block">c<sub>1</sub> · m<sub>1</sub> · (ϑ<sub>1</sub> − ϑ) = c<sub>2</sub> · m<sub>2</sub> · (ϑ − ϑ<sub>2</sub>)</div>
+      Nach der gemeinsamen Temperatur ϑ aufgelöst:
+      <div class="formula-block">ϑ = <span class="bruch gross"><span class="z">c<sub>1</sub> · m<sub>1</sub> · ϑ<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub> · ϑ<sub>2</sub></span><span class="n">c<sub>1</sub> · m<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub></span></span></div>
+      Die Mischtemperatur liegt näher bei dem Körper mit dem größeren c · m.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Badewasser</span>
+      60 kg Wasser mit 70 °C und 90 kg mit 15 °C. Der Stoff ist derselbe, c kürzt sich weg: ϑ = (60 · 70 + 90 · 15) : (60 + 90) °C = 5550 : 150 °C = 37 °C. Probe: abgegeben 4,19 · 60 · 33 kJ ≈ 8296 kJ, aufgenommen 4,19 · 90 · 22 kJ ≈ 8296 kJ.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nicht einfach die Mitte</span>
+      Die Mitte zwischen beiden Temperaturen stimmt nur, wenn c · m auf beiden Seiten gleich ist. 1 kg Eisen und 1 kg Wasser haben zwar dieselbe Masse, aber das Wasser zählt mehr als neunmal so viel.
+    </div>
+    <div class="quiz" id="quiz-mischen"></div>
+  </section>
+
+  <!-- 6. Die Thermoskanne: Alle drei Wege versperren -->
+  <section class="card" id="sec-thermoskanne">
+    <h2>6. Die Thermoskanne: Alle drei Wege versperren</h2>
+    <p>In einer Kanne ist 1 Liter Tee (1 kg, c wie Wasser) mit 90 °C, im Zimmer sind es 20 °C. Die Energie geht auf drei Wegen hinaus: durch die Öffnung (warme Luft und Dampf steigen auf), durch die Wand (Leitung, außen Konvektion) und als Strahlung. Schalte nacheinander Deckel, Vakuum und Spiegelschicht ein. Die Bänder zeigen den Energiestrom auf jedem Weg.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Deckel:
+          <select id="tk-d" class="eingabe" style="padding:0.4rem">
+            <option value="ohne" selected>ohne</option>
+            <option value="mit">mit</option>
+          </select>
+        </label>
+        <label>Doppelwand mit Vakuum:
+          <select id="tk-v" class="eingabe" style="padding:0.4rem">
+            <option value="ohne" selected>ohne</option>
+            <option value="mit">mit</option>
+          </select>
+        </label>
+        <label>Spiegelschicht:
+          <select id="tk-s" class="eingabe" style="padding:0.4rem">
+            <option value="ohne" selected>ohne</option>
+            <option value="mit">mit</option>
+          </select>
+        </label>
+        <label>Zeit: <input type="range" id="tk-t" min="0" max="12" step="0.5" value="1" style="vertical-align:middle;width:10rem"> <span id="tk-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="tk-mount"></div>
+      <div class="th-bilanz" id="tk-bilanz"></div>
+      <div id="tk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Dämmen heißt alle Wege bremsen</span>
+      <strong>Deckel:</strong> keine Konvektion, kein Dampf.<br>
+      <strong>Vakuum:</strong> Zwischen den beiden Wänden sind fast keine Teilchen — weder Leitung noch Konvektion.<br>
+      <strong>Spiegelschicht:</strong> Sie wirft die Wärmestrahlung zurück.<br>
+      Der Energiestrom ist proportional zum Temperaturunterschied ΔT. Kühlt der Tee ab, wird der Unterschied kleiner, und das Abkühlen verlangsamt sich: Die Kurve wird flacher und nähert sich der Zimmertemperatur.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die erste Stunde in der Thermoskanne</span>
+      Mit Deckel, Vakuum und Spiegel fließen anfangs 0,045 W je Kelvin Unterschied: P = 0,045 W/K · 70 K = 3,15 W. In einer Stunde sind das 3,15 J/s · 3600 s = 11.340 J ≈ 11,3 kJ. Der Tee kühlt um ΔT = 11,34 kJ : (4,19 kJ/(kg·K) · 1 kg) ≈ 2,7 K ab. Ohne alles sind es 1,4 W/K · 70 K = 98 W.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein Leck genügt</span>
+      Verspiegelt man eine Kanne, lässt aber den Deckel weg, ändert sich wenig: Die Energie nimmt den Weg, der offen bleibt. Beim Haus ist es genauso — die beste Wanddämmung nützt wenig, wenn die Fenster undicht sind.
+    </div>
+    <p class="hinweis-box">💡 Die Zahlen zu den drei Wegen sind typische, gerundete Werte für eine Kanne mit 1 Liter. Den Verlauf rechnet die Seite in Schritten von einer Minute.</p>
+    <div class="quiz" id="quiz-thermoskanne"></div>
+  </section>
+
+  <!-- 7. Der Versuch von Mayer und Joule (optional) -->
+  <section class="card optional-teil" id="sec-joule">
+    <h2>7. Der Versuch von Mayer und Joule <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Wie man entdeckte, dass Wärme eine Form der Energie ist. Du kannst ihn überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Lange hielt man Wärme für einen Stoff, der von Körper zu Körper fließt. 1842 rechnete der Arzt Julius Robert Mayer aus, dass mechanische Energie und Wärme sich ineinander umwandeln lassen. James Prescott Joule maß es ab 1843 nach: Zwei Gewichte mit zusammen 26 kg sinken 1,6 m und drehen dabei Schaufeln in einem Gefäß mit Wasser. Das wiederholte er 20-mal. Sein Gefäß zählte so viel wie 6 kg Wasser. Rechne mit g = 9,81 N/kg.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Weg der Gewichte: <input type="range" id="jo-s" min="0" max="32" step="0.4" value="4" style="vertical-align:middle;width:12rem"> <span id="jo-s-anzeige" class="wert farbe-blau"></span></label>
+        <label>Wasser: <input type="range" id="jo-m" min="2" max="10" step="1" value="6" style="vertical-align:middle;width:10rem"> <span id="jo-m-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="jo-mount"></div>
+      <div class="th-bilanz" id="jo-bilanz"></div>
+      <div id="jo-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Energie bleibt erhalten</span>
+      Die Lageenergie der Gewichte wird durch Reibung zu innerer Energie des Wassers:
+      <div class="formula-block">m<sub>Gewicht</sub> · g · h = c · m<sub>Wasser</sub> · ΔT</div>
+      Dieselbe mechanische Energie ergibt immer dieselbe Erwärmung. Deshalb misst man beides heute in derselben Einheit, dem <strong>Joule</strong>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwanzigmal sinken</span>
+      20 · 1,6 m = 32 m. E = 26 kg · 9,81 N/kg · 32 m ≈ 8162 J ≈ 8,16 kJ. ΔT = 8,16 kJ : (4,19 kJ/(kg·K) · 6 kg) ≈ 0,325 K. Joule brauchte ein Thermometer, das Hundertstel Grad anzeigt.
+    </div>
+    <div class="quiz" id="quiz-joule"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Dem Teilchenmodell</a> aus der Klasse 8 — wärmer heißt: Die Teilchen bewegen sich schneller.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-uebergaenge">Der Erwärmungskurve von Wasser</a> — die 4,19 kJ je Kilogramm und Kelvin heißen jetzt spezifische Wärmekapazität.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/thermische-ausdehnung/gasgesetze.html#sec-gay-lussac">Der Kelvin-Skala</a> — die Strahlung hängt von der Kelvin-Temperatur ab.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-9/spannung-und-induktion/energie.html">Bereitstellung und Nutzung von Energie</a> aus der Klasse 9 — Leistung, Kilowattstunde und Wirkungsgrad.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-begriff">Potenzen</a> — doppelt so heiß heißt 2<sup>4</sup>-mal so viel Strahlung.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="energieumwandlungen.html">Thema 2 „Energieumwandlungen“</a> — warum Energie von selbst nur vom Warmen zum Kalten fließt und was das für Motoren und Kraftwerke bedeutet.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Energiestrom, Leitung und U-Wert, Strahlung, Wärmekapazität, Mischen und Thermoskanne; unumkehrbare Vorgänge und Zufall, Wirkungsgrad, Entropie und höchster Wirkungsgrad — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zu Joule, zum Stirlingmotor und zur Wärmepumpe stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 37,5. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-wege">Ich kann Wärmeleitung, Konvektion und Wärmestrahlung unterscheiden und die übertragene Energie berechnen.</li>
+      <li data-abschnitt="sec-leitung">Ich kann berechnen, wie viel Energie durch eine Wand oder ein Fenster fließt, und erklären, warum Dämmstoffe dämmen.</li>
+      <li data-abschnitt="sec-strahlung">Ich kann begründen, warum heiße Körper viel stärker strahlen und wie eine Rettungsdecke schützt.</li>
+      <li data-abschnitt="sec-waermekapazitaet">Ich kann mit der spezifischen Wärmekapazität berechnen, wie viel Energie ein Körper zum Erwärmen braucht.</li>
+      <li data-abschnitt="sec-mischen">Ich kann die Mischtemperatur zweier Körper berechnen.</li>
+      <li data-abschnitt="sec-thermoskanne">Ich kann an der Thermoskanne zeigen, wie man alle drei Wege unterbricht.</li>
+      <li data-abschnitt="sec-joule">Ich kann erklären, was die Versuche von Mayer und Joule über die Energie gezeigt haben. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="energietransport-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Wärmetransporte und ihre Beeinflussung</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="energietransport.js?v=1"></script>
+</body>
+</html>
