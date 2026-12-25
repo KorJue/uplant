@@ -77,13 +77,15 @@
   .marke { display: inline-block; font-size: 6.2px; font-weight: 700; letter-spacing: 0.03em; padding: 0 1mm; border-radius: 1mm; margin-left: 1mm; vertical-align: 1px; text-transform: none; }
   .marke.gk { background: #dcfce7; color: #14532d; }
   .marke.lk { background: #ede9fe; color: #4c1d95; }
+  /* Nur Leistungskurs: violett umrandet wie auf der Seite (assets/site.css) und in den Formelsammlungen der MSS 13. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
 </style>
 </head>
 <body>
 
 <!-- ===================== Seite 1 ===================== -->
 <div class="page">
-  <h1>Untersuchung weiterer Funktionen<span class="klein">MSS 11 · Analysis, Thema 3.2 · Leistungskurs — <span class="marke gk">GK + LK</span> gilt auch im Grundkurs</span></h1>
+  <h1>Untersuchung weiterer Funktionen<span class="klein">MSS 11 · Analysis, Thema 3.2 · <span class="marke gk">GK + LK</span> und <span class="marke lk">LK</span>: violette Kästen nur im Leistungskurs</span></h1>
   <div class="grid">
 
     <div class="box wide merk">
@@ -132,37 +134,43 @@
       <figure>[[FIG2]]</figure>
     </div>
 
-  </div>
-  <p class="fuss">uplant · Mathematik MSS 11 · Analysis · Seite 1 von 2</p>
-</div>
 
-<!-- ===================== Seite 2 ===================== -->
-<div class="page">
-  <h1>Anwendungen und Leistungskurs<span class="klein">Wachstum — Extremwertprobleme — Sinus — Schwingung — ln — Glockenkurve</span></h1>
-  <div class="grid">
-
-    <div class="box">
+    <div class="box wide">
       <h2>Wachstumsmodelle <span class="marke gk">GK + LK</span></h2>
+      <div class="zwei">
       <table>
         <tr><th>Modell</th><th>f(t)</th><th>größte Rate</th></tr>
         <tr><td class="l">exponentiell</td><td class="f">a · e<sup>kt</sup></td><td>keine — f″ &gt; 0</td></tr>
         <tr><td class="l">beschränkt</td><td class="f">S − c · e<sup>−kt</sup></td><td>bei t = 0 — f″ &lt; 0</td></tr>
         <tr><td class="l">logistisch <span class="marke lk">LK</span></td><td class="f"><span class="bruch"><span class="z">S</span><span>1 + a · e<sup>−kt</sup></span></span></td><td>t = <span class="bruch"><span class="z">ln a</span><span>k</span></span>, f = <span class="bruch"><span class="z">S</span><span>2</span></span>, f′ = <span class="bruch"><span class="z">S · k</span><span>4</span></span></td></tr>
       </table>
-      <figure>[[FIG3]]</figure>
+      <figure style="max-width:76%;margin:0 auto">[[FIG3]]</figure>
+      </div>
     </div>
 
     <div class="box">
-      <h2>Extremwertprobleme</h2>
-      <p class="f">A(u) = u · 2e<sup>−0,5u</sup>: A′(u) = (2 − u) · e<sup>−0,5u</sup> = 0 ⟺ u = 2, A = 4e<sup>−1</sup> <span class="marke gk">GK + LK</span></p>
+      <h2>Extremwertprobleme <span class="marke gk">GK + LK</span></h2>
+      <p class="f">A(u) = u · 2e<sup>−0,5u</sup>: A′(u) = (2 − u) · e<sup>−0,5u</sup> = 0 ⟺ u = 2, A = 4e<sup>−1</sup></p>
       <p>Ränder prüfen: A(u) → 0 für u → 0 und u → ∞.</p>
       <p><span class="marke lk">LK</span> Rechteck unter cos x: A(u) = 2u · cos u, A′ = 0 ⟺ cos u = u · sin u — <b>keine Lösungsformel</b>. Newton für g(u) = cos u − u · sin u, u₀ = 1: u₁ ≈ 0,8645, u₂ ≈ 0,8603; A ≈ 1,1222.</p>
-      <h2 style="margin-top:1.6mm">Sinus und Kosinus <span class="marke lk">LK</span></h2>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Mathematik MSS 11 · Analysis · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Sinus und Kosinus, Schwingung, ln, Glockenkurve<span class="klein"><span class="marke lk">LK</span> violette Kästen nur im Leistungskurs</span></h1>
+  <div class="grid">
+
+    <div class="box lk">
+      <h2>Sinus und Kosinus <span class="marke lk">LK</span></h2>
       <p class="f">f(x) = x + 2 sin x: f′ = 1 + 2 cos x = 0 ⟺ cos x = −0,5</p>
       <p>TR: x₁ = cos⁻¹(−0,5) = <span class="bruch"><span class="z">2π</span><span>3</span></span>; <b>zweite Lösung</b> x₂ = 2π − x₁ = <span class="bruch"><span class="z">4π</span><span>3</span></span> (bei sin: π − x₁). Hochpunkte auf y = x + √3, Tiefpunkte auf y = x − √3. Immer RAD, immer mit Intervall.</p>
     </div>
 
-    <div class="box">
+    <div class="box lk">
       <h2>Gedämpfte Schwingung <span class="marke lk">LK</span></h2>
       <p class="f">f(x) = e<sup>−dx</sup> · sin x: f′ = e<sup>−dx</sup>(cos x − d · sin x)</p>
       <p class="f">f′ = 0 ⟺ tan x = <span class="bruch"><span class="z">1</span><span>d</span></span> ⟺ x = tan⁻¹(<span class="bruch"><span class="z">1</span><span>d</span></span>) + jπ</p>
@@ -170,7 +178,7 @@
       <figure>[[FIG4]]</figure>
     </div>
 
-    <div class="box">
+    <div class="box lk">
       <h2>Funktionen mit ln <span class="marke lk">LK</span></h2>
       <p class="f">x · ln x: f′ = ln x + 1, f″ = <span class="bruch"><span class="z">1</span><span>x</span></span> &gt; 0; T(e<sup>−1</sup> | −e<sup>−1</sup>)</p>
       <p class="f"><span class="bruch"><span class="z">ln x</span><span>x</span></span>: f′ = <span class="bruch"><span class="z">1 − ln x</span><span>x²</span></span>; H(e | e<sup>−1</sup>), W(e<sup>1,5</sup> | 1,5e<sup>−1,5</sup>); Asymptoten x = 0, y = 0</p>
@@ -178,7 +186,7 @@
       <p>ln(x² + 1): achsensymmetrisch, W(±1 | ln 2).</p>
     </div>
 
-    <div class="box">
+    <div class="box lk">
       <h2>Glockenkurve <span class="marke lk">LK</span></h2>
       <p class="f">f(x) = e<sup>−x²/(2σ²)</sup>: f′ = −<span class="bruch"><span class="z">x</span><span>σ²</span></span> · f, f″ = <span class="bruch"><span class="z">x² − σ²</span><span>σ⁴</span></span> · f</p>
       <p><b>W(±σ | e<sup>−0,5</sup>)</b>; Wendetangenten treffen die x-Achse bei ±2σ.</p>

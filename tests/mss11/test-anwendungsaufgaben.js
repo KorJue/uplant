@@ -413,7 +413,7 @@ function lkAbschnitte() {
   const aus = new Set();
   for (const ordner of ["03b-weitere-funktionen-ableiten", "04b-weitere-funktionen-untersuchen", "05b-weitere-funktionen-integrieren"]) {
     const html = fs.readFileSync(path.join(WURZEL, "mathematik/mss11/01-analysis", ordner, "index.html"), "utf-8");
-    for (const m of html.matchAll(/<section class="card" id="([^"]+)">\s*<h2>([\s\S]*?)<\/h2>/g)) {
+    for (const m of html.matchAll(/<section class="card(?: leistungskurs-teil)?" id="([^"]+)">\s*<h2>([\s\S]*?)<\/h2>/g)) {
       if (/kurs-marke lk/.test(m[2])) aus.add(`${ordner}/index.html#${m[1]}`);
     }
   }
@@ -548,7 +548,7 @@ function pruefeFigur(key, d) {
 
   // ---- Gerüst ----
   const html = fs.readFileSync(path.join(ORDNER, "index.html"), "utf-8");
-  pruefe(/<nav class="breadcrumb">[\s\S]*5 Anwendungsaufgaben: Faktencheck\s*<\/nav>/.test(html), "Brotkrumen enden nicht beim eigenen Titel");
+  pruefe(/<nav class="breadcrumb">[\s\S]*<span class="sep">\/<\/span>\s*Anwendungsaufgaben: Faktencheck\s*<\/nav>/.test(html), "Brotkrumen enden nicht beim eigenen Titel");
   pruefe(/haftungsausschluss\.html/.test(html), "Haftungsausschluss fehlt");
   for (const id of ["sec-faelle", "sec-vernetzung", "sec-formelsammlung"]) pruefe(html.includes(`id="${id}"`), `Abschnitt ${id} fehlt`);
   pruefe(/assets\/theme\.js/.test(html.split("site.css")[0]), "theme.js muss vor dem Stylesheet stehen");
@@ -558,7 +558,7 @@ function pruefeFigur(key, d) {
   pruefe(karte, "Menü: Karte für Kapitel 5 fehlt");
   if (karte) {
     pruefe(/data-section="mss11"/.test(karte[0]) && /\shidden/.test(karte[0]), "Menü: Karte braucht data-section und hidden");
-    pruefe(/kurs-marke gk">GK \+ LK/.test(karte[0]), "Menü: Karte ohne Kurs-Marke GK + LK");
+    pruefe(/kurs-marke gk" title="Grund- und Leistungskurs">GK \+ LK<\/span> <span class="kurs-marke lk" title="nur Leistungskurs">LK<\/span><\/h2>/.test(karte[0]), "Menü: Karte ohne die Kurs-Marken GK + LK und LK");
   }
 
   const FAELLE = await faelleLesen(page);
@@ -594,7 +594,7 @@ function pruefeFigur(key, d) {
 
   // ---- Kein Leistungskursstoff in Grundkursfällen ----
   const lk = lkAbschnitte();
-  pruefe(lk.size >= 10, `nur ${lk.size} LK-Abschnitte gefunden`);
+  pruefe(lk.size === 15, `${lk.size} statt 15 LK-Abschnitte gefunden (2.2: sechs, 3.2: vier, 4.2: fünf)`);
   const alleVerweise = new Set();
 
   // ---- Urteile: Lage der richtigen Antwort ----

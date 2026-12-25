@@ -172,7 +172,7 @@ async function geruest(page) {
     "Gerüst: Kurshinweis mit Marke „Grund- und Leistungskurs“ und Verweis auf Thema 2.2 fehlt");
   const menue = fs.readFileSync(path.join(WURZEL, "mathematik/mss11/01-analysis/index.html"), "utf-8");
   pruefe(/data-section="mss11" href="03-differentialrechnung\/index.html" hidden/.test(menue), "Menü: Karte für die Differentialrechnung fehlt oder ist nicht mit data-section/hidden versehen");
-  pruefe(/<h2>2\.1 Differentialrechnung <span class="kurs-marke gk">/.test(menue), "Menü: Die Karte heißt nicht „2.1 Differentialrechnung“ mit der Marke GK + LK");
+  pruefe(/<h2>2\.1 Differentialrechnung <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK \+ LK<\/span><\/h2>/.test(menue), "Menü: Die Karte heißt nicht „2.1 Differentialrechnung“ mit der Marke GK + LK");
 }
 
 // ---------- 1. Mittlere Änderungsrate ----------

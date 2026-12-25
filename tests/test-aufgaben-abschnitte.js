@@ -82,7 +82,7 @@ const FILTER = (process.env.UPLANT_SEITEN || "").split(",").filter(Boolean);
             const ab = zeile ? [...zeile.querySelectorAll("a")].map((a) => a.getAttribute("href").slice(1)) : [];
             aufgaben.push({ tab: i, titel: box.querySelector("h3").childNodes[0].textContent.trim(), ab,
               optional: box.classList.contains("optional-aufgabe"), marke: !!box.querySelector("h3 .optional-marke"),
-              lk: box.classList.contains("leistungskurs-aufgabe"), lkMarke: !!box.querySelector("h3 .kurs-marke.lk") });
+              lk: box.classList.contains("leistungskurs-aufgabe"), lkMarke: !!box.querySelector("h3 .kurs-marke.lk"), kurs: box.dataset.kurs || null });
           }
         });
         tabs[0].click();
@@ -112,7 +112,10 @@ const FILTER = (process.env.UPLANT_SEITEN || "").split(",").filter(Boolean);
         const optional = a.ab.some((id) => bestand.optionale.includes(id));
         pruefe(a.optional === optional && a.marke === optional, `${wo}: „${a.titel}“ ${optional ? "übt einen optionalen Abschnitt, ist aber nicht" : "ist Pflicht, aber"} als optional markiert`);
         // Ebenso für den Leistungskurs: violett umrandet und mit der Marke „LK“, wenn sie einen LK-Abschnitt übt.
-        const lk = a.ab.some((id) => bestand.lkTeile.includes(id));
+        // Übt sie LK-Stoff in einem Abschnitt für beide Kurse (MSS 11: die Sinusgleichung bei den Nullstellen), sagt sie es mit
+        // kurs: "lk" selbst — das geht nur auf einer Seite, die überhaupt LK-Abschnitte hat, und nur, wo keiner genannt ist.
+        const imLkTeil = a.ab.some((id) => bestand.lkTeile.includes(id)), lk = imLkTeil || a.kurs === "lk";
+        pruefe(a.kurs === null || (!imLkTeil && bestand.lkTeile.length > 0), `${wo}: „${a.titel}“ trägt kurs: "lk", obwohl ihr Abschnitt es sagt oder die Seite keinen LK-Abschnitt hat`);
         pruefe(a.lk === lk && a.lkMarke === lk, `${wo}: „${a.titel}“ ${lk ? "übt einen Leistungskurs-Abschnitt, ist aber nicht" : "gehört zu beiden Kursen, ist aber"} als Leistungskurs-Aufgabe markiert`);
       }
 

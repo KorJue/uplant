@@ -17,7 +17,7 @@
 "use strict";
 
 const { neuerBericht } = require("../lib/pruefen");
-const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/seite");
+const { starteBrowser, neueSeite, oeffne, setzeRegler, text, pruefeLeistungskursTeil, oeffneOptionale } = require("../lib/seite");
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe, zahl } = require("../lib/aufgaben");
@@ -186,7 +186,7 @@ async function geruest(page) {
     const erwartet = NUR_LK.has(ABSCHNITTE[i]) ? "kurs-marke lk" : "kurs-marke gk";
     pruefe(t.marken.length === 1 && t.marken[0] === erwartet, `Gerüst: ${ABSCHNITTE[i]} trägt die Marke ${t.marken.join(", ") || "keine"} statt „${erwartet}“`);
   });
-  pruefe(await page.evaluate(() => !!document.querySelector("main section:first-child .kurs-hinweis .kurs-marke.lk")), "Gerüst: Der Einstieg kennzeichnet die Seite nicht als Leistungskurs");
+  pruefe(await page.evaluate(() => !!document.querySelector("main section:first-child .kurs-hinweis .kurs-marke.lk")), "Gerüst: Der Kurshinweis nennt die Leistungskurs-Abschnitte nicht");
   pruefe(/Elemente der Mathematik/.test(await text(page, "main")) && /Fundamente der Mathematik/.test(await text(page, "main")), "Gerüst: Die beiden Lehrwerke werden nicht genannt");
   pruefe(fs.existsSync(path.join(WURZEL, path.dirname(SEITE), "formelsammlung.pdf")), "Formelsammlung: formelsammlung.pdf fehlt");
   // Kein Vorgriff: Grundkurs-Abschnitte verweisen auf Leistungskurs-Abschnitte nur als Ausblick — in
@@ -239,7 +239,7 @@ async function geruest(page) {
   }
   const menue = fs.readFileSync(path.join(WURZEL, "mathematik/mss11/01-analysis/index.html"), "utf-8");
   pruefe(/data-section="mss11" href="04b-weitere-funktionen-untersuchen\/index.html" hidden/.test(menue), "Menü: Karte für Thema 3.2 fehlt oder ist nicht mit data-section/hidden versehen");
-  pruefe(/<h2>3\.2 Untersuchung weiterer Funktionen <span class="kurs-marke lk">/.test(menue), "Menü: Die Karte heißt nicht „3.2 Untersuchung weiterer Funktionen“ mit der Marke LK");
+  pruefe(/<h2>3\.2 Untersuchung weiterer Funktionen <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK \+ LK<\/span> <span class="kurs-marke lk" title="nur Leistungskurs">LK<\/span><\/h2>/.test(menue), "Menü: Die Karte heißt nicht „3.2 Untersuchung weiterer Funktionen“ mit den Marken GK + LK und LK");
   for (const t of ["03b-weitere-funktionen-ableiten", "04-funktionsuntersuchung"]) {
     const h = fs.readFileSync(path.join(WURZEL, `mathematik/mss11/01-analysis/${t}/index.html`), "utf-8");
     pruefe(h.includes("../04b-weitere-funktionen-untersuchen/index.html"), `Vernetzung: ${t} verweist nicht auf Thema 3.2`);
@@ -924,6 +924,10 @@ async function aufgaben(page) {
     const wo = dunkel ? "dunkel" : "hell";
     const page = await neueSeite(browser, { dunkel });
     await oeffne(page, SEITE);
+    // Die Leistungskurs-Abschnitte sind beim Laden eingeklappt (violett, Marke „LK“, ein Klick klappt auf); die übrigen Teile
+    // brauchen sie offen.
+    if (!dunkel) for (const id of NUR_LK) for (const mangel of await pruefeLeistungskursTeil(page, `#${id}`)) pruefe(false, `Leistungskurs: #${id} — ${mangel}`);
+    pruefe((await oeffneOptionale(page)) === NUR_LK.size, `${wo}: nicht ${NUR_LK.size} aufklappbare Leistungskurs-Teile`);
     if (!dunkel) {
       await geruest(page);
       await vergleich(page);

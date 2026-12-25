@@ -1,6 +1,6 @@
 // Die vierundzwanzig Übungsaufgaben zu „Ableitung weiterer Funktionen“ (Thema 2.2) — sechs je Stufe.
 // Was nach dem rheinland-pfälzischen Lehrplan nur zum Leistungsfach gehört (sin und cos, Kettenregel,
-// Quotientenregel, die Funktion ln), trägt im Titel „(LK)“; die übrigen Aufgaben brauchen nur
+// Quotientenregel, die Funktion ln), gehört zu einem LK-Abschnitt oder trägt kurs: "lk"; die übrigen brauchen nur
 // a · e^(kx), die Produktregel aus Thema 2.1 und den natürlichen Logarithmus zum Lösen von Gleichungen.
 //
 //   einfach   — f′(ln c) bei a · e^(kx), Exponentialgleichung, sin und cos an besonderen Stellen (LK),
@@ -903,26 +903,26 @@ function generateK5() {
 export const AUFGABEN = [
   { schwierigkeit: "einfach", titel: "Steigung an der Stelle ln c", abschnitt: ["sec-ex", "sec-ln"], generate: generateE1 },
   { schwierigkeit: "einfach", titel: "Exponentialgleichung", abschnitt: "sec-ln", generate: generateE2 },
-  { schwierigkeit: "einfach", titel: "Sinus und Kosinus ableiten (LK)", abschnitt: "sec-sinus", generate: generateE3 },
+  { schwierigkeit: "einfach", titel: "Sinus und Kosinus ableiten", abschnitt: "sec-sinus", generate: generateE3 },
   { schwierigkeit: "einfach", titel: "Wachstums- und Zerfallsrate", abschnitt: "sec-wachstum", generate: generateE4 },
   { schwierigkeit: "einfach", titel: "Waagerechte Tangente", abschnitt: "sec-produkt-e", generate: generateE5 },
   { schwierigkeit: "einfach", titel: "Ableitungsfunktion: e-Funktionen", abschnitt: "sec-ex", generate: generateE6, wuerfelText: "🎲 Neue Funktion" },
   { schwierigkeit: "mittel", titel: "Tangente auf der y-Achse", abschnitt: "sec-ex", generate: generateM1 },
   { schwierigkeit: "mittel", titel: "Produktregel und Ausklammern", abschnitt: "sec-produkt-e", generate: generateM2 },
-  { schwierigkeit: "mittel", titel: "Kettenregel (LK)", abschnitt: "sec-kette", generate: generateM3 },
-  { schwierigkeit: "mittel", titel: "Quotientenregel (LK)", abschnitt: "sec-quotient", generate: generateM4 },
+  { schwierigkeit: "mittel", titel: "Kettenregel", abschnitt: "sec-kette", generate: generateM3 },
+  { schwierigkeit: "mittel", titel: "Quotientenregel", abschnitt: "sec-quotient", generate: generateM4 },
   { schwierigkeit: "mittel", titel: "Stelle mit vorgegebener Steigung", abschnitt: ["sec-ex", "sec-ln"], generate: generateM5 },
   { schwierigkeit: "mittel", titel: "Ableitungsfunktion: Produkte mit e", abschnitt: "sec-produkt-e", generate: generateM6, wuerfelText: "🎲 Neue Funktion" },
   { schwierigkeit: "schwierig", titel: "Extrempunkt", abschnitt: "sec-monotonie", generate: generateS1 },
-  { schwierigkeit: "schwierig", titel: "Sinusgleichung (LK)", abschnitt: "sec-nullstellen", generate: generateS2 },
-  { schwierigkeit: "schwierig", titel: "Tangente an eine ln-Funktion (LK)", abschnitt: "sec-lnfunktion", generate: generateS3 },
-  { schwierigkeit: "schwierig", titel: "Kettenregel und Tangente (LK)", abschnitt: "sec-kette", generate: generateS4 },
+  { schwierigkeit: "schwierig", titel: "Sinusgleichung", abschnitt: "sec-nullstellen", kurs: "lk", generate: generateS2 },
+  { schwierigkeit: "schwierig", titel: "Tangente an eine ln-Funktion", abschnitt: "sec-lnfunktion", generate: generateS3 },
+  { schwierigkeit: "schwierig", titel: "Kettenregel und Tangente", abschnitt: "sec-kette", generate: generateS4 },
   { schwierigkeit: "schwierig", titel: "Halbwertszeit und Abbaurate", abschnitt: "sec-wachstum", generate: generateS5 },
-  { schwierigkeit: "schwierig", titel: "Ableitungsfunktion: Kettenregel (LK)", abschnitt: ["sec-kette", "sec-lnfunktion"], generate: generateS6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "schwierig", titel: "Ableitungsfunktion: Kettenregel", abschnitt: ["sec-kette", "sec-lnfunktion"], generate: generateS6, wuerfelText: "🎲 Neue Funktion" },
   { schwierigkeit: "komplex", titel: "Tangente von einem Punkt der x-Achse", abschnitt: "sec-ex", generate: generateK1 },
-  { schwierigkeit: "komplex", titel: "Gedämpfte Schwingung (LK)", abschnitt: "sec-wachstum", generate: generateK2 },
+  { schwierigkeit: "komplex", titel: "Gedämpfte Schwingung", abschnitt: "sec-wachstum", kurs: "lk", generate: generateK2 },
   { schwierigkeit: "komplex", titel: "Schnittwinkel zweier e-Funktionen", abschnitt: ["sec-ex", "sec-ln"], generate: generateK3 },
   { schwierigkeit: "komplex", titel: "Parameter aus der Extremstelle", abschnitt: "sec-monotonie", generate: generateK4 },
   { schwierigkeit: "komplex", titel: "Abkühlung", abschnitt: "sec-wachstum", generate: generateK5 },
-  { schwierigkeit: "komplex", titel: "Ableitungsfunktion: gemischte Funktionen (LK)", abschnitt: ["sec-kette", "sec-quotient"], generate: generateK6, wuerfelText: "🎲 Neue Funktion" },
+  { schwierigkeit: "komplex", titel: "Ableitungsfunktion: gemischte Funktionen", abschnitt: ["sec-kette", "sec-quotient"], generate: generateK6, wuerfelText: "🎲 Neue Funktion" },
 ];

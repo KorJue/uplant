@@ -525,7 +525,8 @@ class Seite:
     def __init__(self, k):
         self.k = k
         t = (EINHEIT / ORDNER[k] / "index.html").read_text(encoding="utf-8")
-        self.titel = html.unescape(re.search(r"<h1>(.*?)</h1>", t).group(1))
+        # Ohne die Kursmarken hinter dem Titel (GK + LK, LK).
+        self.titel = html.unescape(re.sub(r"<span.*?</span>", "", re.search(r"<h1>(.*?)</h1>", t).group(1)).strip())
         self.abschnitte = {}
         for m in re.finditer(r'<section class="card([^"]*)" id="(sec-[^"]+)"(.*?)</section>', t, re.S):
             kl, i, body = m.groups()

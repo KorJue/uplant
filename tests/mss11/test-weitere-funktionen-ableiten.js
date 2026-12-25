@@ -1,4 +1,4 @@
-// Fachliche Prüfung: MSS 11, Analysis, Thema 2.2 „Ableitung weiterer Funktionen“ (Leistungskurs).
+// Fachliche Prüfung: MSS 11, Analysis, Thema 2.2 „Ableitung weiterer Funktionen“ (Grund- und Leistungskurs).
 //
 // Geprüft wird, was die Seite zeigt, gegen eine unabhängige Rechnung. Ableitungen bestimmt die
 // Prüfung NICHT mit den Regeln der Seite, sondern numerisch als zentralen Differenzenquotienten;
@@ -19,7 +19,7 @@
 "use strict";
 
 const { neuerBericht } = require("../lib/pruefen");
-const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/seite");
+const { starteBrowser, neueSeite, oeffne, setzeRegler, text, pruefeLeistungskursTeil, oeffneOptionale } = require("../lib/seite");
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe, zahl } = require("../lib/aufgaben");
@@ -136,7 +136,7 @@ async function geruest(page) {
     pruefe(t.marken.length === 1 && t.marken[0] === erwartet, `Gerüst: ${ABSCHNITTE[i]} trägt die Marke ${t.marken.join(", ") || "keine"} statt „${erwartet}“`);
   });
   pruefe(await page.evaluate(() => !!document.querySelector(".page-header + main .kurs-hinweis .kurs-marke.lk, main section:first-child .kurs-hinweis .kurs-marke.lk")),
-    "Gerüst: Der Einstieg kennzeichnet die Seite nicht als Leistungskurs");
+    "Gerüst: Der Kurshinweis nennt die Leistungskurs-Abschnitte nicht");
   pruefe(/Elemente der Mathematik/.test(await text(page, "main")), "Gerüst: Die Schreibweise nach Elemente wird nicht genannt");
   pruefe(fs.existsSync(path.join(WURZEL, path.dirname(SEITE), "formelsammlung.pdf")), "Formelsammlung: formelsammlung.pdf fehlt");
 
@@ -185,7 +185,7 @@ async function geruest(page) {
   }
   const menue = fs.readFileSync(path.join(WURZEL, "mathematik/mss11/01-analysis/index.html"), "utf-8");
   pruefe(/data-section="mss11" href="03b-weitere-funktionen-ableiten\/index.html" hidden/.test(menue), "Menü: Karte für Thema 2.2 fehlt oder ist nicht mit data-section/hidden versehen");
-  pruefe(/<h2>2\.2 Ableitung weiterer Funktionen <span class="kurs-marke lk">/.test(menue), "Menü: Die Karte heißt nicht „2.2 Ableitung weiterer Funktionen“ mit der Marke LK");
+  pruefe(/<h2>2\.2 Ableitung weiterer Funktionen <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK \+ LK<\/span> <span class="kurs-marke lk" title="nur Leistungskurs">LK<\/span><\/h2>/.test(menue), "Menü: Die Karte heißt nicht „2.2 Ableitung weiterer Funktionen“ mit den Marken GK + LK und LK");
   // Die Nachbarthemen verweisen hierher — der Sinus und die Kettenregel stehen nicht mehr in 2.1.
   const t21 = fs.readFileSync(path.join(WURZEL, "mathematik/mss11/01-analysis/03-differentialrechnung/index.html"), "utf-8");
   pruefe(t21.includes("../03b-weitere-funktionen-ableiten/index.html"), "Vernetzung: Thema 2.1 verweist nicht auf Thema 2.2");
@@ -918,7 +918,7 @@ async function aufgaben(page) {
   });
   // Je Stufe eine Termaufgabe mit beliebig vielen Funktionen. Die Angabe wird mit einem eigenen
   // Termleser gelesen und numerisch abgeleitet (tests/lib/terme.js).
-  for (const [nr, stufe] of [[6, "e-Funktionen"], [12, "Produkte mit e"], [18, "Kettenregel (LK)"], [24, "gemischte Funktionen (LK)"]]) {
+  for (const [nr, stufe] of [[6, "e-Funktionen"], [12, "Produkte mit e"], [18, "Kettenregel"], [24, "gemischte Funktionen"]]) {
     const name = `A${nr} Ableitungsfunktion: ${stufe}`;
     await pruefeAufgabe(page, bericht, { nr, name, runden: RT, mindestensVerschieden: SCHRANKE[nr] ?? 5,
       liesRoh: liesTermAufgabe, deute: termDeuter(bericht, name, "ableitung") });
@@ -1006,6 +1006,10 @@ async function kombinieren(page) {
     const wo = dunkel ? "dunkel" : "hell";
     const page = await neueSeite(browser, { dunkel });
     await oeffne(page, SEITE);
+    // Die Leistungskurs-Abschnitte sind beim Laden eingeklappt (violett, Marke „LK“, ein Klick klappt auf); die übrigen Teile
+    // brauchen sie offen.
+    if (!dunkel) for (const id of NUR_LK) for (const mangel of await pruefeLeistungskursTeil(page, `#${id}`)) pruefe(false, `Leistungskurs: #${id} — ${mangel}`);
+    pruefe((await oeffneOptionale(page)) === NUR_LK.size, `${wo}: nicht ${NUR_LK.size} aufklappbare Leistungskurs-Teile`);
     if (!dunkel) {
       const teile = { geruest, basis, ekx, logarithmus, produktE, sinus, kette, quotient, lnFunktion, verhalten, symmetrie, nullstellen,
         monotonie, wachstum, kombinieren, stolperstelle, quizze, aufgaben };

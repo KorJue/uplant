@@ -77,17 +77,19 @@
   .marke { display: inline-block; font-size: 6.2px; font-weight: 700; letter-spacing: 0.03em; padding: 0 1mm; border-radius: 1mm; margin-left: 1mm; vertical-align: 1px; text-transform: none; }
   .marke.gk { background: #dcfce7; color: #14532d; }
   .marke.lk { background: #ede9fe; color: #4c1d95; }
+  /* Nur Leistungskurs: violett umrandet wie auf der Seite (assets/site.css) und in den Formelsammlungen der MSS 13. */
+  .box.lk { border: 1.1px solid #7c3aed; border-left-width: 3px; }
 </style>
 </head>
 <body>
 
 <!-- ===================== Seite 1 ===================== -->
 <div class="page">
-  <h1>Ableitung weiterer Funktionen<span class="klein">MSS 11 · Analysis, Thema 2.2 · Leistungskurs — <span class="marke gk">GK + LK</span> gilt auch im Grundkurs · <span class="fu">grau: andere Schreibweisen</span></span></h1>
+  <h1>Ableitung weiterer Funktionen<span class="klein">MSS 11 · Analysis, Thema 2.2 · <span class="marke gk">GK + LK</span> und <span class="marke lk">LK</span>: violette Kästen nur im Leistungskurs · <span class="fu">grau: andere Schreibweisen</span></span></h1>
   <div class="grid">
 
     <div class="box wide merk">
-      <h2>Ableitungen auf einen Blick</h2>
+      <h2>Ableitungen auf einen Blick — Marke je Zeile</h2>
       <table>
         <tr><th>Funktion</th><th>Ableitung</th><th>Beispiel</th><th></th></tr>
         <tr><td class="f">eˣ</td><td class="f">eˣ</td><td class="f">(3eˣ + x²)′ = 3eˣ + 2x</td><td><span class="marke gk">GK + LK</span></td></tr>
@@ -101,7 +103,7 @@
       </table>
     </div>
 
-    <div class="box">
+    <div class="box lk">
       <h2>Die Funktion ln <span class="marke lk">LK</span></h2>
       <p>ln x (x &gt; 0) ist die Umkehrfunktion von eˣ: Graph an y = x gespiegelt, Steigungen werden Kehrwerte. Aus e<sup>ln x</sup> = x mit der Kettenregel: (ln x)′ = <span class="bruch"><span class="z">1</span><span>x</span></span>.</p>
       <figure class="m55">[[FIG4]]</figure>
@@ -121,7 +123,7 @@
       <figure class="m80">[[FIG2]]</figure>
     </div>
 
-    <div class="box">
+    <div class="box lk">
       <h2>Sinus und Kosinus <span class="marke lk">LK</span></h2>
       <p>Am Einheitskreis: Der Bogen h ist fast eine Strecke senkrecht zum Radius — sie steigt um ≈ h · cos x. Nur im <b>Bogenmaß</b> (RAD)!</p>
       <figure class="m88">[[FIG3]]</figure>
@@ -139,7 +141,7 @@
       <p class="fu">ln ist der Logarithmus zur Basis e; „log“ auf dem Taschenrechner meint meist die Basis 10.</p>
     </div>
 
-    <div class="box wide">
+    <div class="box wide lk">
       <h2>Kettenregel und Quotientenregel <span class="marke lk">LK</span></h2>
       <p><b>Kettenregel:</b> äußere mal innere Ableitung — die Ableitungen sind <b>Verstärkungsfaktoren</b>: <span class="bruch"><span class="z">Δf</span><span>Δx</span></span> = <span class="bruch"><span class="z">Δf</span><span>Δu</span></span> · <span class="bruch"><span class="z">Δu</span><span>Δx</span></span>.</p>
       <div class="rechnung">
@@ -178,7 +180,7 @@
       <figure>[[FIG5]]</figure>
     </div>
 
-    <div class="box">
+    <div class="box lk">
       <h2>Symmetrie und Periode <span class="marke lk">LK</span></h2>
       <p>cos x, e<sup>−x²</sup>, x · sin x: achsensymmetrisch. sin x, x · e<sup>−x²</sup>: punktsymmetrisch. eˣ: keins von beiden (f(−1) ≈ 0,37 ≠ ±f(1)).</p>
       <figure class="m88">[[FIG6]]</figure>

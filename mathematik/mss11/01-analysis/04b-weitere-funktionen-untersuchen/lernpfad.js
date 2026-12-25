@@ -1,5 +1,5 @@
-// Selbstlernpfad „Untersuchung weiterer Funktionen“ (MSS 11, Analysis, Thema 3.2 — Leistungskurs; die
-// Abschnitte zu p(x) · e^(kx) gehören auch zum Grundkurs). Vanilla-JS, kein Build.
+// Selbstlernpfad „Untersuchung weiterer Funktionen“ (MSS 11, Analysis, Thema 3.2 — Grund- und
+// Leistungskurs: p(x) · e^(kx) für beide, sin, cos und ln eingeklappt nur für den Leistungskurs). Vanilla-JS, kein Build.
 //
 // Didaktische Reihenfolge — jede Stufe benutzt nur, was davor steht. Thema 3.1 liefert Ablauf und
 // Bedingungen, Thema 2.2 die Ableitungen. Die Grundkurs-Abschnitte 1–6 und 11 stützen sich nie auf die
@@ -23,8 +23,8 @@
 // Farbcodierung wie in Thema 3.1: f blau, f′ grün, f″ violett; Linkskurve violett, Rechtskurve orange;
 // Extrempunkte blau, Wendepunkte violett; Asymptoten, Ränder und Warnungen rot, Hilfslinien grau.
 
-import { mountUebungsaufgaben } from "../../../aufgaben.js?v=3";
-import { AUFGABEN, parseZahl } from "./aufgaben-weitere-funktionen-untersuchen.js?v=1";
+import { mountUebungsaufgaben } from "../../../aufgaben.js?v=4";
+import { AUFGABEN, parseZahl } from "./aufgaben-weitere-funktionen-untersuchen.js?v=2";
 
 const E = Math.E, PI = Math.PI;
 

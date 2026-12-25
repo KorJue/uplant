@@ -182,7 +182,7 @@ const zeichen = (s) => [...s.replace(/[\s -]/g, "")].sort().join("");
 
 function seiteLesen(k) {
   const t = fs.readFileSync(path.join(EINHEIT, ORDNER[k], "index.html"), "utf8");
-  const titel = (t.match(/<h1>([^<]+)<\/h1>/) || [])[1];
+  const titel = ((t.match(/<h1>([^<]+)(?:<span class="kurs-marke [^>]*>[^<]*<\/span>\s*)*<\/h1>/) || [])[1] || "").trim();
   const abschnitte = [];
   for (const m of t.matchAll(/<section class="card([^"]*)" id="(sec-[^"]+)"([\s\S]*?)<\/section>/g)) {
     const h2 = (m[3].match(/<h2>([\s\S]*?)<\/h2>/) || [])[1] || "";

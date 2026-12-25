@@ -204,7 +204,7 @@ async function geruest(page) {
   }
   const menue = fs.readFileSync(path.join(WURZEL, "mathematik/mss11/01-analysis/index.html"), "utf-8");
   pruefe(/data-section="mss11" href="05-integralrechnung\/index.html" hidden/.test(menue), "Menü: Karte für die Integralrechnung fehlt oder ist nicht mit data-section/hidden versehen");
-  pruefe(/<h2>4\.1 Integralrechnung <span class="kurs-marke gk">GK \+ LK<\/span>/.test(menue), "Menü: Die Karte trägt nicht die Nummer 4.1 und die Marke „GK + LK“");
+  pruefe(/<h2>4\.1 Integralrechnung <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK \+ LK<\/span>/.test(menue), "Menü: Die Karte trägt nicht die Nummer 4.1 und die Marke „GK + LK“");
   // Grundkurs: Die Seite kommt ohne Stoff des Leistungskurses aus — weder in den Abschnitten noch in
   // den Aufgaben. Kurs-Hinweis und Vernetzung dürfen ihn nennen, denn sie verweisen auf Thema 4.2.
   const abschnitte = await page.evaluate((ids) => ids.map((id) => document.getElementById(id).innerHTML).join(" "), ABSCHNITTE);

@@ -6,7 +6,7 @@
 // Vorzeichenwechsel und Bisektion); gezeichnete Stammfunktionen werden numerisch abgeleitet.
 //
 //   * Gerüst: Abschnittsfolge, Nummern und Kurs-Marken, kein Vorgriff eines Grundkurs-Abschnitts auf
-//     Leistungskurs-Stoff (hier oder in Thema 2.2), „(LK)“ in Auswahl und Aufgabentiteln, ein Kasten
+//     Leistungskurs-Stoff (hier oder in Thema 2.2), „(LK)“ in der Auswahl, LK-Aufgaben am Abschnitt, ein Kasten
 //     „Anders als bei ganzrationalen Funktionen“ in jedem Abschnitt, die Rechenweg-Übersicht,
 //     Verweise und Sprungmarken, Menükarte, Formelsammlung, Verweise der Nachbarthemen hierher;
 //   * jede Zeichnung wird aus dem SVG zurückgelesen (Maßstab aus den Gitterlinien mit data-wert):
@@ -18,7 +18,7 @@
 "use strict";
 
 const { neuerBericht } = require("../lib/pruefen");
-const { starteBrowser, neueSeite, oeffne, setzeRegler, text } = require("../lib/seite");
+const { starteBrowser, neueSeite, oeffne, setzeRegler, text, pruefeLeistungskursTeil, oeffneOptionale } = require("../lib/seite");
 const { pruefeNotation } = require("../lib/notation");
 const { pruefeKontrast } = require("../lib/kontrast");
 const { pruefeAufgabe, zahl, zahlen } = require("../lib/aufgaben");
@@ -234,7 +234,7 @@ async function geruest(page) {
     const erwartet = NUR_LK.has(ABSCHNITTE[i]) ? "kurs-marke lk" : "kurs-marke gk";
     pruefe(t.marken.length === 1 && t.marken[0] === erwartet, `Gerüst: ${ABSCHNITTE[i]} trägt die Marke ${t.marken.join(", ") || "keine"} statt „${erwartet}“`);
   });
-  pruefe(await page.evaluate(() => !!document.querySelector("main section:first-child .kurs-hinweis .kurs-marke.lk")), "Gerüst: Der Einstieg kennzeichnet die Seite nicht als Leistungskurs");
+  pruefe(await page.evaluate(() => !!document.querySelector("main section:first-child .kurs-hinweis .kurs-marke.lk")), "Gerüst: Der Kurshinweis nennt die Leistungskurs-Abschnitte nicht");
   pruefe(/Elemente der Mathematik/.test(await text(page, "main")) && /Fundamente der Mathematik/.test(await text(page, "main")), "Gerüst: Die beiden Lehrwerke werden nicht genannt");
   pruefe(fs.existsSync(path.join(WURZEL, path.dirname(SEITE), "formelsammlung.pdf")), "Formelsammlung: formelsammlung.pdf fehlt");
   // Kein Vorgriff: Grundkurs-Abschnitte verweisen auf Leistungskurs-Stoff — hier oder in Thema 2.2 —
@@ -290,21 +290,22 @@ async function geruest(page) {
   }
   const menue = fs.readFileSync(path.join(WURZEL, "mathematik/mss11/01-analysis/index.html"), "utf-8");
   pruefe(/data-section="mss11" href="05b-weitere-funktionen-integrieren\/index.html" hidden/.test(menue), "Menü: Karte für Thema 4.2 fehlt oder ist nicht mit data-section/hidden versehen");
-  pruefe(/<h2>4\.2 Integration weiterer Funktionen <span class="kurs-marke lk">/.test(menue), "Menü: Die Karte heißt nicht „4.2 Integration weiterer Funktionen“ mit der Marke LK");
+  pruefe(/<h2>4\.2 Integration weiterer Funktionen <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK \+ LK<\/span> <span class="kurs-marke lk" title="nur Leistungskurs">LK<\/span><\/h2>/.test(menue), "Menü: Die Karte heißt nicht „4.2 Integration weiterer Funktionen“ mit den Marken GK + LK und LK");
   for (const t of ["05-integralrechnung", "03b-weitere-funktionen-ableiten", "04b-weitere-funktionen-untersuchen"]) {
     const h = fs.readFileSync(path.join(WURZEL, `mathematik/mss11/01-analysis/${t}/index.html`), "utf-8");
     pruefe(h.includes("../05b-weitere-funktionen-integrieren/index.html"), `Vernetzung: ${t} verweist nicht auf Thema 4.2`);
   }
-  // Alle Leistungskurs-Aufgaben tragen „(LK)“; die übrigen kommen ohne sin, cos, ln und Verkettung aus.
+  // Die Leistungskurs-Aufgaben üben einen LK-Abschnitt (daran erkennt mathematik/aufgaben.js sie); die übrigen kommen ohne sin,
+  // cos, ln und Verkettung aus.
   const quelle = fs.readFileSync(path.join(WURZEL, path.dirname(SEITE), "aufgaben-weitere-funktionen-integrieren.js"), "utf-8");
   // Zwischen Titel und Generator steht der Abschnitt — eine id oder eine Liste davon.
-  const titelListe = [...quelle.matchAll(/titel: "([^"]+)", (?:abschnitt: (?:"[^"]*"|\[[^\]]*\]), )?generate: generate(\w+)/g)]
-    .map((m) => ({ titel: m[1], name: m[2] }));
+  const titelListe = [...quelle.matchAll(/schwierigkeit: "(\w+)", titel: "([^"]+)", abschnitt: ("[^"]*"|\[[^\]]*\]), generate: generate(\w+)/g)]
+    .map((m) => ({ stufe: m[1], titel: m[2], name: m[4], lk: [...m[3].matchAll(/"([^"]+)"/g)].some((x) => NUR_LK.has(x[1])) }));
   pruefe(titelListe.length === 24, `Aufgaben: ${titelListe.length} Titel statt 24 gelesen`);
-  const lkAnzahl = titelListe.filter((t) => /\(LK\)$/.test(t.titel)).length;
-  pruefe(lkAnzahl === 15, `Aufgaben: ${lkAnzahl} Aufgaben mit „(LK)“ statt 15`);
+  const lkAnzahl = titelListe.filter((t) => t.lk).length;
+  pruefe(lkAnzahl === 15, `Aufgaben: ${lkAnzahl} Aufgaben zu Leistungskurs-Abschnitten statt 15`);
   for (const stufe of ["einfach", "mittel", "schwierig", "komplex"]) {
-    const gk = [...quelle.matchAll(new RegExp(`schwierigkeit: "${stufe}", titel: "([^"]+)"`, "g"))].filter((m) => !/\(LK\)$/.test(m[1])).length;
+    const gk = titelListe.filter((t) => t.stufe === stufe && !t.lk).length;
     pruefe(gk >= 1, `Aufgaben: Auf der Stufe „${stufe}“ gibt es keine Aufgabe für den Grundkurs`);
   }
 }
@@ -876,6 +877,10 @@ async function aufgaben(page) {
     const wo = dunkel ? "dunkel" : "hell";
     const page = await neueSeite(browser, { dunkel });
     await oeffne(page, SEITE);
+    // Die Leistungskurs-Abschnitte sind beim Laden eingeklappt (violett, Marke „LK“, ein Klick klappt auf); die übrigen Teile
+    // brauchen sie offen.
+    if (!dunkel) for (const id of NUR_LK) for (const mangel of await pruefeLeistungskursTeil(page, `#${id}`)) pruefe(false, `Leistungskurs: #${id} — ${mangel}`);
+    pruefe((await oeffneOptionale(page)) === NUR_LK.size, `${wo}: nicht ${NUR_LK.size} aufklappbare Leistungskurs-Teile`);
     if (!dunkel) {
       await geruest(page);
       await vergleich(page);

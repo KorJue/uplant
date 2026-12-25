@@ -1,6 +1,6 @@
 // Selbstlernpfad „Untersuchung ganzrationaler Funktionen“ (MSS 11, Analysis, Thema 3.1 — Grund- und
 // Leistungskurs). Vanilla-JS, kein Build. Funktionen mit e, ln, sin und cos untersucht Thema 3.2
-// (Leistungskurs); der Abschnitt „Funktion mit Sinus“ steht seitdem dort.
+// (mit e für beide Kurse, sonst Leistungskurs); der Abschnitt „Funktion mit Sinus“ steht seitdem dort.
 //
 // Didaktische Reihenfolge — jede Stufe benutzt nur, was davor steht (Thema 2.1 liefert Ableitungsregeln,
 // Monotoniesatz, notwendige Bedingung und Vorzeichenwechsel-Kriterium für Extremstellen):

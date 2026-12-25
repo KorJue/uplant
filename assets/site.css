@@ -135,6 +135,9 @@ input[type="search"] {
 .menu-card h3 {
   margin: 0 0 0.4rem;
   color: var(--accent-dark);
+  /* Lange Wörter („Differentialrechnung“) ragten auf schmalen Karten über den Rand. */
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .menu-card p {
@@ -250,7 +253,8 @@ input[type="search"] {
 :root[data-theme="dark"] .kurs-marke.gk { background: #14532d; color: #dcfce7; }
 :root[data-theme="dark"] .kurs-marke.lk { background: #4c1d95; color: #ede9fe; }
 .kurs-hinweis { margin: 0.8rem 0 0; }
-.kurs-hinweis .kurs-marke { margin-right: 0.4rem; }
+/* Abstand nur hinter der Marke am Satzanfang — vor einem Doppelpunkt („die Marke LK: …“) stünde sonst eine Lücke. */
+.kurs-hinweis .kurs-marke:first-child { margin-right: 0.4rem; }
 h2 .kurs-marke { margin-left: 0.4rem; }
 
 /* Formelzeichen in Überschriften, die in Großbuchstaben gesetzt sind (.box-label): Aus φ würde Φ — ein anderes

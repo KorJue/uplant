@@ -15,10 +15,10 @@
   <a href="../../../index.html">1 Mathematik</a><span class="sep">/</span>
   <a href="../../index.html">MSS 11</a><span class="sep">/</span>
   <a href="../index.html">01 Analysis</a><span class="sep">/</span>
-  1.1 Folgen und Reihen
+  Folgen und Reihen
 </nav>
 <header class="page-header">
-  <h1>Folgen und Reihen</h1>
+  <h1>Folgen und Reihen <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h1>
   <p>Ein Selbstlernpfad: von der Zahlenfolge über ihren Grenzwert bis zur unendlichen Summe, die trotzdem endlich ist — mit beweglichen Darstellungen, Kontrollfragen und sechzehn Übungsaufgaben.</p>
 </header>
 
@@ -35,6 +35,7 @@
       <li>Partialsummen arithmetischer und geometrischer Folgen mit einer Formel berechnen und beide Formeln herleiten</li>
       <li>den Wert einer <span class="term">unendlichen geometrischen Reihe</span> angeben — und erkennen, wann eine Reihe <em>nicht</em> konvergiert</li>
     </ul>
+    <p class="kurs-hinweis"><span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span> Alle Abschnitte gehören zu beiden Kursen. Der Grenzwert einer Folge trägt den Grenzwert von Funktionen in <a href="../02-grenzwerte-und-stetigkeit/index.html">Thema 1.2</a>, die Ableitung in <a href="../03-differentialrechnung/index.html">Thema 2.1</a> und das Integral als Grenzwert von Summen in <a href="../05-integralrechnung/index.html">Thema 4.1</a>.</p>
     <div class="notation-box">
       <span class="box-label">Schreibweisen — dieselbe Sache, verschiedene Bücher</span>
       Die Lehrwerke <strong>Elemente der Mathematik</strong> und <strong>Fundamente der Mathematik</strong> und die Formelsammlungen schreiben dieselben Begriffe nicht immer gleich. Diese Seite benutzt die linke Spalte; die rechte kommt dir ebenfalls häufig entgegen.
@@ -49,13 +50,12 @@
       </table>
       Manche Bücher beginnen mit a₀ statt a₁. Dann verschiebt sich jede Formel um eins: Aus a₁ · q<sup>n−1</sup> wird a₀ · q<sup>n</sup>. Prüfe deshalb immer zuerst, mit welchem Index die Folge anfängt.
     </div>
-    <p class="kurs-hinweis"><span class="kurs-marke gk">Grund- und Leistungskurs</span> Diese Seite enthält, was beide Kurse brauchen: Der Grenzwert einer Folge trägt den Grenzwert von Funktionen in <a href="../02-grenzwerte-und-stetigkeit/index.html">Thema 1.2</a>, die Ableitung in <a href="../03-differentialrechnung/index.html">Thema 2.1</a> und das Integral als Grenzwert von Summen in <a href="../05-integralrechnung/index.html">Thema 4.1</a>.</p>
     <p class="hinweis-box">💡 Du brauchst aus der Mittelstufe <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/05-lineare-funktionen/index.html">lineare Funktionen</a> (konstanter Zuwachs) und <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/11-exponentialfunktionen/index.html">Exponentialfunktionen</a> (konstanter Faktor) sowie das Rechnen mit <a href="../../../grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html">Potenzen</a>. Logarithmen brauchst du hier nicht — sie kommen später.</p>
   </section>
 
   <!-- 1. Was ist eine Folge? -->
   <section class="card" id="sec-folge">
-    <h2>1. Was ist eine Folge?</h2>
+    <h2>1. Was ist eine Folge? <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Eine Folge ordnet jeder natürlichen Zahl n = 1, 2, 3, … eine Zahl aₙ zu: das <strong>erste</strong>, <strong>zweite</strong>, <strong>dritte</strong> … Glied. Man kann sie auf zwei Arten angeben. <span class="term">Explizit</span> steht aₙ als Term in n da — man setzt n ein und ist fertig. <span class="term">Rekursiv</span> stehen der Anfang und eine Regel da, wie man vom Vorgänger zum Nachfolger kommt. Wähle eine Folge und ein n.</p>
     <div class="widget">
       <div class="btn-row">
@@ -96,7 +96,7 @@
 
   <!-- 2. Arithmetische und geometrische Folgen -->
   <section class="card" id="sec-arith-geo">
-    <h2>2. Arithmetische und geometrische Folgen</h2>
+    <h2>2. Arithmetische und geometrische Folgen <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Zwei Bildungsregeln kommen so oft vor, dass sie eigene Namen haben. Bei einer <span class="term">arithmetischen</span> Folge kommt in jedem Schritt <strong>dieselbe Zahl d</strong> dazu, bei einer <span class="term">geometrischen</span> wird in jedem Schritt <strong>mit derselben Zahl q</strong> multipliziert. Wie kommt man von a₁ direkt zu aₙ? Zähle die Pfeile.</p>
     <div class="widget">
       <div class="btn-row">
@@ -132,7 +132,7 @@
 
   <!-- 3. Monotonie und Beschränktheit -->
   <section class="card" id="sec-monotonie">
-    <h2>3. Monotonie und Beschränktheit</h2>
+    <h2>3. Monotonie und Beschränktheit <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Zwei Fragen an jede Folge: Wird sie immer größer (oder immer kleiner)? Und gibt es eine Zahl, über die sie nie hinauskommt? Die Zeichnung zeigt nur endlich viele Glieder — sie kann einen Verdacht wecken, aber nichts beweisen. Bewiesen wird mit der Differenz a<sub>n+1</sub> − aₙ und mit einer Abschätzung, die für <strong>alle</strong> n gilt. Verschiebe die beiden Schranken.</p>
     <div class="widget">
       <div class="btn-row">
@@ -170,7 +170,7 @@
 
   <!-- 4. Grenzwert -->
   <section class="card" id="sec-grenzwert">
-    <h2>4. Der Grenzwert einer Folge — der ε-Streifen</h2>
+    <h2>4. Der Grenzwert einer Folge — der ε-Streifen <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Die Folge aₙ = (2n + 1)/n kommt der 2 immer näher, erreicht sie aber nie. Was heißt „immer näher“ genau? Lege einen Streifen der Breite ε über und unter die 2. Egal wie schmal du ihn machst: Ab einem bestimmten Glied a<sub>n₀</sub> liegen <strong>alle</strong> weiteren Glieder darin — nur endlich viele bleiben draußen. Genau das bedeutet Konvergenz.</p>
     <div class="widget">
       <div class="btn-row">
@@ -213,7 +213,7 @@
 
   <!-- 5. Arithmetische Reihe -->
   <section class="card" id="sec-arith-reihe">
-    <h2>5. Reihen: die Summe einer arithmetischen Folge</h2>
+    <h2>5. Reihen: die Summe einer arithmetischen Folge <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Addiert man die Glieder einer Folge der Reihe nach, entsteht eine neue Folge: die <span class="term">Partialsummen</span> s₁ = a₁, s₂ = a₁ + a₂, s₃ = a₁ + a₂ + a₃, … Diese Folge (sₙ) heißt <span class="term">Reihe</span>. Für eine arithmetische Folge gibt es einen Trick, der den Schüler Gauß berühmt gemacht hat: Jedes Glied ist eine Säule. Eine zweite Kopie der Treppe, um 180° gedreht, passt genau auf die erste — zusammen bilden sie ein Rechteck.</p>
     <div class="widget">
       <div class="btn-row">
@@ -241,7 +241,7 @@
 
   <!-- 6. Geometrische Reihe -->
   <section class="card" id="sec-geo-reihe">
-    <h2>6. Die Summe einer geometrischen Folge</h2>
+    <h2>6. Die Summe einer geometrischen Folge <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Bei einer geometrischen Folge hilft das Drehen nicht. Ein anderer Trick hilft: Multipliziere die ganze Summe sₙ mit q. Dann entstehen fast dieselben Summanden — nur um eine Stelle verschoben. Schiebe die untere Zeile nach rechts und sieh zu, was beim Abziehen übrig bleibt.</p>
     <div class="widget">
       <div class="btn-row">
@@ -269,7 +269,7 @@
 
   <!-- 7. Unendliche geometrische Reihe -->
   <section class="card" id="sec-unendlich">
-    <h2>7. Die unendliche geometrische Reihe</h2>
+    <h2>7. Die unendliche geometrische Reihe <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Was passiert mit sₙ = a₁ · (1 − qⁿ)/(1 − q), wenn n immer größer wird? Ist |q| &lt; 1, dann ist (qⁿ) eine Nullfolge (Abschnitt 4) — der Summand qⁿ im Zähler verschwindet, und die Partialsummen streben gegen einen festen Wert. Unendlich viele Summanden, aber eine endliche Summe. Beobachte, wie die Lücke bis zur Summe schrumpft.</p>
     <div class="widget">
       <div class="btn-row">
@@ -297,7 +297,7 @@
 
   <!-- 8. Stolperstelle -->
   <section class="card" id="sec-stolperstelle">
-    <h2>8. Stolperstelle: Die Summanden werden klein — und trotzdem keine Summe</h2>
+    <h2>8. Stolperstelle: Die Summanden werden klein — und trotzdem keine Summe <span class="kurs-marke gk" title="Grund- und Leistungskurs">GK + LK</span></h2>
     <p>Simone meint: „Bei 1 + <span class="bruch"><span class="z">1</span><span class="n">2</span></span> + <span class="bruch"><span class="z">1</span><span class="n">3</span></span> + <span class="bruch"><span class="z">1</span><span class="n">4</span></span> + … werden die Summanden immer kleiner und gehen gegen 0. Also muss die Summe irgendwann aufhören zu wachsen.“ Die Zeichnung fasst die Summanden zu Blöcken zusammen: 1/2, dann 1/3 + 1/4, dann 1/5 bis 1/8, dann 1/9 bis 1/16 … Jeder Block ist mindestens so groß wie die gestrichelte Hälfte.</p>
     <div class="widget">
       <div class="btn-row">

@@ -78,13 +78,17 @@ function mountAufgabe(container, def, parse) {
   const optional = abschnitte.some((id) => { const a = document.getElementById(id); return !!(a && a.closest(".optional-teil")); });
   // Ebenso für den Leistungskurs: Übt sie einen Abschnitt, der nur zum Leistungskurs gehört, trägt sie dessen
   // Marke und Rahmen (assets/site.css) — wieder an der Seite erkannt, nicht an einer Angabe der Aufgabe.
-  const nurLk = abschnitte.some((id) => { const a = document.getElementById(id); return !!(a && a.closest(".leistungskurs-teil")); });
+  // Die Ausnahme sind Aufgaben, die in einem Abschnitt für beide Kurse ein Leistungskurs-Beispiel üben (MSS 11: die
+  // Sinusgleichung bei den Nullstellen); sie sagen es selbst mit kurs: "lk".
+  const imLkTeil = abschnitte.some((id) => { const a = document.getElementById(id); return !!(a && a.closest(".leistungskurs-teil")); });
+  const nurLk = imLkTeil || def.kurs === "lk";
   const box = el("div", { class: "aufgabe-box" + (optional ? " optional-aufgabe" : "") + (nurLk ? " leistungskurs-aufgabe" : "") });
+  if (nurLk && !imLkTeil) box.dataset.kurs = "lk";
   box.appendChild(el("h3", {}, [def.titel, el("span", { class: "schwierigkeit-badge " + def.schwierigkeit }, def.schwierigkeit),
     optional ? el("span", { class: "optional-marke" }, "optional") : null,
     nurLk ? el("span", { class: "kurs-marke lk", title: "nur Leistungskurs" }, "LK") : null]));
   if (optional) box.appendChild(el("p", { class: "optional-hinweis" }, "Diese Aufgabe übt einen optionalen Abschnitt — du kannst sie überspringen."));
-  if (nurLk) box.appendChild(el("p", { class: "leistungskurs-hinweis" }, "Diese Aufgabe übt einen Abschnitt für den Leistungskurs — im Grundkurs kannst du sie überspringen."));
+  if (nurLk) box.appendChild(el("p", { class: "leistungskurs-hinweis" }, `Diese Aufgabe ${imLkTeil ? "übt einen Abschnitt für den Leistungskurs" : "braucht Stoff aus dem Leistungskurs"} — im Grundkurs kannst du sie überspringen.`));
   // Zu welchem Abschnitt die Aufgabe gehört — sichtbar, mit Verweis zurück dorthin.
   if (abschnitte.length) {
     const zeile = el("div", { class: "aufgabe-thema" }, abschnitte.length === 1 ? "Zum Abschnitt " : "Zu den Abschnitten ");
@@ -251,6 +255,8 @@ function mountAufgabe(container, def, parse) {
  *                     titel          Überschrift
  *                     abschnitt      id des Abschnitts, den sie übt ("sec-…"), oder eine Liste,
  *                                    wenn sie mehrere verbindet; sie steht dann beim letzten
+ *                     kurs           "lk", nur wenn sie in einem Abschnitt für beide Kurse Stoff des
+ *                                    Leistungskurses braucht (Aufgaben zu LK-Abschnitten erkennt die Seite selbst)
  *                     generate()     liefert eine gewürfelte Aufgabe:
  *                       promptHtml         die Angabe
  *                       correct, tolerance gesuchte Zahl (eine einzelne Eingabe)
