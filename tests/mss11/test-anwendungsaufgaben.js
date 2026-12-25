@@ -413,7 +413,7 @@ function lkAbschnitte() {
   const aus = new Set();
   for (const ordner of ["03b-weitere-funktionen-ableiten", "04b-weitere-funktionen-untersuchen", "05b-weitere-funktionen-integrieren"]) {
     const html = fs.readFileSync(path.join(WURZEL, "mathematik/mss11/01-analysis", ordner, "index.html"), "utf-8");
-    for (const m of html.matchAll(/<section class="card" id="([^"]+)">\s*<h2>([\s\S]*?)<\/h2>/g)) {
+    for (const m of html.matchAll(/<section class="card(?: leistungskurs-teil)?" id="([^"]+)">\s*<h2>([\s\S]*?)<\/h2>/g)) {
       if (/kurs-marke lk/.test(m[2])) aus.add(`${ordner}/index.html#${m[1]}`);
     }
   }
@@ -594,7 +594,7 @@ function pruefeFigur(key, d) {
 
   // ---- Kein Leistungskursstoff in Grundkursfällen ----
   const lk = lkAbschnitte();
-  pruefe(lk.size >= 10, `nur ${lk.size} LK-Abschnitte gefunden`);
+  pruefe(lk.size === 15, `${lk.size} statt 15 LK-Abschnitte gefunden (2.2: sechs, 3.2: vier, 4.2: fünf)`);
   const alleVerweise = new Set();
 
   // ---- Urteile: Lage der richtigen Antwort ----
