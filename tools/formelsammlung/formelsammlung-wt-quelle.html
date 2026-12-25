@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Wärmetransporte und ihre Beeinflussung</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1.zweites { margin-top: 2.4mm; }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  /* Bild links schmaler als der Text rechts: sonst bestimmt der Text die Höhe, und neben dem Bild bleibt Platz leer. */
+  .zwei.bild { grid-template-columns: 2fr 3fr; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.regeln td.f { white-space: nowrap; width: 27%; }
+  .gr { text-transform: none; }
+  sub { font-size: 75%; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Wärmetransporte und ihre Beeinflussung — Energie wird übertragen<span class="klein">Physik · Klasse 10 · Thema 1</span></h1>
+  <div class="grid">
+
+    <div class="box wide merk">
+      <h2>Drei Wege der Energie</h2>
+      <div class="zwei bild">
+        <div><figure>[[FIG1]]</figure></div>
+        <div><p>Energie fließt von selbst immer vom Warmen zum Kalten. <b>Leitung:</b> Teilchen stoßen ihre Nachbarn an, der Stoff bleibt. <b>Konvektion:</b> Ein strömender Stoff nimmt die Energie mit. <b>Strahlung:</b> geht auch durch leeren Raum.</p>
+          <p class="zentral f gross">P = <span class="bruch"><span class="z">E</span><span class="n">t</span></span> &nbsp;&nbsp; E = P · t</p>
+          <p class="rechnung"><b>Heizkörper, 1 Stunde:</b> E = 1200 J/s · 3600 s = 4.320.000 J, das sind 4320 kJ oder 1,2 kWh.</p></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Größen und Einheiten</h2>
+      <ul>
+        <li><b>E</b> Energie in Joule (J), 1000 J = 1 kJ; 1 kWh = 3600 kJ</li>
+        <li><b>P</b> Energiestrom in Watt (W): P = E : t, 1 W = 1 J/s</li>
+        <li><b>ϑ</b> Temperatur in °C, <b>T</b> in Kelvin (K): T = ϑ + 273,15 K</li>
+        <li><b>ΔT</b> Temperaturunterschied in K</li>
+        <li><b>A</b> Fläche in m², <b>d</b> Dicke in m, <b>m</b> Masse in kg</li>
+      </ul>
+    </div>
+
+    <div class="box wide">
+      <h2>Leitung durch eine Wand und U-Wert</h2>
+      <div class="zwei bild">
+        <div><figure>[[FIG2]]</figure></div>
+        <div><p class="zentral f gross">P = λ · A · <span class="bruch"><span class="z">ΔT</span><span class="n">d</span></span> &nbsp;&nbsp;&nbsp; P = U · A · ΔT</p>
+          <p>λ (Lambda): Wärmeleitfähigkeit des Stoffs. U: Wert des ganzen Bauteils mit allen Schichten. Doppelte Dicke, halber Energiestrom. Dämmstoffe wirken durch <b>ruhende Luft</b>.</p>
+          <p class="rechnung"><b>12 m² Außenwand, ΔT = 25 K:</b> alt 1,6 W/(m²·K) · 12 m² · 25 K = 480 W, gedämmt 0,2 W/(m²·K) · 12 m² · 25 K = 60 W.</p></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>U-Werte</h2>
+      [[FIG5]]
+      <p style="margin-top:0.8mm">Je kleiner U, desto besser die Dämmung.</p>
+    </div>
+
+    <div class="box full">
+      <h2>Wärmeleitfähigkeit <span class="gr">λ</span> und spezifische Wärmekapazität <span class="gr">c</span></h2>
+      [[FIG4]]
+    </div>
+
+    <div class="box wide">
+      <h2>Wärmestrahlung</h2>
+      <div class="zwei bild">
+        <div><figure>[[FIG3]]</figure></div>
+        <div><p>Sie wächst mit der <b>vierten Potenz der Kelvin-Temperatur</b>:</p>
+          <p class="zentral f gross"><span class="bruch"><span class="z">Strahlung bei T<sub>2</sub></span><span class="n">Strahlung bei T<sub>1</sub></span></span> = (<span class="bruch"><span class="z">T<sub>2</sub></span><span class="n">T<sub>1</sub></span></span>)<sup>4</sup></p>
+          <p>T verdoppelt: 2 · 2 · 2 · 2 = 16-mal so viel. Matte, dunkle Flächen strahlen stark, blankes Metall wirft Strahlung zurück.</p>
+          <p class="rechnung"><b>Kleidung 25 °C, Umgebung 0 °C:</b> (448 − 316) W/m² · 1,8 m² ≈ 238 W; mit Rettungsdecke ≈ 24 W.</p></div>
+      </div>
+    </div>
+
+    <div class="box merk">
+      <h2>Wärmekapazität</h2>
+      <p class="zentral f gross">E = c · m · ΔT</p>
+      <p>c: Energie, die 1 kg eines Stoffs für 1 K braucht. Beim Abkühlen gibt der Körper sie wieder ab. Energie der Teilchen eines Körpers: <b>innere Energie</b>.</p>
+      <p class="rechnung"><b>1,5 kg Wasser von 15 auf 100 °C:</b> 4,19 · 1,5 · 85 kJ ≈ 534 kJ.</p>
+    </div>
+
+    <div class="box wide">
+      <h2>Mischtemperatur</h2>
+      <div class="zwei bild">
+        <div><figure>[[FIG6]]</figure></div>
+        <div><p class="zentral f">abgegeben = aufgenommen: c<sub>1</sub> · m<sub>1</sub> · (ϑ<sub>1</sub> − ϑ) = c<sub>2</sub> · m<sub>2</sub> · (ϑ − ϑ<sub>2</sub>)</p>
+          <p class="zentral f gross">ϑ = <span class="bruch"><span class="z">c<sub>1</sub> · m<sub>1</sub> · ϑ<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub> · ϑ<sub>2</sub></span><span class="n">c<sub>1</sub> · m<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub></span></span></p>
+          <p>Näher bei dem Körper mit dem größeren c · m.</p>
+          <p class="rechnung"><b>60 kg Wasser, 70 °C, und 90 kg, 15 °C:</b> (60 · 70 + 90 · 15) : 150 °C = 37 °C.</p></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Thermoskanne</h2>
+      <figure>[[FIG7]]</figure>
+      <p style="margin-top:0.8mm">Deckel gegen Konvektion, Vakuum gegen Leitung, Spiegel gegen Strahlung. Am Anfang: 0,045 W/K · 70 K = 3,15 W statt 1,4 W/K · 70 K = 98 W.</p>
+    </div>
+
+    <div class="box warn">
+      <h2>Typische Fehler</h2>
+      <ul>
+        <li>Strahlung mit Kelvin rechnen: Von 20 °C auf 40 °C ist der Faktor 313 K : 293 K ≈ 1,068, die Strahlung 1,068<sup>4</sup> ≈ 1,30-mal so groß.</li>
+        <li>Temperatur ist nicht Energie: Es zählen auch m und c.</li>
+      </ul>
+    </div>
+
+    <div class="box wide optional">
+      <h2>Der Versuch von Joule <span class="optional-marke">optional</span></h2>
+      <p>Sinkende Gewichte drehen Schaufeln im Wasser. Ihre Lageenergie wird zu innerer Energie: <span class="f">m<sub>Gewicht</sub> · g · h = c · m<sub>Wasser</sub> · ΔT</span>, mit g = 9,81 N/kg. Mechanische Energie und Wärme sind Formen derselben Größe.</p>
+      <p class="rechnung"><b>26 kg, 20-mal 1,6 m, 6 kg Wasser:</b> 26 kg · 9,81 N/kg · 32 m ≈ 8162 J; ΔT = 8,162 kJ : (4,19 kJ/(kg·K) · 6 kg) ≈ 0,325 K.</p>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Wärmetransporte und ihre Beeinflussung · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Wärmetransporte und ihre Beeinflussung — Energieumwandlungen<span class="klein">Physik · Klasse 10 · Thema 2</span></h1>
+  <div class="grid">
+
+    <div class="box wide merk">
+      <h2>Unumkehrbare Vorgänge</h2>
+      <div class="zwei bild">
+        <div><figure>[[FIG8]]</figure></div>
+        <div><p><b>Unumkehrbar:</b> läuft von selbst nur in eine Richtung, zum Beispiel Reibung, Energiefluss von warm nach kalt, Vermischen, Verbrennen. Die Energie bleibt erhalten, wird aber <b>entwertet</b>: Als innere Energie der Umgebung ist sie kaum zu nutzen.</p>
+          <p class="rechnung"><b>Ball, 0,5 kg, 2 m:</b> E = 0,5 kg · 9,81 N/kg · 2 m = 9,81 J. Nach dem ersten Aufprall sind noch 55 % da: 9,81 J · 0,55 ≈ 5,40 J.</p></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Der Zufall gibt die Richtung vor</h2>
+      [[FIG9]]
+      <p style="margin-top:0.8mm">Jedes Teilchen ist mit Wahrscheinlichkeit ½ links. Bei vielen Teilchen ist „ungefähr gleich verteilt“ fast sicher.</p>
+    </div>
+
+    <div class="box wide">
+      <h2>Thermische Maschinen</h2>
+      <div class="zwei bild">
+        <div><figure>[[FIG10]]</figure></div>
+        <div><p>Kreislauf: bei hoher Temperatur Energie aufnehmen, Arbeit verrichten, den Rest bei niedriger Temperatur als <b>Abwärme</b> abgeben.</p>
+          <p class="zentral f gross">E<sub>zu</sub> = W + E<sub>ab</sub> &nbsp;&nbsp; η = <span class="bruch"><span class="z">W</span><span class="n">E<sub>zu</sub></span></span></p>
+          <p>W Arbeit, η (Eta) Wirkungsgrad. Ohne Temperaturunterschied keine Arbeit.</p>
+          <p class="rechnung"><b>η = 45 %:</b> W = 0,45 · 500 kJ = 225 kJ, Abwärme 500 kJ − 225 kJ = 275 kJ.</p></div>
+      </div>
+    </div>
+
+    <div class="box merk">
+      <h2>Entropie</h2>
+      <p class="zentral f gross">S = <span class="bruch"><span class="z">E</span><span class="n">T</span></span> &nbsp; in J/K, T in Kelvin</p>
+      <p>Entropie kann <b>entstehen, aber nie verschwinden</b>. Bei unumkehrbaren Vorgängen entsteht neue. Ein einzelner Körper darf Entropie abgeben, die Summe nimmt nie ab.</p>
+      <p>Im Teilchenbild: ein Maß dafür, wie viele Möglichkeiten es gibt, Teilchen und Energie zu verteilen.</p>
+    </div>
+
+    <div class="box">
+      <h2>Energie fließt von warm nach kalt</h2>
+      <figure>[[FIG11]]</figure>
+      <p class="rechnung"><b>Haus, 100.000 kJ:</b> innen 100.000 kJ : 293 K ≈ 341 kJ/K, außen 100.000 kJ : 273 K ≈ 366 kJ/K, neu 366 kJ/K − 341 kJ/K = 25 kJ/K.</p>
+    </div>
+
+    <div class="box wide merk">
+      <h2>Höchstmöglicher Wirkungsgrad</h2>
+      <div class="zwei bild">
+        <div><figure>[[FIG12]]</figure></div>
+        <div><p>Die zugeführte Entropie muss mit der Abwärme hinaus. T<sub>h</sub> heiße, T<sub>k</sub> kalte Seite, in Kelvin:</p>
+          <p class="zentral f gross">η<sub>max</sub> = 1 − <span class="bruch"><span class="z">T<sub>k</sub></span><span class="n">T<sub>h</sub></span></span> &nbsp;&nbsp; E<sub>ab</sub> ≥ T<sub>k</sub> · <span class="bruch"><span class="z">E<sub>zu</sub></span><span class="n">T<sub>h</sub></span></span></p>
+          <p class="rechnung"><b>873 K und 303 K:</b> 1 − 303 K : 873 K ≈ 0,653 = 65,3 %; von 1000 kJ mindestens 1000 kJ · 303 : 873 ≈ 347 kJ Abwärme.</p></div>
+      </div>
+    </div>
+
+    <div class="box wide">
+      <h2>Wirkliche Maschinen</h2>
+      [[FIG13]]
+    </div>
+
+    <div class="box warn">
+      <h2>Typische Fehler</h2>
+      <ul>
+        <li>„Verbraucht“ heißt entwertet, nicht verschwunden.</li>
+        <li>Abwärme ist kein Baufehler.</li>
+        <li>η<sub>max</sub> und S immer mit Kelvin rechnen.</li>
+        <li>Teilchen „wollen“ nichts: Der Zufall genügt.</li>
+      </ul>
+    </div>
+
+    <div class="box optional">
+      <h2>Stirlingmotor <span class="optional-marke">optional</span></h2>
+      <figure class="m80">[[FIG14]]</figure>
+      <p style="margin-top:0.8mm">Fläche der Schleife = Arbeit in einem Umlauf; 1 bar · l = 100 J.</p>
+    </div>
+
+    <div class="box wide optional">
+      <h2>Kühlschrank und Wärmepumpe <span class="optional-marke">optional</span></h2>
+      <div class="zwei bild">
+        <div><figure>[[FIG15]]</figure></div>
+        <div><p>Mit Antrieb fließt Energie vom Kalten zum Warmen.</p>
+          <p class="zentral f">Leistungszahl = <span class="bruch"><span class="z">Energie auf der warmen Seite</span><span class="n">elektrische Energie</span></span> &nbsp; höchstens <span class="bruch"><span class="z">T<sub>h</sub></span><span class="n">T<sub>h</sub> − T<sub>k</sub></span></span></p>
+          <p class="rechnung"><b>308 K und 273 K:</b> höchstens 308 K : 35 K = 8,8. Mit der Leistungszahl 4 braucht man für 8000 kWh Heizwärme 8000 kWh : 4 = 2000 kWh elektrische Energie.</p></div>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Wärmetransporte und ihre Beeinflussung · Seite 2 von 2</p>
+</div>
+</body>
+</html>

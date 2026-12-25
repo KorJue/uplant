@@ -20,6 +20,8 @@ nach, bevor er etwas erfindet:
 | Dynamische Prozesse (Physik, Klasse 8, TF 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm und zwei Skatern; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
 | Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall, Energiedosis und Äquivalenzdosis an Zellen mit dichter und lockerer Spur, Früh- und Spätschäden auf der Dosisleiter, Strahlenschutz mit 1 : d²; Kernspaltung mit Massendefekt und E = Δm · c² vor der Fusion, Kettenreaktion als Baum, Abklingen des Abfalls; optional die Nacht von Tschernobyl Schritt für Schritt und der Gewinnfaktor Q von JET, NIF und ITER) | `physik/klasse-9/atombau-und-strahlung/` |
 | Spannung und Induktion (Physik, Klasse 9, TF 6, drei Seiten: Elektrostatik mit Ballon und Pullover, Kraftpfeilen ~ Q₁ · Q₂, Spannung als Energie je Coulomb mit Wasseranalogie und Stromkreis mit beiden Richtungen; Induktion mit Spule als Stabmagnet und rechter Hand, Magnet mit zwei Geschwindigkeiten durch die Spule, Transformator mit Energiebilanz und Generator mit Wechselspannung ohne Sinus; Energie mit Energieflussdiagramm, Solaranlage Monat für Monat, Pumpspeicher und CO₂-Messreihe) | `physik/klasse-9/spannung-und-induktion/` |
+| Kosmos und Forschung (Physik, Klasse 9, TF 7, zwei Seiten: Erde auf ihrer Ellipse mit Uhrzeit in Mainz, Jahreszeiten durch die schräge Achse mit dem Breitenkreis im Licht, Lichtbündel von 1 m Breite auf dem Boden, Mondphasen aus zwei Sichten, Finsternisse mit maßstäblichen Schattenkegeln; Sonnensystem als Modell, Newtons Kanone mit gerechneter Flugbahn, Leiter der Entfernungen, Fernrohr aus kleinen Öffnungen mit wachsendem Sternhimmel, Lebenslauf der Sterne; optional Urknall als rückwärts laufender Film und die Marsschleife in zwei Weltbildern) | `physik/klasse-9/kosmos-und-forschung/` |
+| Wärmetransporte und ihre Beeinflussung (Physik, Klasse 10, TF 8, zwei Seiten: drei Wege der Energie als Bewegung in Stahlstab, Zimmerluft und Weltraum, Wand mit Temperaturverlauf und Dämmung, Strahlung mit Rettungsdecke, Erwärmungsgeraden, Mischen als gleich große Rechtecke, Thermoskanne; springender Ball vor- und rückwärts, Teilchen im Kasten zum Abzählen, Energiefluss einer thermischen Maschine, Entropiebilanz, höchstmöglicher Wirkungsgrad als Rechtecke aus Temperatur und Entropie; optional der Versuch von Mayer und Joule, der Stirlingmotor und die Wärmepumpe) | `physik/klasse-10/waermetransporte/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -245,7 +247,7 @@ Freigeschaltet wird auf der Startseite mit einem vierstelligen Code, der jeden M
   0 sind die Office-Tools.
 * **Eine neue Klasse eines Fachs** bekommt auf der Startseite einen Eintrag in `SECTIONS` mit
   `fach` und `klasse` (die Kennzahl Klasse × Fach rechnet die Seite daraus) und einen eigenen
-  Bereich: `<fach>-klasse-<n>` (bisher `physik-klasse-8` und `physik-klasse-9` mit 9 × 2 = 18; die Mathematik-Bereiche heißen aus
+  Bereich: `<fach>-klasse-<n>` (bisher `physik-klasse-8`, `physik-klasse-9` mit 9 × 2 = 18 und `physik-klasse-10` mit 10 × 2 = 20; die Mathematik-Bereiche heißen aus
   Altbestand `klasse-8`, `mss11` …). Alle Menükarten **unterhalb** der Fach-Karte tragen dann
   diesen Bereich in `data-section`; die Fach-Karte auf der Startseite behält den Fach-Bereich.
 * **Keine Kennzahl doppelt:** Zwei Bereiche mit derselben Kennzahl hätten jeden Monat denselben
@@ -598,13 +600,13 @@ Energiebilanzen und Wirkungsgrade, Sensoren im Alltag, Praxis und Forschung —,
 Blickpunktseiten in `physik/themenfelder-7-10.md`. Eine neue Physikeinheit nimmt Titel, Teilkapitel und Reihenfolge von dort.
 Der Projektinhaber kürzt die Themenfelder mit **„TF 1“ bis „TF 12“** ab; TF x ist Kapitel x des Verzeichnisses (Index mit den
 Kurznamen des Projektinhabers am Anfang der Datei). Die Klassenstufen sagt das Verzeichnis nicht, sie legt der Projektinhaber fest:
-**TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 und TF 6 in Klasse 9** (also Thermische Ausdehnung und
-Dynamische Prozesse unter `physik/klasse-8/`, Atombau und ionisierende Strahlung und Spannung und Induktion unter
-`physik/klasse-9/`); für TF 7 bis TF 12 steht die Klasse noch aus und wird erfragt, nicht angenommen. Eine Einheit für Klasse 7
-braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
+**TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 in Klasse 10** (also Thermische Ausdehnung
+und Dynamische Prozesse unter `physik/klasse-8/`, Atombau und ionisierende Strahlung, Spannung und Induktion und Kosmos und Forschung
+unter `physik/klasse-9/`, Wärmetransporte und ihre Beeinflussung unter `physik/klasse-10/`); für TF 9 bis TF 12 steht die Klasse noch aus
+und wird erfragt, nicht angenommen. Eine Einheit für Klasse 7 braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
 Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel hinausgehen).
 
-Die **Physikseiten** (`physik/`, Klasse 8 und 9; hier zuerst am Beispiel der Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
+Die **Physikseiten** (`physik/`, Klasse 8 bis 10; hier zuerst am Beispiel der Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
 Bauplan und derselben Arbeitsanweisung wie die Mathematikseiten: Kontrollfrage je Abschnitt, Vernetzung,
 Formelsammlung als gerechnetes PDF, acht Übungsaufgaben über `mountUebungsaufgaben()`, Selbsteinschätzung,
 Hinweise für Lehrkräfte (dort mit dem Lehrplan Physik und den Bildungsstandards Physik), Menükarten mit
@@ -713,6 +715,35 @@ Prüfung verlangt dazu, dass der Spannungsstoß bei doppelter Geschwindigkeit di
 Monate sind typische, gerundete Werte, die CO₂-Werte die Jahresmittel vom Mauna Loa auf ganze ppm — und die Seite sagt nur, was diese
 Zahlen zeigen (von Jahrzehnt zu Jahrzehnt schneller, die letzten drei Jahre etwas langsamer). Die Prüfungen stehen in
 `tests/physik/test-elektrostatik.js`, `test-induktion.js`, `test-energie.js` und `test-si-arbeitsblaetter.js`.
+
+Die dritte Einheit der Klasse 9, **Kosmos und Forschung** (`physik/klasse-9/kosmos-und-forschung/`, TF 7, Kapitel 7 des
+Verzeichnisses), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Die Erde – ein Planet im Sonnensystem (Tag und Jahr, Jahreszeiten,
+Einstrahlung, Mondphasen, Finsternisse), 2 Ein Blick ins Universum (Sonnensystem, Gravitation, Lichtjahr, Fernrohre, Leben der Sterne;
+optional Urknall und Weltbilder). Eigene Dateien wie bei Spannung und Induktion: `seite.js` (AE, Lj, km/s, Mio. km … in `parseZahl()`),
+`gemeinsam.js` (Planeten nach den Datenblättern der NASA, Sterne mit Masse und Leuchtkraft, Diagramme, Pfeile), `lernpfad.css` (Präfix
+`kf-`; Zeichnungen im Weltall stehen auf dunklem Grund, hell wie dunkel), Formelsammlung `kf`, Arbeitsblätter `kf`. **Kein Vorgriff auf
+die Mathematik:** Winkelfunktionen kommen in Klasse 10 — die Mittagshöhe ist eine Rechnung mit Winkeln (90° − (φ − δ)), der Anteil eines
+Breitenkreises im Licht und die Länge des beleuchteten Bodens sind abgelesen („gemessen“); der Kernschatten kommt aus dem Strahlensatz
+(Klasse 9). Die Gravitation hat keine Formel für die Kraft und keine Keplerschen Gesetze; die Flugbahnen rechnet die Seite in kleinen
+Zeitschritten. **Zwei Maßstäbe sagt die Zeichnung dazu:** Größen und Abstände im Sonnensystem, Schattenkegel (Länge gestaucht, Höhe
+maßstäblich), Zehnerleiter der Entfernungen (gebaut wie die Dosisleiter, ohne das Wort Logarithmus). Die Leuchtkräfte sind so gerundet,
+dass 10 Milliarden Jahre · Masse : Leuchtkraft die Lebensdauern der Tabelle von OpenStax Astronomy trifft. Die Prüfungen stehen in
+`tests/physik/test-erde.js`, `test-universum.js` und `test-kf-arbeitsblaetter.js`.
+
+Die erste Einheit der **Klasse 10**, **Wärmetransporte und ihre Beeinflussung** (`physik/klasse-10/waermetransporte/`, TF 8, Kapitel 8 des
+Verzeichnisses, Bereich `physik-klasse-10`), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Energie wird übertragen (drei Wege,
+Wärmeleitung und Dämmung, Wärmestrahlung, spezifische Wärmekapazität, Mischen, Thermoskanne; optional der Versuch von Mayer und
+Joule), 2 Energieumwandlungen (unumkehrbare Vorgänge, Zufall, thermische Maschinen, Entropie, höchstmöglicher Wirkungsgrad; optional
+Stirlingmotor sowie Kühlschrank und Wärmepumpe). **Kühlschrank und Wärmepumpe stehen am Ende der zweiten Seite**, anders als im Buch
+(dort ein Blickpunkt im ersten Kapitel): Ihre Leistungszahl braucht den höchstmöglichen Wirkungsgrad, auf der ersten Seite wäre sie nur
+gesetzt. **Kein Vorgriff:** Seite 1 nennt weder Entropie noch Wirkungsgrad einer Maschine; auf keiner Seite kommen Exponentialfunktion,
+Logarithmus oder Integral vor — die Abkühlkurven der Kannen werden schrittweise gerechnet und
+abgelesen, die Wahrscheinlichkeit „alle links“ wird abgezählt (2<sup>N</sup> Verteilungen), und die Arbeit im p-V-Diagramm ist die
+ausgezählte Fläche der Schleife (auf der Seite in schmalen Streifen, auf dem Arbeitsblatt in Kästchen). Der höchstmögliche Wirkungsgrad folgt aus der Entropiebilanz (S = E : T, sie nimmt nie ab) als Rechteck mit
+der Breite S und der Höhe T. Eigene Dateien wie bei Kosmos und Forschung: `seite.js` (W/(m·K), kJ/(kg·K), kWh, J/K … in `parseZahl()`),
+`gemeinsam.js` (Stoffwerte λ und c, Strahlung je m², Diagramme), `lernpfad.css` (Präfix `wt-`), Formelsammlung `wt`, Arbeitsblätter `wt`.
+Die Prüfungen stehen in `tests/physik/test-energietransport.js`, `test-energieumwandlungen.js` und `test-wt-arbeitsblaetter.js`;
+`pruefeGeruest()` nimmt dafür `klasse: 10`.
 
 Ebenfalls geteilt ist `mathematik/terme.js`: die **Termaufgaben** (Ableitung,
 f′ und f″, Stammfunktion als Term eintippen) mit beliebig vielen Funktionen.

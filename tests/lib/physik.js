@@ -46,6 +46,31 @@ async function lies(page, sel) {
     };
   }, sel);
 }
+// Alle Elemente mit data-rolle, nach Rolle geordnet: Name, Zahlenattribute, Text und die Zahlen des Pfads — dazu der gezeichnete
+// Umriss jedes Pfads (Punkte in gleichen Abständen entlang der Linie). Damit lassen sich auch Bögen nachmessen.
+async function rollen(page, sel, punkte = 240) {
+  return page.evaluate(([s, n]) => {
+    const o = {};
+    for (const e of document.querySelectorAll(`${s} [data-rolle]`)) {
+      const a = { art: e.tagName.toLowerCase(), klasse: e.getAttribute("class") || "", text: e.textContent };
+      for (const t of e.attributes) if (/^-?\d+(\.\d+)?$/.test(t.value)) a[t.name] = Number(t.value);
+      if (a.art === "path") {
+        a.z = (e.getAttribute("d").match(/-?\d+(\.\d+)?/g) || []).map(Number);
+        const L = e.getTotalLength();
+        a.laenge = L;
+        a.umriss = L > 0 ? Array.from({ length: n + 1 }, (_, i) => { const p = e.getPointAtLength((L * i) / n); return [p.x, p.y]; }) : [];
+      }
+      (o[e.dataset.rolle] = o[e.dataset.rolle] || []).push(a);
+    }
+    return o;
+  }, [sel, punkte]);
+}
+// Flächeninhalt eines Umrisses (Gaußsche Trapezformel) und sein Schwerpunkt.
+function umrissFlaeche(p) {
+  let A = 0, x = 0, y = 0;
+  for (let i = 0; i < p.length; i++) { const [a, b] = p[i], [c, d] = p[(i + 1) % p.length], k = a * d - c * b; A += k; x += (a + c) * k; y += (b + d) * k; }
+  return { flaeche: Math.abs(A) / 2, x: x / (3 * A), y: y / (3 * A) };
+}
 // Maßstab aus zwei Achsenmarken und zwei Gitterlinien.
 function welt(s) {
   const m = [...s.marken].sort((a, b) => a.wert - b.wert), g = [...s.gitter].sort((a, b) => a.wert - b.wert);
@@ -123,7 +148,7 @@ async function pruefeQuizze(page, pruefe, anzahl, RICHTIG) {
 //      optional: [ids der optionalen Abschnitte], optionalKaesten: [Überschriften ihrer Kästen in der Formelsammlung],
 //      nurOptional: Ausdruck für Stoff optionaler Abschnitte (auch anderer Seiten), groessen: [[Zeichen, Erklärung]],
 //      einheit: Ordner der Einheit unter physik/klasse-<klasse>/, einheitKarte: ihr Titel im Menü der Klasse,
-//      praefix: Präfix ihrer Formelsammlung — ohne Angabe die Einheit „Thermische Ausdehnung“; klasse: 8 oder 9,
+//      praefix: Präfix ihrer Formelsammlung — ohne Angabe die Einheit „Thermische Ausdehnung“; klasse: 8, 9 oder 10,
 //      ohne Angabe 8 }
 // Die Reihenfolge der Themen liest die Prüfung aus dem Menü der Einheit (<einheit>/index.html).
 async function pruefeGeruest(page, pruefe, o) {
@@ -331,6 +356,6 @@ async function fuehreAus(bericht, seite, teile, striche, vorDunkel) {
 
 module.exports = {
   WURZEL, nahe, z, r2, trifft, KB, U, M_H2O, NULL_K, vMittel, ALPHA, GAMMA,
-  lies, welt, weltY, pfad, pfadPx, pkt, rolle, waehle, tabelle, messuhr, kasten,
+  lies, rollen, umrissFlaeche, welt, weltY, pfad, pfadPx, pkt, rolle, waehle, tabelle, messuhr, kasten,
   pruefeQuizze, pruefeGeruest, fuehreAus,
 };

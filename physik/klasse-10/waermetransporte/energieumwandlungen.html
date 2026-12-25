@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energieumwandlungen</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Wärmetransporte und ihre Beeinflussung</a><span class="sep">/</span>
+  2. Energieumwandlungen
+</nav>
+<header class="page-header">
+  <h1>Energieumwandlungen</h1>
+  <p>Ein Selbstlernpfad: unumkehrbare Vorgänge und Zufall, thermische Maschinen, die Entropie und der höchste Wirkungsgrad — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben. Optional: Stirlingmotor, Kühlschrank und Wärmepumpe.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Energie geht nie verloren — und trotzdem muss man ständig neue bereitstellen. Eine zerbrochene Tasse setzt sich nicht wieder zusammen, kalter Tee wird nicht von selbst heiß. Etwas unterscheidet vorher und nachher, das die Energie allein nicht zeigt. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li><span class="term">unumkehrbare Vorgänge</span> erkennen und beschreiben, wohin die Energie dabei geht</li>
+      <li>mit dem <span class="term">Zufall</span> begründen, warum Vorgänge nur in eine Richtung laufen</li>
+      <li>erklären, wie eine <span class="term">thermische Maschine</span> arbeitet, und ihren Wirkungsgrad berechnen</li>
+      <li>mit der <span class="term">Entropie</span> beschreiben, wie unumkehrbar ein Vorgang ist</li>
+      <li>den <span class="term">höchstmöglichen Wirkungsgrad</span> berechnen und mit wirklichen Maschinen vergleichen</li>
+      <li>den Kreislauf des <span class="term">Stirlingmotors</span> im p-V-Diagramm verfolgen <span class="optional-marke">optional</span></li>
+      <li>erklären, warum <span class="term">Kühlschrank und Wärmepumpe</span> Antrieb brauchen <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="energietransport.html">Thema 1</a> die <a href="energietransport.html#sec-wege">drei Wege der Energie</a> und die <a href="energietransport.html#sec-waermekapazitaet">innere Energie</a>, aus der Klasse 8 die <a href="../../klasse-8/thermische-ausdehnung/gasgesetze.html#sec-gay-lussac">Kelvin-Skala</a> und die <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-arbeit">Arbeit beim Heben</a>, aus der Klasse 9 den <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-kraftwerk">Wirkungsgrad</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/02-zufall-und-wahrscheinlichkeit/index.html#sec-laplace">Wahrscheinlichkeiten</a> und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-begriff">Potenzen</a>.</p>
+  </section>
+
+  <!-- 1. Vorgänge, die von selbst nur in eine Richtung laufen -->
+  <section class="card" id="sec-irreversibel">
+    <h2>1. Vorgänge, die von selbst nur in eine Richtung laufen</h2>
+    <p>Ein Ball mit 0,5 kg fällt aus 2 m Höhe und springt immer niedriger, bis er liegen bleibt. Seine Lageenergie E = m · g · h (mit g = 9,81 N/kg) wird erst zu Bewegungsenergie und bei jedem Aufprall ein Stück weit zu innerer Energie: Ball, Boden und Luft werden ein wenig wärmer. Lass den Film laufen — und dann rückwärts. Woran merkst du, dass etwas nicht stimmt?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Ball:
+          <select id="ba-k" class="eingabe" style="padding:0.4rem">
+            <option value="0.85">Flummi (85 % bleiben)</option>
+            <option value="0.55" selected>Tennisball (55 % bleiben)</option>
+            <option value="0">Knetkugel (nichts bleibt)</option>
+          </select>
+        </label>
+        <label>Film:
+          <select id="ba-f" class="eingabe" style="padding:0.4rem">
+            <option value="vor" selected>vorwärts</option>
+            <option value="zurueck">rückwärts</option>
+          </select>
+        </label>
+        <label>Zeit: <input type="range" id="ba-t" min="0" max="6" step="0.1" value="1.2" style="vertical-align:middle;width:12rem"> <span id="ba-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ba-mount"></div>
+      <div class="th-bilanz" id="ba-bilanz"></div>
+      <div id="ba-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Umkehrbar und unumkehrbar</span>
+      Ein Vorgang heißt <strong>unumkehrbar (irreversibel)</strong>, wenn er von selbst nur in eine Richtung läuft. Rückgängig machen lässt er sich nur mit Energie von außen. Unumkehrbar sind: Reibung, Energiefluss vom Warmen zum Kalten, Vermischen, Zerbrechen, Verbrennen.<br>
+      Die Energie bleibt bei all dem erhalten. Aber sie wird <strong>entwertet</strong>: Verteilt als innere Energie der Umgebung lässt sie sich kaum noch nutzen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — der erste Aufprall des Tennisballs</span>
+      Vorher: E = 0,5 kg · 9,81 N/kg · 2 m = 9,81 J. Nach dem Aufprall bleiben 55 %: 0,55 · 9,81 J ≈ 5,40 J. Er springt also noch 5,40 J : (0,5 kg · 9,81 N/kg) = 1,1 m hoch. Die anderen 4,41 J sind innere Energie geworden.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — „verbraucht“ heißt nicht „verschwunden“</span>
+      Wer sagt, der Ball habe seine Energie verloren, meint: Man kann sie nicht mehr zum Springen gebrauchen. Weg ist sie nicht. Energie zu sparen heißt, wertvolle Energie nicht unnötig zu entwerten.
+    </div>
+    <div class="quiz" id="quiz-irreversibel"></div>
+  </section>
+
+  <!-- 2. Der Zufall gibt die Richtung vor -->
+  <section class="card" id="sec-zufall">
+    <h2>2. Der Zufall gibt die Richtung vor</h2>
+    <p>Warum laufen Vorgänge nur in eine Richtung, obwohl jedes einzelne Teilchen genauso gut rückwärts fliegen könnte? Ein Kasten ist durch eine Wand geteilt, alle N Teilchen sind links. Bei t = 0 verschwindet die Wand. Beginne mit einem Teilchen und nimm nach und nach mehr.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zahl der Teilchen: <input type="range" id="zu-n" min="0" max="8" step="1" value="3" style="vertical-align:middle;width:8rem"> <span id="zu-n-anzeige" class="wert farbe-orange"></span></label>
+        <label>Zeit: <input type="range" id="zu-t" min="0" max="60" step="0.5" value="8" style="vertical-align:middle;width:12rem"> <span id="zu-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="zu-mount"></div>
+      <div class="th-bilanz" id="zu-bilanz"></div>
+      <div id="zu-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Gleichmäßig verteilt ist fast sicher</span>
+      Jedes Teilchen ist mit der Wahrscheinlichkeit ½ links. Bei N Teilchen gibt es 2<sup>N</sup> gleich wahrscheinliche Verteilungen, und nur eine davon heißt „alle links“:
+      <div class="formula-block">Wahrscheinlichkeit für „alle links“ = <span class="bruch gross"><span class="z">1</span><span class="n">2<sup>N</sup></span></span></div>
+      Mit der Energie ist es ebenso: Es gibt ungeheuer viel mehr Möglichkeiten, sie auf alle Teilchen zu verteilen, als sie im heißen Körper zu behalten. Deshalb gleichen sich Temperaturen aus.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — hundert Teilchen</span>
+      2<sup>100</sup> ≈ 1,27 · 10<sup>30</sup>. Seit dem Urknall sind etwa 4,4 · 10<sup>17</sup> Sekunden vergangen. Selbst wer seitdem in jeder Sekunde eine Milliarde Mal nachgesehen hätte, käme auf 4,4 · 10<sup>26</sup> Blicke — viel zu wenige, um „alle links“ erwarten zu können. Und ein Glas Luft hat nicht 100, sondern mehr als 10<sup>21</sup> Teilchen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Teilchen wollen nichts</span>
+      Kein Teilchen „strebt“ nach Ausgleich. Jedes fliegt geradeaus, bis es an eine Wand stößt. Die Richtung des Ganzen kommt nur daher, dass fast alle Verteilungen ungefähr gleichmäßig aussehen.
+    </div>
+    <p class="hinweis-box">💡 Die Teilchen im Bild fliegen aneinander vorbei, ohne sich zu stoßen — das genügt, um die Verteilung zu zeigen. Das Tempo ist frei gewählt.</p>
+    <div class="quiz" id="quiz-zufall"></div>
+  </section>
+
+  <!-- 3. Thermische Maschinen: aus Wärme wird Arbeit -->
+  <section class="card" id="sec-maschinen">
+    <h2>3. Thermische Maschinen: aus Wärme wird Arbeit</h2>
+    <p>Dampfmaschine, Motor und Turbine sind <span class="term">thermische Maschinen</span>. Sie nehmen bei hoher Temperatur Energie auf, verrichten damit Arbeit W und geben den Rest bei niedriger Temperatur als <span class="term">Abwärme</span> ab. Danach beginnt der Kreislauf von vorn. Die zugeführte Energie heißt hier E<sub>zu</sub>. Der <span class="term">Wirkungsgrad</span> η (Eta) aus der Klasse 9 sagt, welcher Anteil davon zu Arbeit wird. Drehe das Schwungrad und wähle die Maschine.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Maschine:
+          <select id="ma-m" class="eingabe" style="padding:0.4rem">
+            <option value="0">Dampfmaschine von James Watt</option>
+            <option value="1">Dampflokomotive</option>
+            <option value="2">Kernkraftwerk</option>
+            <option value="3" selected>Kohlekraftwerk</option>
+            <option value="4">Gas-und-Dampf-Kraftwerk</option>
+          </select>
+        </label>
+        <label>zugeführt: <input type="range" id="ma-e" min="100" max="1000" step="50" value="500" style="vertical-align:middle;width:7rem"> <span id="ma-e-anzeige" class="wert farbe-orange"></span></label>
+        <label>Schwungrad: <input type="range" id="ma-p" min="0" max="350" step="10" value="60" style="vertical-align:middle;width:10rem"> <span id="ma-p-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ma-mount"></div>
+      <div class="th-bilanz" id="ma-bilanz"></div>
+      <div id="ma-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Der Kreislauf einer thermischen Maschine</span>
+      1. Heißer Dampf oder heißes Gas dehnt sich aus und schiebt den Kolben (oder dreht die Turbine): <strong>Arbeit</strong>.<br>
+      2. Der entspannte Dampf gibt auf der kalten Seite Energie ab: <strong>Abwärme</strong>.<br>
+      3. Kolben oder Pumpe bringen ihn zurück an den Anfang.
+      <div class="formula-block">E<sub>zu</sub> = W + E<sub>ab</sub> &nbsp;&nbsp;&nbsp; η = <span class="bruch gross"><span class="z">W</span><span class="n">E<sub>zu</sub></span></span></div>
+      Ohne Temperaturunterschied gibt es keine Arbeit: Eine Maschine, die nur der Umgebung Energie entzieht und daraus Arbeit macht, gibt es nicht.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Kohlekraftwerk</span>
+      Von 500 kJ werden bei η = 45 % W = 0,45 · 500 kJ = 225 kJ zu Arbeit. Abwärme: 500 kJ − 225 kJ = 275 kJ. Für 1 kWh elektrische Energie braucht man 1 kWh : 0,45 ≈ 2,22 kWh aus der Kohle.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Abwärme ist kein Baufehler</span>
+      Man könnte denken, ein Kraftwerk ließe sich so gut dämmen, dass keine Abwärme bleibt. Aber der Dampf muss die kalte Seite haben, sonst dehnt er sich nicht weiter aus. Wie viel Abwärme mindestens sein muss, zeigt Abschnitt 5. Nutzen kann man sie trotzdem: zum Heizen mit Fernwärme.
+    </div>
+    <p class="hinweis-box">💡 Das Bild zeigt einen Kolben, wie ihn Dampfmaschine und Lokomotive haben. In Kraftwerken strömt der Dampf durch eine Turbine; Kreislauf und Energiebilanz sind dieselben. Die Wirkungsgrade sind typische, gerundete Werte.</p>
+    <div class="quiz" id="quiz-maschinen"></div>
+  </section>
+
+  <!-- 4. Entropie: eine neue Größe -->
+  <section class="card" id="sec-entropie">
+    <h2>4. Entropie: eine neue Größe</h2>
+    <p>Die Energie ist vorher und nachher gleich. Eine zweite Größe zeigt den Unterschied: die <span class="term">Entropie</span> S. Fließt die Energie E in einen Körper mit der Kelvin-Temperatur T hinein oder aus ihm heraus, gehört dazu die Entropie S = E : T in Joule je Kelvin (J/K). Lass Energie von heiß (T<sub>h</sub>) nach kalt (T<sub>k</sub>) fließen und vergleiche die Entropie vorher und nachher. Die Körper sind so groß, dass sich ihre Temperatur dabei kaum ändert.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>heiß: <input type="range" id="en-h" min="360" max="1200" step="20" value="600" style="vertical-align:middle;width:8rem"> <span id="en-h-anzeige" class="wert farbe-orange"></span></label>
+        <label>kalt: <input type="range" id="en-k" min="250" max="350" step="10" value="300" style="vertical-align:middle;width:8rem"> <span id="en-k-anzeige" class="wert farbe-blau"></span></label>
+        <label>Energie: <input type="range" id="en-e" min="100" max="1000" step="50" value="600" style="vertical-align:middle;width:7rem"> <span id="en-e-anzeige" class="wert farbe-orange"></span></label>
+        <label>Richtung:
+          <select id="en-r" class="eingabe" style="padding:0.4rem">
+            <option value="vor" selected>von heiß nach kalt</option>
+            <option value="zurueck">von kalt nach heiß</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="en-mount"></div>
+      <div class="th-bilanz" id="en-bilanz"></div>
+      <div id="en-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Entropie</span>
+      <div class="formula-block">S = <span class="bruch gross"><span class="z">E</span><span class="n">T</span></span> &nbsp;&nbsp;&nbsp; in J/K, T in Kelvin</div>
+      Entropie kann <strong>entstehen, aber nie verschwinden</strong>. Bei jedem unumkehrbaren Vorgang entsteht neue: beim Energiefluss von warm nach kalt, bei Reibung, beim Vermischen. Nur bei umkehrbaren Vorgängen bleibt die Entropie insgesamt gleich.<br>
+      Im Teilchenbild ist die Entropie ein Maß dafür, wie viele Möglichkeiten die Teilchen haben, sich und ihre Energie zu verteilen (Abschnitt 2).
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Heizung und Winterluft</span>
+      Durch die Wände eines Hauses gehen an einem Tag 100 MJ = 100.000 kJ. Innen sind es 293 K, außen 273 K. Innen: 100.000 kJ : 293 K ≈ 341 kJ/K, außen: 100.000 kJ : 273 K ≈ 366 kJ/K. Neu entstanden sind rund 25 kJ/K, jeden Tag.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Entropie ist nicht einfach „Unordnung“</span>
+      Ein unaufgeräumtes Zimmer hat kaum mehr Entropie als ein aufgeräumtes. Entropie ist eine Größe, die man in J/K ausrechnet. Und: Ein einzelner Körper darf Entropie abgeben — ein See, der zufriert, zum Beispiel. Nur die Summe über alle Beteiligten nimmt nie ab.
+    </div>
+    <p class="hinweis-box">💡 <strong>Leben trotz Entropieerzeugung:</strong> Pflanzen bauen aus einfachen Stoffen Hochgeordnetes auf. Möglich ist das, weil die Erde ständig Entropie loswird: Sie bekommt Strahlung von der 5800 K heißen Sonne und gibt dieselbe Energie als Infrarot bei rund 255 K wieder ab — mit sehr viel mehr Entropie. Auch du gibst laufend Entropie ab, etwa 100 J : 300 K ≈ 0,33 J/K in jeder Sekunde.</p>
+    <div class="quiz" id="quiz-entropie"></div>
+  </section>
+
+  <!-- 5. Der höchstmögliche Wirkungsgrad -->
+  <section class="card" id="sec-grenze">
+    <h2>5. Der höchstmögliche Wirkungsgrad</h2>
+    <p>Warum braucht jede thermische Maschine Abwärme? Mit E<sub>zu</sub> = 1000 kJ kommt bei der Temperatur T<sub>h</sub> die Entropie S = E<sub>zu</sub> : T<sub>h</sub> in die Maschine. Sie kann nicht verschwinden, und Arbeit nimmt keine Entropie mit. Also muss sie bei T<sub>k</sub> mit der Abwärme hinaus: mindestens T<sub>k</sub> · S. Im Bild ist jede Energie ein Rechteck aus Temperatur und Entropie. Entsteht in der Maschine zusätzliche Entropie, muss auch sie hinaus.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>heiße Seite: <input type="range" id="gz-h" min="500" max="1400" step="20" value="800" style="vertical-align:middle;width:8rem"> <span id="gz-h-anzeige" class="wert farbe-orange"></span></label>
+        <label>kalte Seite: <input type="range" id="gz-k" min="270" max="330" step="10" value="300" style="vertical-align:middle;width:7rem"> <span id="gz-k-anzeige" class="wert farbe-blau"></span></label>
+        <label>zusätzlich entstandene Entropie: <input type="range" id="gz-a" min="0" max="50" step="5" value="0" style="vertical-align:middle;width:7rem"> <span id="gz-a-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="th-wrap" id="gz-mount"></div>
+      <div class="th-bilanz" id="gz-bilanz"></div>
+      <div id="gz-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Höchstmöglicher Wirkungsgrad</span>
+      <div class="formula-block">η<sub>max</sub> = 1 − <span class="bruch gross"><span class="z">T<sub>k</sub></span><span class="n">T<sub>h</sub></span></span> &nbsp;&nbsp;&nbsp; E<sub>ab</sub> ≥ T<sub>k</sub> · <span class="bruch gross"><span class="z">E<sub>zu</sub></span><span class="n">T<sub>h</sub></span></span></div>
+      Das hat Sadi Carnot 1824 erkannt. Kein Material und keine Erfindung kommt darüber hinaus. Besser wird eine Maschine nur mit einer <strong>heißeren heißen Seite</strong>, einer kälteren kalten Seite oder weniger zusätzlicher Entropie.
+      <table class="wt-tabelle">
+        <tr><th>Maschine</th><th>heiß</th><th>kalt</th><th>höchstens möglich</th><th>erreicht</th></tr>
+        <tr><th>Dampfmaschine von James Watt</th><td>100 °C</td><td>40 °C</td><td>16 %</td><td>3 %</td></tr>
+        <tr><th>Dampflokomotive</th><td>350 °C</td><td>100 °C</td><td>40 %</td><td>10 %</td></tr>
+        <tr><th>Kernkraftwerk</th><td>325 °C</td><td>30 °C</td><td>49 %</td><td>35 %</td></tr>
+        <tr><th>Kohlekraftwerk</th><td>600 °C</td><td>30 °C</td><td>65 %</td><td>45 %</td></tr>
+        <tr><th>Gas-und-Dampf-Kraftwerk</th><td>1500 °C</td><td>30 °C</td><td>83 %</td><td>62 %</td></tr>
+      </table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Kohlekraftwerk</span>
+      Dampf mit 600 °C (873 K), Kühlwasser mit 30 °C (303 K): η<sub>max</sub> = 1 − 303 : 873 ≈ 0,653 = 65,3 %. Erreicht werden 45 %, das sind 0,45 : 0,653 ≈ 69 % des Möglichen. Von 1000 kJ müssen mindestens 1000 kJ · 303 : 873 ≈ 347 kJ als Abwärme hinaus.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nur Kelvin gibt den richtigen Wirkungsgrad</span>
+      Mit Celsius käme beim Kohlekraftwerk 1 − 30 : 600 = 95 % heraus. Das ist falsch: Das Verhältnis zweier Temperaturen hat nur in Kelvin einen Sinn.
+    </div>
+    <div class="quiz" id="quiz-grenze"></div>
+  </section>
+
+  <!-- 6. Der Stirlingmotor (optional) -->
+  <section class="card optional-teil" id="sec-stirling">
+    <h2>6. Der Stirlingmotor <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Eine Maschine, die mit jeder Wärmequelle läuft. Du kannst ihn überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>1816 baute Robert Stirling einen Motor, in dem immer dasselbe Gas eingeschlossen bleibt. Ein <span class="term">Verdränger</span> schiebt es zwischen einer heißen und einer kalten Seite hin und her, ein Arbeitskolben nimmt die Arbeit ab. Rechts siehst du das p-V-Diagramm: den Druck p in bar über dem Volumen V in Liter. Drehe die Kurbel durch die vier Schritte.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Kurbel: <input type="range" id="sm-p" min="0" max="350" step="10" value="40" style="vertical-align:middle;width:12rem"> <span id="sm-p-anzeige" class="wert farbe-blau"></span></label>
+        <label>heiße Seite: <input type="range" id="sm-h" min="400" max="900" step="50" value="600" style="vertical-align:middle;width:8rem"> <span id="sm-h-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="sm-mount"></div>
+      <div class="th-bilanz" id="sm-bilanz"></div>
+      <div id="sm-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Die Fläche im p-V-Diagramm ist Arbeit</span>
+      Druck mal Volumenänderung ergibt eine Energie: 1 bar · 1 l = 100.000 N/m² · 0,001 m³ = 100 J. Beim Ausdehnen verrichtet das Gas Arbeit, beim Zusammendrücken braucht es welche. Der Unterschied ist die <strong>Fläche der Schleife</strong>. Ist die heiße Seite nicht heißer als die kalte, hat die Schleife keine Fläche und der Motor steht.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die vier Ecken bei 600 K</span>
+      Das Gas hat bei 2 l und 300 K den Druck 1 bar. Mit der <a href="../../klasse-8/thermische-ausdehnung/gasgesetze.html#sec-gasgleichung">Gasgleichung</a>: bei 1 l und 300 K 2 bar, bei 1 l und 600 K 4 bar, bei 2 l und 600 K 2 bar. Ausgezählt hat die Schleife rund 1,39 bar · l, also etwa 139 J.
+    </div>
+    <div class="quiz" id="quiz-stirling"></div>
+    </details>
+  </section>
+
+  <!-- 7. Kühlschrank und Wärmepumpe (optional) -->
+  <section class="card optional-teil" id="sec-waermepumpe">
+    <h2>7. Kühlschrank und Wärmepumpe <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Die umgekehrte thermische Maschine. Du kannst sie überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Von selbst fließt Energie nie vom Kalten zum Warmen: Entropie müsste verschwinden. Mit Antrieb geht es. Ein Kompressor drückt ein Kältemittel zusammen, es wird heiß und gibt auf der warmen Seite Energie ab; hinter einem engen Ventil dehnt es sich aus, wird kalt und nimmt auf der kalten Seite Energie auf. Wie viel mal so viel Energie auf der warmen Seite ankommt, wie der Antrieb braucht, sagt die <span class="term">Leistungszahl</span>. Alle Bänder gelten für 1 kWh elektrische Energie.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Gerät:
+          <select id="wp-a" class="eingabe" style="padding:0.4rem">
+            <option value="pumpe" selected>Wärmepumpe (heizt)</option>
+            <option value="schrank">Kühlschrank (kühlt)</option>
+          </select>
+        </label>
+        <label>warme Seite: <input type="range" id="wp-h" min="303" max="333" step="5" value="308" style="vertical-align:middle;width:8rem"> <span id="wp-h-anzeige" class="wert farbe-orange"></span></label>
+        <label>kalte Seite: <input type="range" id="wp-k" min="258" max="283" step="5" value="273" style="vertical-align:middle;width:8rem"> <span id="wp-k-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="wp-mount"></div>
+      <div class="th-bilanz" id="wp-bilanz"></div>
+      <div id="wp-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Leistungszahl</span>
+      <div class="formula-block">Leistungszahl = <span class="bruch gross"><span class="z">Energie auf der warmen Seite</span><span class="n">elektrische Energie</span></span> &nbsp;&nbsp; höchstens <span class="bruch gross"><span class="z">T<sub>h</sub></span><span class="n">T<sub>h</sub> − T<sub>k</sub></span></span></div>
+      Auf der warmen Seite muss mindestens so viel Entropie ankommen, wie auf der kalten aufgenommen wurde. Weil es dort wärmer ist, gehört dazu mehr Energie — den Unterschied liefert der Antrieb. Je kleiner der Temperaturunterschied, desto weniger Antrieb.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Winter mit Wärmepumpe</span>
+      Ein gut gedämmtes Haus braucht im Winter 8000 kWh. Mit der Leistungszahl 4 sind das 8000 kWh : 4 = 2000 kWh elektrische Energie; 6000 kWh kommen aus der Umgebung. Ein elektrischer Heizstab bräuchte die ganzen 8000 kWh.
+    </div>
+    <div class="quiz" id="quiz-waermepumpe"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="energietransport.html">Thema 1 „Energie wird übertragen“</a> — Energie fließt von warm nach kalt; hier steht, warum.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-kraftwerk">Verbrennungskraftwerken</a> aus der Klasse 9 — Energiekette und Wirkungsgrad.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/thermische-ausdehnung/gasgesetze.html">Den Gasgesetzen</a> aus der Klasse 8 — heißes Gas dehnt sich aus und schiebt den Kolben.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/02-zufall-und-wahrscheinlichkeit/index.html#sec-laplace">Laplace-Wahrscheinlichkeiten</a> — günstige durch mögliche Fälle.</li>
+      <li><strong>Gleiche Struktur:</strong> Der <a href="../../klasse-9/atombau-und-strahlung/atome-und-strahlung.html#sec-halbwertszeit">radioaktive Zerfall</a> — auch dort ist das einzelne Teilchen Zufall und die große Zahl fast sicher.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Energiestrom, Leitung und U-Wert, Strahlung, Wärmekapazität, Mischen und Thermoskanne; unumkehrbare Vorgänge und Zufall, Wirkungsgrad, Entropie und höchster Wirkungsgrad — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zu Joule, zum Stirlingmotor und zur Wärmepumpe stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 65,3. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-irreversibel">Ich kann unumkehrbare Vorgänge erkennen und beschreiben, wohin die Energie dabei geht.</li>
+      <li data-abschnitt="sec-zufall">Ich kann mit dem Zufall begründen, warum Vorgänge nur in eine Richtung laufen.</li>
+      <li data-abschnitt="sec-maschinen">Ich kann erklären, wie eine thermische Maschine arbeitet, und ihren Wirkungsgrad berechnen.</li>
+      <li data-abschnitt="sec-entropie">Ich kann mit der Entropie beschreiben, wie unumkehrbar ein Vorgang ist.</li>
+      <li data-abschnitt="sec-grenze">Ich kann den höchstmöglichen Wirkungsgrad berechnen und mit wirklichen Maschinen vergleichen.</li>
+      <li data-abschnitt="sec-stirling">Ich kann den Kreislauf des Stirlingmotors im p-V-Diagramm verfolgen. <span class="optional-marke">optional</span></li>
+      <li data-abschnitt="sec-waermepumpe">Ich kann erklären, warum Kühlschrank und Wärmepumpe Antrieb brauchen. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="energieumwandlungen-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Wärmetransporte und ihre Beeinflussung</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="energieumwandlungen.js?v=1"></script>
+</body>
+</html>
