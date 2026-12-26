@@ -19,6 +19,7 @@ import html
 import json
 import math
 import pathlib
+import random
 import re
 import sys
 
@@ -172,7 +173,44 @@ def dokument(titel, seiten, loesung=False):
 """
 
 
-def begriffe_kasten(begriffe):
+def _gleiche_folge(kasten, folge):
+    """Stehen die Wörter der Folge im Kasten in derselben Reihenfolge? Ein einzelnes Wort hat keine."""
+    platz = [kasten.index(b) for b in folge]
+    return len(platz) > 1 and platz == sorted(platz)
+
+
+def mische_begriffe(begriffe, folgen):
+    """Die Fachbegriffe in einer Reihenfolge, die nichts verrät (Vorgabe des Projektinhabers). folgen sind die Lösungen je
+    Lückentext oder Abbildung, in der Reihenfolge des Blatts. Verlangt wird:
+      * In keinem Lückentext stehen die Lösungen im Kasten in der Reihenfolge der Lücken.
+      * Lösungen zweier aufeinanderfolgender Lücken stehen im Kasten nicht nebeneinander — auch nicht vertauscht.
+      * Der Kasten beginnt nicht mit der ersten und endet nicht mit der letzten Lösung.
+      * Von allen Paaren zweier Lösungen steht etwa die Hälfte richtig herum: Auch rückwärts gelesen hilft der Kasten nicht.
+    Gewürfelt wird mit festem Startwert, damit jeder Bau dasselbe Blatt ergibt."""
+    loesungen = list(dict.fromkeys(b for f in folgen for b in f))
+    alle = loesungen + [b for b in begriffe if b not in loesungen]
+    assert sorted(alle) == sorted(begriffe), "Eine Lösung steht nicht bei den Fachbegriffen, oder ein Begriff steht doppelt"
+    n = len(loesungen)
+    nachbarn = {frozenset(x) for f in folgen for x in zip(f, f[1:])} | {frozenset(x) for x in zip(alle, alle[1:])}
+    wuerfel = random.Random("|".join(alle))
+    for _ in range(200000):
+        kasten = alle[:]
+        wuerfel.shuffle(kasten)
+        if kasten[0] == loesungen[0] or kasten[-1] == loesungen[-1]:
+            continue
+        if any(frozenset(x) in nachbarn for x in zip(kasten, kasten[1:])) or any(_gleiche_folge(kasten, f) for f in folgen):
+            continue
+        platz = [kasten.index(b) for b in loesungen]
+        richtig = sum(platz[i] < platz[j] for i in range(n) for j in range(i + 1, n)) / (n * (n - 1) / 2)
+        if 0.4 <= richtig <= 0.6:
+            return kasten
+    raise AssertionError("Keine Reihenfolge der Fachbegriffe gefunden, die den Lücken nicht folgt")
+
+
+def begriffe_kasten(begriffe, lueckentexte, abbildungen=()):
+    """Der Kasten mit den Fachbegriffen. lueckentexte: alle Lückentexte in der Reihenfolge des Blatts; abbildungen: Listen von
+    Begriffen, mit denen eine Abbildung beschriftet wird, in deren Reihenfolge."""
+    begriffe = mische_begriffe(begriffe, [l.antworten for l in lueckentexte] + [list(a) for a in abbildungen])
     chips = "".join(f'<span class="begriff">{html.escape(b)}</span>' for b in begriffe)
     return f'<div class="begriffe" data-begriffe="{html.escape(json.dumps(begriffe))}"><b>Fachbegriffe zum Einsetzen:</b>{chips}</div>'
 
@@ -574,7 +612,7 @@ def blatt1():
             + "".join(f'<th class="mitte">bei {de(t_, 0)} °C</th>' for t_ in PRUEF_TEMP) + "</tr>"
             + "".join(f'<tr data-stoff="{s}" data-schmelz="{a}" data-siede="{b}"><td>{s}</td><td>{de(a, 0)} °C</td><td>{de(b, 0)} °C</td>' + '<td></td>' * len(PRUEF_TEMP) + "</tr>"
                       for s, a, b in STOFFE_TEMP) + "</table>")
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l3, l7, l6], [[u[2] for u in UEBERGAENGE]])
           + aufgabe(1, "Teilchenmodell wiederholen", "sec-teilchen", f"<p>{l1.blatt()}</p>")
           + aufgabe(2, "Aggregatzustände im Teilchenmodell", "sec-teilchen",
                     "<p>Die Teilchenbilder A bis C zeigen jeweils einen Aggregatzustand. Ergänze die Tabelle in Stichworten.</p>" + tab2)
@@ -812,7 +850,7 @@ def blatt2():
     gamma_tab = ('<table data-tabelle="gamma" style="width:auto"><tr><th>Stoff</th>' + "".join(f"<td>{k}</td>" for k in G) + "</tr>"
                  '<tr><th>γ in ml/(l · K)</th>' + "".join(f'<td class="mitte">{de(v, 2)}</td>' for v in G.values()) + "</tr></table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l8])
           + aufgabe(1, "Warum dehnt sich ein Körper aus?", "sec-messung sec-laenge", f"<p>{l1.blatt()}</p>")
           + aufgabe(2, "Ein Kupferrohr wird warm – die Messreihe", "sec-messung",
                     "<p>Ein 1 m langes Kupferrohr wird erwärmt; eine Messuhr zeigt, um wie viel es länger wird.</p>"
@@ -999,7 +1037,7 @@ def blatt3():
             f'<tr><th>p in bar</th><td class="mitte">{de_fest(bm["p1"], 1)}</td>' + '<td class="leer"></td>' * 3 + "</tr>"
             '<tr><th>p · V in bar · l</th>' + '<td class="leer"></td>' * 4 + "</tr></table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l3, l4])
           + aufgabe(1, "Gase im Teilchenmodell", "sec-gay-lussac sec-amontons", f"<p>{l1.blatt()}</p>")
           + aufgabe(2, "Celsius und Kelvin", "sec-gay-lussac",
                     "<p>Ergänze die Tabelle mit T = ϑ + 273,15 K.</p>" + tab2)

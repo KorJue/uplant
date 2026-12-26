@@ -106,7 +106,7 @@ def blatt1():
     tab2h = ('<table data-tabelle="spannung"><tr><th>Spannungsquelle</th><th>Spannung U in V</th><th>Ladung Q in C</th><th>Energie W in J</th></tr>'
              + "".join(f'<tr><td>{n}</td><td class="mitte">{de(u, 1)}</td><td class="mitte">{q}</td><td class="leer"></td></tr>' for n, u, q in tab2) + "</table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3])
           + aufgabe(1, "Die elektrische Ladung", "sec-ladung",
                     '<div class="neben"><div>'
                     + teil("a", l1.blatt()) + linien(1)
@@ -228,7 +228,7 @@ def blatt2():
     tab3 = ('<table data-tabelle="trafo"><tr><th>N<sub>1</sub></th><th>N<sub>2</sub></th><th>U<sub>1</sub> in V</th><th>U<sub>2</sub> in V</th><th>I<sub>2</sub> in A</th><th>I<sub>1</sub> in A</th></tr>'
             + "".join(f'<tr><td class="mitte">{a}</td><td class="mitte">{b}</td><td class="mitte">{u}</td><td class="leer"></td><td class="mitte">{de(i, 1)}</td><td class="leer"></td></tr>' for a, b, u, i in trafo) + "</table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4])
           + aufgabe(1, "Magnetfelder durch elektrischen Strom", "sec-magnetfeld",
                     '<div class="neben"><div>'
                     + teil("a", "Trage in Abb. 1 an den Enden der Spule Nordpol (N) und Südpol (S) ein. Wie ändert sich das Bild, wenn man den Strom umpolt?") + linien(2)
@@ -371,7 +371,7 @@ def blatt3():
     tab4 = ('<table data-tabelle="co2"><tr><th>Jahr</th>' + "".join(f'<td class="mitte">{j}</td>' for j, _ in CO2) + "</tr>"
             '<tr><th>CO₂ in ppm</th>' + "".join(f'<td class="mitte">{c}</td>' for _, c in CO2) + "</tr></table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4])
           + aufgabe(1, "Verbrennungskraftwerke", "sec-kraftwerk",
                     '<div class="neben"><div>'
                     + "<p>Abb. 1 zeigt den Energiefluss eines Steinkohlekraftwerks, das in jeder Sekunde 1000 MJ chemische Energie einsetzt.</p>"

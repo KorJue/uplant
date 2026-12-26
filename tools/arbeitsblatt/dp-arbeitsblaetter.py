@@ -134,7 +134,7 @@ def blatt1():
     # 7: Videoanalyse (optional)
     abst = [1.0, 3.0, 5.0, 7.0]
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5])
           + aufgabe(1, "Simone fährt Rad", "sec-gleichfoermig",
                     "<p>Simone fährt mit dem Rad auf einer geraden Straße; ihre Freundin misst, wie weit sie nach jeweils 2 s gekommen ist.</p>"
                     + '<div class="neben"><div>' + tab1
@@ -268,7 +268,7 @@ def blatt2():
     f8 = dict(L0=10, L=14, F=2)
     m8 = 50
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5, l6, l7])
           + aufgabe(1, "Im bremsenden Bus", "sec-traegheit",
                     "<p>Ein Bus bremst kräftig. Ein Ball, der auf dem glatten Boden liegt, rollt nach vorn.</p>"
                     + teil("a", l1.blatt())
@@ -429,7 +429,7 @@ def blatt3():
     # 6: Anhalteweg (optional)
     v6, a6 = 72, 8
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l2, l4])
           + aufgabe(1, "Ein Fass auf die Ladefläche", "sec-schiefe-ebene",
                     f"<p>Michael bringt ein Fass mit der Gewichtskraft {FG1} N auf eine {h1} m hohe Ladefläche — über verschieden lange Rampen, ohne Reibung.</p>"
                     + tab1 + teil("a", "Berechne die nötige Kraft F = F<sub>G</sub> · h : l und das Produkt F · l. Was fällt auf?") + linien(3))

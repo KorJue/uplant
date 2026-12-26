@@ -170,7 +170,7 @@ def blatt1():
             '<tr><th>Zählrate in Impulse/min</th>' + "".join(f'<td class="mitte">{z}</td>' for _, z in mess4) + "</tr>"
             '<tr><th>Nettozählrate</th>' + '<td class="leer"></td>' * len(mess4) + "</tr></table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l5, l6, l7, l8, l9])
           + aufgabe(1, "Der Streuversuch", "sec-streuversuch",
                     '<div class="neben"><div>'
                     + teil("a", "Rutherford schoss α-Teilchen auf eine dünne Goldfolie. Fast alle flogen gerade hindurch, nur sehr wenige wurden stark abgelenkt. Was schloss er daraus?") + linien(2)
@@ -336,7 +336,7 @@ def blatt2():
     mD, mT, mHe, mn = 2.014102, 3.016049, 4.002602, 1.008665
     m4 = 2                        # g Brennstoff
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4])
           + aufgabe(1, "Kernspaltung und Massendefekt", "sec-spaltung",
                     teil("a", l1.blatt())
                     + teil("b", f"Ergänze die Spaltgleichung: {nk(235, 92, 'U')} + {nk(1, 0, 'n')} → {nk(A1, 54, 'Xe')} + {nk('?', '?', 'Sr')} + {k1} {nk(1, 0, 'n')}. Schreibe die Rechnung für oben und unten auf.") + linien(2)

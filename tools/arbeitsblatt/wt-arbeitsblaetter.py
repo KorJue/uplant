@@ -161,7 +161,7 @@ def blatt1():
     mg, n8, h8, m8 = 50, 10, 2, 5
     tab2 = ('<table data-tabelle="dicke"><tr><th>d in m</th>' + "".join(f'<td class="mitte">{de(d, 1)}</td>' for d in DICKEN) + "</tr><tr><th>P in W</th>" + '<td class="leer"></td>' * len(DICKEN) + "</tr></table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5, l6])
           + aufgabe(1, "Drei Wege der Energie", "sec-wege",
                     '<div class="neben"><div>' + teil("a", l1.blatt())
                     + teil("b", "Abb. 1: Auf welchem Weg fließt die Energie bei A, B und C?") + linien(1)
@@ -345,7 +345,7 @@ def blatt2():
     tab4 = ('<table data-tabelle="entropie"><tr><th>E in kJ</th><th>heiß: T in K</th><th>kalt: T in K</th><th>S vorher in J/K</th><th>S nachher in J/K</th><th>neu in J/K</th></tr>'
             + "".join(f'<tr><td class="mitte">{e}</td><td class="mitte">{h}</td><td class="mitte">{k}</td><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>' for e, h, k in ENTROPIE) + "</table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5])
           + aufgabe(1, "Nur in eine Richtung", "sec-irreversibel",
                     teil("a", l1.blatt())
                     + '<div class="neben"><div>'

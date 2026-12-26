@@ -181,7 +181,7 @@ def blatt1():
             '<tr><th>Anteil im Licht</th>' + "".join(f'<td class="mitte">{de(anteil(50, d), 1)} %</td>' for _, _, d in TAGE) + "</tr>"
             '<tr><th>Taglänge in h</th>' + '<td class="leer"></td>' * len(TAGE) + "</tr></table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5])
           + aufgabe(1, "Tag und Jahr", "sec-umlauf",
                     teil("a", l1.blatt())
                     + teil("b", f"Der Mars ist heute {e1} Millionen km von der Erde entfernt. Wie viele Sekunden braucht ein Funkspruch (300.000 km/s) bis zu ihm? Wie viele Minuten sind das?") + linien(2)
@@ -329,7 +329,7 @@ def blatt2():
             + "".join(f'<tr><td>{n}</td><td class="mitte">{de(m, 1)}</td><td class="mitte">{de(l)}</td><td class="leer"></td><td class="leer"></td></tr>' for n, m, l in sterne) + "</table>")
     g7, v7 = 300, 3300
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe)
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5])
           + aufgabe(1, "Unser Sonnensystem im Maßstab", "sec-sonnensystem",
                     f"<p>In einem Modell ist die Sonne (Durchmesser 1.392.700 km) ein Ball mit {cm} cm Durchmesser.</p>"
                     + teil("a", "Für wie viele Kilometer steht 1 cm im Modell? Ergänze danach die Tabelle.") + linien(1) + tab1

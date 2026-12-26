@@ -75,6 +75,10 @@ Blättern zur Lernkontrolle der Terme:
   `.blatt`; `blatt.js` misst jede Seite für sich.
 * **Fachbegriffe zum Einsetzen** in einem Kasten oben. Lückentexte entstehen über `Lueckentext`: Die Antworten stehen mit dem
   Text zusammen, jede muss im Kasten stehen, und das Lösungsblatt nennt genau diese Wörter in dieser Reihenfolge.
+  **Der Kasten steht nie in der Reihenfolge der Lücken** (Vorgabe des Projektinhabers): `begriffe_kasten(begriffe, [l1, l2, …])`
+  bekommt alle Lückentexte in der Reihenfolge des Blatts (und Begriffslisten von Abbildungen, die beschriftet werden) und mischt mit
+  `mische_begriffe()` so, dass kein Lückentext seine Lösungen der Reihe nach im Kasten findet — mit festem Startwert, jeder Bau
+  ergibt also dasselbe Blatt. Geprüft von `tests/test-wortspeicher.js`, auch im PDF.
 * **Nummerierte Aufgaben** mit Abbildungen zum Beschriften, Tabellen zum Ausfüllen und Koordinatensystemen zum Einzeichnen;
   jede Aufgabe nennt in `data-abschnitt` den Abschnitt der Seite, den sie abfragt. Ein **Merke-Kasten** mit Abbildung, am
   Ende **Hinweise zum Nachschlagen** — Verweise nach außen nur, wenn sie geprüft sind (die Vorlage), sonst auf die Abschnitte
