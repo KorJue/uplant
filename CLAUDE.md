@@ -99,8 +99,8 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   stehen in `<span class="gr">`: Die Überschriften sind in Großbuchstaben gesetzt, und aus φ würde
   Φ, aus μ ein Μ, aus π ein Π.
 * **Hinweise für Lehrkräfte** in einer eigenen Datei nach dem festen Bauplan (§ 4).
-* **Wortspeicher gemischt:** Auf Arbeitsblättern mit Lückentext stehen die Begriffe zum Einsetzen nie in der Reihenfolge der
-  Lücken (§ 4, „Wortspeicher zu Lückentexten“).
+* **Wortspeicher und Auswahllisten gemischt:** Auf Arbeitsblättern steht, was zum Einsetzen oder Zuordnen angeboten wird, nie in der
+  Reihenfolge der Lösung (§ 4, „Wortspeicher zu Lückentexten“).
 * **Menükarte** mit Titel (und Symbol), `hidden` und `data-section` (§ 4).
 * **Eigene fachliche Prüfung**, die unabhängig nachrechnet und die Zeichnungen aus dem SVG
   zurückliest (§ 6); Streuungsschranken gemessen; **Gegenproben über alle Prüfteile** (Zeichnung,
@@ -316,9 +316,12 @@ keinem Lückentext stehen die Lösungen im Kasten in der Reihenfolge der Lücken
 nicht nebeneinander, auch nicht vertauscht; der Kasten beginnt nicht mit der ersten und endet nicht mit der letzten Lösung; und nur
 etwa die Hälfte aller Wortpaare steht richtig herum, damit er auch rückwärts gelesen nicht hilft. Dasselbe gilt für Begriffe, mit
 denen eine Abbildung beschriftet wird. `begriffe_kasten()` in `tools/arbeitsblatt/ta-arbeitsblaetter.py` mischt nach diesen Regeln
-und bekommt dafür alle Lückentexte des Blatts in ihrer Reihenfolge; die Liste `begriffe` darf im Skript also geordnet stehen. Wer
-einen Wortspeicher auf anderem Weg setzt, benutzt `mische_begriffe()`. `tests/test-wortspeicher.js` findet neue Blätter selbst und
-prüft die Reihenfolge auch im PDF.
+und bekommt dafür alle Lückentexte des Blatts in ihrer Reihenfolge; die Liste `begriffe` darf im Skript also geordnet stehen.
+**Ebenso jede Liste im Aufgabentext, aus der ausgewählt oder zugeordnet wird** (Vorgabe des Projektinhabers): Die Schritte einer
+Umformung („Terme vereinfachen“, Aufgabe 4) stehen gemischt da, und der Text sagt, dass sie durcheinander stehen. Dafür gibt es
+`auswahl()`; beides steht in `tools/arbeitsblatt/mischen.py`, wer einen Wortspeicher auf anderem Weg setzt, benutzt
+`mische_begriffe()` von dort. `tests/test-wortspeicher.js` findet neue Blätter selbst, prüft die Reihenfolge auch im PDF und schlägt
+an, wenn eine Aufzählung im Aufgabentext ohne `auswahl()` dieselbe Reihenfolge hat wie die Lösung.
 
 **Arbeitsblätter mit Lösungen der Physik** (Einheit Thermische Ausdehnung, Vorgabe des Projektinhabers mit eigener Vorlage
 für die Aggregatzustände): Arbeitsblatt über **zwei** Seiten A4 hoch, Lösungen über eine; Fachbegriffe zum Einsetzen, nummerierte

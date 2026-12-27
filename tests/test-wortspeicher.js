@@ -1,4 +1,4 @@
-// Prüfung der Wortspeicher auf den Arbeitsblättern (Vorgabe des Projektinhabers, siehe CLAUDE.md, § 4).
+// Prüfung der Wortspeicher und Auswahllisten auf den Arbeitsblättern (Vorgabe des Projektinhabers, siehe CLAUDE.md, § 4).
 //
 // Die Fachbegriffe zum Einsetzen dürfen nicht in der Reihenfolge der Lücken stehen — sonst schreibt man sie nur ab. Je Blatt
 // mit Lückentexten wird verlangt:
@@ -11,8 +11,13 @@
 //   * Das PDF zeigt genau diese Reihenfolge. Die Prüfungen der Einheiten vergleichen PDF und Skript nur Zeichen für Zeichen
 //     ohne Reihenfolge — ein altes PDF mit der verräterischen Folge fiele dort nicht auf.
 //
-// Neue Blätter findet die Prüfung selbst: Sie erzeugt jedes tools/arbeitsblatt/*-arbeitsblaetter.py neu, das Lücken setzt, und
-// sieht in jedem Arbeitsblatt-PDF nach, ob dort ein Wortspeicher steht, den sie noch nicht kennt.
+// Für eine Liste zum Auswählen im Aufgabentext (Schritte einer Umformung: „ordnen, zusammenfassen …“) gilt dasselbe, gemessen an der
+// Reihenfolge, in der das Lösungsblatt die Einträge nennt. Der Baustein auswahl() mischt sie. Steht eine Aufzählung ohne ihn im
+// Aufgabentext und nennt die Lösung derselben Aufgabe ihre Einträge in derselben Reihenfolge, schlägt die Prüfung an; Aufzählungen,
+// die nichts verraten (der Arbeitsauftrag selbst), stehen mit Begründung in KEINE_AUSWAHL.
+//
+// Neue Blätter findet die Prüfung selbst: Sie erzeugt jedes tools/arbeitsblatt/*-arbeitsblaetter.py neu und sieht in jedem
+// Arbeitsblatt-PDF nach, ob dort ein Wortspeicher steht, den sie noch nicht kennt.
 
 "use strict";
 
@@ -30,6 +35,10 @@ const { pruefe } = bericht;
 const WURZEL = path.resolve(__dirname, "..");
 const SKRIPTE = path.join(WURZEL, "tools", "arbeitsblatt");
 const KASTEN = /Fachbegriffe zum Einsetzen|Wortspeicher|Wörter zum Einsetzen|Begriffe zum Einsetzen/;
+
+// Aufzählungen im Aufgabentext, die in der Lösung in derselben Reihenfolge stehen und trotzdem nichts verraten:
+// { "a, b, c": "warum das keine Auswahl ist" }. Bisher gibt es keine.
+const KEINE_AUSWAHL = {};
 
 function pdfs(ordner) {
   return fs.readdirSync(ordner, { withFileTypes: true }).flatMap((e) => {
@@ -60,6 +69,25 @@ function verrat(kasten, folgen) {
   return maengel;
 }
 
+// Stelle eines Eintrags in einem Text, nur als ganzes Wort; −1, wenn er fehlt.
+function stelleVon(text, eintrag) {
+  return text.search(new RegExp(`(?<![\\p{L}\\d])${eintrag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d])`, "iu"));
+}
+
+// Aufzählungen mit mindestens drei Einträgen aus Wörtern („a, b, c“, „a · b · c“, „a, b und c“), nicht aus Zahlen oder Termen.
+function aufzaehlungen(text) {
+  const aus = [];
+  for (const stueck of text.split(/[.:;?!()„“]| [–—] /)) {
+    const teile = stueck.split(/, | · | und | oder /).map((t) => t.trim());
+    let kette = [];
+    for (const t of [...teile, ""]) {
+      if (/^[\p{L}][\p{L} -]{2,40}$/u.test(t) && t.split(" ").length <= 4) kette.push(t);
+      else { if (kette.length >= 3) aus.push(kette); kette = []; }
+    }
+  }
+  return aus;
+}
+
 (async () => {
   // Die Regel selbst: Dieselbe Reihenfolge, rückwärts und nur nach hinten gerückt müssen auffallen, eine gemischte nicht.
   const muster = [["a", "b", "c"], ["d", "e"], ["f", "g", "h"]];
@@ -68,12 +96,16 @@ function verrat(kasten, folgen) {
   pruefe(verrat([..."efghabcd"], muster).length > 0, "Selbsttest: verschobene Lösungen fallen nicht auf");
   pruefe(verrat([..."ecgahfdb"], muster).length === 0, "Selbsttest: eine gemischte Reihenfolge wird abgelehnt");
 
+  pruefe(JSON.stringify(aufzaehlungen("Schreibe, was du tust (Produkt vereinfachen, Klammer auflösen, ordnen, zusammenfassen).")) ===
+    '[["Produkt vereinfachen","Klammer auflösen","ordnen","zusammenfassen"]]', "Selbsttest: die Aufzählung in Klammern wird nicht erkannt");
+
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "uplant-wortspeicher-"));
   const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
   const gesehen = new Set();
+  let listenGesehen = 0;
   try {
-    const skripte = fs.readdirSync(SKRIPTE).filter((d) => /^\w+-arbeitsblaetter\.py$/.test(d) && /Lueckentext|luecke\(/.test(fs.readFileSync(path.join(SKRIPTE, d), "utf8")));
-    pruefe(skripte.length >= 6, `nur ${skripte.length} Skripte mit Lückentexten gefunden`);
+    const skripte = fs.readdirSync(SKRIPTE).filter((d) => /^\w+-arbeitsblaetter\.py$/.test(d));
+    pruefe(skripte.length >= 9, `nur ${skripte.length} Skripte für Arbeitsblätter gefunden`);
     await Promise.all(skripte.map((s) => lauf("python3", [path.join(SKRIPTE, s), "--aus", tmp], { cwd: SKRIPTE })
       .catch((e) => pruefe(false, `${s} bricht ab — ${String(e.stderr || e.message).trim().split("\n").pop()}`))));
 
@@ -88,12 +120,55 @@ function verrat(kasten, folgen) {
         lose: [...document.querySelectorAll(".luecke")].filter((l) => !l.closest(".lueckentext")).length,
         antworten: [...document.querySelectorAll(".antworten")].map((a) => a.textContent.replace(/\s+/g, " ").trim()),
         pfeile: [...document.querySelectorAll("[data-uebergang][data-begriff]")].map((p) => p.dataset.begriff),
+        // Je Aufgabe der Text und die mit auswahl() gesetzten Listen; das Lösungsblatt der Physik trennt nur mit Überschriften.
+        aufgaben: (() => {
+          const aus = {};
+          const nimm = (nr, e) => {
+            const k = e.cloneNode(true);
+            k.querySelectorAll("svg, table").forEach((x) => x.remove());
+            const listen = [...k.querySelectorAll(".auswahl")].map((a) => a.textContent.split(",").map((t) => t.trim()));
+            k.querySelectorAll(".auswahl").forEach((a) => a.replaceWith(" ; "));
+            k.querySelectorAll(".luecke, h2").forEach((l) => l.replaceWith(" ; "));
+            aus[nr] = aus[nr] || { text: "", listen: [] };
+            aus[nr].text += " ; " + k.textContent.replace(/\s+/g, " ");
+            aus[nr].listen.push(...listen);
+          };
+          const abschnitte = [...document.querySelectorAll("[data-nr]")];
+          if (abschnitte.length) abschnitte.forEach((a) => nimm(a.dataset.nr, a));
+          else {
+            let nr = null;
+            for (const e of document.querySelectorAll(".loesung > *")) {
+              const m = e.tagName === "H2" && e.textContent.match(/^Aufgabe (\d+)/);
+              if (m) nr = m[1];
+              else if (nr) nimm(nr, e);
+            }
+          }
+          return aus;
+        })(),
       }));
     };
 
     for (const [datei, ziel] of listen.filter(([d]) => !/-loesung\.html$/.test(d))) {
       const wo = ziel.split("/").slice(-2).join("/");
       const A = await lies(datei), L = await lies(datei.replace(".html", "-loesung.html"));
+      for (const [nr, a] of Object.entries(A.aufgaben)) {
+        const loesung = (L.aufgaben[nr] || { text: "" }).text;
+        pruefe(loesung.length > 0, `${wo}, Aufgabe ${nr}: auf dem Lösungsblatt nicht gefunden`);
+        for (const liste of a.listen) {
+          listenGesehen++;
+          const folge = [...liste].sort((x, y) => stelleVon(loesung, x) - stelleVon(loesung, y));
+          for (const e of liste) pruefe(stelleVon(loesung, e) >= 0, `${wo}, Aufgabe ${nr}: „${e}“ steht zur Auswahl, kommt in der Lösung aber nicht vor`);
+          const maengel = verrat(liste, [folge]);
+          pruefe(maengel.length === 0, `${wo}, Aufgabe ${nr}: Liste zum Auswählen (${liste.join(", ")}): ${maengel.join("; ")}`);
+          const { stdout } = await lauf("pdftotext", [path.join(WURZEL, ziel), "-"]);
+          pruefe(stdout.replace(/\s+/g, " ").includes(liste.join(", ")), `${wo}, Aufgabe ${nr}: das PDF zeigt die Liste zum Auswählen nicht in dieser Reihenfolge (${liste.join(", ")}) — neu bauen: node tools/arbeitsblatt/blatt.js`);
+        }
+        for (const liste of aufzaehlungen(a.text)) {
+          const plaetze = liste.map((e) => stelleVon(loesung, e));
+          if (plaetze.some((x, i) => x < 0 || (i && x <= plaetze[i - 1])) || KEINE_AUSWAHL[liste.join(", ")]) continue;
+          pruefe(false, `${wo}, Aufgabe ${nr}: „${liste.join(", ")}“ steht in der Reihenfolge der Lösung — mit auswahl() mischen oder in KEINE_AUSWAHL begründen`);
+        }
+      }
       if (!A.luecken.length && !A.kasten.length && !A.lose) continue;
       gesehen.add(ziel);
       pruefe(A.lose === 0, `${wo}: ${A.lose} Lücken stehen außerhalb eines Lückentexts`);
@@ -127,6 +202,7 @@ function verrat(kasten, folgen) {
       const ziel = path.relative(WURZEL, p);
       if (KASTEN.test(stdout)) pruefe(gesehen.has(ziel), `${ziel}: das PDF hat einen Wortspeicher, den kein Skript mit Lückentexten erzeugt`);
     }));
+    pruefe(listenGesehen >= 1, "keine Liste zum Auswählen geprüft — auf dem Blatt „Terme vereinfachen“ steht eine");
     pruefe(gesehen.size >= 15, `nur ${gesehen.size} Arbeitsblätter mit Wortspeicher geprüft`);
   } finally {
     await browser.close();
