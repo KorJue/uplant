@@ -50,7 +50,8 @@ Diese Liste fasst zusammen, was der Projektinhaber für die bisherigen Seiten ve
 den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht fertig.
 
 * **Inhalt wie im Lehrbuch**, in einer Reihenfolge ohne Vorgriff (§ 1) und ohne Stoff aus späteren
-  Jahrgängen. Für MSS 13 (Stochastik) gilt die Darstellung und Schreibweise von **Bigalke/Köhler**
+  Jahrgängen. In der Physik der Klassen 7–10 ist der Lehrplan Rheinland-Pfalz verbindlich
+  (`physik/lehrplan-7-10.md`, § 5). Für MSS 13 (Stochastik) gilt die Darstellung und Schreibweise von **Bigalke/Köhler**
   in erster Linie, die von **Fundamente der Mathematik** daneben, wo sie abweicht (Kasten
   `notation-box`, z. B. B(n; p; k) neben B<sub>n;p</sub>(k)). Die Seite **nennt Bigalke/Köhler
   nicht** im Text — kein „Bigalke/Köhler legen … hin“, auch nicht in der Formelsammlung (Vorgabe
@@ -620,6 +621,21 @@ und Dynamische Prozesse unter `physik/klasse-8/`, Atombau und ionisierende Strah
 unter `physik/klasse-9/`, Wärmetransporte und ihre Beeinflussung unter `physik/klasse-10/`); für TF 9 bis TF 12 steht die Klasse noch aus
 und wird erfragt, nicht angenommen. Eine Einheit für Klasse 7 braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
 Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel hinausgehen).
+
+**Lehrplan Physik Rheinland-Pfalz, Klassenstufen 7 bis 9/10 (2014)** (Vorgabe des Projektinhabers: für die Arbeit verwenden): Er ist die
+verbindliche Grundlage jeder Physikeinheit; das Schulbuch-Verzeichnis gibt die Gliederung. Der Auszug `physik/lehrplan-7-10.md` nennt je
+Themenfeld Intention, Kompetenzen, Teilkonzepte und Fachbegriffe (**verbindlich**) und mögliche Vertiefungen (nicht verbindlich), mit
+Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 8. Für die Arbeit heißt das:
+* **Eine neue Einheit beginnt mit ihrem Themenfeld im Auszug.** Jede verbindliche Kompetenz und jedes Teilkonzept bekommt einen Ort auf
+  einer Seite, jeder Fachbegriff wird in einem Pflichtteil benutzt und erklärt; was Vertiefung ist, wird eher optional. Was eine Seite
+  nicht leisten kann (Schülerversuche, Präsentationen), steht in den Hinweisen für Lehrkräfte unter „Vorschlag für den Unterricht“.
+* **Nichts dem Lehrplan zuschreiben, was dort nicht steht** (§ 1). Der Lehrplan-Punkt in den Hinweisen nennt Themenfeld, Titel und Seiten,
+  dann, was verbindlich ist und in welchem Abschnitt es steht, was Vertiefung ist, was darüber hinausgeht und was die Seite offenlässt.
+* **Der Abgleich wird mitgezogen**, sobald eine Lücke geschlossen ist oder eine Einheit dazukommt (Zeile „Auf uplant“, „Abgleich“). Ein
+  Fachbegriff, der auf den Pflichtteilen fehlt, steht unter „Begriffe offen“ — zurzeit die Wärmepumpe in TF 8, die nur optional vorkommt.
+* Leitlinien, die jede Einheit betreffen (S. 92–95): Kraft als Maß einer Wechselwirkung; Strom – Antrieb – Widerstand in TF 6, 8 und 9
+  als dasselbe Konzept; Zusammenhänge erst in Worten, dann als Formel.
+`tests/physik/test-lehrplan.js` prüft Fachbegriffe, Zuordnung und die Lehrplan-Punkte der Hinweise.
 
 Die **Physikseiten** (`physik/`, Klasse 8 bis 10; hier zuerst am Beispiel der Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
 Bauplan und derselben Arbeitsanweisung wie die Mathematikseiten: Kontrollfrage je Abschnitt, Vernetzung,
