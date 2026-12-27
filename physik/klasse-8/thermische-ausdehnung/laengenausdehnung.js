@@ -13,9 +13,9 @@
 // (§ 1: Die Zeichnung darf nicht stillschweigend übertreiben). Die Übungsaufgaben stehen in
 // laengenausdehnung-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, eingesetzt, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
-import { bruch, diagramm, linienzug, punkt } from "./gemeinsam.js?v=2";
-import { AUFGABEN } from "./laengenausdehnung-aufgaben.js?v=2";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, eingesetzt, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=3";
+import { bruch, diagramm, linienzug, punkt } from "./gemeinsam.js?v=3";
+import { AUFGABEN } from "./laengenausdehnung-aufgaben.js?v=3";
 
 const ALPHA = { aluminium: ["Aluminium", 0.023], kupfer: ["Kupfer", 0.017], stahl: ["Stahl", 0.012], beton: ["Beton", 0.012], glas: ["Glas", 0.009] };
 const MMK = bruch("mm", "m · K");

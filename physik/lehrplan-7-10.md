@@ -104,9 +104,8 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 **Abgleich**
 
-* Da: Ausdehnung als Messreihe, Messuhr und Bimetall für kleine Effekte, Teilchenmodell und Aggregatzustände, absoluter Nullpunkt.
-* **Fehlt (verbindlich):** die Grenzen des einfachen Teilchenmodells. Die Anomalie des Wassers steht nur als Hinweis im optionalen
-  Abschnitt 7 der Längenausdehnung, Gummi gar nicht.
+* Da: Ausdehnung als Messreihe, Messuhr und Bimetall für kleine Effekte, Teilchenmodell und Aggregatzustände, absoluter Nullpunkt; die
+  Grenzen des einfachen Teilchenmodells an Wasser und Gummi (Aggregatzustände, Abschnitt 4).
 * Geht darüber hinaus: Boyle-Mariotte, Amontons, allgemeine Gasgleichung, Energie bei den Übergängen (Vorgabe des Projektinhabers).
 
 ## TF 4 — Dynamische Phänomene

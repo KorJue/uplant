@@ -1,16 +1,18 @@
-// Die acht Übungsaufgaben zu „Aggregatzustände“ — zwei je Stufe: die Kelvin-Skala aus Abschnitt 2 und die
-// Energie je Kilogramm aus Abschnitt 3 (die Teilchenbewegung und die Energiemulde sind Modelle zum Verstehen,
+// Die zwölf Übungsaufgaben zu „Aggregatzustände“ — drei je Stufe: die Kelvin-Skala aus Abschnitt 2, die
+// Energie je Kilogramm aus Abschnitt 3 und das Volumen von Wasser und Eis aus Abschnitt 4 (die Teilchenbewegung und die Energiemulde sind Modelle zum Verstehen,
 // nicht zum Rechnen; K1 verbindet Energie und Bindung):
-//   einfach   — Celsius und Kelvin (Abschnitt 2); Wasser erwärmen
-//   mittel    — Eis erwärmen und schmelzen; Wasser erwärmen und verdampfen
-//   schwierig — wie viel Eis? (Umkehr, mit Probe); welche Endtemperatur? (Umkehr, mit Probe)
-//   komplex   — Dampf kondensiert und schmilzt Eis (mit der Bindungsenergie, Abschnitt 4); Schmelzdauer auf der Herdplatte
+//   einfach   — Celsius und Kelvin (Abschnitt 2); Wasser erwärmen; Volumen von Wasser um 4 °C (Abschnitt 4)
+//   mittel    — Eis erwärmen und schmelzen; Wasser erwärmen und verdampfen; die Flasche im Gefrierfach (Abschnitt 4)
+//   schwierig — wie viel Eis? (Umkehr, mit Probe); welche Endtemperatur? (Umkehr, mit Probe); wie viel
+//               Wasser darf hinein? (Umkehr, mit Probe, Abschnitt 4)
+//   komplex   — Dampf kondensiert und schmilzt Eis (ohne die optionale Bindungsenergie, Abschnitt 5); Schmelzdauer auf der
+//               Herdplatte; das Steigrohr (Abschnitt 4)
 //
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen oder trifft einer die Lösung,
 // steht an der Stelle NaN (siehe CLAUDE.md, „Die Kollisionsprüfung“). Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen.
 
-import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=2";
+import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=3";
 
 // Energie je Kilogramm (kJ) und je Kilogramm und Kelvin (kJ/K) — wie in der Tabelle der Seite.
 const C_EIS = 2.1, Q_S = 334, C_W = 4.19, Q_V = 2256;
@@ -250,7 +252,7 @@ const K1_KANDIDATEN = spaeter(() => [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.75, 0
 const K1 = {
   schwierigkeit: "komplex",
   titel: "Dampf schmilzt Eis",
-  // Gehört zu Abschnitt 3, nicht zur Bindungsenergie (4): Die ist optional, und nichts Pflichtiges darf sie
+  // Gehört zu Abschnitt 3, nicht zur Bindungsenergie (5): Die ist optional, und nichts Pflichtiges darf sie
   // verlangen. Die Begründung in der Musterlösung kommt mit dem Teilchenmodell aus Abschnitt 1 aus.
   abschnitt: "sec-uebergaenge",
   generate() {
@@ -305,4 +307,139 @@ const K2 = {
   },
 };
 
-export const AUFGABEN = [E1, E2, M1, M2, S1, S2, K1, K2];
+// ---------- E3: Wasser um 4 °C ----------
+
+// 1 kg Wasser nimmt 1000 ml und so viele mm³ ein, bei 0 °C bis 12 °C — wie auf der Seite (Abschnitt 4).
+const WASSER_MM3 = [157, 98, 57, 33, 25, 33, 57, 96, 149, 216, 297, 392, 500];
+const e3Fehler = ({ t1, t2 }) => {
+  const a = WASSER_MM3[t1], b = WASSER_MM3[t2];
+  return [
+    [a - b, b < a ? "Das Vorzeichen fehlt: Das Volumen wird kleiner, also gehört ein Minus vor die Zahl. ΔV = Volumen nachher − Volumen vorher." : "Falsch herum abgezogen: ΔV = Volumen nachher − Volumen vorher. Hier wird das Volumen größer."],
+    [a + b, "Gefragt ist der Unterschied der beiden Volumen, nicht ihre Summe."],
+    [t2 - t1, "Das ist die Temperaturänderung. Gefragt ist, wie sich das Volumen ändert."],
+  ];
+};
+const E3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  // Gleiches Volumen (3 °C und 5 °C, 2 °C und 6 °C) bleibt draußen: Dort wäre das falsche Vorzeichen nicht zu erkennen.
+  for (let t1 = 0; t1 < 12; t1++) for (let t2 = t1 + 1; t2 <= 12; t2++) if (WASSER_MM3[t1] !== WASSER_MM3[t2]) l.push({ t1, t2 });
+  return l;
+});
+const E3 = {
+  schwierigkeit: "einfach",
+  titel: "Wasser um 4 °C",
+  abschnitt: "sec-grenzen",
+  generate() {
+    const v = ohneKollision(E3_KANDIDATEN(), (v) => [WASSER_MM3[v.t2] - WASSER_MM3[v.t1], ...e3Fehler(v).map((x) => x[0])]);
+    const { t1, t2 } = v, a = WASSER_MM3[t1], b = WASSER_MM3[t2];
+    return {
+      promptHtml: `1 kg Wasser nimmt bei ${num(t1)} °C ein Volumen von 1000 ml + ${num(a)} mm³ ein und bei ${num(t2)} °C ein Volumen von 1000 ml + ${num(b)} mm³. Um wie viele mm³ ändert sich das Volumen, wenn man das Wasser von ${num(t1)} °C auf ${num(t2)} °C erwärmt? (Wird es kleiner, gib eine negative Zahl ein.)`,
+      correct: b - a, tolerance: 0.001,
+      hinweis: hinweisAus(e3Fehler(v), 0.001),
+      tipps: ["Die 1000 ml sind beide Male gleich — vergleiche nur die mm³ dahinter.", "ΔV = Volumen nachher − Volumen vorher"],
+      musterloesungHtml: `ΔV = ${num(b)} mm³ − ${num(a)} mm³ = <strong>${num(b - a)} mm³</strong><br>` +
+        (b < a ? "Das Volumen wird kleiner, obwohl das Wasser wärmer wird: die Anomalie des Wassers." : t1 >= 4 ? "Über 4 °C dehnt sich Wasser beim Erwärmen aus wie andere Stoffe." : "Bis 4 °C zieht sich das Wasser zusammen, danach dehnt es sich aus — hier überwiegt das Ausdehnen."),
+    };
+  },
+};
+
+// ---------- M3: Die Flasche im Gefrierfach ----------
+
+const EIS_FAKTOR = 1.09;                    // Eis braucht rund 1,09-mal so viel Platz wie das Wasser, aus dem es entsteht
+const m3Fehler = ({ V }) => [
+  [V * (EIS_FAKTOR - 1), "Das ist nur, was dazukommt. Gefragt ist das ganze Volumen des Eises."],
+  [V / EIS_FAKTOR, "Geteilt statt malgenommen: Eis braucht mehr Platz als das Wasser, nicht weniger."],
+  [V * (2 - EIS_FAKTOR), "Beim Gefrieren wird das Volumen größer, nicht kleiner: 9 % kommen dazu."],
+  [V, "Die Teilchen bleiben gleich viele, aber im Eis bilden sie ein weites Gitter mit Löchern: Das Volumen wird größer."],
+];
+const M3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (let V = 100; V <= 2000; V += 50) l.push({ V });
+  return l;
+});
+const M3 = {
+  schwierigkeit: "mittel",
+  titel: "Die Flasche im Gefrierfach",
+  abschnitt: "sec-grenzen",
+  generate() {
+    const v = ohneKollision(M3_KANDIDATEN(), (v) => [v.V * EIS_FAKTOR, ...m3Fehler(v).map((x) => x[0])], 0.02);
+    const { V } = v, E = V * EIS_FAKTOR;
+    return {
+      promptHtml: `Eine Flasche mit ${num(V)} ml Wasser liegt im Gefrierfach. Wasser braucht nach dem Gefrieren 1,09-mal so viel Platz. Welches Volumen (in ml) hat das Eis?`,
+      correct: r2(E), tolerance: TOL,
+      hinweis: hinweisAus(m3Fehler(v)),
+      tipps: ["Braucht Eis mehr oder weniger Platz als Wasser?", "Volumen des Eises = Volumen des Wassers · 1,09"],
+      musterloesungHtml: `${num(V)} ml · 1,09 = <strong>${zwei(E)} ml</strong><br>Das Eis braucht ${zwei(E - V)} ml mehr als das Wasser — war die Flasche voll, platzt sie.`,
+    };
+  },
+};
+
+// ---------- S3: Wie viel Wasser darf hinein? (Umkehraufgabe mit Probe) ----------
+
+const s3Fehler = ({ F }) => [
+  [F * EIS_FAKTOR, "Malgenommen statt geteilt: Das Wasser muss weniger sein als der Platz in der Dose, damit das Eis hineinpasst."],
+  [F - F * (EIS_FAKTOR - 1), "9 % vom Volumen der Dose abzuziehen trifft es nicht genau: Die 9 % kommen auf das Wasser dazu, nicht auf die Dose. Teile durch 1,09."],
+  [F, "Dann ist die Dose schon mit Wasser voll — beim Gefrieren wird es mehr."],
+  [F - F / EIS_FAKTOR, "So viel muss oben frei bleiben. Gefragt ist, wie viel Wasser hineindarf."],
+];
+const S3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (let V = 100; V <= 2000; V += 50) { const F = V * EIS_FAKTOR; if (glatt(F, 1)) l.push({ V, F: Math.round(F * 10) / 10 }); }
+  return l;
+});
+const S3 = {
+  schwierigkeit: "schwierig",
+  titel: "Wie viel Wasser darf hinein?",
+  abschnitt: "sec-grenzen",
+  generate() {
+    const v = ohneKollision(S3_KANDIDATEN(), (v) => [v.V, ...s3Fehler(v).map((x) => x[0])], 0.02);
+    const { V, F } = v;
+    return {
+      promptHtml: `In eine Dose passen genau ${num(F, 1)} ml. Wasser braucht nach dem Gefrieren 1,09-mal so viel Platz. Wie viel ml Wasser darf man höchstens einfüllen, damit das Eis noch in die Dose passt?`,
+      correct: V, tolerance: TOL,
+      hinweis: hinweisAus(s3Fehler(v)),
+      tipps: ["Das Eis darf höchstens so viel Platz brauchen, wie in der Dose ist.", "Volumen des Wassers · 1,09 = Volumen der Dose — rückwärts wird geteilt."],
+      musterloesungHtml: `${num(F, 1)} ml : 1,09 = <strong>${num(V)} ml</strong><br><em>Probe:</em> ${num(V)} ml · 1,09 = ${num(V * EIS_FAKTOR, 1)} ml ✓`,
+    };
+  },
+};
+
+// ---------- K3: Das Steigrohr ----------
+
+const k3Fehler = ({ m, A, t1, t2 }) => {
+  const a = WASSER_MM3[t1], b = WASSER_MM3[t2], u = WASSER_MM3[4], h = (m * (b - a)) / A;
+  return [
+    [-h, "Falsch herum: Steht der Spiegel nachher höher, ist die Zahl positiv, sonst negativ. Rechne Volumen nachher − Volumen vorher."],
+    // Der ganze Weg auf dem Rohr: erst hinunter bis 4 °C, dann hinauf.
+    [(m * (a - u + b - u)) / A, "Das ist der ganze Weg des Spiegels, erst hinunter bis 4 °C und dann hinauf. Gefragt ist nur, wo er am Ende im Vergleich zum Anfang steht."],
+    [m === 1 ? NaN : (b - a) / A, `Das gilt für 1 kg. Im Kolben sind aber ${num(m, 1)} kg Wasser.`],
+    [m * (b - a), "Das ist die Änderung des Volumens in mm³. Die Höhe bekommst du, wenn du durch die Querschnittsfläche teilst."],
+    [(m * (b - u)) / A, `Der Anfang liegt bei ${num(t1)} °C, nicht bei 4 °C.`],
+  ];
+};
+const K3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const m of [0.5, 1, 2, 3]) for (const A of [4, 5, 10, 20]) for (const t1 of [0, 1, 2, 3]) for (let t2 = 5; t2 <= 12; t2++) {
+    if (WASSER_MM3[t1] !== WASSER_MM3[t2] && glatt((m * (WASSER_MM3[t2] - WASSER_MM3[t1])) / A, 2)) l.push({ m, A, t1, t2 });
+  }
+  return l;
+});
+const K3 = {
+  schwierigkeit: "komplex",
+  titel: "Das Steigrohr",
+  abschnitt: "sec-grenzen",
+  generate() {
+    const v = ohneKollision(K3_KANDIDATEN(), (v) => [(v.m * (WASSER_MM3[v.t2] - WASSER_MM3[v.t1])) / v.A, ...k3Fehler(v).map((x) => x[0])], 0.02);
+    const { m, A, t1, t2 } = v, a = WASSER_MM3[t1], b = WASSER_MM3[t2], dV = m * (b - a), h = dV / A;
+    return {
+      promptHtml: `In einem Kolben mit Steigrohr sind ${num(m, 1)} kg Wasser. Es wird von ${num(t1)} °C auf ${num(t2)} °C erwärmt. Jedes Kilogramm nimmt bei ${num(t1)} °C 1000 ml + ${num(a)} mm³ ein, bei 4 °C 1000 ml + ${num(WASSER_MM3[4])} mm³ und bei ${num(t2)} °C 1000 ml + ${num(b)} mm³. Das Rohr hat eine Querschnittsfläche von ${num(A)} mm². Um wie viele mm steht der Wasserspiegel am Ende höher als am Anfang? (Steht er tiefer, gib eine negative Zahl ein.)`,
+      correct: r2(h), tolerance: TOL,
+      hinweis: hinweisAus(k3Fehler(v)),
+      tipps: ["Nur Anfang und Ende zählen: Um wie viele mm³ ändert sich das Volumen von 1 kg — und von allen?", "Höhe = Volumenänderung in mm³ : Querschnittsfläche in mm²"],
+      musterloesungHtml: `Für 1 kg: ${num(b)} mm³ − ${num(a)} mm³ = ${num(b - a)} mm³<br>Für ${num(m, 1)} kg: ${num(m, 1)} · ${b < a ? `(${num(b - a)})` : num(b - a)} mm³ = ${num(dV, 1)} mm³<br>Höhe: ${num(dV, 1)} mm³ : ${num(A)} mm² = <strong>${zwei(h)} mm</strong><br>` +
+        `Dazwischen war der Spiegel tiefer: Bei 4 °C braucht das Wasser am wenigsten Platz.`,
+    };
+  },
+};
+
+export const AUFGABEN = [E1, E2, E3, M1, M2, M3, S1, S2, S3, K1, K2, K3];

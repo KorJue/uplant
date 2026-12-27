@@ -50,10 +50,11 @@ export function zeige(mountId, svg) {
 const ZAHLFORMATE = new Map();
 function zahlformat(stellen) {
   let f = ZAHLFORMATE.get(stellen);
-  if (!f) ZAHLFORMATE.set(stellen, (f = new Intl.NumberFormat("de-DE", { maximumFractionDigits: stellen })));
+  if (!f) ZAHLFORMATE.set(stellen, (f = new Intl.NumberFormat("de-DE", { maximumFractionDigits: stellen, useGrouping: "min2" })));
   return f;
 }
-// Deutsche Schreibweise mit echtem Minuszeichen. Gerundet wird VOR der Ausgabe, damit −0,0001 nicht
+// Deutsche Schreibweise mit echtem Minuszeichen; vierstellige Zahlen ohne Tausenderpunkt wie im Text der Seiten (1000 ml,
+// 2256 kJ), erst ab fünf Stellen mit (10.000). Gerundet wird VOR der Ausgabe, damit −0,0001 nicht
 // als „−0“ erscheint.
 export function num(x, stellen = 4) {
   const f = Math.pow(10, stellen);

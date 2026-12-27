@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Aggregatzustände</h1>
-  <p>Ein Selbstlernpfad: fest, flüssig und gasförmig im Teilchenmodell, der absolute Nullpunkt und die Kelvin-Skala, die Übergänge zwischen den Aggregatzuständen, die Erwärmungskurve von Wasser und die Bindungsenergie — mit Kontrollfragen und acht Übungsaufgaben.</p>
+  <p>Ein Selbstlernpfad: fest, flüssig und gasförmig im Teilchenmodell, der absolute Nullpunkt und die Kelvin-Skala, die Übergänge zwischen den Aggregatzuständen, die Erwärmungskurve von Wasser, die Grenzen des Teilchenmodells und die Bindungsenergie — mit Kontrollfragen und zwölf Übungsaufgaben.</p>
 </header>
 
 <main class="menu-main">
@@ -31,6 +31,7 @@
       <li>die drei <span class="term">Aggregatzustände</span> im Teilchenmodell beschreiben — und was sich ändert, wenn es wärmer wird</li>
       <li>den <span class="term">absoluten Nullpunkt</span> mit dem Teilchenmodell erklären und Temperaturen zwischen Grad Celsius und <span class="term">Kelvin</span> umrechnen</li>
       <li>die <span class="term">Übergänge</span> zwischen den Aggregatzuständen benennen, die Erwärmungskurve von Wasser lesen und mit der Energie je Kilogramm rechnen</li>
+      <li>an Wasser und an Gummi begründen, dass das einfache Teilchenmodell <span class="term">Grenzen</span> hat, und mit dem Volumen von Wasser und Eis rechnen</li>
       <li>mit der <span class="term">Bindungsenergie</span> erklären, warum die Temperatur beim Schmelzen und Sieden stehen bleibt und warum sich Stoffe ausdehnen <span class="optional-marke">optional</span></li>
     </ul>
     <p class="hinweis-box">💡 Du brauchst <a href="../../../mathematik/grundwissen-5-10/01-groessen-und-rechnen/01-natuerliche-zahlen-und-groessen/index.html#sec-groessen">Größen und ihre Einheiten</a>, <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">proportionale Zuordnungen</a>, die <a href="laengenausdehnung.html#sec-messung">Temperaturänderung in Kelvin</a> aus Thema 1 und den <a href="gasgesetze.html#sec-gay-lussac">absoluten Nullpunkt und die Kelvin-Skala</a> aus Thema 2.</p>
@@ -59,7 +60,7 @@
     </div>
     <div class="achtung-box">
       <span class="box-label">Achtung — die Teilchen selbst werden nicht größer</span>
-      Wenn sich ein Körper beim Erwärmen ausdehnt, wachsen nicht die Teilchen. Sie bewegen sich heftiger und brauchen dadurch mehr Platz — ihr <em>Abstand</em> wird größer. Wie viel länger ein Körper dabei wird, hast du in <a href="laengenausdehnung.html">Thema 1 „Längenausdehnung“</a> berechnet; warum der Abstand wächst, zeigt der optionale Abschnitt 4.
+      Wenn sich ein Körper beim Erwärmen ausdehnt, wachsen nicht die Teilchen. Sie bewegen sich heftiger und brauchen dadurch mehr Platz — ihr <em>Abstand</em> wird größer. Wie viel länger ein Körper dabei wird, hast du in <a href="laengenausdehnung.html">Thema 1 „Längenausdehnung“</a> berechnet; warum der Abstand wächst, zeigt der optionale Abschnitt 5. Dass es Ausnahmen gibt, siehst du in Abschnitt 4.
     </div>
     <div class="quiz" id="quiz-teilchen"></div>
   </section>
@@ -145,10 +146,74 @@
     <div class="quiz" id="quiz-uebergaenge"></div>
   </section>
 
-  <!-- 4. Bindungsenergie: optional (Vorgabe des Projektinhabers). Die Energiemulde ist ein Modell für
+  <!-- 4. Grenzen des Teilchenmodells: verbindlich im Lehrplan (Themenfeld 3) — an Beispielen begründen, dass das
+       einfache Teilchenmodell nicht jede Beobachtung erklärt. -->
+  <section class="card" id="sec-grenzen">
+    <h2>4. Grenzen des Teilchenmodells — Wasser und Gummi</h2>
+    <p>Bisher waren die Teilchen runde Kugeln, die sich umso heftiger bewegen, je wärmer es wird. Dieses <span class="term">einfache Teilchenmodell</span> sagt voraus: Wärmer heißt mehr Bewegung, mehr Bewegung heißt mehr Abstand — also braucht jeder Stoff beim Erwärmen mehr Platz. Stimmt das immer? Zwei Messungen prüfen es.</p>
+
+    <h3>Erste Messung: Wasser zwischen 0 °C und 12 °C</h3>
+    <p>In einem Kolben ist genau 1 kg Wasser, oben steckt ein dünnes Steigrohr. Schon eine winzige Änderung des Volumens verschiebt dort den Wasserspiegel sichtbar: Volumen in Kubikmillimetern (1 ml = 1000 mm³) geteilt durch die Querschnittsfläche des Rohrs, hier 10 mm². Der Kolben ist aus Quarzglas, das sich fast nicht ausdehnt. Beginne bei 0 °C und erwärme Grad für Grad.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Temperatur ϑ: <input type="range" id="wa-t" min="0" max="12" step="1" value="0" style="vertical-align:middle;width:14rem"> <span id="wa-t-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="th-wrap" id="wa-mount"></div>
+      <div class="th-bilanz" id="wa-bilanz"></div>
+      <div id="wa-text" class="event-result"></div>
+    </div>
+
+    <h3>Was dem einfachen Modell fehlt: Teilchen, die ein Gitter mit Löchern bauen</h3>
+    <p>Wasserteilchen sind keine Kugeln, die überall gleich gut aneinander haften. Im Eis hält jedes Teilchen seine Nachbarn nur in bestimmten Richtungen fest — so entsteht ein weites Gitter mit Hohlräumen. Schmilzt das Eis, bricht das Gitter ein: Die Teilchenreihen rutschen in die Lücken. Zieh am Regler und zähle nach — es sind immer gleich viele Teilchen, und sie werden nicht kleiner.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Das Gitter bricht ein: <input type="range" id="gi-p" min="0" max="100" step="5" value="0" style="vertical-align:middle;width:14rem"> <span id="gi-p-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="gi-mount"></div>
+      <div class="th-bilanz" id="gi-bilanz"></div>
+      <div id="gi-text" class="event-result"></div>
+    </div>
+    <p>Beim Schmelzen bricht nicht alles auf einmal ein. Auch im Wasser von 0 °C hängen noch Reste des weiten Gitters zusammen. Zwischen 0 °C und 4 °C lösen sie sich weiter auf, und das spart mehr Platz, als die heftigere Bewegung zusätzlich braucht: Das Wasser zieht sich zusammen. Ab 4 °C überwiegt die Bewegung, und Wasser dehnt sich aus wie andere Stoffe auch.</p>
+
+    <h3>Zweite Messung: ein gespanntes Gummiband</h3>
+    <p>An einem Gummiband und an einem Kupferdraht hängt je ein Gewicht; beide sind bei 20 °C genau 20 cm lang. Rechts siehst du ein einzelnes Teilchen des Gummis: Es ist keine Kugel, sondern eine lange, verknäuelte Kette. Erwärme beide mit einem Föhn.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Temperatur ϑ: <input type="range" id="gu-t" min="20" max="80" step="10" value="20" style="vertical-align:middle;width:14rem"> <span id="gu-t-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="th-wrap" id="gu-mount"></div>
+      <div class="th-bilanz" id="gu-bilanz"></div>
+      <div id="gu-text" class="event-result"></div>
+    </div>
+
+    <div class="wissen-box">
+      <span class="box-label">Modelle haben Grenzen</span>
+      Ein Modell vereinfacht die Wirklichkeit für einen bestimmten Zweck. Sagt es etwas anderes voraus, als man misst, gilt die Messung. Dann verwirft man das Modell nicht gleich, sondern <strong>erweitert</strong> es um das, was fehlt:
+      <table class="ta-tabelle">
+        <tr><th>Beobachtung</th><th>einfaches Modell (Kugeln)</th><th>erweitertes Modell</th></tr>
+        <tr><td>Eisen, Alkohol, Luft dehnen sich beim Erwärmen aus</td><td>erklärt es: mehr Bewegung, mehr Abstand</td><td>nicht nötig</td></tr>
+        <tr><td>Wasser zieht sich von 0 °C bis 4 °C zusammen</td><td>sagt das Gegenteil voraus</td><td>Teilchen, die ein weites Gitter mit Löchern bauen</td></tr>
+        <tr><td>gespanntes Gummi zieht sich beim Erwärmen zusammen</td><td>sagt das Gegenteil voraus</td><td>Teilchen als lange, verknäuelte Ketten</td></tr>
+      </table>
+      Bei 4 °C hat Wasser sein <strong>kleinstes Volumen</strong>. Dieses ungewöhnliche Verhalten heißt <strong>Anomalie des Wassers</strong>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Flasche im Gefrierfach</span>
+      Aus 1000 ml Wasser werden 1091 ml Eis, rund 1,09-mal so viel. In einer Flasche mit 700 ml Wasser entstehen also 700 ml · 1,09 = 763 ml Eis. Eine randvolle Flasche platzt — fülle sie nie ganz, bevor du sie einfrierst.<br>
+      <strong>Rückwärts:</strong> In eine Dose passen 545 ml. Damit das Eis noch hineinpasst, darf man höchstens 545 ml : 1,09 = 500 ml Wasser einfüllen. Probe: 500 ml · 1,09 = 545 ml.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — „alle Stoffe dehnen sich beim Erwärmen aus“ stimmt nicht</span>
+      Die meisten tun es, aber Wasser zwischen 0 °C und 4 °C und gespanntes Gummi ziehen sich zusammen. Und umgekehrt ist das Teilchenmodell deshalb nicht „falsch“: Für Eisenbahnschienen, Thermometer und Gase sagt es das Richtige voraus. Zu jedem Modell gehört die Angabe, wofür es taugt.
+    </div>
+    <p class="hinweis-box">💡 Kühlt ein See im Winter ab, sinkt das 4 °C warme Wasser nach unten, weil es am wenigsten Platz braucht und deshalb am dichtesten ist. Das kältere bleibt oben und gefriert zuerst — und weil Eis mehr Platz braucht als Wasser, schwimmt es. Am Grund bleibt es bei etwa 4 °C, dort überwintern die Fische.</p>
+    <div class="quiz" id="quiz-grenzen"></div>
+  </section>
+
+  <!-- 5. Bindungsenergie: optional (Vorgabe des Projektinhabers). Die Energiemulde ist ein Modell für
        Neugierige; Thema 1 und 2 kommen ohne sie aus, und keine Pflichtaufgabe verlangt sie. -->
   <section class="card optional-teil" id="sec-bindung">
-    <h2>4. Bindungsenergie — warum Stoffe sich ausdehnen <span class="optional-marke">optional</span></h2>
+    <h2>5. Bindungsenergie — warum Stoffe sich ausdehnen <span class="optional-marke">optional</span></h2>
     <p class="optional-hinweis">Dieser Abschnitt ist ein Zusatz für Neugierige: ein Modell, das erklärt, warum sich Stoffe beim Erwärmen ausdehnen. Du kannst ihn überspringen und bei den <a href="#sec-vernetzung">Zusammenhängen</a> weitermachen — nichts Späteres baut darauf auf.</p>
     <details class="optional-inhalt">
     <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
@@ -179,9 +244,9 @@
 
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
-    <h2>5. Zusammenhänge</h2>
+    <h2>6. Zusammenhänge</h2>
     <ul class="vernetzung-liste">
-      <li><strong>Baut auf:</strong> Dem Teilchenmodell aus dem naturwissenschaftlichen Unterricht — hier um die Temperatur als Maß für die Teilchenbewegung erweitert und, im optionalen Abschnitt 4, um die Bindungsenergie.</li>
+      <li><strong>Baut auf:</strong> Dem Teilchenmodell aus dem naturwissenschaftlichen Unterricht — hier um die Temperatur als Maß für die Teilchenbewegung erweitert und, im optionalen Abschnitt 5, um die Bindungsenergie. Abschnitt 4 zeigt, wo es an seine Grenzen stößt.</li>
       <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">Proportionalen Zuordnungen</a> — doppelte Masse, doppelte Energie zum Schmelzen.</li>
       <li><strong>Baut auf:</strong> <a href="laengenausdehnung.html">Thema 1 „Längenausdehnung“</a> — dort wurde gemessen und berechnet, wie stark sich ein Körper beim Erwärmen ausdehnt; hier zeigt das Teilchenmodell, was dabei mit den Teilchen geschieht.</li>
       <li><strong>Baut auf:</strong> <a href="gasgesetze.html#sec-gay-lussac">Thema 2 „Gasgesetze“</a> — die Gerade von Gay-Lussac führt auf den absoluten Nullpunkt und die Kelvin-Skala; hier zeigt das Teilchenmodell, warum es dort nicht kälter geht.</li>
@@ -191,8 +256,8 @@
 
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
-    <h2>6. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Längenänderung mit Tabellen, Dehnungsfuge und Bimetall; die drei Gasgesetze, absoluter Nullpunkt und Kelvin-Skala und die allgemeine Gasgleichung; Teilchenmodell, Übergänge und Erwärmungskurve — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Volumenänderung und Bindungsenergie stehen gestrichelt darin.</p>
+    <h2>7. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Längenänderung mit Tabellen, Dehnungsfuge und Bimetall; die drei Gasgesetze, absoluter Nullpunkt und Kelvin-Skala und die allgemeine Gasgleichung; Teilchenmodell mit seinen Grenzen, Übergänge und Erwärmungskurve — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Volumenänderung und Bindungsenergie stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -200,8 +265,8 @@
 
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
-    <h2>7. Übungsaufgaben</h2>
-    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <h2>8. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 3,41. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -214,6 +279,7 @@
       <li data-abschnitt="sec-teilchen">Ich kann die drei Aggregatzustände im Teilchenmodell beschreiben und sagen, was sich beim Erwärmen ändert.</li>
       <li data-abschnitt="sec-kelvin">Ich kann den absoluten Nullpunkt mit dem Teilchenmodell erklären und Temperaturen zwischen Grad Celsius und Kelvin umrechnen.</li>
       <li data-abschnitt="sec-uebergaenge">Ich kann die Übergänge benennen, die Erwärmungskurve von Wasser lesen und mit der Energie je Kilogramm rechnen.</li>
+      <li data-abschnitt="sec-grenzen">Ich kann an Wasser und an Gummi begründen, dass das einfache Teilchenmodell Grenzen hat, und mit dem Volumen von Wasser und Eis rechnen.</li>
       <li data-abschnitt="sec-bindung">Ich kann mit der Bindungsenergie erklären, warum die Temperatur beim Schmelzen und Sieden stehen bleibt und warum sich Stoffe ausdehnen. <span class="optional-marke">optional</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
@@ -230,6 +296,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="aggregatzustaende.js?v=7"></script>
+<script type="module" src="aggregatzustaende.js?v=8"></script>
 </body>
 </html>
