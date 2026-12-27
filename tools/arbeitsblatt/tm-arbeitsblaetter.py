@@ -25,6 +25,7 @@ sys.path.insert(0, str(HIER.parent / "formelsammlung"))
 from tf_kopf import BLAU, GRUEN, ORANGE, ROT, VIOLETT, GRAU, SCHWARZ, kreis, lin, rect, setze_flaeche, svg, txt  # noqa: E402
 from ab_kopf import (GEPRUEFT, aufgabe, diagnose, dokument, falsch, gl, ist_gleichwertig, teile, term,  # noqa: E402
                      verschieden, wert, zahl)
+from mischen import auswahl  # noqa: E402
 
 ZIEL = "mathematik/klasse-8/terme"
 EINHEIT = "Terme"
@@ -438,8 +439,9 @@ def blatt2():
     gleich(wert(start, probe), 17, "Probe Anfang")
     gleich(wert("6x + 5y", probe), 17, "Probe Ergebnis")
     A.append(aufgabe(4, "Schritt für Schritt", "sec-schritte", ab(4, "Schritt für Schritt vereinfachen"),
-        "<p>Vereinfache " + term(start) + ". Schreibe zu jedem Schritt, was du tust "
-        "(Produkt vereinfachen, Klammer auflösen, ordnen, zusammenfassen). Mache dann die Probe mit x = 2 und y = 1.</p>", 22, 3))
+        "<p>Vereinfache " + term(start) + ". Schreibe zu jedem Schritt, was du tust. "
+        "Die vier Schritte stehen hier durcheinander: " + auswahl([was for was, _ in schritte])
+        + ". Mache dann die Probe mit x = 2 und y = 1.</p>", 22, 3))
     weg = "".join(f'<div><b>{i + 1}.</b><span>{was}: {gl(f"{(start if i == 0 else schritte[i - 1][1])} = {s}")}</span></div>'
                   for i, (was, s) in enumerate(schritte))
     L.append(aufgabe(4, "Schritt für Schritt", "sec-schritte", ab(4, "Schritt für Schritt vereinfachen"),
