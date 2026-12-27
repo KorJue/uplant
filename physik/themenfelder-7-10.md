@@ -5,9 +5,9 @@ Es stammt aus einem Physik-Schulbuch für Rheinland-Pfalz, dessen Kapitel die **
 tragen; übergeben als Bildschirmfoto. Neue Physikeinheiten auf uplant folgen diesen Themenfeldern, ihren Teilkapiteln und
 ihrer Reihenfolge (CLAUDE.md, § 5, „Physikseiten“).
 
-Was das Bild **nicht** sagt: welche Klassenstufe welches Themenfeld behandelt. Das legt der Projektinhaber fest (18. und
-25.12.2026): TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 in Klasse 10; für TF 9 bis TF 12
-steht die Klasse noch aus. Auch der Lehrplan nennt keine Klassenstufen, nur Lernjahre: TF 1–4 im ersten, TF 5–8 im zweiten,
+Was das Bild **nicht** sagt: welche Klassenstufe welches Themenfeld behandelt. Das legt der Projektinhaber fest (18., 25. und
+27.12.2026): TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 bis TF 12 in Klasse 10. Auch der
+Lehrplan nennt keine Klassenstufen, nur Lernjahre: TF 1–4 im ersten, TF 5–8 im zweiten,
 TF 9–12 im dritten (S. 192–194).
 
 **Was der Lehrplan verlangt**, steht seit dem 27.12.2026 als Auszug in [`lehrplan-7-10.md`](lehrplan-7-10.md) (Vorgabe des
@@ -35,10 +35,10 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 6 | Spannung und Induktion | 6. Spannung und Induktion | 9 | `physik/klasse-9/spannung-und-induktion/` |
 | TF 7 | Kosmos und Forschung | 7. Kosmos und Forschung | 9 | `physik/klasse-9/kosmos-und-forschung/` |
 | TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | 10 | `physik/klasse-10/waermetransporte/` |
-| TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | offen | — |
-| TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | offen | — |
-| TF 11 | Sensoren | 11. Sensoren im Alltag | offen | — |
-| TF 12 | Experimentieren / praxisbezogene Anwendung | 12. Praxis und Forschung | offen | — |
+| TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | 10 | — |
+| TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | 10 | — |
+| TF 11 | Sensoren | 11. Sensoren im Alltag | 10 | — |
+| TF 12 | Experimentieren / praxisbezogene Anwendung | 12. Praxis und Forschung | 10 | — |
 
 TF 4 heißt im Lehrplan „Dynamische Phänomene — Bewegungsänderungen im Basiskonzept Wechselwirkung“. Die Hinweise für Lehrkräfte nennen
 jedes Themenfeld mit Titel, Untertitel und Seiten des Lehrplans; `tests/physik/test-lehrplan.js` vergleicht sie mit dem Auszug.
@@ -232,7 +232,7 @@ Grundwissen (358) · Überprüfe dich selbst (360) · Basiskonzepte (361)
 > **Abweichung:** Der Blickpunkt „Kühlschrank und Wärmepumpe“ steht nicht im ersten, sondern als optionaler Abschnitt am Ende des zweiten
 > Kapitels: Die höchstmögliche Leistungszahl folgt aus derselben Entropiebilanz wie der höchstmögliche Wirkungsgrad.
 
-## 9. Gesetzmäßigkeiten im elektrischen Stromkreis (S. 362) — TF 9
+## 9. Gesetzmäßigkeiten im elektrischen Stromkreis (S. 362) — TF 9, Klasse 10
 
 1. **Größen des elektrischen Stromkreises**
    - Die elektrische Stromstärke (364) · Methode: Stromstärke richtig messen (368) · Methode: Sicher mit Strom umgehen (369)
@@ -246,7 +246,7 @@ Grundwissen (358) · Überprüfe dich selbst (360) · Basiskonzepte (361)
 
 Grundwissen (394) · Überprüfe dich selbst (396) · Basiskonzepte (397)
 
-## 10. Energiebilanzen und Wirkungsgrade (S. 398) — TF 10
+## 10. Energiebilanzen und Wirkungsgrade (S. 398) — TF 10, Klasse 10
 
 1. **Speicherung und Umwandlung von Energie**
    - Mechanische Energieformen (400) · Blickpunkt: Bilanzieren mit dem Energiekontenmodell (404) ·
@@ -260,7 +260,7 @@ Grundwissen (394) · Überprüfe dich selbst (396) · Basiskonzepte (397)
 
 Grundwissen (426) · Überprüfe dich selbst (428) · Basiskonzepte (429)
 
-## 11. Sensoren im Alltag (S. 430) — TF 11
+## 11. Sensoren im Alltag (S. 430) — TF 11, Klasse 10
 
 1. **Erweiterung der menschlichen Sinne**
    - Wie fühlen Sensoren? (432)
@@ -271,7 +271,7 @@ Grundwissen (426) · Überprüfe dich selbst (428) · Basiskonzepte (429)
 
 Grundwissen (448) · Überprüfe dich selbst (450) · Basiskonzepte (451)
 
-## 12. Praxis und Forschung (S. 452) — TF 12
+## 12. Praxis und Forschung (S. 452) — TF 12, Klasse 10
 
 1. **Theoretische Grundlagen** (Methodenteil)
    - Messen von physikalischen Größen (454)
