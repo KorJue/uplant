@@ -99,6 +99,8 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   stehen in `<span class="gr">`: Die Überschriften sind in Großbuchstaben gesetzt, und aus φ würde
   Φ, aus μ ein Μ, aus π ein Π.
 * **Hinweise für Lehrkräfte** in einer eigenen Datei nach dem festen Bauplan (§ 4).
+* **Wortspeicher gemischt:** Auf Arbeitsblättern mit Lückentext stehen die Begriffe zum Einsetzen nie in der Reihenfolge der
+  Lücken (§ 4, „Wortspeicher zu Lückentexten“).
 * **Menükarte** mit Titel (und Symbol), `hidden` und `data-section` (§ 4).
 * **Eigene fachliche Prüfung**, die unabhängig nachrechnet und die Zeichnungen aus dem SVG
   zurückliest (§ 6); Streuungsschranken gemessen; **Gegenproben über alle Prüfteile** (Zeichnung,
@@ -307,6 +309,16 @@ wurden:
 Gebaut wird wie eine Formelsammlung, gerechnet und selbst geprüft (`tools/arbeitsblatt/README.md`);
 `tests/klasse-8/test-terme-arbeitsblaetter.js` rechnet unabhängig nach, liest die Figuren zurück, misst
 das Layout und verlangt, dass die PDFs auf dem Stand des Skripts sind.
+
+**Wortspeicher zu Lückentexten** (Vorgabe des Projektinhabers, gilt für jedes Arbeitsblatt, auch für künftige): Die Reihenfolge der
+Begriffe im Kasten entspricht **nicht** der Anordnung der Lücken — sonst schreibt man sie nur der Reihe nach ab. Das heißt genau: In
+keinem Lückentext stehen die Lösungen im Kasten in der Reihenfolge der Lücken; Lösungen zweier aufeinanderfolgender Lücken stehen
+nicht nebeneinander, auch nicht vertauscht; der Kasten beginnt nicht mit der ersten und endet nicht mit der letzten Lösung; und nur
+etwa die Hälfte aller Wortpaare steht richtig herum, damit er auch rückwärts gelesen nicht hilft. Dasselbe gilt für Begriffe, mit
+denen eine Abbildung beschriftet wird. `begriffe_kasten()` in `tools/arbeitsblatt/ta-arbeitsblaetter.py` mischt nach diesen Regeln
+und bekommt dafür alle Lückentexte des Blatts in ihrer Reihenfolge; die Liste `begriffe` darf im Skript also geordnet stehen. Wer
+einen Wortspeicher auf anderem Weg setzt, benutzt `mische_begriffe()`. `tests/test-wortspeicher.js` findet neue Blätter selbst und
+prüft die Reihenfolge auch im PDF.
 
 **Arbeitsblätter mit Lösungen der Physik** (Einheit Thermische Ausdehnung, Vorgabe des Projektinhabers mit eigener Vorlage
 für die Aggregatzustände): Arbeitsblatt über **zwei** Seiten A4 hoch, Lösungen über eine; Fachbegriffe zum Einsetzen, nummerierte
