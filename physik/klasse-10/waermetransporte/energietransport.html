@@ -19,14 +19,14 @@
 </nav>
 <header class="page-header">
   <h1>Energie wird übertragen</h1>
-  <p>Ein Selbstlernpfad: Wärmeleitung, Konvektion und Strahlung, Dämmung, Wärmekapazität, Mischtemperatur und Thermoskanne — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben. Optional: der Versuch von Joule.</p>
+  <p>Ein Selbstlernpfad: Wärmeleitung, Konvektion und Strahlung, Dämmung, Wärmekapazität, Mischtemperatur, Thermoskanne und Kühlung — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben. Optional: der Versuch von Joule.</p>
 </header>
 
 <main class="menu-main">
 
   <section class="card">
     <h2>Worum geht es hier?</h2>
-    <p>Tee wird kalt, ein Haus verliert im Winter Energie, die Sonne wärmt durch den leeren Weltraum hindurch. Immer wird Energie übertragen, und immer von selbst vom Warmen zum Kalten. Wie geschieht das, wie viel ist es, und wie bremst man es? Am Ende kannst du:</p>
+    <p>Tee wird kalt, ein Haus verliert im Winter Energie, die Sonne wärmt durch den leeren Weltraum hindurch. Immer wird Energie übertragen, und immer von selbst vom Warmen zum Kalten. Wie geschieht das, wie viel ist es, und wie bremst oder beschleunigt man es? Am Ende kannst du:</p>
     <ul class="lern-intro-list">
       <li><span class="term">Wärmeleitung, Konvektion und Wärmestrahlung</span> unterscheiden und die übertragene Energie berechnen</li>
       <li>berechnen, wie viel Energie durch eine Wand oder ein Fenster fließt, und erklären, warum <span class="term">Dämmstoffe</span> dämmen</li>
@@ -34,6 +34,7 @@
       <li>mit der <span class="term">spezifischen Wärmekapazität</span> berechnen, wie viel Energie ein Körper zum Erwärmen braucht</li>
       <li>die <span class="term">Mischtemperatur</span> zweier Körper berechnen</li>
       <li>an der <span class="term">Thermoskanne</span> zeigen, wie man alle drei Wege unterbricht</li>
+      <li>erklären, wie man einen Prozessor <span class="term">kühlt</span>, und mit dem thermischen Widerstand ausrechnen, wie heiß er wird</li>
       <li>erklären, was die Versuche von Mayer und <span class="term">Joule</span> über die Energie gezeigt haben <span class="optional-marke">optional</span></li>
     </ul>
     <p class="hinweis-box">💡 Du brauchst aus der Klasse 8 das <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Teilchenmodell</a>, die <a href="../../klasse-8/thermische-ausdehnung/gasgesetze.html#sec-gay-lussac">Kelvin-Skala</a> und die <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-uebergaenge">Energie zum Erwärmen von Wasser</a>, aus der Klasse 9 <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-kraftwerk">Leistung und Wirkungsgrad</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">proportionale</a> und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">umgekehrt proportionale Zuordnungen</a>.</p>
@@ -295,9 +296,60 @@
     <div class="quiz" id="quiz-thermoskanne"></div>
   </section>
 
-  <!-- 7. Der Versuch von Mayer und Joule (optional) -->
+  <!-- 7. Kühlen: Wenn die Energie schnell weg soll -->
+  <section class="card" id="sec-kuehlen">
+    <h2>7. Kühlen: Wenn die Energie schnell weg soll</h2>
+    <p>Beim Haus und bei der Kanne soll die Energie bleiben. Ein Prozessor braucht das Gegenteil: Er wandelt die ganze elektrische Energie, die er aufnimmt, in innere Energie um, auf wenigen Quadratzentimetern. Fließt sie nicht ab, wird er immer heißer. Wie stark der Weg nach draußen den Energiestrom bremst, sagt der <span class="term">thermische Widerstand</span> R in Kelvin je Watt (K/W): So viele Kelvin Unterschied zur Luft braucht es für jedes Watt, das abfließt. Die Luft hat hier 20 °C. Wähle eine Kühlung, stelle die elektrische Leistung P ein und lass die Zeit t laufen. Ab 100 °C drosselt sich der Prozessor selbst, damit er nicht kaputtgeht.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Kühlung:
+          <select id="ku-a" class="eingabe" style="padding:0.4rem">
+            <option value="ohne" selected>ohne (R = 8 K/W)</option>
+            <option value="koerper">Kühlkörper (R = 1 K/W)</option>
+            <option value="luefter">Kühlkörper mit Lüfter (R = 0,4 K/W)</option>
+          </select>
+        </label>
+        <label>Leistung: <input type="range" id="ku-p" min="5" max="150" step="5" value="65" style="vertical-align:middle;width:10rem"> <span id="ku-p-anzeige" class="wert farbe-gruen"></span></label>
+        <label>Zeit: <input type="range" id="ku-t" min="0" max="30" step="0.5" value="2" style="vertical-align:middle;width:12rem"> <span id="ku-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ku-mount"></div>
+      <div class="th-bilanz" id="ku-bilanz"></div>
+      <div id="ku-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Kühlen heißt: den thermischen Widerstand klein machen</span>
+      Ein Körper wird so lange wärmer, bis genauso viel Energie abfließt, wie hineinkommt. Dann bleibt der Temperaturunterschied zur Luft gleich:
+      <div class="formula-block">ΔT = R · P &nbsp;&nbsp;&nbsp; R = <span class="bruch gross"><span class="z">ΔT</span><span class="n">P</span></span> &nbsp;&nbsp;&nbsp; für eine Schicht: R = <span class="bruch gross"><span class="z">d</span><span class="n">λ · A</span></span></div>
+      Dämmen und Kühlen benutzen dieselbe Physik, nur mit entgegengesetztem Ziel:
+      <table class="wt-tabelle">
+        <tr><th></th><th>Dämmen: Haus, Kanne</th><th>Kühlen: Prozessor, Motor</th></tr>
+        <tr><th>thermischer Widerstand</th><td>groß</td><td>klein</td></tr>
+        <tr><th>Stoff</th><td>leitet schlecht: Mineralwolle</td><td>leitet gut: Kupfer, Aluminium</td></tr>
+        <tr><th>Schicht</th><td>dick</td><td>dünn</td></tr>
+        <tr><th>Fläche</th><td>klein</td><td>groß: viele Rippen</td></tr>
+        <tr><th>Luft</th><td>ruht</td><td>strömt: Lüfter</td></tr>
+      </table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — welcher Kühler genügt?</span>
+      Ein Prozessor mit 95 W darf 85 °C heiß werden, die Luft im Gehäuse hat 25 °C. Erlaubt sind ΔT = 60 K, also R = 60 K : 95 W ≈ 0,63 K/W oder weniger. Der Kühlkörper allein (1 K/W) reicht nicht: 25 °C + 95 K = 120 °C. Mit Lüfter (0,4 K/W) sind es 25 °C + 38 K = 63 °C.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wozu die Wärmeleitpaste?</span>
+      Zwischen Prozessor und Kühlkörper (A = 10 cm² = 0,001 m²) bleibt ein Luftspalt von nur 0,05 mm = 0,00005 m. Sein Widerstand: R = 0,00005 m : (0,025 W/(m·K) · 0,001 m²) = 2 K/W, fünfmal so viel wie der ganze Kühler mit Lüfter. Füllt man ihn mit Wärmeleitpaste (λ = 5 W/(m·K)), sind es 0,01 K/W. Bei 65 W macht der Spalt 130 K aus, die Paste nur 0,65 K.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein Lüfter macht die Luft nicht kälter</span>
+      Ein Thermometer zeigt vor dem Ventilator dieselbe Temperatur wie daneben. Der Lüfter trägt nur die erwärmte Luft schneller fort. Kälter als die Luft wird ein Körper so nie. Dir kommt der Wind kühl vor, weil deine Haut wärmer ist als die Luft und mehr Energie abgibt.
+    </div>
+    <p class="hinweis-box">💡 <strong>Selbst messen:</strong> Fülle zwei gleiche Becher mit je 200 ml heißem Wasser. Stelle einen vor einen Ventilator und miss in beiden zehn Minuten lang jede Minute die Temperatur. Trage beide Verläufe in ein Diagramm ein: Je steiler die Kurve fällt, desto größer ist der Energiestrom P = c · m · ΔT : t. Welche Kühlung ist die beste? Bedenke auch, dass ein Lüfter Lärm macht und selbst elektrische Energie braucht.</p>
+    <p class="hinweis-box">💡 Die drei Widerstände sind typische, gerundete Werte. Der Prozessor allein speichert im Modell 20 J je Kelvin, mit Kühlkörper 400 J je Kelvin. Den Verlauf rechnet die Seite Sekunde für Sekunde.</p>
+    <div class="quiz" id="quiz-kuehlen"></div>
+  </section>
+
+  <!-- 8. Der Versuch von Mayer und Joule (optional) -->
   <section class="card optional-teil" id="sec-joule">
-    <h2>7. Der Versuch von Mayer und Joule <span class="optional-marke">optional</span></h2>
+    <h2>8. Der Versuch von Mayer und Joule <span class="optional-marke">optional</span></h2>
     <p class="optional-hinweis">Wie man entdeckte, dass Wärme eine Form der Energie ist. Du kannst ihn überspringen — nichts Späteres baut darauf auf.</p>
     <details class="optional-inhalt">
       <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
@@ -327,7 +379,7 @@
 
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
-    <h2>8. Zusammenhänge</h2>
+    <h2>9. Zusammenhänge</h2>
     <ul class="vernetzung-liste">
       <li><strong>Baut auf:</strong> <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Dem Teilchenmodell</a> aus der Klasse 8 — wärmer heißt: Die Teilchen bewegen sich schneller.</li>
       <li><strong>Baut auf:</strong> <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-uebergaenge">Der Erwärmungskurve von Wasser</a> — die 4,19 kJ je Kilogramm und Kelvin heißen jetzt spezifische Wärmekapazität.</li>
@@ -340,8 +392,8 @@
 
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
-    <h2>9. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Energiestrom, Leitung und U-Wert, Strahlung, Wärmekapazität, Mischen und Thermoskanne; unumkehrbare Vorgänge und Zufall, Wirkungsgrad, Entropie und höchster Wirkungsgrad — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zu Joule, zum Stirlingmotor und zur Wärmepumpe stehen gestrichelt darin.</p>
+    <h2>10. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Energiestrom, Leitung und U-Wert, Strahlung, Wärmekapazität, Mischen, Thermoskanne und Kühlen; unumkehrbare Vorgänge und Zufall, Wirkungsgrad, Entropie, höchster Wirkungsgrad und Wärmepumpe — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zu Joule und zum Stirlingmotor stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -349,8 +401,8 @@
 
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
-    <h2>10. Übungsaufgaben</h2>
-    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <h2>11. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 37,5. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -366,6 +418,7 @@
       <li data-abschnitt="sec-waermekapazitaet">Ich kann mit der spezifischen Wärmekapazität berechnen, wie viel Energie ein Körper zum Erwärmen braucht.</li>
       <li data-abschnitt="sec-mischen">Ich kann die Mischtemperatur zweier Körper berechnen.</li>
       <li data-abschnitt="sec-thermoskanne">Ich kann an der Thermoskanne zeigen, wie man alle drei Wege unterbricht.</li>
+      <li data-abschnitt="sec-kuehlen">Ich kann erklären, wie man einen Prozessor kühlt, und mit dem thermischen Widerstand ausrechnen, wie heiß er wird.</li>
       <li data-abschnitt="sec-joule">Ich kann erklären, was die Versuche von Mayer und Joule über die Energie gezeigt haben. <span class="optional-marke">optional</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
@@ -382,6 +435,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="energietransport.js?v=1"></script>
+<script type="module" src="energietransport.js?v=2"></script>
 </body>
 </html>

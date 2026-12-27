@@ -143,7 +143,7 @@ node blatt.js kf
 ```
 
 Die Blätter zur Einheit **„Wärmetransporte und ihre Beeinflussung“** der Klasse 10 (`wt-arbeitsblaetter.py`) folgen demselben Bauplan, je
-zwei Seiten mit einer Lösungsseite. Energie steht oft als Rechteck da (`rect[data-rechteck]`, darin die Rolle als `koerper`: beim Mischen Breite c · m und
+drei Seiten mit einer Lösungsseite. Energie steht oft als Rechteck da (`rect[data-rechteck]`, darin die Rolle als `koerper`: beim Mischen Breite c · m und
 Höhe Temperatur, beim höchstmöglichen Wirkungsgrad Breite S und Höhe T), Ablesewerte liegen auf dem feinen Gitter der Figur. Geprüft von
 `tests/physik/test-wt-arbeitsblaetter.js`.
 

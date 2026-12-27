@@ -1,8 +1,8 @@
-// Die acht Übungsaufgaben zu „Energie wird übertragen“ — zwei je Stufe:
-//   einfach   — Wasser erwärmen, E = c · m · ΔT (4); Energiestrom durch ein Fenster, P = U · A · ΔT (2)
-//   mittel    — Stoff an seiner Wärmekapazität erkennen (4); gleich gute Dämmung (2)
-//   schwierig — Mischtemperatur mit Probe (5); Strahlung und Kelvin-Temperatur (3)
-//   komplex   — Haus dämmen: Energie und Kosten (1 und 2); Isolierkanne im Test (4 und 6)
+// Die zwölf Übungsaufgaben zu „Energie wird übertragen“ — drei je Stufe, je eine zum Kühlen (7):
+//   einfach   — Wasser erwärmen, E = c · m · ΔT (4); Energiestrom durch ein Fenster, P = U · A · ΔT (2); Endtemperatur aus R · P
+//   mittel    — Stoff an seiner Wärmekapazität erkennen (4); gleich gute Dämmung (2); nötiger thermischer Widerstand
+//   schwierig — Mischtemperatur mit Probe (5); Strahlung und Kelvin-Temperatur (3); Widerstand einer Schicht Wärmeleitpaste
+//   komplex   — Haus dämmen: Energie und Kosten (1 und 2); Isolierkanne im Test (4 und 6); Versuch mit Ventilator auswerten (4 und 7)
 //
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen.
@@ -75,6 +75,35 @@ const E2 = {
   },
 };
 
+// ---------- E3: Wie warm wird es? ----------
+
+function e3Fehler({ P, R, L }) {
+  return [
+    [P * R, "Das ist nur der Unterschied zur Luft. Die Lufttemperatur kommt noch dazu."],
+    [L + P / R, "Malnehmen, nicht teilen: Für jedes Watt braucht es R Kelvin Unterschied, ΔT = R · P."],
+    [L + P, "Der thermische Widerstand fehlt: ΔT = R · P."],
+    [L + R, "Die Leistung fehlt: ΔT = R · P."],
+  ];
+}
+const GERAETE = ["Ein Prozessor", "Ein LED-Strahler", "Ein Netzteil", "Ein Verstärker", "Ein Motorregler"];
+const E3_KANDIDATEN = spaeter(() => GERAETE.flatMap((name) => [12, 15, 20, 25, 30, 40, 45, 60, 65, 80, 95, 120].flatMap((P) => [0.3, 0.4, 0.5, 0.6, 0.8, 1.2, 1.5, 2, 2.5, 3].flatMap((R) => [15, 20, 25, 30].map((L) => ({ name, P, R, L }))))).filter(({ P, R, L }) => P * R >= 10 && L + P * R <= 100));
+const E3 = {
+  schwierigkeit: "einfach",
+  titel: "Wie warm wird es?",
+  abschnitt: "sec-kuehlen",
+  generate() {
+    const k = ohneKollision(E3_KANDIDATEN(), (k) => werteVon(k.L + k.P * k.R, e3Fehler(k)), 0.25);
+    const { name, P, R, L } = k, T = L + P * R;
+    return {
+      promptHtml: `${name} nimmt ${num(P)} W auf und gibt sie über einen Kühlkörper mit dem thermischen Widerstand ${num(R)} K/W an die Luft ab. Die Luft hat ${L} °C. Auf wie viel Grad Celsius steigt die Temperatur, bis sie gleich bleibt?`,
+      correct: T, tolerance: 0.11,
+      hinweis: hinweisAus(e3Fehler(k), 0.11),
+      tipps: ["Die Temperatur bleibt gleich, wenn so viel abfließt, wie hineinkommt. Dann gilt ΔT = R · P.", "Endtemperatur = Lufttemperatur + ΔT"],
+      musterloesungHtml: `ΔT = R · P = ${num(R)} K/W · ${num(P)} W = ${num(P * R)} K<br>${L} °C + ${num(P * R)} K = <strong>${num(T)} °C</strong>`,
+    };
+  },
+};
+
 // ---------- M1: Welcher Stoff ist das? ----------
 
 function m1Fehler({ c, m, dT }) {
@@ -130,6 +159,33 @@ const M2 = {
       hinweis: hinweisAus(m2Fehler(k), 0.021),
       tipps: ["Bei gleicher Fläche und gleichem ΔT muss λ : d gleich sein.", `${l2 < l1 ? "Der zweite Stoff leitet schlechter, die Schicht wird dünner." : "Der zweite Stoff leitet besser, die Schicht wird dicker."}`],
       musterloesungHtml: `Gleicher Energiestrom: ${bruch("λ₁", "d₁")} = ${bruch("λ₂", "d₂")}, also d₂ = d₁ · ${bruch("λ₂", "λ₁")} = ${d} cm · ${bruch(num(l2), num(l1))} = <strong>${num(x)} cm</strong>`,
+    };
+  },
+};
+
+// ---------- M3: Der passende Kühler ----------
+
+function m3Fehler({ P, max, L }) {
+  return [
+    [max / P, "Es zählt der Unterschied zur Luft, nicht die Höchsttemperatur."],
+    [P / (max - L), "Umgekehrt geteilt: R = ΔT : P, in Kelvin je Watt."],
+    [L / P, "Rechne mit dem Unterschied zwischen Höchsttemperatur und Luft."],
+  ];
+}
+const M3_KANDIDATEN = spaeter(() => [25, 35, 40, 50, 60, 65, 80, 100, 120, 125, 150].flatMap((P) => [65, 70, 75, 80, 85, 90, 95].flatMap((max) => [15, 20, 25, 30, 35].map((L) => ({ P, max, L })))).filter(({ P, max, L }) => glatt((max - L) / P, 3)));
+const M3 = {
+  schwierigkeit: "mittel",
+  titel: "Der passende Kühler",
+  abschnitt: "sec-kuehlen",
+  generate() {
+    const k = ohneKollision(M3_KANDIDATEN(), (k) => werteVon((k.max - k.L) / k.P, m3Fehler(k)), 0.012);
+    const { P, max, L } = k, R = (max - L) / P;
+    return {
+      promptHtml: `Ein Prozessor nimmt ${P} W auf und darf höchstens ${max} °C heiß werden. Die Luft im Gehäuse hat ${L} °C. Wie groß darf der thermische Widerstand des Kühlers höchstens sein, in K/W?`,
+      correct: R, tolerance: 0.0051,
+      hinweis: hinweisAus(m3Fehler(k), 0.0051),
+      tipps: ["Wie viele Kelvin darf der Prozessor wärmer sein als die Luft?", "R = ΔT : P"],
+      musterloesungHtml: `ΔT = ${max} °C − ${L} °C = ${max - L} K<br>R = ${bruch("ΔT", "P")} = ${bruch(`${max - L} K`, `${P} W`)} = <strong>${num(R)} K/W</strong><br>Ein Kühler mit kleinerem Widerstand passt auch: Dann bleibt der Prozessor kühler.`,
     };
   },
 };
@@ -199,6 +255,36 @@ const S2 = {
   },
 };
 
+// ---------- S3: Eine dünne Schicht Paste ----------
+
+// d in mm, A in cm²: 1 mm = 0,001 m, 1 cm² = 0,0001 m²
+function s3Fehler({ d, A, l, P }) {
+  const R = d / 1000 / (l * A * 1e-4);
+  return {
+    R: [[R / 100, "1 cm² sind nicht 0,01 m², sondern 0,0001 m²: 0,01 m · 0,01 m."], [R * 1000, "Die Dicke zuerst in Meter umrechnen: 1 mm = 0,001 m."], [1 / R, "Umgekehrt: R = d : (λ · A)."], [l * R, "Die Wärmeleitfähigkeit λ fehlt: R = d : (λ · A)."]],
+    T: [[P / R, "Malnehmen: ΔT = R · P."], [R, "Das ist der Widerstand. Mal Leistung ergibt den Temperaturunterschied."]],
+  };
+}
+const S3_KANDIDATEN = spaeter(() => [["Wärmeleitpaste", [4, 5, 8]], ["ein Klebeband", [0.5, 0.8, 1]], ["ein Silikonkissen", [1.6, 2, 2.5]]].flatMap(([was, ll]) => ll.flatMap((l) => [0.05, 0.08, 0.1, 0.2, 0.25].flatMap((d) => [4, 5, 8, 10, 12.5, 16].flatMap((A) => [45, 65, 80, 95, 120].map((P) => ({ was, l, d, A, P }))))))
+  .filter((k) => { const R = k.d / 1000 / (k.l * k.A * 1e-4), f = s3Fehler(k), dT = R * k.P; return glatt(R, 4) && dT >= 0.5 && dT <= 60 && verschieden([R, ...f.R.map((x) => x[0])], 0.03 * R) && verschieden([dT, ...f.T.map((x) => x[0])], 0.03 * dT); }));
+const S3 = {
+  schwierigkeit: "schwierig",
+  titel: "Eine dünne Schicht dazwischen",
+  abschnitt: ["sec-leitung", "sec-kuehlen"],
+  generate() {
+    const k = pick(S3_KANDIDATEN()), { was, l, d, A, P } = k, f = s3Fehler(k), dm = d / 1000, Am = A * 1e-4, R = dm / (l * Am), dT = R * P;
+    return {
+      promptHtml: `Zwischen einem Prozessor und seinem Kühlkörper liegt ${was} (λ = ${num(l)} W/(m·K)), ${num(d)} mm dick auf ${num(A)} cm². Es fließen ${P} W hindurch. Wie groß ist der thermische Widerstand der Schicht, und wie groß ist der Temperaturunterschied zwischen ihren beiden Seiten?`,
+      felder: [
+        { name: "thermischer Widerstand in K/W", soll: R, toleranz: 0.011 * R, platzhalter: "K/W", hinweis: hinweisAus(f.R, 0.011 * R) },
+        { name: "Temperaturunterschied in K", soll: dT, toleranz: 0.011 * dT, platzhalter: "K", hinweis: hinweisAus(f.T, 0.011 * dT) },
+      ],
+      tipps: ["R = d : (λ · A), alles in Metern: 1 mm = 0,001 m, 1 cm² = 0,0001 m²", "ΔT = R · P"],
+      musterloesungHtml: `d = ${num(dm, 6)} m, A = ${num(Am, 6)} m²<br>R = ${bruch("d", "λ · A")} = ${bruch(`${num(dm, 6)} m`, `${num(l)} W/(m·K) · ${num(Am, 6)} m²`)} = <strong>${num(R)} K/W</strong><br>ΔT = R · P = ${num(R)} K/W · ${P} W ${zeichen(dT, 2)} <strong>${num(dT, 2)} K</strong>`,
+    };
+  },
+};
+
 // ---------- K1: Haus dämmen ----------
 
 const PREIS = 0.12;                    // € je kWh, typischer Preis für Heizenergie
@@ -263,4 +349,38 @@ const K2 = {
   },
 };
 
-export const AUFGABEN = [E1, E2, M1, M2, S1, S2, K1, K2];
+// ---------- K3: Versuch mit dem Ventilator ----------
+
+const LUFT = 20;                       // °C
+function k3Fehler({ m, a, d1, d2, t }) {
+  const P = (d) => (C_W * 1000 * m * d) / (t * 60), diff = a - d2 / 2 - LUFT;
+  return {
+    A: [[P(d1) * 60, "Watt heißt Joule je Sekunde: Rechne die Minuten in Sekunden um."], [P(d1) / 1000, "Das sind Kilowatt. 1 kJ = 1000 J."], [P(d1) / m, "Die Masse fehlt: E = c · m · ΔT."], [P(a - d1), "Es zählt, um wie viel Kelvin das Wasser kälter wird, nicht die Endtemperatur."]],
+    B: [[P(d2) * 60, "Watt heißt Joule je Sekunde: Rechne die Minuten in Sekunden um."], [P(d1), "Das ist der Energiestrom in ruhender Luft."], [P(d2 - d1), "Das ist nur, was durch den Ventilator dazukommt."]],
+    R: [[P(d2) / diff, "Umgekehrt geteilt: R = ΔT : P, in Kelvin je Watt."], [d2 / P(d2), "Gemeint ist der Unterschied zwischen Wasser und Luft, nicht die Abkühlung des Wassers."], [(a - d2 / 2) / P(d2), "Zieh die Lufttemperatur ab: Nur der Unterschied treibt den Energiestrom an."]],
+  };
+}
+const K3_KANDIDATEN = spaeter(() => [0.15, 0.2, 0.25, 0.3].flatMap((m) => [70, 75, 80, 85, 90].flatMap((a) => [5, 8, 10].flatMap((t) => [4, 5, 6, 7, 8].flatMap((d1) => [10, 12, 14, 16, 18].map((d2) => ({ m, a, t, d1, d2 }))))))
+  .filter((k) => { const f = k3Fehler(k), P = (d) => (C_W * 1000 * k.m * d) / (k.t * 60), R = (k.a - k.d2 / 2 - LUFT) / P(k.d2); return k.d2 >= 1.8 * k.d1 && k.d2 <= 3 * k.d1 && [[P(k.d1), f.A], [P(k.d2), f.B], [R, f.R]].every(([s, ff]) => verschieden([s, ...ff.map((x) => x[0])], 0.05 * s)); }));
+const K3 = {
+  schwierigkeit: "komplex",
+  titel: "Zwei Becher, ein Ventilator",
+  abschnitt: ["sec-waermekapazitaet", "sec-kuehlen"],
+  generate() {
+    const k = pick(K3_KANDIDATEN()), { m, a, d1, d2, t } = k, f = k3Fehler(k);
+    const E = (d) => C_W * m * d, P = (d) => (E(d) * 1000) / (t * 60), mitte = a - d2 / 2, diff = mitte - LUFT, R = diff / P(d2);
+    const wer = pick(["Caroline", "Petra", "Simone", "Michael", "Thomas", "Johannes"]);
+    return {
+      promptHtml: `${wer} füllt zwei gleiche Becher mit je ${num(m)} kg Wasser von ${a} °C (c = 4,19 kJ/(kg·K)). Einer steht in ruhender Luft, der andere vor einem Ventilator; die Luft hat überall ${LUFT} °C. Nach ${t} min zeigen die Thermometer ${a - d1} °C und ${a - d2} °C. Wie groß war der Energiestrom in ruhender Luft, wie groß vor dem Ventilator? Und wie groß ist der thermische Widerstand vor dem Ventilator? Nimm dafür als Temperatur des Wassers die Mitte zwischen Anfang und Ende.`,
+      felder: [
+        { name: "Energiestrom in ruhender Luft in W", soll: P(d1), toleranz: 0.011 * P(d1), platzhalter: "W", hinweis: hinweisAus(f.A, 0.011 * P(d1)) },
+        { name: "Energiestrom vor dem Ventilator in W", soll: P(d2), toleranz: 0.011 * P(d2), platzhalter: "W", hinweis: hinweisAus(f.B, 0.011 * P(d2)) },
+        { name: "thermischer Widerstand vor dem Ventilator in K/W", soll: R, toleranz: 0.021 * R, platzhalter: "K/W", hinweis: hinweisAus(f.R, 0.021 * R) },
+      ],
+      tipps: [`E = c · m · ΔT für jeden Becher, dann P = E : t mit t = ${t * 60} s.`, `Mitte vor dem Ventilator: (${a} °C + ${a - d2} °C) : 2. Der Unterschied zur Luft treibt den Energiestrom an, R = ΔT : P.`],
+      musterloesungHtml: `ruhende Luft: E = 4,19 · ${num(m)} · ${d1} kJ ${zeichen(E(d1), 2)} ${num(E(d1), 2)} kJ, P = ${bruch(`${num(E(d1) * 1000, 0)} J`, `${t * 60} s`)} ${zeichen(P(d1), 1)} <strong>${num(P(d1), 1)} W</strong><br>vor dem Ventilator: E = 4,19 · ${num(m)} · ${d2} kJ ${zeichen(E(d2), 2)} ${num(E(d2), 2)} kJ, P = ${bruch(`${num(E(d2) * 1000, 0)} J`, `${t * 60} s`)} ${zeichen(P(d2), 1)} <strong>${num(P(d2), 1)} W</strong><br>Wasser im Mittel ${num(mitte)} °C, also ${num(diff)} K wärmer als die Luft: R = ${bruch(`${num(diff)} K`, `${num(P(d2), 1)} W`)} ≈ <strong>${num(R, 2)} K/W</strong>`,
+    };
+  },
+};
+
+export const AUFGABEN = [E1, E2, E3, M1, M2, M3, S1, S2, S3, K1, K2, K3];

@@ -21,7 +21,7 @@ nach, bevor er etwas erfindet:
 | Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall, Energiedosis und Äquivalenzdosis an Zellen mit dichter und lockerer Spur, Früh- und Spätschäden auf der Dosisleiter, Strahlenschutz mit 1 : d²; Kernspaltung mit Massendefekt und E = Δm · c² vor der Fusion, Kettenreaktion als Baum, Abklingen des Abfalls; optional die Nacht von Tschernobyl Schritt für Schritt und der Gewinnfaktor Q von JET, NIF und ITER) | `physik/klasse-9/atombau-und-strahlung/` |
 | Spannung und Induktion (Physik, Klasse 9, TF 6, drei Seiten: Elektrostatik mit Ballon und Pullover, Kraftpfeilen ~ Q₁ · Q₂, Spannung als Energie je Coulomb mit Wasseranalogie und Stromkreis mit beiden Richtungen; Induktion mit Spule als Stabmagnet und rechter Hand, Magnet mit zwei Geschwindigkeiten durch die Spule, Transformator mit Energiebilanz und Generator mit Wechselspannung ohne Sinus; Energie mit Energieflussdiagramm, Solaranlage Monat für Monat, Pumpspeicher und CO₂-Messreihe) | `physik/klasse-9/spannung-und-induktion/` |
 | Kosmos und Forschung (Physik, Klasse 9, TF 7, zwei Seiten: Erde auf ihrer Ellipse mit Uhrzeit in Mainz, Jahreszeiten durch die schräge Achse mit dem Breitenkreis im Licht, Lichtbündel von 1 m Breite auf dem Boden, Mondphasen aus zwei Sichten, Finsternisse mit maßstäblichen Schattenkegeln; Sonnensystem als Modell, Newtons Kanone mit gerechneter Flugbahn, Leiter der Entfernungen, Fernrohr aus kleinen Öffnungen mit wachsendem Sternhimmel, Lebenslauf der Sterne; optional Urknall als rückwärts laufender Film und die Marsschleife in zwei Weltbildern) | `physik/klasse-9/kosmos-und-forschung/` |
-| Wärmetransporte und ihre Beeinflussung (Physik, Klasse 10, TF 8, zwei Seiten: drei Wege der Energie als Bewegung in Stahlstab, Zimmerluft und Weltraum, Wand mit Temperaturverlauf und Dämmung, Strahlung mit Rettungsdecke, Erwärmungsgeraden, Mischen als gleich große Rechtecke, Thermoskanne; springender Ball vor- und rückwärts, Teilchen im Kasten zum Abzählen, Energiefluss einer thermischen Maschine, Entropiebilanz, höchstmöglicher Wirkungsgrad als Rechtecke aus Temperatur und Entropie; optional der Versuch von Mayer und Joule, der Stirlingmotor und die Wärmepumpe) | `physik/klasse-10/waermetransporte/` |
+| Wärmetransporte und ihre Beeinflussung (Physik, Klasse 10, TF 8, zwei Seiten: drei Wege der Energie als Bewegung in Stahlstab, Zimmerluft und Weltraum, Wand mit Temperaturverlauf und Dämmung, Strahlung mit Rettungsdecke, Erwärmungsgeraden, Mischen als gleich große Rechtecke, Thermoskanne, ein Prozessor, der mit und ohne Kühlkörper warm wird; springender Ball vor- und rückwärts, Teilchen im Kasten zum Abzählen, Energiefluss einer thermischen Maschine, Entropiebilanz, höchstmöglicher Wirkungsgrad als Rechtecke aus Temperatur und Entropie, Kühlschrank und Wärmepumpe als rückwärts laufende Maschine; optional der Versuch von Mayer und Joule und der Stirlingmotor) | `physik/klasse-10/waermetransporte/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -632,7 +632,7 @@ Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 8. Für d
 * **Nichts dem Lehrplan zuschreiben, was dort nicht steht** (§ 1). Der Lehrplan-Punkt in den Hinweisen nennt Themenfeld, Titel und Seiten,
   dann, was verbindlich ist und in welchem Abschnitt es steht, was Vertiefung ist, was darüber hinausgeht und was die Seite offenlässt.
 * **Der Abgleich wird mitgezogen**, sobald eine Lücke geschlossen ist oder eine Einheit dazukommt (Zeile „Auf uplant“, „Abgleich“). Ein
-  Fachbegriff, der auf den Pflichtteilen fehlt, steht unter „Begriffe offen“ — zurzeit die Wärmepumpe in TF 8, die nur optional vorkommt.
+  Fachbegriff, der auf den Pflichtteilen fehlt, steht unter „Begriffe offen“ (zurzeit keiner).
 * Leitlinien, die jede Einheit betreffen (S. 92–95): Kraft als Maß einer Wechselwirkung; Strom – Antrieb – Widerstand in TF 6, 8 und 9
   als dasselbe Konzept; Zusammenhänge erst in Worten, dann als Formel.
 `tests/physik/test-lehrplan.js` prüft Fachbegriffe, Zuordnung und die Lehrplan-Punkte der Hinweise.
@@ -771,11 +771,13 @@ dass 10 Milliarden Jahre · Masse : Leuchtkraft die Lebensdauern der Tabelle von
 
 Die erste Einheit der **Klasse 10**, **Wärmetransporte und ihre Beeinflussung** (`physik/klasse-10/waermetransporte/`, TF 8, Kapitel 8 des
 Verzeichnisses, Bereich `physik-klasse-10`), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Energie wird übertragen (drei Wege,
-Wärmeleitung und Dämmung, Wärmestrahlung, spezifische Wärmekapazität, Mischen, Thermoskanne; optional der Versuch von Mayer und
-Joule), 2 Energieumwandlungen (unumkehrbare Vorgänge, Zufall, thermische Maschinen, Entropie, höchstmöglicher Wirkungsgrad; optional
-Stirlingmotor sowie Kühlschrank und Wärmepumpe). **Kühlschrank und Wärmepumpe stehen am Ende der zweiten Seite**, anders als im Buch
-(dort ein Blickpunkt im ersten Kapitel): Ihre Leistungszahl braucht den höchstmöglichen Wirkungsgrad, auf der ersten Seite wäre sie nur
-gesetzt. **Kein Vorgriff:** Seite 1 nennt weder Entropie noch Wirkungsgrad einer Maschine; auf keiner Seite kommen Exponentialfunktion,
+Wärmeleitung und Dämmung, Wärmestrahlung, spezifische Wärmekapazität, Mischen, Thermoskanne, Kühlen; optional der Versuch von
+Mayer und Joule), 2 Energieumwandlungen (unumkehrbare Vorgänge, Zufall, thermische Maschinen, Entropie, höchstmöglicher Wirkungsgrad, Kühlschrank
+und Wärmepumpe; optional der Stirlingmotor). **Die Wärmepumpe ist Pflicht** (verbindlicher Fachbegriff des Lehrplans, Entscheidung des
+Projektinhabers) **und steht am Ende der zweiten Seite**, anders als im Buch (dort ein Blickpunkt im ersten Kapitel): Ihre Leistungszahl braucht den höchstmöglichen Wirkungsgrad, auf der ersten Seite wäre sie nur
+gesetzt. **Kühlen** (Lehrplan: dämmen und kühlen) rechnet mit dem thermischen Widerstand R = ΔT : P; die drei Kühlwege sind Modelle mit
+festen Werten (8, 1 und 0,4 K/W), die Kurve entsteht in Sekundenschritten, und der Prozessor drosselt sich bei 100 °C — die Seite sagt
+beides dazu. **Kein Vorgriff:** Seite 1 nennt weder Entropie noch Wirkungsgrad einer Maschine; auf keiner Seite kommen Exponentialfunktion,
 Logarithmus oder Integral vor — die Abkühlkurven der Kannen werden schrittweise gerechnet und
 abgelesen, die Wahrscheinlichkeit „alle links“ wird abgezählt (2<sup>N</sup> Verteilungen), und die Arbeit im p-V-Diagramm ist die
 ausgezählte Fläche der Schleife (auf der Seite in schmalen Streifen, auf dem Arbeitsblatt in Kästchen). Der höchstmögliche Wirkungsgrad folgt aus der Entropiebilanz (S = E : T, sie nimmt nie ab) als Rechteck mit

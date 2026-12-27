@@ -1,8 +1,9 @@
-// Die acht Übungsaufgaben zu „Energieumwandlungen“ — zwei je Stufe:
-//   einfach   — Wirkungsgrad aus zugeführter Energie und Abwärme (3); Entropie S = E : T (4)
-//   mittel    — innere Energie nach dem Aufprall eines Balls (1); 2 hoch N Verteilungen (2)
-//   schwierig — neu entstandene Entropie (4); höchster Wirkungsgrad und Vergleich (5)
-//   komplex   — Kraftwerk mit Abwärme und Kühlwasser (3, mit E = c · m · ΔT aus Thema 1); nötige Temperatur rückwärts, mit Probe (5)
+// Die zwölf Übungsaufgaben zu „Energieumwandlungen“ — drei je Stufe, je eine zu Kühlschrank und Wärmepumpe (6):
+//   einfach   — Wirkungsgrad aus zugeführter Energie und Abwärme (3); Entropie S = E : T (4); elektrische Energie einer Wärmepumpe
+//   mittel    — innere Energie nach dem Aufprall eines Balls (1); 2 hoch N Verteilungen (2); Energiebilanz eines Kühlgeräts
+//   schwierig — neu entstandene Entropie (4); höchster Wirkungsgrad und Vergleich (5); höchste und wirkliche Leistungszahl
+//   komplex   — Kraftwerk mit Abwärme und Kühlwasser (3, mit E = c · m · ΔT aus Thema 1); nötige Temperatur rückwärts, mit Probe (5);
+//               Wärmepumpe und Gaskessel im Vergleich (6)
 //
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen.
@@ -79,6 +80,35 @@ const E2 = {
   },
 };
 
+// ---------- E3: Strom für die Wärmepumpe ----------
+
+function e3Fehler({ Q, z }) {
+  return [
+    [Q * z, "Umgekehrt: Die Wärmepumpe braucht weniger elektrische Energie, als auf der warmen Seite ankommt."],
+    [Q - Q / z, "Das ist der Teil aus der Umgebung. Gefragt ist die elektrische Energie."],
+    [Q / (z + 1), "Teile durch die Leistungszahl selbst: Die elektrische Energie steckt schon in der Energie auf der warmen Seite."],
+    [Q / (z - 1), "Teile durch die Leistungszahl: Sie vergleicht die Energie auf der warmen Seite mit der elektrischen."],
+  ];
+}
+const GEBAEUDE = ["Ein Einfamilienhaus", "Ein Reihenhaus", "Eine Turnhalle", "Eine Kita", "Ein Bürohaus"];
+const E3_KANDIDATEN = spaeter(() => GEBAEUDE.flatMap((name, i) => [[9000, 12000, 15000, 18000], [6000, 7000, 8000, 10500], [45000, 60000, 75000, 90000], [21000, 24000, 30000, 36000], [42000, 54000, 63000, 84000]][i].flatMap((Q) => [2.5, 3, 3.2, 3.5, 4, 4.5, 5].map((z) => ({ name, Q, z })))).filter(({ Q, z }) => glatt(Q / z, 0)));
+const E3 = {
+  schwierigkeit: "einfach",
+  titel: "Strom für die Wärmepumpe",
+  abschnitt: "sec-waermepumpe",
+  generate() {
+    const k = ohneKollision(E3_KANDIDATEN(), (k) => werteVon(k.Q / k.z, e3Fehler(k)), 2.5);
+    const { name, Q, z } = k, W = Q / z;
+    return {
+      promptHtml: `${name} braucht im Jahr ${num(Q)} kWh zum Heizen. Eine Wärmepumpe mit der Leistungszahl ${num(z)} liefert sie. Wie viele Kilowattstunden elektrische Energie braucht sie dafür?`,
+      correct: W, tolerance: 1.1,
+      hinweis: hinweisAus(e3Fehler(k), 1.1),
+      tipps: ["Leistungszahl = Energie auf der warmen Seite : elektrische Energie", "Stelle nach der elektrischen Energie um."],
+      musterloesungHtml: `elektrische Energie = ${bruch("Energie auf der warmen Seite", "Leistungszahl")} = ${bruch(`${num(Q)} kWh`, num(z))} = <strong>${num(W)} kWh</strong><br>Aus der Umgebung kommen ${num(Q)} kWh − ${num(W)} kWh = ${num(Q - W)} kWh.`,
+    };
+  },
+};
+
 // ---------- M1: Ball ----------
 
 function m1Fehler({ m, h1, h2 }) {
@@ -141,6 +171,35 @@ const M2 = {
   },
 };
 
+// ---------- M3: Kühlgerät ----------
+
+function m3Fehler({ W, warm }) {
+  return {
+    K: [[warm + W, "Abziehen: Auf der warmen Seite kommt beides an, die Energie von innen und der Antrieb."], [warm, "Das ist die Energie, die an die warme Seite geht. Der Antrieb steckt darin."]],
+    Z: [[W / warm, "Umgekehrt: Energie auf der warmen Seite durch elektrische Energie."], [(warm - W) / W, "Das vergleicht die Energie von der kalten Seite mit dem Antrieb. Die Leistungszahl nimmt die warme Seite."], [warm - W, "Teilen, nicht abziehen: Die Leistungszahl sagt, wie viel mal so viel ankommt."]],
+  };
+}
+const KUEHLGERAETE = [["Ein Kühlschrank", "die Küche", [0.3, 0.4, 0.5, 0.6]], ["Eine Gefriertruhe", "den Keller", [0.6, 0.7, 0.8, 0.9]], ["Eine Klimaanlage", "die Außenluft", [4, 5, 6, 8]], ["Die Kühltheke eines Ladens", "den Raum dahinter", [12, 15, 18, 20]]];
+const M3_KANDIDATEN = spaeter(() => KUEHLGERAETE.flatMap(([name, wohin, ww]) => ww.flatMap((W) => [2.2, 2.5, 2.8, 3, 3.5, 4, 4.5].map((z) => ({ name, wohin, W, warm: runde(W * z, 6), z }))))
+  .filter((k) => { const f = m3Fehler(k); return verschieden([k.warm - k.W, ...f.K.map((x) => x[0])], 0.04 * k.warm) && verschieden([k.z, ...f.Z.map((x) => x[0])], 0.04 * k.z); }));
+const M3 = {
+  schwierigkeit: "mittel",
+  titel: "Was der Kühlschrank wegschafft",
+  abschnitt: "sec-waermepumpe",
+  generate() {
+    const k = pick(M3_KANDIDATEN()), { name, wohin, W, warm, z } = k, f = m3Fehler(k), kalt = warm - W;
+    return {
+      promptHtml: `${name} nimmt an einem Tag ${num(W)} kWh elektrische Energie auf und gibt ${num(warm)} kWh an ${wohin} ab. Wie viel Energie kommt von der kalten Seite, und wie groß ist die Leistungszahl?`,
+      felder: [
+        { name: "von der kalten Seite in kWh", soll: kalt, toleranz: 0.006 * kalt, platzhalter: "kWh", hinweis: hinweisAus(f.K, 0.006 * kalt) },
+        { name: "Leistungszahl", soll: z, toleranz: 0.006 * z, platzhalter: "", hinweis: hinweisAus(f.Z, 0.006 * z) },
+      ],
+      tipps: ["Zeichne das Energieflussdiagramm: Was hineinkommt, geht zusammen hinaus.", "Leistungszahl = Energie auf der warmen Seite : elektrische Energie"],
+      musterloesungHtml: `kalte Seite: ${num(warm)} kWh − ${num(W)} kWh = <strong>${num(kalt)} kWh</strong><br>Leistungszahl = ${bruch(`${num(warm)} kWh`, `${num(W)} kWh`)} = <strong>${num(z)}</strong>`,
+    };
+  },
+};
+
 // ---------- S1: Neu entstandene Entropie ----------
 
 function s1Fehler({ E, h, k }) {
@@ -196,6 +255,35 @@ const S2 = {
       ],
       tipps: [`T<sub>h</sub> = ${Th} K, T<sub>k</sub> = ${Tk} K`, "η<sub>max</sub> = 1 − T<sub>k</sub> : T<sub>h</sub>. Was nicht Arbeit wird, ist Abwärme."],
       musterloesungHtml: `η<sub>max</sub> = 1 − ${bruch(`${Tk} K`, `${Th} K`)} ${zeichen(100 * eta, 1)} <strong>${num(100 * eta, 1)} %</strong><br>Abwärme: ${num(E)} kJ · ${bruch(`${Tk} K`, `${Th} K`)} ${zeichen(ab, 1)} <strong>${num(ab, 1)} kJ</strong>`,
+    };
+  },
+};
+
+// ---------- S3: Leistungszahl ----------
+
+function s3Fehler({ h, k, g }) {
+  const Th = h + K, Tk = k + K, max = Th / (Th - Tk);
+  return {
+    M: [[k !== 0 ? h / (h - k) : NaN, "Im Zähler steht die Kelvin-Temperatur: T = ϑ + 273."], [Tk / (Th - Tk), "Im Zähler steht die Temperatur der warmen Seite."], [1 - Tk / Th, "Das ist der höchste Wirkungsgrad einer thermischen Maschine. Die Leistungszahl ist der Kehrwert davon."], [Th / Tk, "Geteilt wird durch den Temperaturunterschied T<sub>h</sub> − T<sub>k</sub>."]],
+    W: [[max, "Das ist die höchstmögliche Leistungszahl. Die Anlage erreicht nur einen Teil davon."], [(max * 100) / g, `${g} % davon: malnehmen, nicht teilen.`]],
+  };
+}
+const S3_KANDIDATEN = spaeter(() => [["Fußbodenheizung", [30, 35, 40]], ["Heizkörpern", [45, 50, 55, 60]], ["Warmwasserbereitung", [50, 55, 60]]].flatMap(([wozu, hh]) => hh.flatMap((h) => [["der Außenluft", [-15, -10, -5, 0, 5]], ["dem Erdreich", [5, 8, 10]], ["dem Grundwasser", [10, 12]]].flatMap(([woher, kk]) => kk.flatMap((k) => [40, 45, 50].map((g) => ({ wozu, woher, h, k, g }))))))
+  .filter((x) => { const f = s3Fehler(x), max = (x.h + K) / (x.h - x.k); return verschieden([max, ...f.M.map((y) => y[0])], 0.03 * max) && verschieden([(max * x.g) / 100, ...f.W.map((y) => y[0])], 0.03 * max); }));
+const S3 = {
+  schwierigkeit: "schwierig",
+  titel: "Welche Leistungszahl ist möglich?",
+  abschnitt: "sec-waermepumpe",
+  generate() {
+    const x = pick(S3_KANDIDATEN()), { wozu, woher, h, k, g } = x, f = s3Fehler(x), Th = h + K, Tk = k + K, max = Th / (Th - Tk), real = (max * g) / 100;
+    return {
+      promptHtml: `Eine Wärmepumpe holt Energie aus ${woher} mit ${num(k)} °C und liefert sie bei ${h} °C zur ${wozu.replace("Heizkörpern", "Heizung mit Heizkörpern")}. Wie groß kann die Leistungszahl höchstens sein? Die Anlage erreicht ${g} % davon: Welche Leistungszahl hat sie? Rechne mit T = ϑ + 273.`,
+      felder: [
+        { name: "höchstmögliche Leistungszahl", soll: max, toleranz: 0.011 * max, platzhalter: "", hinweis: hinweisAus(f.M, 0.011 * max) },
+        { name: "Leistungszahl der Anlage", soll: real, toleranz: 0.011 * real, platzhalter: "", hinweis: hinweisAus(f.W, 0.011 * real) },
+      ],
+      tipps: [`T<sub>h</sub> = ${Th} K, T<sub>k</sub> = ${Tk} K`, "höchstens T<sub>h</sub> : (T<sub>h</sub> − T<sub>k</sub>)"],
+      musterloesungHtml: `höchstens ${bruch("T<sub>h</sub>", "T<sub>h</sub> − T<sub>k</sub>")} = ${bruch(`${Th} K`, `${Th - Tk} K`)} ${zeichen(max, 2)} <strong>${num(max, 2)}</strong><br>Anlage: ${num(g / 100)} · ${num(max, 2)} ≈ <strong>${num(real, 2)}</strong>`,
     };
   },
 };
@@ -262,4 +350,36 @@ const K2 = {
   },
 };
 
-export const AUFGABEN = [E1, E2, M1, M2, S1, S2, K1, K2];
+// ---------- K3: Wärmepumpe oder Gaskessel? ----------
+
+function k3Fehler({ Q, z, eta, ps, pg }) {
+  const W = Q / z, Kp = W * ps, Kg = (Q / (eta / 100)) * pg;
+  return {
+    W: [[Q * z, "Teilen: Die Wärmepumpe braucht weniger elektrische Energie, als sie liefert."], [Q - W, "Das ist der Teil aus der Umgebung. Gefragt ist die elektrische Energie."]],
+    G: [[Q * (eta / 100), "Umgekehrt: Der Kessel braucht mehr Gas, als an Heizenergie herauskommt."], [Q, `Vom Gas kommen nur ${eta} % im Haus an.`]],
+    S: [[Kg, "Das sind die Gaskosten. Zieh die Stromkosten der Wärmepumpe ab."], [Kp, "Das sind die Stromkosten der Wärmepumpe. Gefragt ist, wie viel sie weniger kostet."], [Kg - Q * ps, "Die Wärmepumpe braucht nur die elektrische Energie aus dem ersten Feld, nicht die ganze Heizenergie."]],
+  };
+}
+const K3_KANDIDATEN = spaeter(() => [8000, 10000, 12000, 14000, 15000, 16000, 18000, 20000].flatMap((Q) => [3.2, 3.5, 4, 4.5, 5].flatMap((z) => [80, 85, 90, 95].flatMap((eta) => [0.24, 0.26, 0.28, 0.3].flatMap((ps) => [0.1, 0.11, 0.12].map((pg) => ({ Q, z, eta, ps, pg }))))))
+  .filter((k) => { const f = k3Fehler(k), W = k.Q / k.z, Kp = W * k.ps, G = (100 * k.Q) / k.eta, S = G * k.pg - Kp; return S >= 200 && verschieden([W, ...f.W.map((x) => x[0])], 0.03 * W) && verschieden([G, ...f.G.map((x) => x[0])], 0.03 * G) && verschieden([S, ...f.S.map((x) => x[0])], 0.04 * S); }));
+const K3 = {
+  schwierigkeit: "komplex",
+  titel: "Wärmepumpe oder Gaskessel?",
+  abschnitt: ["sec-maschinen", "sec-waermepumpe"],
+  generate() {
+    const k = pick(K3_KANDIDATEN()), { Q, z, eta, ps, pg } = k, f = k3Fehler(k), W = Q / z, Kp = W * ps, G = (100 * Q) / eta, Kg = G * pg, S = Kg - Kp;
+    const euro = (x) => x.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return {
+      promptHtml: `Ein Haus braucht im Jahr ${num(Q)} kWh zum Heizen. Eine Wärmepumpe hat im Mittel die Leistungszahl ${num(z)}, eine Kilowattstunde Strom kostet ${euro(ps)} €. Der alte Gaskessel hat den Wirkungsgrad ${eta} %, eine Kilowattstunde Gas kostet ${euro(pg)} €. Wie viel elektrische Energie braucht die Wärmepumpe, wie viel Energie steckt im Gas für den Kessel, und wie viel Euro kostet das Heizen mit der Wärmepumpe im Jahr weniger?`,
+      felder: [
+        { name: "elektrische Energie in kWh", soll: W, toleranz: 0.0051 * W, platzhalter: "kWh", hinweis: hinweisAus(f.W, 0.0051 * W) },
+        { name: "Energie im Gas in kWh", soll: G, toleranz: 0.0051 * G, platzhalter: "kWh", hinweis: hinweisAus(f.G, 0.0051 * G) },
+        { name: "Ersparnis in €", soll: S, toleranz: 0.011 * S, platzhalter: "€", hinweis: hinweisAus(f.S, 0.011 * S) },
+      ],
+      tipps: ["Wärmepumpe: Heizenergie geteilt durch Leistungszahl. Kessel: Heizenergie geteilt durch Wirkungsgrad.", "Rechne für beide die Kosten aus und vergleiche."],
+      musterloesungHtml: `Wärmepumpe: ${bruch(`${num(Q)} kWh`, num(z))} ${zeichen(W, 0)} <strong>${num(W, 0)} kWh</strong>, Kosten ${num(W, 0)} · ${euro(ps)} € ≈ ${num(Kp, 0)} €<br>Kessel: ${bruch(`${num(Q)} kWh`, num(eta / 100))} ${zeichen(G, 0)} <strong>${num(G, 0)} kWh</strong>, Kosten ${num(G, 0)} · ${euro(pg)} € ≈ ${num(Kg, 0)} €<br>Ersparnis: ${num(Kg, 0)} € − ${num(Kp, 0)} € ≈ <strong>${num(S, 0)} €</strong>`,
+    };
+  },
+};
+
+export const AUFGABEN = [E1, E2, E3, M1, M2, M3, S1, S2, S3, K1, K2, K3];

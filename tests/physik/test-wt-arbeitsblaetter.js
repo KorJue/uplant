@@ -5,8 +5,9 @@
 // Die Teile wie bei test-as-arbeitsblaetter.js (verweise, pdf, layout, aufbau, luecken, werte, figuren, optional, vorgriff);
 // die Figuren sind die dieser Einheit: Energiestrom über der Wanddicke (P · d gleich groß), Strahlungskurve, Erwärmungsgeraden
 // (Steigung ergibt c), Körper als Rechtecke beim Mischen (gleich große Flächen), Abkühlkurven (schrittweise nachgerechnet),
-// springender Ball (freier Fall), die acht Verteilungen von drei Teilchen, Energieflussbild, Rechtecke aus Temperatur und
-// Entropie, Schleife des Stirlingmotors (Fläche nach Gauß).
+// Prozessor mit zwei Kühlern (Endtemperatur und Anstieg im ersten Augenblick), springender Ball (freier Fall), die acht
+// Verteilungen von drei Teilchen, Energieflussbild, Rechtecke aus Temperatur und Entropie, Maschine und Wärmepumpe mit gleichen
+// Bändern und umgekehrten Pfeilen, Schleife des Stirlingmotors (Fläche nach Gauß).
 //
 // Teile einzeln: UPLANT_NUR=werte,figuren …
 
@@ -33,13 +34,13 @@ const GEPRUEFTE_LINKS = new Set([]);
 // Kein Vorgriff: Thema 1 kennt weder Entropie noch Wirkungsgrad thermischer Maschinen. Auf keinem Blatt die Exponentialfunktion
 // (die Abkühlkurven werden abgelesen), kein Logarithmus und kein Integral für die Arbeit im p-V-Diagramm (Oberstufe).
 const SPAETER = {
-  energietransport: /Entropie|Wirkungsgrad|unumkehrbar|thermische Maschine|[Ee]xponential|Logarithm|Halbwertszeit/,
+  energietransport: /Entropie|Wärmepumpe|Kühlschrank|Wirkungsgrad|unumkehrbar|thermische Maschine|[Ee]xponential|Logarithm|Halbwertszeit/,
   energieumwandlungen: /[Ee]xponential|Logarithm|Integral|Hauptsatz|Boltzmann|Carnot/,
 };
-// Stoff der optionalen Abschnitte (Versuch von Joule; Stirlingmotor, Kühlschrank und Wärmepumpe) gehört nur in die optionalen Aufgaben.
+// Stoff der optionalen Abschnitte (Versuch von Joule; Stirlingmotor) gehört nur in die optionalen Aufgaben.
 // Seiten je Blatt: Arbeitsblatt, Lösungsblatt.
-const UMFANG = { energietransport: [2, 1], energieumwandlungen: [2, 1] };
-const NUR_OPTIONAL = { energietransport: /Joule|Mayer|Schaufel|Gewichte/, energieumwandlungen: /Stirling|Wärmepumpe|Kühlschr|Leistungszahl|p-V-Diagramm|Kästchen/ };
+const UMFANG = { energietransport: [3, 1], energieumwandlungen: [3, 1] };
+const NUR_OPTIONAL = { energietransport: /Joule|Mayer|Schaufel|Gewichte/, energieumwandlungen: /Stirling|p-V-Diagramm|Kästchen/ };
 
 const zahlAus = (s) => Number(String(s).replace(/−/g, "-").replace(/\s/g, "").replace(",", "."));
 const nahe = (a, b, eps) => Math.abs(a - b) <= eps;
@@ -97,6 +98,12 @@ const FORMEL = {
   pumpe_el: (g) => g.Q / g.lz,
   pumpe_um: (g) => (g.Q * (g.lz - 1)) / g.lz,
   pumpe_max: (g) => (g.th + 273) / (g.th - g.tk),
+  rest_kalt: (g) => g.heiss - g.arbeit,
+  summe_warm: (g) => g.kalt + g.strom,
+  leistungszahl: (g) => g.warm / g.strom,
+  // Die abgelesenen Unterschiede zur Luft (80 °C und 44 °C) prüft „figuren“ an den Kurven.
+  kuehler: (g) => ({ 1: 60, 2: 24 })[g.nr] / g.P,
+  hoechstleistung: (g) => ((g.T - g.luft) * 60) / ({ 1: 60, 2: 24 })[g.nr],
 };
 
 // Mit „≈“ oder auf übliche Stellen gerundet, obwohl der genaue Wert höchstens drei Nachkommastellen hat.
@@ -153,6 +160,8 @@ function welt(achsen) {
         rollenXY: Object.fromEntries([...svg.querySelectorAll("line[data-rolle]")].map((l) => [l.dataset.rolle, { x: zahl(l.getAttribute("x1")), y: (zahl(l.getAttribute("y1")) + zahl(l.getAttribute("y2"))) / 2 }])),
         kreise: [...svg.querySelectorAll("circle")].map((c) => ({ x: zahl(c.getAttribute("cx")), y: zahl(c.getAttribute("cy")), r: zahl(c.getAttribute("r")) })),
         linien: Object.fromEntries([...svg.querySelectorAll("line[data-rolle]")].map((l) => [l.dataset.rolle, { von: [zahl(l.getAttribute("x1")), zahl(l.getAttribute("y1"))], nach: [zahl(l.getAttribute("x2")), zahl(l.getAttribute("y2"))], wert: l.dataset.wert }])),
+        bandbreite: Object.fromEntries([...svg.querySelectorAll("rect[data-band]")].map((b) => [b.dataset.band, zahl(b.getAttribute("width"))])),
+        wege: Object.fromEntries([...svg.querySelectorAll("line[data-weg]")].map((l) => [l.dataset.weg, { dx: zahl(l.getAttribute("x2")) - zahl(l.getAttribute("x1")), dy: zahl(l.getAttribute("y2")) - zahl(l.getAttribute("y1")) }])),
         baender: Object.fromEntries([...svg.querySelectorAll("rect[data-band]")].map((b) => [b.dataset.band, zahl(b.getAttribute("height"))])),
         kaesten: [...svg.querySelectorAll("rect")].map((b) => ({ x: zahl(b.getAttribute("x")), b: zahl(b.getAttribute("width")) })),
         teilchen: [...svg.querySelectorAll("circle[data-teilchen]")].map((c) => ({ id: c.dataset.teilchen, x: zahl(c.getAttribute("cx")) })),
@@ -404,6 +413,14 @@ function welt(achsen) {
           for (const [tx, ty] of k2) { while (x < tx - dt / 2 && i < 2e4) { T -= q * (T - 20) * dt; x += dt; i++; } if (!nahe(ty, T, 0.35)) ok2 = false; }
           pruefe(ok2, `${wo}: Kurve ${n} kühlt nicht so ab, dass sich der Unterschied in ${halb} h halbiert`);
         }
+        // Prozessor: am Anfang wächst die Temperatur um P : C je Sekunde, am Ende fließt so viel ab, wie hineinkommt; dazwischen
+        // schrumpft der Rest bis zur Endtemperatur in gleichen Zeiten auf denselben Bruchteil.
+        for (const [n, ende] of [["1", 80], ["2", 44]]) {
+          const g = kurve(A.abb.kuehlen, `kuehler-${n}`), R = (ende - 20) / 60;
+          const soll = (min) => ende - (ende - 20) * Math.exp((-60 * min) / (R * 400));
+          pruefe(g.length === 61 && g.every(([x, y]) => nahe(y, soll(x), 0.4)) && nahe(g[60][1], ende, 0.8), `${wo}: die Kurve von Kühler ${n} endet bei ${g.length && g[g.length - 1][1].toFixed(1)} °C statt ${ende} °C oder steigt falsch an`);
+        }
+        pruefe(/Kühler 1: etwa 80 °C/.test(L.loesungsteile[7]) && /Kühler 2: etwa 44 °C/.test(L.loesungsteile[7]), `${wo}: die Lösung liest andere Endtemperaturen ab, als Abb. 7 zeigt`);
         const nach2 = kurve(A.abb.kannen, "kanne-1").find(([x]) => nahe(x, 2, 0.02));
         pruefe(!!nach2 && nahe(nach2[1], 55, 0.3) && /55 °C, also 35 K kälter/.test(L.loesungsteile[6]) && /^\s*a\) Kurve 2\./.test(L.loesungsteile[6]), `${wo}: abgelesen werden nach 2 h ${nach2 && nach2[1].toFixed(1)} °C, oder die Thermoskanne ist falsch zugeordnet`);
       }
@@ -427,11 +444,21 @@ function welt(achsen) {
         // Rechtecke aus T und S: 1200 kJ bei 800 K, kalte Seite 300 K.
         const ts = kaesten(L.abb.ts), e = [0.01, 0.01, 4, 4];
         pruefe(A.abb.ts.rechtecke.length === 0 && gleichRe(ts.abwaerme, [0, 1.5, 0, 300], e) && gleichRe(ts.arbeit, [0, 1.5, 300, 800], e), `${wo}: die Rechtecke aus Temperatur und Entropie sind ${JSON.stringify(ts)}`);
+        // Maschine und Wärmepumpe: gleiche Bänder (4 : 3 : 1), auf dem Arbeitsblatt ohne Pfeile und mit je einem Fragezeichen.
+        const va = A.abb.vergleich, vl = L.abb.vergleich;
+        for (const n of ["maschine", "pumpe"]) {
+          const o = va.bandbreite[`${n}-oben`], u = va.bandbreite[`${n}-unten`], s1 = va.baender[`${n}-seite`];
+          pruefe(nahe(o / s1, 4, 0.01) && nahe(u / s1, 3, 0.01), `${wo}: die Bänder von „${n}“ stehen im Verhältnis ${(o / s1).toFixed(2)} : ${(u / s1).toFixed(2)} : 1 statt 4 : 3 : 1`);
+          const v = n === "maschine" ? 1 : -1, w = vl.wege;
+          pruefe(!!w[`${n}-oben`] && w[`${n}-oben`].dy * v > 0 && w[`${n}-unten`].dy * v > 0 && w[`${n}-seite`].dx * v > 0, `${wo}: die Pfeile von „${n}“ zeigen in die falsche Richtung (${JSON.stringify(w)})`);
+        }
+        pruefe(Object.keys(va.wege).length === 0 && va.texte.filter((t) => t === "? kWh").length === 2 && !vl.texte.some((t) => t.includes("?")), `${wo}: Pfeile oder Zahlen zu Abb. 5 stehen schon auf dem Arbeitsblatt oder fehlen in der Lösung`);
+        pruefe(vl.texte.filter((t) => t === "4 kWh").length === 2 && vl.texte.filter((t) => t === "3 kWh").length === 2, `${wo}: die Zahlen in der Lösung von Abb. 5 sind ${vl.texte.join(", ")}`);
         // Die Schleife: Fläche nach Gauß in bar · l, 100 J je bar · l; ein Kästchen ist 0,25 l breit und 0,5 bar hoch.
         const s = kurve(A.abb.schleife, "schleife");
         const F = Math.abs(s.reduce((sum, [x, y], i) => { const [u, v] = s[(i + 1) % s.length]; return sum + x * v - u * y; }, 0)) / 2;
-        const genau = Number((L.loesungsteile[7].match(/genau gerechnet (\d+) J/) || [])[1]);
-        pruefe(nahe(100 * F, genau, 1) && Math.round(F / 0.125) === 11 && /0,25 l breit, 0,5 bar hoch\) steht für 12,5 J/.test(A.aufgaben[6].text), `${wo}: die Schleife hat ${(100 * F).toFixed(1)} J und ${(F / 0.125).toFixed(1)} Kästchen, die Lösung nennt ${genau} J`);
+        const genau = Number((L.loesungsteile[8].match(/genau gerechnet (\d+) J/) || [])[1]);
+        pruefe(nahe(100 * F, genau, 1) && Math.round(F / 0.125) === 11 && /0,25 l breit, 0,5 bar hoch\) steht für 12,5 J/.test(A.aufgaben[7].text), `${wo}: die Schleife hat ${(100 * F).toFixed(1)} J und ${(F / 0.125).toFixed(1)} Kästchen, die Lösung nennt ${genau} J`);
       }
     }
     // ---------- optional ----------

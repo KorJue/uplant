@@ -6,14 +6,14 @@
 //   3. Thermische Maschinen: Kreislauf zwischen heiß und kalt, Energiebilanz, Wirkungsgrad (aus Klasse 9)
 //   4. Entropie S = E : T: Sie misst die Unumkehrbarkeit; beim Energiestrom von warm nach kalt entsteht welche
 //   5. Der höchste Wirkungsgrad: Rechtecke T · S; die Entropie muss mit Abwärme hinaus, η_max = 1 − T_k : T_h
-//   6. Stirlingmotor (optional): Fläche im p-V-Diagramm
-//   7. Kühlschrank und Wärmepumpe (optional): die umgekehrte Maschine, Mindestarbeit aus der Entropie
+//   6. Kühlschrank und Wärmepumpe: die umgekehrte Maschine als Energieflussdiagramm, Mindestarbeit aus der Entropie
+//   7. Stirlingmotor (optional): Fläche im p-V-Diagramm
 // Gerechnet wird mit Kelvin-Temperaturen; die Regler stehen deshalb gleich in Kelvin, die Celsius-Zahl daneben.
 // Die Übungsaufgaben stehen in energieumwandlungen-aufgaben.js.
 
 import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
 import { runde, bruch, zehner, diagramm, linienzug, punkt, pfeil, waermefarbe, zufall, G, MASCHINEN } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./energieumwandlungen-aufgaben.js?v=1";
+import { AUFGABEN } from "./energieumwandlungen-aufgaben.js?v=2";
 
 const F = (x) => Number(x).toFixed(2);
 const kelvin = (T) => `${num(T)} K (${num(T - 273.15, 0)} °C)`;
@@ -257,14 +257,16 @@ function renderPumpe() {
   svg.appendChild(svgEl("rect", { x: 30, y: F(yo + m), width: 210, height: (kalt * m).toFixed(3), class: "wt-band umwelt", "data-rolle": "band-kalt", "data-wert": String(runde(kalt, 6)) }));
   svg.appendChild(svgEl("rect", { x: 170, y: F(yo), width: 70, height: m, class: "wt-band arbeit", "data-rolle": "band-strom", "data-wert": "1" }));
   svg.appendChild(svgEl("rect", { x: 330, y: F(yo), width: 200, height: (warm * m).toFixed(3), class: "wt-band waerme", "data-rolle": "band-warm", "data-wert": String(runde(warm, 6)) }));
+  // Pfeile in den Bändern: Alle zeigen dorthin, wohin von selbst nichts fließt — vom Kalten zum Warmen.
+  for (const [x1, x2, y, farbe, rolle] of [[60, 140, yo + m + (kalt * m) / 2, "blau", "pfeil-kalt"], [178, 226, yo + m / 2, "gruen", "pfeil-strom"], [390, 480, yo + (warm * m) / 2, "orange", "pfeil-warm"]]) pfeil(svg, x1, y, x2, y, farbe, { "data-rolle": rolle });
   svg.appendChild(svgEl("rect", { x: 240, y: F(yo - 8), width: 90, height: F(warm * m + 16), rx: 8, class: "wt-koerper grau" }));
   svg.appendChild(svgText(285, 154, heizt ? "Wärmepumpe" : "Kühlschrank", { class: "wt-text", style: "font-size:11px" }));
   svg.appendChild(svgText(170, yo - 10, "elektrisch 1 kWh", { class: "wt-gruen-text", "text-anchor": "middle" }));
   svg.appendChild(svgText(30, yo + warm * m + 18, `${heizt ? "aus der Umgebung" : "aus dem Innenraum"}: ${num(kalt, 2)} kWh`, { class: "wt-blau-text", "text-anchor": "start" }));
   svg.appendChild(svgText(340, yo + warm * m + 18, `${heizt ? "an die Heizung" : "an die Küche"}: ${num(warm, 2)} kWh`, { class: "wt-orange-text", "text-anchor": "start" }));
-  svg.appendChild(svgText(100, 306, `kalte Seite ${num(Tk)} K`, { class: "wt-klein" })); svg.appendChild(svgText(460, 306, `warme Seite ${num(Th)} K`, { class: "wt-klein" }));
+  svg.appendChild(svgText(100, 306, `kalte Seite ${num(Tk)} K`, { class: "wt-blau-text" })); svg.appendChild(svgText(430, 306, `warme Seite ${num(Th)} K`, { class: "wt-orange-text" }));
   zeige("wp-mount", svg);
-  setzeHtml("wp-bilanz", `höchstens möglich: ${bruch("T<sub>h</sub>", "T<sub>h</sub> − T<sub>k</sub>")} = ${bruch(`${num(Th)} K`, `${num(Th - Tk)} K`)} ≈ ${num(max, 2)}; übliche Anlage, 45 % davon: Leistungszahl ≈ <strong>${num(eps, 2)}</strong><br>Aus 1 kWh elektrischer Energie werden <span class="wb">${num(warm, 2)} kWh</span> auf der warmen Seite, <span class="wc">${num(kalt, 2)} kWh</span> davon kommen von der kalten Seite.`);
+  setzeHtml("wp-bilanz", `höchstens möglich: ${bruch("T<sub>h</sub>", "T<sub>h</sub> − T<sub>k</sub>")} = ${bruch(`${num(Th)} K`, `${num(Th - Tk)} K`)} ${zeichen(max, 2)} ${num(max, 2)}<br>übliche Anlage, 45 % davon: Leistungszahl ≈ <strong>${num(eps, 2)}</strong><br>Auf der warmen Seite kommen <span class="wb">${num(warm, 2)} kWh</span> an: <span class="wa">1 kWh</span> vom Antrieb und <span class="wc">${num(kalt, 2)} kWh</span> von der kalten Seite.`);
   setzeText("wp-text", heizt ? `Je kleiner der Temperaturunterschied, desto besser: Eine Fußbodenheizung mit 35 °C braucht weniger Strom als alte Heizkörper mit 60 °C.`
     : `Der Kühlschrank holt ${num(kalt, 2)} kWh aus dem Innenraum und gibt ${num(warm, 2)} kWh hinten an die Küche ab. Bei offener Tür wird die Küche also wärmer, nicht kälter.`);
 }

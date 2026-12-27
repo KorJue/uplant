@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Energieumwandlungen</h1>
-  <p>Ein Selbstlernpfad: unumkehrbare Vorgänge und Zufall, thermische Maschinen, die Entropie und der höchste Wirkungsgrad — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben. Optional: Stirlingmotor, Kühlschrank und Wärmepumpe.</p>
+  <p>Ein Selbstlernpfad: unumkehrbare Vorgänge und Zufall, thermische Maschinen, die Entropie, der höchste Wirkungsgrad, Kühlschrank und Wärmepumpe — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben. Optional: der Stirlingmotor.</p>
 </header>
 
 <main class="menu-main">
@@ -33,8 +33,8 @@
       <li>erklären, wie eine <span class="term">thermische Maschine</span> arbeitet, und ihren Wirkungsgrad berechnen</li>
       <li>mit der <span class="term">Entropie</span> beschreiben, wie unumkehrbar ein Vorgang ist</li>
       <li>den <span class="term">höchstmöglichen Wirkungsgrad</span> berechnen und mit wirklichen Maschinen vergleichen</li>
+      <li>mit dem Energieflussdiagramm erklären, wie <span class="term">Kühlschrank und Wärmepumpe</span> arbeiten, warum sie Antrieb brauchen und was die <span class="term">Leistungszahl</span> sagt</li>
       <li>den Kreislauf des <span class="term">Stirlingmotors</span> im p-V-Diagramm verfolgen <span class="optional-marke">optional</span></li>
-      <li>erklären, warum <span class="term">Kühlschrank und Wärmepumpe</span> Antrieb brauchen <span class="optional-marke">optional</span></li>
     </ul>
     <p class="hinweis-box">💡 Du brauchst aus <a href="energietransport.html">Thema 1</a> die <a href="energietransport.html#sec-wege">drei Wege der Energie</a> und die <a href="energietransport.html#sec-waermekapazitaet">innere Energie</a>, aus der Klasse 8 die <a href="../../klasse-8/thermische-ausdehnung/gasgesetze.html#sec-gay-lussac">Kelvin-Skala</a> und die <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-arbeit">Arbeit beim Heben</a>, aus der Klasse 9 den <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-kraftwerk">Wirkungsgrad</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/02-zufall-und-wahrscheinlichkeit/index.html#sec-laplace">Wahrscheinlichkeiten</a> und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-begriff">Potenzen</a>.</p>
   </section>
@@ -229,9 +229,49 @@
     <div class="quiz" id="quiz-grenze"></div>
   </section>
 
-  <!-- 6. Der Stirlingmotor (optional) -->
+  <!-- 6. Kühlschrank und Wärmepumpe: Die Maschine läuft rückwärts -->
+  <section class="card" id="sec-waermepumpe">
+    <h2>6. Kühlschrank und Wärmepumpe: Die Maschine läuft rückwärts</h2>
+    <p>In einer thermischen Maschine fließt Energie vom Heißen zum Kalten, und ein Teil davon wird Arbeit. Eine <span class="term">Wärmepumpe</span> dreht alles um: Sie bringt Energie vom Kalten zum Warmen. Von selbst geschieht das nie, denn Entropie müsste verschwinden. Mit Antrieb geht es. Ein Kompressor drückt ein Kältemittel zusammen, es wird heiß und gibt auf der warmen Seite Energie ab; hinter einem engen Ventil dehnt es sich aus, wird kalt und nimmt auf der kalten Seite Energie auf. Ein Kühlschrank ist genauso gebaut, nur will man dort die kalte Seite. Wie viel mal so viel Energie auf der warmen Seite ankommt, wie der Antrieb braucht, sagt die <span class="term">Leistungszahl</span>. Das Energieflussdiagramm gilt für 1 kWh elektrische Energie.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Gerät:
+          <select id="wp-a" class="eingabe" style="padding:0.4rem">
+            <option value="pumpe" selected>Wärmepumpe (heizt)</option>
+            <option value="schrank">Kühlschrank (kühlt)</option>
+          </select>
+        </label>
+        <label>warme Seite: <input type="range" id="wp-h" min="303" max="333" step="5" value="308" style="vertical-align:middle;width:8rem"> <span id="wp-h-anzeige" class="wert farbe-orange"></span></label>
+        <label>kalte Seite: <input type="range" id="wp-k" min="258" max="283" step="5" value="273" style="vertical-align:middle;width:8rem"> <span id="wp-k-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="wp-mount"></div>
+      <div class="th-bilanz" id="wp-bilanz"></div>
+      <div id="wp-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Dasselbe Energieflussdiagramm, alle Pfeile umgedreht</span>
+      <table class="wt-tabelle">
+        <tr><th></th><th>hinein</th><th>hinaus</th><th>Zahl zum Vergleichen</th></tr>
+        <tr><th>thermische Maschine</th><td>Energie von der heißen Seite</td><td>Arbeit und Abwärme an die kalte Seite</td><td>Wirkungsgrad, unter 1</td></tr>
+        <tr><th>Wärmepumpe</th><td>Energie von der kalten Seite und Antrieb</td><td>Energie an die warme Seite</td><td>Leistungszahl, über 1</td></tr>
+      </table>
+      <div class="formula-block">Leistungszahl = <span class="bruch gross"><span class="z">Energie auf der warmen Seite</span><span class="n">elektrische Energie</span></span> &nbsp;&nbsp; höchstens <span class="bruch gross"><span class="z">T<sub>h</sub></span><span class="n">T<sub>h</sub> − T<sub>k</sub></span></span></div>
+      Auf der warmen Seite muss mindestens so viel Entropie ankommen, wie auf der kalten aufgenommen wurde. Weil es dort wärmer ist, gehört dazu mehr Energie — den Unterschied liefert der Antrieb. Je kleiner der Temperaturunterschied, desto weniger Antrieb.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Wärmepumpe statt Heizkessel?</span>
+      Ein gut gedämmtes Haus braucht im Winter 8000 kWh. Mit der Leistungszahl 4 sind das 8000 kWh : 4 = 2000 kWh elektrische Energie; 6000 kWh kommen aus der Umgebung. Ein elektrischer Heizstab bräuchte die ganzen 8000 kWh, ein Gaskessel mit dem Wirkungsgrad 95&nbsp;% sogar 8000 kWh : 0,95 ≈ 8421 kWh Gas. Selbst wenn der Strom aus einem Gaskraftwerk mit η = 50 % kommt, verbrennt es für die Wärmepumpe nur 2000 kWh : 0,5 = 4000 kWh Gas.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Leistungszahl 4 ist kein Wirkungsgrad von 400 %</span>
+      Die Wärmepumpe macht aus 1 kWh nicht 4 kWh. Sie holt 3 kWh aus der Umgebung und braucht 1 kWh, um sie auf die warme Seite zu bringen: 3 kWh + 1 kWh = 4 kWh. Die Energie bleibt erhalten, wie immer.
+    </div>
+    <div class="quiz" id="quiz-waermepumpe"></div>
+  </section>
+
+  <!-- 7. Der Stirlingmotor (optional) -->
   <section class="card optional-teil" id="sec-stirling">
-    <h2>6. Der Stirlingmotor <span class="optional-marke">optional</span></h2>
+    <h2>7. Der Stirlingmotor <span class="optional-marke">optional</span></h2>
     <p class="optional-hinweis">Eine Maschine, die mit jeder Wärmequelle läuft. Du kannst ihn überspringen — nichts Späteres baut darauf auf.</p>
     <details class="optional-inhalt">
       <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
@@ -257,41 +297,6 @@
     </details>
   </section>
 
-  <!-- 7. Kühlschrank und Wärmepumpe (optional) -->
-  <section class="card optional-teil" id="sec-waermepumpe">
-    <h2>7. Kühlschrank und Wärmepumpe <span class="optional-marke">optional</span></h2>
-    <p class="optional-hinweis">Die umgekehrte thermische Maschine. Du kannst sie überspringen — nichts Späteres baut darauf auf.</p>
-    <details class="optional-inhalt">
-      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
-    <p>Von selbst fließt Energie nie vom Kalten zum Warmen: Entropie müsste verschwinden. Mit Antrieb geht es. Ein Kompressor drückt ein Kältemittel zusammen, es wird heiß und gibt auf der warmen Seite Energie ab; hinter einem engen Ventil dehnt es sich aus, wird kalt und nimmt auf der kalten Seite Energie auf. Wie viel mal so viel Energie auf der warmen Seite ankommt, wie der Antrieb braucht, sagt die <span class="term">Leistungszahl</span>. Alle Bänder gelten für 1 kWh elektrische Energie.</p>
-    <div class="widget">
-      <div class="btn-row">
-        <label>Gerät:
-          <select id="wp-a" class="eingabe" style="padding:0.4rem">
-            <option value="pumpe" selected>Wärmepumpe (heizt)</option>
-            <option value="schrank">Kühlschrank (kühlt)</option>
-          </select>
-        </label>
-        <label>warme Seite: <input type="range" id="wp-h" min="303" max="333" step="5" value="308" style="vertical-align:middle;width:8rem"> <span id="wp-h-anzeige" class="wert farbe-orange"></span></label>
-        <label>kalte Seite: <input type="range" id="wp-k" min="258" max="283" step="5" value="273" style="vertical-align:middle;width:8rem"> <span id="wp-k-anzeige" class="wert farbe-blau"></span></label>
-      </div>
-      <div class="th-wrap" id="wp-mount"></div>
-      <div class="th-bilanz" id="wp-bilanz"></div>
-      <div id="wp-text" class="event-result"></div>
-    </div>
-    <div class="wissen-box">
-      <span class="box-label">Leistungszahl</span>
-      <div class="formula-block">Leistungszahl = <span class="bruch gross"><span class="z">Energie auf der warmen Seite</span><span class="n">elektrische Energie</span></span> &nbsp;&nbsp; höchstens <span class="bruch gross"><span class="z">T<sub>h</sub></span><span class="n">T<sub>h</sub> − T<sub>k</sub></span></span></div>
-      Auf der warmen Seite muss mindestens so viel Entropie ankommen, wie auf der kalten aufgenommen wurde. Weil es dort wärmer ist, gehört dazu mehr Energie — den Unterschied liefert der Antrieb. Je kleiner der Temperaturunterschied, desto weniger Antrieb.
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — ein Winter mit Wärmepumpe</span>
-      Ein gut gedämmtes Haus braucht im Winter 8000 kWh. Mit der Leistungszahl 4 sind das 8000 kWh : 4 = 2000 kWh elektrische Energie; 6000 kWh kommen aus der Umgebung. Ein elektrischer Heizstab bräuchte die ganzen 8000 kWh.
-    </div>
-    <div class="quiz" id="quiz-waermepumpe"></div>
-    </details>
-  </section>
-
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
     <h2>8. Zusammenhänge</h2>
@@ -307,7 +312,7 @@
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
     <h2>9. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Energiestrom, Leitung und U-Wert, Strahlung, Wärmekapazität, Mischen und Thermoskanne; unumkehrbare Vorgänge und Zufall, Wirkungsgrad, Entropie und höchster Wirkungsgrad — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zu Joule, zum Stirlingmotor und zur Wärmepumpe stehen gestrichelt darin.</p>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Energiestrom, Leitung und U-Wert, Strahlung, Wärmekapazität, Mischen, Thermoskanne und Kühlen; unumkehrbare Vorgänge und Zufall, Wirkungsgrad, Entropie, höchster Wirkungsgrad und Wärmepumpe — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zu Joule und zum Stirlingmotor stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -316,7 +321,7 @@
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
     <h2>10. Übungsaufgaben</h2>
-    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 65,3. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -331,8 +336,8 @@
       <li data-abschnitt="sec-maschinen">Ich kann erklären, wie eine thermische Maschine arbeitet, und ihren Wirkungsgrad berechnen.</li>
       <li data-abschnitt="sec-entropie">Ich kann mit der Entropie beschreiben, wie unumkehrbar ein Vorgang ist.</li>
       <li data-abschnitt="sec-grenze">Ich kann den höchstmöglichen Wirkungsgrad berechnen und mit wirklichen Maschinen vergleichen.</li>
+      <li data-abschnitt="sec-waermepumpe">Ich kann mit dem Energieflussdiagramm erklären, wie Kühlschrank und Wärmepumpe arbeiten, warum sie Antrieb brauchen und was die Leistungszahl sagt.</li>
       <li data-abschnitt="sec-stirling">Ich kann den Kreislauf des Stirlingmotors im p-V-Diagramm verfolgen. <span class="optional-marke">optional</span></li>
-      <li data-abschnitt="sec-waermepumpe">Ich kann erklären, warum Kühlschrank und Wärmepumpe Antrieb brauchen. <span class="optional-marke">optional</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -348,6 +353,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="energieumwandlungen.js?v=1"></script>
+<script type="module" src="energieumwandlungen.js?v=2"></script>
 </body>
 </html>

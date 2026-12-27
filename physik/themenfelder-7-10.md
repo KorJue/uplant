@@ -229,8 +229,11 @@ Grundwissen (358) · Überprüfe dich selbst (360) · Basiskonzepte (361)
 > dann „Thermische Maschinen“ und „Entropie“ mit dem höchstmöglichen Wirkungsgrad als eigenem Abschnitt; „Leben trotz
 > Entropieerzeugung“ steht als Hinweis bei der Entropie, der Stirlingmotor ist optional.
 >
-> **Abweichung:** Der Blickpunkt „Kühlschrank und Wärmepumpe“ steht nicht im ersten, sondern als optionaler Abschnitt am Ende des zweiten
-> Kapitels: Die höchstmögliche Leistungszahl folgt aus derselben Entropiebilanz wie der höchstmögliche Wirkungsgrad.
+> **Abweichung:** Der Blickpunkt „Kühlschrank und Wärmepumpe“ steht nicht im ersten, sondern als letzter Pflichtabschnitt des zweiten
+> Kapitels (der Lehrplan verlangt die Wärmepumpe): Die höchstmögliche Leistungszahl folgt aus derselben Entropiebilanz wie der höchstmögliche Wirkungsgrad.
+>
+> **Zusätzlich** hat das erste Kapitel einen Abschnitt „Kühlen“ (Prozessor mit Kühlkörper und Lüfter, thermischer Widerstand): Der Lehrplan
+> verlangt das Dämmen und das Kühlen.
 
 ## 9. Gesetzmäßigkeiten im elektrischen Stromkreis (S. 362) — TF 9, Klasse 10
 

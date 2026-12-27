@@ -208,15 +208,15 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 * **Teilkonzepte:** Antrieb Temperaturdifferenz · Stromstärke hängt von Art, Dicke und Querschnitt des Materials ab · Vermeiden
   unerwünschter Energieabgabe ist nachhaltig.
 * **Fachbegriffe (verbindlich):** Temperatur · thermischer Strom · Energie · thermisches Gleichgewicht · Wärmepumpe
-* **Begriffe offen:** Wärmepumpe
 * **Vertiefung:** ΔE = c · m · ΔT, Formeln aus Experimenten gewinnen, Technik der Wärmepumpe, Entropie phänomenologisch (P = I_S · T).
 
 **Abgleich**
 
-* Da: Wärmeleitung nach Stoff, Dicke, Fläche und Temperaturunterschied, thermischer Widerstand (in Worten), Abkühlkurven der Kannen,
-  Energieflussbild der thermischen Maschine.
-* **Fehlt (verbindlich):** Kühlen als Ziel (Kühlkörper, Prozessor). Die **Wärmepumpe** steht nur in einem optionalen Abschnitt, ist aber
-  Fachbegriff und Teil einer Kompetenz („Begriffe offen“).
+* Da: Wärmeleitung nach Stoff, Dicke, Fläche und Temperaturunterschied, Abkühlkurven der Kannen, Kühlen eines
+  Prozessors mit dem thermischen Widerstand R = ΔT : P und dem Vergleich von Dämmen und Kühlen (Thema 1, Abschnitt 7),
+  Energieflussbilder der thermischen Maschine und der Wärmepumpe (Thema 2, Abschnitte 3 und 6).
+* Nur im Unterricht: Experimente zum Energietransport planen und durchführen, Maßnahmen vor der Klasse vertreten (Hinweise für
+  Lehrkräfte).
 * Geht darüber hinaus: Strahlung mit der vierten Potenz, Mischungsrechnung, höchstmöglicher Wirkungsgrad, Stirlingmotor.
 
 ## TF 9 — Gesetzmäßigkeiten im elektrischen Stromkreis
