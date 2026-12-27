@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Arbeitsblätter mit Lösungen zur Einheit „Wärmetransporte und ihre Beeinflussung“ (Physik, Klasse 10, zwei Seiten).
 
-Derselbe Bauplan wie bei „Kosmos und Forschung“ (kf-arbeitsblaetter.py): ein Arbeitsblatt über zwei Seiten DIN A4 hoch —
+Derselbe Bauplan wie bei „Kosmos und Forschung“ (kf-arbeitsblaetter.py): ein Arbeitsblatt über drei Seiten DIN A4 hoch —
 Fachbegriffe zum Einsetzen, eine nummerierte Aufgabe zu jedem Abschnitt der Seite mit Abbildungen, Tabellen und
 Koordinatensystemen, ein Merke-Kasten, „Finde den Fehler“ mit den typischen Fehlern aus den Achtung-Kästen und Hinweise zum
 Nachschlagen im Lernpfad — und ein Lösungsblatt über eine Seite. Die Aufgaben zu den optionalen Abschnitten (Versuch von Joule;
-Stirlingmotor, Wärmepumpe) stehen gestrichelt hinter allen Pflichtaufgaben.
+Stirlingmotor) stehen gestrichelt hinter allen Pflichtaufgaben.
 
 Setzen und Zeichnen übernimmt das Skript von ta-arbeitsblaetter.py. Jede Zahl einer Lösung entsteht hier aus den Angaben der
 Aufgabe, trägt sie als data-Attribute (w()) und wird von tests/physik/test-wt-arbeitsblaetter.js auf eigenem Weg nachgerechnet;
@@ -143,9 +143,29 @@ def abb_kannen(skala=1.0):
     return svg(76, 49, t, skala, data_abb="kannen")
 
 
+# Zwei Kühler für denselben Prozessor: thermischer Widerstand R in K/W; Kühlkörper und Prozessor nehmen 400 J je Kelvin auf.
+PK, LUFT, KUEHL = 60, 20, {"1": 1.0, "2": 0.4}
+
+
+def abb_kuehlen(skala=1.0):
+    """Prozessor mit 60 W in Luft von 20 °C, Sekunde für Sekunde: hinein 60 J, hinaus (T − 20) : R."""
+    a = Achsen(12, 5, 60, 36, 0, 30, 0, 100)
+    t = a.gitter(5, 20, "Zeit in min", "Temperatur in °C", xfein=5, yfein=4)
+    for name, R in KUEHL.items():
+        T, p = float(LUFT), [(0, LUFT)]
+        for s in range(1, 1801):
+            T += (PK - (T - LUFT) / R) / 400
+            if s % 30 == 0:
+                p.append((s / 60, T))
+        gleich(T, LUFT + R * PK, f"Endtemperatur Kühler {name}", 1)
+        t.append(a.zug(p, ROT if name == "1" else BLAU, 0.5, data_kurve="kuehler-" + name))
+        t.append(text(a.X(27), a.Y(T) - 1.6, name, 3.0, ROT if name == "1" else BLAU, fett=True))
+    return svg(76, 49, t, skala, data_abb="kuehlen")
+
+
 def blatt1():
     titel = "Energie wird übertragen"
-    begriffe = ["Wärmeleitung", "Konvektion", "Wärmestrahlung", "Energiestrom", "Wärmeleitfähigkeit", "U-Wert", "Luft", "Kelvin", "spezifische Wärmekapazität", "innere Energie", "Mischtemperatur", "Deckel", "Vakuum", "Spiegelschicht"]
+    begriffe = ["Wärmeleitung", "Konvektion", "Wärmestrahlung", "Energiestrom", "Wärmeleitfähigkeit", "U-Wert", "Luft", "Kelvin", "spezifische Wärmekapazität", "innere Energie", "Mischtemperatur", "Deckel", "Vakuum", "Spiegelschicht", "Widerstand", "Lüfter"]
     l1 = Lueckentext(["Stoßen Teilchen ihre Nachbarn an, heißt das ", (24, "Wärmeleitung"), ". Nimmt ein strömender Stoff die Energie mit, heißt es ", (20, "Konvektion"), ". Durch leeren Raum kommt nur die ", (26, "Wärmestrahlung"),
                       ". Die Energie je Sekunde heißt ", (22, "Energiestrom"), "."], begriffe)
     l2 = Lueckentext(["Wie gut ein Stoff leitet, sagt seine ", (30, "Wärmeleitfähigkeit"), ", für ein ganzes Bauteil gilt der ", (16, "U-Wert"), ". Dämmstoffe wirken, weil sie ruhende ", (12, "Luft"), " einschließen."], begriffe)
@@ -153,66 +173,78 @@ def blatt1():
     l4 = Lueckentext(["Wie viel Energie 1 kg für 1 K braucht, sagt die ", (44, "spezifische Wärmekapazität"), ". Die Energie, die in den Teilchen eines Körpers steckt, heißt ", (26, "innere Energie"), "."], begriffe)
     l5 = Lueckentext(["Die ", (28, "Mischtemperatur"), " liegt näher bei dem Körper mit dem größeren c · m."], begriffe)
     l6 = Lueckentext(["Bei der Thermoskanne verhindert der ", (14, "Deckel"), " Konvektion und Dampf, das ", (16, "Vakuum"), " die Leitung, und die ", (24, "Spiegelschicht"), " wirft Strahlung zurück."], begriffe)
+    l7 = Lueckentext(["Zum Kühlen soll der thermische ", (22, "Widerstand"), " klein sein. Dabei helfen dünne Schichten aus gut leitendem Stoff, viele Rippen und ein ", (16, "Lüfter"), "."], begriffe)
     Ph, tmin = 1500, 20
     Af, dTf, U1, U2 = 4, 20, 5.8, 0.8
     Ap = 1.5
     mt, Tt0, Tt1, Pk = 0.3, 20, 95, 1.5
     me, Te, mw, Tw = 1, 200, 2, 20
     mg, n8, h8, m8 = 50, 10, 2, 5
+    T7 = 90
     tab2 = ('<table data-tabelle="dicke"><tr><th>d in m</th>' + "".join(f'<td class="mitte">{de(d, 1)}</td>' for d in DICKEN) + "</tr><tr><th>P in W</th>" + '<td class="leer"></td>' * len(DICKEN) + "</tr></table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5, l6])
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5, l6, l7])
           + aufgabe(1, "Drei Wege der Energie", "sec-wege",
                     '<div class="neben"><div>' + teil("a", l1.blatt())
                     + teil("b", "Abb. 1: Auf welchem Weg fließt die Energie bei A, B und C?") + linien(1)
-                    + teil("c", f"Ein Heizlüfter gibt {Ph} W ab und läuft {tmin} Minuten. Wie viel Energie ist das in kJ, wie viel in kWh?") + linien(2)
+                    + teil("c", f"Ein Heizlüfter gibt {Ph} W ab und läuft {tmin} Minuten. Wie viel Energie ist das in kJ, wie viel in kWh?") + linien(3)
                     + '</div><div style="flex: 0 0 70mm">' + figur(abb_feuer(0.94), "Abb. 1: Topf über dem Lagerfeuer") + "</div></div>")
           + aufgabe(2, "Wärmeleitung und Dämmung", "sec-leitung",
                     '<div class="neben"><div>'
                     + teil("a", "Durch 1 m² Ziegelwand (λ = 0,8 W/(m·K)) fließt Energie; der Temperaturunterschied zwischen ihren Oberflächen ist 20 K. Berechne <span style='white-space: nowrap'>P = λ · A · ΔT : d</span> für jede Dicke, trage die Punkte in Abb. 2 ein und verbinde sie glatt.")
                     + tab2 + teil("b", "Was geschieht mit P, wenn die Wand doppelt so dick ist?") + linien(1)
                     + '</div><div style="flex: 0 0 76mm">' + figur(abb_dicke(), "Abb. 2: Energiestrom und Wanddicke") + "</div></div>"
-                    + teil("c", f"Ein {Af} m² großes Fenster mit einer Scheibe (U = {de(U1)} W/(m²·K)) wird gegen eines mit drei Scheiben (U = {de(U2)} W/(m²·K)) getauscht. Innen ist es {dTf} K wärmer. Wie groß ist der Energiestrom vorher und nachher? Wie viele kWh spart ein Tag?") + linien(3)
+                    + teil("c", f"Ein {Af} m² großes Fenster mit einer Scheibe (U = {de(U1)} W/(m²·K)) wird gegen eines mit drei Scheiben (U = {de(U2)} W/(m²·K)) getauscht. Innen ist es {dTf} K wärmer. Wie groß ist der Energiestrom vorher und nachher? Wie viele kWh spart ein Tag?") + linien(4)
                     + teil("d", l2.blatt()))
           + aufgabe(3, "Wärmestrahlung", "sec-strahlung",
                     '<div class="neben"><div>'
                     + teil("a", f"Lies in Abb. 3 ab: Wie viel strahlt ein matter Körper bei 30 °C je m² ab, wie viel nimmt er aus einer Umgebung mit 0 °C auf? Wie groß ist der Unterschied bei {de(Ap)} m² Oberfläche?") + linien(3)
-                    + teil("b", "Mit Rettungsdecke bleibt etwa ein Zehntel. Wie viel Watt sind das?") + linien(1)
+                    + teil("b", "Mit Rettungsdecke bleibt etwa ein Zehntel. Wie viel Watt sind das?") + linien(2)
                     + teil("c", "Eine Herdplatte wird von 20 °C auf 313 °C erhitzt. Auf das Wievielfache wächst ihre Strahlung? (0 °C ≈ 273 K)") + linien(2)
                     + teil("d", l3.blatt())
-                    + '</div><div style="flex: 0 0 76mm">' + figur(abb_strahlung(), "Abb. 3: Strahlung eines matten Körpers") + "</div></div>")
-          + '<div class="merke"><p><b>Merke:</b> E = P · t. Wand: P = λ · A · ΔT : d, Bauteil: P = U · A · ΔT. Strahlung: vierte Potenz der Kelvin-Temperatur. Erwärmen: <span style="white-space: nowrap">E = c · m · ΔT</span>. '
-          'Mischen: ϑ = (c<sub>1</sub> · m<sub>1</sub> · ϑ<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub> · ϑ<sub>2</sub>) : (c<sub>1</sub> · m<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub>).</p></div>')
+                    + '</div><div style="flex: 0 0 76mm">' + figur(abb_strahlung(), "Abb. 3: Strahlung eines matten Körpers") + "</div></div>"))
+    merke = ('<div class="merke"><p><b>Merke:</b> E = P · t. Wand: P = λ · A · ΔT : d, Bauteil: P = U · A · ΔT. Strahlung: vierte Potenz der Kelvin-Temperatur. Erwärmen: <span style="white-space: nowrap">E = c · m · ΔT</span>. '
+          'Mischen: ϑ = (c<sub>1</sub> · m<sub>1</sub> · ϑ<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub> · ϑ<sub>2</sub>) : (c<sub>1</sub> · m<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub>). Kühlen: ΔT = R · P mit dem thermischen Widerstand R in K/W.</p></div>')
     s2 = (aufgabe(4, "Spezifische Wärmekapazität", "sec-waermekapazitaet",
                     '<div class="neben"><div>'
-                    + teil("a", "Abb. 4: Je 1 kg der Stoffe A und B wird erwärmt. Bestimme c für beide. Welche Stoffe sind es? (Wasser 4,19; Speiseöl 2; Aluminium 0,9; Eisen 0,45 kJ/(kg·K))") + linien(2)
-                    + teil("b", f"{de(mt)} kg Teewasser sollen von {Tt0} °C auf {Tt1} °C. Wie viel Energie ist nötig? Wie lange braucht ein Wasserkocher mit {de(Pk)} kW mindestens?") + linien(2)
-                    + '</div><div style="flex: 0 0 63mm">' + figur(abb_erwaermen(skala=0.82), "Abb. 4: 1 kg von zwei Stoffen") + "</div></div>"
+                    + teil("a", "Abb. 4: Je 1 kg der Stoffe A und B wird erwärmt. Bestimme c für beide. Welche Stoffe sind es? (Wasser 4,19; Speiseöl 2; Aluminium 0,9; Eisen 0,45 kJ/(kg·K))") + linien(4)
+                    + teil("b", f"{de(mt)} kg Teewasser sollen von {Tt0} °C auf {Tt1} °C. Wie viel Energie ist nötig? Wie lange braucht ein Wasserkocher mit {de(Pk)} kW mindestens?") + linien(3)
+                    + '</div><div style="flex: 0 0 76mm">' + figur(abb_erwaermen(), "Abb. 4: 1 kg von zwei Stoffen") + "</div></div>"
                     + teil("c", l4.blatt()))
           + aufgabe(5, "Mischen", "sec-mischen",
                     '<div class="neben"><div>'
-                    + teil("a", "Abb. 5: Ein heißer und ein kalter Körper berühren sich. Berechne die gemeinsame Temperatur. Zeichne ein, wie hoch beide Rechtecke dann sind, und schraffiere die abgegebene und die aufgenommene Energie. Wie viele kJ sind es?") + linien(2)
-                    + teil("b", f"{me} kg Eisen mit {Te} °C kommt in {mw} kg Wasser mit {Tw} °C. Berechne die gemeinsame Temperatur.") + linien(2)
+                    + teil("a", "Abb. 5: Ein heißer und ein kalter Körper berühren sich. Berechne die gemeinsame Temperatur. Zeichne ein, wie hoch beide Rechtecke dann sind, und schraffiere die abgegebene und die aufgenommene Energie. Wie viele kJ sind es?") + linien(4)
+                    + teil("b", f"{me} kg Eisen mit {Te} °C kommt in {mw} kg Wasser mit {Tw} °C. Berechne die gemeinsame Temperatur.") + linien(3)
                     + teil("c", l5.blatt())
-                    + '</div><div style="flex: 0 0 63mm">' + figur(abb_mischen(skala=0.82), "Abb. 5: Breite c · m, Höhe Temperatur") + "</div></div>")
+                    + '</div><div style="flex: 0 0 76mm">' + figur(abb_mischen(), "Abb. 5: Breite c · m, Höhe Temperatur") + "</div></div>")
           + aufgabe(6, "Die Thermoskanne", "sec-thermoskanne",
                     '<div class="neben"><div>'
                     + teil("a", "Abb. 6 zeigt, wie 1 kg Tee (c wie Wasser) in zwei Gefäßen abkühlt. Welche Kurve gehört zur Thermoskanne?") + linien(1)
-                    + teil("b", "Lies die Temperatur in Kurve 1 nach 2 Stunden ab. Wie viel Energie hat der Tee bis dahin abgegeben? Wie viel Watt sind das im Mittel?") + linien(2)
-                    + teil("c", "Warum wird Kurve 1 immer flacher?") + linien(1)
+                    + teil("b", "Lies die Temperatur in Kurve 1 nach 2 Stunden ab. Wie viel Energie hat der Tee bis dahin abgegeben? Wie viel Watt sind das im Mittel?") + linien(4)
+                    + teil("c", "Warum wird Kurve 1 immer flacher?") + linien(2)
                     + teil("d", l6.blatt())
-                    + '</div><div style="flex: 0 0 63mm">' + figur(abb_kannen(skala=0.82), "Abb. 6: Zimmertemperatur 20 °C") + "</div></div>")
-          + aufgabe(7, "Finde den Fehler", "sec-wege sec-leitung sec-strahlung sec-waermekapazitaet sec-mischen sec-thermoskanne",
-                    spalten(teil("a", "Thomas: „Fenster zu, die Kälte kommt herein!“") + linien(1)
-                    + teil("b", "Petra wickelt einen Eisblock nicht in Wolle ein: „Wolle macht warm, dann schmilzt er schneller.“") + linien(1)
-                    + teil("c", "Michael: „Ein Funke der Wunderkerze hat über 1000 °C, also mehr Energie als das Badewasser.“") + linien(1),
+                    + '</div><div style="flex: 0 0 76mm">' + figur(abb_kannen(), "Abb. 6: Zimmertemperatur 20 °C") + "</div></div>")
+          + merke)
+    s3 = (aufgabe(7, "Kühlen", "sec-kuehlen",
+                    '<div class="neben"><div>'
+                    + teil("a", f"Ein Prozessor gibt {PK} W ab, die Luft hat {LUFT} °C. Abb. 7 zeigt seine Temperatur mit zwei verschiedenen Kühlern. Lies beide Endtemperaturen ab und berechne für jeden Kühler den thermischen Widerstand <span style='white-space: nowrap'>R = ΔT : P.</span>") + linien(4)
+                    + teil("b", f"Der Prozessor gibt in jeder Sekunde weiter {PK} J ab. Warum steigt seine Temperatur am Ende trotzdem nicht mehr?") + linien(4)
+                    + '</div><div style="flex: 0 0 76mm">' + figur(abb_kuehlen(), "Abb. 7: zwei Kühler, gleicher Prozessor") + "</div></div>"
+                    + teil("c", f"Höchstens {T7} °C sind erlaubt. Wie viel Watt darf ein Prozessor mit Kühler 1 höchstens abgeben, wie viel mit Kühler 2?") + linien(4)
+                    + teil("d", "Dämmt es oder kühlt es? Schreibe D oder K dahinter: viele dünne Rippen ___ · ruhende Luft ___ · Wärmeleitpaste statt Luftspalt ___ · dicke Mineralwolle ___ · Spiegelschicht im Vakuum ___ · Lüfter ___")
+                    + teil("e", l7.blatt()))
+          + aufgabe(8, "Finde den Fehler", "sec-wege sec-leitung sec-strahlung sec-waermekapazitaet sec-mischen sec-thermoskanne sec-kuehlen",
+                    spalten(teil("a", "Thomas: „Fenster zu, die Kälte kommt herein!“") + linien(2)
+                    + teil("b", "Petra wickelt einen Eisblock nicht in Wolle ein: „Wolle macht warm, dann schmilzt er schneller.“") + linien(2)
+                    + teil("c", "Michael: „Ein Funke der Wunderkerze hat über 1000 °C, also mehr Energie als das Badewasser.“") + linien(2),
                     teil("d", "Caroline mischt 1 kg Wasser mit 80 °C und 3 kg Wasser mit 20 °C: „Das gibt 50 °C.“") + linien(2)
-                    + teil("e", "Johannes: „Meine Kanne ist verspiegelt, da brauche ich keinen Deckel.“") + linien(2)))
-          + aufgabe(8, "Der Versuch von Joule", "sec-joule",
-                    teil("a", f"Gewichte mit {mg} kg sinken {n8}-mal um {h8} m und rühren dabei {m8} kg Wasser um (g = 9,81 N/kg). Um wie viel Kelvin wird das Wasser wärmer?") + linien(1), optional=True)
+                    + teil("e", "Johannes: „Meine Kanne ist verspiegelt, da brauche ich keinen Deckel.“") + linien(2)
+                    + teil("f", "Simone: „Ein Lüfter macht die Luft kälter. Darum kühlt er den Prozessor.“") + linien(2)))
+          + aufgabe(9, "Der Versuch von Joule", "sec-joule",
+                    teil("a", f"Gewichte mit {mg} kg sinken {n8}-mal um {h8} m und rühren dabei {m8} kg Wasser um (g = 9,81 N/kg). Um wie viel Kelvin wird das Wasser wärmer?") + linien(4), optional=True)
           + nachschlagen([
               ("Lernpfad „Energie wird übertragen“, Abschnitte 1 bis 3", "– Wege der Energie, Wand mit Dämmung, Strahlungskurve", None),
-              ("Abschnitte 4 bis 7", "– Erwärmen, Mischen als Rechtecke, Thermoskanne; optional der Versuch von Joule", None)],
+              ("Abschnitte 4 bis 8", "– Erwärmen, Mischen als Rechtecke, Thermoskanne, Kühlen; optional der Versuch von Joule", None)],
               "Nachschlagen und Ausprobieren im Lernpfad:"))
 
     # ---- Lösungsblatt ----
@@ -247,11 +279,14 @@ def blatt1():
                + '<div style="flex: 0 0 54mm">' + figur(abb_mischen(True, 0.7), "rot: abgegeben, grün: aufgenommen") + "</div></div>"
                + "<h2>Aufgabe 6</h2><p><b>a)</b> Kurve 2. <b>b)</b> 55 °C, also 35 K kälter: E = 4,19 · 1 · 35 kJ ≈ " + w(e6, de(e6, 0), "kanne_kj", stunden=2) + " kJ, im Mittel " + "146.650 J : 7200 s ≈ " + w(e6 * 1000 / 7200, de(e6 * 1000 / 7200, 0), "kanne_w", stunden=2)
                + f" W. <b>c)</b> Der Temperaturunterschied zum Zimmer wird kleiner und mit ihm der Energiestrom. <b>d)</b> {l6.loesung()}.</p>"
-               + "<h2>Aufgabe 7</h2><p><b>a)</b> Energie fließt hinaus: Warme Luft geht, kalte kommt herein (Abschnitt 1). <b>b)</b> Wolle bremst den Energiestrom, hier den zum Eis: Es schmilzt langsamer (Abschnitt 2). "
+               + f"<h2>Aufgabe 7</h2><p><b>a)</b> Kühler 1: etwa {LUFT + 60} °C, R = 60 K : {PK} W = " + w(KUEHL["1"], de(KUEHL["1"], 0), "kuehler", nr="1", P=PK) + f" K/W. Kühler 2: etwa {LUFT + 24} °C, R = 24 K : {PK} W = " + w(KUEHL["2"], de(KUEHL["2"]), "kuehler", nr="2", P=PK)
+               + f" K/W. <b>b)</b> Je wärmer er ist, desto mehr Energie fließt an die Luft. Bei der Endtemperatur sind es genau {PK} J je Sekunde. <b>c)</b> {T7} °C − {LUFT} °C = 70 K. Kühler 1: 70 K : 1 K/W = " + w(70, "70", "hoechstleistung", T=T7, luft=LUFT, nr="1") + " W, Kühler 2: 70 K : 0,4 K/W = " + w(175, "175", "hoechstleistung", T=T7, luft=LUFT, nr="2")
+               + f" W. <b>d)</b> Es kühlen Rippen, Paste und Lüfter; es dämmen ruhende Luft, Mineralwolle und Spiegelschicht. <b>e)</b> {l7.loesung()}.</p>"
+               + "<h2>Aufgabe 8</h2><p><b>a)</b> Energie fließt hinaus: Warme Luft geht, kalte kommt herein (Abschnitt 1). <b>b)</b> Wolle bremst den Energiestrom, hier den zum Eis: Es schmilzt langsamer (Abschnitt 2). "
                + "<b>c)</b> Der Funke hat fast keine Masse, E = c · m · ΔT ist winzig (Abschnitt 4). <b>d)</b> Nicht die Mitte: (1 · 80 + 3 · 20) : 4 °C = " + w(35, "35", "wasser", m1=1, T1=80, m2=3, T2=20) + " °C (Abschnitt 5). "
-               + "<b>e)</b> Die Energie nimmt den Weg, der offen bleibt: Dampf und warme Luft steigen hinaus (Abschnitt 6).</p>"
-               + f"<h2>Aufgabe 8 {opt}</h2><p><b>a)</b> E = {mg} · 9,81 · {n8 * h8} J = " + w(e8, gross(e8), "lage", masse=mg, n=n8, h=h8) + " J; ΔT = 9,81 kJ : (4,19 kJ/(kg·K) · " + f"{m8} kg) ≈ " + w(e8 / 1000 / (C_W * m8), de(e8 / 1000 / (C_W * m8)), "joule", masse=mg, n=n8, h=h8, wasser=m8) + " K.</p>")
-    return {"seite": "energietransport", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
+               + "<b>e)</b> Die Energie nimmt den Weg, der offen bleibt: Dampf und warme Luft steigen hinaus (Abschnitt 6). <b>f)</b> Er bringt nur ständig neue Luft mit Zimmertemperatur heran, der thermische Widerstand wird kleiner (Abschnitt 7).</p>"
+               + f"<h2>Aufgabe 9 {opt}</h2><p><b>a)</b> E = {mg} · 9,81 · {n8 * h8} J = " + w(e8, gross(e8), "lage", masse=mg, n=n8, h=h8) + " J; ΔT = 9,81 kJ : (4,19 kJ/(kg·K) · " + f"{m8} kg) ≈ " + w(e8 / 1000 / (C_W * m8), de(e8 / 1000 / (C_W * m8)), "joule", masse=mg, n=n8, h=h8, wasser=m8) + " K.</p>")
+    return {"seite": "energietransport", "titel": titel, "seiten": [s1, s2, s3], "loesung": loesung}
 
 
 # ════════════════ Blatt 2: Energieumwandlungen ════════════════
@@ -329,23 +364,47 @@ def abb_schleife(skala=1.0):
     return svg(72, 38, t, skala, data_abb="schleife")
 
 
+def abb_vergleich(loesung=False, skala=1.0):
+    """Links die thermische Maschine, rechts die Wärmepumpe: dieselben Bänder (1 kWh = 4 mm), umgekehrte Richtung.
+
+    Auf dem Arbeitsblatt fehlen je eine Zahl und alle Pfeile."""
+    t, k = [], 4.0
+    for x0, name, titel, fragt in ((0, "maschine", "Maschine", "unten"), (88, "pumpe", "Wärmepumpe", "oben")):
+        rueck = name == "pumpe"
+        t += [kasten(x0 + 2, 1, 50, 7, ORANGE, HEISS, 0.3, 1), kasten(x0 + 2, 47, 50, 7, BLAU, KALT, 0.3, 1),
+              text(x0 + 27, 5.6, "heiße Seite" if not rueck else "warme Seite", 2.8, SCHWARZ), text(x0 + 27, 51.6, "kalte Seite", 2.8, SCHWARZ)]
+        t += [kasten(x0 + 27 - 2 * k, 8, 4 * k, 13, ORANGE, "#f6d3b0", 0.25, 0, data_band=f"{name}-oben"), kasten(x0 + 27 - 1.5 * k, 34, 3 * k, 13, BLAU if rueck else ROT, "#dbe7ff" if rueck else "#f3c1bd", 0.25, 0, data_band=f"{name}-unten"),
+              kasten(x0 + 41, 25.5, 24, k, GRUEN, "#b9dfc6", 0.25, 0, data_band=f"{name}-seite"), kasten(x0 + 13, 21, 28, 13, GRAU, "#e6eaee", 0.35, 1), text(x0 + 27, 28.5, titel, 2.8, SCHWARZ, fett=True)]
+        zahl = lambda s, w_: f"{w_} kWh" if loesung or s != fragt else "? kWh"     # noqa: E731, B023
+        t += [text(x0 + 37, 15.4, zahl("oben", 4), 2.8, ORANGE, fett=True, anker="start"), text(x0 + 35, 41.4, zahl("unten", 3), 2.8, BLAU if rueck else ROT, fett=True, anker="start"),
+              text(x0 + 43, 23.8, "Strom 1 kWh" if rueck else "Arbeit 1 kWh", 2.8, GRUEN, fett=True, anker="start")]
+        if loesung:
+            hoch = ((x0 + 27, 19), (x0 + 27, 10)) if rueck else ((x0 + 27, 10), (x0 + 27, 19))
+            tief = ((x0 + 27, 45), (x0 + 27, 36)) if rueck else ((x0 + 27, 36), (x0 + 27, 45))
+            quer = ((x0 + 62, 27.5), (x0 + 44, 27.5)) if rueck else ((x0 + 44, 27.5), (x0 + 62, 27.5))
+            for ort, (p, q) in (("oben", hoch), ("unten", tief), ("seite", quer)):
+                t.append(pfeil(*p, *q, SCHWARZ, 0.6, data_weg=f"{name}-{ort}"))
+    return svg(158, 55, t, skala, data_abb="vergleich")
+
+
 def blatt2():
     titel = "Energieumwandlungen"
-    begriffe = ["unumkehrbar", "innere Energie", "entwertet", "Zufall", "Verteilungen", "thermische Maschinen", "Arbeit", "Abwärme", "Entropie", "Kelvin", "heiße Seite", "kalte Seite"]
+    begriffe = ["unumkehrbar", "innere Energie", "entwertet", "Zufall", "Verteilungen", "thermische Maschinen", "Arbeit", "Abwärme", "Entropie", "Kelvin", "heiße Seite", "kalte Seite", "Leistungszahl", "Umgebung"]
     l1 = Lueckentext(["Ein Vorgang, der von selbst nur in eine Richtung läuft, heißt ", (24, "unumkehrbar"), ". Dabei wird Energie zu ", (26, "innere Energie"), " der Umgebung. Sie ist nicht weg, aber ", (20, "entwertet"), "."], begriffe)
     l2 = Lueckentext(["Wo ein Teilchen gerade ist, bestimmt der ", (14, "Zufall"), ". Bei vielen Teilchen sind fast alle ", (24, "Verteilungen"), " ungefähr gleichmäßig."], begriffe)
     l3 = Lueckentext(["Dampfmaschine, Motor und Turbine sind ", (36, "thermische Maschinen"), ". Sie nehmen Energie auf, verrichten ", (14, "Arbeit"), " und geben den Rest als ", (18, "Abwärme"), " ab."], begriffe)
     l4 = Lueckentext(["Die Größe, die entstehen, aber nie verschwinden kann, heißt ", (18, "Entropie"), ". Man rechnet S = E : T mit T in ", (14, "Kelvin"), "."], begriffe)
     l5 = Lueckentext(["Der höchstmögliche Wirkungsgrad wächst, wenn die ", (22, "heiße Seite"), " heißer oder die ", (22, "kalte Seite"), " kälter wird."], begriffe)
+    l6 = Lueckentext(["Wie viel Energie je kWh elektrischer Energie auf der warmen Seite ankommt, sagt die ", (24, "Leistungszahl"), ". Der größte Teil davon stammt aus der kalten ", (20, "Umgebung"), "."], begriffe)
     mb = 0.4
     n2 = 6
     eta3, el3 = 60, 3
-    th5, tk5 = 150, 20
+    th5, tk5, tk5w = 150, 20, 5
     qh, lz, tw8, tk8 = 12000, 3.2, 40, 0
     tab4 = ('<table data-tabelle="entropie"><tr><th>E in kJ</th><th>heiß: T in K</th><th>kalt: T in K</th><th>S vorher in J/K</th><th>S nachher in J/K</th><th>neu in J/K</th></tr>'
             + "".join(f'<tr><td class="mitte">{e}</td><td class="mitte">{h}</td><td class="mitte">{k}</td><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>' for e, h, k in ENTROPIE) + "</table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5])
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5, l6])
           + aufgabe(1, "Nur in eine Richtung", "sec-irreversibel",
                     teil("a", l1.blatt())
                     + '<div class="neben"><div>'
@@ -360,37 +419,44 @@ def blatt2():
           + aufgabe(3, "Thermische Maschinen", "sec-maschinen",
                     '<div class="neben"><div>'
                     + teil("a", l3.blatt())
-                    + teil("b", "Abb. 3: Wie groß ist die Abwärme? Berechne den Wirkungsgrad.") + linien(2)
-                    + teil("c", f"Ein Gas-und-Dampf-Kraftwerk hat den Wirkungsgrad {eta3} %. Wie viel Energie muss man mit dem Gas zuführen, um {el3} kWh elektrische Energie zu bekommen? Wie viel Abwärme entsteht?") + linien(2)
-                    + '</div><div style="flex: 0 0 70mm">' + figur(abb_fluss(), "Abb. 3: Energiefluss einer Maschine") + "</div></div>")
-          + '<div class="merke"><p><b>Merke:</b> E<sub>zu</sub> = W + E<sub>ab</sub>, η = W : E<sub>zu</sub>. „Alle N Teilchen links“ ist eine von 2<sup>N</sup> gleich wahrscheinlichen Verteilungen. Entropie <span style="white-space: nowrap">S = E : T</span> mit T in Kelvin (0 °C ≈ 273 K); insgesamt nimmt sie nie ab. '
-          'Höchstmöglicher Wirkungsgrad: η<sub>max</sub> = 1 − T<sub>k</sub> : T<sub>h</sub>.</p></div>')
+                    + teil("b", "Abb. 3: Wie groß ist die Abwärme? Berechne den Wirkungsgrad.") + linien(3)
+                    + teil("c", f"Ein Gas-und-Dampf-Kraftwerk hat den Wirkungsgrad {eta3} %. Wie viel Energie muss man mit dem Gas zuführen, um {el3} kWh elektrische Energie zu bekommen? Wie viel Abwärme entsteht?") + linien(3)
+                    + '</div><div style="flex: 0 0 70mm">' + figur(abb_fluss(), "Abb. 3: Energiefluss einer Maschine") + "</div></div>"))
+    merke = ('<div class="merke"><p><b>Merke:</b> E<sub>zu</sub> = W + E<sub>ab</sub>, η = W : E<sub>zu</sub>. „Alle N Teilchen links“ ist eine von 2<sup>N</sup> gleich wahrscheinlichen Verteilungen. Entropie <span style="white-space: nowrap">S = E : T</span> mit T in Kelvin (0 °C ≈ 273 K); insgesamt nimmt sie nie ab. '
+          'Höchstmöglicher Wirkungsgrad: η<sub>max</sub> = 1 − T<sub>k</sub> : T<sub>h</sub>. Wärmepumpe: Leistungszahl = Energie auf der warmen Seite : elektrische Energie, höchstens T<sub>h</sub> : (T<sub>h</sub> − T<sub>k</sub>).</p></div>')
     s2 = (aufgabe(4, "Entropie", "sec-entropie",
                     teil("a", "Energie fließt von heiß nach kalt. Berechne die Entropie S vorher und nachher und die neu entstandene Entropie.") + tab4
-                    + teil("b", "Warum kann in der ersten Zeile die Energie nicht von selbst vom kalten in den heißen Körper zurückfließen?") + linien(1)
-                    + teil("c", "Wann entsteht beim Energiefluss besonders wenig neue Entropie? Vergleiche die Zeilen 2 und 3.") + linien(1)
+                    + teil("b", "Warum kann in der ersten Zeile die Energie nicht von selbst vom kalten in den heißen Körper zurückfließen?") + linien(4)
+                    + teil("c", "Wann entsteht beim Energiefluss besonders wenig neue Entropie? Vergleiche die Zeilen 2 und 3.") + linien(3)
                     + teil("d", l4.blatt()))
           + aufgabe(5, "Der höchstmögliche Wirkungsgrad", "sec-grenze",
                     '<div class="neben"><div>'
-                    + teil("a", f"Eine Maschine nimmt bei T<sub>h</sub> = {TH5} K die Energie E<sub>zu</sub> = {E5} kJ auf; die kalte Seite hat T<sub>k</sub> = {TK5} K. Berechne die zugeführte Entropie in kJ/K. Zeichne in Abb. 4 die Rechtecke für kleinste Abwärme und größte Arbeit. Wie viele kJ sind es?") + linien(2)
-                    + teil("b", "Wie groß ist der höchstmögliche Wirkungsgrad dieser Maschine?") + linien(1)
-                    + '</div><div style="flex: 0 0 63mm">' + figur(abb_ts(skala=0.82), "Abb. 4: Energie als Rechteck") + "</div></div>"
-                    + teil("c", f"Ein Kraftwerk nutzt Dampf aus der Erde mit {th5} °C; gekühlt wird mit {tk5} °C. Berechne den höchstmöglichen Wirkungsgrad.") + linien(2)
-                    + teil("d", l5.blatt()))
-          + aufgabe(6, "Finde den Fehler", "sec-irreversibel sec-zufall sec-maschinen sec-entropie sec-grenze",
-                    spalten(teil("a", "Simone: „Der Ball liegt still, seine Energie ist weg.“") + linien(1)
-                    + teil("b", "Thomas: „Die Teilchen wollen sich verteilen.“") + linien(1)
-                    + teil("c", "Petra: „Ein gut gedämmtes Kraftwerk hat keine Abwärme.“") + linien(1),
-                    teil("d", "Michael: „Friert ein See zu, nimmt seine Entropie ab. Das ist verboten.“") + linien(1)
-                    + teil("e", "Caroline rechnet für 400 °C und 20 °C: „η<sub>max</sub> = 1 − 20 : 400 = 95 %.“ Verbessere.") + linien(2)))
-          + aufgabe(7, "Der Stirlingmotor", "sec-stirling",
-                    '<div class="neben"><div>' + teil("a", "Abb. 5 zeigt einen Umlauf im p-V-Diagramm. Ein Kästchen (0,25 l breit, 0,5 bar hoch) steht für 12,5 J. Zähle die Kästchen in der Schleife. Wie groß ist die Arbeit ungefähr?") + linien(2)
-                    + '</div><div style="flex: 0 0 51mm">' + figur(abb_schleife(0.7), "Abb. 5: Schleife im p-V-Diagramm") + "</div></div>", optional=True)
-          + aufgabe(8, "Heizen mit der Wärmepumpe", "sec-waermepumpe",
-                    teil("a", f"Ein Haus braucht im Winter {gross(qh)} kWh, die Wärmepumpe hat die Leistungszahl {de(lz)}. Wie viel elektrische Energie braucht sie, wie viel kommt aus der Umgebung? Welche Leistungszahl ist bei {tw8} °C (Heizung) und {tk8} °C (draußen) höchstens möglich?") + linien(2), optional=True)
+                    + teil("a", f"Eine Maschine nimmt bei T<sub>h</sub> = {TH5} K die Energie E<sub>zu</sub> = {E5} kJ auf; die kalte Seite hat T<sub>k</sub> = {TK5} K. Berechne die zugeführte Entropie in kJ/K. Zeichne in Abb. 4 die Rechtecke für kleinste Abwärme und größte Arbeit. Wie viele kJ sind es?") + linien(4)
+                    + teil("b", "Wie groß ist der höchstmögliche Wirkungsgrad dieser Maschine?") + linien(2)
+                    + '</div><div style="flex: 0 0 76mm">' + figur(abb_ts(), "Abb. 4: Energie als Rechteck") + "</div></div>"
+                    + teil("c", f"Ein Kraftwerk nutzt Dampf aus der Erde mit {th5} °C; gekühlt wird mit {tk5} °C. Berechne den höchstmöglichen Wirkungsgrad.") + linien(4)
+                    + teil("d", f"Im Winter wird mit {tk5w} °C kaltem Flusswasser gekühlt. Wird der höchstmögliche Wirkungsgrad größer oder kleiner? Berechne ihn.") + linien(4)
+                    + teil("e", l5.blatt()))
+          + merke)
+    s3 = (aufgabe(6, "Kühlschrank und Wärmepumpe", "sec-waermepumpe",
+                    teil("a", "Abb. 5 zeigt eine thermische Maschine und eine Wärmepumpe. Zeichne in jedes Band einen Pfeil: Wohin fließt die Energie? Ergänze die beiden fehlenden Zahlen.") + figur(abb_vergleich(), "Abb. 5: Je breiter das Band, desto mehr Energie")
+                    + teil("b", "Wie groß ist die Leistungszahl der Wärmepumpe in Abb. 5?") + linien(1)
+                    + teil("c", f"Ein Haus braucht im Winter {gross(qh)} kWh, seine Wärmepumpe hat die Leistungszahl {de(lz)}. Wie viel elektrische Energie braucht sie, wie viel Energie kommt aus der Umgebung?") + linien(2)
+                    + teil("d", f"Welche Leistungszahl ist bei {tw8} °C (Heizung) und {tk8} °C (draußen) höchstens möglich? Warum lohnt sich eine Heizung mit niedriger Temperatur?") + linien(3)
+                    + teil("e", l6.blatt()))
+          + aufgabe(7, "Finde den Fehler", "sec-irreversibel sec-zufall sec-maschinen sec-entropie sec-grenze sec-waermepumpe",
+                    spalten(teil("a", "Simone: „Der Ball liegt still, seine Energie ist weg.“") + linien(2)
+                    + teil("b", "Thomas: „Die Teilchen wollen sich verteilen.“") + linien(2)
+                    + teil("c", "Petra: „Ein gut gedämmtes Kraftwerk hat keine Abwärme.“") + linien(2),
+                    teil("d", "Michael: „Friert ein See zu, nimmt seine Entropie ab. Das ist verboten.“") + linien(2)
+                    + teil("e", "Caroline rechnet für 400 °C und 20 °C: „η<sub>max</sub> = 1 − 20 : 400 = 95 %.“ Verbessere.") + linien(2)
+                    + teil("f", "Johannes: „Aus 1 kWh Strom macht die Wärmepumpe 4 kWh. Sie erzeugt also Energie.“") + linien(2)))
+          + aufgabe(8, "Der Stirlingmotor", "sec-stirling",
+                    '<div class="neben"><div>' + teil("a", "Abb. 6 zeigt einen Umlauf im p-V-Diagramm. Ein Kästchen (0,25 l breit, 0,5 bar hoch) steht für 12,5 J. Zähle die Kästchen in der Schleife. Wie groß ist die Arbeit ungefähr?") + linien(2)
+                    + '</div><div style="flex: 0 0 51mm">' + figur(abb_schleife(0.7), "Abb. 6: Schleife im p-V-Diagramm") + "</div></div>", optional=True)
           + nachschlagen([
               ("Lernpfad „Energieumwandlungen“, Abschnitte 1 bis 3", "– springender Ball, Teilchen im Kasten, Kreislauf der Maschine", None),
-              ("Abschnitte 4 bis 7", "– Entropie, Rechtecke aus Temperatur und Entropie; optional Stirlingmotor und Wärmepumpe", None)],
+              ("Abschnitte 4 bis 7", "– Entropie, Rechtecke aus Temperatur und Entropie, Kühlschrank und Wärmepumpe; optional der Stirlingmotor", None)],
               "Nachschlagen und Ausprobieren im Lernpfad:"))
 
     # ---- Lösungsblatt ----
@@ -400,6 +466,7 @@ def blatt2():
     S5 = E5 / TH5
     K = lambda c: c + 273     # noqa: E731 — wie auf der Seite gerundet
     e_c = 100 * (1 - K(tk5) / K(th5))
+    e_w = 100 * (1 - K(tk5w) / K(th5))
     fehl = 100 * (1 - K(20) / K(400))
     opt = TA.OPTIONAL
     loesung = (f"<h1>Lösungen – {titel}</h1>"
@@ -417,16 +484,19 @@ def blatt2():
                + f"<b>d)</b> {l4.loesung()}.</p>"
                + '<h2>Aufgabe 5</h2><div class="neben"><div><p><b>a)</b> S = 1200 kJ : 800 K = ' + w(S5, de(S5), "entropie", E=E5, T=TH5) + " kJ/K. Abwärme mindestens 300 K · 1,5 kJ/K = " + w(TK5 * S5, de(TK5 * S5, 0), "kleinste_abwaerme", E=E5, Th=TH5, Tk=TK5) + " kJ, Arbeit höchstens "
                + w(E5 - TK5 * S5, de(E5 - TK5 * S5, 0), "groesste_arbeit", E=E5, Th=TH5, Tk=TK5) + " kJ. <b>b)</b> 1 − 300 : 800 = 0,625 = " + w(100 * (1 - TK5 / TH5), de(100 * (1 - TK5 / TH5)), "eta_kelvin", Th=TH5, Tk=TK5) + " %. "
-               + "<b>c)</b> 423 K und 293 K: 1 − 293 : 423 ≈ 0,307 = " + w(e_c, de(e_c, 1), "eta_celsius", th=th5, tk=tk5) + " %. "
-               + f"<b>d)</b> {l5.loesung()}.</p></div>"
+               + "<b>c)</b> 423 K und 293 K: 1 − 293 : 423 ≈ 0,307 = " + w(e_c, de(e_c, 1), "eta_celsius", th=th5, tk=tk5) + f" %. <b>d)</b> Größer: 1 − {K(tk5w)} : 423 ≈ 0,343 = " + w(e_w, de(e_w, 1), "eta_celsius", th=th5, tk=tk5w) + " %. "
+               + f"<b>e)</b> {l5.loesung()}.</p></div>"
                + '<div style="flex: 0 0 54mm">' + figur(abb_ts(True, 0.7), "zusammen 1200 kJ") + "</div></div>"
-               + "<h2>Aufgabe 6</h2><p><b>a)</b> Sie steckt als innere Energie in Ball, Boden und Luft, ist aber entwertet (Abschnitt 1). <b>b)</b> Teilchen wollen nichts; fast alle Verteilungen sind ungefähr gleichmäßig (Abschnitt 2). "
+               + '<h2>Aufgabe 6</h2><div class="neben"><div>'
+               + "<p><b>a)</b> Maschine: von der heißen Seite hinein, " + w(3, "3", "rest_kalt", heiss=4, arbeit=1) + " kWh Abwärme zur kalten Seite. Wärmepumpe: alles umgekehrt, auf der warmen Seite kommen " + w(4, "4", "summe_warm", kalt=3, strom=1) + " kWh an. "
+               + "<b>b)</b> 4 kWh : 1 kWh = " + w(4, "4", "leistungszahl", warm=4, strom=1, zwischen=("warm",)) + f". <b>c)</b> {gross(qh)} kWh : {de(lz)} = " + w(qh / lz, gross(qh / lz), "pumpe_el", Q=qh, lz=lz) + " kWh elektrisch, " + w(qh - qh / lz, gross(qh - qh / lz), "pumpe_um", Q=qh, lz=lz)
+               + " kWh aus der Umgebung. <b>d)</b> 313 K : 40 K ≈ " + w(K(tw8) / (tw8 - tk8), de(K(tw8) / (tw8 - tk8), 1), "pumpe_max", th=tw8, tk=tk8) + f". Je kleiner der Temperaturunterschied, desto größer ist die mögliche Leistungszahl. <b>e)</b> {l6.loesung()}.</p></div>"
+               + '<div style="flex: 0 0 82mm">' + figur(abb_vergleich(True, 0.51), "gleiche Bänder, umgekehrte Pfeile") + "</div></div>"
+               + "<h2>Aufgabe 7</h2><p><b>a)</b> Sie steckt als innere Energie in Ball, Boden und Luft, ist aber entwertet (Abschnitt 1). <b>b)</b> Teilchen wollen nichts; fast alle Verteilungen sind ungefähr gleichmäßig (Abschnitt 2). "
                + "<b>c)</b> Die Entropie der zugeführten Energie muss mit der Abwärme hinaus, sonst läuft der Kreislauf nicht (Abschnitte 3 und 5). <b>d)</b> Ein einzelner Körper darf Entropie abgeben. Die kalte Luft nimmt mehr auf, die Summe wächst (Abschnitt 4). "
-               + "<b>e)</b> Mit Kelvin: 1 − 293 : 673 ≈ 0,565 = " + w(fehl, de(fehl, 1), "eta_celsius", th=400, tk=20) + " % (Abschnitt 5).</p>"
-               + f"<h2>Aufgabe 7 {opt}</h2><p><b>a)</b> Etwa 11 Kästchen, 11 · 12,5 J ≈ " + w(138, "138", "kaestchen", zwischen=("n",), n=11) + " J (genau gerechnet 139 J).</p>"
-               + f"<h2>Aufgabe 8 {opt}</h2><p><b>a)</b> {gross(qh)} kWh : {de(lz)} = " + w(qh / lz, gross(qh / lz), "pumpe_el", Q=qh, lz=lz) + " kWh elektrisch, " + w(qh - qh / lz, gross(qh - qh / lz), "pumpe_um", Q=qh, lz=lz)
-               + " kWh aus der Umgebung. Höchstens 313 K : 40 K ≈ " + w(K(tw8) / (tw8 - tk8), de(K(tw8) / (tw8 - tk8), 1), "pumpe_max", th=tw8, tk=tk8) + ".</p>")
-    return {"seite": "energieumwandlungen", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
+               + "<b>e)</b> Mit Kelvin: 1 − 293 : 673 ≈ 0,565 = " + w(fehl, de(fehl, 1), "eta_celsius", th=400, tk=20) + " % (Abschnitt 5). <b>f)</b> 3 der 4 kWh kommen aus der Umgebung, die Wärmepumpe holt sie nur ins Haus (Abschnitt 6).</p>"
+               + f"<h2>Aufgabe 8 {opt}</h2><p><b>a)</b> Etwa 11 Kästchen, 11 · 12,5 J ≈ " + w(138, "138", "kaestchen", zwischen=("n",), n=11) + " J (genau gerechnet 139 J).</p>")
+    return {"seite": "energieumwandlungen", "titel": titel, "seiten": [s1, s2, s3], "loesung": loesung}
 
 
 def main():

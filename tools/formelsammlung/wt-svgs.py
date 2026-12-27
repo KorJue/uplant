@@ -4,7 +4,7 @@
 Jede Figur wird aus denselben Größen gerechnet wie die Lernseiten: Energieströme durch vier Wandstoffe, die Strahlungskurve, die zwei
 gleich großen Flächen beim Mischen, das Abkühlen von Kannen, der springende Ball, 2 hoch N, der Energiefluss eines Kraftwerks, die
 Entropie beim Energiestrom von warm nach kalt, die Rechtecke aus T und S, die Tabelle der Maschinen, die Schleife des Stirlingmotors und
-die Bänder der Wärmepumpe. Das Skript prüft dabei, was die Formelsammlung behauptet, und rechnet die Zahlen im Text der Quelle nach
+die Bänder der Wärmepumpe, der Prozessor mit und ohne Kühlung. Das Skript prüft dabei, was die Formelsammlung behauptet, und rechnet die Zahlen im Text der Quelle nach
 (wie kf-svgs.py). Stimmt etwas nicht, bricht es ab.
 
     python3 wt-svgs.py      schreibt wt-figuren.txt (eine Zeichnung oder Tabelle je Zeile)
@@ -108,9 +108,9 @@ strahlt = lambda c: 5.670374e-8 * (c + 273.15) ** 4     # noqa: E731
 
 
 def fig_strahlung():
-    B_, H_ = 300.0, 92.0
+    B_, H_ = 300.0, 76.0
     setze_flaeche(B_, H_)
-    t, x0, y0, b, h = [], 26, 14, 264, 60
+    t, x0, y0, b, h = [], 26, 12, 264, 46
     X, Y = (lambda x: x0 + (x + 20) / 60 * b), (lambda y: y0 + h - y / 600 * h)
     achsen(t, x0, y0, b, h, range(-20, 41, 10), range(0, 601, 200), X, Y, "ϑ in °C", "Strahlung in W je m²")
     t.append(polyline([(X(c), Y(strahlt(c))) for c in range(-20, 41)], ORANGE, 1.6))
@@ -136,9 +136,9 @@ def tabelle_u():
 # ---------- Figur 6: Mischen ----------
 
 def fig_mischen():
-    B_, H_ = 300.0, 98.0
+    B_, H_ = 300.0, 82.0
     setze_flaeche(B_, H_)
-    t, x0, y0, b, h = [], 24, 14, 262, 66
+    t, x0, y0, b, h = [], 24, 12, 262, 52
     X, Y = (lambda x: x0 + x / 6 * b), (lambda y: y0 + h - y / 100 * h)
     C1, C2, T1, T2 = 4.19 * 0.5, 4.19 * 0.8, 90, 15
     Tm = (C1 * T1 + C2 * T2) / (C1 + C2)
@@ -157,9 +157,9 @@ def fig_mischen():
 # ---------- Figur 7: Kannen ----------
 
 def fig_kanne():
-    B_, H_ = 300.0, 76.0
+    B_, H_ = 300.0, 68.0
     setze_flaeche(B_, H_)
-    t, x0, y0, b, h = [], 24, 12, 266, 46
+    t, x0, y0, b, h = [], 24, 10, 266, 40
     X, Y = (lambda x: x0 + x / 12 * b), (lambda y: y0 + h - y / 100 * h)
     achsen(t, x0, y0, b, h, range(0, 13, 3), range(0, 101, 20), X, Y, "Zeit t in h", "ϑ in °C")
     t.append(lin((X(0), Y(20)), (X(12), Y(20)), GRAU, 0.7, "3 2"))
@@ -291,7 +291,7 @@ def fig_stirling():
     return svg(B_, H_, t)
 
 
-# ---------- Figur 15: Wärmepumpe (optional) ----------
+# ---------- Figur 15: Wärmepumpe ----------
 
 def fig_pumpe():
     B_, H_ = 300.0, 62.0
@@ -300,6 +300,28 @@ def fig_pumpe():
     t = [rect(20, y + m, 95, 3 * m, BLAU, KALT, 0.6), rect(75, y, 40, m, GRUEN, "#b9dfc6", 0.6), rect(180, y, 95, 4 * m, ORANGE, "#f2c48f", 0.6), rect(115, y - 3, 65, 4 * m + 6, GRAU, "#e6eaee", 0.8, 1.0, 4)]
     t += [txt(147.5, y + 2 * m + 2, "Wärmepumpe", SCHWARZ, 6.4, 700), txt(95, y + 8, "1 kWh", GRUEN, 6.2, 700), txt(67, y + 2.5 * m + 2, "3 kWh", BLAU, 6.4, 700), txt(227, y + 2 * m + 2, "4 kWh", ORANGE, 6.4, 700),
           txt(67, 60, "kalte Umgebung", BLAU, 5.6), txt(227, 60, "warme Heizung", ORANGE, 5.6), txt(71, y + 8, "elektrisch", GRUEN, 5.6, 400, "end")]
+    return svg(B_, H_, t)
+
+
+# ---------- Figur 16: Kühlen ----------
+
+def fig_kuehlen():
+    B_, H_ = 300.0, 86.0
+    setze_flaeche(B_, H_)
+    t, x0, y0, b, h = [], 26, 12, 262, 56
+    X, Y = (lambda x: x0 + x / 30 * b), (lambda y: y0 + h - y / 120 * h)
+    achsen(t, x0, y0, b, h, range(0, 31, 5), range(0, 121, 20), X, Y, "t in min", "ϑ in °C")
+    t.append(lin((X(0), Y(100)), (X(30), Y(100)), GRAU, 0.8, "4 3"))
+    # Prozessor mit 65 W in Luft von 20 °C, Sekunde für Sekunde wie auf der Seite; an der Grenze drosselt er sich.
+    for name, R, C, farbe, yt in (("ohne Kühlkörper", 8, 20, ROT, 106), ("Kühlkörper", 1, 400, ORANGE, 65), ("mit Lüfter", 0.4, 400, BLAU, 51)):
+        T, p = 20.0, [(0, 20.0)]
+        for s in range(1, 1801):
+            T = min(100.0, T + (65 - (T - 20) / R) / C)
+            if s <= 60 or s % 20 == 0:
+                p.append((s / 60, T))
+        gleich(T, min(100, 20 + R * 65), name, 0.8)
+        t.append(polyline([(X(x), Y(y)) for x, y in p], farbe, 1.5))
+        t.append(txt(X(29.5), Y(yt), name, farbe, 6.2, 700, "end"))
     return svg(B_, H_, t)
 
 
@@ -318,6 +340,7 @@ RECHNUNGEN = [
     ("(448 − 316) · 1,8", "≈", "238", 0.5), ("2 · 2 · 2 · 2", "=", "16", 1e-9), ("313 : 293", "≈", "1,068", 0.0005), ("1,068⁴", "≈", "1,30", 0.005),
     ("4,19 · 1,5 · 85", "≈", "534", 0.5), ("(60 · 70 + 90 · 15) : 150", "=", "37", 1e-9),
     ("0,045 · 70", "=", "3,15", 1e-9), ("1,4 · 70", "=", "98", 1e-9),
+    ("20 + 1 · 65", "=", "85", 1e-9), ("20 + 0,4 · 65", "=", "46", 1e-9),
     ("26 · 9,81 · 32", "≈", "8162", 0.5), ("8,162 : (4,19 · 6)", "≈", "0,325", 0.0005),
     ("0,5 · 9,81 · 2", "=", "9,81", 1e-9), ("9,81 · 0,55", "≈", "5,40", 0.005),
     ("0,45 · 500", "=", "225", 1e-9), ("500 − 225", "=", "275", 1e-9),
@@ -331,7 +354,7 @@ DIREKT = [("4320 kJ", 1.2 * 3600, 4320, 1e-6), ("≈ 24 W", 0.18 * 132, 24, 0.5)
 def pruefe_quelle():
     quelle = (pathlib.Path(__file__).parent / "formelsammlung-wt-quelle.html").read_text(encoding="utf-8")
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", quelle.replace("<sup>4</sup>", "⁴")).replace("&nbsp;", " "))
-    ohne = re.sub(r"(?<=[\d)]) (?:kJ/\(kg·K\)|W/\(m²·K\)|W/m²|W/K|N/kg|kJ/K|J/K|J/s|kWh|°C|kJ|kg|m²|MJ|W|J|K|m|s)(?![\wäöü/(])", "", text)
+    ohne = re.sub(r"(?<=[\d)]) (?:kJ/\(kg·K\)|W/\(m²·K\)|W/m²|W/K|K/W|N/kg|kJ/K|J/K|J/s|kWh|°C|kJ|kg|m²|MJ|W|J|K|m|s)(?![\wäöü/(])", "", text)
     for rechnung, zeichen, ergebnis, tol in RECHNUNGEN:
         zeile = f"{rechnung} {zeichen} {ergebnis}"
         assert zeile in ohne, f"nicht wörtlich in der Quelle: {zeile}"
@@ -342,7 +365,7 @@ def pruefe_quelle():
     return len(RECHNUNGEN) + len(DIREKT)
 
 
-FIGUREN = [fig_wege, fig_wand, fig_strahlung, tabelle_stoffe, tabelle_u, fig_mischen, fig_kanne, fig_ball, tabelle_zufall, fig_maschine, fig_entropie, fig_ts, tabelle_maschinen, fig_stirling, fig_pumpe]
+FIGUREN = [fig_wege, fig_wand, fig_strahlung, tabelle_stoffe, tabelle_u, fig_mischen, fig_kanne, fig_ball, tabelle_zufall, fig_maschine, fig_entropie, fig_ts, tabelle_maschinen, fig_stirling, fig_pumpe, fig_kuehlen]
 
 if __name__ == "__main__":
     print(f"{pruefe_quelle()} Rechnungen der Quelle nachgerechnet")

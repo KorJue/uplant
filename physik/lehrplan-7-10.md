@@ -145,11 +145,11 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 **Abgleich**
 
-* Da: Simulationen zu Streuversuch, Zählrohr und Zerfall, Teilchen mit Ladung und Masse, Dosis und Strahlenschutz, Kernspaltung.
-* **Fehlt (verbindlich):** ein Auftrag zum Recherchieren. Als Themen nennt der Lehrplan beispielhaft Wirkungen, medizinische Nutzung,
-  Gefahren und die Radiokarbonmethode; auf der Seite stehen dazu nur ein Hinweis zur Medizin und ein Rechenbeispiel mit
-  Kohlenstoff-14, ohne den Namen der Methode.
-* **Dünn:** Dass Felder die Kraft zwischen Ladungen vermitteln, steht erst in TF 6 (Elektrostatik, Abschnitt 1).
+* Da: Simulationen zu Streuversuch, Zählrohr und Zerfall, Teilchen mit Ladung und Masse, Dosis und Strahlenschutz, Kernspaltung;
+  Radiokarbonmethode (Atome und ihre Strahlung, Abschnitt 10); medizinische Nutzung, Abwägen von Nutzen und Gefahren und ein
+  Rechercheauftrag zu fünf Themen (Abschnitt 11). Das elektrische Feld nennt Abschnitt 1 kurz, ausgeführt wird es in TF 6
+  (Elektrostatik, Abschnitt 1).
+* Bleibt im Unterricht: das Vorstellen und Diskutieren der Rechercheergebnisse.
 * Geht darüber hinaus: Massendefekt und E = Δm · c², Kernfusion, ITER (Vorgabe des Projektinhabers).
 
 ## TF 6 — Spannung und Induktion
@@ -170,9 +170,10 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 **Abgleich**
 
-* Da: Spannung mit Wasseranalogie als Antrieb, geschlossener Stromkreis, Induktion, Generator, Feldlinien, Kraftwerke und regenerative Quellen, Kilowattstunde.
-* **Dünn (verbindlich):** ΔE = P · Δt im Haushalt — ein Rechenbeispiel zum Wasserkocher, keine Geräte im Vergleich, keine Stromkosten.
-  Trägerwechsel und Nachhaltigkeit kommen der Sache nach vor (Umwandlungen im Kraftwerk, CO₂), werden aber nicht so benannt.
+* Da: Spannung mit Wasseranalogie als Antrieb, geschlossener Stromkreis, Induktion, Generator, Feldlinien, Kraftwerke und regenerative
+  Quellen, Kilowattstunde; ΔE = P · Δt im Haushalt mit acht Geräten im Vergleich und Stromkosten, die Leistung als Stärke des
+  Energiestroms, der Trägerwechsel und die Nachhaltigkeit (Energie, Abschnitt 4).
+* Im Unterricht: das Messen von Spannungen und die Maschenregel als Schülerversuch.
 * Weicht ab: I = Q : t und W = U · I · t stehen schon hier (Gliederung des Schulbuchs); der Lehrplan hebt sie für TF 9 auf.
 * Geht darüber hinaus: Transformator mit Energiebilanz, Elektromotor, CO₂-Messreihe. Wirkungsgrad ist erst in TF 10 Fachbegriff.
 
@@ -191,9 +192,11 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 **Abgleich**
 
-* Da: eigene Vorstellungen zu Tag, Jahreszeiten und Sonnensystem, Quellen prüfen (Universum, Abschnitt 4), Weltbilder (optional).
-* **Fehlt (verbindlich):** der Weg der Erkenntnisgewinnung als eigener Gegenstand (Beobachtung → Hypothese → Prüfung → Modell) und ein
-  Auftrag zum Recherchieren und Präsentieren.
+* Da: eigene Vorstellungen zu Tag, Jahreszeiten und Sonnensystem, Quellen prüfen (Universum, Abschnitt 4), der Weg der
+  Erkenntnisgewinnung von der Beobachtung über Hypothese, Vorhersage und Prüfung zum Modell (Universum, Abschnitt 6, am Neptun und am
+  widerlegten Planeten Vulkan), Recherche und adressatengerechte Darstellung zu fünf Themen moderner Forschung (Universum,
+  Abschnitt 7, mit Karte auf dem Arbeitsblatt), Weltbilder (optional).
+* Der Vortrag selbst und die freie Wahl der Quellen gehören in den Unterricht; das steht in den Hinweisen für Lehrkräfte.
 * Der astronomische Stoff ist im Lehrplan nur ein möglicher Kontext; er folgt dem Schulbuch.
 
 ## TF 8 — Wärmetransporte und ihre Beeinflussung
@@ -208,15 +211,15 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 * **Teilkonzepte:** Antrieb Temperaturdifferenz · Stromstärke hängt von Art, Dicke und Querschnitt des Materials ab · Vermeiden
   unerwünschter Energieabgabe ist nachhaltig.
 * **Fachbegriffe (verbindlich):** Temperatur · thermischer Strom · Energie · thermisches Gleichgewicht · Wärmepumpe
-* **Begriffe offen:** Wärmepumpe
 * **Vertiefung:** ΔE = c · m · ΔT, Formeln aus Experimenten gewinnen, Technik der Wärmepumpe, Entropie phänomenologisch (P = I_S · T).
 
 **Abgleich**
 
-* Da: Wärmeleitung nach Stoff, Dicke, Fläche und Temperaturunterschied, thermischer Widerstand (in Worten), Abkühlkurven der Kannen,
-  Energieflussbild der thermischen Maschine.
-* **Fehlt (verbindlich):** Kühlen als Ziel (Kühlkörper, Prozessor). Die **Wärmepumpe** steht nur in einem optionalen Abschnitt, ist aber
-  Fachbegriff und Teil einer Kompetenz („Begriffe offen“).
+* Da: Wärmeleitung nach Stoff, Dicke, Fläche und Temperaturunterschied, Abkühlkurven der Kannen, Kühlen eines
+  Prozessors mit dem thermischen Widerstand R = ΔT : P und dem Vergleich von Dämmen und Kühlen (Thema 1, Abschnitt 7),
+  Energieflussbilder der thermischen Maschine und der Wärmepumpe (Thema 2, Abschnitte 3 und 6).
+* Nur im Unterricht: Experimente zum Energietransport planen und durchführen, Maßnahmen vor der Klasse vertreten (Hinweise für
+  Lehrkräfte).
 * Geht darüber hinaus: Strahlung mit der vierten Potenz, Mischungsrechnung, höchstmöglicher Wirkungsgrad, Stirlingmotor.
 
 ## TF 9 — Gesetzmäßigkeiten im elektrischen Stromkreis

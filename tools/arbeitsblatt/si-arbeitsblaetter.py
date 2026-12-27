@@ -353,16 +353,51 @@ def abb_co2(punkte=False, skala=1.0):
     return svg(82, 47, t, skala, data_abb="co2")
 
 
+# Aufgabe „Energie im Haushalt“: Gerät, Leistung in W, Zeit am Tag („min“ oder „h“), so gewählt, dass die Kosten bei
+# 0,35 € je kWh auf ganze Cent aufgehen.
+PREIS = 0.35
+HAUSHALT = [("Herdplatte", 2000, 30, "min"), ("Spielkonsole", 200, 3, "h"), ("WLAN-Router", 10, 24, "h"), ("LED-Lampe", 8, 5, "h")]
+
+
+def tab_haushalt(loesung=False):
+    kopf = ("<tr><th>Gerät</th><th>Leistung P</th><th>Zeit am Tag</th><th>Energie am Tag in kWh</th><th>Energie im Jahr in kWh</th><th>Kosten im Jahr in €</th></tr>")
+    reihen = []
+    for name, P, t, einheit in HAUSHALT:
+        stunden = t / 60 if einheit == "min" else t
+        tag = P / 1000 * stunden
+        geg = {"P": P, ("tmin" if einheit == "min" else "h"): t}
+        if loesung:
+            zellen = [w(tag, de(tag, 3), "tag_" + einheit, **geg), w(tag * 365, de(tag * 365, 2), "jahr_" + einheit, **geg), w(tag * 365 * PREIS, f"{tag * 365 * PREIS:.2f}".replace(".", ","), "kosten_" + einheit, p=PREIS, **geg)]
+        else:
+            zellen = ["", "", ""]
+        reihen.append(f'<tr><td>{name}</td><td class="mitte">{P} W</td><td class="mitte">{t} {einheit}</td>' + "".join(f'<td class="{"mitte" if loesung else "leer"}">{z}</td>' for z in zellen) + "</tr>")
+    return '<table class="haushalt" data-tabelle="haushalt">' + kopf + "".join(reihen) + "</table>"
+
+
+def abb_haushalt(balken=False, skala=1.0):
+    """Balkendiagramm der Energie im Jahr zur Tabelle: auf dem Arbeitsblatt leer, auf dem Lösungsblatt gefüllt."""
+    a = Achsen(13, 4.5, 64, 36, 0, 4, 0, 400)
+    t = a.gitter(1, 100, "", "Energie im Jahr in kWh", xmarken=[], yfein=20)
+    for i, (name, P, dauer, einheit) in enumerate(HAUSHALT):
+        jahr = P / 1000 * (dauer / 60 if einheit == "min" else dauer) * 365
+        if balken:
+            t.append(kasten(a.X(i + 0.25), a.Y(jahr), a.X(i + 0.75) - a.X(i + 0.25), a.Y(0) - a.Y(jahr), "none", GRUEN, 0, 0, data_rechteck=html.escape(json.dumps({"art": "haushalt", "name": name, "wert": r(jahr, 6)}))))
+        t.append(text(a.X(i + 0.5), a.Y(0) + 3.2, name, 2.1, GRAU))
+    return svg(82, 46, t, skala, data_abb="haushalt")
+
+
 def blatt3():
-    titel = "Bereitstellung und Nutzung von Energie – Kraftwerk, Solaranlage, Speicher, Klima"
+    titel = "Bereitstellung und Nutzung von Energie – Kraftwerk, Solaranlage, Speicher, Haushalt, Klima"
     begriffe = ["Energiekette", "Wirkungsgrad", "Abwärme", "Turbine", "Kühlturm", "Leistung", "Kilowattstunde", "regenerative",
-                "Plusenergiehaus", "Pumpspeicherkraftwerk", "Speicher", "Kohlenstoffdioxid", "Treibhauseffekt", "Energiewende"]
+                "Plusenergiehaus", "Pumpspeicherkraftwerk", "Speicher", "Energiestroms", "Träger", "Stromkosten", "nachhaltig", "Kohlenstoffdioxid", "Treibhauseffekt", "Energiewende"]
     l1 = Lueckentext(["Im Kraftwerk läuft eine ", (20, "Energiekette"), ": Der Dampf treibt eine ", (16, "Turbine"), ", die den Generator dreht. Der ",
                       (20, "Wirkungsgrad"), " ist der Anteil, der als elektrische Energie herauskommt; der Rest geht als ", (18, "Abwärme"), " vor allem über den ",
                       (16, "Kühlturm"), " in die Umgebung. Wie schnell Energie geliefert wird, sagt die ", (16, "Leistung"), "."], begriffe)
     l2 = Lueckentext(["Sonne, Wind und Wasser sind ", (20, "regenerative"), " Energiequellen. Energie im Haushalt misst man in der Einheit ", (24, "Kilowattstunde"),
                       " (kWh). Ein ", (24, "Plusenergiehaus"), " erzeugt im Jahr mehr Energie, als es braucht."], begriffe)
     l3 = Lueckentext(["Weil Sonne und Wind nicht immer liefern, braucht man ", (16, "Speicher"), ", zum Beispiel ein ", (30, "Pumpspeicherkraftwerk"), "."], begriffe)
+    lh = Lueckentext(["Die Leistung eines Geräts ist die Stärke des ", (20, "Energiestroms"), ". Im Gerät wechselt die Energie ihren ", (14, "Träger"), ". Energie mal Preis je kWh ergibt die ",
+                      (20, "Stromkosten"), ". Wer nur so viel verbraucht, dass auch spätere Generationen genug haben, handelt ", (18, "nachhaltig"), "."], begriffe)
     l4 = Lueckentext(["Beim Verbrennen entsteht ", (26, "Kohlenstoffdioxid"), "; es verstärkt den ", (24, "Treibhauseffekt"), ". Weniger zu verbrennen ist das Ziel der ",
                       (20, "Energiewende"), "."], begriffe)
     P2, t2 = 2000, 6
@@ -371,41 +406,51 @@ def blatt3():
     tab4 = ('<table data-tabelle="co2"><tr><th>Jahr</th>' + "".join(f'<td class="mitte">{j}</td>' for j, _ in CO2) + "</tr>"
             '<tr><th>CO₂ in ppm</th>' + "".join(f'<td class="mitte">{c}</td>' for _, c in CO2) + "</tr></table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4])
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, lh, l4])
           + aufgabe(1, "Verbrennungskraftwerke", "sec-kraftwerk",
                     '<div class="neben"><div>'
                     + "<p>Abb. 1 zeigt den Energiefluss eines Steinkohlekraftwerks, das in jeder Sekunde 1000 MJ chemische Energie einsetzt.</p>"
                     + teil("a", "Schreibe über jedes Stück des Bandes die Energieform. Wie viel elektrische Energie kommt in jeder Sekunde heraus, wie viel Abwärme?") + linien(3)
-                    + teil("b", "Ein Gaskraftwerk liefert von 1000 MJ eingesetzter Energie 600 MJ elektrische Energie. Berechne den Wirkungsgrad.") + linien(2)
+                    + teil("b", "Ein Gaskraftwerk liefert von 1000 MJ eingesetzter Energie 600 MJ elektrische Energie. Berechne den Wirkungsgrad.") + linien(3)
                     + '</div><div style="flex: 0 0 80mm">' + figur(abb_fluss(), "Abb. 1: Energiefluss, 1 mm = 40 MJ") + "</div></div>"
                     + teil("c", l1.blatt()))
           + aufgabe(2, "Regenerative Energiequellen", "sec-regenerativ",
                     '<div class="neben"><div>'
-                    + teil("a", f"Ein Wasserkocher mit {P2} W ist {t2} min eingeschaltet. Wie viele kWh setzt er um?") + linien(2)
-                    + teil("b", f"Eine Solaranlage hat {A2} m² und den Wirkungsgrad {p2} %; auf jeden m² treffen im Jahr 1000 kWh. Berechne den Jahresertrag und vergleiche mit 3500 kWh Verbrauch.") + linien(3)
-                    + teil("c", "In welchen Monaten reicht der Ertrag nicht (Abb. 2)? Was folgt daraus?") + linien(3)
+                    + teil("a", f"Ein Wasserkocher mit {P2} W ist {t2} min eingeschaltet. Wie viele kWh setzt er um?") + linien(3)
+                    + teil("b", f"Eine Solaranlage hat {A2} m² und den Wirkungsgrad {p2} %; auf jeden m² treffen im Jahr 1000 kWh. Berechne den Jahresertrag und vergleiche mit 3500 kWh Verbrauch.") + linien(4)
+                    + teil("c", "In welchen Monaten reicht der Ertrag nicht (Abb. 2)? Was folgt daraus?") + linien(4)
                     + '</div><div style="flex: 0 0 82mm">' + figur(abb_monate(1000 * A2 * p2 / 100), f"Abb. 2: Ertrag der Anlage und Verbrauch") + "</div></div>"
-                    + teil("d", l2.blatt()) + linien(1)))
+                    + teil("d", l2.blatt() + " Warum heißen solche Energiequellen auch „erneuerbar“?") + linien(2)))
     s2 = ('<div class="merke"><p><b>Merke:</b> Wirkungsgrad η = W<sub>nutz</sub> : W<sub>ein</sub>; Energie wird umgewandelt, nicht verbraucht. Leistung P = W : t, 1 W = 1 J/s. '
-          '1 kWh = 3.600.000 J. Solarertrag im Jahr: 1000 kWh/m² · A · η. Pumpspeicher: W = m · g · h, zurück etwa 75 %. Mittlerer Anstieg = Zunahme : Zeitraum.</p></div>'
+          '1 kWh = 3.600.000 J. Solarertrag im Jahr: 1000 kWh/m² · A · η. Pumpspeicher: W = m · g · h, zurück etwa 75 %. Haushalt: W = P · t, Kosten = W · Preis je kWh. Mittlerer Anstieg = Zunahme : Zeitraum.</p></div>'
           + aufgabe(3, "Bereitstellung von Energie", "sec-speicher",
                     teil("a", f"Ein kleines Pumpspeicherwerk pumpt {V3} m³ Wasser {h3} m hoch (1 m³ Wasser hat 1000 kg, g = 9,81 N/kg). Wie viel Energie ist gespeichert (in kWh)? Wie viel kommt zurück, wenn 75 % zurückgewonnen werden?") + linien(4)
                     + teil("b", l3.blatt() + " Erzeugt ein Speicher Energie? Begründe.") + linien(2))
-          + aufgabe(4, "Der Einfluss des Menschen", "sec-klima",
+          + aufgabe(4, "Energie im Haushalt", "sec-haushalt",
+                    teil("a", "Ergänze die Tabelle. Das Jahr hat 365 Tage, 1 kWh kostet 0,35 €.") + tab_haushalt()
+                    + '<div class="neben"><div>' + teil("b", "Zeichne für jedes Gerät einen Balken in Abb. 3. Welches Gerät hat die kleinste Leistung, welches braucht am wenigsten Energie im Jahr? Und warum braucht der Router viel mehr als die Lampe?") + linien(5)
+                    + '</div><div style="flex: 0 0 82mm">' + figur(abb_haushalt(), "Abb. 3: Energie der vier Geräte im Jahr") + "</div></div>"
+                    + teil("c", "Eine Glühlampe mit 40 W ist so hell wie eine LED-Lampe mit 5 W. Im Treppenhaus leuchtet die Lampe 8 h am Tag. Wie viele kWh und wie viel € spart die LED-Lampe in einem Jahr?") + linien(3)
+                    + teil("d", "Mit der Spielkonsole sollen im Monat höchstens 4,20 € Stromkosten entstehen. Wie viele Stunden darf sie laufen? Mache die Probe.") + linien(3)
+                    + teil("e", "Die Elektrizität bringt die Energie ins Gerät. Was trägt sie weiter? Wasserkocher, Föhn und LED-Lampe:") + linien(1)
+                    + teil("f", lh.blatt())))
+    s3 = (aufgabe(5, "Der Einfluss des Menschen", "sec-klima",
                     tab4 + '<div class="neben"><div>'
-                    + teil("a", "Trage die Messwerte vom Mauna Loa in Abb. 3 ein.")
-                    + teil("b", "Berechne den mittleren Anstieg je Jahr von 1960 bis 1970 und von 2010 bis 2020. Was fällt auf?") + linien(3)
+                    + teil("a", "Trage die Messwerte vom Mauna Loa in Abb. 4 ein.")
+                    + teil("b", "Berechne den mittleren Anstieg je Jahr von 1960 bis 1970 und von 2010 bis 2020. Was fällt auf?") + linien(4)
                     + teil("c", "Aus 12 g Kohlenstoff werden beim Verbrennen 44 g CO₂. Wie viel CO₂ entsteht aus 1 kg Kohlenstoff?") + linien(2)
-                    + '</div><div style="flex: 0 0 82mm">' + figur(abb_co2(), "Abb. 3: CO₂ in der Luft") + "</div></div>"
-                    + teil("d", l4.blatt()))
-          + aufgabe(5, "Finde den Fehler", "sec-kraftwerk sec-regenerativ sec-speicher sec-klima",
-                    teil("a", "Thomas sagt: „Das Kraftwerk verbraucht Energie — danach ist sie weg.“") + linien(2)
-                    + teil("b", "Simone rechnet: „Ein Föhn mit 2 kW braucht in 30 min 2 kWh, weil er 2 kWh hat.“") + linien(2)
-                    + teil("c", "Johannes meint: „Ein Pumpspeicherwerk erzeugt Energie, wenn das Wasser herunterfließt.“") + linien(2)
-                    + teil("d", "Caroline schreibt: „Von 2010 bis 2020 stieg der Anteil um 24 ppm, also um 24 ppm je Jahr.“") + linien(2))
+                    + '</div><div style="flex: 0 0 82mm">' + figur(abb_co2(), "Abb. 4: CO₂ in der Luft") + "</div></div>"
+                    + teil("d", l4.blatt())
+                    + teil("e", "Nenne zwei Geräte bei dir zu Hause, mit denen du Energie sparen kannst. Schätze für eines mit W = P · t, wie viele kWh das in einem Jahr sind.") + linien(5))
+          + aufgabe(6, "Finde den Fehler", "sec-kraftwerk sec-regenerativ sec-speicher sec-haushalt sec-klima",
+                    teil("a", "Thomas sagt: „Das Kraftwerk verbraucht Energie — danach ist sie weg.“") + linien(3)
+                    + teil("b", "Simone rechnet: „Ein Föhn mit 2 kW braucht in 30 min 2 kWh, weil er 2 kWh hat.“") + linien(3)
+                    + teil("c", "Johannes meint: „Ein Pumpspeicherwerk erzeugt Energie, wenn das Wasser herunterfließt.“") + linien(3)
+                    + teil("d", "Petra behauptet: „Ein Föhn mit 1500 W, der 6 min am Tag läuft, braucht mehr Energie als ein Router mit 10 W, der 24 h läuft — er hat ja die viel größere Leistung.“") + linien(3)
+                    + teil("e", "Caroline schreibt: „Von 2010 bis 2020 stieg der Anteil um 24 ppm, also um 24 ppm je Jahr.“") + linien(3))
           + nachschlagen([
               ("Lernpfad „Bereitstellung und Nutzung von Energie“, Abschnitte 1 und 2", "– Energieflussdiagramm der Kraftwerke; Solaranlage Monat für Monat", None),
-              ("Abschnitte 3 und 4", "– Pumpspeicher mit Wassermenge und Höhe; CO₂-Messreihe mit Steigungsdreieck", None)],
+              ("Abschnitte 3 bis 5", "– Pumpspeicher mit Wassermenge und Höhe; acht Geräte im Haushalt vergleichen; CO₂-Messreihe mit Steigungsdreieck", None)],
               "Nachschlagen und Ausprobieren im Lernpfad:"))
 
     # ---- Lösungsblatt ----
@@ -423,19 +468,27 @@ def blatt3():
                + f"<h2>Aufgabe 2</h2><p><b>a)</b> {P2} W = 2 kW, {t2} min = 0,1 h: W = 2 kW · 0,1 h = " + w(P2 * t2 / 60000, de(P2 * t2 / 60000, 1), "kwh", P=P2, tmin=t2) + " kWh. "
                + f"<b>b)</b> 1000 kWh/m² · {A2} m² · 0,16 = " + w(W2, de(W2, 0), "pv", A=A2, p=p2) + " kWh — mehr als 3500 kWh, ein Plusenergiehaus. "
                + "<b>c)</b> Januar, Februar, Oktober, November, Dezember: Im Winter reicht der Ertrag nicht, im Sommer gibt es zu viel — man braucht Speicher und das Netz. "
-               + f"<b>d)</b> {l2.loesung()}.</p>"
+               + f"<b>d)</b> {l2.loesung()}; sie erneuern sich von selbst, kein Vorrat wird verbraucht.</p>"
                + f"<h2>Aufgabe 3</h2><p><b>a)</b> m = {V3} m³ · 1000 kg/m³ = 3.600.000 kg; W = m · g · h = 3.600.000 kg · 9,81 N/kg · {h3} m = 7.063.200.000 J = "
                + w(Wg, de(Wg, 0), "lageenergie", V=V3, h=h3) + " kWh; zurück 0,75 · 1962 kWh = " + w(0.75 * Wg, de(0.75 * Wg, 1), "zurueck", V=V3, h=h3) + " kWh. "
                + f"<b>b)</b> {l3.loesung()}. Nein: Er gibt weniger zurück, als das Pumpen braucht; er verschiebt die Energie nur in der Zeit.</p>"
-               + '<h2>Aufgabe 4</h2><div class="neben"><div><p><b>b)</b> 1960 bis 1970: (326 − 317) ppm : 10 a = ' + w(0.9, "0,9", "anstieg", c1=317, c2=326, j1=1960, j2=1970)
+               + "<h2>Aufgabe 4</h2><p><b>a)</b> W = P · t mit P in kW und t in h; im Jahr mal 365; Kosten = W · 0,35 € je kWh:</p>" + tab_haushalt(True)
+               + '<div class="neben"><div><p><b>b)</b> Balken rechts. Die kleinste Leistung und die kleinste Energie hat die LED-Lampe (8 W). Der Router hat fast dieselbe Leistung, läuft aber den ganzen Tag: 24 h statt 5 h. '
+               + "<b>c)</b> 40 W − 5 W = 35 W = 0,035 kW; 0,035 kW · 8 h · 365 = " + w(102.2, "102,2", "spar_kwh", P1=40, P2=5, h=8) + " kWh; 102,2 · 0,35 € = "
+               + w(102.2 * PREIS, "35,77", "spar_euro", P1=40, P2=5, h=8, p=PREIS) + " €. <b>d)</b> 4,20 € : 0,35 €/kWh = " + w(4.2 / PREIS, "12", "kwh_geld", k=4.2, p=PREIS) + " kWh; 12 kWh : 0,2 kW = "
+               + w(4.2 / PREIS / 0.2, "60", "stunden", k=4.2, p=PREIS, P=200) + " h. Probe: 0,2 kW · 60 h · 0,35 €/kWh = 4,20 € ✓ "
+               + f"<b>e)</b> heißes Wasser; warme Luft; Licht (und etwas warme Luft). <b>f)</b> {lh.loesung()}.</p></div>"
+               + '<div style="flex: 0 0 62mm">' + figur(abb_haushalt(True, 0.74), "Herdplatte 365 kWh, LED-Lampe 14,6 kWh") + "</div></div>"
+               + '<h2>Aufgabe 5</h2><div class="neben"><div><p><b>b)</b> 1960 bis 1970: (326 − 317) ppm : 10 a = ' + w(0.9, "0,9", "anstieg", c1=317, c2=326, j1=1960, j2=1970)
                + " ppm je Jahr; 2010 bis 2020: (414 − 390) ppm : 10 a = " + w(2.4, "2,4", "anstieg", c1=390, c2=414, j1=2010, j2=2020) + " ppm je Jahr — der Anstieg ist fast dreimal so schnell geworden. "
-               + "<b>c)</b> 1 kg · 44 : 12 ≈ " + w(44 / 12, "3,67", "co2", m=1) + f" kg CO₂. <b>d)</b> {l4.loesung()}.</p></div>"
+               + "<b>c)</b> 1 kg · 44 : 12 ≈ " + w(44 / 12, "3,67", "co2", m=1) + f" kg CO₂. <b>d)</b> {l4.loesung()}. <b>e)</b> eigene Beispiele, zum Beispiel ein Computer mit 150 W, der am Tag 2 h weniger läuft: 0,15 kW · 2 h · 365 = 109,5 kWh im Jahr.</p></div>"
                + '<div style="flex: 0 0 62mm">' + figur(abb_co2(True, 0.74), "Jahresmittel vom Mauna Loa") + "</div></div>"
-               + "<h2>Aufgabe 5</h2><p><b>a)</b> Energie wird nur umgewandelt: Elektrische Energie und Abwärme ergeben zusammen die eingesetzte Energie. "
+               + "<h2>Aufgabe 6</h2><p><b>a)</b> Energie wird nur umgewandelt: Elektrische Energie und Abwärme ergeben zusammen die eingesetzte Energie. "
                + "<b>b)</b> kW ist eine Leistung, kWh eine Energie: 2 kW · 0,5 h = " + w(1, "1", "kwh_kw", P=2, tmin=30) + " kWh. "
                + "<b>c)</b> Er gibt nur die Energie zurück, die beim Hochpumpen hineingesteckt wurde, und davon etwa 75 %. "
-               + "<b>d)</b> Die Zunahme gehört durch den Zeitraum geteilt: 24 ppm : 10 a = " + w(2.4, "2,4", "anstieg_d", d=24, j1=2010, j2=2020) + " ppm je Jahr.</p>")
-    return {"seite": "energie", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
+               + "<b>d)</b> Es zählt Leistung mal Zeit: Föhn 1,5 kW · 0,1 h = " + w(0.15, "0,15", "tag_min", P=1500, tmin=6) + " kWh, Router 0,01 kW · 24 h = " + w(0.24, "0,24", "tag_h", P=10, h=24) + " kWh — der Router braucht mehr. "
+               + "<b>e)</b> Die Zunahme gehört durch den Zeitraum geteilt: 24 ppm : 10 a = " + w(2.4, "2,4", "anstieg_d", d=24, j1=2010, j2=2020) + " ppm je Jahr.</p>")
+    return {"seite": "energie", "titel": titel, "seiten": [s1, s2, s3], "loesung": loesung}
 
 
 def main():

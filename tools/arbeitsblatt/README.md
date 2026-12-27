@@ -109,9 +109,10 @@ node blatt.js dp
 
 Die Blätter zur Einheit **„Atombau und ionisierende Strahlung“** der Klasse 9 (`as-arbeitsblaetter.py`) laden dieselben Helfer
 aus `ta-arbeitsblaetter.py`. Nuklide stehen mit Massenzahl über der Ordnungszahl (`nk()`), die Kerne nach k Halbwertszeiten
-als Punkte ohne Kurve — die Exponentialfunktion kommt in der Mathematik erst in Klasse 10 —, die Nuklidkarte als Feld mit Marken
+als Punkte ohne Kurve — die Exponentialfunktion kommt in der Mathematik erst in Klasse 10; nur bei der Radiokarbonmethode sind sie auf dem
+Lösungsblatt zum Ablesen glatt verbunden (`polyline[data-kurve=anteil]`) —, die Nuklidkarte als Feld mit Marken
 an den Feldmitten (`data-nuklid`, Pfeile als `g[data-von]`), die Kettenreaktion als Baum mit `data-gen`. Blatt 1 geht mit
-seinen neun Abschnitten über drei Seiten, das Lösungsblatt dazu über zwei (`"loesung"` ist eine Liste von Seiten). Blatt 2 hat eine
+seinen elf Abschnitten über vier Seiten (die letzte mit der Karte für den Rechercheauftrag, `table[data-tabelle=recherche]`), das Lösungsblatt dazu über zwei (`"loesung"` ist eine Liste von Seiten). Blatt 2 hat eine
 Aufgabe zu jedem Abschnitt von Thema 2; die beiden optionalen (Tschernobyl, Fusionsforschung) stehen gestrichelt hinter allen Pflichtaufgaben,
 obwohl Tschernobyl auf der Seite vor der Fusion kommt. Geprüft von `tests/physik/test-as-arbeitsblaetter.js`.
 
@@ -121,7 +122,7 @@ node blatt.js as
 ```
 
 Die Blätter zur Einheit **„Spannung und Induktion“** der Klasse 9 (`si-arbeitsblaetter.py`) folgen demselben Bauplan: je Seite
-eine Aufgabe zu jedem Abschnitt und „Finde den Fehler“. Was die Prüfung zurückliest, tragen die Figuren als Attribute: Bänder des
+eine Aufgabe zu jedem Abschnitt und „Finde den Fehler“; das dritte Blatt hat fünf Abschnitte und braucht drei Seiten (`UMFANG` in der Prüfung). Was die Prüfung zurückliest, tragen die Figuren als Attribute: Bänder des
 Energieflussdiagramms und Monatsbalken als `rect[data-rechteck]` (JSON mit Art und Wert, `html.escape` — sonst bricht das
 Attribut an den Anführungszeichen), die Stromrichtung auf der Spule und der Nordpol als `line[data-rolle]`, die Stromrichtungen im
 Kreis als `g[data-von][data-nach]`. Die Kurven der Induktions- und der Wechselspannung heißen nirgends Sinus. Geprüft von
@@ -132,8 +133,8 @@ python3 si-arbeitsblaetter.py        # → arbeitsblatt-si<k>[-loesung].html, si
 node blatt.js si
 ```
 
-Die Blätter zur Einheit **„Kosmos und Forschung“** der Klasse 9 (`kf-arbeitsblaetter.py`) folgen demselben Bauplan, je zwei Seiten mit
-einer Lösungsseite. Winkel, Lichtbündel, Mondphasen und Schattenkegel werden aus denselben Größen gezeichnet, mit denen die Aufgaben
+Die Blätter zur Einheit **„Kosmos und Forschung“** der Klasse 9 (`kf-arbeitsblaetter.py`) folgen demselben Bauplan: Blatt 1 über zwei
+Seiten mit einer Lösungsseite, Blatt 2 über drei mit zweien (Weg der Erkenntnis mit zwei Hypothesen an vier Messungen, Recherchekarte). Winkel, Lichtbündel, Mondphasen und Schattenkegel werden aus denselben Größen gezeichnet, mit denen die Aufgaben
 rechnen; was zum Messen da ist (die Länge des beleuchteten Bodens), ist maßstäblich, und wo ein Bild zwei Maßstäbe braucht
 (Schattenkegel), steht es daran. Geprüft von `tests/physik/test-kf-arbeitsblaetter.js`.
 
@@ -143,7 +144,7 @@ node blatt.js kf
 ```
 
 Die Blätter zur Einheit **„Wärmetransporte und ihre Beeinflussung“** der Klasse 10 (`wt-arbeitsblaetter.py`) folgen demselben Bauplan, je
-zwei Seiten mit einer Lösungsseite. Energie steht oft als Rechteck da (`rect[data-rechteck]`, darin die Rolle als `koerper`: beim Mischen Breite c · m und
+drei Seiten mit einer Lösungsseite. Energie steht oft als Rechteck da (`rect[data-rechteck]`, darin die Rolle als `koerper`: beim Mischen Breite c · m und
 Höhe Temperatur, beim höchstmöglichen Wirkungsgrad Breite S und Höhe T), Ablesewerte liegen auf dem feinen Gitter der Figur. Geprüft von
 `tests/physik/test-wt-arbeitsblaetter.js`.
 

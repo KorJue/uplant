@@ -531,3 +531,28 @@ text.kf-frei { paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; s
 :root[data-theme="dark"] .kf-balken { fill: #8ab4ff; }
 :root[data-theme="dark"] .kf-balken.aktiv { fill: #6fd68f; }
 :root[data-theme="dark"] .kf-balken.orange { fill: #ffbf6e; }
+
+/* Weg der Erkenntnis: fünf Stationen, der Rückweg nach dem Ergebnis */
+.kf-pfeil.grau { stroke: #9aa4b1; }  .kf-spitze.grau { fill: #9aa4b1; }
+.kf-station { fill: #eef1f5; stroke: #59636e; stroke-width: 1.2; }
+.kf-station.fertig { fill: #dbe7fb; stroke: #1d4ed8; }
+.kf-station.jetzt { fill: #1d4ed8; stroke: #1d4ed8; }
+.kf-station-text { font-size: 12.5px; fill: #1f2328; text-anchor: middle; }
+.kf-station-text.jetzt { fill: #ffffff; font-weight: 700; }
+.kf-rueckweg { fill: none; stroke: #b3261e; stroke-width: 2.4; }
+.kf-rueckweg.gut { stroke: #157347; }
+/* Karte mit Leitfrage, Stichwörtern und Beispielsatz; Schritte bis zum Vortrag */
+.kf-auftrag { border-left: 4px solid #1d4ed8; padding: 0.2rem 0.9rem; margin: 0.6rem 0; }
+.kf-auftrag p { margin: 0.45rem 0; }
+.kf-stichwort { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; margin: 0.1rem 0; font-size: 0.92em; }
+.kf-vortrag { margin: 0.6rem 0; padding-left: 1.4rem; }
+.kf-vortrag li { margin: 0.35rem 0; }
+
+:root[data-theme="dark"] .kf-station { fill: #2a313b; stroke: #9aa4b1; }
+:root[data-theme="dark"] .kf-station.fertig { fill: #1e3a5f; stroke: #8ab4ff; }
+:root[data-theme="dark"] .kf-station.jetzt { fill: #1d4ed8; stroke: #c3d8ff; }
+:root[data-theme="dark"] .kf-station-text { fill: #e6e8eb; }
+:root[data-theme="dark"] .kf-station-text.jetzt { fill: #ffffff; }
+:root[data-theme="dark"] .kf-rueckweg { stroke: #ff8a8a; }
+:root[data-theme="dark"] .kf-rueckweg.gut { stroke: #6fd68f; }
+:root[data-theme="dark"] .kf-auftrag { border-left-color: #8ab4ff; }

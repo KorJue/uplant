@@ -2,17 +2,18 @@
 """Arbeitsblätter mit Lösungen zur Einheit „Atombau und ionisierende Strahlung“ (Physik, Klasse 9, zwei Seiten).
 
 Derselbe Bauplan wie bei den Einheiten der Klasse 8 (ta-arbeitsblaetter.py, nach der Vorlage des Projektinhabers): ein
-Arbeitsblatt über zwei Seiten DIN A4 hoch, für die erste Lernseite mit ihren neun Abschnitten über drei — Fachbegriffe zum Einsetzen, nummerierte Aufgaben zu jedem Abschnitt der
+Arbeitsblatt über zwei Seiten DIN A4 hoch, für die erste Lernseite mit ihren elf Abschnitten über vier — Fachbegriffe zum Einsetzen, nummerierte Aufgaben zu jedem Abschnitt der
 Seite mit Abbildungen, Tabellen und Koordinatensystemen, ein Merke-Kasten, „Finde den Fehler“ mit den typischen Fehlern
 aus den Achtung-Kästen und Hinweise zum Nachschlagen im Lernpfad — und ein Lösungsblatt über eine Seite, zu
-den drei Seiten über zwei. Aufgaben zu
+den vier Seiten über zwei. Aufgaben zu
 optionalen Abschnitten (Tschernobyl, Fusionsforschung) stehen gestrichelt hinter allen Pflichtaufgaben.
 
 Setzen und Zeichnen übernimmt das Skript von ta-arbeitsblaetter.py (dieselben Helfer, dasselbe Aussehen). Jede Zahl
 einer Lösung entsteht hier aus den Angaben der Aufgabe, trägt sie als data-Attribute (w()) und wird von
 tests/physik/test-as-arbeitsblaetter.js auf eigenem Weg nachgerechnet; die Lösungsfiguren entstehen aus denselben Zahlen.
 Die Halbwertszeit wird nur für ganze Vielfache von T gerechnet und gezeichnet — Punkte, keine Kurve: Die
-Exponentialfunktion kommt in der Mathematik erst in Klasse 10.
+Exponentialfunktion kommt in der Mathematik erst in Klasse 10. Nur bei der Radiokarbonmethode verbindet man die Punkte
+glatt, um ein Alter abzulesen, wie in Abschnitt 10 der Seite.
 
     python3 as-arbeitsblaetter.py [--aus ORDNER]   schreibt arbeitsblatt-as<k>[-loesung].html und as-blaetter.txt
     node blatt.js as                               misst jede Seite und schreibt die PDFs
@@ -119,11 +120,43 @@ def abb_abstand(punkte=None, skala=1.0):
     return svg(82, 47, t, skala, data_abb="abstand")
 
 
+T_C14 = 5730
+
+
+def abb_radiokarbon(punkte=None, skala=1.0):
+    """Anteil des Kohlenstoff-14 über dem Alter. Zum Ablesen verbindet das Lösungsblatt die Punkte glatt, wie die Seite."""
+    a = Achsen(13, 4.5, 64, 34, 0, 3 * T_C14, 0, 100)
+    t = a.gitter(T_C14, 20, "Alter t in a", "Anteil p in %", xfein=T_C14 / 5, yfein=10)
+    if punkte:
+        weg = [(3 * T_C14 * i / 60, 100 * 0.5 ** (3 * i / 60)) for i in range(61)]
+        t.append('<polyline data-kurve="anteil" points="' + " ".join(f"{f(a.X(x))},{f(a.Y(y))}" for x, y in weg) + f'" fill="none" stroke="{GRAU}" stroke-width="0.3"/>')
+    for x, y in punkte or []:
+        t.append(a.punkt(x, y, BLAU, data_messpunkt=json.dumps([x, y])))
+    # Ab fünf Stellen mit Tausenderpunkt wie im Text; die Achse beschriftet Achsen() ohne.
+    t = [z.replace(">11460<", ">11.460<").replace(">17190<", ">17.190<") for z in t]
+    return svg(82, 47, t, skala, data_abb="radiokarbon")
+
+
+def abb_bestrahlung(n=1, skala=1.0):
+    """Ein Körper von oben mit einem Tumor in der Mitte und n Strahlen, die sich in ihm kreuzen."""
+    import math
+    cx, cy, a, b, r = 30, 23, 24, 17, 3.2
+    t = [f'<ellipse cx="{cx}" cy="{cy}" rx="{a}" ry="{b}" fill="#f3f5f7" stroke="{GRAU}" stroke-width="0.3" data-rolle="koerper"/>']
+    for i in range(n):
+        wi = -math.pi / 2 + 2 * math.pi * i / n
+        ux, uy, L = math.cos(wi), math.sin(wi), 27 if n > 1 else 22
+        t.append(f'<line x1="{f(cx + ux * L)}" y1="{f(cy + uy * L)}" x2="{f(cx - ux * L)}" y2="{f(cy - uy * L)}" stroke="{ORANGE}" stroke-width="{2 * r}" stroke-opacity="0.28" data-rolle="strahl"/>')
+        t.append(pfeil(cx + ux * L, cy + uy * L, cx + ux * (L - 6), cy + uy * (L - 6), ORANGE, 0.4, 1.4))
+    t.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#f4c7c3" stroke="{ROT}" stroke-width="0.3" data-rolle="tumor"/>')
+    return svg(60, 46, t, skala, data_abb="bestrahlung")
+
+
 def blatt1():
-    titel = "Atome und ihre Strahlung – Atombau, Zählrohr, Strahlungsarten, Zerfall, Dosis, Strahlenschutz"
+    titel = "Atome und ihre Strahlung – Atombau, Zählrohr, Zerfall, Dosis, Strahlenschutz, Anwendungen"
     begriffe = ["Atomkern", "Atomhülle", "Elektronen", "Protonen", "Neutronen", "Ordnungszahl", "Massenzahl", "Isotope", "Ion",
                 "Nullrate", "Zählrate", "Halbwertszeit", "Mutterkern", "Tochterkern", "Energiedosis", "Gray", "Äquivalenzdosis", "Sievert",
-                "Frühschäden", "Spätschäden", "Schwelle", "Abstand", "Abschirmung", "Aufenthaltsdauer", "Aktivität"]
+                "Frühschäden", "Spätschäden", "Schwelle", "Abstand", "Abschirmung", "Aufenthaltsdauer", "Aktivität",
+                "Kohlenstoff-14", "Kalibrierung", "Szintigrafie", "Strahlentherapie"]
     l1 = Lueckentext(["Ein Atom besteht aus einem winzigen, positiv geladenen ", (24, "Atomkern"), " und der ", (24, "Atomhülle"), " aus negativ geladenen ",
                       (22, "Elektronen"), "."], begriffe)
     l2 = Lueckentext(["Im Kern sitzen positiv geladene ", (20, "Protonen"), " und ungeladene ", (20, "Neutronen"), ". Die Zahl der Protonen heißt ",
@@ -136,6 +169,10 @@ def blatt1():
                       " in ", (14, "Sievert"), " bewertet sie nach der Strahlungsart."], begriffe)
     l8 = Lueckentext([(18, "Frühschäden"), " gibt es erst oberhalb einer ", (14, "Schwelle"), "; für ", (18, "Spätschäden"), " gibt es keine."], begriffe)
     l9 = Lueckentext(["Die vier Regeln des Strahlenschutzes: ", (16, "Abstand"), ", ", (20, "Abschirmung"), ", ", (24, "Aufenthaltsdauer"), " und ", (16, "Aktivität"), "."], begriffe)
+    l10 = Lueckentext(["Solange ein Baum lebt, nimmt er ständig ", (26, "Kohlenstoff-14"), " auf; danach zerfällt er nur noch. Die Korrektur über Jahresringe heißt ",
+                       (24, "Kalibrierung"), "."], begriffe)
+    l11 = Lueckentext(["Bei der ", (24, "Szintigrafie"), " zeigt ein γ-Strahler im Körper, wie ein Organ arbeitet; bei der ", (28, "Strahlentherapie"),
+                       " zerstört Strahlung die Zellen eines Tumors."], begriffe)
     # 1: Streuversuch — Kern r_A : 5
     q1 = 5
     # 2: Nuklide
@@ -157,6 +194,14 @@ def blatt1():
     H8, N8 = 20, 10000
     # 9: Abstandsgesetz
     D9, ds, t9, d9t = 36, [1, 2, 3, 4], 30, 3
+    # 10: Radiokarbonmethode — Anteile nach k Halbwertszeiten, ein Lederschuh und gezählte Zerfälle
+    ks10, p10, m10, Z10, LEBEND = [0, 1, 2, 3], 30, 8, 27.2, 13.6
+    # 11: Medizin — Bestrahlungsplan und Technetium-99m
+    D11, s11, n11, A11, T11, t11 = 54, 27, 5, 600, 6, 24
+    tab10 = ('<table data-tabelle="radiokarbon"><tr><th>Alter t in a</th><td class="mitte">0</td>' + '<td class="leer"></td>' * (len(ks10) - 1) + "</tr>"
+             '<tr><th>Anteil p in %</th>' + "".join(f'<td class="mitte">{de(100 / 2 ** k, 1)}</td>' for k in ks10) + "</tr></table>")
+    tab11 = ('<table data-tabelle="recherche">' + "".join(f'<tr><th style="width:44mm;text-align:left">{z}</th><td class="leer"></td></tr>' for z in
+             ("Thema und Leitfrage", "Quelle 1 (wer, wann?)", "Quelle 2 (wer, wann?)", "Eine Zahl mit Einheit", "Dafür spricht …, denn …", "Dagegen spricht …, denn …", "Mein Urteil")) + "</table>")
     tab8 = ('<table data-tabelle="schaeden"><tr><th>Äquivalenzdosis, kurz hintereinander</th>' + "".join(f'<td class="mitte">{de(h, 2 if h < 1 else 0)} mSv</td>' for h in dosen8) + "</tr>"
             '<tr><th>Frühschäden? Wenn ja, welche?</th>' + '<td class="leer"></td>' * len(dosen8) + "</tr></table>")
     tab9 = ('<table data-tabelle="abstand"><tr><th>Abstand d in m</th>' + "".join(f'<td class="mitte">{d}</td>' for d in ds) + "</tr>"
@@ -170,7 +215,7 @@ def blatt1():
             '<tr><th>Zählrate in Impulse/min</th>' + "".join(f'<td class="mitte">{z}</td>' for _, z in mess4) + "</tr>"
             '<tr><th>Nettozählrate</th>' + '<td class="leer"></td>' * len(mess4) + "</tr></table>")
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l5, l6, l7, l8, l9])
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l5, l6, l7, l8, l9, l10, l11])
           + aufgabe(1, "Der Streuversuch", "sec-streuversuch",
                     '<div class="neben"><div>'
                     + teil("a", "Rutherford schoss α-Teilchen auf eine dünne Goldfolie. Fast alle flogen gerade hindurch, nur sehr wenige wurden stark abgelenkt. Was schloss er daraus?") + linien(2)
@@ -218,9 +263,24 @@ def blatt1():
                     + teil("a", "Ergänze die Tabelle und trage die Werte als Punkte in Abb. 4 ein.") + linien(1)
                     + teil("b", f"Thomas arbeitet {t9} min lang in {d9t} m Abstand. Welche Dosis nimmt er auf?") + linien(2)
                     + teil("c", l9.blatt()) + '</div><div style="flex: 0 0 82mm">' + figur(abb_abstand(), "Abb. 4: Dosisleistung und Abstand") + "</div></div>")
+          + aufgabe(10, "Radiokarbonmethode", "sec-radiokarbon",
+                    f"<p>Kohlenstoff-14 hat die Halbwertszeit {T_C14} a. In einem lebenden Körper ist der Anteil p = 100 %.</p>" + tab10
+                    + '<div class="neben"><div>'
+                    + teil("a", "Ergänze die Alter. Trage die Werte in Abb. 5 ein und verbinde die Punkte glatt.")
+                    + teil("b", f"In einem Lederschuh aus einer Höhle misst man noch {p10} %. Zwischen welchen beiden Altern aus der Tabelle liegt er? Lies in Abb. 5 ab, wie alt er etwa ist.") + linien(2)
+                    + teil("c", f"Aus einem Balken gewinnt Petra {m10} g Kohlenstoff und zählt {de(Z10, 1)} Zerfälle je Minute. 1 g Kohlenstoff aus lebendem Holz hat {de(LEBEND, 1)} Zerfälle je Minute. Wie alt ist der Balken?") + linien(3)
+                    + teil("d", l10.blatt()) + '</div><div style="flex: 0 0 82mm">' + figur(abb_radiokarbon(), "Abb. 5: Anteil des Kohlenstoff-14 und Alter") + "</div></div>")
           + '<div class="merke"><p><b>Merke:</b> D = E : m, H = w<sub>R</sub> · D. Frühschäden ab etwa 500 mSv, Spätschäden ohne Schwelle (etwa 5 % je Sievert). '
-          'Dosis = Dosisleistung · Zeit; doppelter Abstand: ein Viertel der Dosisleistung.</p></div>'
-          + aufgabe(10, "Finde den Fehler", "sec-atomkern sec-nachweis sec-strahlungsarten sec-nuklidkarte sec-halbwertszeit sec-dosis sec-schaeden sec-strahlenschutz",
+          'Dosis = Dosisleistung · Zeit; doppelter Abstand: ein Viertel der Dosisleistung. Kohlenstoff-14: 50 % nach 5730 a, 25 % nach 2 · 5730 a.</p></div>')
+    s4 = (aufgabe(11, "Strahlung in der Medizin: Nutzen und Gefahren abwägen", "sec-medizin",
+                    '<div class="neben"><div>'
+                    + teil("a", l11.blatt())
+                    + teil("b", f"Ein Tumor soll {D11} Gy bekommen, verteilt auf {s11} Sitzungen mit je {n11} Richtungen. Wie viel bekommt er in einer Sitzung? Wie viel bringt davon ein Strahl mit? Wie viel bekommt das gesunde Gewebe auf dem Weg eines Strahls in allen Sitzungen zusammen?") + linien(2)
+                    + teil("c", "Zeichne in Abb. 6 zwei weitere Strahlen so ein, dass sie sich nur im Tumor kreuzen und gleichmäßig verteilt sind.")
+                    + teil("d", f"Für eine Aufnahme wird Technetium-99m mit {A11} MBq gespritzt (Halbwertszeit {T11} h). Wie viel MBq sind nach {t11} h übrig?") + linien(1)
+                    + '</div><div style="flex: 0 0 60mm">' + figur(abb_bestrahlung(1), "Abb. 6: Körper von oben, in der Mitte der Tumor") + "</div></div>"
+                    + teil("e", "Dein Rechercheauftrag: Wähle im Lernpfad (Abschnitt 11) ein Thema, suche zwei Quellen und fülle die Karte aus.") + tab11)
+          + aufgabe(12, "Finde den Fehler", "sec-atomkern sec-nachweis sec-strahlungsarten sec-nuklidkarte sec-halbwertszeit sec-dosis sec-schaeden sec-strahlenschutz sec-radiokarbon sec-medizin",
                     teil("a", "Caroline sagt: „Sauerstoff-17 hat 17 Protonen.“") + linien(1)
                     + teil("b", "Thomas misst mit Präparat 300 Impulse/min und schreibt: „Das Präparat liefert 300 Impulse/min.“ Die Nullrate ist 24 Impulse/min.") + linien(1)
                     + teil("c", "Simone sagt: „Ein Apfel, den man mit γ-Strahlung bestrahlt hat, ist danach radioaktiv.“") + linien(1)
@@ -228,11 +288,14 @@ def blatt1():
                     + teil("e", "Michael meint: „Nach zwei Halbwertszeiten ist alles zerfallen.“") + linien(1)
                     + teil("f", "Petra sagt: „1 mGy α-Strahlung sind 1 mSv.“") + linien(1)
                     + teil("g", "Johannes meint: „Unter 500 mSv gibt es überhaupt kein Risiko.“") + linien(1)
-                    + teil("h", "Caroline sagt: „Wenn ich doppelt so weit weggehe, bekomme ich die halbe Dosis.“") + linien(1))
+                    + teil("h", "Caroline sagt: „Wenn ich doppelt so weit weggehe, bekomme ich die halbe Dosis.“") + linien(1)
+                    + teil("i", "Thomas sagt: „Mit der Radiokarbonmethode findet man heraus, wie alt ein Dinosaurierknochen ist.“") + linien(1)
+                    + teil("j", "Simone wurde geröntgt und sagt: „Jetzt bin ich ein paar Stunden radioaktiv.“") + linien(1))
           + nachschlagen([
               ("Lernpfad „Atome und ihre Strahlung“, Abschnitte 1 bis 3", "– Streuversuch mit verstellbarem Kern, Atom bauen, Zählrohr mit fünf Messungen", None),
               ("Abschnitte 4 bis 6", "– Absorber für α, β und γ, Zerfallsreihe von Uran-238, 400 Kerne beim Zerfall", None),
-              ("Abschnitte 7 bis 9", "– Zellen mit dichter und lockerer Spur, Dosisleiter, Abstand und Bleiplatten", None)],
+              ("Abschnitte 7 bis 9", "– Zellen mit dichter und lockerer Spur, Dosisleiter, Abstand und Bleiplatten", None),
+              ("Abschnitte 10 und 11", "– vier Funde datieren, Bestrahlung aus mehreren Richtungen, Themen für die Recherche", None)],
               "Nachschlagen und Ausprobieren im Lernpfad:"))
 
     # ---- Lösungsblatt ----
@@ -269,7 +332,7 @@ def blatt1():
                + w(K6 - K6 / 16, de(K6 - K6 / 16, 0), "zerfallen", N0=K6, k=4) + f" zerfallen. <b>c)</b> {l6.loesung()}.</p></div>"
                + '<div style="flex: 0 0 64mm">' + figur(abb_halbieren(pk, 0.78), "Jede Halbwertszeit halbiert den Rest") + "</div></div>"
                )
-    # Zehn Aufgaben mit drei Figuren: Das Lösungsblatt geht über zwei Seiten, die zweite mit Dosis und Strahlenschutz.
+    # Zwölf Aufgaben mit fünf Figuren: Das Lösungsblatt geht über zwei Seiten, die zweite mit Dosis und Strahlenschutz.
     loesung2 = (f"<h2>Aufgabe 7</h2><p><b>a)</b> D = {E7} mJ : {m7} kg = " + w(D_7, de(D_7, 1), "energiedosis", E=E7, m=m7) + " mGy; H = 20 · D = "
                + w(20 * D_7, de(20 * D_7, 0), "aequivalenz", wR=20, E=E7, m=m7) + " mSv. <b>b)</b> γ: H = 1 · D = " + w(D_7, de(D_7, 1), "aequivalenz", wR=1, E=E7, m=m7)
                + f" mSv; α-Teilchen ionisieren auf kurzem Weg sehr dicht. <b>c)</b> {l7.loesung()}.</p>"
@@ -280,15 +343,29 @@ def blatt1():
                + f"<p><b>b)</b> In {d9t} m: {D9} : {d9t}² = " + w(dl, de(dl, 0), "abstand", D1=D9, d=d9t) + f" µSv/h; Dosis in {t9} min: "
                + w(dl * t9 / 60, de(dl * t9 / 60, 0), "dosis", dl=dl, t=t9, zwischen=("dl",)) + " µSv. "
                + f"<b>c)</b> {l9.loesung()}.</p></div>" + '<div style="flex: 0 0 55mm">' + figur(abb_abstand(p9, 0.64), "Doppelter Abstand: ein Viertel") + "</div></div>"
-               + "<h2>Aufgabe 10</h2><p><b>a)</b> 17 ist die Massenzahl; Sauerstoff hat Z = 8 Protonen und 17 − 8 = 9 Neutronen. "
+               + '<h2>Aufgabe 10</h2><div class="neben"><div><table><tr><th>Halbwertszeiten</th>' + "".join(f"<td>{k}</td>" for k in ks10) + '</tr><tr><th>t in a</th>' + "".join(f"<td>{w(k * T_C14, str(k * T_C14) if k * T_C14 < 10000 else tausend(k * T_C14), 'vielfach', zwischen=('k',), k=k, T=T_C14) if k else '0'}</td>" for k in ks10)
+               + "</tr><tr><th>p in %</th>" + "".join(f"<td>{de(100 / 2 ** k, 1)}</td>" for k in ks10) + "</tr></table>"
+               + f"<p><b>b)</b> {p10} % liegt zwischen 50 % und 25 %, also zwischen {T_C14} a und {tausend(2 * T_C14)} a; abgelesen etwa 10.000 a. "
+               + f"<b>c)</b> Je Gramm {de(Z10, 1)} : {m10} = " + w(Z10 / m10, de(Z10 / m10, 1), "je_gramm", Z=Z10, m=m10) + f" Zerfälle je Minute; {de(Z10 / m10, 1)} : {de(LEBEND, 1)} = ¼ = (½)², also 2 Halbwertszeiten: "
+               + w(2 * T_C14, tausend(2 * T_C14), "vielfach", zwischen=("k",), k=2, T=T_C14) + f" a. <b>d)</b> {l10.loesung()}.</p></div>"
+               + '<div style="flex: 0 0 55mm">' + figur(abb_radiokarbon([(k * T_C14, 100 / 2 ** k) for k in ks10], 0.64), "Jede Halbwertszeit halbiert den Anteil") + "</div></div>"
+               + f'<h2>Aufgabe 11</h2><div class="neben"><div><p><b>a)</b> {l11.loesung()}. <b>b)</b> Je Sitzung {D11} Gy : {s11} = ' + w(D11 / s11, de(D11 / s11, 0), "teile", D=D11, s=s11)
+               + f" Gy; ein Strahl {de(D11 / s11, 0)} Gy : {n11} = " + w(D11 / s11 / n11, de(D11 / s11 / n11, 1), "teile2", D=D11, s=s11, n=n11) + f" Gy; auf dem Weg eines Strahls {D11} Gy : {n11} = "
+               + w(D11 / n11, de(D11 / n11, 1), "teile", D=D11, s=n11) + " Gy statt 54 Gy. <b>c)</b> Siehe Abbildung: drei Strahlen im Winkel von 120°. "
+               + f"<b>d)</b> {t11} h : {T11} h = 4 Halbwertszeiten: {A11} MBq · (½)⁴ = " + w(A11 / 16, de(A11 / 16, 1), "rest", zwischen=("k",), N0=A11, k=4) + " MBq. "
+               + "<b>e)</b> Eigene Lösung. Gut ist die Karte, wenn beide Quellen genannt sind, die Zahl eine Einheit hat, jedes Argument einen Beleg nennt und das Urteil die Leitfrage beantwortet.</p></div>"
+               + '<div style="flex: 0 0 40mm">' + figur(abb_bestrahlung(3, 0.62), "Die Strahlen kreuzen sich nur im Tumor") + "</div></div>"
+               + "<h2>Aufgabe 12</h2><p><b>a)</b> 17 ist die Massenzahl; Sauerstoff hat Z = 8 Protonen und 17 − 8 = 9 Neutronen. "
                + "<b>b)</b> Die Nullrate gehört abgezogen: 300 − 24 = " + w(276, "276", "differenz", a=300, b=24) + " Impulse/min. "
                + "<b>c)</b> Bestrahlt heißt nicht radioaktiv: Radioaktiv ist nur ein Stoff, dessen Kerne zerfallen. "
                + "<b>d)</b> Das Elektron kommt aus dem Kern: Ein Neutron wird zum Proton, die Ordnungszahl steigt um 1. "
                + "<b>e)</b> Nach zwei Halbwertszeiten ist noch ein Viertel da: Jede Halbwertszeit halbiert nur den Rest. "
                + "<b>f)</b> Bei α-Strahlung ist w<sub>R</sub> = 20: 1 mGy sind 20 mSv. "
                + "<b>g)</b> Unter etwa 500 mSv gibt es keine Frühschäden; Spätschäden haben keine Schwelle, ihr Risiko ist nur klein. "
-               + "<b>h)</b> Doppelter Abstand: ein Viertel, nicht die Hälfte — die Strahlung verteilt sich auf eine doppelt so breite und doppelt so hohe Fläche.</p>")
-    return {"seite": "atome-und-strahlung", "titel": titel, "seiten": [s1, s2, s3], "loesung": [loesung, loesung2]}
+               + "<b>h)</b> Doppelter Abstand: ein Viertel, nicht die Hälfte — die Strahlung verteilt sich auf eine doppelt so breite und doppelt so hohe Fläche. "
+               + "<b>i)</b> Nach 50.000 Jahren ist fast kein Kohlenstoff-14 mehr da; Dinosaurier starben vor 66 Millionen Jahren aus. "
+               + "<b>j)</b> Nach dem Röntgen strahlt nichts nach. Nur bei der Szintigrafie ist kurze Zeit ein radioaktiver Stoff im Körper.</p>")
+    return {"seite": "atome-und-strahlung", "titel": titel, "seiten": [s1, s2, s3, s4], "loesung": [loesung, loesung2]}
 
 
 # ════════════════ Blatt 2: Nutzen und Gefahren der Kernenergie ════════════════

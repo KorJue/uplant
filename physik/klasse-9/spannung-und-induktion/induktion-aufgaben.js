@@ -7,8 +7,8 @@
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen.
 
-import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=1";
-import { bruch } from "./gemeinsam.js?v=1";
+import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=2";
+import { bruch } from "./gemeinsam.js?v=2";
 
 const TOL = 0.0051;
 const r2 = (x) => Math.round(x * 100) / 100;

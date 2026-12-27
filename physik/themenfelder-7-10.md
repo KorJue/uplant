@@ -148,9 +148,10 @@ Grundwissen (238) · Überprüfe dich selbst (240) · Basiskonzepte (241)
 > **Auf uplant:** die Einheit `physik/klasse-9/atombau-und-strahlung/` (Klasse 9) mit den zwei Kapiteln als Seiten: 1 Atome und ihre
 > Strahlung, 2 Nutzen und Gefahren der Kernenergie. Die Teilkapitel sind die Abschnitte, bis auf die Abweichungen unten in der Reihenfolge des Buchs; die Methode
 > „Arbeiten mit der Nuklidkarte“ ist ein eigener Abschnitt (Zerfallsgleichungen und Nuklidkarte), der Blickpunkt „Atommodelle“ steckt
-> im Streuversuch, „Natürliche und zivilisatorische Strahlung“ auf der Dosisleiter und „Strahlenmedizin“ beim Strahlenschutz,
+> im Streuversuch, „Natürliche und zivilisatorische Strahlung“ auf der Dosisleiter; aus „Strahlenmedizin“ ist ein eigener Abschnitt geworden,
 > „Bindungsenergie“ als Hinweis bei der Kernfusion, „Nutzung der Kernenergie“ im Abschnitt Kraftwerk und Abfall. „Bausteine der
-> Materie“ (Quarks) fehlt: Der Lehrplan nennt sie nicht.
+> Materie“ (Quarks) fehlt: Der Lehrplan nennt sie nicht. Dazu kommt der Abschnitt „Radiokarbonmethode“ (Lehrplan, S. 108), den das
+> Buch hier nicht hat.
 >
 > **Abweichungen im zweiten Kapitel** (Vorgabe des Projektinhabers, 19.12.2026): Die Strahlenschäden sind drei Abschnitte —
 > Energiedosis und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz —, und sie stehen seit dem 23.12.2026 am Ende des **ersten**
@@ -185,7 +186,8 @@ Grundwissen (296) · Überprüfe dich selbst (298) · Basiskonzepte (299)
 > Beispiel dazu, „Elektromagnete — vielfältig im Einsatz“ und „Gitarrenphysik“ stecken im Magnetfeld und in der Induktion,
 > „Wechselspannung“ im Generator. Im dritten Kapitel sind „Verbrennungskraftwerke“, „Regenerative Energiequellen“ (mit dem
 > Plusenergiehaus), „Bereitstellung von Energie“ (Speicher) und „Der Einfluss des Menschen“ (Methode „Messwerte interpretieren“ an
-> der CO₂-Messreihe) je ein Abschnitt; „Die energetische Erneuerung“ steht im letzten Abschnitt, die Podiumsdiskussion in den
+> der CO₂-Messreihe) je ein Abschnitt; dazwischen steht „Energie im Haushalt“, das der Lehrplan verlangt und das
+> Buch nicht als Teilkapitel hat; „Die energetische Erneuerung“ steht im letzten Abschnitt, die Podiumsdiskussion in den
 > Hinweisen für Lehrkräfte. Widerstand und Ohmsches Gesetz fehlen bewusst: Sie gehören zu TF 9.
 
 ## 7. Kosmos und Forschung (S. 300) — TF 7, Klasse 9
@@ -204,8 +206,9 @@ Grundwissen (326) · Überprüfe dich selbst (328) · Basiskonzepte (329)
 > Planet im Sonnensystem: „Jahreszeiten“ sind drei Abschnitte (Tag und Jahr mit dem Umlauf, Jahreszeiten durch die schräge Achse,
 > Einstrahlung), „Licht und Schatten im Weltraum“ zwei (Mondphasen, Finsternisse). 2 Ein Blick ins Universum: Sonnensystem im Maßstab,
 > Gravitation, Lichtjahr, Fernrohre mit der Methode „Mit Informationen kritisch umgehen“, Leben der Sterne. Gravitation und Lichtjahr sind
-> eigene Abschnitte, weil beide Kapitel sie brauchen, ohne sie im Verzeichnis zu nennen. Die Blickpunkte „Der Urknall“ und „Weltbilder“
-> sind die beiden optionalen Abschnitte am Ende; „Umgang mit Simulationen“ steht in den Hinweisen für Lehrkräfte.
+> eigene Abschnitte, weil beide Kapitel sie brauchen, ohne sie im Verzeichnis zu nennen. „Wie Physik zu Wissen kommt“ und „Recherchieren und
+> vorstellen“ stehen nicht im Verzeichnis, sondern im Lehrplan (TF 7, verbindliche Kompetenzen). Die Blickpunkte „Der Urknall“ und
+> „Weltbilder“ sind die beiden optionalen Abschnitte am Ende; „Umgang mit Simulationen“ steht in den Hinweisen für Lehrkräfte.
 
 ## 8. Wärmetransporte und ihre Beeinflussung (S. 330) — TF 8, Klasse 10
 
@@ -229,8 +232,11 @@ Grundwissen (358) · Überprüfe dich selbst (360) · Basiskonzepte (361)
 > dann „Thermische Maschinen“ und „Entropie“ mit dem höchstmöglichen Wirkungsgrad als eigenem Abschnitt; „Leben trotz
 > Entropieerzeugung“ steht als Hinweis bei der Entropie, der Stirlingmotor ist optional.
 >
-> **Abweichung:** Der Blickpunkt „Kühlschrank und Wärmepumpe“ steht nicht im ersten, sondern als optionaler Abschnitt am Ende des zweiten
-> Kapitels: Die höchstmögliche Leistungszahl folgt aus derselben Entropiebilanz wie der höchstmögliche Wirkungsgrad.
+> **Abweichung:** Der Blickpunkt „Kühlschrank und Wärmepumpe“ steht nicht im ersten, sondern als letzter Pflichtabschnitt des zweiten
+> Kapitels (der Lehrplan verlangt die Wärmepumpe): Die höchstmögliche Leistungszahl folgt aus derselben Entropiebilanz wie der höchstmögliche Wirkungsgrad.
+>
+> **Zusätzlich** hat das erste Kapitel einen Abschnitt „Kühlen“ (Prozessor mit Kühlkörper und Lüfter, thermischer Widerstand): Der Lehrplan
+> verlangt das Dämmen und das Kühlen.
 
 ## 9. Gesetzmäßigkeiten im elektrischen Stromkreis (S. 362) — TF 9, Klasse 10
 

@@ -27,6 +27,8 @@ const NUR = (process.env.UPLANT_NUR || "").split(",").map((t) => t.trim()).filte
 const teil = (n) => !NUR.length || NUR.includes(n);
 
 const SEITEN = ["elektrostatik", "induktion", "energie"];
+// Seiten des Arbeitsblatts und des Lösungsblatts: Die Seite „Energie“ hat fünf Abschnitte und braucht drei.
+const UMFANG = { elektrostatik: [2, 1], induktion: [2, 1], energie: [3, 1] };
 const OHNE_AUFGABE = { elektrostatik: [], induktion: [], energie: [] };
 // Keine Verweise nach außen: Die Blätter verweisen auf die Abschnitte des Lernpfads.
 const GEPRUEFTE_LINKS = new Set([]);
@@ -76,6 +78,16 @@ const FORMEL = {
   anstieg: (g) => (g.c2 - g.c1) / (g.j2 - g.j1),
   anstieg_d: (g) => g.d / (g.j2 - g.j1),
   co2: (g) => (g.m * 44) / 12,
+  tag_min: (g) => (g.P * g.tmin) / 60000,
+  tag_h: (g) => (g.P * g.h) / 1000,
+  jahr_min: (g) => (365 * g.P * g.tmin) / 60000,
+  jahr_h: (g) => (365 * g.P * g.h) / 1000,
+  kosten_min: (g) => (365 * g.P * g.tmin * g.p) / 60000,
+  kosten_h: (g) => (365 * g.P * g.h * g.p) / 1000,
+  spar_kwh: (g) => (365 * (g.P1 - g.P2) * g.h) / 1000,
+  spar_euro: (g) => (365 * (g.P1 - g.P2) * g.h * g.p) / 1000,
+  kwh_geld: (g) => g.k / g.p,
+  stunden: (g) => (1000 * g.k) / (g.p * g.P),
 };
 
 // ---------- SVG zurücklesen ----------
@@ -225,7 +237,7 @@ function welt(achsen) {
 
     // ---------- pdf ----------
     if (teil("pdf")) {
-      for (const [art, z, blatt, seitenSoll] of [["Arbeitsblatt", ziel.a, A, 2], ["Lösungsblatt", ziel.l, L, 1]]) {
+      for (const [art, z, blatt, seitenSoll] of [["Arbeitsblatt", ziel.a, A, UMFANG[seite][0]], ["Lösungsblatt", ziel.l, L, UMFANG[seite][1]]]) {
         const p = path.join(WURZEL, z);
         if (!fs.existsSync(p)) { pruefe(false, `${wo}: ${z} fehlt`); continue; }
         const info = execFileSync("pdfinfo", [p], { encoding: "utf8" });
@@ -319,7 +331,7 @@ function welt(achsen) {
           if (typeof v !== "number" || ["m", "c", "q", "a", "b", "stellen"].includes(schl)) continue;
           // Als ganze Zahl im Text: „0,8“ zählt nicht, nur weil „0,85“ dasteht.
           // Auch mit Tausenderpunkt, wie die Blätter ab fünf Stellen schreiben (800.000, 24.110).
-          const formen = [de(v, 3), v.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 3, useGrouping: false }).replace("-", "−"), v.toLocaleString("de-DE", { maximumFractionDigits: 6 })];
+          const formen = [de(v, 3), v.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 3, useGrouping: false }).replace("-", "−"), v.toLocaleString("de-DE", { maximumFractionDigits: 6 }), v.toFixed(2).replace(".", ",")]; // zuletzt als Geldbetrag: 4,20 €
           const steht = (t) => new RegExp(`(?<![\\d,])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\d]|,\\d)`).test(quelle);
           pruefe(formen.some(steht), `${wo}, Aufgabe ${w.nr}: die Angabe ${schl} = ${v} (${w.art}) steht nicht in der Aufgabe`);
         }
@@ -386,6 +398,11 @@ function welt(achsen) {
         const er = mo.rechtecke.filter((x) => x.daten.art === "ertrag"), vb = mo.rechtecke.filter((x) => x.daten.art === "verbrauch");
         pruefe(er.length === 12 && vb.length === 12 && er.every((x, i) => nahe(hw(x), (4000 * PV[i]) / 100, 1)) && vb.every((x, i) => nahe(hw(x), (3500 * VB[i]) / 100, 1)),
           `${wo}: die Monatsbalken zeigen nicht den Ertrag von 25 m² mit 16 % und den Verbrauch von 3500 kWh`);
+        // Haushalt: auf dem Arbeitsblatt leer, auf dem Lösungsblatt die vier Balken aus den Leistungen und Zeiten der Tabelle.
+        const HH = [["Herdplatte", 2 * 0.5 * 365], ["Spielkonsole", 0.2 * 3 * 365], ["WLAN-Router", 0.01 * 24 * 365], ["LED-Lampe", 0.008 * 5 * 365]];
+        const hh = L.abb.haushalt, wh = welt({ x: [{ wert: 0, px: 0 }, { wert: 1, px: 1 }], y: hh.achsen.y }), hr = hh.rechtecke.filter((x) => x.daten.art === "haushalt");
+        pruefe(A.abb.haushalt.rechtecke.length === 0 && hr.length === 4 && hr.every((x, i) => x.daten.name === HH[i][0] && nahe(wh.Y(x.y) - wh.Y(x.y + x.h), HH[i][1], 1)) && HH.every(([n]) => A.abb.haushalt.texte.includes(n)),
+          `${wo}: das Balkendiagramm der Geräte ist auf dem Arbeitsblatt nicht leer oder zeigt auf dem Lösungsblatt andere Energien`);
         const CO2 = [[1960, 317], [1970, 326], [1980, 339], [1990, 354], [2000, 370], [2010, 390], [2020, 414]];
         const mp = inWelt(L.abb.co2, L.abb.co2.messpunkte);
         pruefe(A.abb.co2.messpunkte.length === 0 && mp.length === CO2.length && mp.every(([j, c], i) => nahe(j, CO2[i][0], 0.1) && nahe(c, CO2[i][1], 0.3)), `${wo}: die CO₂-Messpunkte fehlen oder liegen falsch`);

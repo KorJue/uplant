@@ -8,13 +8,14 @@
 //   4. Spezifische Wärmekapazität: E = c · m · ΔT (die Zahl 4,19 aus der Klasse 8 bekommt ihren Namen)
 //   5. Mischen: zwei gleich große Flächen c · m · ΔT — die abgegebene Energie ist die aufgenommene
 //   6. Thermoskanne: alle drei Wege unterbrechen; der Energiestrom wird mit dem Temperaturunterschied kleiner
-//   7. Mayer und Joule (optional): mechanische Energie erwärmt Wasser
+//   7. Kühlen: thermischer Widerstand R = ΔT : P klein statt groß, Gleichgewicht aus hinein und hinaus, Prozessor mit drei Kühlungen
+//   8. Mayer und Joule (optional): mechanische Energie erwärmt Wasser
 // Kühlschrank und Wärmepumpe stehen im Buch in diesem Kapitel, hier auf Seite 2: Ohne Entropie bleibt offen, warum sie Antrieb brauchen.
 // Die Übungsaufgaben stehen in energietransport-aufgaben.js.
 
 import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
 import { runde, bruch, diagramm, linienzug, punkt, pfeil, waermefarbe, KELVIN, G, LAMBDA, WKAP, strahlung } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./energietransport-aufgaben.js?v=1";
+import { AUFGABEN } from "./energietransport-aufgaben.js?v=2";
 
 const F = (x) => Number(x).toFixed(2);
 const grad = (x, st = 1) => `${num(x, st)} °C`;
@@ -267,7 +268,70 @@ function renderKanne() {
     : `Der größte Verlust läuft jetzt über ${["die Öffnung", "die Wand (Leitung und Konvektion)", "die Strahlung"][teile.indexOf(Math.max(...teile))]}. ${danach}`);
 }
 
-// ================= 7. Mayer und Joule (optional) =================
+// ================= 7. Kühlen =================
+
+// Thermischer Widerstand R in K/W und Energie je Kelvin C in J/K: typische, gerundete Werte. Ohne Kühlkörper hält ein Chip nur
+// rund 10 W aus; die 400 J/K sind Prozessor und rund 420 g Aluminium.
+const KUEHLUNG = { ohne: { R: 8, C: 20, kurz: "ohne" }, koerper: { R: 1, C: 400, kurz: "Kühlkörper" }, luefter: { R: 0.4, C: 400, kurz: "mit Lüfter" } };
+const T_LUFT = 20, T_GRENZE = 100, DAUER_KUEHL = 30;       // °C, °C, min
+// Temperatur Sekunde für Sekunde: hinein kommt P, hinaus fließt (ϑ − ϑ_Luft) : R. An der Grenze drosselt sich der Prozessor auf das,
+// was gerade noch abfließt — deshalb steigt die Kurve nie über 100 °C.
+function kuehlverlauf({ R, C }, P) {
+  const werte = [T_LUFT];
+  for (let i = 0; i < DAUER_KUEHL * 60; i++) { const T = werte[i]; werte.push(Math.min(T_GRENZE, T + (P - (T - T_LUFT) / R) / C)); }
+  return werte;
+}
+function renderKuehlen() {
+  const art = wahl("ku-a"), k = KUEHLUNG[art], P = reglerZahl("ku-p"), t = reglerZahl("ku-t");
+  setzeText("ku-p-anzeige", `P = ${num(P)} W`); setzeText("ku-t-anzeige", `t = ${num(t)} min`);
+  const verlauf = kuehlverlauf(k, P), T = verlauf[Math.round(t * 60)], dT = T - T_LUFT, ab = dT / k.R;
+  const zuViel = k.R * P > T_GRENZE - T_LUFT, voll = zuViel ? verlauf.findIndex((x) => x >= T_GRENZE) : -1;
+  const gedrosselt = zuViel && t * 60 >= voll, hinein = gedrosselt ? (T_GRENZE - T_LUFT) / k.R : P;
+  const svg = flaeche(600, 360, "Prozessor mit Kühlung, Energieströmen und Temperaturverlauf");
+  // Bänder: 0,5 Bildpunkte Breite je Watt; hinein von unten, hinaus nach oben
+  const breit = (p) => p * 0.5, mx = 120, oben = art === "ohne" ? 240 : art === "koerper" ? 156 : 132;
+  svg.appendChild(svgEl("rect", { x: F(mx - breit(hinein) / 2), y: 262, width: breit(hinein).toFixed(3), height: 44, class: "wt-band arbeit", "data-rolle": "band-zu", "data-wert": String(runde(hinein, 6)) }));
+  svg.appendChild(svgEl("rect", { x: F(mx - breit(ab) / 2), y: 62, width: breit(ab).toFixed(3), height: oben - 62, class: "wt-band waerme", "data-rolle": "band-ab", "data-wert": String(runde(ab, 6)) }));
+  svg.appendChild(svgText(mx, 50, `hinaus an die Luft: ${num(ab, 1)} W`, { class: "wt-orange-text" }));
+  svg.appendChild(svgText(mx, 324, `hinein: ${num(hinein, 1)} W elektrisch`, { class: "wt-gruen-text" }));
+  // Prozessor auf der Platine, darüber Kühlkörper mit Rippen und Lüfter
+  svg.appendChild(svgEl("rect", { x: 40, y: 252, width: 160, height: 9, class: "wt-koerper grau" }));
+  svg.appendChild(svgEl("rect", { x: 95, y: 240, width: 50, height: 12, class: "wt-metall", style: `fill:${waermefarbe((T - 20) / 80)}`, "data-rolle": "chip", "data-wert": String(runde(T, 4)) }));
+  if (art !== "ohne") {
+    const farbe = `fill:${waermefarbe((T - 20) / 80)};fill-opacity:0.45`;
+    svg.appendChild(svgEl("rect", { x: 60, y: 228, width: 120, height: 12, class: "wt-metall", style: farbe, "data-rolle": "kuehlkoerper" }));
+    for (let i = 0; i < 9; i++) svg.appendChild(svgEl("rect", { x: 60 + 14.25 * i, y: 156, width: 6, height: 72, class: "wt-metall", style: farbe, "data-rolle": "rippe" }));
+  }
+  if (art === "luefter") {
+    const b = 8 + 44 * Math.abs(Math.cos(t * 9));   // die Flügel von der Seite: Sie drehen sich mit der Zeit.
+    svg.appendChild(svgEl("rect", { x: 60, y: 132, width: 120, height: 18, rx: 3, class: "wt-koerper grau", "data-rolle": "luefter" }));
+    svg.appendChild(svgEl("ellipse", { cx: mx, cy: 141, rx: F(b), ry: 5, class: "wt-metall" }));
+  }
+  svg.appendChild(svgText(206, 246, `${num(T, 1)} °C`, { class: "wt-text", "text-anchor": "start" }));
+  const dia = diagramm(svg, { name: "kuehlen", x0: 320, y0: 44, b: 260, h: 250, xmin: 0, xmax: DAUER_KUEHL, ymax: 120, ySchritt: 20, yStellen: 0, xSchritt: 5, xStellen: 0, xName: "Zeit t in min", yName: "Temperatur ϑ in °C" });
+  linienzug(dia, [[0, T_GRENZE], [DAUER_KUEHL, T_GRENZE]], { class: "wt-hilfe", "data-rolle": "grenze" });
+  dia.g.appendChild(svgText(dia.X(8), dia.Y(T_GRENZE) - 6, "Grenze: 100 °C", { class: "wt-klein", "text-anchor": "start" }));   // links, rechts stehen die Namen der Kurven
+  // Alle drei Verläufe zum Vergleich, der gewählte kräftig. Die Namen stehen am Ende der Kurven und rücken auseinander, wo sie sonst
+  // übereinander lägen (bei kleiner Leistung enden Kühlkörper und Lüfter fast gleich).
+  const enden = [];
+  for (const [name, x] of Object.entries(KUEHLUNG)) {
+    const w = name === art ? verlauf : kuehlverlauf(x, P);
+    linienzug(dia, w.map((y, i) => [i / 60, y]).filter((_, i) => i <= 60 || i % 10 === 0), { class: name === art ? "wt-kurve" : "wt-kurve blass", "data-rolle": name === art ? "kurve" : `blass-${name}` });
+    enden.push([dia.Y(w[w.length - 1]) - 6, x.kurz, name]);
+  }
+  enden.sort((a, b) => b[0] - a[0]);
+  enden.forEach((e, i) => { if (i) e[0] = Math.min(e[0], enden[i - 1][0] - 13); dia.g.appendChild(svgText(dia.X(DAUER_KUEHL) - 2, e[0], e[1], { class: e[2] === art ? "wt-blau-text wt-frei" : "wt-klein wt-frei", "text-anchor": "end", style: "font-size:11px" })); });
+  punkt(dia, t, T, "wt-punkt orange", { "data-rolle": "stand" });
+  zeige("ku-mount", svg);
+  const ende = T_LUFT + k.R * P;
+  setzeHtml("ku-bilanz", `Unterschied zur Luft: ${num(T, 1)} °C − 20 °C = ${num(dT, 1)} K<br>hinein: <span class="wa">${num(hinein, 1)} W</span>${gedrosselt ? " (gedrosselt)" : ""}, hinaus: ${bruch("ΔT", "R")} = ${bruch(`${num(dT, 1)} K`, `${num(k.R)} K/W`)} ${zeichen(ab, 1)} <span class="wb">${num(ab, 1)} W</span><br>Endtemperatur bei voller Leistung: 20 °C + R · P = 20 °C + ${num(k.R)} K/W · ${num(P)} W = <strong>${num(ende)} °C</strong>${zuViel ? " — zu heiß" : ""}`);
+  setzeText("ku-text", gedrosselt ? `Nach ${voll < 100 ? `${voll} s` : `${num(voll / 60, 1)} min`} waren 100 °C erreicht. Der Prozessor drosselt sich auf ${num(hinein)} W und rechnet langsamer: Mehr fließt mit dieser Kühlung nicht ab.`
+    : t === 0 ? "Der Prozessor ist so warm wie die Luft. Noch fließt nichts ab: Die ganze Energie erwärmt ihn."
+    : P - ab < 0.02 * P ? `Jetzt fließt praktisch genauso viel Energie ab, wie hineinkommt. Die Temperatur bleibt bei ${num(T, 0)} °C.`
+    : `Es kommt mehr Energie hinein, als abfließt: Der Prozessor wird noch wärmer. Mit jedem Kelvin Unterschied zur Luft fließt mehr ab${zuViel ? " — hier reicht das nicht." : "."}`);
+}
+
+// ================= 8. Mayer und Joule (optional) =================
 
 const JOULE = { m: 26, h: 1.6 };      // kg, m — die Gewichte in Joules Versuch von 1850, gerundet
 function renderJoule() {
@@ -345,6 +409,12 @@ mountQuizze({
     correct: 0,
     explain: "Energie fließt vom Warmen zum Kalten, jetzt also vom Zimmer in den Tee. Vakuum, Spiegel und Deckel bremsen sie in beiden Richtungen gleich.",
   },
+  "quiz-kuehlen": {
+    q: "Ein Prozessor nimmt gleichmäßig 65 W auf. Seit einer Weile bleibt er bei 85 °C. Was stimmt?",
+    options: ["Er nimmt keine Energie mehr auf, sonst würde er heißer.", "Er kann nicht mehr als 85 °C warm werden, das ist seine Höchsttemperatur.", "Es fließen genau 65 W an die Luft ab.", "Der Kühlkörper hat die Energie gespeichert und ist jetzt voll."],
+    correct: 2,
+    explain: "Gleichbleibende Temperatur heißt: Hinaus fließt so viel wie hinein. Bei 40 °C floss weniger ab, deshalb wurde er wärmer. Mit mehr Leistung oder in wärmerer Luft steigt die Temperatur wieder, bis das Gleichgewicht neu stimmt.",
+  },
   "quiz-joule": {
     q: "Was zeigte der Versuch von Joule?",
     options: ["Wasser wird nur warm, wenn etwas Wärmeres es berührt.", "Energie geht beim Rühren verloren.", "Bewegte Schaufeln kühlen das Wasser wie ein Ventilator.", "Die Lageenergie der Gewichte steckt danach als innere Energie im Wasser."],
@@ -362,5 +432,6 @@ an(["st-o", "st-u", "st-d"], renderStrahlung);
 an(["wk-s", "wk-m", "wk-t"], renderKapazitaet);
 an(["mi-s", "mi-m1", "mi-t1", "mi-m2", "mi-a"], renderMischen);
 an(["tk-d", "tk-v", "tk-s", "tk-t"], renderKanne);
+an(["ku-a", "ku-p", "ku-t"], renderKuehlen);
 an(["jo-s", "jo-m"], renderJoule);
 mountUebungsaufgaben(document.getElementById("exercises-mount"), AUFGABEN);

@@ -3,10 +3,11 @@
 //
 // Die Blätter werden für die Prüfung neu erzeugt (in einen eigenen Ordner) und von außen geprüft — mit eigenen Formeln.
 // Die Teile wie bei test-dp-arbeitsblaetter.js (verweise, pdf, layout, aufbau, luecken, werte, figuren, optional, vorgriff);
-// Blatt 1 mit seinen neun Abschnitten geht über drei Seiten (Lösungen zwei), Blatt 2 über zwei (Lösungen eine).
+// Blatt 1 mit seinen elf Abschnitten geht über vier Seiten (Lösungen zwei), Blatt 2 über zwei (Lösungen eine).
 // Thema 2 hat zwei optionale Abschnitte (Tschernobyl mitten auf der Seite, Fusionsforschung am Ende), deren Aufgaben
 // gestrichelt hinter allen Pflichtaufgaben stehen. Die Figuren sind die dieser Einheit: Kerne nach k Halbwertszeiten als Punkte (keine Kurve), Ausschnitt der Nuklidkarte
-// mit den ersten drei Zerfällen von Uran-238, Dosisleistung über dem Abstand, Kettenreaktion in Generationen.
+// mit den ersten drei Zerfällen von Uran-238, Dosisleistung über dem Abstand, Kettenreaktion in Generationen, Anteil des
+// Kohlenstoff-14 über dem Alter (zum Ablesen glatt verbunden) und die Strahlen, die sich im Tumor kreuzen.
 //
 // Teile einzeln: UPLANT_NUR=werte,figuren …
 
@@ -38,7 +39,7 @@ const SPAETER = {
 };
 // Stoff der optionalen Abschnitte (Tschernobyl, Fusionsforschung) gehört nur in die optionalen Aufgaben; Thema 1 hat keine.
 // Seiten je Blatt: Arbeitsblatt, Lösungsblatt.
-const UMFANG = { "atome-und-strahlung": [3, 2], kernenergie: [2, 1] };
+const UMFANG = { "atome-und-strahlung": [4, 2], kernenergie: [2, 1] };
 const NUR_OPTIONAL = { "atome-und-strahlung": /(?!)/, kernenergie: /Tschernobyl|ITER|NIF|JET|Gewinnfaktor|Q = /u };
 
 const zahlAus = (s) => Number(String(s).replace(/−/g, "-").replace(/\s/g, "").replace(",", "."));
@@ -79,6 +80,10 @@ const FORMEL = {
   risiko: (g) => (5 * g.H) / 1000,          // in Prozent: 5 % je Sievert, H in mSv
   faelle: (g) => g.N * 0.05 * (g.H / 1000),
   quotient: (g) => g.a / g.b,
+  vielfach: (g) => g.k * g.T,
+  je_gramm: (g) => g.Z / g.m,
+  teile: (g) => g.D / g.s,
+  teile2: (g) => g.D / (g.s * g.n),
   // Bezogen auf den Urankern: Das auslösende Neutron stammt aus einer Spaltung davor.
   uranprozent: (g) => (100 * (summe(g.vor) - summe(g.nach))) / g.U,
   uranenergie: (g) => ((g.m / 1000) * ((summe(g.vor) - summe(g.nach)) / g.U) * 9e16) / 1e9,
@@ -129,6 +134,8 @@ function welt(achsen) {
       const abb = Object.fromEntries([...document.querySelectorAll("svg[data-abb]")].map((svg) => [svg.dataset.abb, {
         achsen: achsen(svg),
         kurven: [...svg.querySelectorAll("polyline[data-kurve]")].map((p) => ({ art: p.dataset.kurve, klein: p.dataset.klein || null, punkte: punkte(p.getAttribute("points")) })),
+        strahlen: [...svg.querySelectorAll('line[data-rolle="strahl"]')].map((l) => ["x1", "y1", "x2", "y2", "stroke-width"].map((a) => zahl(l.getAttribute(a)))),
+        tumor: [...svg.querySelectorAll('circle[data-rolle="tumor"]')].map((c) => ["cx", "cy", "r"].map((a) => zahl(c.getAttribute(a)))),
         messpunkte: [...svg.querySelectorAll("circle[data-messpunkt]")].map((c) => [zahl(c.getAttribute("cx")), zahl(c.getAttribute("cy"))]),
         metall: Object.fromEntries([...svg.querySelectorAll("polygon[data-metall]")].map((p) => [p.dataset.metall, punkte(p.getAttribute("points"))])),
         pfeile: [...svg.querySelectorAll("g[data-von]")].map((g) => `${g.dataset.von}|${g.dataset.nach}`),
@@ -374,6 +381,21 @@ function welt(achsen) {
         const ab = L.abb.abstand, ap = inWelt(ab, ab.messpunkte);
         pruefe(ap.length === 4 && ap.every(([x, y]) => nahe(y * x * x, 36, 0.3)), `${wo}: die Punkte liegen nicht auf 36 µSv/h · (1 m : d)²`);
         pruefe(A.abb.abstand.messpunkte.length === 0, `${wo}: im Arbeitsblatt sind die Punkte schon eingezeichnet`);
+        // Radiokarbon: vier Punkte bei ganzen Halbwertszeiten, auf dem Lösungsblatt glatt verbunden; das abgelesene Alter
+        // liegt dort, wo die gezeichnete Linie 30 % erreicht.
+        const rk = L.abb.radiokarbon, rp = inWelt(rk, rk.messpunkte), rl = inWelt(rk, (rk.kurven[0] || { punkte: [] }).punkte);
+        pruefe(rp.length === 4 && rp.every(([x, y], k) => nahe(x, k * 5730, 60) && nahe(y, 100 / 2 ** k, 0.4)), `${wo}: die Punkte der Radiokarbonmethode liegen nicht bei k · 5730 a`);
+        pruefe(rl.length > 40 && rl.every(([x, y]) => nahe(y, 100 * Math.pow(2, -x / 5730), 0.5)), `${wo}: die Linie halbiert sich nicht alle 5730 a`);
+        const treff = rl.find(([, y]) => y <= 30);
+        pruefe(!!treff && nahe(treff[0], 10000, 400) && /abgelesen etwa 10\.000 a/.test(L.loesungsteile[10] || ""), `${wo}: 30 % liest man bei ${treff && treff[0].toFixed(0)} a ab, nicht bei 10.000 a`);
+        pruefe(A.abb.radiokarbon.messpunkte.length === 0 && A.abb.radiokarbon.kurven.length === 0, `${wo}: im Arbeitsblatt ist die Kurve der Radiokarbonmethode schon eingezeichnet`);
+        // Bestrahlung: ein Strahl auf dem Arbeitsblatt, drei im Winkel von 120° auf dem Lösungsblatt, alle durch die Mitte des Tumors.
+        for (const [art, b, n] of [["Arbeitsblatt", A, 1], ["Lösungsblatt", L, 3]]) {
+          const { strahlen, tumor: [T] } = b.abb.bestrahlung;
+          const winkel = strahlen.map(([x1, y1]) => ((Math.atan2(y1 - T[1], x1 - T[0]) * 180) / Math.PI + 360) % 360).sort((p, q) => p - q);
+          pruefe(strahlen.length === n && strahlen.every(([x1, y1, x2, y2, d]) => nahe((x1 + x2) / 2, T[0], 0.02) && nahe((y1 + y2) / 2, T[1], 0.02) && nahe(d, 2 * T[2], 1e-6)) && (n === 1 || winkel.every((v, i) => nahe((winkel[(i + 1) % n] - v + 360) % 360, 360 / n, 0.2))),
+            `${wo}, ${art}: nicht ${n} gleichmäßig verteilte Strahlen durch den Tumor`);
+        }
       }
       if (seite === "kernenergie") {
         const zaehl = (gen, g) => gen.filter((x) => x === g).length;

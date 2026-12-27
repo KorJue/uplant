@@ -9,9 +9,9 @@
 // Kein Ohmsches Gesetz und keine Schaltungen: Widerstand, Reihen- und Parallelschaltung gehören zu TF 9.
 // Die Übungsaufgaben stehen in elektrostatik-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { bruch, diagramm, linienzug, punkt, pfeil, zehner } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./elektrostatik-aufgaben.js?v=1";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { bruch, diagramm, linienzug, punkt, pfeil, zehner } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./elektrostatik-aufgaben.js?v=2";
 
 export const E = 1.6e-19, JE_STRICH = 1e10, G = 9.81;
 const etwa = (x, st) => (zeichen(x, st) === "=" ? "" : "≈ ");

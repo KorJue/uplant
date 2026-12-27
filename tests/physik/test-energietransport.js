@@ -8,7 +8,8 @@
 //   4. WÄRMEKAPAZITÄT: ΔT = P · t : (c · m), beide Geraden aus dem Bild.
 //   5. MISCHEN: die Flächen der beiden Rechtecke sind gleich groß; die Mischtemperatur aus einer eigenen Suche (Halbieren).
 //   6. THERMOSKANNE: die geschlossene Lösung (Exponentialfunktion) gegen die Rechnung in Minutenschritten der Seite.
-//   7. JOULE (optional): Lageenergie und Erwärmung, die Gewichte sinken 1,6 m und beginnen wieder oben.
+//   7. KÜHLEN: die geschlossene Lösung mit Abschneiden bei 100 °C gegen die Sekundenschritte der Seite; hinein und hinaus als Bänder.
+//   8. JOULE (optional): Lageenergie und Erwärmung, die Gewichte sinken 1,6 m und beginnen wieder oben.
 //   Dazu die Beispiele, die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst und der Dunkelmodus.
 
 "use strict";
@@ -196,7 +197,44 @@ async function kanne(page) {
   }
 }
 
-// ════════════════ 7. Joule (optional) ════════════════
+// ════════════════ 7. Kühlen ════════════════
+
+// Eigene Werte: thermischer Widerstand in K/W, Energie je Kelvin in J/K, Farbe und Name im Bild.
+const KUEHL = { ohne: [8, 20, "ohne"], koerper: [1, 400, "Kühlkörper"], luefter: [0.4, 400, "mit Lüfter"] };
+// Geschlossene Lösung: ϑ = 20 + R · P · (1 − e^(−t : (R · C))); reicht das über 100 °C hinaus, bleibt es ab da bei 100 °C.
+const heiss = (art, P, s) => { const [R, C] = KUEHL[art]; return Math.min(100, 20 + R * P * (1 - Math.exp(-s / (R * C)))); };
+const voll = (art, P) => { const [R, C] = KUEHL[art]; return R * P > 80 ? -R * C * Math.log(1 - 80 / (R * P)) : Infinity; };   // s bis 100 °C
+async function kuehlen(page) {
+  for (const [art, P, t] of [["ohne", 65, 2], ["ohne", 5, 0], ["ohne", 10, 30], ["koerper", 65, 5], ["koerper", 65, 30], ["koerper", 150, 4], ["koerper", 150, 9], ["luefter", 150, 30], ["luefter", 95, 1.5], ["luefter", 5, 12]]) {
+    await waehle(page, "ku-a", art); await stelle(page, "ku-p", P); await stelle(page, "ku-t", t);
+    const wo = `Kühlen ${art}, ${P} W, ${t} min`, roh = await lies(page, "#ku-mount"), r = await rollen(page, "#ku-mount"), w = welt(roh);
+    const [R] = KUEHL[art], T = heiss(art, P, t * 60), ab = (T - 20) / R, tv = voll(art, P), gedrosselt = t * 60 > tv, zu = gedrosselt ? 80 / R : P;
+    for (const [name] of Object.entries(KUEHL)) {
+      const kurve = pfad(roh, w, name === art ? "kurve" : `blass-${name}`);
+      pruefe(kurve.length > 200, `${wo}: die Kurve „${name}“ hat nur ${kurve.length} Punkte`);
+      for (const [x, y] of kurve) pruefe(nahe(y, heiss(name, P, x * 60), 1.2), `${wo}: „${name}“ zeigt nach ${x.toFixed(2)} min ${y.toFixed(1)} °C statt ${heiss(name, P, x * 60).toFixed(1)}`);
+    }
+    const [[xs, ys]] = pkt(roh, w, "stand");
+    pruefe(nahe(xs, t, 0.05) && nahe(ys, T, 0.6), `${wo}: der Punkt steht bei ${xs.toFixed(1)} min, ${ys.toFixed(1)} °C statt ${T.toFixed(1)}`);
+    pruefe(pfad(roh, w, "grenze").every(([, y]) => nahe(y, 100, 0.1)), `${wo}: die Grenze liegt nicht bei 100 °C`);
+    // Bänder in demselben Maßstab: 0,5 Bildpunkte je Watt; im Gleichgewicht sind sie gleich breit.
+    pruefe(nahe(r["band-zu"][0].width / 0.5, zu, 0.01) && nahe(r["band-ab"][0].width / 0.5, ab, 0.6 / R + 0.02), `${wo}: die Bänder zeigen ${(r["band-zu"][0].width / 0.5).toFixed(1)} W hinein und ${(r["band-ab"][0].width / 0.5).toFixed(1)} W hinaus statt ${zu.toFixed(1)} und ${ab.toFixed(1)}`);
+    pruefe(r["band-zu"][0].width >= r["band-ab"][0].width - 0.01, `${wo}: hinaus fließt mehr als hinein`);
+    pruefe(Boolean(r.kuehlkoerper) === (art !== "ohne") && (r.rippe || []).length === (art === "ohne" ? 0 : 9) && Boolean(r.luefter) === (art === "luefter"), `${wo}: Kühlkörper oder Lüfter im Bild passen nicht zur Auswahl`);
+    const b = await textVon(page, "#ku-bilanz"), x = await textVon(page, "#ku-text"), TT = z((b.match(/Luft: ([\d,]+) °C − 20 °C/) || [])[1]);
+    pruefe(nahe(TT, T, 0.6), `${wo}: die Bilanz nennt ${TT} °C statt ${T.toFixed(1)}`);
+    enthaelt(b, `− 20 °C = ${de(TT - 20, 1)} K`, wo); enthaelt(b, `hinein: ${de(zu, 1)} W${gedrosselt ? " (gedrosselt)" : ""}`, wo);
+    pruefe(nahe(z((b.match(/[=≈] ([\d,]+) W/) || [])[1]), (TT - 20) / R, 0.06 / R + 0.05), `${wo}: der Energiestrom hinaus passt nicht zu ΔT : R`);
+    enthaelt(b, `20 °C + ${de(R)} K/W · ${de(P)} W = ${de(20 + R * P)} °C${R * P > 80 ? " — zu heiß" : ""}`, wo);
+    if (gedrosselt) {
+      const m = x.match(/^Nach ([\d,]+) (s|min) waren 100 °C erreicht/);
+      pruefe(m && nahe(z(m[1]) * (m[2] === "min" ? 60 : 1), tv, m[2] === "min" ? 6 : 2), `${wo}: „${x.slice(0, 60)}“ — 100 °C sind nach ${tv.toFixed(0)} s erreicht`);
+      enthaelt(x, `drosselt sich auf ${de(80 / R)} W`, wo);
+    } else enthaelt(x, t === 0 ? "Noch fließt nichts ab" : P - ab < 0.02 * P ? `Die Temperatur bleibt bei ${de(T, 0)} °C` : "Es kommt mehr Energie hinein, als abfließt", wo);
+  }
+}
+
+// ════════════════ 8. Joule (optional) ════════════════
 
 async function joule(page) {
   let teil = null;
@@ -220,7 +258,7 @@ async function joule(page) {
 async function beispiele(page) {
   const hat = async (sec, art, liste, n = 0) => { const t = await kasten(page, sec, art, n); for (const x of liste) pruefe(t.includes(x), `Beispiel in ${sec} (${art}): „${x}“ fehlt — „${t.slice(0, 300)}“`); };
   const tab = await page.evaluate(() => [...document.querySelectorAll(".wissen-box .wt-tabelle")].map((t) => { const r = [...t.rows].map((tr) => [...tr.cells].map((c) => c.textContent.trim())); return r[0].slice(1).map((n, i) => [n, r[1][i + 1]]); }));
-  pruefe(tab.length === 3, `Tabellen: ${tab.length} statt 3`);
+  pruefe(tab.length === 4, `Tabellen: ${tab.length} statt 4`);
   pruefe(tab[0].length === 8 && tab[0].every(([n, w]) => z(w) === LAMBDA[n]), `Tabelle der Wärmeleitfähigkeit: ${JSON.stringify(tab[0])}`);
   pruefe(tab[2].length === 9 && tab[2].every(([n, w]) => z(w) === C[n]), `Tabelle der Wärmekapazität: ${JSON.stringify(tab[2])}`);
   // U-Werte aus den Schichten: 1 : (Übergang innen 0,13 + Schichten + Übergang außen 0,04) — die alte Ziegelwand (36 cm) und die Einfachscheibe (4 mm).
@@ -237,19 +275,27 @@ async function beispiele(page) {
   await hat("sec-mischen", "beispiel-box", [`${60 * 70 + 90 * 15} : 150 °C = ${(60 * 70 + 90 * 15) / 150} °C`, `· 33 kJ ≈ ${de(4.19 * 60 * 33, 0)} kJ`, `· 22 kJ ≈ ${de(4.19 * 90 * 22, 0)} kJ`]);
   pruefe(C.Wasser / C.Eisen > 9 && C.Wasser / C.Eisen < 9.6, "Achtung-Kasten Mischen: „mehr als neunmal“ stimmt nicht");
   await hat("sec-thermoskanne", "beispiel-box", ["0,045 W je Kelvin", `= ${de(0.045 * 70)} W`, `= ${de(3.15 * 3600)} J ≈ ${de(11.34, 1)} kJ`, `≈ ${de(11.34 / 4.19, 1)} K`, `= ${de(1.4 * 70)} W`]);
+  // Kühlen: zulässiger Widerstand, beide Kühler, der Luftspalt und die Paste — mit der Wärmeleitfähigkeit der eigenen Tabelle.
+  const spalt = 5e-5 / (LAMBDA["ruhende Luft"] * 1e-3), paste = 5e-5 / (5 * 1e-3);
+  await hat("sec-kuehlen", "beispiel-box", [`R = 60 K : 95 W ≈ ${de(60 / 95)} K/W`, `25 °C + 95 K = ${de(25 + KUEHL.koerper[0] * 95)} °C`, `25 °C + ${de(KUEHL.luefter[0] * 95)} K = ${de(25 + KUEHL.luefter[0] * 95)} °C`]);
+  await hat("sec-kuehlen", "beispiel-box", [`= ${de(spalt)} K/W, fünfmal so viel`, `sind es ${de(paste)} K/W`, `der Spalt ${de(65 * spalt)} K aus, die Paste nur ${de(65 * paste)} K`], 1);
+  pruefe(nahe(spalt / KUEHL.luefter[0], 5, 1e-9), "Beispiel Paste: „fünfmal so viel wie der ganze Kühler“ stimmt nicht");
+  const verg = await page.evaluate(() => [...document.querySelector("#sec-kuehlen .wt-tabelle").rows].map((tr) => [...tr.cells].map((c) => c.textContent.trim())));
+  pruefe(verg.length === 6 && verg[1][1] === "groß" && verg[1][2] === "klein" && /schlecht/.test(verg[2][1]) && /gut: Kupfer, Aluminium/.test(verg[2][2]) && verg[3][1] === "dick" && verg[3][2] === "dünn" && verg[4][1] === "klein" && /^groß/.test(verg[4][2]) && verg[5][1] === "ruht", `Vergleich Dämmen und Kühlen: ${JSON.stringify(verg)}`);
   await hat("sec-joule", "beispiel-box", [`≈ ${de(26 * 9.81 * 32, 0)} J ≈ ${de((26 * 9.81 * 32) / 1000)} kJ`, `≈ ${de((26 * 9.81 * 32) / (4190 * 6), 3)} K`]);
 }
 
 // ════════════════ Kontrollfragen ════════════════
 
 async function quizze(page) {
-  await pruefeQuizze(page, pruefe, 7, {
+  await pruefeQuizze(page, pruefe, 8, {
     "quiz-wege": (o) => o === "Leitung im Boden, Konvektion in der Suppe, Strahlung zur Hand",
     "quiz-leitung": (o) => nahe(z((o.match(/^([\d,]+) cm$/) || [])[1]), (20 * LAMBDA.Holz) / LAMBDA.Beton, 0.051),
     "quiz-strahlung": (o) => /16-mal/.test(o) && nahe((600 / 300) ** 4, 16, 1e-9),
     "quiz-waermekapazitaet": (o) => /nur etwa ein Fünftel der Energie/.test(o) && nahe(C.Sand / C.Wasser, 0.2, 0.005),
     "quiz-mischen": (o) => { const T = (0.45 * 100 + 4.19 * 20) / (0.45 + 4.19); return nahe(T, 27.8, 0.06) && /^knapp 28 °C$/.test(o); },
     "quiz-thermoskanne": (o) => /hält ihn kalt/.test(o),
+    "quiz-kuehlen": (o) => /genau 65 W an die Luft/.test(o),
     "quiz-joule": (o) => /Lageenergie der Gewichte steckt danach als innere Energie im Wasser/.test(o),
   });
 }
@@ -257,8 +303,8 @@ async function quizze(page) {
 // ════════════════ Aufgaben ════════════════
 
 const RUNDEN = 20;
-// werkzeug-streuung.js mit 20 Zügen: n ≈ 222, 171, 236, 354, 928, 74, 2421, 6567
-const SCHRANKE = [14, 14, 14, 15, 17, 11, 18, 17];
+// werkzeug-streuung.js mit 20 Zügen: n ≈ 222, 171, 980, 236, 354, 201, 928, 74, 1355, 1464, 6567, 1742
+const SCHRANKE = [14, 14, 17, 14, 15, 14, 17, 11, 17, 17, 17, 17];
 const FENSTER = { "ein altes Fenster mit nur einer Scheibe": 5.8, "ein altes Fenster mit zwei Scheiben": 2.8, "ein neueres Fenster mit zwei Scheiben": 1.3, "ein modernes Fenster mit drei Scheiben": 0.8, "eine alte Haustür": 3.5, "eine neue Haustür": 1.2 };
 const DAEMM = { Beton: 2, Ziegel: 0.8, Lehm: 0.6, Holz: 0.13, Porenbeton: 0.1, Kork: 0.045, Schafwolle: 0.04, Mineralwolle: 0.035 };
 async function aufgaben(page) {
@@ -276,6 +322,13 @@ async function aufgaben(page) {
       pruefe(FENSTER[m[1]] === U, `E2: ${m[1]} hat nicht den U-Wert ${U}`);
       return { richtig: U * A * (20 - T), toleranz: 0.11, falsch: [[T < 0 ? U * A * (20 + T) : NaN, "Vorsicht mit dem Minuszeichen"], [T === 0 ? NaN : U * A * 20, "nicht die Innentemperatur"], [U * (20 - T), "Die Fläche fehlt"], [A * (20 - T), "Der U-Wert fehlt"]].filter((x) => Number.isFinite(x[0])) };
     }],
+    ["E3 Wie warm", (f) => {
+      const m = f.match(/nimmt ([\d,]+) W auf .* Widerstand ([\d,]+) K\/W .* Die Luft hat (\d+) °C/);
+      if (!m) return null;
+      const P = z(m[1]), R = z(m[2]), L = Number(m[3]);
+      pruefe(L + P * R <= 100, `E3: ${L + P * R} °C ist zu heiß`);
+      return { richtig: L + P * R, toleranz: 0.11, falsch: [[P * R, "nur der Unterschied zur Luft"], [L + P / R, "Malnehmen, nicht teilen"], [L + P, "Der thermische Widerstand fehlt"], [L + R, "Die Leistung fehlt"]] };
+    }],
     ["M1 Welcher Stoff", (f) => {
       const m = f.match(/Masse ([\d,]+) kg wird die Energie ([\d,.]+) kJ .* von 20 °C auf (\d+) °C/);
       if (!m) return null;
@@ -290,6 +343,12 @@ async function aufgaben(page) {
       const l1 = z(m[2]), d = Number(m[3]), l2 = z(m[5]);
       pruefe(DAEMM[m[1]] === l1 && DAEMM[m[4]] === l2, `M2: λ von ${m[1]} oder ${m[4]} stimmt nicht`);
       return { richtig: (d * l2) / l1, toleranz: 0.021, falsch: [[(d * l1) / l2, "Umgekehrt"], [d, "Gleich dick heißt nicht gleich gut"], [d * l2, "durch λ des ersten Stoffs"]] };
+    }],
+    ["M3 Kühler", (f) => {
+      const m = f.match(/nimmt (\d+) W auf und darf höchstens (\d+) °C heiß werden\. .* hat (\d+) °C/);
+      if (!m) return null;
+      const P = Number(m[1]), h = Number(m[2]), L = Number(m[3]);
+      return { richtig: (h - L) / P, toleranz: 0.0051, falsch: [[h / P, "nicht die Höchsttemperatur"], [P / (h - L), "Umgekehrt geteilt"], [L / P, "zwischen Höchsttemperatur und Luft"]] };
     }],
     ["S1 Mischtemperatur", (f) => {
       const m = f.match(/^In ([\d,]+) kg Wasser mit (\d+) °C kommt (heißes Wasser|ein (\S+)stück) mit ([\d,]+) kg und (\d+) °C/);
@@ -309,6 +368,13 @@ async function aufgaben(page) {
       const F = [[k, "vierten Potenz"], [k * k, "viermal der Faktor"], [4 * k, "nicht mal 4"], [(b / a) ** 4, "zuerst in Kelvin"]];
       return { felder: [q, q * S], toleranz: 1e-6, falschFelder: F.flatMap(([x, t]) => [[0, x, t], [1, x * S, t]]) };
     }],
+    ["S3 Schicht", (f) => {
+      const m = f.match(/liegt (.+?) \(λ = ([\d,]+) W\/\(m·K\)\), ([\d,]+) mm dick auf ([\d,]+) cm²\. Es fließen (\d+) W/);
+      if (!m) return null;
+      // In Millimetern gerechnet: λ in W/(mm·K), A in mm².
+      const l = z(m[2]) / 1000, d = z(m[3]), A = z(m[4]) * 100, P = Number(m[5]), R = d / (l * A);
+      return { felder: [R, R * P], toleranz: 1e-6, falschFelder: [[0, R / 100, "sondern 0,0001 m²"], [0, R * 1000, "in Meter umrechnen"], [0, 1 / R, "Umgekehrt"], [0, R * z(m[2]), "Die Wärmeleitfähigkeit λ fehlt"], [1, P / R, "Malnehmen"], [1, R, "Das ist der Widerstand"]] };
+    }],
     ["K1 Dämmung", (f) => {
       const m = f.match(/sind (\d+) m² groß und haben den U-Wert ([\d,]+) W.* senkt ihn auf ([\d,]+) W.* Heizzeit von (\d+) Tagen ist es innen im Mittel (\d+) K wärmer .* kostet 0,12 €/);
       if (!m) return null;
@@ -322,6 +388,14 @@ async function aufgaben(page) {
       const kg = z(m[1]), t = Number(m[2]), a = Number(m[3]), b = Number(m[4]), E = 4.19 * kg * (a - b), P = E / (3.6 * t), diff = (a + b) / 2 - 20;
       return { felder: [E, P, P / diff], toleranz: 1e-6, falschFelder: [[0, 4.19 * kg * a, "um wie viel Kelvin"], [0, 4.19 * (a - b), "Die Masse fehlt"], [0, kg * (a - b), "Die Wärmekapazität"], [1, E / t, "Kilojoule je Stunde"], [1, E / 3.6, "Noch durch"], [1, P * 60, "3600 s, nicht 60 s"], [2, P / (a - b), "zwischen Tee und Zimmer"], [2, P / ((a + b) / 2), "Zimmertemperatur ab"], [2, P * diff, "nicht malgenommen"]] };
     }],
+    ["K3 Ventilator", (f) => {
+      const m = f.match(/mit je ([\d,]+) kg Wasser von (\d+) °C .* überall 20 °C\. Nach (\d+) min zeigen die Thermometer (\d+) °C und (\d+) °C/);
+      if (!m) return null;
+      const kg = z(m[1]), a = Number(m[2]), s = Number(m[3]) * 60, b1 = Number(m[4]), b2 = Number(m[5]), W = (x) => (4190 * kg * x) / s;
+      const P1 = W(a - b1), P2 = W(a - b2), U = (a + b2) / 2 - 20;
+      pruefe(P2 > 1.7 * P1, "K3: der Ventilator wirkt kaum");
+      return { felder: [P1, P2, U / P2], toleranz: 1e-6, falschFelder: [[0, P1 * 60, "Minuten in Sekunden"], [0, P1 / 1000, "Das sind Kilowatt"], [0, P1 / kg, "Die Masse fehlt"], [0, W(b1), "nicht die Endtemperatur"], [1, P2 * 60, "Minuten in Sekunden"], [1, P1, "in ruhender Luft"], [1, P2 - P1, "durch den Ventilator dazukommt"], [2, P2 / U, "Umgekehrt geteilt"], [2, (a - b2) / P2, "nicht die Abkühlung"], [2, (a + b2) / 2 / P2, "Zieh die Lufttemperatur ab"]] };
+    }],
   ];
   for (let i = 0; i < auf.length; i++) {
     const [name, deute] = auf[i];
@@ -331,25 +405,25 @@ async function aufgaben(page) {
 
 // ════════════════ Gerüst ════════════════
 
-const ABSCHNITTE = ["sec-wege", "sec-leitung", "sec-strahlung", "sec-waermekapazitaet", "sec-mischen", "sec-thermoskanne", "sec-joule"];
+const ABSCHNITTE = ["sec-wege", "sec-leitung", "sec-strahlung", "sec-waermekapazitaet", "sec-mischen", "sec-thermoskanne", "sec-kuehlen", "sec-joule"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 7, brot: "1. Energie wird übertragen",
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 8, brot: "1. Energie wird übertragen",
     klasse: 10, einheit: "waermetransporte", einheitKarte: "1. Wärmetransporte und ihre Beeinflussung", praefix: "wt",
     karten: [["physik/klasse-10/waermetransporte/index.html", "energietransport.html", "1. Energie wird übertragen"]],
     optional: ["sec-joule"], optionalKaesten: ["Der Versuch von Joule"],
-    nurOptional: /Joule(?:s\b| (?:maß|ließ|brauchte))|Versuch(?:e)? von (?:Mayer|Joule)|Stirling|Wärmepumpe|Kühlschr/,
-    formeln: ["P = E : t", "Wärmestrahlung", "Mischtemperatur", "Thermoskanne", "E = c · m · ΔT", "P = U · A · ΔT"],
-    groessen: [["J", /wird in Joule \(J\)/], ["P", /der Energiestrom P in Watt \(W\)/], ["W", /in Watt \(W\): 1 W = 1 J\/s/], ["λ", /Wärmeleitfähigkeit λ \(Lambda\)/], ["ΔT", /Temperaturunterschied ΔT/], ["d", /Dicke d der Wand/], ["U", /den U-Wert in W\/\(m²·K\)/], ["Rettungsdecke", /Eine Rettungsdecke ist eine hauchdünne Folie/]],
+    nurOptional: /Joule(?:s\b| (?:maß|ließ|brauchte))|Versuch(?:e)? von (?:Mayer|Joule)|Stirling/,
+    formeln: ["P = E : t", "Wärmestrahlung", "Mischtemperatur", "Thermoskanne", "Kühlen", "ΔT = R · P", "E = c · m · ΔT", "P = U · A · ΔT"],
+    groessen: [["J", /wird in Joule \(J\)/], ["P", /der Energiestrom P in Watt \(W\)/], ["W", /in Watt \(W\): 1 W = 1 J\/s/], ["λ", /Wärmeleitfähigkeit λ \(Lambda\)/], ["ΔT", /Temperaturunterschied ΔT/], ["d", /Dicke d der Wand/], ["U", /den U-Wert in W\/\(m²·K\)/], ["K/W", /thermische Widerstand R in Kelvin je Watt \(K\/W\)/], ["drosselt", /Ab 100 °C drosselt sich der Prozessor selbst/], ["Rettungsdecke", /Eine Rettungsdecke ist eine hauchdünne Folie/]],
   });
   // Kein Vorgriff: weder Entropie noch thermische Maschinen (Thema 2), keine Exponentialfunktion, keine Schaltungen (TF 9).
   const t = await page.evaluate(() => { const k = document.querySelector("main").cloneNode(true); k.querySelectorAll("section[data-lehrkraft], #sec-vernetzung, #sec-formelsammlung").forEach((x) => x.remove()); return k.textContent; });
-  const m = t.match(/Entropie|Wirkungsgrad(?!<)|[Ee]xponential|Ohmsch|Reihenschaltung|Newtonsches Abkühl|Logarithm/g) || [];
+  const m = t.match(/Entropie|Wirkungsgrad(?!<)|Wärmepumpe|Kühlschrank|[Ee]xponential|Ohmsch|Reihenschaltung|Newtonsches Abkühl|Logarithm/g) || [];
   pruefe(m.every((x) => x === "Wirkungsgrad") && m.length <= 1, `Gerüst: ${m.join(", ")} greift vor`);
 }
 
 fuehreAus(bericht, SEITE, [
-  ["geruest", geruest], ["wege", wege], ["wand", wand], ["strahlung", strahlung], ["kapazitaet", kapazitaet], ["mischen", mischen], ["kanne", kanne],
+  ["geruest", geruest], ["wege", wege], ["wand", wand], ["strahlung", strahlung], ["kapazitaet", kapazitaet], ["mischen", mischen], ["kanne", kanne], ["kuehlen", kuehlen],
   ["joule", joule], ["beispiele", beispiele], ["quizze", quizze], ["aufgaben", aufgaben],
 ], ".wt-kurve, .wt-achse, .wt-hilfe, .wt-boden, .wt-rahmen, .wt-folie", async (page) => {
   await waehle(page, "st-d", "mit"); await waehle(page, "tk-s", "mit");

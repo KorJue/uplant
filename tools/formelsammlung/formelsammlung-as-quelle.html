@@ -83,6 +83,8 @@
   table.regeln td.f { white-space: nowrap; width: 27%; }
   .gr { text-transform: none; }
   sub { font-size: 75%; }
+  .stapel { display: grid; gap: 2.1mm; align-items: start; }
+  .stapel.wide { grid-column: span 2; }
 </style>
 </head>
 <body>
@@ -149,20 +151,33 @@
 
 <!-- ===================== Seite 2 ===================== -->
 <div class="page">
-  <h1>Atome und ihre Strahlung: Dosis und Strahlenschutz<span class="klein">Physik · Klasse 9 · Thema 1, Fortsetzung</span></h1>
+  <h1>Atome und ihre Strahlung: Dosis, Strahlenschutz, Anwendungen<span class="klein">Physik · Klasse 9 · Thema 1, Fortsetzung</span></h1>
   <div class="grid">
 
+    <div class="stapel">
     <div class="box merk">
       <h2>Energiedosis und Äquivalenzdosis</h2>
       <p class="zentral f gross">D = E : m &nbsp;&nbsp; H = w<sub>R</sub> · D</p>
       <p><b>Energiedosis D</b> in Gray: aufgenommene Energie je kg, 1 Gy = 1 J/kg, 1 mGy = 0,001 Gy. <b>Äquivalenzdosis H</b> in Sievert: die Wirkung, 1 Sv = 1000 mSv, 1 mSv = 1000 µSv. Strahlungs-Wichtungsfaktor w<sub>R</sub>: α 20, β, γ und Röntgen 1, Neutronen 2,5 bis 20 — α-Teilchen ionisieren auf kurzem Weg sehr dicht.</p>
       <p><b>0,16 J auf 80 kg:</b> D = 0,16 : 80 = 0,002 Gy = 2 mGy; als γ-Strahlung 2 mSv, als α-Strahlung 20 · 2 = 40 mSv.</p>
     </div>
+    <div class="box">
+      <h2>Radiokarbonmethode</h2>
+      [[FIG13]]
+      <p style="margin-top:0.8mm">Lebewesen nehmen Kohlenstoff-14 auf; nach dem Tod halbiert sich der Anteil p alle 5730 a. Liegt p dazwischen, liegt auch das Alter dazwischen. Nur für das, was einmal gelebt hat, bis etwa 50.000 a. <b>5 g Kohlenstoff, 34 Zerfälle/min:</b> 34 : 5 = 6,8 je Gramm, 6,8 : 13,6 = 0,5, also 5730 a.</p>
+    </div>
+    </div>
 
+    <div class="stapel">
     <div class="box warn">
       <h2>Früh- und Spätschäden</h2>
       <figure>[[FIG10]]</figure>
       <p style="margin-top:0.8mm"><b>Frühschäden</b> (Strahlenkrankheit) erst über einer Schwelle von etwa 500 mSv, je mehr, desto schwerer; bei etwa 4000 mSv stirbt ohne Behandlung die Hälfte. <b>Spätschäden</b> (Krebs, Erbgut) ohne Schwelle, mit der Dosis wächst die Wahrscheinlichkeit: zusätzliches Risiko, an Krebs zu sterben ≈ 5 % je Sievert · H. <b>CT, 10 mSv:</b> 0,05 · 0,01 = 0,0005, also 0,05 %.</p>
+    </div>
+    <div class="box">
+      <h2>Strahlung in der Medizin</h2>
+      <p>Röntgen und CT: Bild von außen. Szintigrafie: γ-Strahler im Körper, Technetium-99m mit T = 6 h. Strahlentherapie: etwa 60 Gy zerstören den Tumor, verteilt auf n Richtungen und viele Sitzungen; auf dem Weg eines Strahls nur der n-te Teil. <b>5 Richtungen:</b> 60 : 5 = 12 Gy. Abwägen: Der Nutzen muss größer sein als das Risiko — so viel Dosis wie nötig, so wenig wie möglich.</p>
+    </div>
     </div>
 
     <div class="box merk">

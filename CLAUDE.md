@@ -18,10 +18,10 @@ nach, bevor er etwas erfindet:
 | Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt — ebenso je ein LK-Abschnitt in den Themen 1–6; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
 | Thermische Ausdehnung (Physik, Klasse 8, TF 3, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen, den Grenzen des Modells an Wasser und Gummi und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
 | Dynamische Prozesse (Physik, Klasse 8, TF 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm, zwei Skatern und einer Stahlscheibe, die im Magnetfeld abgelenkt wird; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug und einer Kiste, an der sich Kraft und Energie unterscheiden; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
-| Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall, Energiedosis und Äquivalenzdosis an Zellen mit dichter und lockerer Spur, Früh- und Spätschäden auf der Dosisleiter, Strahlenschutz mit 1 : d²; Kernspaltung mit Massendefekt und E = Δm · c² vor der Fusion, Kettenreaktion als Baum, Abklingen des Abfalls; optional die Nacht von Tschernobyl Schritt für Schritt und der Gewinnfaktor Q von JET, NIF und ITER) | `physik/klasse-9/atombau-und-strahlung/` |
-| Spannung und Induktion (Physik, Klasse 9, TF 6, drei Seiten: Elektrostatik mit Ballon und Pullover, Kraftpfeilen ~ Q₁ · Q₂, Spannung als Energie je Coulomb mit Wasseranalogie und Stromkreis mit beiden Richtungen; Induktion mit Spule als Stabmagnet und rechter Hand, Magnet mit zwei Geschwindigkeiten durch die Spule, Transformator mit Energiebilanz und Generator mit Wechselspannung ohne Sinus; Energie mit Energieflussdiagramm, Solaranlage Monat für Monat, Pumpspeicher und CO₂-Messreihe) | `physik/klasse-9/spannung-und-induktion/` |
-| Kosmos und Forschung (Physik, Klasse 9, TF 7, zwei Seiten: Erde auf ihrer Ellipse mit Uhrzeit in Mainz, Jahreszeiten durch die schräge Achse mit dem Breitenkreis im Licht, Lichtbündel von 1 m Breite auf dem Boden, Mondphasen aus zwei Sichten, Finsternisse mit maßstäblichen Schattenkegeln; Sonnensystem als Modell, Newtons Kanone mit gerechneter Flugbahn, Leiter der Entfernungen, Fernrohr aus kleinen Öffnungen mit wachsendem Sternhimmel, Lebenslauf der Sterne; optional Urknall als rückwärts laufender Film und die Marsschleife in zwei Weltbildern) | `physik/klasse-9/kosmos-und-forschung/` |
-| Wärmetransporte und ihre Beeinflussung (Physik, Klasse 10, TF 8, zwei Seiten: drei Wege der Energie als Bewegung in Stahlstab, Zimmerluft und Weltraum, Wand mit Temperaturverlauf und Dämmung, Strahlung mit Rettungsdecke, Erwärmungsgeraden, Mischen als gleich große Rechtecke, Thermoskanne; springender Ball vor- und rückwärts, Teilchen im Kasten zum Abzählen, Energiefluss einer thermischen Maschine, Entropiebilanz, höchstmöglicher Wirkungsgrad als Rechtecke aus Temperatur und Entropie; optional der Versuch von Mayer und Joule, der Stirlingmotor und die Wärmepumpe) | `physik/klasse-10/waermetransporte/` |
+| Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall, Energiedosis und Äquivalenzdosis an Zellen mit dichter und lockerer Spur, Früh- und Spätschäden auf der Dosisleiter, Strahlenschutz mit 1 : d², vier Funde mit der Radiokarbonmethode datieren, Strahlen, die sich nur im Tumor kreuzen, und ein Rechercheauftrag; Kernspaltung mit Massendefekt und E = Δm · c² vor der Fusion, Kettenreaktion als Baum, Abklingen des Abfalls; optional die Nacht von Tschernobyl Schritt für Schritt und der Gewinnfaktor Q von JET, NIF und ITER) | `physik/klasse-9/atombau-und-strahlung/` |
+| Spannung und Induktion (Physik, Klasse 9, TF 6, drei Seiten: Elektrostatik mit Ballon und Pullover, Kraftpfeilen ~ Q₁ · Q₂, Spannung als Energie je Coulomb mit Wasseranalogie und Stromkreis mit beiden Richtungen; Induktion mit Spule als Stabmagnet und rechter Hand, Magnet mit zwei Geschwindigkeiten durch die Spule, Transformator mit Energiebilanz und Generator mit Wechselspannung ohne Sinus; Energie mit Energieflussdiagramm, Solaranlage Monat für Monat, Pumpspeicher, acht Haushaltsgeräten mit Stromkosten und CO₂-Messreihe) | `physik/klasse-9/spannung-und-induktion/` |
+| Kosmos und Forschung (Physik, Klasse 9, TF 7, zwei Seiten: Erde auf ihrer Ellipse mit Uhrzeit in Mainz, Jahreszeiten durch die schräge Achse mit dem Breitenkreis im Licht, Lichtbündel von 1 m Breite auf dem Boden, Mondphasen aus zwei Sichten, Finsternisse mit maßstäblichen Schattenkegeln; Sonnensystem als Modell, Newtons Kanone mit gerechneter Flugbahn, Leiter der Entfernungen, Fernrohr aus kleinen Öffnungen mit wachsendem Sternhimmel, Lebenslauf der Sterne, Suche nach dem Neptun über die Störungen des Uranus als Weg der Erkenntnis, fünf Forschungsthemen für drei Arten Publikum; optional Urknall als rückwärts laufender Film und die Marsschleife in zwei Weltbildern) | `physik/klasse-9/kosmos-und-forschung/` |
+| Wärmetransporte und ihre Beeinflussung (Physik, Klasse 10, TF 8, zwei Seiten: drei Wege der Energie als Bewegung in Stahlstab, Zimmerluft und Weltraum, Wand mit Temperaturverlauf und Dämmung, Strahlung mit Rettungsdecke, Erwärmungsgeraden, Mischen als gleich große Rechtecke, Thermoskanne, ein Prozessor, der mit und ohne Kühlkörper warm wird; springender Ball vor- und rückwärts, Teilchen im Kasten zum Abzählen, Energiefluss einer thermischen Maschine, Entropiebilanz, höchstmöglicher Wirkungsgrad als Rechtecke aus Temperatur und Entropie, Kühlschrank und Wärmepumpe als rückwärts laufende Maschine; optional der Versuch von Mayer und Joule und der Stirlingmotor) | `physik/klasse-10/waermetransporte/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -632,7 +632,7 @@ Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 8. Für d
 * **Nichts dem Lehrplan zuschreiben, was dort nicht steht** (§ 1). Der Lehrplan-Punkt in den Hinweisen nennt Themenfeld, Titel und Seiten,
   dann, was verbindlich ist und in welchem Abschnitt es steht, was Vertiefung ist, was darüber hinausgeht und was die Seite offenlässt.
 * **Der Abgleich wird mitgezogen**, sobald eine Lücke geschlossen ist oder eine Einheit dazukommt (Zeile „Auf uplant“, „Abgleich“). Ein
-  Fachbegriff, der auf den Pflichtteilen fehlt, steht unter „Begriffe offen“ — zurzeit die Wärmepumpe in TF 8, die nur optional vorkommt.
+  Fachbegriff, der auf den Pflichtteilen fehlt, steht unter „Begriffe offen“ (zurzeit keiner).
 * Leitlinien, die jede Einheit betreffen (S. 92–95): Kraft als Maß einer Wechselwirkung; Strom – Antrieb – Widerstand in TF 6, 8 und 9
   als dasselbe Konzept; Zusammenhänge erst in Worten, dann als Formel.
 `tests/physik/test-lehrplan.js` prüft Fachbegriffe, Zuordnung und die Lehrplan-Punkte der Hinweise.
@@ -712,11 +712,15 @@ Arbeitsblätter baut `tools/arbeitsblatt/dp-arbeitsblaetter.py` mit den Setz- un
 Die erste Einheit der **Klasse 9**, **Atombau und ionisierende Strahlung** (`physik/klasse-9/atombau-und-strahlung/`, TF 5, Kapitel 5
 des Verzeichnisses, Bereich `physik-klasse-9`), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Atome und ihre Strahlung
 (Streuversuch, Atomkern, Nachweis mit dem Zählrohr, Strahlungsarten, Zerfallsgleichungen und Nuklidkarte, Halbwertszeit, Energiedosis
-und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz), 2 Nutzen und Gefahren der Kernenergie (Kernspaltung und Massendefekt,
+und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz, Radiokarbonmethode, Strahlung in der Medizin), 2 Nutzen und Gefahren der Kernenergie (Kernspaltung und Massendefekt,
 Kettenreaktion, Kraftwerk und Abfall, optional Tschernobyl, Kernfusion, optional ITER und die Fusionsforschung). **Dosis und
 Strahlenschutz stehen bei der Strahlung** (Vorgabe des Projektinhabers, im Buch eröffnen sie das zweite Kapitel): Sie bauen auf
-Strahlungsarten und Aktivität auf, die Kernspaltung braucht sie nicht. Die erste Seite hat deshalb neun Abschnitte, zwölf
-Übungsaufgaben (drei je Stufe) und ein Arbeitsblatt über drei Seiten mit zweiseitigem Lösungsblatt; die Formelsammlung bleibt
+Strahlungsarten und Aktivität auf, die Kernspaltung braucht sie nicht. **Radiokarbonmethode und Medizin** (Abschnitte 10 und 11) sind aus dem Lehrplan
+dazugekommen (verbindlich: recherchieren, über Nutzen und Gefahren argumentieren): Die Anteile der Funde folgen aus ihren veröffentlichten
+C-14-Altern (p = e^(−BP : 8033), so rechnet die Prüfung), das kalibrierte Alter steht als Text daneben; die Zahl der Richtungen ist immer
+ungerade, weil sich sonst zwei Strahlen gegenüberlägen; der Rechercheauftrag nennt Fachstellen, aber keine Adressen nach außen. Die erste
+Seite hat deshalb elf Abschnitte, sechzehn
+Übungsaufgaben (vier je Stufe) und ein Arbeitsblatt über vier Seiten mit zweiseitigem Lösungsblatt; die Formelsammlung bleibt
 zweiseitig, ihre zweite Seite beginnt mit „Thema 1, Fortsetzung“. **Spaltung vor Fusion**
 (Vorgabe des Projektinhabers, anders als im Buch): Die Kernspaltung führt den Massendefekt und E = Δm · c² ein, das Kraftwerk schließt an,
 die Fusion vergleicht je Gramm mit der Spaltung. Die Dosis wird zuerst als Energiedosis D = E : m in Gray eingeführt, dann als
@@ -733,7 +737,8 @@ die wissenschaftliche Schreibweise), `lernpfad.css` (Präfix `as-`), Formelsamml
 Startwert:** Streuversuch, Zählrohr und Zerfall würfeln, aber dieselbe Einstellung zeigt immer dasselbe Bild, mehr Teilchen sind
 dieselben und neue dazu, und ein anderes Nuklid ändert beim Zerfall nur die Zeitachse; die Prüfungen verlangen dazu, dass die
 Ergebnisse zur Verteilung passen (Trefferquote, Poisson, Halbierung im Mittel). **Kein Vorgriff auf die Mathematik:** Die
-Halbwertszeit wird nur für ganze Vielfache von T gerechnet und als Punkte gezeichnet (die Exponentialfunktion kommt in Klasse 10),
+Halbwertszeit wird nur für ganze Vielfache von T gerechnet und als Punkte gezeichnet (die Exponentialfunktion kommt in Klasse 10; nur bei der
+Radiokarbonmethode sind die Punkte zum Ablesen glatt verbunden),
 das Abstandsgesetz über die doppelt so breite und doppelt so hohe Fläche begründet (nicht über die Kugeloberfläche). Zehnerpotenzen
 (E = Δm · c²) und Kreisflächen sind Voraussetzung. Was Modell ist, sagt die Seite dazu: die Absorberanteile, die halbierende
 Bleiplatte, der Kern höchstens 20-mal kleiner als das Atom. `pruefeGeruest()` nimmt dafür `klasse: 9`. Die Prüfungen stehen in
@@ -742,7 +747,11 @@ Bleiplatte, der Kern höchstens 20-mal kleiner als das Atom. `pruefeGeruest()` n
 Die zweite Einheit der Klasse 9, **Spannung und Induktion** (`physik/klasse-9/spannung-und-induktion/`, TF 6, Kapitel 6 des
 Verzeichnisses), hat drei Seiten nach den drei Kapiteln des Buchs: 1 Elektrostatik (Ladung, Spannung, Ladung und Strom), 2 Induktion
 und Elektromagnetismus (Magnetfeld, Induktion, Transformator, Elektromotor und Generator), 3 Bereitstellung und Nutzung von Energie
-(Verbrennungskraftwerke, regenerative Energiequellen, Speicher, Einfluss des Menschen). Eigene Dateien wie bei Atombau und Strahlung:
+(Verbrennungskraftwerke, regenerative Energiequellen, Speicher, Energie im Haushalt, Einfluss des Menschen). **Energie im Haushalt**
+(Abschnitt 4) steht nicht im Buch, ist aber laut Lehrplan verbindlich: W = P · t (auch ΔE = P · Δt), Stromkosten, die Leistung als Stärke des
+Energiestroms, Trägerwechsel und Nachhaltigkeit an acht Geräten mit Modellwerten (`GERAETE` in `energie.js`; Formelsammlung und
+Prüfung führen dieselben Werte, 0,35 € je kWh). Diese Seite hat deshalb zwölf Übungsaufgaben und ein dreiseitiges Arbeitsblatt. Eigene
+Dateien wie bei Atombau und Strahlung:
 `seite.js` (Einheiten der Elektrizitätslehre in `parseZahl()`: C, nC, V, A, J, W, kWh, Hz, ppm …), `gemeinsam.js` (Diagramme, Pfeile,
 Balken, `zehner()`), `lernpfad.css` (Präfix `si-`, Feldlinien, Windungen, Magnetpole, Energieflussbänder `si-fluss`), Formelsammlung
 `si`, Arbeitsblätter `si`. **Kein Vorgriff:** kein Widerstand, kein Ohmsches Gesetz und keine Schaltungen (TF 9) — die Prüfungen suchen
@@ -757,8 +766,14 @@ Zahlen zeigen (von Jahrzehnt zu Jahrzehnt schneller, die letzten drei Jahre etwa
 
 Die dritte Einheit der Klasse 9, **Kosmos und Forschung** (`physik/klasse-9/kosmos-und-forschung/`, TF 7, Kapitel 7 des
 Verzeichnisses), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Die Erde – ein Planet im Sonnensystem (Tag und Jahr, Jahreszeiten,
-Einstrahlung, Mondphasen, Finsternisse), 2 Ein Blick ins Universum (Sonnensystem, Gravitation, Lichtjahr, Fernrohre, Leben der Sterne;
-optional Urknall und Weltbilder). Eigene Dateien wie bei Spannung und Induktion: `seite.js` (AE, Lj, km/s, Mio. km … in `parseZahl()`),
+Einstrahlung, Mondphasen, Finsternisse), 2 Ein Blick ins Universum (Sonnensystem, Gravitation, Lichtjahr, Fernrohre, Leben der Sterne,
+Weg der Erkenntnis, Recherchieren und Vorstellen; optional Urknall und Weltbilder). **Weg der Erkenntnis und Vorstellen** (Abschnitte 6 und
+7) stehen nicht im Buch, sind aber die verbindlichen Kompetenzen des Lehrplans: Der Uranus wird mit einem vermuteten Planeten gerechnet
+(ebene Kreisbahnen, heutige Massen, Zug an Uranus und Sonne; die Seite nennt es Modell), und unter 36 Stellungen passt genau eine, 330°, zu
+den Messpunkten — das gibt es nur, wenn Schrittweite, Startjahr und die Grenze von 10″ zusammenpassen, die Prüfung rechnet es mit
+linearen Störungsgleichungen nach. Daneben stehen drei widerlegte Hypothesen (Vulkan, Jahreszeiten durch Abstand, Schweben ohne Gravitation).
+Der Rechercheauftrag nennt Stellen, aber keine Adressen; Sätze für die Grundschule enthalten keine Fachwörter und keine Zahl über zehn.
+Diese Seite hat deshalb zwölf Übungsaufgaben und ein dreiseitiges Arbeitsblatt mit zweiseitigem Lösungsblatt. Eigene Dateien wie bei Spannung und Induktion: `seite.js` (AE, Lj, km/s, Mio. km … in `parseZahl()`),
 `gemeinsam.js` (Planeten nach den Datenblättern der NASA, Sterne mit Masse und Leuchtkraft, Diagramme, Pfeile), `lernpfad.css` (Präfix
 `kf-`; Zeichnungen im Weltall stehen auf dunklem Grund, hell wie dunkel), Formelsammlung `kf`, Arbeitsblätter `kf`. **Kein Vorgriff auf
 die Mathematik:** Winkelfunktionen kommen in Klasse 10 — die Mittagshöhe ist eine Rechnung mit Winkeln (90° − (φ − δ)), der Anteil eines
@@ -771,11 +786,13 @@ dass 10 Milliarden Jahre · Masse : Leuchtkraft die Lebensdauern der Tabelle von
 
 Die erste Einheit der **Klasse 10**, **Wärmetransporte und ihre Beeinflussung** (`physik/klasse-10/waermetransporte/`, TF 8, Kapitel 8 des
 Verzeichnisses, Bereich `physik-klasse-10`), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Energie wird übertragen (drei Wege,
-Wärmeleitung und Dämmung, Wärmestrahlung, spezifische Wärmekapazität, Mischen, Thermoskanne; optional der Versuch von Mayer und
-Joule), 2 Energieumwandlungen (unumkehrbare Vorgänge, Zufall, thermische Maschinen, Entropie, höchstmöglicher Wirkungsgrad; optional
-Stirlingmotor sowie Kühlschrank und Wärmepumpe). **Kühlschrank und Wärmepumpe stehen am Ende der zweiten Seite**, anders als im Buch
-(dort ein Blickpunkt im ersten Kapitel): Ihre Leistungszahl braucht den höchstmöglichen Wirkungsgrad, auf der ersten Seite wäre sie nur
-gesetzt. **Kein Vorgriff:** Seite 1 nennt weder Entropie noch Wirkungsgrad einer Maschine; auf keiner Seite kommen Exponentialfunktion,
+Wärmeleitung und Dämmung, Wärmestrahlung, spezifische Wärmekapazität, Mischen, Thermoskanne, Kühlen; optional der Versuch von
+Mayer und Joule), 2 Energieumwandlungen (unumkehrbare Vorgänge, Zufall, thermische Maschinen, Entropie, höchstmöglicher Wirkungsgrad, Kühlschrank
+und Wärmepumpe; optional der Stirlingmotor). **Die Wärmepumpe ist Pflicht** (verbindlicher Fachbegriff des Lehrplans, Entscheidung des
+Projektinhabers) **und steht am Ende der zweiten Seite**, anders als im Buch (dort ein Blickpunkt im ersten Kapitel): Ihre Leistungszahl braucht den höchstmöglichen Wirkungsgrad, auf der ersten Seite wäre sie nur
+gesetzt. **Kühlen** (Lehrplan: dämmen und kühlen) rechnet mit dem thermischen Widerstand R = ΔT : P; die drei Kühlwege sind Modelle mit
+festen Werten (8, 1 und 0,4 K/W), die Kurve entsteht in Sekundenschritten, und der Prozessor drosselt sich bei 100 °C — die Seite sagt
+beides dazu. **Kein Vorgriff:** Seite 1 nennt weder Entropie noch Wirkungsgrad einer Maschine; auf keiner Seite kommen Exponentialfunktion,
 Logarithmus oder Integral vor — die Abkühlkurven der Kannen werden schrittweise gerechnet und
 abgelesen, die Wahrscheinlichkeit „alle links“ wird abgezählt (2<sup>N</sup> Verteilungen), und die Arbeit im p-V-Diagramm ist die
 ausgezählte Fläche der Schleife (auf der Seite in schmalen Streifen, auf dem Arbeitsblatt in Kästchen). Der höchstmögliche Wirkungsgrad folgt aus der Entropiebilanz (S = E : T, sie nimmt nie ab) als Rechteck mit

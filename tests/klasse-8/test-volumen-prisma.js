@@ -260,7 +260,9 @@ const IN_CM3 = { "mm³": 0.001, "cm³": 1, ml: 1, "dm³": 1000, l: 1000, "m³": 
 
 // Gemessen mit tests/werkzeug-streuung.js (20 Züge): V1 n ≈ 209, V2 n ≈ 121, V3 n ≈ 129, V4 n ≈ 42,
 // V5 n ≈ 108, V6 n ≈ 273, V7 n ≈ 174, V8 n ≈ 470.
-const SCHRANKE = [14, 13, 13, 10, 13, 15, 14, 16];
+// V1 ist gemischt: ein Drittel Würfel mit nur 8 Kantenlängen. Das Werkzeug rechnet mit gleich häufigen Aufgaben und schlägt 14 vor;
+// 400.000 nachgestellte Durchgänge mit dem wirklichen Vorrat liegen zu 0,6 % darunter, unter 11 in weniger als 0,01 %.
+const SCHRANKE = [11, 13, 13, 10, 13, 15, 14, 16];
 const RUNDEN = 20;
 const FASSUNGEN = { V1: new Set(), V3: new Set(), V4: new Set(), V5: new Set() };
 

@@ -18,6 +18,11 @@
 //      Beispiele und Frühschäden an ihren Werten, Risiko 5 % je Sv, Frühschäden ab 500 mSv.
 //   9. STRAHLENSCHUTZ: Dosisleistung 40 µSv/h · (1 m : d)² · (½)^Bleiplatten, Dosis über die Zeit, Kurven und Punkt; die
 //      Bleiplatte halbiert dieselbe γ-Strahlung wie in Abschnitt 4.
+//  10. RADIOKARBON: die Kurve aus dem Bild zurückgelesen (halbiert sich je 5730 a), Punkte bei ganzen Halbwertszeiten, der
+//      gemessene Anteil jedes Funds aus seinem veröffentlichten C-14-Alter nachgerechnet, „älter/jünger/passt“ an jeder
+//      Stellung, Grenzen der Halbwertszeiten, Alter nach der Kalibrierung als Jahreszahlen.
+//  11. MEDIZIN: Strahlen gleichmäßig verteilt, keine zwei gegenüber, alle durch den Tumor; Dosis je Sitzung, je Strahl und auf
+//      dem Weg; Tabelle gegen die Dosisleiter; der Rechercheauftrag mit Leitfrage, Stichwörtern und Stellen je Thema.
 //   Dazu die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst und der Dunkelmodus.
 
 "use strict";
@@ -399,10 +404,117 @@ async function strahlenschutz(page) {
   pruefe(bsp.includes("40 µSv/h : 4 = 10 µSv/h") && bsp.includes("10 µSv/h · 0,5 h = 5 µSv") && bsp.includes("5 : 2100 ≈ 0,24 %") && nahe(5 / 2100 * 100, 0.238, 0.001), "Strahlenschutz: das Beispiel rechnet falsch");
 }
 
+// ════════════════ 10. Radiokarbonmethode ════════════════
+
+// Veröffentlichte C-14-Alter in Jahren vor 1950 (BP). Sie rechnen nach Vereinbarung mit der Lebensdauer 8033 a (alte
+// Halbwertszeit 5568 a); daraus folgt der gemessene Anteil. „jahre“: Alter nach der Kalibrierung, gerechnet für 2026.
+const FUNDE = {
+  oetzi: { bp: 4550, st: 0, t0: 0, t1: 12000, jahre: [2026 + 3100, 2026 + 3370], text: ["5100", "5400"] },
+  leinen: { bp: 689, st: 0, t0: 0, t1: 6000, jahre: null, text: ["1260", "1390"] },
+  holzkohle: { bp: 32000, st: 1, t0: 20000, t1: 50000, jahre: [33500, 37000], text: ["33.500", "37.000"] },
+  steinkohle: { bp: null, st: 1, t0: 20000, t1: 50000, jahre: null, text: [] },
+};
+const T14 = 5730, rest = (t) => 100 * Math.pow(2, -t / T14);
+
+async function radiokarbon(page) {
+  for (const [wer, F] of Object.entries(FUNDE)) {
+    await stelle(page, "rk-t", 60);
+    await waehle(page, "rk-fund", wer);
+    const start = await page.evaluate(() => Number(document.getElementById("rk-t").value));
+    pruefe(start === 0 || wer === "oetzi", `Radiokarbon ${wer}: nach der Wahl eines neuen Funds steht der Regler nicht am Anfang`);
+    const soll = F.bp === null ? 0 : 100 * Math.exp(-F.bp / 8033), genannt = Number(soll.toFixed(F.st));
+    const passend = [];
+    for (let i = 0; i <= 120; i += wer === "steinkohle" ? 20 : 1) {
+      // Jede Stellung für den Vergleich, das Bild nur an jeder zehnten: Gelesen wird es jedes Mal ganz.
+      await stelle(page, "rk-t", i);
+      const t = F.t0 + (i * (F.t1 - F.t0)) / 120, p = rest(t), wo = `Radiokarbon ${wer}, t = ${t} a`;
+      const text = await innerText(page, "#rk-text"), B = (r) => rolle(page, "#rk-bilanz", r);
+      if (F.bp !== null) {
+        const passt = Math.abs(p - genannt) <= 0.5 * 10 ** -F.st;
+        if (passt) passend.push(t);
+        pruefe(passt ? /^Passt: /.test(text) && F.text.every((x) => text.includes(x)) : p > genannt ? /ist älter\.$/.test(text) : /ist jünger\.$/.test(text), `${wo}: ${p.toFixed(2)} % gegen ${genannt} % — „${text}“`);
+      } else pruefe(/älter als 50\.000 Jahre/.test(text), `${wo}: der Text nennt nicht die Grenze der Methode`);
+      if (i % 10 !== 0 && !passend.includes(t)) continue;
+      const k = Math.floor(t / T14);
+      pruefe(trifft(await B("t"), t, 0) && trifft(await B("p"), p, 1) && trifft(await B("unten"), k * T14, 0) && trifft(await B("oben"), (k + 1) * T14, 0), `${wo}: die Bilanz stimmt nicht`);
+      if (F.bp !== null) pruefe(trifft(await B("gemessen"), genannt, 1), `${wo}: gemessen sind ${soll.toFixed(2)} %, genannt ist ${await B("gemessen")}`);
+      const D = await lies(page, '#rk-mount g[data-diagramm="radiokarbon"]'), w = welt(D);
+      const kurve = pfad(D, w, "anteil"), ymax = F.t0 > 0 ? 10 : 100;
+      pruefe(kurve.length > 150 && nahe(kurve[0][0], F.t0, 15) && nahe(kurve[kurve.length - 1][0], F.t1, 15) && kurve.every(([x, y]) => nahe(y, rest(x), ymax * 0.004)), `${wo}: die Kurve halbiert sich nicht alle 5730 a`);
+      const hw = pkt(D, w, "halbwertszeit"), erwartet = Array.from({ length: 9 }, (_, j) => j).filter((j) => j * T14 >= F.t0 && j * T14 <= F.t1);
+      pruefe(hw.length === erwartet.length && hw.every(([x, y], j) => nahe(x, erwartet[j] * T14, 30) && nahe(y, 100 / 2 ** erwartet[j], ymax * 0.004)), `${wo}: die Punkte der Halbwertszeiten stehen falsch`);
+      const [jetzt] = pkt(D, w, "jetzt"), linie = pfad(D, w, "gemessen");
+      pruefe(!!jetzt && nahe(jetzt[0], t, 30) && nahe(jetzt[1], p, ymax * 0.004), `${wo}: der Punkt sitzt nicht auf der Kurve`);
+      pruefe(F.bp === null ? linie.length === 0 : linie.length === 2 && linie.every(([, y]) => nahe(y, genannt, ymax * 0.004)), `${wo}: die Linie „gemessen“ steht nicht bei ${genannt} %`);
+    }
+    if (F.bp !== null) pruefe(passend.length >= 1 && passend.length <= 3, `Radiokarbon ${wer}: ${passend.length} Reglerstellungen passen — das Alter muss sich finden lassen, aber nicht überall`);
+    if (F.jahre) pruefe(F.jahre.every((j, i) => nahe(j, z(F.text[i]), 60)), `Radiokarbon ${wer}: das kalibrierte Alter ist nicht ${F.text.join(" bis ")}`);
+    const wahlText = await page.evaluate((v) => document.querySelector(`#rk-fund option[value="${v}"]`).textContent, wer);
+    pruefe(F.bp === null ? /nichts messbar/.test(wahlText) : wahlText.includes(`(${String(genannt).replace(".", ",")} %)`), `Radiokarbon ${wer}: die Auswahl nennt einen anderen Anteil — „${wahlText}“`);
+  }
+  const bsp = await kasten(page, "sec-radiokarbon");
+  pruefe(bsp.includes("34 : 5 = 6,8") && bsp.includes("6,8 : 13,6 = 0,5 = 50 %") && nahe(34 / 5 / 13.6, 0.5, 1e-9), "Radiokarbon: das Beispiel rechnet falsch");
+  const alles = await innerText(page, "#sec-radiokarbon");
+  pruefe(alles.includes("nur noch etwa 0,2 %") && nahe(rest(50000), 0.236, 0.001) && /fast neun Halbwertszeiten/.test(alles) && nahe(50000 / T14, 8.73, 0.01), "Radiokarbon: der Rest nach 50.000 Jahren stimmt nicht");
+  pruefe(alles.includes("aus den gerechneten 4700 Jahren bei Ötzi etwa 5100 bis 5400 Jahre") && nahe(T14 * Math.log2(1 / Math.exp(-4550 / 8033)), 4700, 50), "Radiokarbon: der Hinweis zur Kalibrierung nennt ein anderes Alter");
+}
+
+// ════════════════ 11. Strahlung in der Medizin ════════════════
+
+async function medizin(page) {
+  const S = [1, 10, 20, 30];
+  for (const [nw, sw] of [[1, 0], [1, 3], [3, 0], [3, 2], [5, 1], [5, 3], [7, 2], [9, 0], [9, 3]]) {
+    const n = await stelle(page, "mz-n", nw), s = S[await stelle(page, "mz-s", sw)], wo = `Medizin: ${n} Richtungen, ${s} Sitzungen`;
+    const B = (r) => rolle(page, "#mz-bilanz", r);
+    pruefe(trifft(await B("sitzung"), 60 / s, 2) && trifft(await B("strahl"), 60 / s / n, 2) && trifft(await B("gesund"), 60 / n, 1), `${wo}: die Bilanz stimmt nicht`);
+    const bild = await page.evaluate(() => {
+      const zahl = (e, a) => Number(e.getAttribute(a)), q = (r) => [...document.querySelectorAll(`#mz-mount [data-rolle="${r}"]`)];
+      const linie = (l) => ({ x1: zahl(l, "x1"), y1: zahl(l, "y1"), x2: zahl(l, "x2"), y2: zahl(l, "y2"), b: zahl(l, "stroke-width") });
+      const t = document.querySelector('#mz-mount circle[data-rolle="tumor"]'), k = q("koerper")[0];
+      return { strahlen: q("strahl").map(linie), richtungen: q("richtung").map(linie), tumor: { x: zahl(t, "cx"), y: zahl(t, "cy"), r: zahl(t, "r") }, koerper: { x: zahl(k, "cx"), y: zahl(k, "cy"), a: zahl(k, "rx"), b: zahl(k, "ry") } };
+    });
+    const T = bild.tumor, winkel = bild.strahlen.map((l) => (Math.atan2(l.y1 - T.y, l.x1 - T.x) * 180) / Math.PI).map((w) => (w + 360) % 360).sort((a, b) => a - b);
+    pruefe(bild.strahlen.length === n && bild.richtungen.length === n && winkel.every((w, i) => nahe((winkel[(i + 1) % n] - w + 360) % 360 || 360, 360 / n, 0.2)), `${wo}: die Strahlen kommen nicht gleichmäßig aus ${n} Richtungen`);
+    pruefe(winkel.every((w) => winkel.every((v) => Math.abs(((w - v + 360) % 360) - 180) > 1)), `${wo}: zwei Strahlen liegen sich gegenüber — das gesunde Gewebe bekäme dort die doppelte Dosis`);
+    // Jeder Strahl läuft durch die Mitte des Tumors, ist so breit wie er und reicht auf beiden Seiten aus dem Körper heraus.
+    pruefe(bild.strahlen.every((l) => {
+      const L = Math.hypot(l.x2 - l.x1, l.y2 - l.y1), ab = Math.abs((l.x2 - l.x1) * (l.y1 - T.y) - (l.x1 - T.x) * (l.y2 - l.y1)) / L;
+      const aussen = (x, y) => ((x - bild.koerper.x) / bild.koerper.a) ** 2 + ((y - bild.koerper.y) / bild.koerper.b) ** 2 > 1;
+      return ab < 0.05 && nahe(l.b, 2 * T.r, 1e-6) && aussen(l.x1, l.y1) && aussen(l.x2, l.y2);
+    }), `${wo}: ein Strahl verfehlt den Tumor, ist zu schmal oder endet im Körper`);
+    pruefe(bild.richtungen.every((l) => Math.hypot(l.x2 - T.x, l.y2 - T.y) < Math.hypot(l.x1 - T.x, l.y1 - T.y)), `${wo}: ein Pfeil zeigt vom Tumor weg`);
+    const saeule = await page.evaluate(() => {
+      const g = [...document.querySelectorAll('#mz-mount g[data-diagramm="medizin"] line[data-wert]')].map((l) => [Number(l.dataset.wert), Number(l.getAttribute("y1"))]);
+      const m = (g[0][1] - g[g.length - 1][1]) / (g[g.length - 1][0] - g[0][0]);
+      return Object.fromEntries([...document.querySelectorAll('#mz-mount g[data-diagramm="medizin"] rect[data-rolle]')].map((r) => [r.dataset.rolle, Number(r.getAttribute("height")) / m]));
+    });
+    pruefe(nahe(saeule.tumor, 60, 0.1) && nahe(saeule.gesund, 60 / n, 0.1), `${wo}: die Säulen zeigen ${JSON.stringify(saeule)} statt 60 und ${(60 / n).toFixed(1)}`);
+    const text = await innerText(page, "#mz-text");
+    pruefe(n === 1 ? /genauso viel wie der Tumor selbst: 60 Gy/.test(text) : text.includes(`Alle ${n} Strahlen`) && (s === 1 ? /mehrere Sitzungen/.test(text) : text.includes(`In jeder der ${s} Sitzungen`)), `${wo}: der Text passt nicht — „${text}“`);
+  }
+  // Die Tabelle nennt dieselben Dosen wie die Dosisleiter in Abschnitt 8.
+  const tab = await innerText(page, "#mz-tabelle"), leiterWert = (name) => Number(Object.keys(BEISPIELE).find((h) => BEISPIELE[h] === name));
+  pruefe(tab.includes(`${String(leiterWert("Röntgenbild der Lunge")).replace(".", ",")} mSv (Lunge)`) && tab.includes(`${leiterWert("CT des Bauchs")} mSv (CT des Bauchs)`) && /Technetium-99m \(T = 6 h\)/.test(tab) && /60 Gy/.test(tab), "Medizin: die Tabelle nennt andere Dosen als die Dosisleiter");
+  const bsp = await kasten(page, "sec-medizin");
+  pruefe(bsp.includes("5 % · 0,004 = 0,02 %") && nahe(5 * 0.004, 0.02, 1e-12) && bsp.includes("2 von 10.000 Menschen") && nahe(10000 * 0.05 * 0.004, 2, 1e-9) && bsp.includes("(½)⁴ = 6,25 %") && nahe(100 / 2 ** (24 / 6), 6.25, 1e-9), "Medizin: das Beispiel rechnet falsch");
+  // Rechercheauftrag: jedes Thema mit eigener Leitfrage, vier Stichwörtern, Stellen und Zahlen — und ohne Verweis nach außen.
+  const themen = await page.evaluate(() => [...document.querySelectorAll("#ra-thema option")].map((o) => o.value)), fragen = new Set();
+  for (const t of themen) {
+    await waehle(page, "ra-thema", t);
+    const k = await page.evaluate(() => { const e = document.getElementById("ra-karte"), r = (x) => e.querySelector(`[data-rolle="${x}"]`)?.textContent || ""; return { frage: r("frage"), stellen: r("stellen"), zahlen: r("zahlen"), worte: [...e.querySelectorAll(".as-stichwort")].map((w) => w.textContent), links: e.querySelectorAll("a").length }; });
+    fragen.add(k.frage);
+    pruefe(/\?$/.test(k.frage) && k.worte.length === 4 && new Set(k.worte).size === 4 && k.stellen.length > 20 && k.zahlen.length > 20 && k.links === 0, `Medizin: der Rechercheauftrag „${t}“ ist unvollständig — ${JSON.stringify(k)}`);
+  }
+  pruefe(themen.length === 5 && fragen.size === 5, `Medizin: ${themen.length} Themen mit ${fragen.size} verschiedenen Leitfragen`);
+  const schritte = await page.evaluate(() => [...document.querySelectorAll("#sec-medizin .as-schritte > li > strong")].map((s) => s.textContent.replace(":", "")));
+  pruefe(["Sammeln", "Quellen prüfen", "Einordnen", "Abwägen", "Urteilen und vorstellen"].every((s, i) => schritte[i] === s), `Medizin: die Schritte des Auftrags sind ${schritte.join(", ")}`);
+  pruefe((await innerText(page, "#sec-medizin .as-schritte")).includes("natürlichen Jahresdosis von 2,1 mSv"), "Medizin: der Auftrag nennt nicht die natürliche Jahresdosis");
+}
+
 // ════════════════ Kontrollfragen ════════════════
 
 async function quizze(page) {
-  await pruefeQuizze(page, pruefe, 9, {
+  await pruefeQuizze(page, pruefe, 11, {
     "quiz-streuversuch": (o) => /fast leer/.test(o) && /winzigen Kern/.test(o),
     "quiz-atomkern": (o) => o === `${ELEMENT[6][1]}-${6 + 8}`,
     "quiz-nachweis": (o) => nahe(z(o.match(/[\d.]+/)[0]), 1320 / 5 - 120 / 5, 1e-9),
@@ -412,17 +524,20 @@ async function quizze(page) {
     "quiz-dosis": (o) => o === `${20 * 1} mSv`,
     "quiz-schaeden": (o) => /keine Schwelle|eine Schwelle gibt es nicht/.test(o) && /Wahrscheinlichkeit/.test(o),
     "quiz-strahlenschutz": (o) => o === "Sie sinkt auf ein Neuntel",
+    "quiz-radiokarbon": (o) => { const m = o.match(/^Zwischen ([\d.]+) und ([\d.]+) Jahre$/); return !!m && rest(z(m[1])) > 40 && rest(z(m[2])) < 40; },
+    "quiz-medizin": (o) => { const m = o.match(/auch (\d+) Gy statt nur (\d+) Gy/); return !!m && Number(m[1]) === 60 && Number(m[2]) === 60 / 5; },
   });
 }
 
 // ════════════════ Übungsaufgaben ════════════════
 
 // Gemessen mit werkzeug-streuung.js (UPLANT_ZUEGE=20): verschieden in 200 Würfen und geschätzte Größe des Vorrats —
-// E1 19/200 (n ≈ 19), E2 191/200 (n ≈ 2145), E3 131/200 (n ≈ 218), M1 131/200 (n ≈ 218), M2 19/200 (n ≈ 19), M3 31/200 (n ≈ 31),
-// S1 12/200 (n ≈ 12), S2 10/200 (n ≈ 10), S3 49/200 (n ≈ 50), K1 148/200 (n ≈ 313), K2 7/200 (n ≈ 7), K3 77/200 (n ≈ 85).
+// E1 19/200 (n ≈ 19), E2 191/200 (n ≈ 2145), E3 131/200 (n ≈ 218), E4 78/200 (n ≈ 86), M1 131/200 (n ≈ 218), M2 19/200 (n ≈ 19),
+// M3 31/200 (n ≈ 31), M4 176/200 (n ≈ 762), S1 12/200 (n ≈ 12), S2 10/200 (n ≈ 10), S3 49/200 (n ≈ 50), S4 51/200 (n ≈ 52),
+// K1 148/200 (n ≈ 313), K2 7/200 (n ≈ 7), K3 77/200 (n ≈ 85), K4 116/200 (n ≈ 165).
 // Wenige Fälle bei E1, M2, S2 und K2: Es sind echte Nuklide mit ihren echten Zerfällen.
 const RUNDEN = 20;
-const SCHRANKE = [7, 17, 14, 14, 7, 8, 5, 5, 10, 15, 3, 12];
+const SCHRANKE = [7, 17, 14, 12, 14, 7, 8, 16, 5, 5, 10, 10, 15, 3, 12, 14];
 const TOL = 0.0051;
 const zehner = (s) => z(s.replace(/\s/g, ""));
 
@@ -447,6 +562,13 @@ async function aufgaben(page) {
       const kg = Number(m[1]), w = m[2] === "α" ? 20 : 1, E = Number(m[3]), D = E / kg;
       return { richtig: r2(w * D), toleranz: TOL, falsch: [[w === 20 ? D : NaN, "Energiedosis D"], [w === 1 ? 20 * D : NaN, "nur für α-Strahlung"], [(w * kg) / E, "Umgekehrt geteilt"], [w * E * kg, "Mit der Masse malgenommen"], [w === 20 ? D / 20 : NaN, "Durch 20 geteilt"]] };
     }],
+    ["E4 Dosis je Strahl", (f) => {
+      const m = f.match(/insgesamt (\d+) Gy bekommen, verteilt auf (\d+) gleiche Sitzungen\. .* aus (\d+) Richtungen .* bringt ein Strahl in einer Sitzung mit\?/);
+      if (!m) return null;
+      const D = Number(m[1]), s = Number(m[2]), n = Number(m[3]);
+      pruefe(n % 2 === 1 && D / s >= 1.5 && D / s <= 3, `E4: ${D} Gy in ${s} Sitzungen aus ${n} Richtungen ist keine übliche Behandlung oder hat Strahlen, die sich gegenüberliegen`);
+      return { richtig: r2(D / (s * n)), toleranz: TOL, falsch: [[D / s, "im Tumor je Sitzung"], [D / n, "in allen Sitzungen zusammen"], [D / (s + n), "addiert"], [(s * n) / D, "Umgekehrt geteilt"]] };
+    }],
     ["M1 Restmenge", (f) => {
       const m = f.match(/enthält (\d+) mg (\S+) \(Halbwertszeit ([\d,]+) (d|a)\)\. .* nach ([\d,.]+) (d|a) noch nicht zerfallen/);
       if (!m) return null;
@@ -469,6 +591,15 @@ async function aufgaben(page) {
       const N = z(m[1]), H = Number(m[2]), f0 = N * 0.05 * (H / 1000);
       pruefe(H < 500, `M3: ${H} mSv liegen über der Schwelle der Frühschäden — dann gilt die Rechnung mit 5 % je Sv nicht allein`);
       return { richtig: f0, toleranz: 0.051, falsch: [[N * 0.05 * H, "erst umrechnen"], [(N * 5 * H) / 1000, "5 % sind 0,05"], [(5 * H) / 1000, "Risiko je Person in Prozent"], [(N * 0.05 * H) / 1e6, "Zweimal umgerechnet"]] };
+    }],
+    ["M4 Zwischen welchen Altern", (f) => {
+      const m = f.match(/misst man noch (\d+) % des Kohlenstoff-14 eines lebenden Körpers \(Halbwertszeit 5730 a\)/);
+      if (!m) return null;
+      const p = Number(m[1]);
+      let k = 0;
+      while (100 / 2 ** (k + 1) > p) k++;
+      pruefe(p < 0.96 * (100 / 2 ** k) && p > 1.04 * (100 / 2 ** (k + 1)), `M4: ${p} % liegt zu dicht an einer Halbierung`);
+      return { felder: [k * T14, (k + 1) * T14], toleranz: 0.51, falschFelder: [[0, (k + 1) * T14, "obere Grenze"], [0, (k + 2) * T14, "Zu alt"], [0, k === 0 ? NaN : (k - 1) * T14, "Eine Halbwertszeit zu wenig"], [1, k * T14, "untere Grenze"], [1, (k + 2) * T14, "Eine Halbwertszeit zu viel"]] };
     }],
     ["S1 Alter", (f) => {
       const m = f.match(/nur noch ([\d,]+) % .*\(Halbwertszeit ([\d.,]+) (a|d)\)/) || f.match(/\(Halbwertszeit ([\d.,]+) (a|d)\) hat nur noch ([\d,]+) %/) || f.match(/\(Halbwertszeit ([\d.,]+) (a|d)\) ist nur noch ([\d,]+) %/);
@@ -497,6 +628,14 @@ async function aufgaben(page) {
       return { richtig: Math.round(d), toleranz: TOL, falsch: [[q, "Linear gerechnet"], [nahe(d, 2, 1e-9) ? NaN : q / 2, "nicht 2 · d"], [1 / d, "Umgekehrt"]],
         pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `S3: keine Probe — „${frage}“`) };
     }],
+    ["S4 Aktivität beim Abfüllen", (f) => {
+      const m = f.match(/Technetium-99m \(Halbwertszeit 6 h\) mit der Aktivität ([\d.]+) MBq gespritzt .* wurde (\d+) h vorher abgefüllt/);
+      if (!m) return null;
+      const A = z(m[1]), k = Number(m[2]) / 6;
+      pruefe(Number.isInteger(k) && k >= 1, `S4: ${m[2]} h sind kein ganzes Vielfaches von 6 h`);
+      return { richtig: A * 2 ** k, toleranz: 0.51, falsch: [[A / 2 ** k, "In die falsche Richtung"], [k <= 2 ? NaN : 2 * k * A, "Mit 2 · k"], [k === 1 ? NaN : 2 * A, "Nur einmal verdoppelt"], [6 * k * A, "Mit den Stunden"]],
+        pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `S4: keine Probe — „${frage}“`) };
+    }],
     ["K1 Zählrate später", (f) => {
       const m = f.match(/Präparat (\S+) \(Halbwertszeit ([\d,]+) (d|a)\) zeigt das Zählrohr ([\d.]+) Impulse\/min, die Nullrate beträgt (\d+) Impulse\/min\. .* nach ([\d,.]+) (d|a)\?/);
       if (!m) return null;
@@ -521,6 +660,15 @@ async function aufgaben(page) {
       return { richtig: r2(t), toleranz: TOL, falsch: [[d === 1 ? NaN : (D / (R1 / d / 2 ** n)) * 60, "im Quadrat"], [n === 0 ? NaN : (D / (R1 / (d * d))) * 60, "Bleiplatten fehlen"], [D / dl, "in Stunden"], [d === 1 ? NaN : (D / (R1 / 2 ** n)) * 60, "in 1 m gerechnet"]],
         pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `K3: keine Probe — „${frage}“`) };
     }],
+    ["K4 Alter aus Zerfällen", (f) => {
+      const m = f.match(/gewinnt man (\d+) g Kohlenstoff und zählt in (\d+) min ([\d.]+) Zerfälle; .* hat 13,6 Zerfälle je Minute/);
+      if (!m) return null;
+      const verh = (13.6 * Number(m[1]) * Number(m[2])) / z(m[3]), k = Math.log2(verh);
+      pruefe(nahe(k, Math.round(k), 1e-9) && k > 0.5, `K4: ${m[3]} Zerfälle sind kein ganzzahliges Vielfaches einer Halbwertszeit`);
+      const n = Math.round(k);
+      return { richtig: n * T14, toleranz: 0.51, falsch: [[(n + 1) * T14, "Eine Halbwertszeit zu viel"], [n === 1 ? NaN : 2 ** n * T14, "Wie oft muss man halbieren"], [n === 1 ? NaN : (n - 1) * T14, "Eine Halbwertszeit zu wenig"]],
+        pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `K4: keine Probe — „${frage}“`) };
+    }],
   ];
   for (let i = 0; i < auf.length; i++) {
     const [name, deute] = auf[i];
@@ -530,14 +678,14 @@ async function aufgaben(page) {
 
 // ════════════════ Gerüst ════════════════
 
-const ABSCHNITTE = ["sec-streuversuch", "sec-atomkern", "sec-nachweis", "sec-strahlungsarten", "sec-nuklidkarte", "sec-halbwertszeit", "sec-dosis", "sec-schaeden", "sec-strahlenschutz"];
+const ABSCHNITTE = ["sec-streuversuch", "sec-atomkern", "sec-nachweis", "sec-strahlungsarten", "sec-nuklidkarte", "sec-halbwertszeit", "sec-dosis", "sec-schaeden", "sec-strahlenschutz", "sec-radiokarbon", "sec-medizin"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 9, brot: "1. Atome und ihre Strahlung",
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 11, brot: "1. Atome und ihre Strahlung",
     klasse: 9, einheit: "atombau-und-strahlung", einheitKarte: "1. Atombau und ionisierende Strahlung", praefix: "as",
     karten: [["physik/klasse-9/atombau-und-strahlung/index.html", "atome-und-strahlung.html", "1. Atome und ihre Strahlung"]],
     formeln: ["A = Z + N", "Nettozählrate = Zählrate − Nullrate", "Anzahl = Anfangsanzahl · (½)k", "Kern-Hülle-Modell und Streuversuch", "Zerfallsgleichungen und Nuklidkarte", "Halbwertszeit", "Strahlungsarten",
-      "D = E : m", "H = wR · D", "Dosis = Dosisleistung · Zeit", "5 % je Sievert", "Energiedosis und Äquivalenzdosis", "Früh- und Spätschäden", "Strahlenschutz"],
+      "D = E : m", "H = wR · D", "Dosis = Dosisleistung · Zeit", "5 % je Sievert", "Energiedosis und Äquivalenzdosis", "Früh- und Spätschäden", "Strahlenschutz", "Radiokarbonmethode", "Strahlung in der Medizin"],
     groessen: [
       ["rA", /Der Atomradius rA ist der Radius des ganzen Atoms/],
       ["rK", /der Kernradius rK der des Kerns/],
@@ -561,6 +709,7 @@ async function geruest(page) {
       ["mSv", /Millisievert \(1 mSv/],
       ["µSv", /Mikrosievert \(1 µSv/],
       ["µSv/h", /Dosisleistung ist die Dosis je Stunde, etwa in µSv\/h/],
+      ["p", /Der Anteil p sagt, wie viel Prozent/],
     ],
   });
   // Kein Vorgriff auf Thema 2 und auf Klasse 10: keine Kernspaltung, kein Massendefekt, keine Exponentialfunktion, kein
@@ -576,8 +725,8 @@ async function geruest(page) {
 fuehreAus(bericht, SEITE, [
   ["geruest", geruest], ["streuversuch", streuversuch], ["atomkern", atomkern], ["nachweis", nachweis], ["strahlungsarten", strahlungsarten],
   ["nuklidkarte", nuklidkarte], ["halbwertszeit", halbwertszeit],
-  ["dosis", dosis], ["schaeden", schaeden], ["strahlenschutz", strahlenschutz], ["quizze", quizze], ["aufgaben", aufgaben],
-], ".as-kurve, .as-achse, .as-pfeil, .as-bahn, .as-impuls, .as-strahl, .as-seil, .as-spurlinie, .as-marke-linie", async (page) => {
+  ["dosis", dosis], ["schaeden", schaeden], ["strahlenschutz", strahlenschutz], ["radiokarbon", radiokarbon], ["medizin", medizin], ["quizze", quizze], ["aufgaben", aufgaben],
+], ".as-kurve, .as-achse, .as-pfeil, .as-bahn, .as-impuls, .as-strahl, .as-seil, .as-spurlinie, .as-marke-linie, .as-tumor", async (page) => {
   // Im Dunkeln auch die Farben, die erst bei bestimmten Stellungen erscheinen: ein instabiles Ion (Rot, Violett), Pfeile in der
   // Nuklidkarte, abgelenkte Bahnen, die kräftige Kurve mit Blei.
   await setzeRegler(page, "ak-z", 6); await setzeRegler(page, "ak-n", 8); await setzeRegler(page, "ak-e", 5);

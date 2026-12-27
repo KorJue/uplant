@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Ein Blick ins Universum</h1>
-  <p>Ein Selbstlernpfad: das Sonnensystem im Maßstab, die Gravitation, Lichtjahre, Fernrohre und das Leben der Sterne — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben. Optional: der Urknall und die alten Weltbilder.</p>
+  <p>Ein Selbstlernpfad: das Sonnensystem im Maßstab, die Gravitation, Lichtjahre, Fernrohre, das Leben der Sterne und der Weg, auf dem Physik zu Wissen kommt — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben. Optional: der Urknall und die alten Weltbilder.</p>
 </header>
 
 <main class="menu-main">
@@ -33,6 +33,8 @@
       <li>Entfernungen in <span class="term">Lichtjahren</span> angeben und als Blick in die Vergangenheit deuten</li>
       <li>begründen, warum große <span class="term">Fernrohre</span> mehr sehen, und Meldungen über das Weltall prüfen</li>
       <li>den <span class="term">Lebenslauf eines Sterns</span> beschreiben und seine Lebensdauer berechnen</li>
+      <li>den <span class="term">Weg der Erkenntnis</span> von der Beobachtung über Hypothese und Prüfung zum Modell beschreiben</li>
+      <li>ein Thema der Forschung <span class="term">recherchieren</span> und so vorstellen, dass dein Publikum es versteht</li>
       <li>erklären, was mit dem <span class="term">Urknall</span> gemeint ist und worauf er sich stützt <span class="optional-marke">optional</span></li>
       <li>das geozentrische und das heliozentrische <span class="term">Weltbild</span> an der Marsschleife vergleichen <span class="optional-marke">optional</span></li>
     </ul>
@@ -199,9 +201,102 @@
     <div class="quiz" id="quiz-sterne"></div>
   </section>
 
-  <!-- 6. Der Urknall (optional) -->
+  <!-- 6. Der Weg der Erkenntnis -->
+  <section class="card" id="sec-erkenntnis">
+    <h2>6. Wie Physik zu Wissen kommt: vermuten, vorhersagen, prüfen</h2>
+    <p>Woher weiß man, was man nie anfassen kann? Ein berühmtes Beispiel: Den Uranus kennt man seit 1781. Aber er lief nicht so, wie man es mit Newtons Gravitation berechnet hatte. Eine Vermutung war: Weiter außen läuft ein <strong>unbekannter Planet</strong>, der an ihm zieht. Eine solche Vermutung, die sich prüfen lässt, heißt <span class="term">Hypothese</span>.</p>
+    <p>Prüfe sie selbst. Die Abweichung ist der Winkel zwischen dem gemessenen und dem berechneten Ort des Uranus: Plus heißt voraus, Minus heißt zurück. Sie ist winzig, deshalb misst man sie in <span class="term">Bogensekunden</span> (″): 1° = 3600″. Stell ein, wo der unbekannte Planet im Jahr 1846 gestanden haben soll. Die blaue Kurve zeigt, welche Abweichungen daraus folgen. Trifft sie die orangen Messpunkte?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Ort des unbekannten Planeten 1846: <input type="range" id="ew-w" min="0" max="350" step="10" value="90" style="vertical-align:middle;width:12rem"> <span id="ew-w-anzeige" class="wert farbe-blau"></span></label>
+        <label>Jahr: <input type="range" id="ew-j" min="1781" max="1846" step="1" value="1846" style="vertical-align:middle;width:9rem"> <span id="ew-j-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="ew-mount"></div>
+      <div class="th-bilanz" id="ew-bilanz"></div>
+      <div id="ew-text" class="event-result"></div>
+    </div>
+    <p class="progress-note">Der Winkel zählt im Bild von rechts gegen den Uhrzeigersinn — so herum laufen auch die Planeten. Modell mit Kreisbahnen, gerechnet mit Newtons Gravitation. Die Messpunkte sind mit der heute bekannten Bahn nachgerechnet; echte Messungen streuen um einige Bogensekunden.</p>
+    <p>Denselben Weg geht die Forschung immer wieder — auch wenn die Hypothese falsch ist. Wähle ein Beispiel und gehe ihn Schritt für Schritt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Beispiel:
+          <select id="ek-f" class="eingabe" style="padding:0.4rem">
+            <option value="neptun">Uranus läuft anders als berechnet</option>
+            <option value="vulkan">Merkur läuft anders als berechnet</option>
+            <option value="jahreszeiten">Warum ist es im Sommer warm?</option>
+            <option value="schweben">Warum schwebt man in der Raumstation?</option>
+          </select>
+        </label>
+        <label>Schritt: <input type="range" id="ek-s" min="1" max="5" step="1" value="1" style="vertical-align:middle;width:9rem"> <span id="ek-s-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="ek-mount"></div>
+      <div id="ek-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Der Weg der Erkenntnis</span>
+      <strong>Beobachtung</strong> → <strong>Hypothese</strong>: eine Vermutung, die man prüfen kann → <strong>Vorhersage</strong>: Was müsste man messen, wenn sie stimmt? → <strong>Prüfung</strong> durch ein Experiment oder eine gezielte Beobachtung. Passt das Ergebnis, vertraut man dem <strong>Modell</strong> mehr. Passt es nicht, ist die Hypothese widerlegt, und man sucht eine neue. Kein Modell ist für immer bewiesen: Es gilt so weit, wie es geprüft ist.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein winziger Rest</span>
+      Die Stelle, an der Merkur der Sonne am nächsten kommt, wandert in 100 Jahren um 574″. Die anderen Planeten erklären davon 531″. Es fehlen 574″ − 531″ = 43″, das sind 43° : 3600 ≈ 0,012° in 100 Jahren. Um ein ganzes Grad daneben zu liegen, bräuchte es 3600 : 43 ≈ 84 Jahrhunderte. Trotzdem durfte niemand diesen Rest übersehen: Erst Albert Einsteins Gravitationstheorie von 1915 erklärt ihn. Newtons Gravitation bleibt daneben brauchbar, sie ist ein sehr gutes Modell für fast alle Bahnen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — „nur eine Theorie“</span>
+      Im Alltag heißt „Theorie“ oft bloße Vermutung. In der Physik ist das die Hypothese. Eine <strong>Theorie</strong> ist ein Modell, das schon viele Prüfungen bestanden hat. Und eine Behauptung, die keine Messung widerlegen könnte, ist gar keine Hypothese.
+    </div>
+    <div class="quiz" id="quiz-erkenntnis"></div>
+  </section>
+
+  <!-- 7. Forschung recherchieren und vorstellen -->
+  <section class="card" id="sec-vorstellen">
+    <h2>7. Forschung heute: recherchieren und vorstellen</h2>
+    <p>Die Physik ist nicht fertig. Jede Woche melden Forscherinnen und Forscher Neues, vom Weltall bis zum Inneren der Teilchen. Jetzt bist du dran: Such dir ein Thema aus, recherchiere und stell es vor. Entscheidend ist, für <strong>wen</strong>: Ein Grundschulkind braucht andere Wörter als deine Klasse. Wähle Thema und Publikum und vergleiche die Beispielsätze.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Thema:
+          <select id="fo-t" class="eingabe" style="padding:0.4rem">
+            <option value="iss">Leben auf der Raumstation ISS</option>
+            <option value="exoplaneten">Planeten bei anderen Sternen</option>
+            <option value="schwarzesloch">Schwarze Löcher</option>
+            <option value="navigation">Satelliten, die den Weg zeigen</option>
+            <option value="teilchen">Teilchen auf Kollisionskurs</option>
+          </select>
+        </label>
+        <label>Publikum:
+          <select id="fo-p" class="eingabe" style="padding:0.4rem">
+            <option value="klasse">deine Klasse</option>
+            <option value="grundschule">eine Grundschulklasse</option>
+            <option value="grosseltern">deine Großeltern</option>
+          </select>
+        </label>
+      </div>
+      <div class="kf-auftrag" id="fo-karte"></div>
+    </div>
+    <ol class="kf-vortrag">
+      <li><strong>Eingrenzen:</strong> Nimm die Leitfrage oder formuliere eine eigene. Drei Minuten reichen für <em>eine</em> Frage.</li>
+      <li><strong>Suchen und prüfen:</strong> Mindestens zwei Quellen, die nichts miteinander zu tun haben. Stell jeder die vier Fragen aus <a href="#sec-teleskope">Abschnitt 4</a>: Wer? Woher? Wann? Passt es?</li>
+      <li><strong>Auswählen:</strong> Ein Kernsatz, eine Zahl mit einem Vergleich, der deinem Publikum etwas sagt, höchstens drei Fachwörter — jedes erklärt.</li>
+      <li><strong>Den Weg zeigen:</strong> Was wurde beobachtet, was vermutet, wie geprüft? Und was weiß man noch nicht?</li>
+      <li><strong>Vorstellen:</strong> Mit einer Frage anfangen, frei sprechen, ein großes Bild mit Quellenangabe. Danach fragst du dein Publikum: Was habt ihr behalten?</li>
+    </ol>
+    <div class="wissen-box">
+      <span class="box-label">Gut vorstellen heißt zweierlei</span>
+      <strong>Sachgerecht:</strong> Alles, was du sagst, stimmt, und du kannst sagen, woher du es weißt. <strong>Adressatengerecht:</strong> Dein Publikum versteht es, weil Wörter, Vergleiche und Länge zu ihm passen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Vergleich, der trägt</span>
+      Die ISS fliegt in 400 km Höhe mit 7,7 km/s. Eine Runde ist 2 · π · 6771 km ≈ 42.500 km lang und dauert 42.500 : 7,7 ≈ 5500 s, also etwa 92 min. Für ein Publikum ohne Zahlen im Kopf: Während eines Fußballspiels (zweimal 45 min) fliegt sie einmal um die Erde.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — vereinfachen heißt nicht verfälschen</span>
+      „Ein Schwarzes Loch saugt alles auf wie ein Staubsauger“ klingt anschaulich und ist falsch: Aus der Ferne zieht es nicht stärker als ein Stern mit derselben Masse. Nur wer ihm sehr nahe kommt, entkommt nicht mehr. Lass lieber etwas weg, als etwas Falsches zu sagen.
+    </div>
+    <div class="quiz" id="quiz-vorstellen"></div>
+  </section>
+
+  <!-- 8. Der Urknall (optional) -->
   <section class="card optional-teil" id="sec-urknall">
-    <h2>6. Der Urknall <span class="optional-marke">optional</span></h2>
+    <h2>8. Der Urknall <span class="optional-marke">optional</span></h2>
     <p class="optional-hinweis">Ein Blick auf die Geschichte des ganzen Weltalls. Du kannst ihn überspringen — nichts Späteres baut darauf auf.</p>
     <details class="optional-inhalt">
       <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
@@ -231,9 +326,9 @@
     </details>
   </section>
 
-  <!-- 7. Weltbilder: Wer steht in der Mitte? (optional) -->
+  <!-- 9. Weltbilder: Wer steht in der Mitte? (optional) -->
   <section class="card optional-teil" id="sec-weltbilder">
-    <h2>7. Weltbilder: Wer steht in der Mitte? <span class="optional-marke">optional</span></h2>
+    <h2>9. Weltbilder: Wer steht in der Mitte? <span class="optional-marke">optional</span></h2>
     <p class="optional-hinweis">Wie sich die Vorstellung vom Kosmos geändert hat. Du kannst ihn überspringen — nichts Späteres baut darauf auf.</p>
     <details class="optional-inhalt">
       <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
@@ -270,20 +365,22 @@
 
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
-    <h2>8. Zusammenhänge</h2>
+    <h2>10. Zusammenhänge</h2>
     <ul class="vernetzung-liste">
       <li><strong>Baut auf:</strong> <a href="erde.html">Thema 1 „Die Erde – ein Planet im Sonnensystem“</a> — Astronomische Einheit, Lichtlaufzeit und Umlauf.</li>
       <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-gewichtskraft">Trägheit und Gewichtskraft</a> aus der Klasse 8 — zusammen ergeben sie die Umlaufbahn.</li>
       <li><strong>Baut auf:</strong> <a href="../atombau-und-strahlung/kernenergie.html#sec-fusion">Der Kernfusion</a> — sie lässt die Sterne leuchten.</li>
       <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/02-geometrie/08-aehnlichkeit/index.html#sec-streckung">Der zentrischen Streckung</a> — alle Längen eines Modells werden mit demselben Faktor verkleinert.</li>
+      <li><strong>Baut auf:</strong> <a href="erde.html#sec-jahreszeiten">Den Jahreszeiten</a> — ein Beispiel dafür, wie eine einleuchtende Vermutung an der Prüfung scheitert.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../atombau-und-strahlung/atome-und-strahlung.html#sec-streuversuch">Der Streuversuch</a> — auch dort hat eine Vorhersage, die nicht eintraf, zu einem neuen Modell geführt.</li>
       <li><strong>Gleiche Struktur:</strong> Die Zehnerleiter der Entfernungen ist gebaut wie die <a href="../atombau-und-strahlung/atome-und-strahlung.html#sec-schaeden">Dosisleiter</a> — jeder Strich ist zehnmal so viel.</li>
     </ul>
   </section>
 
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
-    <h2>9. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Tag und Jahr, Jahreszeiten, Mittagshöhe und Einstrahlung, Mondphasen und Finsternisse; das Sonnensystem mit seinen Planeten, Gravitation und Umlauf, Lichtjahr und Entfernungen, Fernrohre und das Leben der Sterne — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Kästen zum Urknall und zu den Weltbildern stehen gestrichelt darin.</p>
+    <h2>11. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Tag und Jahr, Jahreszeiten, Mittagshöhe und Einstrahlung, Mondphasen und Finsternisse; das Sonnensystem mit seinen Planeten, Gravitation und Umlauf, Lichtjahr und Entfernungen, Fernrohre, das Leben der Sterne und der Weg der Erkenntnis — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Kästen zum Urknall und zu den Weltbildern stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -291,8 +388,8 @@
 
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
-    <h2>10. Übungsaufgaben</h2>
-    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <h2>12. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 15,4. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -307,6 +404,8 @@
       <li data-abschnitt="sec-lichtjahr">Ich kann Entfernungen in Lichtjahren angeben und als Blick in die Vergangenheit deuten.</li>
       <li data-abschnitt="sec-teleskope">Ich kann begründen, warum große Fernrohre mehr sehen, und Meldungen über das Weltall prüfen.</li>
       <li data-abschnitt="sec-sterne">Ich kann den Lebenslauf eines Sterns beschreiben und seine Lebensdauer berechnen.</li>
+      <li data-abschnitt="sec-erkenntnis">Ich kann den Weg der Erkenntnis von der Beobachtung über Hypothese und Prüfung zum Modell beschreiben.</li>
+      <li data-abschnitt="sec-vorstellen">Ich kann ein Thema der Forschung recherchieren und so vorstellen, dass mein Publikum es versteht.</li>
       <li data-abschnitt="sec-urknall">Ich kann erklären, was mit dem Urknall gemeint ist und worauf er sich stützt. <span class="optional-marke">optional</span></li>
       <li data-abschnitt="sec-weltbilder">Ich kann das geozentrische und das heliozentrische Weltbild an der Marsschleife vergleichen. <span class="optional-marke">optional</span></li>
     </ul>
@@ -324,6 +423,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="universum.js?v=1"></script>
+<script type="module" src="universum.js?v=2"></script>
 </body>
 </html>

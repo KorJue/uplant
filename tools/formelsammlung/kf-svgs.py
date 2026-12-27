@@ -279,17 +279,17 @@ def tabelle_sterne():
         name = " (Sonne)" if m == 1 else ""
         gleich(round(mrd * 1000, 6) % 1, 0, "glatte Hauptzeit", 1e-6)
         reihen.append(f"<tr><td>{de(m, 1 if m < 1 else 0)}{name}</td><td>{de(l, 2 if l < 1 else 0)}</td><td class='b'>{dauer}</td><td class='l'>{ende}</td></tr>")
-    return "<table><tr><th>Masse</th><th>Leuchtkraft</th><th>Hauptzeit</th><th>Ende</th></tr>" + "".join(reihen) + "</table>"
+    return "<table><tr><th>Masse</th><th>Leuchtkraft (Sonne = 1)</th><th>Hauptzeit</th><th>Ende</th></tr>" + "".join(reihen) + "</table>"
 
 
 # ---------- Figur 11: Marsschleife (optional) ----------
 
 def fig_schleife():
-    B_, H_ = 300.0, 86.0
+    B_, H_ = 230.0, 86.0
     setze_flaeche(B_, H_)
     t, k = [], 24.0
     ort = lambda T, r, tag: (r * math.cos(2 * math.pi * tag / T), r * math.sin(2 * math.pi * tag / T))
-    m1, m2 = (70, 43), (215, 49)
+    m1, m2 = (40, 43), (165, 49)
     t += [kreis(m1, k, GRAU, "none", 0.6), kreis(m1, 1.524 * k, GRAU, "none", 0.6), kreis(m1, 4, "#d9a514", "#fbd75b", 0.5)]
     for tag in (-60, 0, 60):
         e, m = ort(365.25, 1, tag), ort(687, 1.524, tag)
@@ -303,8 +303,9 @@ def fig_schleife():
         p.append((m2[0] + k2 * (m[0] - e[0]), m2[1] - k2 * (m[1] - e[1])))
     t.append(polyline(p, ROT, 1.0))
     t.append(kreis(m2, 2.6, BLAU, BLAU, 0.4))
-    t.append(txt(m1[0] + 46, 10, "Sonne in der Mitte", SCHWARZ, 5.6, 400, "start"))
-    t.append(txt(296, 10, "Erde in der Mitte", SCHWARZ, 5.6, 400, "end"))
+    for i, wort in enumerate(("in der", "Mitte")):
+        t += [txt(80, 20 + 10 * i - 1, wort, SCHWARZ, 8, 400, "start"), txt(228, 20 + 10 * i - 1, wort, SCHWARZ, 8, 400, "end")]
+    t += [txt(80, 9, "Sonne", SCHWARZ, 8, 400, "start"), txt(228, 9, "Erde", SCHWARZ, 8, 400, "end")]
     # Rückwärts läuft der Mars nur rund um den Überholtag 0.
     blick = lambda tag: math.atan2(ort(687, 1.524, tag)[1] - ort(365.25, 1, tag)[1], ort(687, 1.524, tag)[0] - ort(365.25, 1, tag)[0])
     assert blick(5) < blick(-5) and blick(105) > blick(95), "Schleife: falsche Drehrichtung"
@@ -315,7 +316,7 @@ def fig_schleife():
 
 def wert(ausdruck):
     s = re.sub(r"\.(?=\d{3})", "", ausdruck)
-    s = s.replace("−", "-").replace("·", "*").replace(":", "/").replace(",", ".").replace("²", "**2").replace("π", "3.141592653589793").replace("°", "").replace("%", "*0.01")
+    s = s.replace("−", "-").replace("·", "*").replace(":", "/").replace(",", ".").replace("²", "**2").replace("π", "3.141592653589793").replace("°", "").replace("″", "").replace("%", "*0.01")
     assert re.fullmatch(r"[0-9+\-*/(). ]+", s), f"nicht lesbar: {ausdruck!r}"
     return eval(s, {"__builtins__": {}}, {})
 
@@ -330,6 +331,7 @@ RECHNUNGEN = [
     ("2 · π · 6771", "≈", "42.543", 0.5), ("42.543 : 7,67", "≈", "5547", 0.5),
     ("4,2 · 9,47", "≈", "39,8", 0.05), ("300.000 : 17", "≈", "17.647", 0.5),
     ("(20 : 5)²", "=", "16", 1e-9), ("22 · 400", "=", "8800", 1e-9), ("360° : 0,4616°", "≈", "780", 0.5),
+    ("574″ − 531″", "=", "43″", 1e-9),
 ]
 DIREKT = [("499 s ≈ 8,3 min", 499 / 60, 8.3, 0.05), ("9,47 Billionen km", LJ / 1e12, 9.47, 0.005), ("5547 s ≈ 92 min", 5547 / 60, 92, 0.5),
           ("1381 Tausend km", D_ERDE * AE * 1000 / (D_SONNE - D_ERDE), 1381, 0.5),

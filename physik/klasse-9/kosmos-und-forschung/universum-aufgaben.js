@@ -1,15 +1,16 @@
-// Die acht Übungsaufgaben zu „Ein Blick ins Universum“ — zwei je Stufe:
-//   einfach   — Durchmesser eines Planeten im Modell (1); Entfernung eines Sterns in km (3)
-//   mittel    — gesammeltes Licht zweier Fernrohre (4); Hauptzeit eines Sterns (5)
-//   schwierig — Bahngeschwindigkeit aus Radius und Umlaufzeit (2); Flugzeit einer Sonde zu einem Stern, mit Probe (3)
+// Die zwölf Übungsaufgaben zu „Ein Blick ins Universum“ — drei je Stufe:
+//   einfach   — Durchmesser eines Planeten im Modell (1); Entfernung eines Sterns in km (3); was eine Hypothese vorhersagt (6)
+//   mittel    — gesammeltes Licht zweier Fernrohre (4); Hauptzeit eines Sterns (5); Schlagzeile einordnen: Mondabstände (4, 7)
+//   schwierig — Bahngeschwindigkeit aus Radius und Umlaufzeit (2); Flugzeit einer Sonde zu einem Stern, mit Probe (3);
+//               ein Reisevergleich für den Vortrag, mit Probe (7)
 //   komplex   — ein Modell des Sonnensystems auf dem Schulweg: Maßstab, Abstand, Durchmesser (1);
-//               eine Meldung prüfen: Wirkt der Planet so groß wie der Mond? (4)
+//               eine Meldung prüfen: Wirkt der Planet so groß wie der Mond? (4); zwei Hypothesen, eine Messung entscheidet (6)
 // Zu den optionalen Abschnitten (Urknall, Weltbilder) gibt es keine Aufgabe.
 //
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen.
 
-import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=1";
+import { num, zeichen, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=1";
 import { bruch, zehner, runde, PLANETEN, D_SONNE, D_MOND, C_KMS, JAHR } from "./gemeinsam.js?v=1";
 
 const hinweisAus = (liste, tol) => (roh, w) => (liste.find(([x]) => Number.isFinite(x) && trifft(w, x, tol + 1e-9)) || [0, ""])[1];
@@ -296,4 +297,150 @@ const K2 = {
   },
 };
 
-export const AUFGABEN = [E1, E2, M1, M2, S1, S2, K1, K2];
+// ---------- E3: Vorhersage einer Hypothese ----------
+
+// Fallzeit t = √(2 · h : g) und Schwingungsdauer T = 2 · π · √(l : g) wachsen mit der Wurzel: Die Hypothese „proportional“ ist
+// falsch, und die Musterlösung sagt, was man wirklich misst. Gerechnet mit g = 9,81 N/kg.
+const VERSUCHE = [
+  { art: "fall", satz: (n, x0, y0, x) => `${n} lässt eine Stahlkugel fallen. Für ${x0} m braucht sie ${y0} s. Die Hypothese: Die Fallzeit ist proportional zur Höhe. Welche Fallzeit (in s) sagt sie für ${x} m voraus?`,
+    je: "so hoch", was: "Fallzeit", wirklich: (x) => Math.sqrt((2 * x) / 9.81), start: [0.5, 1, 1.5, 2], groesse: "die Höhe" },
+  { art: "pendel", satz: (n, x0, y0, x) => `${n} misst an einem ${x0} m langen Pendel ${y0} s für eine Schwingung. Die Hypothese: Die Schwingungsdauer ist proportional zur Länge. Welche Dauer (in s) sagt sie für ${x} m Länge voraus?`,
+    je: "so lang", was: "Schwingungsdauer", wirklich: (x) => 2 * Math.PI * Math.sqrt(x / 9.81), start: [0.2, 0.25, 0.4, 0.5], groesse: "die Länge" },
+];
+function e3Fehler({ x0, y0, f, x, wirklich }) {
+  return [
+    [y0 / f, `Geteilt statt malgenommen: Proportional heißt, ${f}-mal so viel ergibt auch ${f}-mal so viel.`],
+    [Math.abs(x0 - 1) < 1e-9 ? NaN : y0 * x, `Mit der neuen Größe selbst malgenommen. Rechne zuerst aus, wievielmal so groß sie ist wie im ersten Versuch.`],
+    [y0 + (x - x0), "Addiert: Proportional heißt, dass beide Größen mit demselben Faktor wachsen."],
+    [wirklich, "Das misst man wirklich. Gefragt ist aber, was die Hypothese vorhersagt — auch wenn sie falsch ist."],
+  ];
+}
+const E3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const V of VERSUCHE) for (const x0 of V.start) for (const f of [2, 3, 4, 5, 6]) {
+    const x = runde(x0 * f, 2), y0 = runde(V.wirklich(x0), 2);
+    if (x <= 8) l.push({ V, x0, f, x, y0, wirklich: runde(V.wirklich(x), 2) });
+  }
+  return l;
+});
+const E3 = {
+  schwierigkeit: "einfach",
+  titel: "Was sagt die Hypothese voraus?",
+  abschnitt: "sec-erkenntnis",
+  generate() {
+    const k = ohneKollision(E3_KANDIDATEN(), (k) => werteVon(k.y0 * k.f, e3Fehler(k)), 0.011);
+    const { V, x0, f, x, y0, wirklich } = k, soll = y0 * f;
+    return {
+      promptHtml: V.satz(pick(["Simone", "Caroline", "Johannes", "Michael"]), num(x0), num(y0, 2), num(x)),
+      correct: soll, tolerance: 0.0051,
+      hinweis: hinweisAus(e3Fehler(k), 0.0051),
+      tipps: [`Wievielmal ${V.je} ist der zweite Versuch?`, "Proportional heißt: Beide Größen wachsen mit demselben Faktor."],
+      musterloesungHtml: `${num(x)} m : ${num(x0)} m = ${f}, also ${f}-mal ${V.je}. Vorhersage: ${f} · ${num(y0, 2)} s = <strong>${num(soll, 2)} s</strong><br>Gemessen werden etwa ${num(wirklich, 2)} s — die Vorhersage trifft nicht ein, die Hypothese ist widerlegt.`,
+    };
+  },
+};
+
+// ---------- M3: Haarscharf vorbei? ----------
+
+function m3Fehler({ d }) {
+  return [
+    [0.3844 / d, "Umgekehrt geteilt: Wie oft passt der Abstand des Mondes in den Abstand des Asteroiden?"],
+    [(d * 1e6) / 3474, "Durch den Durchmesser des Mondes geteilt. Gemeint ist sein Abstand von der Erde."],
+    [d / 384400, "Die Millionen fehlen: Wandle zuerst beide Entfernungen in Kilometer um."],
+  ];
+}
+const M3_KANDIDATEN = spaeter(() => [0.9, 1.2, 1.5, 1.7, 2.1, 2.4, 2.8, 3.2, 3.6, 4.1, 4.6, 5.3, 5.9, 6.4, 7.2].map((d) => ({ d })));
+const M3 = {
+  schwierigkeit: "mittel",
+  titel: "Haarscharf vorbei?",
+  abschnitt: ["sec-teleskope", "sec-vorstellen"],
+  generate() {
+    const k = ohneKollision(M3_KANDIDATEN(), (k) => werteVon((k.d * 1e6) / 384400, m3Fehler(k)), 0.11);
+    const { d } = k, x = (d * 1e6) / 384400;
+    return {
+      promptHtml: `Eine Schlagzeile: „Riesiger Asteroid rast haarscharf an der Erde vorbei!“ Im Text steht: Der Abstand beträgt ${num(d, 1)} Millionen km. ${pick(["Petra", "Thomas", "Caroline"])} sucht für einen Vortrag einen ehrlichen Vergleich. Wievielmal so weit wie der Mond (384.400 km) ist der Asteroid entfernt? Runde auf eine Nachkommastelle.`,
+      correct: x, tolerance: 0.0501,
+      hinweis: hinweisAus(m3Fehler(k), 0.0501),
+      tipps: [`${num(d, 1)} Millionen km sind ${num(d * 1e6)} km.`, "Teile durch den Abstand des Mondes."],
+      musterloesungHtml: `${bruch(num(d * 1e6) + " km", "384.400 km")} ≈ <strong>${num(x, 1)}</strong><br>Der Asteroid ist etwa ${num(x, 1)}-mal so weit weg wie der Mond. Für die Astronomie ist das nah, „haarscharf“ ist es nicht.`,
+    };
+  },
+};
+
+// ---------- S3: Ein Vergleich für den Vortrag ----------
+
+const REISE = [["im Auto mit", 100], ["im Schnellzug mit", 250], ["im Flugzeug mit", 900]];
+const REISEZIEL = [["zum Mond", 384400, "Tage"], ["zum Mars, wenn er der Erde am nächsten ist,", 55.8e6, "Jahre"], ["zur Venus, wenn sie der Erde am nächsten ist,", 38.3e6, "Jahre"], ["zur Sonne", 149.6e6, "Jahre"]];
+function s3Fehler({ s, v, einheit }) {
+  const h = s / v, tage = einheit === "Tage";
+  return [
+    [h, "Das sind Stunden. Ein Tag hat 24 Stunden, ein Jahr 365,25 Tage."],
+    [tage ? h / 24 / JAHR : h / 24, tage ? "Das sind Jahre. Gefragt sind Tage." : "Das sind Tage. Gefragt sind Jahre."],
+    [tage ? h / 60 : h / JAHR, tage ? "Ein Tag hat 24 Stunden, nicht 60." : "Durch 365,25 geteilt, aber die Stunden noch nicht in Tage umgewandelt."],
+  ];
+}
+const S3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const [wie, v] of REISE) for (const [ziel, s, einheit] of REISEZIEL) l.push({ wie, v, ziel, s, einheit });
+  return l;
+});
+const S3 = {
+  schwierigkeit: "schwierig",
+  titel: "Ein Vergleich für die Großeltern",
+  abschnitt: "sec-vorstellen",
+  generate() {
+    const wert = (k) => k.s / k.v / 24 / (k.einheit === "Tage" ? 1 : JAHR);
+    const k = ohneKollision(S3_KANDIDATEN(), (k) => werteVon(wert(k), s3Fehler(k)), 0.11);
+    const { wie, v, ziel, s, einheit } = k, x = wert(k), h = s / v, tage = einheit === "Tage";
+    const strecke = s < 1e6 ? `${num(s)} km` : `${num(s / 1e6, 1)} Millionen km`;
+    return {
+      promptHtml: `${pick(["Simone", "Johannes", "Michael"])} bereitet einen Vortrag für die Großeltern vor und sucht einen Vergleich, den sie sich vorstellen können: Wie viele ${einheit} würde eine Reise ${wie} ${v} km/h ohne Pause ${ziel} dauern? Die Strecke ist ${strecke} lang, ein Jahr hat 365,25 Tage. Runde auf eine Nachkommastelle.`,
+      correct: x, tolerance: 0.0501,
+      hinweis: hinweisAus(s3Fehler(k), 0.0501),
+      tipps: ["Zeit = Weg : Geschwindigkeit. Das ergibt zuerst Stunden.", tage ? "Teile die Stunden durch 24." : "Teile die Stunden durch 24 und die Tage durch 365,25."],
+      musterloesungHtml: `${num(s)} km : ${v} km/h ${zeichen(h, 0)} ${num(h, 0)} h<br>${num(h, 0)} h : 24 ≈ ${num(h / 24, tage ? 1 : 0)} d${tage ? "" : ` und ${num(h / 24, 0)} : 365,25 ≈ ${num(x, 1)} a`}, also <strong>${num(x, 1)} ${einheit}</strong><br>Probe: ${num(x, 1)} ${tage ? "" : "· 365,25 "}· 24 h · ${v} km/h ≈ ${num(((runde(x, 1) * (tage ? 1 : JAHR) * 24 * v) / 1e6), 1)} Millionen km`,
+    };
+  },
+};
+
+// ---------- K3: Zwei Hypothesen, eine Messung entscheidet ----------
+
+// Was wirklich proportional und was quadratisch wächst: Fernrohröffnung und Licht, Zeit und Weg beim Rollen aus der Ruhe;
+// Zeit und Weg bei gleichbleibender Geschwindigkeit, Kraft und Verlängerung einer Feder.
+const STREIT = [
+  { hoch: 2, x: "Zeit", ex: "s", y: "Weg", ey: "cm", satz: "Eine Kugel rollt aus der Ruhe eine Rinne hinunter", y1: [5, 10, 15, 20, 25, 30] },
+  { hoch: 2, x: "Öffnung", ex: "cm", y: "gemessenes Licht", ey: "Einheiten", satz: "Ein Sensor misst das Licht eines Sterns hinter Fernrohren verschiedener Öffnung", y1: [4, 6, 8, 12, 14, 18] },
+  { hoch: 1, x: "Zeit", ex: "s", y: "Weg", ey: "cm", satz: "Eine Spielzeuglok fährt gleichmäßig über eine Schiene", y1: [12, 18, 24, 35, 40, 45] },
+  { hoch: 1, x: "Kraft", ex: "N", y: "Verlängerung", ey: "mm", satz: "An eine Schraubenfeder werden Gewichte gehängt", y1: [8, 11, 14, 22, 26, 32] },
+];
+function k3Fehler({ hoch, y1, f }) {
+  const andere = y1 * f ** (3 - hoch), y2 = y1 * 2 ** hoch;
+  return [
+    [andere, hoch === 2 ? "Das sagt die Hypothese „proportional“ voraus. Bei doppelter Größe hätte sich dann auch der Messwert nur verdoppeln dürfen." : "Das sagt die Hypothese „quadratisch“ voraus. Bei doppelter Größe hätte sich dann der Messwert vervierfachen müssen."],
+    [y2 + (f - 2) * (y2 - y1), "Um gleiche Schritte weitergezählt. Das passt nur, wenn der Messwert gleichmäßig wächst — prüfe das an den ersten beiden Messungen."],
+    [y2 * f ** hoch, "Vom zweiten Messwert aus gerechnet, aber mit dem Faktor zum ersten. Beziehe beides auf dieselbe Messung."],
+  ].map(([w, h], i) => [hoch === 1 && i === 1 ? NaN : w, h]);
+}
+const K3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const S of STREIT) for (const y1 of S.y1) for (const x1 of [1, 2, 5]) for (const f of [3, 4, 5]) if (!(S.x === "Zeit" && x1 === 5)) l.push({ S, hoch: S.hoch, y1, x1, f });
+  return l;
+});
+const K3 = {
+  schwierigkeit: "komplex",
+  titel: "Zwei Hypothesen, eine Messung",
+  abschnitt: "sec-erkenntnis",
+  generate() {
+    const k = ohneKollision(K3_KANDIDATEN(), (k) => werteVon(k.y1 * k.f ** k.hoch, k3Fehler(k)), 0.51);
+    const { S, hoch, y1, x1, f } = k, y2 = y1 * 2 ** hoch, soll = y1 * f ** hoch, [a, b] = pick([["Thomas", "Petra"], ["Michael", "Caroline"], ["Johannes", "Simone"]]);
+    return {
+      promptHtml: `${S.satz}. ${a} vermutet: Der Messwert (${S.y}) wächst proportional zur Größe „${S.x}“. ${b} vermutet: Er wächst mit ihrem Quadrat. Gemessen wird: ${x1} ${S.ex} → ${y1} ${S.ey}, ${2 * x1} ${S.ex} → ${y2} ${S.ey}. Welchen Messwert (in ${S.ey}) sagt die Hypothese, die zu beiden Messungen passt, für ${f * x1} ${S.ex} voraus?`,
+      correct: soll, tolerance: 0.051,
+      hinweis: hinweisAus(k3Fehler(k), 0.051),
+      tipps: [`Von ${x1} ${S.ex} auf ${2 * x1} ${S.ex} verdoppelt sich die Größe. Wievielmal so groß wird der Messwert?`, `${f * x1} ${S.ex} ist ${f}-mal so viel wie ${x1} ${S.ex}. Rechne vom ersten Messwert aus.`],
+      musterloesungHtml: `${2 * x1} : ${x1} = 2 und ${y2} : ${y1} = ${2 ** hoch}${hoch === 2 ? " = 2 · 2" : ""}. Doppelte Größe, ${hoch === 2 ? "vierfacher" : "doppelter"} Messwert: Es passt die Hypothese von ${hoch === 2 ? b + " (Quadrat)" : a + " (proportional)"}, die andere ist widerlegt.<br>Vorhersage für ${f * x1} ${S.ex}, also ${f}-mal so viel: ${y1} ${S.ey} · ${hoch === 2 ? `${f} · ${f}` : f} = <strong>${num(soll)} ${S.ey}</strong><br>Ob sie stimmt, zeigt erst die nächste Messung.`,
+    };
+  },
+};
+
+export const AUFGABEN = [E1, E2, E3, M1, M2, M3, S1, S2, S3, K1, K2, K3];

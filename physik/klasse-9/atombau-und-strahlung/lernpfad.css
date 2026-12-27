@@ -572,3 +572,19 @@ text.as-frei { paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; s
 :root[data-theme="dark"] .as-dampf { fill: #e6e8eb; stroke: #8ab4ff; }
 :root[data-theme="dark"] .as-stab { fill: #e6e8eb; }
 :root[data-theme="dark"] .as-graphit { fill: #59636e; stroke: #9aa4b1; }
+
+/* Medizin und Rechercheauftrag: Strahlenbündel, Tumor, Karte mit Leitfrage und Stichwörtern */
+.as-tabelle.links td { text-align: left; }
+.as-buendel { stroke: #b3650a; }
+.as-tumor { fill: #b3261e; stroke: var(--card-bg); stroke-width: 1.5; }
+.as-balken.tumor { fill: #b3261e; fill-opacity: 0.85; }
+.as-auftrag { border-left: 4px solid #1d4ed8; padding: 0.2rem 0.9rem; margin: 0.6rem 0; }
+.as-auftrag p { margin: 0.45rem 0; }
+.as-stichwort { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.6rem; margin: 0.1rem 0; font-size: 0.92em; }
+.as-schritte.auftrag { color: var(--text); font-size: 1rem; }
+.as-schritte li { margin: 0.35rem 0; }
+
+:root[data-theme="dark"] .as-buendel { stroke: #ffbf6e; }
+:root[data-theme="dark"] .as-tumor { fill: #ff8a8a; stroke: #ffd9d9; }
+:root[data-theme="dark"] .as-balken.tumor { fill: #ff8a8a; }
+:root[data-theme="dark"] .as-auftrag { border-left-color: #8ab4ff; }

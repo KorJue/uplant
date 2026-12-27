@@ -1,18 +1,20 @@
-// Die acht Übungsaufgaben zu „Bereitstellung und Nutzung von Energie“ — zwei je Stufe:
-//   einfach   — nutzbare Energie aus Wirkungsgrad (1); Kilowattstunden eines Geräts (2)
-//   mittel    — Wirkungsgrad aus zwei Energien (1); Jahresertrag einer Solaranlage (2)
-//   schwierig — Fläche einer Solaranlage für einen Verbrauch, mit Probe (2); Pumpspeicher: gespeichert und zurück (3)
-//   komplex   — Kraftwerk: eingesetzte Energie und versorgte Haushalte (1 und 2); CO₂ aus Braunkohle (1 und 4)
+// Die zwölf Übungsaufgaben zu „Bereitstellung und Nutzung von Energie“ — drei je Stufe:
+//   einfach   — nutzbare Energie aus Wirkungsgrad (1); Kilowattstunden eines Geräts (2); Energie eines Geräts im Jahr (4)
+//   mittel    — Wirkungsgrad aus zwei Energien (1); Jahresertrag einer Solaranlage (2); Stromkosten im Jahr (4)
+//   schwierig — Fläche einer Solaranlage für einen Verbrauch, mit Probe (2); Pumpspeicher: gespeichert und zurück (3);
+//               Zeit aus Stromkosten, mit Probe (4)
+//   komplex   — Kraftwerk: eingesetzte Energie und versorgte Haushalte (1 und 2); CO₂ aus Braunkohle (1 und 5); alte und neue
+//               Heizungspumpe: Ersparnis und Zeit, bis sie bezahlt ist (4)
 //
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen.
 
-import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=1";
-import { bruch } from "./gemeinsam.js?v=1";
+import { num, zwei, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=2";
+import { bruch } from "./gemeinsam.js?v=2";
 
 const TOL = 0.0051;
 const r2 = (x) => Math.round(x * 100) / 100;
-const zwei = (x) => num(r2(x), 2);
+const kurz = (x) => num(r2(x), 2);
 const hinweisAus = (liste, tol = TOL) => (roh, w) => (liste.find(([x]) => Number.isFinite(x) && trifft(w, x, tol + 1e-9)) || [0, ""])[1];
 const werteVon = (soll, fehler) => [soll, ...fehler.map((f) => f[0])];
 function verschieden(werte, eps) {
@@ -48,7 +50,7 @@ const E1 = {
       correct: r2(wn), tolerance: TOL,
       hinweis: hinweisAus(e1Fehler(k)),
       tipps: ["Der Wirkungsgrad ist der Anteil der eingesetzten Energie, der nutzbar herauskommt.", `W_nutz = η · W_ein mit η = ${p} % = ${num(p / 100, 2)}.`],
-      musterloesungHtml: `W<sub>nutz</sub> = η · W<sub>ein</sub> = ${num(p / 100, 2)} · ${w} MJ = <strong>${zwei(wn)} MJ</strong>`,
+      musterloesungHtml: `W<sub>nutz</sub> = η · W<sub>ein</sub> = ${num(p / 100, 2)} · ${w} MJ = <strong>${kurz(wn)} MJ</strong>`,
     };
   },
 };
@@ -85,6 +87,35 @@ const E2 = {
   },
 };
 
+// ---------- E3: Energie eines Geräts im Jahr ----------
+
+const DAUERGERAETE = [["Ein WLAN-Router", 10, [24]], ["Eine Aquariumpumpe", 5, [24]], ["Ein Fernseher", 100, [2, 3, 4]], ["Eine Spielkonsole", 200, [1, 2, 3]], ["Ein Laptop", 40, [3, 4, 5, 6]],
+  ["Ein LED-Band", 20, [4, 5, 6]], ["Ein Ventilator", 50, [4, 6, 8]], ["Ein Computer", 150, [2, 3, 4]], ["Eine Deckenlampe", 12, [4, 5, 6]], ["Ein Radio", 6, [3, 5, 10]]];
+function e3Fehler({ P, t }) {
+  return [
+    [(P * t) / 1000, "Das ist die Energie an einem Tag. Im Jahr sind es 365-mal so viel."],
+    [P * t * 365, "Das sind Wattstunden (Wh). Die Leistung in kW einsetzen: 1 kW = 1000 W."],
+    [(P * 365) / 1000, `Die Zeit fehlt: Das Gerät läuft jeden Tag ${t} h, also W = P · t.`],
+  ];
+}
+const E3_KANDIDATEN = spaeter(() => DAUERGERAETE.flatMap(([was, P, ts]) => ts.map((t) => ({ was, P, t }))));
+const E3 = {
+  schwierigkeit: "einfach",
+  titel: "Wie viel Energie im Jahr?",
+  abschnitt: "sec-haushalt",
+  generate() {
+    const k = ohneKollision(E3_KANDIDATEN(), (k) => werteVon((k.P * k.t * 365) / 1000, e3Fehler(k)), 0.02);
+    const { was, P, t } = k, w = (P * t * 365) / 1000;
+    return {
+      promptHtml: `${was} mit ${P} W läuft jeden Tag ${t} Stunden. Wie viel Energie (in kWh) setzt das Gerät in einem Jahr mit 365 Tagen um?`,
+      correct: w, tolerance: TOL,
+      hinweis: hinweisAus(e3Fehler(k)),
+      tipps: ["Rechne erst die Energie an einem Tag aus: W = P · t mit P in kW und t in h.", `${P} W = ${num(P / 1000, 3)} kW. Das Jahr hat 365 Tage.`],
+      musterloesungHtml: `am Tag: W = P · t = ${num(P / 1000, 3)} kW · ${t} h = ${num((P * t) / 1000, 3)} kWh<br>im Jahr: 365 · ${num((P * t) / 1000, 3)} kWh = <strong>${num(w, 2)} kWh</strong>`,
+    };
+  },
+};
+
 // ---------- M1: Wirkungsgrad aus zwei Energien ----------
 
 function m1Fehler({ ein, nutz }) {
@@ -114,7 +145,7 @@ const M1 = {
       correct: r2(eta), tolerance: TOL,
       hinweis: hinweisAus(m1Fehler(k)),
       tipps: ["η = W_nutz : W_ein", "Das Ergebnis mal 100 ergibt Prozent."],
-      musterloesungHtml: `η = ${bruch("W<sub>nutz</sub>", "W<sub>ein</sub>")} = ${bruch(num(nutz, 1) + " kJ", num(ein, 1) + " kJ")} = ${num(nutz / ein, 4)} = <strong>${zwei(eta)} %</strong>`,
+      musterloesungHtml: `η = ${bruch("W<sub>nutz</sub>", "W<sub>ein</sub>")} = ${bruch(num(nutz, 1) + " kJ", num(ein, 1) + " kJ")} = ${num(nutz / ein, 4)} = <strong>${kurz(eta)} %</strong>`,
     };
   },
 };
@@ -150,6 +181,39 @@ const M2 = {
   },
 };
 
+// ---------- M3: Stromkosten im Jahr ----------
+
+function m3Fehler({ P, t, p }) {
+  const w = (P * t * 365) / 1000;
+  return [
+    [w * p / 365, "Das sind die Kosten für einen Tag. Im Jahr sind es 365-mal so viel."],
+    [w, "Das ist die Energie in kWh. Jede Kilowattstunde kostet noch ihren Preis: Kosten = W · Preis."],
+    [w * p * 1000, "Die Leistung in kW einsetzen: 1 kW = 1000 W."],
+    [w / p, "Geteilt statt malgenommen: Kosten = W · Preis je kWh."],
+  ];
+}
+const M3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const [was, P, ts] of DAUERGERAETE) for (const t of ts) for (const p of [0.3, 0.32, 0.35, 0.4]) if (P * t >= 100 && glatt((P * t * 365 * p) / 1000, 2)) l.push({ was, P, t, p });
+  return l;
+});
+const M3 = {
+  schwierigkeit: "mittel",
+  titel: "Was kostet das Gerät im Jahr?",
+  abschnitt: "sec-haushalt",
+  generate() {
+    const k = ohneKollision(M3_KANDIDATEN(), (k) => werteVon((k.P * k.t * 365 * k.p) / 1000, m3Fehler(k)), 0.02);
+    const { was, P, t, p } = k, w = (P * t * 365) / 1000;
+    return {
+      promptHtml: `${was} mit ${P} W läuft jeden Tag ${t} Stunden. 1 kWh kostet ${zwei(p)} €. Wie viel (in €) kostet das in einem Jahr mit 365 Tagen?`,
+      correct: r2(w * p), tolerance: TOL,
+      hinweis: hinweisAus(m3Fehler(k)),
+      tipps: ["Erst die Energie im Jahr in kWh: W = P · t · 365.", "Dann: Kosten = W · Preis je kWh."],
+      musterloesungHtml: `W = P · t · 365 = ${num(P / 1000, 3)} kW · ${t} h · 365 = ${num(w, 2)} kWh<br>Kosten = ${num(w, 2)} kWh · ${zwei(p)} €/kWh = <strong>${zwei(w * p)} €</strong>`,
+    };
+  },
+};
+
 // ---------- S1: Fläche für einen Verbrauch (Umkehraufgabe, mit Probe) ----------
 
 function s1Fehler({ w, p }) {
@@ -176,7 +240,7 @@ const S1 = {
       correct: r2(a), tolerance: TOL,
       hinweis: hinweisAus(s1Fehler(k)),
       tipps: ["W_Jahr = 1000 kWh/m² · A · η — stell nach A um.", "A = W_Jahr : (1000 kWh/m² · η)"],
-      musterloesungHtml: `A = ${bruch("W<sub>Jahr</sub>", "1000 kWh/m² · η")} = ${bruch(w + " kWh", "1000 kWh/m² · " + num(p / 100, 2))} = <strong>${zwei(a)} m²</strong><br>Probe: 1000 kWh/m² · ${zwei(a)} m² · ${num(p / 100, 2)} = ${num(1000 * a * p / 100, 1)} kWh ✓`,
+      musterloesungHtml: `A = ${bruch("W<sub>Jahr</sub>", "1000 kWh/m² · η")} = ${bruch(w + " kWh", "1000 kWh/m² · " + num(p / 100, 2))} = <strong>${kurz(a)} m²</strong><br>Probe: 1000 kWh/m² · ${kurz(a)} m² · ${num(p / 100, 2)} = ${num(1000 * a * p / 100, 1)} kWh ✓`,
     };
   },
 };
@@ -211,7 +275,44 @@ const S2 = {
         { name: "zurück in kWh", soll: 0.75 * w, toleranz: TOL, platzhalter: "W_nutz", hinweis: hinweisAus(F.Z) },
       ],
       tipps: ["W = m · g · h mit m in kg, dann in kWh umrechnen: 1 kWh = 3.600.000 J.", "Zurück kommt 0,75 · W."],
-      musterloesungHtml: `m = ${num(v, 0)} m³ · 1000 kg/m³ = ${num(v * 1000, 0)} kg<br>W = m · g · h = ${num(v * 1000, 0)} kg · 9,81 N/kg · ${h} m = ${num(v * 1000 * G * h, 0)} J = ${bruch(num(v * 1000 * G * h, 0) + " J", "3.600.000 J/kWh")} = <strong>${zwei(w)} kWh</strong><br>zurück: 0,75 · ${zwei(w)} kWh = <strong>${zwei(0.75 * w)} kWh</strong>`,
+      musterloesungHtml: `m = ${num(v, 0)} m³ · 1000 kg/m³ = ${num(v * 1000, 0)} kg<br>W = m · g · h = ${num(v * 1000, 0)} kg · 9,81 N/kg · ${h} m = ${num(v * 1000 * G * h, 0)} J = ${bruch(num(v * 1000 * G * h, 0) + " J", "3.600.000 J/kWh")} = <strong>${kurz(w)} kWh</strong><br>zurück: 0,75 · ${kurz(w)} kWh = <strong>${kurz(0.75 * w)} kWh</strong>`,
+    };
+  },
+};
+
+// ---------- S3: Zeit aus Kosten (Umkehraufgabe, mit Probe) ----------
+
+function s3Fehler({ P, k, p }) {
+  const w = k / p;
+  return [
+    [w, "Das ist die Energie in kWh. Sie ist noch durch die Leistung zu teilen: t = W : P."],
+    [w / P, "Die Leistung in kW einsetzen: 1 kW = 1000 W."],
+    [(w * P) / 1000, "Mit der Leistung malgenommen statt durch sie geteilt: t = W : P."],
+    [(k * p) / (P / 1000), "Mit dem Preis malgenommen statt durch ihn geteilt: W = Kosten : Preis je kWh."],
+  ];
+}
+const S3_GERAETE = [["der Spielkonsole", 200], ["dem Computer", 150], ["dem Fernseher", 100], ["dem Heizlüfter", 2000], ["dem Beamer", 250], ["der Bohrmaschine", 800], ["dem Staubsauger", 600]];
+const S3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const [womit, P] of S3_GERAETE) for (const p of [0.3, 0.32, 0.35, 0.4]) for (const w of [2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24]) {
+    const t = (1000 * w) / P;
+    if (glatt(w * p, 2) && glatt(t, 1) && t >= 1 && t <= 100) l.push({ womit, P, p, k: r2(w * p) });
+  }
+  return l;
+});
+const S3 = {
+  schwierigkeit: "schwierig",
+  titel: "Wie viele Stunden für dieses Geld?",
+  abschnitt: "sec-haushalt",
+  generate() {
+    const x = ohneKollision(S3_KANDIDATEN(), (x) => werteVon((1000 * x.k) / (x.p * x.P), s3Fehler(x)), 0.02);
+    const { womit, P, p, k } = x, w = k / p, t = (1000 * w) / P;
+    return {
+      promptHtml: `Mit ${womit} (${P} W) sollen im Monat höchstens ${zwei(k)} € Stromkosten entstehen. 1 kWh kostet ${zwei(p)} €. Wie viele Stunden (in h) darf das Gerät im Monat laufen?`,
+      correct: r2(t), tolerance: TOL,
+      hinweis: hinweisAus(s3Fehler(x)),
+      tipps: ["Rechne rückwärts: Wie viele kWh bekommt man für das Geld?", "W = Kosten : Preis je kWh, dann t = W : P mit P in kW."],
+      musterloesungHtml: `W = ${bruch("Kosten", "Preis je kWh")} = ${bruch(zwei(k) + " €", zwei(p) + " €/kWh")} = ${num(w, 1)} kWh<br>t = ${bruch("W", "P")} = ${bruch(num(w, 1) + " kWh", num(P / 1000, 3) + " kW")} = <strong>${num(t, 1)} h</strong><br>Probe: ${num(P / 1000, 3)} kW · ${num(t, 1)} h · ${zwei(p)} €/kWh = ${zwei((P / 1000) * t * p)} € ✓`,
     };
   },
 };
@@ -281,10 +382,46 @@ const K2 = {
         { name: "kg CO₂ je kWh", soll: kg, toleranz: TOL, platzhalter: "kg/kWh", hinweis: hinweisAus(F.K) },
       ],
       tipps: ["Aus 12 g Kohlenstoff werden 44 g CO₂ — also mal 44 : 12.", `In einer Stunde liefert das Kraftwerk ${P} MW · 1 h = ${num(P * 1000, 0)} kWh.`],
-      musterloesungHtml: `Kohlenstoff: 0,3 · ${mk} t = ${num(mc, 1)} t; CO₂: ${num(mc, 1)} t · ${bruch("44", "12")} = <strong>${zwei(co2)} t</strong><br>` +
-        `elektrische Energie in 1 h: ${P} MW · 1 h = ${num(P * 1000, 0)} kWh; ${bruch(num(co2 * 1000, 0) + " kg", num(P * 1000, 0) + " kWh")} = <strong>${zwei(kg)} kg je kWh</strong>`,
+      musterloesungHtml: `Kohlenstoff: 0,3 · ${mk} t = ${num(mc, 1)} t; CO₂: ${num(mc, 1)} t · ${bruch("44", "12")} = <strong>${kurz(co2)} t</strong><br>` +
+        `elektrische Energie in 1 h: ${P} MW · 1 h = ${num(P * 1000, 0)} kWh; ${bruch(num(co2 * 1000, 0) + " kg", num(P * 1000, 0) + " kWh")} = <strong>${kurz(kg)} kg je kWh</strong>`,
     };
   },
 };
 
-export const AUFGABEN = [E1, E2, M1, M2, S1, S2, K1, K2];
+// ---------- K3: Alte und neue Heizungspumpe ----------
+
+function k3Fehler({ alt, neu, h, p, preis }) {
+  const w = ((alt - neu) * h) / 1000, e = w * p;
+  return {
+    E: [[(alt * h * p) / 1000, "Das sind die Kosten der alten Pumpe. Gespart wird nur der Unterschied zur neuen."], [w, "Das sind die gesparten Kilowattstunden. Jede kostet noch ihren Preis."], [e * 1000, "Die Leistung in kW einsetzen: 1 kW = 1000 W."]],
+    J: [[e / preis, "Umgekehrt: Zeit = Kaufpreis : Ersparnis je Jahr."], [preis / ((alt * h * p) / 1000), "Teile durch die Ersparnis je Jahr, nicht durch die Kosten der alten Pumpe."], [preis / w, "Teile durch die Ersparnis in €, nicht durch die gesparten Kilowattstunden."]],
+  };
+}
+const K3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const alt of [60, 70, 80, 90, 100]) for (const neu of [10, 15, 20]) for (const h of [4000, 5000, 6000]) for (const p of [0.3, 0.32, 0.35, 0.4]) for (const preis of [240, 280, 300, 320, 350, 360, 400, 420, 450, 480]) {
+    const e = ((alt - neu) * h * p) / 1000, j = preis / e, F = k3Fehler({ alt, neu, h, p, preis });
+    if (glatt(e, 2) && glatt(j, 1) && j >= 2 && j <= 8 && verschieden([e, ...F.E.map((x) => x[0])], 0.02) && verschieden([j, ...F.J.map((x) => x[0])], 0.12)) l.push({ alt, neu, h, p, preis });
+  }
+  return l;
+});
+const K3 = {
+  schwierigkeit: "komplex",
+  titel: "Lohnt sich die neue Pumpe?",
+  abschnitt: "sec-haushalt",
+  generate() {
+    const k = pick(K3_KANDIDATEN()), { alt, neu, h, p, preis } = k, w = ((alt - neu) * h) / 1000, e = w * p, j = preis / e, F = k3Fehler(k);
+    return {
+      promptHtml: `Die alte Heizungspumpe eines Hauses hat ${alt} W, eine neue schafft dasselbe mit ${neu} W. Die Pumpe läuft im Jahr ${h} Stunden, 1 kWh kostet ${zwei(p)} €. Die neue Pumpe kostet mit Einbau ${preis} €. Wie viel (in €) spart sie im Jahr, und nach wie vielen Jahren hat sie ihren Kaufpreis eingespart?`,
+      felder: [
+        { name: "Ersparnis im Jahr in €", soll: r2(e), toleranz: TOL, platzhalter: "€", hinweis: hinweisAus(F.E) },
+        { name: "Zeit in Jahren", soll: r2(j), toleranz: 0.051, platzhalter: "Jahre", hinweis: hinweisAus(F.J, 0.051) },
+      ],
+      tipps: ["Gespart wird der Unterschied der Leistungen — in kW, mal die Stunden im Jahr, mal den Preis.", "Zeit = Kaufpreis : Ersparnis je Jahr"],
+      musterloesungHtml: `Unterschied: ${alt} W − ${neu} W = ${alt - neu} W = ${num((alt - neu) / 1000, 3)} kW<br>W = ${num((alt - neu) / 1000, 3)} kW · ${h} h = ${num(w, 1)} kWh im Jahr; Ersparnis: ${num(w, 1)} kWh · ${zwei(p)} €/kWh = <strong>${zwei(e)} €</strong><br>` +
+        `Zeit: ${bruch(preis + " €", zwei(e) + " € je Jahr")} = <strong>${num(j, 1)} Jahre</strong> — danach spart sie jedes Jahr weiter, und das Kraftwerk muss ${num(w, 1)} kWh weniger bereitstellen.`,
+    };
+  },
+};
+
+export const AUFGABEN = [E1, E2, E3, M1, M2, M3, S1, S2, S3, K1, K2, K3];

@@ -8,8 +8,8 @@
 //   3. MASCHINEN: E_zu = W + E_ab, Bänder im selben Maßstab, Kolben und Kurbel hängen starr zusammen.
 //   4. ENTROPIE: S = E : T, Balken, Vorzeichen der Änderung.
 //   5. GRENZE: Flächen T · S im Diagramm sind die Energien der Bilanz, η_max = 1 − T_k : T_h.
-//   6. STIRLING (optional): p · V ~ T in jeder Stellung, die gezeichnete Schleife hat die angegebene Fläche (gegen ln 2 gerechnet).
-//   7. WÄRMEPUMPE (optional): Energie- und Entropiebilanz, Bänder.
+//   6. WÄRMEPUMPE: Energie- und Entropiebilanz, Bänder, Pfeile vom Kalten zum Warmen.
+//   7. STIRLING (optional): p · V ~ T in jeder Stellung, die gezeichnete Schleife hat die angegebene Fläche (gegen ln 2 gerechnet).
 //   Dazu die Beispiele, die Tabelle, die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst und der Dunkelmodus.
 
 "use strict";
@@ -167,7 +167,7 @@ async function grenze(page) {
   }
 }
 
-// ════════════════ 6. Stirling (optional) ════════════════
+// ════════════════ 7. Stirling (optional) ════════════════
 
 async function stirling(page) {
   for (const [phi, Th] of [[0, 600], [40, 600], [90, 600], [130, 900], [180, 400], [220, 750], [270, 600], [320, 900], [350, 400]]) {
@@ -195,7 +195,7 @@ async function stirling(page) {
   }
 }
 
-// ════════════════ 7. Wärmepumpe (optional) ════════════════
+// ════════════════ 6. Wärmepumpe ════════════════
 
 async function pumpe(page) {
   for (const [art, Th, Tk] of [["pumpe", 308, 273], ["schrank", 303, 283], ["pumpe", 333, 258], ["schrank", 308, 258], ["pumpe", 303, 283]]) {
@@ -204,11 +204,13 @@ async function pumpe(page) {
     pruefe(nahe(warm, 1 + kalt, 0.002), `${wo}: ${kalt.toFixed(2)} + 1 ist nicht ${warm.toFixed(2)}`);
     pruefe(nahe(s["band-strom"][0].y, s["band-warm"][0].y, 0.02) && nahe(s["band-kalt"][0].y, s["band-strom"][0].y + m, 0.02), `${wo}: die Bänder schließen nicht aneinander an`);
     pruefe(nahe(warm, 0.45 * (Th / (Th - Tk)), 0.003), `${wo}: die Leistungszahl ist ${warm.toFixed(2)}`);
+    // Alle drei Pfeile zeigen zur Maschine hin oder von ihr weg nach rechts, also vom Kalten zum Warmen, und liegen in ihrem Band.
+    for (const [p, bd] of [["pfeil-kalt", "band-kalt"], ["pfeil-strom", "band-strom"], ["pfeil-warm", "band-warm"]]) { const q = s[p][0], r = s[bd][0]; pruefe(q.x2 > q.x1 + 20 && nahe(q.y1, r.y + r.height / 2, 0.05) && nahe(q.y1, q.y2, 0.01) && q.x1 >= r.x && q.x2 <= r.x + r.width, `${wo}: ${p} liegt nicht in seinem Band oder zeigt falsch`); }
     // Entropie: Auf der warmen Seite kommt nie weniger an, als auf der kalten aufgenommen wurde; beim Grenzfall genau gleich viel.
     const max = Th / (Th - Tk);
     pruefe(warm / Th > kalt / Tk && nahe(max / Th, (max - 1) / Tk, 1e-9), `${wo}: die Entropie nähme ab`);
     const b = await textVon(page, "#wp-bilanz"), t = await textVon(page, "#wp-text"), bild = await page.evaluate(() => document.querySelector("#wp-mount").textContent);
-    enthaelt(b, `≈ ${de(max)};`, wo); enthaelt(b, `Leistungszahl ≈ ${de(warm)}`, wo); enthaelt(b, `werden ${de(warm)} kWh auf der warmen Seite, ${de(kalt)} kWh davon`, wo);
+    pruefe(new RegExp(`[=≈] ${de(max)} übliche Anlage`).test(b), `${wo}: höchstens möglich sind ${de(max)} — „${b.slice(0, 120)}“`); enthaelt(b, `Leistungszahl ≈ ${de(warm)}`, wo); enthaelt(b, `kommen ${de(warm)} kWh an: 1 kWh vom Antrieb und ${de(kalt)} kWh von der kalten Seite`, wo);
     enthaelt(bild, art === "pumpe" ? `an die Heizung: ${de(warm)} kWh` : `aus dem Innenraum: ${de(kalt)} kWh`, wo);
     enthaelt(t, art === "pumpe" ? "Je kleiner der Temperaturunterschied" : "Bei offener Tür wird die Küche also wärmer", wo);
   }
@@ -233,7 +235,8 @@ async function beispiele(page) {
   await hat("sec-grenze", "beispiel-box", [`≈ ${de(e, 3)} = ${de(100 * e, 1)} %`, `0,45 : 0,653 ≈ ${de(45 / e, 0)} %`, `≈ ${de((1000 * 303) / 873, 0)} kJ`]);
   await hat("sec-grenze", "achtung-box", [`1 − 30 : 600 = ${de(100 * (1 - 30 / 600), 0)} %`]);
   await hat("sec-stirling", "beispiel-box", ["bei 1 l und 300 K 2 bar", "bei 1 l und 600 K 4 bar", "bei 2 l und 600 K 2 bar", `rund ${de(2 * Math.log(2))} bar · l, also etwa ${de(200 * Math.log(2), 0)} J`]);
-  await hat("sec-waermepumpe", "beispiel-box", [`8000 kWh : 4 = ${de(2000)} kWh`, `${de(6000)} kWh kommen aus der Umgebung`]);
+  await hat("sec-waermepumpe", "beispiel-box", [`8000 kWh : 4 = ${de(2000)} kWh`, `${de(6000)} kWh kommen aus der Umgebung`, `8000 kWh : 0,95 ≈ ${de(8000 / 0.95, 0)} kWh Gas`, `2000 kWh : 0,5 = ${de(2000 / 0.5)} kWh Gas`]);
+  await hat("sec-waermepumpe", "achtung-box", ["macht aus 1 kWh nicht 4 kWh", "3 kWh + 1 kWh = 4 kWh"]);
 }
 
 // ════════════════ Kontrollfragen ════════════════
@@ -253,8 +256,8 @@ async function quizze(page) {
 // ════════════════ Aufgaben ════════════════
 
 const RUNDEN = 20;
-// werkzeug-streuung.js mit 20 Zügen: n ≈ 165, 42, 70, 21, 306, 262, 337, 49
-const SCHRANKE = [14, 10, 11, 7, 15, 15, 15, 10];
+// werkzeug-streuung.js mit 20 Zügen: n ≈ 165, 42, 102, 70, 21, 109, 306, 262, 132, 337, 49, 1742
+const SCHRANKE = [14, 10, 12, 11, 7, 13, 15, 15, 13, 15, 10, 17];
 async function aufgaben(page) {
   const auf = [
     ["E1 Wirkungsgrad", (f) => {
@@ -268,6 +271,12 @@ async function aufgaben(page) {
       if (!m) return null;
       const c = z(m[1]), E = z(m[2]), T = c + 273;
       return { richtig: (E * 1000) / T, toleranz: 0.021, falsch: [[c > 0 ? (E * 1000) / c : NaN, "Rechne in Kelvin"], [E / T, "Kilojoule je Kelvin"], [E * T, "Geteilt, nicht malgenommen"]].filter((x) => Number.isFinite(x[0])) };
+    }],
+    ["E3 Strom", (f) => {
+      const m = f.match(/braucht im Jahr ([\d.]+) kWh zum Heizen\. .* Leistungszahl ([\d,]+) liefert/);
+      if (!m) return null;
+      const Q = z(m[1]), n = z(m[2]), W = Q / n;
+      return { richtig: W, toleranz: 1.1, falsch: [[Q * n, "Umgekehrt"], [Q - W, "der Teil aus der Umgebung"], [Q / (n + 1), "durch die Leistungszahl selbst"], [Q / (n - 1), "mit der elektrischen"]] };
     }],
     ["M1 Ball", (f) => {
       const m = f.match(/\(([\d,]+) kg\) fällt aus ([\d,]+) m Höhe und springt wieder ([\d,]+) m hoch/);
@@ -285,6 +294,12 @@ async function aufgaben(page) {
       const p = (100 * passt) / alle;
       return { felder: [alle, p], toleranz: 1e-6, falschFelder: [[0, 2 * n, "Nicht mal, sondern hoch"], ...(n === 4 ? [] : [[0, n * n, "nicht N hoch 2"]]), [0, alle / 2, "Eine Verdopplung fehlt"], [1, (100 * passt) / (2 * n), "nicht 2 · N"], [1, p / 100, "Das ist die Dezimalzahl"], [1, gut === 2 ? p / 2 : 2 * p, gut === 2 ? "Es gibt zwei solche" : "Nur eine Verteilung"]] };
     }],
+    ["M3 Kühlgerät", (f) => {
+      const m = f.match(/an einem Tag ([\d,]+) kWh elektrische Energie auf und gibt ([\d,]+) kWh an/);
+      if (!m) return null;
+      const W = z(m[1]), w = z(m[2]), k = w - W;
+      return { felder: [k, w / W], toleranz: 1e-6, falschFelder: [[0, w + W, "Abziehen"], [0, w, "an die warme Seite geht"], [1, W / w, "Umgekehrt"], [1, k / W, "nimmt die warme Seite"], [1, k, "nicht abziehen"]] };
+    }],
     ["S1 Neue Entropie", (f) => {
       const m = f.match(/mit (\d+) °C gibt ([\d.,]+) kJ an .+? mit (−?\d+) °C ab/);
       if (!m) return null;
@@ -296,6 +311,13 @@ async function aufgaben(page) {
       if (!m) return null;
       const h = z(m[1]), k = Number(m[2]), E = z(m[3]), S = E / (h + 273), ab = S * (k + 273), eta = (100 * (E - ab)) / E;
       return { felder: [eta, ab], toleranz: 1e-6, falschFelder: [[0, 100 * (1 - k / h), "Rechne in Kelvin"], [0, 100 - eta, "mindestens Abwärme"], [0, 100 * ((h + 273) / (k + 273) - 1), "Temperatur der heißen Seite"], [0, eta / 100, "Das ist die Dezimalzahl"], [1, E - ab, "größte mögliche Arbeit"], [1, E * (1 - k / h), "Rechne in Kelvin"]] };
+    }],
+    ["S3 Leistungszahl", (f) => {
+      const m = f.match(/mit (−?\d+) °C und liefert sie bei (\d+) °C .* erreicht (\d+) % davon/);
+      if (!m) return null;
+      // Aus der Entropiebilanz: Für 1 J auf der warmen Seite kommen höchstens T_k : T_h von der kalten; der Rest ist Antrieb.
+      const k = z(m[1]), h = Number(m[2]), a = Number(m[3]) / 100, kalt = (k + 273) / (h + 273), n = 1 / (1 - kalt);
+      return { felder: [n, a * n], toleranz: 1e-6, falschFelder: [...(k === 0 ? [] : [[0, h / (h - k), "die Kelvin-Temperatur"]]), [0, n - 1, "der warmen Seite"], [0, 1 / n, "Wirkungsgrad einer thermischen"], [0, 1 / kalt, "durch den Temperaturunterschied"], [1, n, "nur einen Teil davon"], [1, n / a, "malnehmen, nicht teilen"]] };
     }],
     ["K1 Kraftwerk", (f) => {
       const m = f.match(/in jeder Sekunde ([\d.,]+) MJ elektrische Energie; sein Wirkungsgrad ist ([\d,]+) %\. .* um (\d+) K erwärmen/);
@@ -310,6 +332,13 @@ async function aufgaben(page) {
       pruefe(nahe(1 - Tk / Th, eta, 1e-9), "K2: die Probe geht nicht auf");
       return { felder: [Th, Th - 273, W], toleranz: 1e-6, falschFelder: [[0, Tk / eta, "Anteil der Abwärme"], [0, Tk * (1 + eta), "Löse"], [0, k / (1 - eta), "Rechne in Kelvin"], [1, Th, "Temperatur in Kelvin"], [1, Th + 273, "nicht addieren"], [2, eta * E, "nur 60 %"], [2, 0.6 * E, "nicht von der ganzen"], [2, E * (1 - eta), "die Abwärme im besten Fall"]] };
     }],
+    ["K3 Wärmepumpe oder Kessel", (f) => {
+      const m = f.match(/braucht im Jahr ([\d.]+) kWh zum Heizen\. .* Leistungszahl ([\d,]+), eine Kilowattstunde Strom kostet ([\d,]+) €\. .* Wirkungsgrad (\d+) %, eine Kilowattstunde Gas kostet ([\d,]+) €/);
+      if (!m) return null;
+      const Q = z(m[1]), n = z(m[2]), s = z(m[3]), eta = Number(m[4]) / 100, gp = z(m[5]), W = Q / n, G = Q / eta;
+      pruefe(G * gp > W * s, "K3: die Wärmepumpe wäre teurer");
+      return { felder: [W, G, G * gp - W * s], toleranz: 1e-6, falschFelder: [[0, Q * n, "Teilen"], [0, Q - W, "der Teil aus der Umgebung"], [1, Q * eta, "Umgekehrt"], [1, Q, "kommen nur"], [2, G * gp, "Das sind die Gaskosten"], [2, W * s, "Das sind die Stromkosten"], [2, G * gp - Q * s, "nicht die ganze Heizenergie"]] };
+    }],
   ];
   for (let i = 0; i < auf.length; i++) {
     const [name, deute] = auf[i];
@@ -319,15 +348,15 @@ async function aufgaben(page) {
 
 // ════════════════ Gerüst ════════════════
 
-const ABSCHNITTE = ["sec-irreversibel", "sec-zufall", "sec-maschinen", "sec-entropie", "sec-grenze", "sec-stirling", "sec-waermepumpe"];
+const ABSCHNITTE = ["sec-irreversibel", "sec-zufall", "sec-maschinen", "sec-entropie", "sec-grenze", "sec-waermepumpe", "sec-stirling"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
     seite: SEITE, abschnitte: ABSCHNITTE, ziele: 7, brot: "2. Energieumwandlungen",
     klasse: 10, einheit: "waermetransporte", einheitKarte: "1. Wärmetransporte und ihre Beeinflussung", praefix: "wt",
     karten: [["physik/klasse-10/waermetransporte/index.html", "energieumwandlungen.html", "2. Energieumwandlungen"]],
-    optional: ["sec-stirling", "sec-waermepumpe"], optionalKaesten: ["Stirlingmotor", "Kühlschrank und Wärmepumpe"],
-    nurOptional: /Stirling|Wärmepumpe|Kühlschr|Leistungszahl|Verdränger|p-V-Diagramm|Versuch(?:e)? von (?:Mayer|Joule)/,
-    formeln: ["Unumkehrbare Vorgänge", "Thermische Maschinen", "Entropie", "Höchstmöglicher Wirkungsgrad"],
+    optional: ["sec-stirling"], optionalKaesten: ["Stirlingmotor"],
+    nurOptional: /Stirling|Verdränger|p-V-Diagramm|Versuch(?:e)? von (?:Mayer|Joule)/,
+    formeln: ["Unumkehrbare Vorgänge", "Thermische Maschinen", "Entropie", "Höchstmöglicher Wirkungsgrad", "Kühlschrank und Wärmepumpe", "Leistungszahl"],
     groessen: [["W", /verrichten damit Arbeit W/], ["η", /Der Wirkungsgrad η/], ["S", /die Entropie S\./], ["J/K", /Joule je Kelvin \(J\/K\)/], ["N Teilchen", /alle N Teilchen sind links/], ["Abwärme", /als Abwärme ab/], ["Leistungszahl", /sagt die Leistungszahl/]],
   });
   // Kein Vorgriff: keine Integrale und kein Logarithmus für die Arbeit des Stirlingmotors, kein „Carnot-Prozess“.
