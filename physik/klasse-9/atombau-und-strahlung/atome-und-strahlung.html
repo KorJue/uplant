@@ -37,6 +37,8 @@
       <li>die <span class="term">Energiedosis</span> in Gray und die <span class="term">Äquivalenzdosis</span> in Sievert berechnen und erklären, warum α-Strahlung stärker zählt</li>
       <li><span class="term">Frühschäden</span> und <span class="term">Spätschäden</span> unterscheiden und das zusätzliche Krebsrisiko einer Dosis abschätzen</li>
       <li>die Regeln des <span class="term">Strahlenschutzes</span> anwenden: Abstand, Abschirmung, Aufenthaltsdauer</li>
+      <li>mit der <span class="term">Radiokarbonmethode</span> abschätzen, wie alt ein Fund ist</li>
+      <li>Nutzen und Gefahren ionisierender Strahlung in der <span class="term">Medizin</span> abwägen und einer Frage dazu selbst nachgehen</li>
     </ul>
     <p class="hinweis-box">💡 Du brauchst das <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Teilchenmodell</a> aus der Klasse 8, aus der Mathematik den <a href="../../../mathematik/grundwissen-5-10/02-geometrie/10-kreisberechnungen/index.html#sec-flaeche">Flächeninhalt des Kreises</a>, <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-begriff">Potenzen</a> und das <a href="../../../mathematik/grundwissen-5-10/03-daten-und-zufall/02-zufall-und-wahrscheinlichkeit/index.html#sec-grosse-zahlen">Gesetz der großen Zahlen</a>.</p>
   </section>
@@ -68,6 +70,7 @@
       <span class="box-label">Achtung — die Zeichnung ist nicht maßstäblich</span>
       Im Modell ist der Kern höchstens 20-mal kleiner als das Atom, damit man überhaupt Treffer sieht. Beim echten Atom wären es 100.000-mal — der Kern wäre nicht zu sehen, und unter Milliarden Teilchen träfe kaum eines. Rutherford brauchte deshalb eine Folie aus Tausenden Lagen von Atomen und sehr viele Teilchen.
     </div>
+    <p class="hinweis-box">💡 Abgestoßen wird ein α-Teilchen, ohne dass es den Kern berührt. Um jede Ladung herum ist ein <span class="term">elektrisches Feld</span>, so wie um einen Magneten ein Magnetfeld: An jeder Stelle steht fest, welche Kraft dort auf ein geladenes Teilchen wirkt. <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-felder">Felder</a> kennst du aus der Klasse 8.</p>
     <div class="quiz" id="quiz-streuversuch"></div>
   </section>
 
@@ -342,13 +345,112 @@
       <span class="box-label">Achtung — doppelter Abstand, ein Viertel der Dosis</span>
       Wie das Licht einer Lampe verteilt sich die Strahlung bei doppeltem Abstand auf eine Fläche, die doppelt so breit und doppelt so hoch ist — also viermal so groß. Die Dosisleistung sinkt deshalb auf ein Viertel, nicht auf die Hälfte. Abstand ist deshalb der wirksamste und billigste Schutz.
     </div>
-    <p class="hinweis-box">💡 Strahlung in der Medizin: Röntgenbilder zeigen Knochen, Strahlentherapie zerstört Krebszellen, und radioaktive Stoffe mit kurzer Halbwertszeit machen sichtbar, wie Organe arbeiten. Auch hier gilt: so wenig Dosis wie möglich, so viel wie nötig.</p>
+    <p class="hinweis-box">💡 Dieselben Regeln schützen auch dort, wo man Strahlung absichtlich benutzt: Beim Röntgen geht das Personal aus dem Raum, und Aufnahmen sind so kurz wie möglich. Warum man Menschen überhaupt bestrahlt, steht in Abschnitt 11.</p>
     <div class="quiz" id="quiz-strahlenschutz"></div>
+  </section>
+
+  <!-- 10. Radiokarbonmethode -->
+  <section class="card" id="sec-radiokarbon">
+    <h2>10. Radiokarbonmethode: Wie alt ist ein Fund?</h2>
+    <p>Strahlung aus dem Weltall erzeugt in der Luft ständig neuen Kohlenstoff-14. Pflanzen nehmen ihn mit dem Kohlenstoffdioxid auf, Tiere und Menschen mit der Nahrung. Solange ein Lebewesen lebt, ist sein Kohlenstoff deshalb so zusammengesetzt wie der in der Luft. Nach dem Tod kommt nichts mehr dazu, und der Kohlenstoff-14 zerfällt mit der Halbwertszeit T = 5730 a. Der <span class="term">Anteil p</span> sagt, wie viel Prozent vom Kohlenstoff-14 eines lebenden Körpers noch da sind. Aus p liest man ab, wie alt ein Fund ist: Das ist die <span class="term">Radiokarbonmethode</span> (auch C-14-Methode). Die hohlen Punkte im Bild sind die Werte aus Abschnitt 6: 100 % am Anfang, 50 % nach T, 25 % nach 2 · T. Auch dazwischen zerfallen ständig Kerne, deshalb sind die Punkte glatt verbunden. Wähle einen Fund und such das Alter t, bei dem die Kurve den gemessenen Anteil trifft.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Fund:
+          <select id="rk-fund" class="eingabe" style="padding:0.4rem">
+            <option value="oetzi" selected>„Ötzi“, der Mann aus dem Eis (57 %)</option>
+            <option value="leinen">Leinen des Turiner Grabtuchs (92 %)</option>
+            <option value="holzkohle">Holzkohle aus der Chauvet-Höhle (1,9 %)</option>
+            <option value="steinkohle">Steinkohle (nichts messbar)</option>
+          </select>
+        </label>
+        <!-- Der Regler zählt Schritte: Jeder Fund hat seinen eigenen Ausschnitt der Zeitachse, sonst läge das Leinen im ersten
+             Zentimeter des Diagramms und die Holzkohle auf der Achse. -->
+        <label>Alter t: <input type="range" id="rk-t" min="0" max="120" step="1" value="20" style="vertical-align:middle;width:14rem"> <span id="rk-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="rk-mount"></div>
+      <div class="th-bilanz" id="rk-bilanz"></div>
+      <div id="rk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Radiokarbonmethode</span>
+      Lebewesen nehmen Kohlenstoff-14 auf, solange sie leben; danach halbiert er sich alle 5730 a. Aus dem Anteil p, der noch da ist, folgt das Alter: 50 % heißt 5730 a, 25 % heißt 2 · 5730 a = 11.460 a. Liegt p dazwischen, liegt auch das Alter dazwischen. Die Methode geht bei allem, was einmal gelebt hat — Holz, Knochen, Leinen, Samen —, und bis etwa 50.000 Jahre zurück.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Zerfälle zählen</span>
+      1 g Kohlenstoff aus lebendem Holz hat etwa 13,6 Zerfälle je Minute. Aus einem Balken gewinnt man 5 g Kohlenstoff und zählt 34 Zerfälle je Minute. Je Gramm sind das 34 : 5 = 6,8 Zerfälle je Minute, also p = 6,8 : 13,6 = 0,5 = 50 %. Das ist genau eine Halbwertszeit: Der Baum wurde vor etwa 5730 Jahren gefällt.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — kein Kohlenstoff-14 im Dinosaurier</span>
+      Nach 50.000 Jahren, fast neun Halbwertszeiten, sind nur noch etwa 0,2 % da — kaum noch zu messen. Dinosaurier starben vor 66 Millionen Jahren aus: Für sie taugt die Methode nicht, ebenso wenig für Steine und Metalle, die nie gelebt haben. Das Alter von Gestein bestimmt man mit Nukliden, die viel langsamer zerfallen, zum Beispiel mit Uran-238 (T = 4,5 Milliarden Jahre).
+    </div>
+    <p class="hinweis-box">💡 Der Anteil in der Luft war nicht zu allen Zeiten gleich. Deshalb vergleicht man mit Proben, deren Alter man auf das Jahr genau kennt: mit den Jahresringen alter Bäume. Diese Korrektur heißt <span class="term">Kalibrierung</span>; sie macht aus den gerechneten 4700 Jahren bei Ötzi etwa 5100 bis 5400 Jahre.</p>
+    <div class="quiz" id="quiz-radiokarbon"></div>
+  </section>
+
+  <!-- 11. Strahlung in der Medizin -->
+  <section class="card" id="sec-medizin">
+    <h2>11. Strahlung in der Medizin: Nutzen und Gefahren abwägen</h2>
+    <p>Ionisierende Strahlung schädigt Zellen — und hilft doch jeden Tag vielen Menschen. Die Medizin nutzt sie auf drei Wegen:</p>
+    <table class="as-tabelle links" id="mz-tabelle">
+      <tr><th>Weg</th><th>So geht es</th><th>Typische Dosis</th></tr>
+      <tr><td><strong>Bild von außen</strong><br>Röntgen, CT</td><td>Röntgenstrahlung durchdringt den Körper wie γ-Strahlung. Knochen halten mehr davon auf als Muskeln.</td><td>0,02 mSv (Lunge) bis 10 mSv (CT des Bauchs)</td></tr>
+      <tr><td><strong>Bild von innen</strong><br>Szintigrafie</td><td>Ein γ-Strahler mit kurzer Halbwertszeit wird gespritzt, meist Technetium-99m (T = 6 h). Er sammelt sich in einem Organ; die γ-Strahlung kommt aus dem Körper heraus und zeigt, wie das Organ arbeitet.</td><td>etwa 1 mSv (Schilddrüse) bis 4 mSv (Skelett)</td></tr>
+      <tr><td><strong>Heilen</strong><br>Strahlentherapie</td><td>Energiereiche Strahlung zerstört die Zellen eines Tumors, also einer Krebsgeschwulst.</td><td>etwa 60 Gy, aber nur im Tumor</td></tr>
+    </table>
+    <p>60 Gy im ganzen Körper wären tödlich. Wie trifft man den Tumor und schont das gesunde Gewebe davor und dahinter? Man bestrahlt aus mehreren Richtungen, die sich nur im Tumor kreuzen, und verteilt die Dosis auf viele Sitzungen, damit sich gesunde Zellen dazwischen erholen. Im Modell soll der Tumor zusammen 60 Gy bekommen; dass die Strahlung unterwegs schwächer wird, lassen wir weg. Stell ein, aus wie vielen Richtungen (n) und in wie vielen Sitzungen (s) bestrahlt wird.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <!-- Nur ungerade Zahlen: Bei gerader Zahl lägen sich je zwei Strahlen genau gegenüber, und das gesunde Gewebe auf
+             ihrem gemeinsamen Weg bekäme die doppelte Dosis. -->
+        <label>Richtungen n: <input type="range" id="mz-n" min="1" max="9" step="2" value="1" style="vertical-align:middle;width:8rem"> <span id="mz-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>Sitzungen s: <input type="range" id="mz-s" min="0" max="3" step="1" value="0" style="vertical-align:middle;width:7rem"> <span id="mz-s-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="mz-mount"></div>
+      <div class="th-bilanz" id="mz-bilanz"></div>
+      <div id="mz-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Nutzen und Gefahr abwägen</span>
+      Strahlung am Menschen ist nur erlaubt, wenn der Nutzen größer ist als das Risiko. Drei Fragen helfen beim Abwägen: Was bringt die Untersuchung oder Behandlung? Wie groß sind Dosis und Risiko? Geht es auch ohne ionisierende Strahlung, zum Beispiel mit Ultraschall? Und immer gilt: <strong>so viel Dosis wie nötig, so wenig wie möglich.</strong>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — lohnt sich die Szintigrafie?</span>
+      Petra soll wegen starker Knochenschmerzen eine Szintigrafie des Skeletts bekommen, Dosis 4 mSv = 0,004 Sv. Ihr Krebsrisiko steigt um 5 % · 0,004 = 0,02 %, das sind im Mittel 2 von 10.000 Menschen. Dagegen steht: Die Aufnahme kann eine Entzündung oder einen Tumor früh zeigen, und dann lässt er sich besser behandeln. Und die Strahlung ist bald vorbei: Nach 24 h = 4 · 6 h ist nur noch (½)⁴ = 6,25 % des Technetium-99m übrig.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — geröntgt heißt nicht radioaktiv</span>
+      Nach einer Röntgenaufnahme strahlt der Körper nicht: Die Strahlung war da und ist wieder weg, so wie Licht nach dem Ausschalten der Lampe. Nur bei der Szintigrafie ist für kurze Zeit ein radioaktiver Stoff im Körper — deshalb nimmt man einen mit kurzer Halbwertszeit.
+    </div>
+    <div class="quiz" id="quiz-medizin"></div>
+
+    <h3 id="sec-recherche">Dein Rechercheauftrag</h3>
+    <p>Wie Strahlung nützt und schadet, kannst du jetzt selbst untersuchen. Wähle ein Thema; darunter stehen eine Leitfrage, Stichwörter für die Suche und Stellen, die sich damit auskennen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Thema:
+          <select id="ra-thema" class="eingabe" style="padding:0.4rem">
+            <option value="radiokarbon" selected>Radiokarbonmethode</option>
+            <option value="szintigrafie">Szintigrafie der Schilddrüse</option>
+            <option value="therapie">Strahlentherapie bei Krebs</option>
+            <option value="radon">Radon in Wohnhäusern</option>
+            <option value="radium">Radium in Leuchtfarben</option>
+          </select>
+        </label>
+      </div>
+      <div id="ra-karte" class="as-auftrag" aria-live="polite"></div>
+    </div>
+    <ol class="as-schritte auftrag">
+      <li><strong>Sammeln:</strong> Such mindestens zwei Quellen, die nichts miteinander zu tun haben, und schreib dir auf, wo du was gefunden hast.</li>
+      <li><strong>Quellen prüfen:</strong> Wer schreibt das, und soll damit etwas verkauft werden? Wie alt ist der Text? Nennt er Messwerte mit Einheiten? Sagt die zweite Quelle dasselbe?</li>
+      <li><strong>Einordnen:</strong> Vergleiche jede Dosis, die du findest, mit der natürlichen Jahresdosis von 2,1 mSv und mit der Dosisleiter aus Abschnitt 8.</li>
+      <li><strong>Abwägen:</strong> Schreib je zwei Argumente für Nutzen und Gefahr auf, jedes mit einem Beleg: „Dafür spricht …, denn …“, „Dagegen spricht …, denn …“.</li>
+      <li><strong>Urteilen und vorstellen:</strong> Beantworte die Leitfrage in einem Satz und stell deine Antwort in drei Minuten vor. Diskutiert danach: Welches Argument hat überzeugt, welcher Beleg fehlt noch?</li>
+    </ol>
   </section>
 
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
-    <h2>10. Zusammenhänge</h2>
+    <h2>12. Zusammenhänge</h2>
     <ul class="vernetzung-liste">
       <li><strong>Baut auf:</strong> <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Dem Teilchenmodell</a> aus der Klasse 8 — jetzt bekommen die Teilchen einen inneren Aufbau aus Kern und Hülle.</li>
       <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/02-geometrie/10-kreisberechnungen/index.html#sec-flaeche">Dem Flächeninhalt des Kreises</a> — die Trefferwahrscheinlichkeit im Streuversuch ist ein Verhältnis zweier Kreisflächen.</li>
@@ -360,8 +462,8 @@
 
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
-    <h2>11. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Kern-Hülle-Modell, Nuklide und Isotope, Zählrate und Nullrate, die drei Strahlungsarten, Zerfallsgleichungen mit der Nuklidkarte, die Halbwertszeit, Energiedosis und Äquivalenzdosis, Früh- und Spätschäden und Strahlenschutz; Kernspaltung mit dem Massendefekt, Kettenreaktion, Kraftwerk und Abfall und die Kernfusion — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte der zweiten Seite stehen gestrichelt darin.</p>
+    <h2>13. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Kern-Hülle-Modell, Nuklide und Isotope, Zählrate und Nullrate, die drei Strahlungsarten, Zerfallsgleichungen mit der Nuklidkarte, die Halbwertszeit, Energiedosis und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz, Radiokarbonmethode und Strahlung in der Medizin; Kernspaltung mit dem Massendefekt, Kettenreaktion, Kraftwerk und Abfall und die Kernfusion — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte der zweiten Seite stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -369,8 +471,8 @@
 
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
-    <h2>12. Übungsaufgaben</h2>
-    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <h2>14. Übungsaufgaben</h2>
+    <p>Sechzehn Aufgaben auf vier Stufen, je vier auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 13,75. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -389,6 +491,8 @@
       <li data-abschnitt="sec-dosis">Ich kann die Energiedosis in Gray und die Äquivalenzdosis in Sievert berechnen und erklären, warum α-Strahlung stärker zählt.</li>
       <li data-abschnitt="sec-schaeden">Ich kann Früh- und Spätschäden unterscheiden und das zusätzliche Krebsrisiko einer Dosis abschätzen.</li>
       <li data-abschnitt="sec-strahlenschutz">Ich kann die Regeln des Strahlenschutzes anwenden: Abstand, Abschirmung, Aufenthaltsdauer.</li>
+      <li data-abschnitt="sec-radiokarbon">Ich kann mit der Radiokarbonmethode abschätzen, wie alt ein Fund ist.</li>
+      <li data-abschnitt="sec-medizin">Ich kann Nutzen und Gefahren ionisierender Strahlung in der Medizin abwägen und einer Frage dazu selbst nachgehen.</li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -404,6 +508,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="atome-und-strahlung.js?v=2"></script>
+<script type="module" src="atome-und-strahlung.js?v=3"></script>
 </body>
 </html>

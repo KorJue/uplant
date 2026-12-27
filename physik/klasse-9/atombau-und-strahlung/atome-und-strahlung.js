@@ -16,13 +16,18 @@
 //   9. Strahlenschutz: Dosisleistung, Abstand (1 : d² — begründet mit der doppelt so breiten und doppelt so hohen Fläche,
 //      nicht mit der Kugeloberfläche, die in der Mathematik erst in Klasse 10 kommt), Abschirmung mit Halbierung je
 //      Bleiplatte (dieselbe Modellzahl wie in Abschnitt 4: 1 cm Blei halbiert γ), Aufenthaltsdauer
+//  10. Radiokarbonmethode: das Alter zu einem gemessenen Anteil suchen. Nur hier sind die Punkte aus Abschnitt 6 zu einer
+//      Kurve verbunden — zum Ablesen; Exponentialfunktion und Logarithmus kommen erst in Klasse 10. Rechnen lässt sich das
+//      Alter für ganze Halbwertszeiten, sonst gibt man an, zwischen welchen es liegt.
+//  11. Medizin: Szintigrafie und Strahlentherapie, Nutzen und Gefahr abwägen, dazu der Rechercheauftrag (Lehrplan TF 5:
+//      „recherchieren über Radioaktivität“, „argumentieren und diskutieren über Nutzen und Gefahren“)
 // Die Abschnitte 7 bis 9 standen im Buch und zuerst auch hier auf der zweiten Seite; sie gehören zur Strahlung selbst
 // (Vorgabe des Projektinhabers), die zweite Seite beginnt deshalb mit der Kernspaltung.
 // Die Übungsaufgaben stehen in atome-und-strahlung-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { bruch, diagramm, linienzug, kurvePunkte, punkt, balken, pfeil, zufall, impulsZeiten, SYMBOL, NAME, nuklid } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./atome-und-strahlung-aufgaben.js?v=2";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { bruch, diagramm, linienzug, kurvePunkte, punkt, balken, pfeil, zufall, impulsZeiten, SYMBOL, NAME, nuklid } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./atome-und-strahlung-aufgaben.js?v=3";
 
 // „≈ “ vor einer gerundeten Zahl, nichts vor einer genauen — für Sätze wie „das sind 12,5 %“.
 const etwa = (x, st) => (zeichen(x, st) === "=" ? "" : "≈ ");
@@ -521,6 +526,116 @@ function renderStrahlenschutz() {
   setzeText("ss-text", `${d === 1 ? "In 1 m Abstand" : `In ${num(d, 1)} m Abstand`} ist die Dosisleistung ${d > 1 ? `${num(d * d, 2)}-mal kleiner als in 1 m` : d < 1 ? `${num(1 / (d * d), 2)}-mal so groß wie in 1 m` : "40 µSv/h"}${blei ? `, jede Bleiplatte halbiert sie noch einmal` : ""}. Wer kürzer bleibt, nimmt im selben Verhältnis weniger auf.`);
 }
 
+// ================= 10. Radiokarbonmethode =================
+
+export const T_C14 = 5730;
+// Gemessener Anteil in Prozent, wie ihn die Seite nennt (stellen = Nachkommastellen der Messung), dazu der Ausschnitt des
+// Diagramms. Quellen: Ötzi 4550 ± 19 a BP, kalibriert 3370–3100 v. Chr. (Kutschera u. a. 2014); Turiner Grabtuch 1260–1390
+// n. Chr. (Damon u. a. 1989); Chauvet-Höhle etwa 32.000 a BP, erste Besiedlung kalibriert vor 37.000 bis 33.500 Jahren
+// (Quiles u. a. 2016). BP rechnet mit der alten Halbwertszeit: p = e^(−BP : 8033).
+export const FUND = {
+  oetzi: { p: 57, stellen: 0, t0: 0, t1: 12000, xSchritt: 2000, ymax: 100, ySchritt: 25, was: "Bei Ötzi",
+    echt: "Mit der Korrektur über Jahresringe sind es etwa 5100 bis 5400 Jahre: Ötzi lebte in der Jungsteinzeit." },
+  leinen: { p: 92, stellen: 0, t0: 0, t1: 6000, xSchritt: 1000, ymax: 100, ySchritt: 25, was: "Beim Leinen",
+    echt: "Mit der Korrektur über Jahresringe wurde der Flachs für das Leinen zwischen 1260 und 1390 geerntet, also im Mittelalter." },
+  holzkohle: { p: 1.9, stellen: 1, t0: 20000, t1: 50000, xSchritt: 5000, ymax: 10, ySchritt: 2.5, was: "Bei der Holzkohle",
+    echt: "Mit der Korrektur sind es etwa 33.500 bis 37.000 Jahre: Mit dieser Kohle haben Menschen der Eiszeit an die Höhlenwand gemalt." },
+  steinkohle: { p: 0, stellen: 1, t0: 20000, t1: 50000, xSchritt: 5000, ymax: 10, ySchritt: 2.5, was: "Bei der Steinkohle", echt: "" },
+};
+const RK_SCHRITTE = 120;
+export const anteilC14 = (t) => 100 * 0.5 ** (t / T_C14);
+let rkFund = null;
+
+function renderRadiokarbon() {
+  const wer = wahl("rk-fund"), F = FUND[wer];
+  // Ein neuer Fund beginnt am linken Rand seiner Zeitachse: Das Alter soll gesucht werden, nicht schon dastehen.
+  if (rkFund !== null && rkFund !== wer) document.getElementById("rk-t").value = "0";
+  rkFund = wer;
+  const t = F.t0 + (reglerZahl("rk-t") * (F.t1 - F.t0)) / RK_SCHRITTE, p = anteilC14(t), k = Math.floor(t / T_C14 + 1e-9);
+  setzeText("rk-t-anzeige", `${num(t)} a`);
+  const svg = flaeche(600, 330, "Anteil des Kohlenstoff-14 über dem Alter");
+  const D = diagramm(svg, { name: "radiokarbon", x0: 70, y0: 34, b: 490, h: 236, xmin: F.t0, xmax: F.t1, ymin: 0, ymax: F.ymax, xSchritt: F.xSchritt, ySchritt: F.ySchritt, xStellen: 0, yStellen: 1, xName: "Alter t in a", yName: `Anteil p in %${F.ymax < 100 ? " (Ausschnitt unter 10 %)" : ""}` });
+  linienzug(D, kurvePunkte(anteilC14, F.t0, F.t1, 200), { class: "as-kurve", "data-rolle": "anteil" });
+  for (let j = 0; j * T_C14 <= F.t1; j++) if (j * T_C14 >= F.t0) punkt(D, j * T_C14, 100 / 2 ** j, "as-punkt hohl", { "data-rolle": "halbwertszeit", r: 4 });
+  if (F.p > 0) {
+    linienzug(D, [[F.t0, F.p], [F.t1, F.p]], { class: "as-kurve zwei extra", "data-rolle": "gemessen" });
+    // Rechts über der Linie: links läge der Text auf der Kurve.
+    D.g.appendChild(svgText(D.X(F.t1) - 4, D.Y(F.p) - 7, `gemessen: ${num(F.p, 1)} %`, { class: "as-orange-text", "text-anchor": "end" }));
+  } else D.g.appendChild(svgText(D.X(F.t1) - 4, D.Y(F.ymax) + 16, "gemessen: kein Kohlenstoff-14", { class: "as-orange-text", "text-anchor": "end" }));
+  linienzug(D, [[t, 0], [t, p]], { class: "as-hilfe", "data-rolle": "lot" });
+  punkt(D, t, p, "as-punkt", { "data-rolle": "jetzt" });
+  zeige("rk-mount", svg);
+  const passt = F.p > 0 && Math.abs(p - F.p) <= 0.5 * 10 ** -F.stellen;
+  setzeHtml("rk-bilanz",
+    `Kurve bei t = <strong data-rolle="t">${num(t)}</strong> a: p ${zeichen(p, 1)} <strong data-rolle="p">${num(p, 1)}</strong> % &nbsp; gemessen: ${F.p > 0 ? `<strong data-rolle="gemessen">${num(F.p, 1)}</strong> %` : "nichts"}<br>` +
+    `t liegt zwischen ${k} · 5730 a = <strong data-rolle="unten">${num(k * T_C14)}</strong> a und ${k + 1} · 5730 a = <strong data-rolle="oben">${num((k + 1) * T_C14)}</strong> a, also p zwischen ${num(100 / 2 ** k, 1)} % und ${zeichen(100 / 2 ** (k + 1), 1) === "=" ? "" : "etwa "}${num(100 / 2 ** (k + 1), 1)} %`);
+  setzeText("rk-text",
+    F.p === 0 ? `Nach ${num(t)} Jahren wären noch ${etwa(p, 1)}${num(p, 1)} % da. In Steinkohle misst man gar nichts mehr — die Pflanzen, aus denen sie entstand, wuchsen vor etwa 300 Millionen Jahren. Hier sagt die Methode nur: älter als 50.000 Jahre.`
+      : passt ? `Passt: ${F.was} führt der gemessene Anteil auf etwa ${num(t)} Jahre. ${F.echt}`
+        : p > F.p ? `Nach ${num(t)} Jahren wären noch ${etwa(p, 1)}${num(p, 1)} % da, gemessen ist weniger: Der Fund ist älter.`
+          : `Nach ${num(t)} Jahren wären nur noch ${etwa(p, 1)}${num(p, 1)} % da, gemessen ist mehr: Der Fund ist jünger.`);
+}
+
+// ================= 11. Strahlung in der Medizin =================
+
+export const TUMOR_GY = 60;
+export const SITZUNGEN = [1, 10, 20, 30];
+
+function renderMedizin() {
+  const n = reglerZahl("mz-n"), s = SITZUNGEN[reglerZahl("mz-s")];
+  setzeText("mz-n-anzeige", String(n));
+  setzeText("mz-s-anzeige", String(s));
+  const jeSitzung = TUMOR_GY / s, jeStrahl = jeSitzung / n, gesund = TUMOR_GY / n;
+  const svg = flaeche(600, 330, "Bestrahlung eines Tumors aus mehreren Richtungen");
+  const cx = 200, cy = 165, a = 150, b = 118, R = 20;
+  svg.appendChild(svgEl("ellipse", { cx, cy, rx: a, ry: b, class: "as-koerper grau", "data-rolle": "koerper" }));
+  // Jeder Strahl läuft ganz durch den Körper. Seine Deckkraft wächst mit der Dosis, die er mitbringt — im Tumor liegen alle
+  // übereinander. Die Strahlen sind so breit wie der Tumor.
+  for (let i = 0; i < n; i++) {
+    const w = -Math.PI / 2 + (2 * Math.PI * i) / n, ux = Math.cos(w), uy = Math.sin(w);
+    const L = 160, x1 = cx + ux * L, y1 = cy + uy * L, x2 = cx - ux * L, y2 = cy - uy * L;
+    svg.appendChild(svgEl("line", { x1: x1.toFixed(2), y1: y1.toFixed(2), x2: x2.toFixed(2), y2: y2.toFixed(2), class: "as-buendel", "stroke-width": 2 * R, "stroke-opacity": (0.12 + 0.6 / n).toFixed(3), "data-rolle": "strahl", "data-dosis": String(gesund) }));
+    pfeil(svg, x1, y1, cx + ux * (L - 34), cy + uy * (L - 34), "orange", { "data-rolle": "richtung" });
+  }
+  svg.appendChild(svgEl("circle", { cx, cy, r: R, class: "as-tumor", "data-rolle": "tumor" }));
+  // Rechts die Dosis als Säulen: im Tumor immer 60 Gy, auf jedem Strahlweg nur der n-te Teil.
+  const D = diagramm(svg, { name: "medizin", x0: 420, y0: 40, b: 160, h: 230, xmin: 0, xmax: 2, ymin: 0, ymax: 70, ySchritt: 10, yStellen: 0, xName: "", yName: "Dosis in Gy, alle Sitzungen" });
+  balken(D, 0.5, TUMOR_GY, 0.6, { class: "as-balken tumor", "data-rolle": "tumor" });
+  balken(D, 1.5, gesund, 0.6, { class: "as-balken alpha", "data-rolle": "gesund" });
+  D.g.appendChild(svgText(D.X(0.5), 288, "im Tumor", { class: "as-achsentext" }));
+  D.g.appendChild(svgText(D.X(1.5), 288, "auf dem Weg", { class: "as-achsentext" }));
+  D.g.appendChild(svgText(D.X(1.5), D.Y(gesund) - 6, `${etwa(gesund, 1)}${num(gesund, 1)}`, { class: "as-orange-text" }));
+  zeige("mz-mount", svg);
+  setzeHtml("mz-bilanz",
+    `je Sitzung im Tumor: 60 Gy : ${s} = <strong data-rolle="sitzung">${num(jeSitzung, 2)}</strong> Gy, davon je Strahl ${num(jeSitzung, 2)} Gy : ${n} ${zeichen(jeStrahl, 2)} <strong data-rolle="strahl">${num(jeStrahl, 2)}</strong> Gy<br>` +
+    `gesundes Gewebe auf dem Weg eines Strahls, alle Sitzungen: 60 Gy : ${n} ${zeichen(gesund, 1)} <strong data-rolle="gesund">${num(gesund, 1)}</strong> Gy`);
+  setzeText("mz-text", n === 1
+    ? `Aus einer einzigen Richtung bekommt das gesunde Gewebe vor und hinter dem Tumor genauso viel wie der Tumor selbst: 60 Gy. Nimm mehr Richtungen dazu.`
+    : `Alle ${n} Strahlen kreuzen sich im Tumor. Dicht daneben überlappen sich noch einige, weiter weg trifft nur einer. Im Tumor bleibt es bei 60 Gy, auf dem Weg eines Strahls sind es nur ${etwa(gesund, 1)}${num(gesund, 1)} Gy. ${s === 1 ? "Verteil die Dosis jetzt noch auf mehrere Sitzungen." : `In jeder der ${s} Sitzungen bekommt gesundes Gewebe dort nur ${etwa(jeStrahl, 2)}${num(jeStrahl, 2)} Gy und kann sich bis zur nächsten erholen.`}`);
+}
+
+// Die Themen des Rechercheauftrags: Leitfrage, Stichwörter, Stellen — keine Verweise nach außen, weil sich ihre Adressen ändern.
+export const RECHERCHE = {
+  radiokarbon: { frage: "Wie sicher weiß man, wann Ötzi gelebt hat?", worte: ["Radiokarbonmethode", "Kalibrierung", "Jahresringe", "Ötzi"], stellen: "Museen für Archäologie, Universitäten mit einem C-14-Labor",
+    zahlen: "das Alter mit seiner Unsicherheit (±) und die Masse der Probe, die man dafür braucht" },
+  szintigrafie: { frage: "Ist eine Szintigrafie der Schilddrüse die Strahlung wert?", worte: ["Szintigrafie", "Schilddrüse", "Technetium-99m", "Ultraschall"], stellen: "Bundesamt für Strahlenschutz, Kliniken für Nuklearmedizin",
+    zahlen: "die Dosis in mSv, die Halbwertszeit und wie viele Untersuchungen es im Jahr gibt" },
+  therapie: { frage: "Wie wird ein Tumor getroffen und das gesunde Gewebe geschont?", worte: ["Strahlentherapie", "Bestrahlungsplan", "Nebenwirkungen", "Protonentherapie"], stellen: "Krebsinformationsdienst des Deutschen Krebsforschungszentrums, Kliniken für Strahlentherapie",
+    zahlen: "die Dosis in Gy, die Zahl der Sitzungen und wie oft Nebenwirkungen auftreten" },
+  radon: { frage: "Muss man ein Wohnhaus vor Radon schützen?", worte: ["Radon", "Radonkarte", "Referenzwert", "Lüften"], stellen: "Bundesamt für Strahlenschutz, Landesamt für Umwelt Rheinland-Pfalz",
+    zahlen: "die Aktivität in Bq je Kubikmeter Luft bei dir in der Gegend und der Referenzwert" },
+  radium: { frage: "Warum hielt man Radium einmal für gesund?", worte: ["Radium", "Leuchtfarbe", "Zifferblatt", "Marie Curie"], stellen: "Bücher zur Geschichte der Physik, Technikmuseen, Bundesamt für Strahlenschutz",
+    zahlen: "die Halbwertszeit von Radium-226 und die Jahre, in denen Leuchtfarben mit Radium benutzt wurden" },
+};
+function renderRecherche() {
+  const R = RECHERCHE[wahl("ra-thema")];
+  setzeHtml("ra-karte",
+    `<p><strong>Leitfrage:</strong> <span data-rolle="frage">${R.frage}</span></p>` +
+    `<p><strong>Stichwörter:</strong> ${R.worte.map((w) => `<span class="as-stichwort">${w}</span>`).join(" ")}</p>` +
+    `<p><strong>Hier wissen Fachleute Bescheid:</strong> <span data-rolle="stellen">${R.stellen}</span></p>` +
+    `<p><strong>Diese Zahlen gehören in deine Antwort:</strong> <span data-rolle="zahlen">${R.zahlen}</span></p>`);
+}
+
 // ================= Kontrollfragen =================
 
 const QUIZZE = {
@@ -578,6 +693,18 @@ const QUIZZE = {
     correct: 1,
     explain: "Die Dosisleistung nimmt mit dem Quadrat des Abstands ab: Dreifacher Abstand heißt 3² = 9-mal kleiner. Ein Drittel wäre ein lineares Gesetz — Abstand wirkt stärker.",
   },
+  "quiz-radiokarbon": {
+    q: "In einem Knochen sind noch 40 % des Kohlenstoff-14 vorhanden (T = 5730 a). Wie alt ist er?",
+    options: ["Jünger als 5730 Jahre", "Genau 40 % von 5730 Jahren, also 2292 Jahre", "Älter als 11.460 Jahre", "Zwischen 5730 und 11.460 Jahre"],
+    correct: 3,
+    explain: "Nach einer Halbwertszeit (5730 a) wären noch 50 % da, nach zweien (11.460 a) noch 25 %. 40 % liegen dazwischen, also auch das Alter. Mit 40 % von 5730 a rechnet man so, als wäre die Halbwertszeit das Alter — dabei bedeutet weniger Kohlenstoff-14 ein höheres Alter.",
+  },
+  "quiz-medizin": {
+    q: "Ein Tumor wird aus 5 Richtungen bestrahlt und soll 60 Gy bekommen. Warum nicht einfach aus einer Richtung?",
+    options: ["Aus einer Richtung käme im Tumor nur ein Fünftel der Dosis an", "Das gesunde Gewebe auf dem Weg bekäme dann auch 60 Gy statt nur 12 Gy", "Der Tumor würde sonst radioaktiv", "Mehr Richtungen verkürzen die Halbwertszeit der Strahlung"],
+    correct: 1,
+    explain: "Im Tumor kommen immer 60 Gy zusammen. Auf dem Weg eines Strahls sind es bei 5 Richtungen nur 60 Gy : 5 = 12 Gy, bei einer einzigen aber die vollen 60 Gy. Radioaktiv wird durch die Bestrahlung nichts, und eine Halbwertszeit haben radioaktive Kerne, nicht die Strahlung.",
+  },
 };
 
 // ================= Start =================
@@ -592,6 +719,9 @@ const REGLER = [
   [["dq-e", "dq-m"], renderDosis],
   [["sd-h"], renderSchaeden],
   [["ss-d", "ss-t", "ss-blei"], renderStrahlenschutz],
+  [["rk-fund", "rk-t"], renderRadiokarbon],
+  [["mz-n", "mz-s"], renderMedizin],
+  [["ra-thema"], renderRecherche],
 ];
 for (const [ids, render] of REGLER) {
   ids.forEach((id) => {

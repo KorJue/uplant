@@ -14,9 +14,9 @@
 // Dosis, Strahlenschäden und Strahlenschutz stehen auf der ersten Seite, bei der Strahlung (Vorgabe des Projektinhabers).
 // Die Übungsaufgaben stehen in kernenergie-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { diagramm, punkt, balken, pfeil, zehner } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./kernenergie-aufgaben.js?v=3";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { diagramm, punkt, balken, pfeil, zehner } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./kernenergie-aufgaben.js?v=4";
 
 // „≈ “ vor einer gerundeten Zahl, nichts vor einer genauen — für Sätze wie „das sind 12,5 %“.
 const etwa = (x, st) => (zeichen(x, st) === "=" ? "" : "≈ ");

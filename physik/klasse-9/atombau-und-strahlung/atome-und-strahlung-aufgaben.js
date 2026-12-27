@@ -1,19 +1,20 @@
-// Die zwölf Übungsaufgaben zu „Atome und ihre Strahlung“ — drei je Stufe, die ersten beiden zu Atomkern, Messung und Zerfall
-// (Abschnitte 2 bis 6), die dritte zu Dosis, Strahlenschäden und Strahlenschutz (7 bis 9):
+// Die sechzehn Übungsaufgaben zu „Atome und ihre Strahlung“ — vier je Stufe, die ersten beiden zu Atomkern, Messung und Zerfall
+// (Abschnitte 2 bis 6), die dritte zu Dosis, Strahlenschäden und Strahlenschutz (7 bis 9), die vierte zu Radiokarbonmethode
+// und Medizin (10 und 11):
 //   einfach   — Neutronen aus Massen- und Ordnungszahl (2); Nettozählrate (3); Äquivalenzdosis aus Energie, Masse und
-//               Strahlungsart (7)
+//               Strahlungsart (7); Dosis eines Strahls je Sitzung (11)
 //   mittel    — Restmenge nach k Halbwertszeiten (6); Tochterkern nach α- oder β-Zerfall (5); zusätzliche Krebsfälle aus Dosis
-//               und Risiko je Sievert (8)
+//               und Risiko je Sievert (8); zwischen welchen Halbwertszeiten ein Fund liegt (10)
 //   schwierig — Alter aus dem Restanteil, mit Probe (6); α- und β-Zerfälle einer Zerfallsreihe zählen (5); Abstand aus der
-//               Dosisleistung, mit Probe (9)
+//               Dosisleistung, mit Probe (9); Aktivität beim Abfüllen rückwärts, mit Probe (6 und 11)
 //   komplex   — Zählrate eines zerfallenden Präparats mit Nullrate (3 und 6); Endkern nach zwei Zerfällen (2 und 5); höchste
-//               Aufenthaltsdauer am Präparat, mit Probe (9)
+//               Aufenthaltsdauer am Präparat, mit Probe (9); Alter aus gezählten Zerfällen, mit Probe (10)
 //
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen. Die Nuklide sind echte, mit ihren echten Zerfallsarten.
 
-import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=1";
-import { SYMBOL, nuklid } from "./gemeinsam.js?v=1";
+import { num, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=2";
+import { SYMBOL, nuklid } from "./gemeinsam.js?v=2";
 
 const TOL = 0.0051;
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -120,6 +121,42 @@ const E3 = {
   },
 };
 
+// ---------- E4: Dosis eines Strahls in einer Sitzung ----------
+
+function e4Fehler({ D, s, n }) {
+  return [
+    [D / s, "Das ist die Dosis im Tumor je Sitzung. Sie kommt aus allen Richtungen zusammen — teile noch durch die Zahl der Richtungen."],
+    [D / n, "Das ist die Dosis eines Strahls in allen Sitzungen zusammen. Gefragt ist eine Sitzung."],
+    [D / (s + n), "Sitzungen und Richtungen addiert: Erst durch die Sitzungen teilen, dann durch die Richtungen."],
+    [(s * n) / D, "Umgekehrt geteilt: Die Gesamtdosis wird auf Sitzungen und Richtungen verteilt."],
+  ];
+}
+// Übliche Behandlungen: 40 bis 72 Gy in 15 bis 36 Sitzungen, je Sitzung 1,5 bis 3 Gy; die Zahl der Richtungen ist ungerade
+// wie im Abschnitt (sonst lägen sich zwei Strahlen gegenüber).
+const E4_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (let D = 40; D <= 72; D++) for (let s = 15; s <= 36; s++) for (const n of [3, 5, 7, 9]) {
+    if (D / s >= 1.5 && D / s <= 3 && glatt(D / s, 1) && glatt(D / s / n, 2)) l.push({ D, s, n });
+  }
+  return l;
+});
+const E4 = {
+  schwierigkeit: "einfach",
+  titel: "Was bringt ein Strahl mit?",
+  abschnitt: "sec-medizin",
+  generate() {
+    const k = ohneKollision(E4_KANDIDATEN(), (k) => werteVon(k.D / k.s / k.n, e4Fehler(k)), 0.02);
+    const { D, s, n } = k, x = D / s / n;
+    return {
+      promptHtml: `Ein Tumor soll insgesamt ${D} Gy bekommen, verteilt auf ${s} gleiche Sitzungen. In jeder Sitzung kreuzen sich Strahlen aus ${n} Richtungen im Tumor. Welche Dosis (in Gy) bringt ein Strahl in einer Sitzung mit?`,
+      correct: r2(x), tolerance: TOL,
+      hinweis: hinweisAus(e4Fehler(k)),
+      tipps: ["Erst die Dosis im Tumor in einer Sitzung: Gesamtdosis durch die Zahl der Sitzungen.", `Diese Dosis kommt aus ${n} Richtungen zusammen — jeder Strahl bringt den gleichen Teil mit.`],
+      musterloesungHtml: `je Sitzung im Tumor: ${D} Gy : ${s} = ${num(D / s, 1)} Gy<br>je Strahl: ${num(D / s, 1)} Gy : ${n} = <strong>${zwei(x)} Gy</strong>`,
+    };
+  },
+};
+
 // ---------- M1: Restmenge nach k Halbwertszeiten ----------
 
 const HW = [["Iod-131", 8, "d", "Tage"], ["Radon-222", 3.8, "d", "Tage"], ["Cobalt-60", 5.3, "a", "Jahre"], ["Cäsium-137", 30, "a", "Jahre"], ["Kohlenstoff-14", 5730, "a", "Jahre"]];
@@ -220,6 +257,42 @@ const M3 = {
   },
 };
 
+// ---------- M4: zwischen welchen Halbwertszeiten? ----------
+
+const T_C14 = 5730;
+const M4_FUND = ["einem Holzbalken aus einem Moor", "einem Knochen aus einer Höhle", "einem Stück Leinen aus einem Grab", "Getreidekörnern aus einer Grube", "der Holzkohle einer Feuerstelle", "einer Sandale aus Bast"];
+function m4Fehler({ k }) {
+  return {
+    u: [[(k + 1) * T_C14, "Das ist die obere Grenze. Beim jüngeren Ende ist noch mehr Kohlenstoff-14 da als gemessen."], [(k + 2) * T_C14, "Zu alt: Halbiere 100 % Schritt für Schritt und halt an, bevor du unter den gemessenen Anteil kommst."],
+      [k === 0 ? NaN : (k - 1) * T_C14, "Eine Halbwertszeit zu wenig: Der Anteil am Anfang ist 100 %, das ist das Alter 0."]],
+    o: [[k * T_C14, "Das ist die untere Grenze. Nach dieser Zeit ist noch mehr da als gemessen."], [(k + 2) * T_C14, "Eine Halbwertszeit zu viel: So lange dauert es nicht, bis weniger als gemessen da ist."]],
+  };
+}
+// Nur Anteile, die deutlich zwischen zwei Halbierungen liegen: 51 % wäre bei 50 % schwer einzuordnen, weil jede Messung schwankt.
+const M4_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (let k = 0; k <= 4; k++) for (let p = 4; p <= 97; p++) if (p < 0.95 * (100 / 2 ** k) && p > 1.05 * (50 / 2 ** k)) l.push({ k, p });
+  return l;
+});
+const M4 = {
+  schwierigkeit: "mittel",
+  titel: "Zwischen welchen Altern liegt der Fund?",
+  abschnitt: "sec-radiokarbon",
+  generate() {
+    const fall = pick(M4_KANDIDATEN()), { k, p } = fall, f = m4Fehler(fall), fund = pick(M4_FUND);
+    const oben = 100 / 2 ** k, unten = oben / 2;
+    return {
+      promptHtml: `In ${fund} misst man noch ${p} % des Kohlenstoff-14 eines lebenden Körpers (Halbwertszeit 5730 a). Zwischen welchen beiden aufeinanderfolgenden ganzen Vielfachen der Halbwertszeit liegt das Alter (in a)?`,
+      felder: [
+        { name: "mindestens", soll: k * T_C14, toleranz: 0.51, platzhalter: "a", hinweis: hinweisAus(f.u, 0.51) },
+        { name: "höchstens", soll: (k + 1) * T_C14, toleranz: 0.51, platzhalter: "a", hinweis: hinweisAus(f.o, 0.51) },
+      ],
+      tipps: ["Halbiere: 100 % → 50 % → 25 % → … Zwischen welchen beiden Werten liegt der gemessene Anteil?", "100 % gehört zum Alter 0, jede Halbierung zu weiteren 5730 a."],
+      musterloesungHtml: `100 %${Array.from({ length: k + 1 }, (_, i) => ` → ${num(100 / 2 ** (i + 1), 3)} %`).join("")}<br>${p} % liegt zwischen ${num(oben, 3)} % und ${num(unten, 3)} %, also zwischen ${k} und ${k + 1} Halbwertszeiten:<br>${k} · 5730 a = <strong>${num(k * T_C14)} a</strong> und ${k + 1} · 5730 a = <strong>${num((k + 1) * T_C14)} a</strong>`,
+    };
+  },
+};
+
 // ---------- S1: Alter aus dem Restanteil ----------
 
 const S1_ART = [
@@ -311,6 +384,38 @@ const S3 = {
       hinweis: hinweisAus(s3Fehler(k)),
       tipps: ["Wie vielmal kleiner soll die Dosisleistung werden? Teile die beiden Werte.", "Im Abstand d (in Metern) ist die Dosisleistung d²-mal kleiner als in 1 m. Welche Zahl ergibt mit sich selbst malgenommen dieses Vielfache?"],
       musterloesungHtml: `${num(R1)} µSv/h : ${num(R2)} µSv/h = ${num(q)}: Die Dosisleistung soll ${num(q)}-mal kleiner werden, also ist d² = ${num(q)}.<br>${d} · ${d} = ${num(q)}, also <strong>d = ${d} m</strong><br>Probe: ${num(R1)} µSv/h : ${d}² = ${num(R1)} µSv/h : ${num(q)} = ${num(R2)} µSv/h ✓`,
+    };
+  },
+};
+
+// ---------- S4: Aktivität beim Abfüllen ----------
+
+function s4Fehler({ A, k }) {
+  return [
+    [A / 2 ** k, "In die falsche Richtung gerechnet: Beim Abfüllen ist es früher, da war noch mehr da. Verdopple statt zu halbieren."],
+    [k === 1 || k === 2 ? NaN : 2 * k * A, "Mit 2 · k malgenommen: Jede Halbwertszeit zurück verdoppelt noch einmal, das ergibt 2 · 2 · 2 …"],
+    [k === 1 ? NaN : 2 * A, "Nur einmal verdoppelt: Wie viele Halbwertszeiten von 6 h passen in die Zeit?"],
+    [6 * k * A, "Mit den Stunden malgenommen: Rechne erst aus, wie viele Halbwertszeiten es sind."],
+  ];
+}
+const S4_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const A of [70, 80, 90, 100, 150, 200, 250, 300, 400, 500, 550, 600, 650, 700]) for (const k of [1, 2, 3, 4]) if (A * 2 ** k <= 8000) l.push({ A, k });
+  return l;
+});
+const S4 = {
+  schwierigkeit: "schwierig",
+  titel: "Wie viel muss man abfüllen?",
+  abschnitt: ["sec-halbwertszeit", "sec-medizin"],
+  generate() {
+    const k = ohneKollision(S4_KANDIDATEN(), (k) => werteVon(k.A * 2 ** k.k, s4Fehler(k)), 0.5);
+    const { A, k: n } = k, A0 = A * 2 ** n;
+    return {
+      promptHtml: `Für eine Szintigrafie wird Technetium-99m (Halbwertszeit 6 h) mit der Aktivität ${num(A)} MBq gespritzt (1 MBq = 1 Million Bq). Das Mittel wurde ${6 * n} h vorher abgefüllt. Welche Aktivität (in MBq) hatte es beim Abfüllen?`,
+      correct: A0, tolerance: 0.51,
+      hinweis: hinweisAus(s4Fehler(k), 0.51),
+      tipps: [`${6 * n} h : 6 h — so viele Halbwertszeiten gehst du zurück.`, "Vorwärts wird halbiert, rückwärts also verdoppelt, einmal je Halbwertszeit."],
+      musterloesungHtml: `${6 * n} h : 6 h = ${n} Halbwertszeit${n > 1 ? "en" : ""}, rückwärts wird jedes Mal verdoppelt:<br>${num(A)} MBq · 2<sup>${n}</sup> = ${num(A)} MBq · ${2 ** n} = <strong>${num(A0)} MBq</strong><br>Probe: ${num(A0)} MBq · (½)<sup>${n}</sup> = ${num(A)} MBq ✓`,
     };
   },
 };
@@ -416,4 +521,39 @@ const K3 = {
   },
 };
 
-export const AUFGABEN = [E1, E2, E3, M1, M2, M3, S1, S2, S3, K1, K2, K3];
+// ---------- K4: Alter aus gezählten Zerfällen ----------
+
+const LEBEND = 13.6;   // Zerfälle je Minute und Gramm Kohlenstoff in lebendem Holz
+function k4Fehler({ m, t, k }) {
+  return [
+    [(k + 1) * T_C14, "Eine Halbwertszeit zu viel: 100 % gehört zum Alter 0, erst die erste Halbierung zu 5730 a."],
+    [k === 1 ? NaN : 2 ** k * T_C14, `Das Verhältnis 1 : ${2 ** k} heißt nicht ${2 ** k} Halbwertszeiten. Wie oft muss man halbieren?`],
+    [k === 1 ? NaN : (k - 1) * T_C14, "Eine Halbwertszeit zu wenig: Zähle die Pfeile, 100 % → 50 % ist schon die erste."],
+  ];
+}
+const K4_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const m of [2, 4, 5, 8, 10, 15, 20, 25, 30, 40, 50]) for (const t of [5, 10, 20, 30, 60]) for (const k of [1, 2, 3, 4]) {
+    const Z = (LEBEND * m * t) / 2 ** k;
+    if (glatt(Z, 0) && Z >= 80 && Z <= 5000) l.push({ m, t, k, Z: Math.round(Z) });
+  }
+  return l;
+});
+const K4 = {
+  schwierigkeit: "komplex",
+  titel: "Alter aus gezählten Zerfällen",
+  abschnitt: "sec-radiokarbon",
+  generate() {
+    const k = ohneKollision(K4_KANDIDATEN(), (k) => werteVon(k.k * T_C14, k4Fehler(k)), 0.5);
+    const { m, t, Z, k: n } = k, rate = Z / t, jeG = rate / m;
+    return {
+      promptHtml: `Aus einem alten Holzstück gewinnt man ${m} g Kohlenstoff und zählt in ${t} min ${num(Z)} Zerfälle; die Nullrate ist schon abgezogen. 1 g Kohlenstoff aus lebendem Holz hat 13,6 Zerfälle je Minute, die Halbwertszeit von Kohlenstoff-14 ist 5730 a. Wie alt ist das Holz (in a)?`,
+      correct: n * T_C14, tolerance: 0.51,
+      hinweis: hinweisAus(k4Fehler(k), 0.51),
+      tipps: ["Rechne zuerst aus, wie viele Zerfälle je Minute und je Gramm es sind.", "Teile durch 13,6: Das ist der Anteil, der noch da ist. Wie oft wurde halbiert?"],
+      musterloesungHtml: `je Minute: ${num(Z)} : ${t} = ${num(rate, 3)}; je Gramm: ${num(rate, 3)} : ${m} = ${num(jeG, 3)} Zerfälle je Minute<br>Anteil: ${num(jeG, 3)} : 13,6 = ${num(1 / 2 ** n, 4)} = (½)<sup>${n}</sup>, also ${n} Halbwertszeit${n > 1 ? "en" : ""}<br>Alter: ${n} · 5730 a = <strong>${num(n * T_C14)} a</strong><br>Probe: 13,6 · ${m} · ${t} · (½)<sup>${n}</sup> = ${num(Z)} ✓`,
+    };
+  },
+};
+
+export const AUFGABEN = [E1, E2, E3, E4, M1, M2, M3, M4, S1, S2, S3, S4, K1, K2, K3, K4];

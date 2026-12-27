@@ -139,7 +139,7 @@ export function mountQuizze(quizze) {
 // Einheiten der Atom- und Kernphysik, die hinter einer Zahl stehen dürfen — auch „uSv“ statt „µSv“, „Jahre“ statt „a“,
 // dazu Gray für die Energiedosis und Watt für die Leistung der Fusionsexperimente.
 // Groß- und Kleinschreibung zählt hier: „mSv“ und „MSv“ wären verschiedene Einheiten.
-const EINHEIT = /^(?:mm|cm|m|km|mg|g|kg|t|u|s|min|h|d|a|mJ|J|kJ|MJ|GJ|W|kW|MW|Bq|kBq|MBq|Gy|mGy|µGy|uGy|Sv|mSv|µSv|uSv|%|Impulse|Kerne|Spaltungen|Menschen|Fälle)$|^(?:Sekunden|Minuten|Stunden|Tage|Jahre|Impulse\/min|µSv\/h|uSv\/h|mSv\/a|Bq\/kg)$/;
+const EINHEIT = /^(?:mm|cm|m|km|mg|g|kg|t|u|s|min|h|d|a|mJ|J|kJ|MJ|GJ|W|kW|MW|Bq|kBq|MBq|GBq|Gy|mGy|µGy|uGy|Sv|mSv|µSv|uSv|%|Impulse|Kerne|Spaltungen|Menschen|Fälle)$|^(?:Sekunden|Minuten|Stunden|Tage|Jahre|Impulse\/min|µSv\/h|uSv\/h|mSv\/a|Bq\/kg)$/;
 export function parseZahl(raw) {
   if (raw == null) return NaN;
   const s = String(raw).trim().replace(/\s/g, "").replace(/−/g, "-").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");

@@ -145,11 +145,11 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 **Abgleich**
 
-* Da: Simulationen zu Streuversuch, Zählrohr und Zerfall, Teilchen mit Ladung und Masse, Dosis und Strahlenschutz, Kernspaltung.
-* **Fehlt (verbindlich):** ein Auftrag zum Recherchieren. Als Themen nennt der Lehrplan beispielhaft Wirkungen, medizinische Nutzung,
-  Gefahren und die Radiokarbonmethode; auf der Seite stehen dazu nur ein Hinweis zur Medizin und ein Rechenbeispiel mit
-  Kohlenstoff-14, ohne den Namen der Methode.
-* **Dünn:** Dass Felder die Kraft zwischen Ladungen vermitteln, steht erst in TF 6 (Elektrostatik, Abschnitt 1).
+* Da: Simulationen zu Streuversuch, Zählrohr und Zerfall, Teilchen mit Ladung und Masse, Dosis und Strahlenschutz, Kernspaltung;
+  Radiokarbonmethode (Atome und ihre Strahlung, Abschnitt 10); medizinische Nutzung, Abwägen von Nutzen und Gefahren und ein
+  Rechercheauftrag zu fünf Themen (Abschnitt 11). Das elektrische Feld nennt Abschnitt 1 kurz, ausgeführt wird es in TF 6
+  (Elektrostatik, Abschnitt 1).
+* Bleibt im Unterricht: das Vorstellen und Diskutieren der Rechercheergebnisse.
 * Geht darüber hinaus: Massendefekt und E = Δm · c², Kernfusion, ITER (Vorgabe des Projektinhabers).
 
 ## TF 6 — Spannung und Induktion

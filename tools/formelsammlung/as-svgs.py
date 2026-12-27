@@ -371,6 +371,9 @@ RECHNUNGEN = [
     ("0,05 · 0,12", "0,006", 1e-9),
     ("10 · 8", "80", 1e-9),
     ("0,712 : 0,0791", "9", 0.05),
+    ("34 : 5", "6,8", 1e-9),
+    ("6,8 : 13,6", "0,5", 1e-9),
+    ("60 : 5", "12", 1e-9),
 ]
 # Gleichungen, deren beide Seiten Summen sind (Zerfalls- und Spaltgleichungen).
 BILANZEN = ["226 = 222 + 4", "88 = 86 + 2", "14 = 14 + 0", "235 + 1 = 141 + 92 + 3", "92 + 0 = 56 + 36 + 0"]
@@ -405,8 +408,18 @@ def pruefe_quelle():
     return len(RECHNUNGEN) + len(BILANZEN) + len(ZEHNER)
 
 
+def tabelle_radiokarbon():
+    zeilen = []
+    for k in range(5):
+        p, t = 100 / 2 ** k, k * 5730
+        gleich(p * 2 ** k, 100, f"Anteil nach {k} Halbwertszeiten")
+        zeilen.append((f"{p:g}".replace(".", ","), f"{t:,}".replace(",", ".") if t >= 10000 else str(t)))
+    return ('<table><tr><th class="l">Anteil p in %</th>' + "".join(f"<td>{a}</td>" for a, _ in zeilen) + '</tr><tr><th class="l">Alter in a</th>'
+            + "".join(f"<td>{b}</td>" for _, b in zeilen) + "</tr></table>")
+
+
 FIGUREN = [fig_streuung, tabelle_isotope, fig_abschirmung, fig_nuklidkarte, fig_halbwertszeit, fig_abstand, tabelle_fusion, fig_kette, tabelle_abklingen,
-           fig_leiter, tabelle_spaltung, tabelle_gewinn]
+           fig_leiter, tabelle_spaltung, tabelle_gewinn, tabelle_radiokarbon]
 
 if __name__ == "__main__":
     print(f"{pruefe_quelle()} Rechnungen der Quelle nachgerechnet")
