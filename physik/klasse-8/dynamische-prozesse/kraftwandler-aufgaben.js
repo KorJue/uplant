@@ -1,9 +1,9 @@
-// Die acht Übungsaufgaben zu „Werkzeuge erleichtern die Arbeit“ — zwei je Stufe:
-//   einfach   — Kraft an der schiefen Ebene (1); Hubarbeit (2)
-//   mittel    — Hebelgesetz: Kraft am langen Arm (3); Flaschenzug: Zugkraft für eine Masse (4)
-//   schwierig — Rampenlänge für eine Höchstkraft, mit Probe (1); Weg des Kraftendes am Hebel (3, mit 2)
-//   komplex   — Arbeit über die Rampe (1 und 2); wie viele Seilstücke mindestens? (4)
-// Der optionale Abschnitt 5 (Anhalteweg) bekommt keine Pflichtaufgabe.
+// Die zwölf Übungsaufgaben zu „Werkzeuge erleichtern die Arbeit“ — drei je Stufe:
+//   einfach   — Kraft an der schiefen Ebene (1); Hubarbeit (2); innere Energie durch Reibung (5)
+//   mittel    — Hebelgesetz: Kraft am langen Arm (3); Flaschenzug: Zugkraft für eine Masse (4); Rutschweg aus der Bewegungsenergie (5)
+//   schwierig — Rampenlänge für eine Höchstkraft, mit Probe (1); Weg des Kraftendes am Hebel (3, mit 2); Bewegungsenergie beim Loslassen (5)
+//   komplex   — Arbeit über die Rampe (1 und 2); wie viele Seilstücke mindestens? (4); Rutschweg nach dem Loslassen (5)
+// Der optionale Abschnitt 6 (Anhalteweg) bekommt keine Pflichtaufgabe.
 //
 // Ergebnisse auf zwei Nachkommastellen, die Zahl der Seilstücke ganzzahlig. Jeder vorgesehene Fehler hat einen eigenen
 // Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER gefilterten Listen — nie durch Verwerfen.
@@ -84,6 +84,40 @@ const E2 = {
   },
 };
 
+// ---------- E3: Wie viel Energie geht in die Erwärmung? ----------
+
+function e3Fehler({ m, FR, s }) {
+  return [
+    [m * g * s, "Mit der Gewichtskraft rechnet man beim Heben. Hier wird die Kiste nicht höher — entgegen wirkt nur die Reibung: ΔE = F<sub>R</sub> · s."],
+    [FR / s, "Geteilt statt malgenommen: Je länger der Weg, desto mehr Energie. ΔE = F<sub>R</sub> · s."],
+    [FR, "Das ist die Reibungskraft in Newton. Gesucht ist die Energie: ΔE = F<sub>R</sub> · s, in Joule."],
+  ];
+}
+const E3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const m of [5, 8, 10, 12, 20, 25]) for (const FR of [12, 15, 18, 20, 25, 30, 40, 45, 60]) for (const s of [1.5, 2, 2.5, 3, 4, 5, 6, 8]) {
+    // Eine glaubhafte Reibung: zwischen einem Zehntel und der Hälfte der Gewichtskraft.
+    if (FR >= m && FR <= 5 * m) l.push({ m, FR, s });
+  }
+  return l;
+});
+const E3 = {
+  schwierigkeit: "einfach",
+  titel: "Energie beim Schieben",
+  abschnitt: "sec-energie",
+  generate() {
+    const k = ohneKollision(E3_KANDIDATEN(), (k) => werteVon(k.FR * k.s, e3Fehler(k)), 0.02);
+    const { m, FR, s } = k, was = pick(["eine Kiste", "eine Kommode", "eine Getränkekiste"]);
+    return {
+      promptHtml: `Petra schiebt ${was} (${num(m)} kg) mit gleichbleibender Geschwindigkeit ${num(s, 1)} m weit über den Boden. Die Gleitreibung beträgt ${num(FR)} N. Wie viel Energie (in J) wird dabei durch Reibung zu innerer Energie?`,
+      correct: r2(FR * s), tolerance: TOL,
+      hinweis: hinweisAus(e3Fehler(k)),
+      tipps: ["Überlege zuerst, welche Kraft hier längs des Weges bremst.", "Die Reibung überträgt die Energie ΔE = F<sub>R</sub> · s."],
+      musterloesungHtml: `ΔE = F<sub>R</sub> · s = ${num(FR)} N · ${num(s, 1)} m = <strong>${zwei(FR * s)} J</strong><br>Die Masse braucht man hier nicht: Die Kiste wird nicht gehoben.`,
+    };
+  },
+};
+
 // ---------- M1: Hebelgesetz ----------
 
 function m1Fehler({ F2, a2, a1 }) {
@@ -146,6 +180,39 @@ const M2 = {
       hinweis: hinweisAus(m2Fehler(k)),
       tipps: ["Gewichtskraft der Last: F<sub>G</sub> = m · g.", `Die ${n} Seilstücke teilen sich die Last: F = F<sub>G</sub> : n.`],
       musterloesungHtml: `F<sub>G</sub> = ${num(m)} kg · 9,81 ${bruch("N", "kg")} = ${num(FG, 2)} N<br>F = ${bruch("F<sub>G</sub>", "n")} = ${bruch(num(FG, 2) + " N", String(n))} = <strong>${zwei(F)} N</strong>`,
+    };
+  },
+};
+
+// ---------- M3: Wie weit rutscht der Eisstock? ----------
+
+function m3Fehler({ E, FR }) {
+  return [
+    [E * FR, "Malgenommen statt geteilt: Aus ΔE = F<sub>R</sub> · s folgt s = ΔE : F<sub>R</sub>."],
+    [FR / E, "Bruch umgedreht: s = ΔE : F<sub>R</sub>. Je mehr Energie, desto weiter rutscht er."],
+    [E - FR, "Joule und Newton lassen sich nicht voneinander abziehen. s = ΔE : F<sub>R</sub>."],
+  ];
+}
+const M3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const E of [18, 20, 24, 27, 30, 33, 36, 40, 42, 45, 48, 50, 54, 60, 63, 66, 72, 75, 80, 90]) for (const FR of [1.2, 1.5, 2, 2.4, 2.5, 3, 4, 5, 6]) {
+    if (glatt(E / FR, 2) && E / FR >= 5 && E / FR <= 40) l.push({ E, FR });
+  }
+  return l;
+});
+const M3 = {
+  schwierigkeit: "mittel",
+  titel: "Wie weit rutscht der Eisstock?",
+  abschnitt: "sec-energie",
+  generate() {
+    const k = ohneKollision(M3_KANDIDATEN(), (k) => werteVon(k.E / k.FR, m3Fehler(k)), 0.02);
+    const { E, FR } = k, wer = pick(["Simone", "Thomas", "Caroline", "Michael"]);
+    return {
+      promptHtml: `${wer} lässt einen Eisstock los. Er hat in diesem Moment eine Bewegungsenergie von ${num(E)} J; auf dem Eis bremst ihn eine Reibungskraft von ${num(FR, 1)} N. Wie weit (in m) rutscht er, bis er liegen bleibt?`,
+      correct: r2(E / FR), tolerance: TOL,
+      hinweis: hinweisAus(m3Fehler(k)),
+      tipps: ["Am Ende ist die ganze Bewegungsenergie zu innerer Energie geworden.", "F<sub>R</sub> · s = ΔE — löse nach s auf."],
+      musterloesungHtml: `F<sub>R</sub> · s = ΔE, also s = ${bruch("ΔE", "F<sub>R</sub>")} = ${bruch(num(E) + " J", num(FR, 1) + " N")} = <strong>${zwei(E / FR)} m</strong><br><em>Probe:</em> ${num(FR, 1)} N · ${zwei(E / FR)} m = ${num(E)} J ✓`,
     };
   },
 };
@@ -215,6 +282,39 @@ const S2 = {
       tipps: ["Beim Drehen bewegen sich die Enden im Verhältnis der Arme.", "Goldene Regel: Die Kraft ist um a₁ : a₂ kleiner, also ist der Weg um a₁ : a₂ länger."],
       musterloesungHtml: `s₁ = s₂ · ${bruch("a₁", "a₂")} = ${num(hl, 1)} cm · ${bruch(num(a1) + " cm", num(a2) + " cm")} = <strong>${zwei(s1)} cm</strong><br>` +
         `Zur Kontrolle mit der goldenen Regel: F₁ = ${num(F2)} N · ${num(a2)} : ${num(a1)} = ${num(F1, 2)} N; F₁ · s₁ = ${num(F1 * s1, 2)} N · cm = F₂ · s₂ = ${num(F2 * hl, 2)} N · cm ✓`,
+    };
+  },
+};
+
+// ---------- S3: Bewegungsenergie beim Loslassen ----------
+
+function s3Fehler({ F, FR, s }) {
+  return [
+    [F * s, "Das ist die ganze übertragene Energie. Ein Teil davon wird durch Reibung sofort zu innerer Energie: F<sub>R</sub> · s abziehen."],
+    [FR * s, "Das ist der Teil, der zu innerer Energie wird. Gesucht ist der Rest."],
+    [(F + FR) * s, "Die Reibung verringert die Bewegungsenergie — abziehen, nicht addieren."],
+    [F - FR, "Das ist die resultierende Kraft in Newton. Für die Energie fehlt noch der Weg."],
+  ];
+}
+const S3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const F of [24, 30, 35, 40, 45, 50, 60, 75, 80]) for (const FR of [8, 10, 12, 15, 18, 20, 25, 30]) for (const s of [1.5, 2, 2.5, 3, 4, 5]) if (F - FR >= 8) l.push({ F, FR, s });
+  return l;
+});
+const S3 = {
+  schwierigkeit: "schwierig",
+  titel: "Wie viel Energie steckt in der Bewegung?",
+  abschnitt: "sec-energie",
+  generate() {
+    const k = ohneKollision(S3_KANDIDATEN(), (k) => werteVon((k.F - k.FR) * k.s, s3Fehler(k)), 0.02);
+    const { F, FR, s } = k;
+    return {
+      promptHtml: `Johannes zieht einen Schlitten aus der Ruhe ${num(s, 1)} m weit mit ${num(F)} N; die Gleitreibung bremst mit ${num(FR)} N. Wie viel Bewegungsenergie (in J) hat der Schlitten danach?`,
+      correct: r2((F - FR) * s), tolerance: TOL,
+      hinweis: hinweisAus(s3Fehler(k)),
+      tipps: ["Johannes überträgt die Energie F · s.", "Durch Reibung wird davon F<sub>R</sub> · s zu innerer Energie. Der Rest ist Bewegungsenergie."],
+      musterloesungHtml: `übertragen: F · s = ${num(F)} N · ${num(s, 1)} m = ${num(F * s, 2)} J<br>innere Energie: F<sub>R</sub> · s = ${num(FR)} N · ${num(s, 1)} m = ${num(FR * s, 2)} J<br>` +
+        `Bewegungsenergie: ${num(F * s, 2)} J − ${num(FR * s, 2)} J = <strong>${zwei((F - FR) * s)} J</strong>`,
     };
   },
 };
@@ -291,4 +391,40 @@ const K2 = {
   },
 };
 
-export const AUFGABEN = [E1, E2, M1, M2, S1, S2, K1, K2];
+// ---------- K3: Wie weit rutscht die Kiste nach dem Loslassen? ----------
+
+function k3Fehler({ F, FR, s }) {
+  return [
+    [(F * s) / FR, "Das ist der ganze Weg vom Start an. Gefragt ist nur das Stück nach dem Loslassen — die gezogene Strecke abziehen."],
+    [(F * s) / (F - FR), "Nach dem Loslassen bremst allein die Reibung: Die Bewegungsenergie durch F<sub>R</sub> teilen, nicht durch F − F<sub>R</sub>."],
+    [(F - FR) * s, "Das ist die Bewegungsenergie beim Loslassen, in Joule. Für den Weg noch durch F<sub>R</sub> teilen."],
+    [s, "Den gleichen Weg rutschte sie nur, wenn die Zugkraft genau doppelt so groß wäre wie die Reibung."],
+  ];
+}
+const K3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const F of [24, 30, 32, 35, 40, 45, 48, 50, 60, 72, 80]) for (const FR of [8, 10, 12, 15, 16, 20, 25]) for (const s of [1, 1.5, 2, 2.5, 3, 4]) {
+    if (F !== 2 * FR && F - FR >= 8 && glatt(((F - FR) * s) / FR, 2) && ((F - FR) * s) / FR <= 15) l.push({ F, FR, s });
+  }
+  return l;
+});
+const K3 = {
+  schwierigkeit: "komplex",
+  titel: "Loslassen und rutschen",
+  abschnitt: "sec-energie",
+  generate() {
+    const k = ohneKollision(K3_KANDIDATEN(), (k) => werteVon(((k.F - k.FR) * k.s) / k.FR, k3Fehler(k)), 0.02);
+    const { F, FR, s } = k, E = (F - FR) * s, s2 = E / FR;
+    return {
+      promptHtml: `Michael zieht eine Kiste aus der Ruhe ${num(s, 1)} m weit mit ${num(F)} N und lässt sie dann los. Die Gleitreibung beträgt die ganze Zeit ${num(FR)} N. Wie weit (in m) rutscht die Kiste nach dem Loslassen noch?`,
+      correct: r2(s2), tolerance: TOL,
+      hinweis: hinweisAus(k3Fehler(k)),
+      tipps: ["Bestimme zuerst die Bewegungsenergie beim Loslassen: übertragene Energie minus Reibung.", "Danach wird sie ganz zu innerer Energie: F<sub>R</sub> · s₂ = Bewegungsenergie."],
+      musterloesungHtml: `Bewegungsenergie beim Loslassen: F · s − F<sub>R</sub> · s = ${num(F * s, 2)} J − ${num(FR * s, 2)} J = ${num(E, 2)} J<br>` +
+        `Danach bremst nur noch die Reibung: s₂ = ${bruch(num(E, 2) + " J", num(FR) + " N")} = <strong>${zwei(s2)} m</strong><br>` +
+        `<em>Probe:</em> ganzer Weg ${num(s, 1)} m + ${zwei(s2)} m = ${num(s + s2, 2)} m; F<sub>R</sub> · ${num(s + s2, 2)} m = ${num(FR * (s + s2), 2)} J = F · ${num(s, 1)} m ✓`,
+    };
+  },
+};
+
+export const AUFGABEN = [E1, E2, E3, M1, M2, M3, S1, S2, S3, K1, K2, K3];

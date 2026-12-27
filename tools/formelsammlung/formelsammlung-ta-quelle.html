@@ -74,6 +74,9 @@
   .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
   .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
   .schritt:last-child { margin-bottom: 0; }
+  .stapel { display: grid; gap: 2.1mm; align-items: start; }
+  .stapel.wide { grid-column: span 2; }
+  .drei { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; align-items: start; }
   .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
   .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
   .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
@@ -109,12 +112,26 @@
       <p style="margin-top:0.8mm"><b>Beispiel:</b> Stahlschiene, 30 m, um 40 K erwärmt: ΔL = 0,012 · 30 · 40 = 14,4 mm. <b>Rückwärts:</b> Ein 20 m langer Stahlträger ist 9,6 mm länger: ΔT = 9,6 : (0,012 · 20) = 40 K. Stahl und Beton dehnen sich gleich stark aus — deshalb hält Stahlbeton.</p>
     </div>
 
+    <div class="stapel">
     <div class="box merk">
       <h2>Dehnungsfuge</h2>
       <p>Beim Bau muss die Fuge so breit sein, wie sich die Brücke bis zur höchsten Temperatur verlängert:</p>
       <p class="zentral f gross">s<sub>0</sub> = α · L<sub>0</sub> · (ϑ<sub>max</sub> − ϑ<sub>Bau</sub>)</p>
       <p><b>Stahlbrücke,</b> 100 m, gebaut bei 10 °C, bis 40 °C warm: s<sub>0</sub> = 0,012 · 100 · 30 = 36 mm. Bei −20 °C ist sie 30 K kälter als beim Bau, die Fuge breiter: s = 36 + 0,012 · 100 · 30 = 72 mm.</p>
       <p>Aus demselben Grund: Lücken zwischen Schienen, Dehnungsbögen in Rohrleitungen, durchhängende Stromleitungen. Hindert man einen Körper am Ausdehnen, entstehen große Kräfte.</p>
+    </div>
+    <div class="box warn">
+      <h2>Typische Fehler</h2>
+      <table>
+        <tr><th>falsch</th><th>richtig</th></tr>
+        <tr><td class="l">Teilchen werden größer</td><td class="l">Abstand wird größer</td></tr>
+        <tr><td class="l">ΔT = Endtemperatur</td><td class="l">ΔT = ϑ<sub>2</sub> − ϑ<sub>1</sub></td></tr>
+        <tr><td class="l">L<sub>0</sub> in mm einsetzen</td><td class="l">L<sub>0</sub> in m, ΔL in mm</td></tr>
+        <tr><td class="l">Bimetall krümmt sich zum größeren α</td><td class="l">größeres α liegt außen</td></tr>
+        <tr><td class="l">Gasgesetze mit °C</td><td class="l">immer T in K</td></tr>
+        <tr><td class="l">p<sub>2</sub> = p<sub>1</sub> · V<sub>2</sub> : V<sub>1</sub></td><td class="l">p<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> : V<sub>2</sub></td></tr>
+      </table>
+    </div>
     </div>
 
     <div class="box">
@@ -139,7 +156,7 @@
     </div>
 
     <div class="box">
-      <h2>Gay-Lussac (p konstant)</h2>
+      <h2>Gay-Lussac (<span class="gr">p</span> konstant)</h2>
       <figure>[[FIG11]]</figure>
       <p class="zentral f gross"><span class="bruch"><span class="z">V<sub>1</sub></span><span class="n">T<sub>1</sub></span></span> = <span class="bruch"><span class="z">V<sub>2</sub></span><span class="n">T<sub>2</sub></span></span></p>
       <p>T in Kelvin: T = ϑ + 273,15 K. Die verlängerte Gerade trifft V = 0 beim absoluten Nullpunkt −273,15 °C = 0 K.</p>
@@ -169,7 +186,8 @@
   <h1>Gasgleichung, absoluter Nullpunkt und Aggregatzustände<span class="klein">Physik · Klasse 8 · Thema 2 und 3</span></h1>
   <div class="grid">
 
-    <div class="box wide merk">
+    <div class="stapel wide">
+    <div class="box merk">
       <h2>Allgemeine Gasgleichung</h2>
       <div class="zwei">
         <figure>[[FIG14]]</figure>
@@ -179,6 +197,12 @@
           <p><b>Wetterballon:</b> 4,0 m³ bei 1,0 bar und 15 °C; oben 0,26 bar und −50 °C: V<sub>2</sub> = 4,0 · 1,0 : 0,26 · 223,15 : 288,15 ≈ 11,91 m³.</p>
         </div>
       </div>
+    </div>
+    <div class="box">
+      <h2>Energie je Kilogramm (Wasser)</h2>
+      [[FIG5]]
+      <p style="margin-top:0.8mm">Die Energie ist proportional zur Masse. <b>Beispiel:</b> 2 kg Eis von 0 °C schmelzen und auf 20 °C erwärmen: Q = 2 · (334 + 4,19 · 20) = 835,6 kJ. Beim Erstarren und Kondensieren wird dieselbe Energie wieder frei.</p>
+    </div>
     </div>
 
     <div class="box">
@@ -197,9 +221,9 @@
 
     <div class="box">
       <h2>Übergänge und Erwärmungskurve</h2>
-      <figure class="m88">[[FIG3]]</figure>
+      <figure class="m72">[[FIG3]]</figure>
       <p class="bu">Orange: Energie zuführen, blau: Energie abgeben — jeder Übergang hat seine Gegenrichtung.</p>
-      <figure class="m88">[[FIG4]]</figure>
+      <figure class="m80">[[FIG4]]</figure>
       <p>1 kg Eis von −120 °C bis Dampf von 120 °C. Beim Schmelzen (0 °C) und Sieden (100 °C) bleibt die Temperatur gleich, obwohl Energie zugeführt wird.</p>
     </div>
 
@@ -210,23 +234,20 @@
       <p><b>Ausdehnung:</b> Links steil, rechts flach — mit mehr Energie schwingen die Teilchen nach außen weiter als nach innen, die Mitte wandert nach außen.</p>
     </div>
 
-    <div class="box wide">
-      <h2>Energie je Kilogramm (Wasser)</h2>
-      [[FIG5]]
-      <p style="margin-top:0.8mm">Die Energie ist proportional zur Masse. <b>Beispiel:</b> 2 kg Eis von 0 °C schmelzen und auf 20 °C erwärmen: Q = 2 · (334 + 4,19 · 20) = 835,6 kJ. Beim Erstarren und Kondensieren wird dieselbe Energie wieder frei.</p>
-    </div>
-
-    <div class="box warn">
-      <h2>Typische Fehler</h2>
-      <table>
-        <tr><th>falsch</th><th>richtig</th></tr>
-        <tr><td class="l">Teilchen werden größer</td><td class="l">Abstand wird größer</td></tr>
-        <tr><td class="l">ΔT = Endtemperatur</td><td class="l">ΔT = ϑ<sub>2</sub> − ϑ<sub>1</sub></td></tr>
-        <tr><td class="l">L<sub>0</sub> in mm einsetzen</td><td class="l">L<sub>0</sub> in m, ΔL in mm</td></tr>
-        <tr><td class="l">Bimetall krümmt sich zum größeren α</td><td class="l">größeres α liegt außen</td></tr>
-        <tr><td class="l">Gasgesetze mit °C</td><td class="l">immer T in K</td></tr>
-        <tr><td class="l">p<sub>2</sub> = p<sub>1</sub> · V<sub>2</sub> : V<sub>1</sub></td><td class="l">p<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> : V<sub>2</sub></td></tr>
-      </table>
+    <div class="box full">
+      <h2>Grenzen des Teilchenmodells</h2>
+      <div class="drei">
+        <figure>[[FIG15]]</figure>
+        <div>
+          <p>Das einfache Modell (Kugeln) sagt: wärmer → mehr Bewegung → mehr Abstand → mehr Platz. <b>Wasser</b> zwischen 0 °C und 4 °C und <b>gespanntes Gummi</b> ziehen sich beim Erwärmen aber zusammen.</p>
+          <p><b>Anomalie des Wassers:</b> Bei 4 °C hat Wasser sein kleinstes Volumen. Eis ist ein weites Gitter mit Löchern; beim Schmelzen bricht es ein: 1091 ml Eis → 1000 ml Wasser. Eis schwimmt.</p>
+        </div>
+        <div>
+          <p><b>Gummi:</b> Die Teilchen sind lange Ketten. Wärmer knäueln sie sich stärker, das Band wird kürzer.</p>
+          <p><b>Modelle haben Grenzen:</b> Widerspricht eine Messung, gilt die Messung. Man erweitert das Modell um das, was fehlt.</p>
+          <p><b>Flasche im Gefrierfach:</b> 700 ml · 1,09 = 763 ml Eis. <b>Rückwärts:</b> 545 ml : 1,09 = 500 ml Wasser.</p>
+        </div>
+      </div>
     </div>
 
   </div>

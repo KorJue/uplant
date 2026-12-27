@@ -7,12 +7,13 @@
 //   2. Goldene Regel und Arbeit W = F · s in Joule, Hubarbeit F_G · h; die Rechtecke aller Kraftwandler gleich groß
 //   3. Hebel: F₁ · a₁ = F₂ · a₂, beim Drehen legen die Enden Wege im Verhältnis a₁ : a₂ zurück (gemessen)
 //   4. Rollen und Flaschenzug: F = F_G : n, s = n · h
-//   5. Anhalteweg (optional): Reaktionsweg und Bremsweg als Flächen im v-t-Diagramm aus Thema 1
+//   5. Kraft und Energie (Lehrplan TF 4): Kiste ziehen, loslassen, rutschen; ΔE = F · s, innere Energie und Bewegungsenergie
+//   6. Anhalteweg (optional): Reaktionsweg und Bremsweg als Flächen im v-t-Diagramm aus Thema 1
 // Die Übungsaufgaben stehen in kraftwandler-aufgaben.js.
 
 import { svgEl, svgText, flaeche, zeige, num, zwei, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
 import { bruch, diagramm, linienzug, kurvePunkte, punkt, pfeil, flaecheUnter, strecke } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./kraftwandler-aufgaben.js?v=1";
+import { AUFGABEN } from "./kraftwandler-aufgaben.js?v=2";
 
 function name(svg, x, y, haupt, index, klasse, anker = "middle") {
   const t = svgText(x, y, haupt, { class: klasse, "text-anchor": anker });
@@ -226,7 +227,81 @@ function renderFlaschenzug() {
     : `${n} Seilstücke tragen die Last, jedes ${num(F, 2)} N. Hebt sich die Last um ${num(h, 1)} m, wird jedes Stück ${num(h, 1)} m kürzer — gezogen werden ${num(s, 1)} m Seil.`);
 }
 
-// ================= 5. Anhalteweg (optional) =================
+// ================= 5. Kraft und Energie =================
+
+// Gezogen wird 2 m weit mit F, danach rutscht die Kiste, bis F · 2 m = F_R · (ganzer Weg) ist. Der Regler zählt Schritte
+// statt Meter: 0 bis 8 beim Ziehen, 8 bis 20 beim Rutschen — so trifft er das Loslassen und den Stillstand immer genau.
+const ZUGWEG = 2, SCHRITTE_ZUG = 8, SCHRITTE = 20, M_KISTE = 10;
+export function kistenOrt(F, FR, k) {
+  const ganz = (F * ZUGWEG) / FR;
+  return k <= SCHRITTE_ZUG ? (ZUGWEG * k) / SCHRITTE_ZUG : ZUGWEG + ((ganz - ZUGWEG) * (k - SCHRITTE_ZUG)) / (SCHRITTE - SCHRITTE_ZUG);
+}
+
+function renderEnergie() {
+  const F = reglerZahl("en-f"), FR = reglerZahl("en-fr"), k = reglerZahl("en-t"), s = kistenOrt(F, FR, k), zieht = k < SCHRITTE_ZUG, steht = k === SCHRITTE;
+  setzeText("en-f-anzeige", `${num(F)} N`);
+  setzeText("en-fr-anzeige", `${num(FR)} N`);
+  setzeText("en-t-anzeige", `s ${zeichen(s, 2)} ${num(s, 2)} m${k === SCHRITTE_ZUG ? " — losgelassen" : steht ? " — Stillstand" : ""}`);
+  const rein = F * Math.min(s, ZUGWEG), innen = FR * s, bewegung = steht ? 0 : rein - innen;
+  const svg = flaeche(600, 420, "Eine Kiste wird gezogen, losgelassen und rutscht bis zum Stillstand: Kräfte oben, Energie unten");
+  const d = diagramm(svg, { name: "energie", x0: 60, y0: 140, b: 520, h: 130, xmin: 0, xmax: 13, ymin: 0, ymax: 60, xSchritt: 1, ySchritt: 10, xStellen: 0, yStellen: 0, xName: "Weg s in m", yName: "Kraft in N" });
+  // Die Kiste steht mit ihrer hinteren Kante beim Weg s, genau über derselben Stelle des Diagramms.
+  const X = d.X(s), y = 96;
+  svg.appendChild(svgEl("line", { x1: 20, x2: 590, y1: y, y2: y, class: "dp-boden" }));
+  svg.appendChild(svgEl("line", { x1: d.X(ZUGWEG).toFixed(2), x2: d.X(ZUGWEG).toFixed(2), y1: 26, y2: d.Y(0).toFixed(2), class: "dp-hilfe", "data-rolle": "loslassen" }));
+  svg.appendChild(svgText(d.X(ZUGWEG), 18, "loslassen", { class: "dp-klein" }));
+  svg.appendChild(svgEl("line", { x1: X.toFixed(2), x2: X.toFixed(2), y1: y, y2: d.Y(0).toFixed(2), class: "dp-hilfe", "data-rolle": "ort" }));
+  svg.appendChild(svgEl("rect", { x: X.toFixed(2), y: y - 32, width: 36, height: 32, class: "dp-koerper", "data-rolle": "kiste" }));
+  // Kräfte: 1 Bildpunkt je Newton. Zugkraft nur bis zum Loslassen, Reibung nur, solange die Kiste rutscht.
+  if (zieht && k > 0) {
+    pfeil(svg, X + 36, y - 20, X + 36 + F, y - 20, "rot", { "data-rolle": "zug" });
+    name(svg, X + 42 + F, y - 16, "F", "", "dp-rot-text", "start");
+  }
+  if (!steht && k > 0) {
+    pfeil(svg, X, y - 6, X - FR, y - 6, "orange", { "data-rolle": "reibung" });
+    name(svg, X - FR - 4, y - 8, "F", "R", "dp-orange-text dp-frei", "end");
+  }
+  // Geschwindigkeit: aus der resultierenden Kraft und Thema 1; 9 Bildpunkte je m/s, nur zum Vergleichen.
+  const v = Math.sqrt((2 * bewegung) / M_KISTE);
+  if (v > 0.2) {
+    pfeil(svg, X + 4, y - 44, X + 4 + 9 * v, y - 44, "blau", { "data-rolle": "v" });
+    name(svg, X + 8 + 9 * v, y - 40, "v", "", "dp-blau-text", "start");
+  }
+  // Kraft-Weg-Diagramm: das Rechteck der Zugkraft und das der Reibung. Am Ende sind sie gleich groß.
+  if (s > 0) {
+    rechteck(d, Math.min(s, ZUGWEG), F, { class: "dp-flaeche rot", "data-rolle": "flaeche-zug" });
+    rechteck(d, s, FR, { class: "dp-flaeche orange", "data-rolle": "flaeche-reibung" });
+  }
+  // Energiebalken: 3,7 Bildpunkte je Joule — bei höchstens 120 J passt die Zahl noch daneben. Oben, was übertragen wurde; unten, wo es jetzt steckt.
+  const jx = 3.7, xb = 95;
+  const balken = (yb, von, E, klasse, rolleB) => svg.appendChild(svgEl("rect", { x: (xb + jx * von).toFixed(2), y: yb, width: (jx * E).toFixed(3), height: 20, class: `dp-flaeche ${klasse}`, "data-rolle": rolleB }));
+  svg.appendChild(svgText(xb - 8, 341, "übertragen", { class: "dp-klein", "text-anchor": "end" }));
+  svg.appendChild(svgText(xb - 8, 371, "jetzt in", { class: "dp-klein", "text-anchor": "end" }));
+  balken(327, 0, rein, "rot", "balken-zug");
+  balken(357, 0, innen, "orange", "balken-innen");
+  balken(357, innen, bewegung, "blau", "balken-bewegung");
+  svg.appendChild(svgText(xb + jx * rein + 8, 341, `${num(rein, 1)} J`, { class: "dp-rot-text", "text-anchor": "start" }));
+  svg.appendChild(svgText(xb, 398, `innerer Energie ${num(innen, 1)} J`, { class: "dp-orange-text", "text-anchor": "start" }));
+  svg.appendChild(svgText(xb + 190, 398, `Bewegungsenergie ${num(bewegung, 1)} J`, { class: "dp-blau-text", "text-anchor": "start" }));
+  zeige("en-mount", svg);
+  const g = (x) => zeichen(x, 2);
+  setzeHtml("en-bilanz",
+    `<strong>Kräfte:</strong> ${k === 0 || steht ? "Die Kiste ruht; keine Zugkraft, keine Reibung." : zieht ? `F − F<sub>R</sub> = ${num(F)} N − ${num(FR)} N = <strong data-rolle="fres">${num(F - FR)}</strong> N nach vorn` : `nur noch F<sub>R</sub> = <strong data-rolle="fres">${num(FR)}</strong> N, nach hinten`}<br>` +
+    `<strong>Energie:</strong> übertragen F · s = ${num(F)} N · ${num(Math.min(s, ZUGWEG), 2)} m ${g(rein)} <strong data-rolle="rein">${num(rein, 2)}</strong> J<br>` +
+    `durch Reibung in innere Energie: F<sub>R</sub> · s = ${num(FR)} N · ${num(s, 2)} m ${g(innen)} <strong data-rolle="innen">${num(innen, 2)}</strong> J; ` +
+    `Bewegungsenergie: ${num(rein, 2)} J − ${num(innen, 2)} J ${g(bewegung)} <strong data-rolle="bewegung">${num(bewegung, 2)}</strong> J`);
+  setzeText("en-text", k === 0
+    ? "Start: Die Kiste ruht. Schieb den Regler nach rechts, dann zieht Johannes."
+    : zieht
+      ? "Johannes zieht: Die Zugkraft ist größer als die Reibung, die Kiste wird schneller. Von der übertragenen Energie wird ein Teil sofort zu innerer Energie."
+      : k === SCHRITTE_ZUG
+        ? "Johannes lässt los: Von jetzt an kommt keine Energie mehr dazu. Der rote Balken wächst nicht weiter."
+        : steht
+          ? "Stillstand: Beide Flächen im Diagramm sind gleich groß. Die ganze übertragene Energie steckt jetzt als innere Energie in Kiste und Boden — verschwunden ist nichts."
+          : "Die Kiste rutscht allein weiter: Nur die Reibung wirkt noch und bremst. Bewegungsenergie wird Meter für Meter zu innerer Energie, die Summe bleibt gleich.");
+}
+
+// ================= 6. Anhalteweg (optional) =================
 
 const BREMS = { trocken: 8, nass: 5 }, T_REAKTION = 1, M_AUTO = 1200;
 
@@ -286,6 +361,12 @@ const QUIZZE = {
     correct: 0,
     explain: "s = n · h = 4 · 2 m = 8 m — jedes der vier Seilstücke wird 2 m kürzer. Dafür genügt eine Kraft von 1000 N : 4 = 250 N. 0,5 m entsteht, wenn man h durch n teilt.",
   },
+  "quiz-energie": {
+    q: "Ein Eisstock gleitet über das Eis und bleibt liegen. Wo ist seine Bewegungsenergie geblieben?",
+    options: ["Sie ist aufgebraucht und verschwunden", "Sie ist zur Reibungskraft geworden", "Sie steckt noch als Kraft im Eisstock", "Sie ist zu innerer Energie geworden: Eis und Eisstock sind ein wenig wärmer"],
+    correct: 3,
+    explain: "Energie verschwindet nicht. Die Reibung hat sie Meter für Meter in innere Energie umgewandelt, F_R · s. Zur Kraft kann Energie nicht werden: Eine Kraft beschreibt, wie stark zwei Körper aufeinander einwirken — ruht der Eisstock, wirkt keine Reibung mehr.",
+  },
   "quiz-autofahren": {
     q: "Ein Auto fährt doppelt so schnell. Wie ändert sich sein Bremsweg bei gleicher Bremsverzögerung?",
     options: ["Er verdoppelt sich", "Er bleibt gleich", "Er vervierfacht sich", "Er halbiert sich"],
@@ -301,6 +382,7 @@ const REGLER = [
   [["ar-fg", "ar-h", "ar-n"], renderArbeit],
   [["he-f2", "he-a2", "he-a1", "he-w"], renderHebel],
   [["fz-n", "fz-fg", "fz-h"], renderFlaschenzug],
+  [["en-f", "en-fr", "en-t"], renderEnergie],
   [["au-v", "au-strasse"], renderAutofahren],
 ];
 for (const [ids, render] of REGLER) {

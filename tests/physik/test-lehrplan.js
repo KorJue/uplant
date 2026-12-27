@@ -4,7 +4,8 @@
 // Urteil entscheiden lässt:
 //   * Der Auszug ist vollständig: zwölf Themenfelder mit Seitenangabe, Kompetenzen, Teilkonzepten und Fachbegriffen; die gebauten
 //     haben einen Abgleich.
-//   * Jede Einheit unter physik/klasse-* gehört zu genau einem Themenfeld — eine neue Einheit ohne Abgleich fällt auf.
+//   * Jede Einheit unter physik/klasse-* gehört zu genau einem Themenfeld — eine neue Einheit ohne Abgleich fällt auf. Ihre Klasse
+//     ist die aus dem Index in physik/themenfelder-7-10.md.
 //   * Verbindliche Fachbegriffe stehen auf den Pflichtteilen der Seiten. Fehlt einer, muss er unter „Begriffe offen“ stehen; steht
 //     er dort, obwohl er inzwischen da ist, ist der Abgleich veraltet.
 //   * Der Lehrplan-Punkt in den Hinweisen für Lehrkräfte nennt Themenfeld, Titel und Seiten wie der Auszug.
@@ -58,6 +59,11 @@ for (const f of felder) {
   // Dieselbe Einheit im Index der Themenfelder (dort steht auch die Klasse)
   const index = (verzeichnis.match(new RegExp(`^\\| TF ${f.nr} \\|.*$`, "m")) || [""])[0];
   pruefe(f.ordner ? index.includes(`\`physik/${f.ordner}/\``) : /\| — \|$/.test(index), `${wo}: Ort der Einheit stimmt nicht mit physik/themenfelder-7-10.md überein`);
+  // Die Klasse legt der Projektinhaber fest: Index, Kapitelüberschrift und Ordner müssen dieselbe nennen.
+  const klasse = (index.match(/\| (\d+) \| [^|]+ \|$/) || [])[1];
+  pruefe(Boolean(klasse), `${wo}: der Index in physik/themenfelder-7-10.md nennt keine Klasse`);
+  pruefe(new RegExp(`^## ${f.nr}\\. .+ — TF ${f.nr}, Klasse ${klasse}$`, "m").test(verzeichnis), `${wo}: Die Kapitelüberschrift in physik/themenfelder-7-10.md nennt nicht Klasse ${klasse} wie der Index`);
+  pruefe(!f.ordner || f.ordner.startsWith(`klasse-${klasse}/`), `${wo}: Die Einheit liegt unter physik/${f.ordner}/, der Index nennt Klasse ${klasse}`);
 }
 
 // Jede Einheit gehört zu genau einem Themenfeld.

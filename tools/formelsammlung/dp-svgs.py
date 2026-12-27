@@ -3,7 +3,7 @@
 
 Jede Figur wird aus denselben Größen gerechnet wie die Lernseiten: gleichförmige und beschleunigte
 Bewegung, Michaels Fahrt (anfahren, gleichförmig, bremsen), Pfeile im Fluss, Federn, Reibung, Ortsfaktoren,
-Kräfteparallelogramm, Kraft-Weg-Rechtecke, Hebel, Flaschenzug und Anhalteweg. Das Skript prüft dabei, was die
+Kräfteparallelogramm, Kraft-Weg-Rechtecke, Hebel, Flaschenzug, Anhalteweg, Gravitationsfeld und die Energie einer Kiste. Das Skript prüft dabei, was die
 Formelsammlung behauptet — Steigungen, Flächen, gleiche Arbeit, Gleichgewicht am Hebel — und rechnet die
 Zahlen im Text der Quelle nach (wie ta-svgs.py). Stimmt etwas nicht, bricht es ab.
 
@@ -238,7 +238,7 @@ def fig_reibung():
 def tabelle_ortsfaktor():
     kopf = "<tr><th>Ort</th>" + "".join(f"<th>{o}</th>" for o in G) + "</tr>"
     z1 = "<tr><td class='l b'>g in N/kg</td>" + "".join(f"<td>{de(g, 2)}</td>" for g in G.values()) + "</tr>"
-    z2 = "<tr><td class='l b'>F<sub>G</sub> von 50 kg</td>" + "".join(f"<td>{de(50 * g, 1)} N</td>" for g in G.values()) + "</tr>"
+    z2 = "<tr><td class='l b'>F<sub>G</sub> von 50 kg</td>" + "".join(f"<td>{de(50 * g, 1).replace('.', '')} N</td>" for g in G.values()) + "</tr>"
     gleich(50 * G["Erde"], 490.5, "50 kg auf der Erde")
     return "<table>" + kopf + z1 + z2 + "</table>"
 
@@ -362,6 +362,43 @@ def fig_anhalten():
     return svg(B_, H_, t)
 
 
+# ---------- Figur 14: Gravitationsfeld der Erde über der Höhe ----------
+
+def fig_gravitationsfeld():
+    B_, H_ = 300.0, 84.0
+    setze_flaeche(B_, H_)
+    r = Rahmen(24, 8, 266, 56, 0, 36, 0, 10)
+    t = r.achsen(range(0, 37, 6), [0, 2, 4, 6, 8, 10], "Höhe über dem Boden in 1000 km", "g in N/kg")
+    feld = lambda h: 9.81 * (6.371 / (6.371 + h)) ** 2
+    gleich(round(feld(0.4), 2), 8.69, "Feld in 400 km Höhe")
+    gleich(feld(6.371), 9.81 / 4, "doppelter Abstand, ein Viertel")
+    t.append(r.kurve(feld, 0, 36, BLAU, 1.5))
+    for h, name, dy in [(0.4, "Raumstation: 8,69", 2), (6.371, "doppelter Abstand vom Erdmittelpunkt: ein Viertel", -3)]:
+        t.append(kreis((r.X(h), r.Y(feld(h))), 1.6, GRUEN, GRUEN, 0.6))
+        t.append(txt(r.X(h) + 5, r.Y(feld(h)) + dy, name, GRUEN, 5.4, 700, "start"))
+    return svg(B_, H_, t)
+
+
+# ---------- Figur 15: Kiste ziehen und loslassen, zwei gleich große Rechtecke ----------
+
+def fig_energie():
+    B_, H_ = 300.0, 84.0
+    setze_flaeche(B_, H_)
+    r = Rahmen(24, 8, 266, 56, 0, 9, 0, 40)
+    t = r.achsen(range(0, 10), [0, 10, 20, 30, 40], "Weg s in m", "Kraft in N")
+    F, FR, zug = 40.0, 10.0, 2.0
+    halt = F * zug / FR
+    gleich(halt, 8, "Weg bis zum Stillstand")
+    for l, h, farbe in [(zug, F, ROT), (halt, FR, ORANGE)]:
+        gleich(l * h, 80, "übertragene Energie")
+        t.append(rect(r.X(0), r.Y(h), r.X(l) - r.X(0), r.Y(0) - r.Y(h), farbe, farbe, 0.8, 0.14))
+    t.append(txt(r.X(1), r.Y(26), "Zugkraft: 80 J", ROT, 5.2, 700))
+    t.append(txt(r.X(5), r.Y(5) + 2, "Reibung: 80 J in innere Energie", ORANGE, 5.4, 700))
+    t.append(txt(r.X(2) + 4, r.Y(36), "losgelassen bei 2 m", GRAU, 5.2, 400, "start"))
+    t.append(txt(r.X(8), r.Y(10) - 3, "Stillstand", GRAU, 5.2, 400, "end"))
+    return svg(B_, H_, t)
+
+
 # ---------- Die Zahlen im Text der Quelle ----------
 
 def wert(ausdruck):
@@ -397,6 +434,9 @@ RECHNUNGEN = [
     ("6 · 5", "30", 1e-9),
     ("50 : 3,6", "13,89", 0.005),
     ("13,89 : 8", "1,74", 0.005),
+    ("80 · 8,69", "695,2", 1e-9),
+    ("(40 − 10) · 2", "60", 1e-9),
+    ("60 : 10", "6", 1e-9),
 ]
 
 
@@ -410,7 +450,8 @@ def pruefe_quelle():
 
 
 FIGUREN = [fig_gleichfoermig, fig_momentan, fig_vektoren, fig_beschleunigung, fig_video, fig_hooke, fig_reibung,
-           tabelle_ortsfaktor, fig_parallelogramm, fig_arbeit, fig_hebel, fig_flaschenzug, fig_anhalten]
+           tabelle_ortsfaktor, fig_parallelogramm, fig_arbeit, fig_hebel, fig_flaschenzug, fig_anhalten,
+           fig_gravitationsfeld, fig_energie]
 
 if __name__ == "__main__":
     print(f"{pruefe_quelle()} Rechnungen der Quelle nachgerechnet")

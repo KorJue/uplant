@@ -71,7 +71,7 @@ Für die Einheit „Thermische Ausdehnung“ hat der Projektinhaber eine eigene 
 setzt sie um, Blatt 2 und 3 folgen ihr für die Längenausdehnung und die Gasgesetze. Der Bauplan unterscheidet sich von den
 Blättern zur Lernkontrolle der Terme:
 
-* **Arbeitsblatt über zwei Seiten, Lösungen über eine**, DIN A4 hoch, ohne Kopfzeile mit Datum. Jede Seite ist ein eigenes
+* **Arbeitsblatt über zwei Seiten (Blatt 1 über drei), Lösungen über eine**, DIN A4 hoch, ohne Kopfzeile mit Datum. Jede Seite ist ein eigenes
   `.blatt`; `blatt.js` misst jede Seite für sich.
 * **Fachbegriffe zum Einsetzen** in einem Kasten oben. Lückentexte entstehen über `Lueckentext`: Die Antworten stehen mit dem
   Text zusammen, jede muss im Kasten stehen, und das Lösungsblatt nennt genau diese Wörter in dieser Reihenfolge.

@@ -7,7 +7,7 @@
 //
 //   verweise   Die Hinweise für Lehrkräfte jeder Seite bieten Arbeitsblatt und Lösungen an; die Dateien sind PDFs, und
 //              mit dem Code für alle Bereiche erscheinen die Verweise auf der Seite und liefern ein PDF.
-//   pdf        Arbeitsblatt zwei Seiten, Lösungen eine Seite, DIN A4 hoch; das PDF enthält genau die Zeichen des neu
+//   pdf        Arbeitsblatt zwei Seiten (Aggregatzustände drei), Lösungen eine Seite, DIN A4 hoch; das PDF enthält genau die Zeichen des neu
 //              erzeugten Blatts (sonst ist es nicht auf dem Stand des Skripts), und jeder Verweis ist anklickbar.
 //   layout     Im Druckmodus: Jede Seite fasst ihren Inhalt, nichts ragt seitlich hinaus.
 //   aufbau     Fachbegriffe-Kasten, Aufgaben 1, 2, 3 … mit je einem Abschnitt der Seite; jeder Erarbeitungsabschnitt
@@ -41,9 +41,7 @@ const NUR = (process.env.UPLANT_NUR || "").split(",").map((t) => t.trim()).filte
 const teil = (n) => !NUR.length || NUR.includes(n);
 
 const SEITEN = ["aggregatzustaende", "laengenausdehnung", "gasgesetze"];
-// Abschnitte, zu denen ein Blatt keine Aufgabe hat — mit Grund. Die Vorlage des Projektinhabers für die
-// Aggregatzustände fragt die Kelvin-Skala nicht ab; das Blatt zu den Gasgesetzen tut es (Aufgabe 2).
-const OHNE_AUFGABE = { aggregatzustaende: ["sec-kelvin"], laengenausdehnung: [], gasgesetze: [] };
+const SEITENZAHL = { aggregatzustaende: 3, laengenausdehnung: 2, gasgesetze: 2 };
 // Verweise nach außen nur, wenn sie geprüft sind: die vier aus der Vorlage des Projektinhabers.
 const GEPRUEFTE_LINKS = new Set([
   "https://www.leifiphysik.de/waermelehre/temperatur-und-teilchenmodell/grundwissen/teilchenmodell",
@@ -107,6 +105,8 @@ const FORMEL = {
   energie_umwandeln: (g) => g.m * g.q,
   summe: (g) => g.werte.reduce((a, b) => a + b, 0),
   verhaeltnis: (g) => g.a / g.b,
+  verhaeltnis_kelvin: (g) => K(g.t2) / K(g.t1),
+  eis: (g) => (g.V * 109) / 100,
   dL: (g) => g.alpha * g.L0 * g.dT,
   dL_temp: (g) => g.alpha * g.L0 * (g.t2 - g.t1),
   quotient: (g) => g.dL / g.dT,
@@ -272,7 +272,7 @@ function welt(achsen) {
 
     // ---------- pdf ----------
     if (teil("pdf")) {
-      for (const [art, z, blatt, seitenSoll] of [["Arbeitsblatt", ziel.a, A, 2], ["Lösungsblatt", ziel.l, L, 1]]) {
+      for (const [art, z, blatt, seitenSoll] of [["Arbeitsblatt", ziel.a, A, SEITENZAHL[seite]], ["Lösungsblatt", ziel.l, L, 1]]) {
         const p = path.join(WURZEL, z);
         if (!fs.existsSync(p)) { pruefe(false, `${wo}: ${z} fehlt`); continue; }
         const info = execFileSync("pdfinfo", [p], { encoding: "utf8" });
@@ -310,7 +310,6 @@ function welt(achsen) {
       for (const a of A.aufgaben) for (const ab of a.abschnitt) pruefe(abschnitte.includes(ab), `${wo}, Aufgabe ${a.nr}: die Seite hat keinen Abschnitt ${ab}`);
       const abgedeckt = new Set(A.aufgaben.flatMap((a) => a.abschnitt));
       for (const ab of erarbeitung) {
-        if (OHNE_AUFGABE[seite].includes(ab)) continue;
         pruefe(abgedeckt.has(ab), `${wo}: zum Abschnitt ${ab} gibt es keine Aufgabe`);
       }
       // Aufgabe k gehört zu keinem früheren Abschnitt als Aufgabe k − 1 (die Reihenfolge der Seite).
@@ -434,6 +433,22 @@ function welt(achsen) {
             `${wo}: die Erwärmungskurve hat die Ecken ${pts.map(([x, y]) => `(${x.toFixed(1)}|${y.toFixed(1)})`).join(" ")}, nachgerechnet ${soll.map(([x, y]) => `(${x.toFixed(1)}|${y})`).join(" ")}`);
         }
         pruefe(A.abb.erwaermung.kurven.length === 0, `${wo}: im Arbeitsblatt ist die Erwärmungskurve schon eingezeichnet`);
+        // Wasser um 4 °C: Messwerte der Tabelle gegen die Dichteformel von Kell (1975), in der Lösung eingezeichnet.
+        const kell = (t) => 1e9 / ((999.83952 + 16.945176 * t - 7.9870401e-3 * t ** 2 - 46.170461e-6 * t ** 3 + 105.56302e-9 * t ** 4) / (1 + 16.87985e-3 * t)) - 1e6;
+        const zeile = (r) => (A.aufgaben.find((a) => a.abschnitt.includes("sec-grenzen")).roh.split("\n").find((x) => r.test(x)) || "").split("\t").slice(1).map(zahlAus);
+        const tT = zeile(/^ϑ in °C\t/), vT = zeile(/^1000 ml und … mm³\t/);
+        pruefe(tT.length === 6 && vT.length === 6 && tT.includes(4) && tT.every((t, i) => nahe(vT[i], kell(t), 5)), `${wo}: die Volumen von Wasser sind ${vT.join(", ")}, nachgerechnet ${tT.map((t) => kell(t).toFixed(0)).join(", ")}`);
+        const wa = L.abb.wasser, wk = wa && wa.kurven.find((x) => x.art === "wasser");
+        const wp = wa ? inWelt(wa, wa.messpunkte) : [], wl = wk ? inWelt(wa, wk.punkte) : [];
+        pruefe(wp.length === 6 && wp.every(([x, y], i) => nahe(x, tT[i], 0.02) && nahe(y, vT[i], 1)), `${wo}: im Lösungsbild liegen die Messpunkte nicht auf den Werten der Tabelle`);
+        pruefe(wl.length >= 11 && wl.every(([x, y]) => nahe(y, kell(x), 6)) && wl.reduce((a, b) => (b[1] < a[1] ? b : a))[0].toFixed(1) === "4.0", `${wo}: die Kurve des Wassers ist falsch oder hat ihren tiefsten Punkt nicht bei 4 °C`);
+        pruefe(A.abb.wasser.kurven.length === 0 && A.abb.wasser.messpunkte.length === 0, `${wo}: im Arbeitsblatt ist die Kurve des Wassers schon eingezeichnet`);
+        // Kelvin-Tabelle: In jeder Spalte steht genau ein Wert, der andere ist zu rechnen — die Lösung nennt alle fünf.
+        const kv = A.aufgaben.find((a) => a.abschnitt.includes("sec-kelvin"));
+        const umgerechnet = L.werte.filter((w) => w.nr === kv.nr && (w.art === "kelvin" || w.art === "celsius"));
+        pruefe(umgerechnet.length === 7 && umgerechnet.filter((w) => w.art === "celsius").length === 2, `${wo}: im Lösungsblatt stehen ${umgerechnet.length} umgerechnete Temperaturen statt fünf (und zwei zum Vergleich)`);
+        const eis = L.werte.find((w) => w.art === "eis"), fass = Number((A.aufgaben.find((a) => a.abschnitt.includes("sec-grenzen")).text.match(/In eine Flasche passen (\d+) ml/) || [])[1]);
+        pruefe(!!eis && zahlAus(eis.anzeige.replace(/[^\d,]/g, "")) > fass && /Nein/.test(L.loesungsteile[eis.nr]) && /platzt/.test(L.loesungsteile[eis.nr]), `${wo}: das Eis passt in die Flasche, das Lösungsblatt sagt das Gegenteil`);
       }
       if (seite === "laengenausdehnung") {
         const a = W.alpha.Kupfer;

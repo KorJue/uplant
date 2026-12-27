@@ -414,6 +414,12 @@
 .ta-fluessigkeit { fill: #f87171; stroke: #b3261e; stroke-width: 1; }
 .ta-fluessigkeit.alt { fill: none; stroke: #1d4ed8; stroke-width: 1.6; stroke-dasharray: 4 3; }
 .ta-skala { stroke: #59636e; stroke-width: 1; }
+/* Grenzen des Teilchenmodells: Wasser blau, Gummi violett, Kupferdraht orange, Messung grün */
+.ta-wasser { fill: #93c5fd; stroke: #1d4ed8; stroke-width: 1; }
+.ta-gummi { fill: #c4a7ff; stroke: #6d28d9; stroke-width: 1.2; }
+.ta-draht { fill: #b3650a; stroke: none; }
+.ta-mitte-voll { stroke: #157347; stroke-width: 4; }
+.ta-spitze-gut { fill: #157347; }
 .ta-gas { fill: #fde68a; fill-opacity: 0.55; stroke: none; }
 .ta-zylinder { fill: none; stroke: #1f2328; stroke-width: 2.4; }
 .ta-kolben { fill: #9aa4b1; stroke: #1f2328; stroke-width: 1.4; }
@@ -466,6 +472,11 @@
 :root[data-theme="dark"] .ta-fluessigkeit { fill: #7f1d1d; stroke: #ff8a8a; }
 :root[data-theme="dark"] .ta-fluessigkeit.alt { stroke: #8ab4ff; }
 :root[data-theme="dark"] .ta-gas { fill: #ffbf6e; fill-opacity: 0.25; }
+:root[data-theme="dark"] .ta-wasser { fill: #1e3a6e; stroke: #8ab4ff; }
+:root[data-theme="dark"] .ta-gummi { fill: #4c2f8a; stroke: #c4a7ff; }
+:root[data-theme="dark"] .ta-draht { fill: #ffbf6e; }
+:root[data-theme="dark"] .ta-mitte-voll { stroke: #6fd68f; }
+:root[data-theme="dark"] .ta-spitze-gut { fill: #6fd68f; }
 :root[data-theme="dark"] .ta-zylinder { stroke: #e6e8eb; }
 :root[data-theme="dark"] .ta-kolben { fill: #59636e; stroke: #e6e8eb; }
 :root[data-theme="dark"] .ta-anteil.fest { fill: #3b5ba9; }

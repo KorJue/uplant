@@ -26,6 +26,7 @@
     background: #ffffff; break-inside: avoid;
   }
   .box.wide { grid-column: span 2; }
+  .stapel { display: grid; gap: 2.1mm; align-items: start; }
   .box.full { grid-column: span 3; }
   .box h2 {
     font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
@@ -130,15 +131,17 @@
       </div>
     </div>
 
-    <div class="box optional">
-      <h2>Videoanalyse <span class="optional-marke">optional</span></h2>
-      <figure>[[FIG5]]</figure>
-      <p>Ort in jedem Bild ablesen, Bildabstand Δs bilden, v ≈ Δs : 0,1 s. Von Bild 3 nach Bild 4: 4,2 cm, also 4,2 : 0,1 = 42 cm/s. Wachsen die Abstände gleichmäßig, ist die Bewegung gleichmäßig beschleunigt.</p>
-    </div>
-
+    <div class="stapel">
     <div class="box">
       <h2>Trägheit und Masse</h2>
       <p><b>Trägheitsgesetz:</b> Ohne Kraft bleibt ein Körper in Ruhe oder bewegt sich gleichförmig geradeaus weiter. Die <b>Masse</b> m (in kg) ist das Maß der Trägheit. Im bremsenden Bus rollt ein Ball weiter — gebremst wird der Bus, nicht der Ball.</p>
+    </div>
+
+    <div class="box merk">
+      <h2>Kraft und Beschleunigung</h2>
+      <p class="zentral f gross">F = m · a &nbsp;&nbsp; 1 N = 1 kg · <span class="bruch"><span class="z">m</span><span class="n">s²</span></span></p>
+      <p>Gleiche Masse: a ~ F. Gleiche Kraft: doppelte Masse, halbe Beschleunigung. <b>Kinderwagen</b> 20 kg mit 30 N: a = 30 : 20 = 1,5 m/s². Eine gleichbleibende Kraft macht immer schneller.</p>
+    </div>
     </div>
 
     <div class="box">
@@ -146,21 +149,6 @@
       <figure>[[FIG6]]</figure>
       <p class="zentral f gross">F = D · s &nbsp;&nbsp; D = <span class="bruch"><span class="z">F</span><span class="n">s</span></span></p>
       <p>Kraft als Pfeil, Einheit Newton (N). Hookesches Gesetz: Die Verlängerung s — nicht die Länge — ist proportional zur Kraft. 3 N dehnen eine Feder um 6 cm: D = 3 : 6 = 0,5 N/cm.</p>
-    </div>
-
-  </div>
-  <p class="fuss">uplant · Physik Klasse 8 · Dynamische Prozesse · Seite 1 von 2</p>
-</div>
-
-<!-- ===================== Seite 2 ===================== -->
-<div class="page">
-  <h1>Kräfte und Kraftwandler<span class="klein">Physik · Klasse 8 · Thema 2 und 3</span></h1>
-  <div class="grid">
-
-    <div class="box merk">
-      <h2>Kraft und Beschleunigung</h2>
-      <p class="zentral f gross">F = m · a &nbsp;&nbsp; 1 N = 1 kg · <span class="bruch"><span class="z">m</span><span class="n">s²</span></span></p>
-      <p>Gleiche Masse: a ~ F. Gleiche Kraft: doppelte Masse, halbe Beschleunigung. <b>Kinderwagen</b> 20 kg mit 30 N: a = 30 : 20 = 1,5 m/s². Eine gleichbleibende Kraft macht immer schneller.</p>
     </div>
 
     <div class="box">
@@ -176,16 +164,37 @@
       <p style="margin-top:0.8mm">Masse überall gleich (Balkenwaage), Gewichtskraft nicht (Federkraftmesser). Frei fallend: a = g, 1 N/kg = 1 m/s². <b>Astronaut</b> 150 kg: 150 · 9,81 = 1471,5 N auf der Erde, 150 · 1,62 = 243 N auf dem Mond.</p>
     </div>
 
+    <div class="box optional">
+      <h2>Videoanalyse <span class="optional-marke">optional</span></h2>
+      <figure>[[FIG5]]</figure>
+      <p>Ort in jedem Bild ablesen, Bildabstand Δs bilden, v ≈ Δs : 0,1 s. Von Bild 3 nach Bild 4: 4,2 cm, also 4,2 : 0,1 = 42 cm/s. Wachsen die Abstände gleichmäßig, ist die Bewegung gleichmäßig beschleunigt.</p>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 8 · Dynamische Prozesse · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Kräfte, Kraftwandler und Energie<span class="klein">Physik · Klasse 8 · Thema 2 und 3</span></h1>
+  <div class="grid">
+
     <div class="box">
       <h2>Kräfte zusammensetzen</h2>
       <figure>[[FIG9]]</figure>
       <p>Gleiche Richtung: addieren; entgegengesetzt: abziehen; sonst Kräfteparallelogramm zeichnen und messen. F<sub>res</sub> = 0: Kräftegleichgewicht. <b>Tauziehen</b> 480 N gegen 450 N: 480 − 450 = 30 N.</p>
     </div>
 
-    <div class="box wide merk">
+    <div class="box merk">
       <h2>Wechselwirkungsprinzip</h2>
       <p class="zentral f gross">F<sub>A auf B</sub> = − F<sub>B auf A</sub></p>
       <p>Kräfte treten paarweise auf: gleich groß, entgegengesetzt, an <b>verschiedenen</b> Körpern — deshalb kein Kräftegleichgewicht. <b>Skater</b> 50 kg und 75 kg, je 150 N: a = 150 : 50 = 3 m/s² und a = 150 : 75 = 2 m/s².</p>
+    </div>
+
+    <div class="box">
+      <h2>Kräfte ohne Berührung: Felder</h2>
+      <figure>[[FIG14]]</figure>
+      <p><b>Magnetfeld:</b> wirkt auf Magnete und auf Eisen, Nickel, Kobalt. <b>Gravitationsfeld:</b> wirkt auf jede Masse, seine Stärke ist g. Beide werden mit dem Abstand schwächer; auch hier wirken die Kräfte paarweise. <b>Raumstation</b> in 400 km Höhe, 80 kg: 80 · 8,69 = 695,2 N.</p>
     </div>
 
     <div class="box wide merk">
@@ -212,6 +221,18 @@
       <figure>[[FIG12]]</figure>
       <p class="zentral f gross">F = <span class="bruch"><span class="z">F<sub>G</sub></span><span class="n">n</span></span> &nbsp;&nbsp; s = n · h</p>
       <p>Feste Rolle: n = 1, lenkt nur um; lose Rolle: n = 2. Das Zugseil zur Hand zählt nicht. <b>Klavier</b> 2400 N, n = 6: F = 2400 : 6 = 400 N, für 5 m Höhe s = 6 · 5 = 30 m Seil.</p>
+    </div>
+
+    <div class="box wide merk">
+      <h2>Kraft und Energie</h2>
+      <div class="zwei">
+        <div><figure>[[FIG15]]</figure></div>
+        <div>
+          <p class="zentral f gross">ΔE = F · s</p>
+          <p><b>Kraft</b> (N, mit Richtung): wie stark zwei Körper aufeinander einwirken. <b>Energie</b> (J, ohne Richtung): was ein Körper hat und abgeben kann. Sie wird weder erzeugt noch vernichtet.</p>
+          <p>Reibung macht aus Bewegungsenergie <b>innere Energie</b>: F<sub>R</sub> · s. <b>Kiste</b>, 2 m gezogen: (40 − 10) · 2 = 60 J Bewegungsenergie, sie rutscht noch 60 : 10 = 6 m.</p>
+        </div>
+      </div>
     </div>
 
     <div class="box wide optional">

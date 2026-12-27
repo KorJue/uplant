@@ -11,7 +11,11 @@
 //      Verhältnis der mittleren Geschwindigkeiten, am Nullpunkt keine Pfeile und alle Teilchen auf ihren Plätzen.
 //   3. ÜBERGÄNGE: Erwärmungskurve aus der eigenen Energiebilanz; Punkt, Anteile, Bilanz; Tabelle der
 //      Energie je Kilogramm.
-//   4. BINDUNG: Mulde, Umkehrpunkte durch Bisektion, Mitte wandert nach außen, Trennung bei W ≥ 1.
+//   4. GRENZEN: Volumen von 1 kg Wasser gegen eine andere Dichteformel (Kell 1975), Wasserspiegel in Millimetern,
+//      Vorhersage und Messung als Pfeile; Eisgitter: 36 gleich große Kugeln, die sich in jeder Stellung berühren und
+//      nie überdecken, Rahmen und Säule schrumpfen wie das Volumen; Gummiband (λ − 1/λ² ~ 1 : T, hier als kubische
+//      Gleichung) gegen Kupferdraht (α · L₀ · ΔT), Kette mit unveränderter Länge.
+//   5. BINDUNG: Mulde, Umkehrpunkte durch Bisektion, Mitte wandert nach außen, Trennung bei W ≥ 1.
 //   Dazu die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst und der Dunkelmodus.
 
 "use strict";
@@ -19,7 +23,7 @@
 const { neuerBericht } = require("../lib/pruefen");
 const { setzeRegler, text } = require("../lib/seite");
 const { pruefeAufgabe } = require("../lib/aufgaben");
-const { nahe, z, r2, trifft, vMittel, NULL_K, ALPHA, lies, welt, pfad, pkt, rolle, kasten, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
+const { nahe, z, r2, trifft, vMittel, NULL_K, ALPHA, lies, rollen, welt, pfad, pkt, rolle, kasten, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
 
 const bericht = neuerBericht();
 const { pruefe } = bericht;
@@ -303,7 +307,97 @@ async function uebergaenge(page) {
   pruefe(JSON.stringify(tab[1].slice(1)) === JSON.stringify(soll), `Übergänge: die Tabelle der Energie je Kilogramm nennt ${tab[1].slice(1).join(" | ")}`);
 }
 
-// ════════════════ 4. Bindungsenergie ════════════════
+// ════════════════ 4. Grenzen des Teilchenmodells ════════════════
+
+// Volumen von 1 kg Wasser über 1000 ml in mm³ nach der Dichteformel von Kell (1975), ρ in kg/m³. Die Seite benutzt die
+// Werte von Tanaka u. a. (2001); beide Messungen unterscheiden sich hier um höchstens 4 mm³ von einer Million.
+const kell = (t) => 1e9 / ((999.83952 + 16.945176 * t - 7.9870401e-3 * t ** 2 - 46.170461e-6 * t ** 3 + 105.56302e-9 * t ** 4 - 280.54253e-12 * t ** 5) / (1 + 16.87985e-3 * t)) - 1e6;
+const EIS_ML = 1000 / 0.917;     // Volumen von 1 kg Eis bei 0 °C, Dichte 0,917 g/cm³
+// Länge des Gummibands: λ³ − c · λ² − 1 = 0 mit c = 1,75 · 293,15 K : T — nach Newton von oben.
+function gummi(theta) {
+  const c = (1.75 * (20 + NULL_K)) / (theta + NULL_K);
+  let l = 3;
+  for (let i = 0; i < 60; i++) l -= (l ** 3 - c * l * l - 1) / (3 * l * l - 2 * c * l);
+  return 10 * l;
+}
+async function grenzen(page) {
+  // ---------- Wasser ----------
+  const werte = [];
+  for (let t = 0; t <= 12; t++) {
+    pruefe((await setzeRegler(page, "wa-t", t)) === t, `Wasser: der Regler nimmt ${t} °C nicht an`);
+    const wo = `Wasser ${t} °C`;
+    const B_ = (r) => rolle(page, "#wa-bilanz", r);
+    const v = z(await B_("v")), schritt = z(await B_("schritt"));
+    werte.push(v);
+    pruefe(nahe(v, kell(t), 5) && Number.isInteger(v), `${wo}: 1000 ml + ${v} mm³, nachgerechnet ${kell(t).toFixed(1)} mm³`);
+    pruefe(nahe(v + schritt, kell(t + 1), 5), `${wo}: der nächste Grad bringt ${schritt} mm³, nachgerechnet ${(kell(t + 1) - kell(t)).toFixed(1)} mm³`);
+    if (t > 0) pruefe(z(await B_("dv")) === v - werte[0] && nahe(z(await B_("dh")), (v - werte[0]) / 10, 1e-9), `${wo}: ΔV oder der Weg des Spiegels stimmt nicht`);
+    const R = await rollen(page, "#wa-mount");
+    // Spiegel: Höhe über der Marke 0, gemessen an der Skala am Rohr; 0 ist der Stand bei 4 °C.
+    const skala = await page.evaluate(() => [...document.querySelectorAll("#wa-mount line.ta-skala[data-wert]")].map((l) => [Number(l.dataset.wert), Number(l.getAttribute("y1"))]));
+    const [n0, n1] = [skala[0], skala[skala.length - 1]], mm = (y) => n0[0] + ((y - n0[1]) * (n1[0] - n0[0])) / (n1[1] - n0[1]);
+    pruefe(nahe(mm(R.saeule[0].y), (v - kell(4)) / 10, 0.6), `${wo}: der Wasserspiegel steht bei ${mm(R.saeule[0].y).toFixed(1)} mm, nachgerechnet ${((v - kell(4)) / 10).toFixed(1)} mm`);
+    // Pfeile: Das einfache Modell sagt immer „hinauf“, die Messung folgt dem Vorzeichen.
+    const hinauf = (l) => l.y2 < l.y1, passt = kell(t + 1) > kell(t);
+    pruefe(hinauf(R.vorhersage[0]) && hinauf(R.messung[0]) === passt, `${wo}: ein Pfeil zeigt falsch`);
+    pruefe(R.vergleich[0].text === (passt ? "gleiche Richtung" : "Widerspruch!") && /stimmt nicht/.test(await B_("urteil")) === !passt, `${wo}: Vergleich oder Urteil stimmt nicht`);
+    const sv = await lies(page, '#wa-mount g[data-diagramm="wasser"]'), w = welt(sv);
+    const [jetzt] = pkt(sv, w, "jetzt"), gem = pkt(sv, w, "gemessen");
+    pruefe(!!jetzt && nahe(jetzt[0], t, 0.01) && nahe(jetzt[1], v, 0.5) && gem.length === t && gem.every(([x, y]) => nahe(y, werte[Math.round(x)], 0.5)), `${wo}: die Messpunkte im Diagramm stimmen nicht`);
+    pruefe((t < 4 && /zieht sich beim Erwärmen zusammen/.test(await text(page, "#wa-text"))) || (t === 4 && /am wenigsten Platz/.test(await text(page, "#wa-text"))) || (t > 4 && /Über 4 °C steigt/.test(await text(page, "#wa-text"))), `${wo}: der Text passt nicht`);
+  }
+  pruefe(werte.indexOf(Math.min(...werte)) === 4, "Wasser: das kleinste Volumen liegt nicht bei 4 °C");
+  // ---------- Eisgitter ----------
+  let eis = null;
+  for (let p = 0; p <= 100; p += 5) {
+    await setzeRegler(page, "gi-p", p);
+    const wo = `Eisgitter ${p} %`, R = await rollen(page, "#gi-mount"), T = R.teilchen, D = 2 * T[0].r;
+    const V = EIS_ML + ((1000 - EIS_ML) * p) / 100;
+    if (!eis) eis = { h: R["platz-eis"][0].height, saeule: R.saeule[0].height };
+    pruefe(T.length === 36 && T.every((q) => q.r === T[0].r) && z(await rolle(page, "#gi-bilanz", "anzahl")) === 36, `${wo}: es sind nicht 36 gleich große Teilchen`);
+    let kleinst = Infinity;
+    const beruehrt = T.map(() => 0), zwischen = [0, 0, 0];
+    for (let i = 0; i < T.length; i++) for (let k = i + 1; k < T.length; k++) {
+      const d = Math.hypot(T[i].cx - T[k].cx, T[i].cy - T[k].cy);
+      kleinst = Math.min(kleinst, d);
+      if (nahe(d, D, 0.01)) { beruehrt[i]++; beruehrt[k]++; if (T[i]["data-reihe"] !== T[k]["data-reihe"]) zwischen[Math.min(T[i]["data-reihe"], T[k]["data-reihe"])]++; }
+    }
+    pruefe(kleinst >= D - 0.01, `${wo}: zwei Teilchen überdecken sich (Abstand ${kleinst.toFixed(2)} bei Durchmesser ${D})`);
+    pruefe(beruehrt.every((n) => n >= 1) && zwischen.every((n) => n >= 4), `${wo}: die Teilchenreihen berühren sich nicht (${zwischen.join(", ")} Berührungen zwischen den Reihen)`);
+    const oben = Math.min(...T.map((q) => q.cy - q.r)), unten = Math.max(...T.map((q) => q.cy + q.r)), li = Math.min(...T.map((q) => q.cx - q.r)), re = Math.max(...T.map((q) => q.cx + q.r));
+    const F = R.platz[0];
+    pruefe(nahe(F.height / eis.h, V / EIS_ML, 1e-3) && nahe(unten - oben, F.height, 0.02) && nahe(F.y, oben, 0.02) && F.x <= li && F.x + F.width >= re && F.width === R["platz-eis"][0].width, `${wo}: der Rahmen umschließt die Teilchen nicht oder ist nicht ${(V / EIS_ML).toFixed(4)}-mal so hoch wie im Eis`);
+    pruefe(nahe(R.saeule[0].height / eis.saeule, V / EIS_ML, 1e-3) && nahe(z(R["saeule-text"][0].text.replace(" ml", "")), z(await rolle(page, "#gi-bilanz", "v")), 0.56), `${wo}: die Säule zeigt nicht ${V.toFixed(0)} ml`);
+    pruefe(nahe(z(await rolle(page, "#gi-bilanz", "v")), V, 0.6) && nahe(z(await rolle(page, "#gi-bilanz", "anteil")), (100 * V) / EIS_ML, 0.1), `${wo}: die Bilanz stimmt nicht`);
+  }
+  pruefe(/schwimmt Eis auf Wasser/.test(await text(page, "#gi-text")), "Eisgitter: am Ende fehlt, warum Eis schwimmt");
+  // ---------- Gummi und Kupfer ----------
+  let kette0 = null;
+  for (let t = 20; t <= 80; t += 10) {
+    await setzeRegler(page, "gu-t", t);
+    const wo = `Gummi ${t} °C`, L = gummi(t), dCu = 0.017 * 0.2 * (t - 20), R = await rollen(page, "#gu-mount");
+    const skala = await page.evaluate(() => [...document.querySelectorAll("#gu-mount line.ta-skala[data-wert]")].map((l) => [Number(l.dataset.wert), Number(l.getAttribute("y1"))]));
+    const cm = (skala[skala.length - 1][1] - skala[0][1]) / 20;
+    pruefe(trifft(await rolle(page, "#gu-bilanz", "l"), L, 1) && nahe(R.gummi[0].height / cm, L, 0.06) && nahe(R.gummi[0].y, skala[0][1], 0.01), `${wo}: das Band ist ${(R.gummi[0].height / cm).toFixed(2)} cm lang, nachgerechnet ${L.toFixed(2)} cm`);
+    pruefe(nahe(R.draht[0].height / cm, 20 + dCu / 10, 0.002) && trifft(await rolle(page, "#gu-bilanz", "dcu"), dCu, 3), `${wo}: der Kupferdraht ist falsch`);
+    if (t > 20) pruefe(nahe(z(await rolle(page, "#gu-bilanz", "dl")), 20 - L, 0.051) && L < 20 && /hebt sein Gewicht an/.test(await text(page, "#gu-text")), `${wo}: Verkürzung oder Text stimmt nicht`);
+    const k = R.kette[0], glied = [];
+    for (let i = 2; i < k.z.length; i += 2) glied.push(Math.hypot(k.z[i] - k.z[i - 2], k.z[i + 1] - k.z[i - 1]));
+    if (!kette0) kette0 = { laenge: k.laenge, enden: R.kettenende[1].cx - R.kettenende[0].cx };
+    pruefe(glied.length === 32 && glied.every((g) => nahe(g, glied[0], 0.01)) && nahe(k.laenge, kette0.laenge, 0.1), `${wo}: die Kette ändert ihre Länge (${k.laenge.toFixed(1)} statt ${kette0.laenge.toFixed(1)})`);
+    const enden = R.kettenende[1].cx - R.kettenende[0].cx;
+    pruefe(nahe(enden / kette0.enden, L / 20, 0.003) && nahe(k.z[k.z.length - 2], R.kettenende[1].cx, 0.01) && nahe(k.z[k.z.length - 1], R.kettenende[1].cy, 0.02), `${wo}: die Kettenenden rücken nicht im Verhältnis ${(L / 20).toFixed(3)} zusammen`);
+  }
+  // ---------- Kästen ----------
+  const b = await kasten(page, "sec-grenzen");
+  pruefe(b.includes("Aus 1000 ml Wasser werden 1091 ml Eis, rund 1,09-mal so viel") && nahe(EIS_ML, 1091, 0.6) && b.includes("700 ml · 1,09 = 763 ml") && nahe(700 * 1.09, 763, 1e-9)
+    && b.includes("545 ml : 1,09 = 500 ml") && b.includes("500 ml · 1,09 = 545 ml") && nahe(500 * 1.09, 545, 1e-9), "Grenzen: das Beispiel rechnet falsch");
+  const wissen = await kasten(page, "sec-grenzen", "wissen-box");
+  pruefe(/kleinstes Volumen/.test(wissen) && /Anomalie des Wassers/.test(wissen) && /gilt die Messung/.test(wissen), "Grenzen: im Merkkasten fehlt die Anomalie oder der Vorrang der Messung");
+  pruefe(/Wasser zwischen 0 °C und 4 °C und gespanntes Gummi/.test(await kasten(page, "sec-grenzen", "achtung-box")), "Grenzen: der Achtung-Kasten nennt die Ausnahmen nicht");
+}
+
+// ════════════════ 5. Bindungsenergie ════════════════
 
 async function bindung(page) {
   let mitteVorher = 1;
@@ -342,10 +436,11 @@ async function bindung(page) {
 // ════════════════ Kontrollfragen ════════════════
 
 async function quizze(page) {
-  await pruefeQuizze(page, pruefe, 4, {
+  await pruefeQuizze(page, pruefe, 5, {
     "quiz-teilchen": (o) => /schwingen heftiger/.test(o),
     "quiz-kelvin": (o) => /nicht mehr bewegen/.test(o),
     "quiz-uebergaenge": (o) => /bleibt bei 100 °C/.test(o),
+    "quiz-grenzen": (o) => /erweitert es um/.test(o),
     "quiz-bindung": (o) => /nach außen aber weiter/.test(o),
   });
 }
@@ -354,9 +449,10 @@ async function quizze(page) {
 
 // Gemessen mit werkzeug-streuung.js (UPLANT_ZUEGE=20): verschieden in 200 Würfen und geschätzte Größe des
 // Vorrats — E1 22/200 (n ≈ 22), E2 106/200 (n ≈ 139), M1 61/200 (n ≈ 64), M2 36/200 (n ≈ 36), S1 44/200 (n ≈ 44),
-// S2 131/200 (n ≈ 218), K1 13/200 (n ≈ 13), K2 63/200 (n ≈ 66). Für 80 Züge (UPLANT_ZUEGE=80): E2 47, S2 53.
+// S2 131/200 (n ≈ 218), K1 13/200 (n ≈ 13), K2 63/200 (n ≈ 66); neu E3 74/200 (n ≈ 81), M3 39/200 (n ≈ 39),
+// S3 39/200 (n ≈ 39), K3 164/200 (n ≈ 485). Für 80 Züge (UPLANT_ZUEGE=80): E2 47, S2 53.
 const RUNDEN = 20;
-const SCHRANKE = [7, 13, 11, 9, 10, 14, 5, 11];
+const SCHRANKE = [7, 13, 12, 11, 9, 9, 10, 14, 9, 5, 11, 16];
 const SCHRANKE_1KG = { E2: 47, S2: 53 };   // für 80 Züge
 const TOL = 0.0051;
 // E2 und S2: Bei 1 kg fallen Fehlerwerte auf die Lösung (dort steht NaN). Ob 1 kg wirklich gezogen wird, prüfen
@@ -381,6 +477,14 @@ async function aufgaben(page) {
         falsch: [[kg * C_W * t2, "ΔT ist der Temperaturunterschied"], [kg === 1 ? NaN : C_W * dT, "Energie für 1 kg"], [kg * C_W, "Energie für 1 K"], [kg * C_EIS * dT, "gelten für Eis"]],
         pruefe: () => { if (kg === 1) MIT_EINEM_KG.add("E2"); } };
     }],
+    ["E3 Wasser um 4 °C", (f) => {
+      const m = f.match(/nimmt bei (\d+) °C ein Volumen von 1000 ml \+ (\d+) mm³ ein und bei (\d+) °C ein Volumen von 1000 ml \+ (\d+) mm³\./);
+      if (!m) return null;
+      const [t1, a, t2, b] = m.slice(1).map(Number);
+      return { richtig: b - a, toleranz: 0.001,
+        falsch: [[a - b, b < a ? "Das Vorzeichen fehlt" : "Falsch herum abgezogen"], [a + b, "nicht ihre Summe"], [t2 - t1, "Das ist die Temperaturänderung"]],
+        pruefe: (frage) => pruefe(nahe(a, kell(t1), 5) && nahe(b, kell(t2), 5) && a !== b, `E3: die Volumen sind nicht die von Wasser — „${frage}“`) };
+    }],
     ["M1 Eis aus der Kühltruhe", (f) => {
       const m = f.match(/([\d,]+) kg Eis kommen mit (−\d+) °C aus der Kühltruhe\./);
       if (!m) return null;
@@ -394,6 +498,13 @@ async function aufgaben(page) {
       const kg = z(m[1]), d = 100 - Number(m[2]);
       return { richtig: r2(kg * (C_W * d + Q_V)), toleranz: TOL,
         falsch: [[kg * Q_V, "erst von"], [kg * C_W * d, "verdampft ist es noch nicht"], [kg * (C_W * d + Q_S), "braucht das Schmelzen"], [kg * (C_W * 100 + Q_V), "Es wird nur um"]] };
+    }],
+    ["M3 Die Flasche im Gefrierfach", (f) => {
+      const m = f.match(/Eine Flasche mit (\d+) ml Wasser liegt im Gefrierfach\./);
+      if (!m || !f.includes("1,09-mal so viel Platz")) return null;
+      const V = Number(m[1]);
+      return { richtig: r2(V * 1.09), toleranz: TOL,
+        falsch: [[V * 0.09, "nur, was dazukommt"], [V / 1.09, "Geteilt statt malgenommen"], [V * 0.91, "wird das Volumen größer, nicht kleiner"], [V, "ein weites Gitter mit Löchern"]] };
     }],
     ["S1 Wie viel Eis?", (f) => {
       const m = f.match(/Mit ([\d.,]+) kJ wird Eis von 0 °C geschmolzen und das Schmelzwasser auf (\d+) °C erwärmt\./);
@@ -410,6 +521,14 @@ async function aufgaben(page) {
         falsch: [[dT, "Das ist die Temperaturänderung"], [kg === 1 ? NaN : t1 + Q / C_W, "Die Masse fehlt"], [kg === 1 ? NaN : t1 + (Q * kg) / C_W, "geteilt, nicht malgenommen"], [t1 + Q / (kg * C_EIS), "gelten für Eis"]],
         pruefe: (frage, rueck) => { if (kg === 1) MIT_EINEM_KG.add("S2"); pruefe(/Probe:/.test(rueck) && t1 + dT < 100, `S2: keine Probe oder das Wasser siedet — „${frage}“`); } };
     }],
+    ["S3 Wie viel Wasser darf hinein?", (f) => {
+      const m = f.match(/In eine Dose passen genau ([\d,]+) ml\./);
+      if (!m || !f.includes("1,09-mal so viel Platz")) return null;
+      const F = z(m[1]);
+      return { richtig: F / 1.09, toleranz: TOL,
+        falsch: [[F * 1.09, "Malgenommen statt geteilt"], [F * 0.91, "trifft es nicht genau"], [F, "schon mit Wasser voll"], [F - F / 1.09, "So viel muss oben frei bleiben"]],
+        pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck) && nahe(F / 1.09, Math.round(F / 1.09), 1e-6), `S3: keine Probe oder krummes Volumen — „${frage}“`) };
+    }],
     ["K1 Dampf schmilzt Eis", (f) => {
       const m = f.match(/([\d,]+) kg Wasserdampf von 100 °C kondensieren zu Wasser von 100 °C\./);
       if (!m) return null;
@@ -425,6 +544,14 @@ async function aufgaben(page) {
       return { richtig: r2(Q / P), toleranz: TOL,
         falsch: [[(qS + qW) / P, "erst von"], [(qE + qW) / P, "Das Schmelzen fehlt"], [(qE + qS) / P, "Die Energie dafür fehlt"], [Q, "Gefragt ist die Zeit"], [Q * P, "Malgenommen statt geteilt"]] };
     }],
+    ["K3 Das Steigrohr", (f) => {
+      const m = f.match(/sind ([\d,]+) kg Wasser\. Es wird von (\d+) °C auf (\d+) °C erwärmt\./), v = [...f.matchAll(/1000 ml \+ (\d+) mm³/g)].map((x) => Number(x[1])), q = f.match(/Querschnittsfläche von (\d+) mm²/);
+      if (!m || v.length !== 3 || !q) return null;
+      const kg = z(m[1]), [a, u, b] = v, A = Number(q[1]), h = (kg * (b - a)) / A;
+      return { richtig: r2(h), toleranz: TOL,
+        falsch: [[-h, "Falsch herum"], [(kg * (a + b - 2 * u)) / A, "der ganze Weg des Spiegels"], [kg === 1 ? NaN : (b - a) / A, "Das gilt für 1 kg"], [kg * (b - a), "die Änderung des Volumens in mm³"], [(kg * (b - u)) / A, "Der Anfang liegt bei"]],
+        pruefe: (frage) => pruefe(nahe(a, kell(Number(m[2])), 5) && nahe(u, kell(4), 5) && nahe(b, kell(Number(m[3])), 5) && Number(m[2]) < 4 && Number(m[3]) > 4, `K3: die Volumen sind nicht die von Wasser — „${frage}“`) };
+    }],
   ];
   for (let i = 0; i < auf.length; i++) {
     const [name, deute] = auf[i];
@@ -437,7 +564,7 @@ async function aufgaben(page) {
 
 // ════════════════ Gerüst ════════════════
 
-const ABSCHNITTE = ["sec-teilchen", "sec-kelvin", "sec-uebergaenge", "sec-bindung"];
+const ABSCHNITTE = ["sec-teilchen", "sec-kelvin", "sec-uebergaenge", "sec-grenzen", "sec-bindung"];
 async function geruest(page) {
   // Die Übergänge der Formelsammlung rechnet ta-svgs.py: alle sechs Begriffe in der Liste, aus der die Figur entsteht.
   const skript = require("fs").readFileSync(require("path").join(__dirname, "..", "..", "tools", "formelsammlung", "ta-svgs.py"), "utf8");
@@ -446,11 +573,11 @@ async function geruest(page) {
   pruefe(Number((skript.match(/\nTHETA_START = (-?\d+)/) || [])[1]) === START, "Formelsammlung: die Erwärmungskurve beginnt nicht bei −120 °C wie auf der Seite");
   pruefe(Object.values(UEBERGAENGE).every(([b]) => liste.includes(`"${b}"`)), "Formelsammlung: in der Figur der Übergänge fehlt ein Begriff");
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 4, brot: "3. Aggregatzustände",
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 5, brot: "3. Aggregatzustände",
     karten: [["physik/klasse-8/thermische-ausdehnung/index.html", "aggregatzustaende.html", "3. Aggregatzustände"]],
     formeln: ["T = ϑ + 273,15 K", "Absoluter Nullpunkt und Kelvin-Skala", "Bindungsenergie", "jeder Übergang hat seine Gegenrichtung", "Die Energie ist proportional zur Masse", "Q = 2 · (334 + 4,19 · 20) = 835,6 kJ",
-      "1 kg Eis von −120 °C bis Dampf von 120 °C"],
-    // Abschnitt 4 ist optional (Vorgabe des Projektinhabers): Nichts Pflichtiges verlangt die Bindungsenergie.
+      "1 kg Eis von −120 °C bis Dampf von 120 °C", "Grenzen des Teilchenmodells", "Anomalie des Wassers", "700 ml · 1,09 = 763 ml"],
+    // Abschnitt 5 ist optional (Vorgabe des Projektinhabers): Nichts Pflichtiges verlangt die Bindungsenergie.
     optional: ["sec-bindung"], optionalKaesten: ["Bindungsenergie"], nurOptional: /Bindungsenergie|Energiemulde|Mulde/,
     // Jede Größe und Einheit ist erklärt, bevor sie gebraucht wird (Vorgabe des Projektinhabers: „m/s erklären …,
     // insbesondere Theta“). Die Textform von E<sub>B</sub> und r<sub>0</sub> ist „EB“ und „r0“.
@@ -463,6 +590,8 @@ async function geruest(page) {
       ["Q", /Die zugeführte Energie heißt Q\./],
       ["J", /Energie misst man in Joule \(J\)/],
       ["kJ", /Kilojoule: 1 kJ = 1000 J/],
+      ["ml", /1 ml = 1000 mm³/],
+      ["mm³", /Volumen in Kubikmillimetern \(1 ml = 1000 mm³\)/],
       ["r", /in Abhängigkeit von ihrem Abstand r —/],
       ["r0", /beim Abstand r0\./],
       ["EB", /Die Tiefe der Mulde heißt Bindungsenergie EB\./],
@@ -487,5 +616,5 @@ async function geruest(page) {
 }
 
 fuehreAus(bericht, SEITE, [
-  ["geruest", geruest], ["teilchen", teilchen], ["kelvin", kelvin], ["uebergaenge", uebergaenge], ["bindung", bindung], ["quizze", quizze], ["aufgaben", aufgaben],
+  ["geruest", geruest], ["teilchen", teilchen], ["kelvin", kelvin], ["uebergaenge", uebergaenge], ["grenzen", grenzen], ["bindung", bindung], ["quizze", quizze], ["aufgaben", aufgaben],
 ], ".ta-kurve, .ta-energie, .ta-mitte, .ta-achse, .ta-pfeil");

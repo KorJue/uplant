@@ -1,8 +1,8 @@
-// Die acht Übungsaufgaben zu „Wie Kräfte wirken“ — zwei je Stufe:
-//   einfach   — Federkraft aus Länge und Federkonstante (2); Gewichtskraft auf Erde, Mond oder Mars (5)
-//   mittel    — Geschwindigkeit nach t Sekunden aus F = m · a (3); Tauziehen: resultierende Kraft (6)
-//   schwierig — Beschleunigung einer rutschenden Kiste (4); Dehnung durch einen angehängten Körper (2 und 5)
-//   komplex   — Abstoßen auf Skateboards (7); Zugkraft für eine gewünschte Beschleunigung, mit Probe (4)
+// Die zwölf Übungsaufgaben zu „Wie Kräfte wirken“ — drei je Stufe:
+//   einfach   — Federkraft aus Länge und Federkonstante (2); Gewichtskraft auf Erde, Mond oder Mars (5); in der Höhe (8)
+//   mittel    — Geschwindigkeit nach t Sekunden aus F = m · a (3); Tauziehen: resultierende Kraft (6); zwei Magnetwagen (7 und 8)
+//   schwierig — Beschleunigung einer rutschenden Kiste (4); Dehnung durch einen angehängten Körper (2 und 5); Magnet hebt Kugel (5, 6, 8)
+//   komplex   — Abstoßen auf Skateboards (7); Zugkraft für eine gewünschte Beschleunigung, mit Probe (4); schwebender Magnet (6 bis 8)
 // Abschnitt 1 (Trägheit) ist qualitativ und wird mit der Kontrollfrage geprüft, nicht mit einer Rechenaufgabe.
 //
 // Ergebnisse auf zwei Nachkommastellen; jeder vorgesehene Fehler hat einen eigenen Wert, fallen zwei zusammen, steht NaN.
@@ -86,6 +86,40 @@ const E2 = {
   },
 };
 
+// ---------- E3: Gewichtskraft in der Höhe ----------
+
+// Stärke des Gravitationsfeldes in N/kg, wie im Diagramm von Abschnitt 8.
+const FELD_IN_HOEHE = [[400, 8.69], [2000, 5.68], [6400, 2.44], [20200, 0.56], [35800, 0.22]];
+function e3Fehler({ m, g }) {
+  return [
+    [0, "Schwerelos schweben heißt nicht, dass die Erde nicht mehr anzieht: Das Feld ist auch dort noch da. F<sub>G</sub> = m · g."],
+    [m * G.Erde, "Das ist die Gewichtskraft am Boden. In dieser Höhe ist das Feld schwächer."],
+    [m, "Das ist die Masse. Die Gewichtskraft ist F<sub>G</sub> = m · g, in Newton."],
+    [m / g, "Geteilt statt malgenommen: F<sub>G</sub> = m · g."],
+  ];
+}
+const E3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const [h, g] of FELD_IN_HOEHE) for (const m of [2, 5, 10, 12, 20, 25, 40, 50, 60, 75, 80, 100, 120, 150]) l.push({ h, g, m });
+  return l;
+});
+const E3 = {
+  schwierigkeit: "einfach",
+  titel: "Wie stark zieht die Erde da oben?",
+  abschnitt: "sec-felder",
+  generate() {
+    const k = ohneKollision(E3_KANDIDATEN(), (k) => werteVon(k.m * k.g, e3Fehler(k)), 0.02);
+    const { h, g, m } = k;
+    return {
+      promptHtml: `In ${num(h)} km Höhe ist das Gravitationsfeld der Erde noch ${num(g, 2)} N/kg stark. Mit welcher Kraft (in N) zieht die Erde dort einen Körper der Masse ${num(m)} kg an?`,
+      correct: r2(m * g), tolerance: TOL,
+      hinweis: hinweisAus(e3Fehler(k)),
+      tipps: ["Die Stärke des Gravitationsfeldes ist der Ortsfaktor g: die Kraft auf jedes Kilogramm.", "F<sub>G</sub> = m · g"],
+      musterloesungHtml: `F<sub>G</sub> = m · g = ${num(m)} kg · ${num(g, 2)} ${bruch("N", "kg")} = <strong>${zwei(m * g)} N</strong>`,
+    };
+  },
+};
+
 // ---------- M1: Geschwindigkeit nach t Sekunden aus F = m · a ----------
 
 function m1Fehler({ F, m, t }) {
@@ -156,6 +190,40 @@ const M2 = {
   },
 };
 
+// ---------- M3: Zwei Magnetwagen ----------
+
+function m3Fehler({ m1, m2, a1 }) {
+  return [
+    [a1, "Gleich groß sind die Kräfte, nicht die Beschleunigungen: Erst F = m₁ · a₁, dann a₂ = F : m₂."],
+    [(m2 * a1) / m1, "Die Massen sind vertauscht: Der schwerere Wagen wird schwächer beschleunigt. a₂ = m₁ · a₁ : m₂."],
+    [m1 * a1, "Das ist die Kraft. Sie wirkt auch auf Wagen 2 — jetzt noch a₂ = F : m₂."],
+  ];
+}
+const M3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const m1 of [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6]) for (const m2 of [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.8]) for (const a1 of [0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.5, 2, 2.4]) {
+    if (m1 !== m2 && glatt((m1 * a1) / m2, 2)) l.push({ m1, m2, a1 });
+  }
+  return l;
+});
+const M3 = {
+  schwierigkeit: "mittel",
+  titel: "Magnetwagen ohne Berührung",
+  abschnitt: ["sec-wechselwirkung", "sec-felder"],
+  generate() {
+    const k = ohneKollision(M3_KANDIDATEN(), (k) => werteVon((k.m1 * k.a1) / k.m2, m3Fehler(k)), 0.02);
+    const { m1, m2, a1 } = k, F = m1 * a1, a2 = F / m2, zieht = pick([true, false]);
+    return {
+      promptHtml: `Zwei Wagen tragen Magnete, die sich ${zieht ? "anziehen" : "abstoßen"}. Man lässt beide gleichzeitig los: Wagen 1 (${num(m1, 2)} kg) wird im ersten Moment mit ${num(a1, 1)} m/s² beschleunigt. Mit welcher Beschleunigung (in m/s²) setzt sich Wagen 2 (${num(m2, 2)} kg) in Bewegung? Reibung spielt keine Rolle.`,
+      correct: r2(a2), tolerance: TOL,
+      hinweis: hinweisAus(m3Fehler(k)),
+      tipps: ["Die Kraft auf Wagen 1 ist F = m₁ · a₁.", "Auch ohne Berührung gilt das Wechselwirkungsprinzip: Auf Wagen 2 wirkt eine gleich große Kraft. a₂ = F : m₂."],
+      musterloesungHtml: `Kraft auf Wagen 1: F = m₁ · a₁ = ${num(m1, 2)} kg · ${num(a1, 1)} m/s² = ${num(F, 3)} N<br>` +
+        `Dieselbe Kraft wirkt in Gegenrichtung auf Wagen 2: a₂ = ${bruch(num(F, 3) + " N", num(m2, 2) + " kg")} = <strong>${zwei(a2)} m/s²</strong> — ${zieht ? "auf Wagen 1 zu" : "von Wagen 1 weg"}`,
+    };
+  },
+};
+
 // ---------- S1: Beschleunigung einer rutschenden Kiste ----------
 
 function s1Fehler({ m, FR, F }) {
@@ -222,6 +290,43 @@ const S2 = {
       hinweis: hinweisAus(s2Fehler(k)),
       tipps: ["Die Feder zieht die Gewichtskraft lang: F<sub>G</sub> = m · g, mit m in kg.", "Dann s = F : D."],
       musterloesungHtml: `m = ${num(mg)} g = ${num(m, 3)} kg, F<sub>G</sub> = m · g = ${num(m, 3)} kg · ${num(G[ort], 2)} ${bruch("N", "kg")} = ${num(FG, 4)} N<br>s = ${bruch("F<sub>G</sub>", "D")} = ${bruch(num(FG, 4) + " N", num(D, 2) + " N/cm")} = <strong>${zwei(s)} cm</strong>`,
+    };
+  },
+};
+
+// ---------- S3: Magnet gegen Gewichtskraft ----------
+
+function s3Fehler({ m, F }) {
+  const kg = m / 1000;
+  return [
+    [F / kg, "Die Gewichtskraft fehlt: Sie zieht die Kugel nach unten. F<sub>res</sub> = F − F<sub>G</sub>."],
+    [(F + kg * G.Erde) / kg, "Die Gewichtskraft wirkt der Magnetkraft entgegen — abziehen, nicht addieren."],
+    [F - kg * G.Erde, "Das ist die resultierende Kraft. Die Beschleunigung ist a = F<sub>res</sub> : m."],
+    [G.Erde, "Mit 9,81 m/s² fiele die Kugel ohne den Magneten. Gesucht ist a = (F − F<sub>G</sub>) : m."],
+  ];
+}
+const S3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const m of [10, 20, 25, 40, 50, 80, 100]) for (const F of [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.5, 2, 2.4]) {
+    const a = F / (m / 1000) - G.Erde;
+    if (a >= 1 && a <= 40 && glatt((m / 1000) * G.Erde, 4) && glatt(a, 2)) l.push({ m, F });
+  }
+  return l;
+});
+const S3 = {
+  schwierigkeit: "schwierig",
+  titel: "Der Magnet hebt die Kugel",
+  abschnitt: ["sec-gewichtskraft", "sec-kraefte-addieren", "sec-felder"],
+  generate() {
+    const k = ohneKollision(S3_KANDIDATEN(), (k) => werteVon(k.F / (k.m / 1000) - G.Erde, s3Fehler(k)), 0.02);
+    const { m, F } = k, kg = m / 1000, FG = kg * G.Erde, Fres = F - FG;
+    return {
+      promptHtml: `Eine Stahlkugel (${num(m)} g) liegt auf dem Tisch. Ein starker Magnet, der senkrecht darüber gehalten wird, zieht sie mit ${num(F, 1)} N nach oben. Mit welcher Beschleunigung (in m/s²) hebt die Kugel ab? Rechne mit g = 9,81 N/kg.`,
+      correct: r2(Fres / kg), tolerance: TOL,
+      hinweis: hinweisAus(s3Fehler(k)),
+      tipps: ["Rechne die Masse in Kilogramm um und bestimme die Gewichtskraft F<sub>G</sub> = m · g.", "Magnetkraft nach oben, Gewichtskraft nach unten: F<sub>res</sub> = F − F<sub>G</sub>, dann a = F<sub>res</sub> : m."],
+      musterloesungHtml: `F<sub>G</sub> = m · g = ${num(kg, 3)} kg · 9,81 ${bruch("N", "kg")} = ${num(FG, 4)} N<br>F<sub>res</sub> = F − F<sub>G</sub> = ${num(F, 1)} N − ${num(FG, 4)} N = ${num(Fres, 4)} N nach oben<br>` +
+        `a = ${bruch(num(Fres, 4) + " N", num(kg, 3) + " kg")} = <strong>${zwei(Fres / kg)} m/s²</strong>`,
     };
   },
 };
@@ -297,4 +402,40 @@ const K2 = {
   },
 };
 
-export const AUFGABEN = [E1, E2, M1, M2, S1, S2, K1, K2];
+// ---------- K3: Der schwebende Magnet auf der Waage ----------
+
+function k3Fehler({ m1, m2 }) {
+  const g = G.Erde / 1000;
+  return [
+    [m2 * g, "Der obere Magnet drückt über das Magnetfeld auf den unteren — auch ohne ihn zu berühren."],
+    [m1 * g, "Das ist nur die Gewichtskraft des schwebenden Magneten. Auf dem Kraftmesser liegt auch der untere."],
+    [m1 === m2 ? NaN : Math.abs(m2 - m1) * g, "Der obere Magnet wird nach oben gedrückt — der untere dafür nach unten. Die Kräfte kommen zusammen."],
+    [(m1 + m2) * G.Erde, "Rechne die Massen in Kilogramm um: F<sub>G</sub> = m · g mit g in N/kg."],
+  ];
+}
+const K3_KANDIDATEN = spaeter(() => {
+  const l = [];
+  for (const m1 of [20, 30, 40, 50, 60, 80, 100]) for (const m2 of [50, 60, 80, 100, 120, 150, 200]) if (m1 !== m2) l.push({ m1, m2 });
+  return l;
+});
+const K3 = {
+  schwierigkeit: "komplex",
+  titel: "Der schwebende Magnet",
+  abschnitt: ["sec-kraefte-addieren", "sec-wechselwirkung", "sec-felder"],
+  generate() {
+    const k = ohneKollision(K3_KANDIDATEN(), (k) => werteVon(((k.m1 + k.m2) * G.Erde) / 1000, k3Fehler(k)), 0.02);
+    const { m1, m2 } = k, F1 = (m1 * G.Erde) / 1000, F2 = (m2 * G.Erde) / 1000;
+    return {
+      promptHtml: `Ein Ringmagnet (${num(m1)} g) schwebt ruhig über einem zweiten Ringmagneten (${num(m2)} g), der auf einem Kraftmesser mit Teller liegt. Die beiden Magnete stoßen sich ab und berühren sich nicht. Welche Kraft (in N) zeigt der Kraftmesser an? Rechne mit g = 9,81 N/kg.` + RUNDEN,
+      correct: r2(F1 + F2), tolerance: TOL,
+      hinweis: hinweisAus(k3Fehler(k)),
+      tipps: ["Der obere Magnet schwebt in Ruhe: Die Magnetkraft nach oben ist so groß wie seine Gewichtskraft.", "Nach dem Wechselwirkungsprinzip drückt der obere Magnet genauso stark nach unten auf den unteren."],
+      musterloesungHtml: `Oberer Magnet, Kräftegleichgewicht: Magnetkraft = F<sub>G,1</sub> = ${num(m1 / 1000, 3)} kg · 9,81 N/kg = ${num(F1, 4)} N<br>` +
+        `Wechselwirkungsprinzip: Dieselbe Kraft drückt den unteren Magneten nach unten. Dazu kommt F<sub>G,2</sub> = ${num(m2 / 1000, 3)} kg · 9,81 N/kg = ${num(F2, 4)} N<br>` +
+        `Anzeige: ${num(F1, 4)} N + ${num(F2, 4)} N ${Math.abs(r2(F1 + F2) - F1 - F2) < 1e-9 ? "=" : "≈"} <strong>${zwei(F1 + F2)} N</strong><br>` +
+        `<em>Probe:</em> Lägen beide Magnete aufeinander, zeigte der Kraftmesser (${num(m1 / 1000, 3)} kg + ${num(m2 / 1000, 3)} kg) · 9,81 N/kg — genauso viel. Das Schweben spart keine Kraft. ✓`,
+    };
+  },
+};
+
+export const AUFGABEN = [E1, E2, E3, M1, M2, M3, S1, S2, S3, K1, K2, K3];

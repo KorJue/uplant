@@ -9,11 +9,12 @@
 //   5. Gewichtskraft F_G = m · g, Masse überall gleich, g = 9,81 N/kg = 9,81 m/s² über F = m · a
 //   6. Kräfte zusammensetzen: gleiche und entgegengesetzte Richtung, Parallelogramm (schräge Diagonale „gemessen“)
 //   7. Wechselwirkungsprinzip: zwei Skater, gleich große Kräfte, verschiedene Beschleunigungen
+//   8. Felder (Lehrplan TF 4): Stahlscheibe am Magneten, Gravitationsfeld der Erde mit g aus 5 als Stärke; Kräftepaare aus 7
 // Die Übungsaufgaben stehen in kraefte-aufgaben.js.
 
 import { svgEl, svgText, flaeche, zeige, num, zwei, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { ORTSFAKTOR, ORTSNAME, bruch, diagramm, linienzug, punkt, pfeil, feder, wagen, strecke, skala } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./kraefte-aufgaben.js?v=1";
+import { ORTSFAKTOR, ORTSNAME, runde, bruch, diagramm, linienzug, kurvePunkte, punkt, pfeil, feder, wagen, strecke, skala } from "./gemeinsam.js?v=1";
+import { AUFGABEN } from "./kraefte-aufgaben.js?v=2";
 
 // Ein Name mit tiefgestelltem Index in einer Zeichnung („F“ mit „res“).
 function name(svg, x, y, haupt, index, klasse, anker = "middle") {
@@ -356,6 +357,111 @@ function renderWechselwirkung() {
     : `Die Kräfte sind gleich groß, aber ${m1 < m2 ? "Simone" : "Thomas"} hat die kleinere Masse und wird deshalb stärker beschleunigt — ${m1 < m2 ? "sie" : "er"} rollt schneller davon.`);
 }
 
+// ================= 8. Felder =================
+
+// Magnet und Stahlscheibe auf dem Luftkissentisch, von oben. Modellrechnung: Die Kraft zeigt immer zum Magneten und
+// nimmt mit der dritten Potenz des Abstands ab (0,3 N bei 5 cm). Gerechnet wird in cm und Sekunden, in Schritten von
+// 1 ms: erst die Geschwindigkeit, dann der Ort. Unter d = 6 cm käme die Scheibe dem Magneten so nahe, dass sie fast
+// umkehrte oder hängen bliebe — deshalb beginnt der Regler dort.
+const SCHEIBE = { m: 0.2, v0: 40, radius: 1 }, MAGNET = { x: 21, y: 0, radius: 1.2 }, SCHRITT_FE = 0.001;
+export const magnetkraft = (r) => 0.3 * (5 / r) ** 3;          // N, r in cm
+export function scheibenBahn(d) {
+  const bahn = [];
+  let x = 1, y = d, vx = SCHEIBE.v0, vy = 0;
+  for (let i = 0; i <= 1000; i++) {
+    bahn.push({ x, y, vx, vy });
+    const dx = MAGNET.x - x, dy = MAGNET.y - y, r = Math.hypot(dx, dy), a = (magnetkraft(r) / SCHEIBE.m) * 100;   // cm/s²
+    vx += (a * dx / r) * SCHRITT_FE; vy += (a * dy / r) * SCHRITT_FE;
+    x += vx * SCHRITT_FE; y += vy * SCHRITT_FE;
+  }
+  return bahn;
+}
+const FE_CM = 13.4, feX = (x) => 22 + FE_CM * x, feY = (y) => 180 - FE_CM * y;
+
+function renderFeld() {
+  const d = reglerZahl("fe-d"), t = reglerZahl("fe-t");
+  setzeText("fe-d-anzeige", `${num(d)} cm`);
+  setzeText("fe-t-anzeige", `${num(t, 2)} s`);
+  const bahn = scheibenBahn(d), k = Math.round(t / SCHRITT_FE), q = bahn[k];
+  const dx = MAGNET.x - q.x, dy = MAGNET.y - q.y, r = Math.hypot(dx, dy), F = runde(magnetkraft(r), 3), a = runde(F / SCHEIBE.m, 3);
+  const v = Math.hypot(q.vx, q.vy), winkel = (Math.atan2(-q.vy, q.vx) * 180) / Math.PI;
+  const svg = flaeche(600, 330, "Eine Stahlscheibe gleitet an einem Magneten vorbei, von oben gesehen");
+  svg.appendChild(svgEl("rect", { x: feX(0), y: 4, width: 42 * FE_CM, height: 292, class: "dp-feld" }));
+  // Das Feld: überall gleich lange Pfeile zum Magneten hin, je stärker die Kraft, desto kräftiger. In der Länge ließe sich die
+  // Stärke nicht zeigen — am Rand ist die Kraft über hundertmal kleiner als nahe am Magneten.
+  for (let i = 0; i < 14; i++) for (let j = 0; j < 7; j++) {
+    const x = 1.5 + 3 * i, y = 11.5 - 3 * j, ex = MAGNET.x - x, ey = MAGNET.y - y, e = Math.hypot(ex, ey);
+    if (e < 2.6) continue;
+    const g = svgEl("g", { class: "dp-feldpfeil", opacity: Math.min(1, 0.22 + 2.4 / e).toFixed(3), "data-feld": `${x}|${y}` });
+    const ux = ex / e, uy = -ey / e, X = feX(x), Y = feY(y);
+    g.appendChild(svgEl("path", { d: `M ${(X - 6 * ux).toFixed(2)} ${(Y - 6 * uy).toFixed(2)} L ${(X + 6 * ux).toFixed(2)} ${(Y + 6 * uy).toFixed(2)} M ${(X + 2 * ux - 3 * uy).toFixed(2)} ${(Y + 2 * uy + 3 * ux).toFixed(2)} L ${(X + 6 * ux).toFixed(2)} ${(Y + 6 * uy).toFixed(2)} L ${(X + 2 * ux + 3 * uy).toFixed(2)} ${(Y + 2 * uy - 3 * ux).toFixed(2)}` }));
+    svg.appendChild(g);
+  }
+  strecke(svg, "tisch", { x0: feX(0), x1: feX(42), y: 300, von: 0, bis: 42, schritt: 1, beschriftung: 10, einheit: "cm" });
+  svg.appendChild(svgEl("line", { x1: feX(1), x2: feX(42), y1: feY(d), y2: feY(d), class: "dp-hilfe", "data-rolle": "gerade" }));
+  svg.appendChild(svgText(feX(42) - 6, feY(d) - 8, "ohne Magnet", { class: "dp-klein dp-frei", "text-anchor": "end" }));
+  svg.appendChild(svgEl("path", { d: bahn.slice(0, k + 1).filter((_, i) => i % 10 === 0 || i === k).map((p, i) => `${i ? "L" : "M"} ${feX(p.x).toFixed(2)} ${feY(p.y).toFixed(2)}`).join(" "), class: "dp-kurve", "data-rolle": "bahn" }));
+  for (let i = 0; i <= k; i += 100) svg.appendChild(svgEl("circle", { cx: feX(bahn[i].x).toFixed(2), cy: feY(bahn[i].y).toFixed(2), r: 3.5, class: "dp-spur", "data-rolle": "spur" }));
+  svg.appendChild(svgEl("circle", { cx: feX(MAGNET.x), cy: feY(MAGNET.y), r: MAGNET.radius * FE_CM, class: "dp-koerper violett", "data-rolle": "magnet" }));
+  svg.appendChild(svgEl("circle", { cx: feX(q.x).toFixed(2), cy: feY(q.y).toFixed(2), r: SCHEIBE.radius * FE_CM, class: "dp-koerper grau", "data-rolle": "scheibe" }));
+  // Kraftpfeile: 110 Bildpunkte je Newton, beide gleich lang, von Mitte zu Mitte gerichtet — mehr, und sie überdeckten sich.
+  const ux = dx / r, uy = -dy / r, L = 110 * F;
+  pfeil(svg, feX(q.x), feY(q.y), feX(q.x) + ux * L, feY(q.y) + uy * L, "rot", { "data-rolle": "kraft-scheibe" });
+  pfeil(svg, feX(MAGNET.x), feY(0), feX(MAGNET.x) - ux * L, feY(0) - uy * L, "rot", { "data-rolle": "kraft-magnet" });
+  // Geschwindigkeit: 1,2 Bildpunkte je cm/s.
+  pfeil(svg, feX(q.x), feY(q.y), feX(q.x) + 1.2 * q.vx, feY(q.y) - 1.2 * q.vy, "blau", { "data-rolle": "v" });
+  svg.appendChild(svgText(feX(q.x) + 1.2 * q.vx + 4, feY(q.y) - 1.2 * q.vy - 6, "v", { class: "dp-blau-text dp-frei", "text-anchor": "start" }));
+  svg.appendChild(svgText(feX(MAGNET.x), feY(0) + 38, "Magnet", { class: "dp-violett-text dp-frei" }));
+  svg.appendChild(svgText(feX(q.x), feY(q.y) - 26, "Scheibe", { class: "dp-text dp-frei" }));
+  zeige("fe-mount", svg);
+  setzeHtml("fe-bilanz",
+    `Abstand Scheibe – Magnet: ≈ <strong data-rolle="r">${num(r, 1)}</strong> cm<br>` +
+    `Kraft des Magneten auf die Scheibe = Kraft der Scheibe auf den Magneten ≈ <strong data-rolle="f">${num(F, 3)}</strong> N, entgegengesetzt gerichtet<br>` +
+    `Beschleunigung der Scheibe: a = F : m = ${num(F, 3)} N : 0,2 kg = <strong data-rolle="a">${num(a, 3)}</strong> m/s², zum Magneten hin<br>` +
+    `Geschwindigkeit (gemessen): <strong data-rolle="v">${num(v, 1)}</strong> cm/s, Richtung um <strong data-rolle="winkel">${num(winkel, 0)}</strong>° gedreht`);
+  const naehert = q.vx * dx + q.vy * dy > 0;
+  setzeText("fe-text", t === 0
+    ? "Start: Die Scheibe ist weit weg, die Kraft ist winzig. Lass die Zeit laufen."
+    : naehert
+      ? "Die Scheibe nähert sich dem Magneten: Die Kraft wächst. Sie zeigt schräg nach vorn — die Scheibe wird schneller und aus ihrer Richtung gezogen."
+      : "Die Scheibe entfernt sich wieder: Die Kraft zeigt nun schräg nach hinten, die Scheibe wird langsamer. Die neue Richtung bleibt — geändert ohne eine Berührung.");
+}
+
+// Das Gravitationsfeld der Erde: g = 9,81 N/kg am Boden, bei k-fachem Abstand vom Erdmittelpunkt der k²-te Teil.
+const ERDRADIUS = 6.371;                                        // in 1000 km
+export const gravitationsfeld = (h) => 9.81 * (ERDRADIUS / (ERDRADIUS + h)) ** 2;
+const ORTE_GF = [[0, "am Erdboden"], [0.4, "Höhe der Raumstation"], [6.4, "doppelter Abstand vom Erdmittelpunkt"], [20.2, "Höhe der Satelliten für die Navigation"], [35.8, "Höhe der Fernsehsatelliten"]];
+
+function renderGravitationsfeld() {
+  const h = reglerZahl("gf-h"), g = runde(gravitationsfeld(h), 2);
+  const ort = ORTE_GF.find(([x]) => Math.abs(x - h) < 1e-6);
+  setzeText("gf-h-anzeige", `${num(h * 1000)} km${ort ? ` — ${ort[1]}` : ""}`);
+  const svg = flaeche(600, 400, "Gravitationsfeld der Erde: Kraft auf 1 kg in wachsender Höhe");
+  const d = diagramm(svg, { name: "feldstaerke", x0: 180, y0: 196, b: 400, h: 150, xmin: 0, xmax: 36, ymin: 0, ymax: 10, xSchritt: 4, ySchritt: 2, xStellen: 0, yStellen: 0, xName: "Höhe über dem Boden in 1000 km", yName: "Stärke g in N/kg" });
+  const px = d.X(1) - d.X(0), mitte = d.X(-ERDRADIUS), y = 90;
+  svg.appendChild(svgEl("circle", { cx: mitte.toFixed(2), cy: y, r: (ERDRADIUS * px).toFixed(2), class: "dp-koerper", "data-rolle": "erde" }));
+  svg.appendChild(svgText(mitte, y + 44, "Erde", { class: "dp-blau-text" }));
+  svg.appendChild(svgEl("line", { x1: d.X(h).toFixed(2), x2: d.X(h).toFixed(2), y1: y, y2: d.Y(0).toFixed(2), class: "dp-hilfe", "data-rolle": "lot" }));
+  linienzug(d, kurvePunkte(gravitationsfeld, 0, 36, 200), { class: "dp-kurve", "data-rolle": "kurve" });
+  punkt(d, h, gravitationsfeld(h), "dp-punkt", { "data-rolle": "jetzt" });
+  svg.appendChild(svgEl("circle", { cx: d.X(h).toFixed(2), cy: y, r: 7, class: "dp-koerper orange", "data-rolle": "koerper" }));
+  // Kraftpfeil zum Erdmittelpunkt, 8 Bildpunkte je Newton. Die Beschriftung steht über dem Körper: links läge sie auf der Erde.
+  pfeil(svg, d.X(h), y, d.X(h) - 8 * g, y, "rot", { "data-rolle": "kraft" });
+  svg.appendChild(svgText(d.X(h) - (h > 33 ? 6 : -2), y - 18, `1 kg: F = ${num(g, 2)} N`, { class: "dp-rot-text dp-frei", "text-anchor": h > 28 ? "end" : "start" }));
+  zeige("gf-mount", svg);
+  const anteil = (g / 9.81) * 100;
+  setzeHtml("gf-bilanz",
+    `Höhe ${num(h * 1000)} km: g ${h === 0 ? "=" : "≈"} <strong data-rolle="g">${num(g, 2)}</strong> N/kg — das sind ${zeichen(anteil, 0) === "=" ? "" : "etwa "}<strong data-rolle="anteil">${num(anteil, 0)}</strong> % der Stärke am Boden<br>` +
+    `Gewichtskraft eines Astronauten (80 kg) dort: F<sub>G</sub> = m · g = 80 kg · ${num(g, 2)} N/kg = <strong data-rolle="fg">${num(80 * g, 1)}</strong> N`);
+  setzeText("gf-text", h === 0
+    ? "Am Boden: 9,81 N auf jedes Kilogramm. Hebe den Körper an und beobachte, wie der Pfeil kürzer wird."
+    : ort && h === 0.4
+      ? "Im Maßstab der Zeichnung ist die Raumstation fast noch am Boden. Das Feld ist dort kaum schwächer — schwerelos sind Astronauten nicht, weil die Erde sie nicht anzöge, sondern weil sie mit der Station um die Erde herum fallen."
+      : ort && h === 6.4
+        ? "Doppelt so weit vom Erdmittelpunkt entfernt wie am Boden: Das Feld ist nur noch etwa ein Viertel so stark."
+        : `Je weiter weg, desto schwächer das Feld${ort ? ` — hier, in der ${ort[1]},` : ". Hier"} zieht die Erde noch mit ${num(g, 2)} N an jedem Kilogramm. Ganz null wird die Kraft nirgends.`);
+}
+
 // ================= Kontrollfragen =================
 
 const QUIZZE = {
@@ -401,6 +507,12 @@ const QUIZZE = {
     correct: 3,
     explain: "Nach dem Wechselwirkungsprinzip sind die Kräfte gleich groß und entgegengesetzt. Sie greifen an verschiedenen Körpern an und heben sich deshalb nicht auf. Nach a = F : m wird das Auto mit der kleineren Masse stärker abgebremst.",
   },
+  "quiz-felder": {
+    q: "Ein Magnet zieht einen Nagel aus Eisen an, ohne ihn zu berühren. Welche Aussage stimmt?",
+    options: ["Beide ziehen sich gegenseitig mit gleich großen Kräften an", "Nur der Magnet übt eine Kraft aus, der Nagel nicht", "Der Magnet übt die größere Kraft aus, weil er das Feld erzeugt", "Die Luft zwischen beiden überträgt die Kraft"],
+    correct: 0,
+    explain: "Das Magnetfeld vermittelt die Kraft; Luft braucht es dafür nicht, es wirkt auch im Vakuum. Und nach dem Wechselwirkungsprinzip zieht der Nagel genauso stark am Magneten wie der Magnet am Nagel — hältst du den Nagel fest, rutscht ein leichter Magnet zu ihm hin.",
+  },
 };
 
 // ================= Start =================
@@ -413,6 +525,8 @@ const REGLER = [
   [["gk-m", "gk-ort"], renderGewichtskraft],
   [["ka-f1", "ka-f2", "ka-w"], renderKraefteAddieren],
   [["ww-m1", "ww-m2", "ww-f", "ww-t"], renderWechselwirkung],
+  [["fe-d", "fe-t"], renderFeld],
+  [["gf-h"], renderGravitationsfeld],
 ];
 for (const [ids, render] of REGLER) {
   ids.forEach((id) => {

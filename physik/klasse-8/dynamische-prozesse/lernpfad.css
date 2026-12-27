@@ -404,6 +404,8 @@
 .dp-hilfe { stroke: #9aa4b1; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
 .dp-flaeche { fill: #157347; fill-opacity: 0.18; stroke: #157347; stroke-width: 1.6; }
 .dp-flaeche.alt { fill: none; stroke: #59636e; stroke-dasharray: 5 4; }
+.dp-flaeche.rot { fill: #b3261e; fill-opacity: 0.12; stroke: #b3261e; }
+.dp-flaeche.blau { fill: #1d4ed8; fill-opacity: 0.16; stroke: #1d4ed8; }
 .dp-flaeche.orange { fill: #b3650a; fill-opacity: 0.16; stroke: #b3650a; }
 .dp-boden { stroke: #59636e; stroke-width: 2; }
 .dp-strasse { fill: #e6e9ed; stroke: none; }
@@ -411,6 +413,8 @@
 .dp-koerper { fill: #dbe5ff; stroke: #1d4ed8; stroke-width: 1.6; }
 .dp-koerper.orange { fill: #fdebd3; stroke: #b3650a; }
 .dp-koerper.grau { fill: #e6e9ed; stroke: #59636e; }
+.dp-koerper.violett { fill: #ede4ff; stroke: #6d28d9; }
+.dp-feldpfeil path { fill: none; stroke: #59636e; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .dp-rad { fill: #59636e; stroke: #1f2328; stroke-width: 1; }
 .dp-seil { stroke: #59636e; stroke-width: 1.8; fill: none; }
 .dp-feder { fill: none; stroke: #59636e; stroke-width: 1.6; }
@@ -449,12 +453,16 @@ text.dp-frei { paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; s
 :root[data-theme="dark"] .dp-hilfe { stroke: #8b949e; }
 :root[data-theme="dark"] .dp-flaeche { fill: #6fd68f; stroke: #6fd68f; }
 :root[data-theme="dark"] .dp-flaeche.alt { fill: none; stroke: #9aa4b1; }
+:root[data-theme="dark"] .dp-flaeche.rot { fill: #ff8a8a; stroke: #ff8a8a; }
+:root[data-theme="dark"] .dp-flaeche.blau { fill: #8ab4ff; stroke: #8ab4ff; }
 :root[data-theme="dark"] .dp-flaeche.orange { fill: #ffbf6e; stroke: #ffbf6e; }
 :root[data-theme="dark"] .dp-strasse { fill: #262c34; }
 :root[data-theme="dark"] .dp-wasser { fill: #1e3a5f; }
 :root[data-theme="dark"] .dp-koerper { fill: #1e2a4a; stroke: #8ab4ff; }
 :root[data-theme="dark"] .dp-koerper.orange { fill: #3a2a10; stroke: #ffbf6e; }
 :root[data-theme="dark"] .dp-koerper.grau { fill: #262c34; stroke: #9aa4b1; }
+:root[data-theme="dark"] .dp-koerper.violett { fill: #2e2347; stroke: #c4a7ff; }
+:root[data-theme="dark"] .dp-feldpfeil path { stroke: #9aa4b1; }
 :root[data-theme="dark"] .dp-rad { fill: #9aa4b1; stroke: #e6e8eb; }
 :root[data-theme="dark"] .dp-seil, :root[data-theme="dark"] .dp-feder { stroke: #9aa4b1; }
 :root[data-theme="dark"] .dp-spur { fill: #8ab4ff; stroke: #8ab4ff; }

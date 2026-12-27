@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Werkzeuge erleichtern die Arbeit</h1>
-  <p>Ein Selbstlernpfad: schiefe Ebene, goldene Regel der Mechanik und Arbeit, Hebel, Rollen und Flaschenzug — mit Kontrollfragen und acht Übungsaufgaben.</p>
+  <p>Ein Selbstlernpfad: schiefe Ebene, goldene Regel der Mechanik und Arbeit, Hebel, Rollen und Flaschenzug, Kraft und Energie — mit Kontrollfragen und zwölf Übungsaufgaben.</p>
 </header>
 
 <main class="menu-main">
@@ -32,9 +32,10 @@
       <li>die <span class="term">goldene Regel der Mechanik</span> erklären und die <span class="term">Arbeit</span> W = F · s berechnen</li>
       <li>mit dem <span class="term">Hebelgesetz</span> rechnen</li>
       <li>feste und lose Rollen unterscheiden und mit dem <span class="term">Flaschenzug</span> rechnen</li>
+      <li>Kraft und <span class="term">Energie</span> unterscheiden und sagen, wohin die Energie bei Reibung geht</li>
       <li>den <span class="term">Anhalteweg</span> eines Autos aus Reaktionsweg und Bremsweg bestimmen <span class="optional-marke">optional</span></li>
     </ul>
-    <p class="hinweis-box">💡 Du brauchst aus <a href="kraefte.html">Thema 2</a> die <a href="kraefte.html#sec-gewichtskraft">Gewichtskraft</a> und das <a href="kraefte.html#sec-kraefte-addieren">Zusammensetzen von Kräften</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">antiproportionale Zuordnungen</a>.</p>
+    <p class="hinweis-box">💡 Du brauchst aus <a href="kraefte.html">Thema 2</a> die <a href="kraefte.html#sec-gewichtskraft">Gewichtskraft</a>, das <a href="kraefte.html#sec-kraefte-addieren">Zusammensetzen von Kräften</a> und die <a href="kraefte.html#sec-reibung">Gleitreibung</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">antiproportionale Zuordnungen</a>.</p>
   </section>
 
   <!-- 1. Schiefe Ebene -->
@@ -163,9 +164,51 @@
     <div class="quiz" id="quiz-flaschenzug"></div>
   </section>
 
-  <!-- 5. Autofahren (optional) -->
+  <!-- 5. Kraft und Energie -->
+  <section class="card" id="sec-energie">
+    <h2>5. Kraft ist nicht Energie: Reibung aus zwei Blickwinkeln</h2>
+    <p>Johannes zieht eine Kiste (10 kg) 2 m weit über den Boden und lässt sie dann los. Sie rutscht weiter und bleibt schließlich liegen. Diesen Vorgang kannst du auf zwei Arten beschreiben. Mit <strong>Kräften</strong>: Wer wirkt gerade auf wen, und wird die Kiste dadurch schneller oder langsamer? Und mit <span class="term">Energie</span>: Wo steckt sie, und wohin geht sie? Energie misst man wie die Arbeit in Joule (J), denn wer an der Kiste Arbeit verrichtet, überträgt Energie auf sie.</p>
+    <p>Zwei Formen der Energie kommen hier vor. Die Energie einer bewegten Kiste heißt <span class="term">Bewegungsenergie</span>. Wo Kiste und Boden aneinander reiben, werden sie ein wenig wärmer — wie deine Hände, wenn du sie kräftig aneinander reibst. Diese Energie heißt <span class="term">innere Energie</span>. Stell Zugkraft und Gleitreibung ein und verfolge die Kiste bis zum Stillstand.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zugkraft F: <input type="range" id="en-f" min="30" max="60" step="5" value="40" style="vertical-align:middle;width:8rem"> <span id="en-f-anzeige" class="wert farbe-rot"></span></label>
+        <label>Reibungskraft F<sub>R</sub>: <input type="range" id="en-fr" min="10" max="25" step="5" value="10" style="vertical-align:middle;width:7rem"> <span id="en-fr-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Bewegung verfolgen: <input type="range" id="en-t" min="0" max="20" step="1" value="5" style="vertical-align:middle;width:18rem"> <span id="en-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="en-mount"></div>
+      <div class="th-bilanz" id="en-bilanz"></div>
+      <div id="en-text" class="event-result"></div>
+    </div>
+    <p>Im Diagramm ist jede Fläche Kraft · Weg eine Energie: rot, was die Zugkraft überträgt, orange, was die Reibung zu innerer Energie macht. Die Kiste kommt genau dann zur Ruhe, wenn beide Flächen gleich groß sind.</p>
+    <div class="wissen-box">
+      <span class="box-label">Kraft und Energie unterscheiden</span>
+      <table class="dp-tabelle">
+        <tr><th></th><th>Kraft F</th><th>Energie E</th></tr>
+        <tr><th>beschreibt</th><td>wie stark zwei Körper aufeinander einwirken</td><td>was ein Körper hat und abgeben kann</td></tr>
+        <tr><th>Richtung</th><td>ja, als Pfeil</td><td>nein</td></tr>
+        <tr><th>Einheit</th><td>Newton (N)</td><td>Joule (J)</td></tr>
+        <tr><th>lässt sich speichern</th><td>nein: ohne Einwirkung keine Kraft</td><td>ja, zum Beispiel als Bewegungsenergie</td></tr>
+      </table>
+      <strong>Energieerhaltung:</strong> Energie wird weder erzeugt noch vernichtet, nur übertragen und umgewandelt. Wirkt eine Kraft F längs des Weges s, überträgt sie die Energie
+      <div class="formula-block">ΔE = F · s</div>
+      Reibung überträgt so die Energie F<sub>R</sub> · s in innere Energie.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — 40 N gegen 10 N</span>
+      Johannes zieht 2 m weit mit 40 N und überträgt 40 N · 2 m = 80 J. Davon gehen 10 N · 2 m = 20 J durch Reibung in innere Energie, 60 J sind beim Loslassen Bewegungsenergie. Sie reichen für 60 J : 10 N = 6 m weiteres Rutschen. Probe für den ganzen Weg: 10 N · 8 m = 80 J.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — keine Kraft in der Kiste</span>
+      Nach dem Loslassen hat die Kiste keine Zugkraft mehr „in sich“. Sie rutscht weiter, weil sie träge ist. Was sie hat, ist Bewegungsenergie. Und wenn sie liegen bleibt, ist diese Energie nicht verloren oder verbraucht: Sie steckt als innere Energie in Kiste und Boden. Für Johannes ist sie nur nicht mehr nutzbar.
+    </div>
+    <div class="quiz" id="quiz-energie"></div>
+  </section>
+
+  <!-- 6. Autofahren (optional) -->
   <section class="card optional-teil" id="sec-autofahren">
-    <h2>5. Kräfte und Wege beim Autofahren: der Anhalteweg <span class="optional-marke">optional</span></h2>
+    <h2>6. Kräfte und Wege beim Autofahren: der Anhalteweg <span class="optional-marke">optional</span></h2>
     <p class="optional-hinweis">Dieser Abschnitt ist ein Blick in den Straßenverkehr. Du kannst ihn überspringen und bei den <a href="#sec-vernetzung">Zusammenhängen</a> weitermachen — nichts Späteres baut darauf auf.</p>
     <details class="optional-inhalt">
     <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
@@ -202,20 +245,22 @@
 
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
-    <h2>6. Zusammenhänge</h2>
+    <h2>7. Zusammenhänge</h2>
     <ul class="vernetzung-liste">
       <li><strong>Baut auf:</strong> <a href="kraefte.html#sec-gewichtskraft">Der Gewichtskraft</a> aus Thema 2 — sie ist die Last, die gehoben wird: F<sub>G</sub> = m · g.</li>
       <li><strong>Baut auf:</strong> <a href="kraefte.html#sec-kraefte-addieren">Dem Zusammensetzen von Kräften</a> aus Thema 2 — an der losen Rolle tragen zwei Seilkräfte gemeinsam die Last.</li>
+      <li><strong>Baut auf:</strong> <a href="kraefte.html#sec-reibung">Der Gleitreibung</a> aus Thema 2 — dort bremst sie als Kraft, hier überträgt sie Energie.</li>
       <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">Antiproportionalen Zuordnungen</a> — Kraft und Weg bei gleicher Arbeit, Kraft und Arm beim Hebel.</li>
       <li><strong>Gleiche Struktur:</strong> Wie beim Weg unter der Geraden im <a href="koerper-in-bewegung.html#sec-beschleunigung">Zeit-Geschwindigkeit-Diagramm</a> aus Thema 1 ist die Arbeit eine Fläche: das Rechteck unter der Kraft im Kraft-Weg-Diagramm. Der optionale Abschnitt über das Autofahren nutzt beides.</li>
-      <li><strong>Führt weiter zu:</strong> Den Energiebilanzen und Wirkungsgraden — Arbeit überträgt Energie, und mit Reibung kommt weniger an, als man hineinsteckt.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-9/spannung-und-induktion/energie.html">Der Bereitstellung und Nutzung von Energie</a> in der Klasse 9 — Kraftwerke wandeln Energie um, und nie kommt alles dort an, wo man es braucht.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-10/waermetransporte/energieumwandlungen.html#sec-irreversibel">Den Vorgängen, die nie von selbst rückwärts laufen</a> in der Klasse 10 — die innere Energie der Kiste bringt sie nicht wieder in Bewegung.</li>
     </ul>
   </section>
 
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
-    <h2>7. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Geschwindigkeit, Mittelwert, Beschleunigung und Diagramme der Bewegungen; Trägheit, Kraft und Federkraftmesser, F = m · a, Reibung, Gewichtskraft, Kräfte zusammensetzen und Wechselwirkung; schiefe Ebene, Arbeit, Hebel und Flaschenzug — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Videoanalyse und Anhalteweg stehen gestrichelt darin.</p>
+    <h2>8. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Geschwindigkeit, Mittelwert, Beschleunigung und Diagramme der Bewegungen; Trägheit, Kraft und Federkraftmesser, F = m · a, Reibung, Gewichtskraft, Kräfte zusammensetzen, Wechselwirkung und Felder; schiefe Ebene, Arbeit, Hebel, Flaschenzug, Kraft und Energie — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Videoanalyse und Anhalteweg stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -223,8 +268,8 @@
 
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
-    <h2>8. Übungsaufgaben</h2>
-    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <h2>9. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 245,25. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -238,6 +283,7 @@
       <li data-abschnitt="sec-arbeit">Ich kann die goldene Regel der Mechanik erklären und die Arbeit berechnen.</li>
       <li data-abschnitt="sec-hebel">Ich kann mit dem Hebelgesetz rechnen.</li>
       <li data-abschnitt="sec-flaschenzug">Ich kann feste und lose Rollen unterscheiden und mit dem Flaschenzug rechnen.</li>
+      <li data-abschnitt="sec-energie">Ich kann Kraft und Energie unterscheiden und sagen, wohin die Energie bei Reibung geht.</li>
       <li data-abschnitt="sec-autofahren">Ich kann den Anhalteweg eines Autos aus Reaktionsweg und Bremsweg bestimmen. <span class="optional-marke">optional</span></li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
@@ -254,6 +300,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="kraftwandler.js?v=1"></script>
+<script type="module" src="kraftwandler.js?v=2"></script>
 </body>
 </html>

@@ -104,9 +104,8 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 **Abgleich**
 
-* Da: Ausdehnung als Messreihe, Messuhr und Bimetall für kleine Effekte, Teilchenmodell und Aggregatzustände, absoluter Nullpunkt.
-* **Fehlt (verbindlich):** die Grenzen des einfachen Teilchenmodells. Die Anomalie des Wassers steht nur als Hinweis im optionalen
-  Abschnitt 7 der Längenausdehnung, Gummi gar nicht.
+* Da: Ausdehnung als Messreihe, Messuhr und Bimetall für kleine Effekte, Teilchenmodell und Aggregatzustände, absoluter Nullpunkt; die
+  Grenzen des einfachen Teilchenmodells an Wasser und Gummi (Aggregatzustände, Abschnitt 4).
 * Geht darüber hinaus: Boyle-Mariotte, Amontons, allgemeine Gasgleichung, Energie bei den Übergängen (Vorgabe des Projektinhabers).
 
 ## TF 4 — Dynamische Phänomene
@@ -126,9 +125,9 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 **Abgleich**
 
-* Da: Diagramme und Vektoren, Federkraftmesser (statisch) und F = m · a (dynamisch), Trägheit, Kräftegleichgewicht, Wechselwirkungsprinzip.
-* **Fehlt (verbindlich):** berührungslose Wechselwirkung über Felder (Magnet, Gravitation) und die Reibung unter dem Blick der Energie
-  samt der Abgrenzung von Kraft und Energie.
+* Da: Diagramme und Vektoren, Federkraftmesser (statisch) und F = m · a (dynamisch), Trägheit, Kräftegleichgewicht, Wechselwirkungsprinzip;
+  die berührungslose Wechselwirkung über Felder (Wie Kräfte wirken, Abschnitt 8: Magnet und Gravitation); die Reibung unter dem Blick
+  der Energie mit der Abgrenzung von Kraft und Energie (Werkzeuge erleichtern die Arbeit, Abschnitt 5).
 * Steht im Lehrplan an anderer Stelle: Rollen und Flaschenzug mit ΔE = F · Δs gehören zu **TF 10**; das Schulbuch hat sie hier.
 
 ## TF 5 — Atombau und ionisierende Strahlung

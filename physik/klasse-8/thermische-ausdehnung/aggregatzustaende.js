@@ -4,15 +4,16 @@
 //   1. Teilchenmodell: fest, flüssig, gasförmig, je zwei Temperaturen  (Temperatur in °C)
 //   2. Absoluter Nullpunkt im Teilchenmodell                            (aus 1: kälter heißt langsamer)
 //   3. Übergänge und Erwärmungskurve von Wasser                         (Energie in kJ, abgelesen)
-//   4. Bindungsenergie: Energiemulde, Umkehrpunkte, Mitte wandert       (erklärt 3 und die Ausdehnung)
+//   4. Grenzen des Teilchenmodells: Wasser um 4 °C, Eisgitter, Gummi    (Volumen in ml und mm³, Kettenmolekül)
+//   5. Bindungsenergie: Energiemulde, Umkehrpunkte, Mitte wandert       (optional; erklärt 3 und die Ausdehnung)
 // Thema 1 nimmt Kelvin für Temperaturunterschiede, Thema 2 findet den absoluten Nullpunkt mit der Geraden von
 // Gay-Lussac und baut darauf die Kelvin-Skala. Hier erklärt das Teilchenmodell denselben Nullpunkt ein zweites Mal:
 // Kälter heißt langsamer, und bei −273,15 °C stehen die Teilchen still.
 // Die Übungsaufgaben stehen in aggregatzustaende-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
-import { T0, vMittel, kelvin, runde, bruch, diagramm, linienzug, kurvePunkte, punkt, zylinder } from "./gemeinsam.js?v=2";
-import { AUFGABEN } from "./aggregatzustaende-aufgaben.js?v=4";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=3";
+import { T0, vMittel, kelvin, runde, bruch, diagramm, linienzug, kurvePunkte, punkt, zylinder } from "./gemeinsam.js?v=3";
+import { AUFGABEN } from "./aggregatzustaende-aufgaben.js?v=5";
 
 // ================= 1. Teilchenmodell =================
 
@@ -317,7 +318,171 @@ function renderUebergaenge() {
     : `${z.phase}: Die zugeführte Energie macht die Teilchen schneller, die Temperatur steigt.`);
 }
 
-// ================= 4. Bindungsenergie: die Energiemulde =================
+// ================= 4. Grenzen des Teilchenmodells: Wasser und Gummi =================
+
+// Volumen von 1 kg luftfreiem Wasser: 1000 ml und dazu so viele mm³, bei 0 °C bis 13 °C (Tanaka u. a. 2001,
+// auf ganze mm³ gerundet). Gerechnet wird mit genau diesen gerundeten Zahlen, die auch da stehen.
+const WASSER_MM3 = [157, 98, 57, 33, 25, 33, 57, 96, 149, 216, 297, 392, 500, 620];
+const ROHR_MM2 = 10;           // Querschnittsfläche des Steigrohrs
+const WA = { mm: 3, null4: 214, rohrX: 78, rohrB: 16 };   // 3 Bildpunkte je Millimeter; Höhe des Spiegels bei 4 °C
+function renderWasser() {
+  const t = reglerZahl("wa-t");
+  setzeText("wa-t-anzeige", `${num(t)} °C`);
+  const V = WASSER_MM3[t], hoehe = (x) => (x - WASSER_MM3[4]) / ROHR_MM2;   // Millimeter über dem Stand bei 4 °C
+  const svg = flaeche(600, 318, "Kolben mit einem Kilogramm Wasser und Steigrohr, daneben das Volumen über der Temperatur");
+  const { rohrX, rohrB } = WA, mitte = rohrX + rohrB / 2;
+  const Y = (h) => WA.null4 - WA.mm * h;
+  const spiegel = Y(hoehe(V));
+  // Kolben und Rohr: erst das Wasser, darüber das Glas.
+  svg.appendChild(svgEl("circle", { cx: mitte, cy: 260, r: 36, class: "ta-wasser" }));
+  svg.appendChild(svgEl("rect", { x: rohrX, y: spiegel.toFixed(2), width: rohrB, height: (228 - spiegel).toFixed(2), class: "ta-wasser", "data-rolle": "saeule" }));
+  svg.appendChild(svgEl("path", { d: `M ${rohrX} 30 L ${rohrX} 225.3 A 36 36 0 1 0 ${rohrX + rohrB} 225.3 L ${rohrX + rohrB} 30`, class: "ta-glas" }));
+  for (let h = 0; h <= 50; h += 10) {
+    svg.appendChild(svgEl("line", { x1: rohrX - 8, x2: rohrX, y1: Y(h).toFixed(2), y2: Y(h).toFixed(2), class: "ta-skala", "data-wert": String(h) }));
+    svg.appendChild(svgText(rohrX - 11, Y(h) + 4, num(h), { class: "ta-achsentext", "text-anchor": "end" }));
+  }
+  svg.appendChild(svgText(rohrX - 11, Y(50) - 12, "mm", { class: "ta-achsentext", "text-anchor": "end" }));
+  svg.appendChild(svgText(mitte, 264, "1 kg", { class: "ta-text" }));
+  svg.appendChild(svgText(mitte, 312, "0 = Stand bei 4 °C", { class: "ta-klein" }));
+  // Was beim nächsten Grad geschieht: Vorhersage des einfachen Modells und Messung, nur die Richtung.
+  const d = WASSER_MM3[t + 1] - V, xv = 150, xm = 214, ym = 150, l = 22;
+  svg.appendChild(svgText((xv + xm) / 2, 78, `noch 1 °C wärmer`, { class: "ta-text" }));
+  svg.appendChild(svgText((xv + xm) / 2, 94, "— der Spiegel …", { class: "ta-klein" }));
+  const pfeil = (x, hinauf, rolle, klasse) => {
+    const [a, b] = hinauf ? [ym + l, ym - l] : [ym - l, ym + l], r = hinauf ? 1 : -1;
+    svg.appendChild(svgEl("line", { x1: x, x2: x, y1: a, y2: b + 6 * r, class: klasse, "stroke-width": 4, "data-rolle": rolle }));
+    svg.appendChild(svgEl("path", { d: `M ${x} ${b} L ${x - 6} ${b + 11 * r} L ${x + 6} ${b + 11 * r} Z`, class: klasse === "ta-mitte-voll" ? "ta-spitze-gut" : "ta-spitze ab" }));
+  };
+  pfeil(xv, true, "vorhersage", "ta-uebergang ab aktiv");
+  pfeil(xm, d > 0, "messung", "ta-mitte-voll");
+  svg.appendChild(svgText(xv, 194, "einfaches", { class: "ta-klein" }));
+  svg.appendChild(svgText(xv, 208, "Modell", { class: "ta-klein" }));
+  svg.appendChild(svgText(xm, 194, "Messung", { class: "ta-klein" }));
+  svg.appendChild(svgText((xv + xm) / 2, 232, d > 0 ? "gleiche Richtung" : "Widerspruch!", { class: d > 0 ? "ta-text" : "ta-text ta-warn", "data-rolle": "vergleich" }));
+  // Rechts: Volumen über der Temperatur.
+  const g = diagramm(svg, { name: "wasser", x0: 306, y0: 34, b: 280, h: 220, xmin: 0, xmax: 12, ymin: 0, ymax: 500, xSchritt: 2, ySchritt: 100, xStellen: 0, yStellen: 0, xName: "Temperatur ϑ in °C", yName: "Volumen von 1 kg Wasser: 1000 ml und … mm³" });
+  linienzug(g, WASSER_MM3.slice(0, 13).map((v, i) => [i, v]), { class: "ta-kurve blass" });
+  for (let i = 0; i <= t; i++) punkt(g, i, WASSER_MM3[i], i === t ? "ta-punkt" : "ta-punkt anfang", { "data-rolle": i === t ? "jetzt" : "gemessen", r: i === t ? 6 : 4 });
+  zeige("wa-mount", svg);
+  const dV = V - WASSER_MM3[0], dh = dV / ROHR_MM2;
+  setzeHtml("wa-bilanz",
+    `1 kg Wasser bei ${num(t)} °C: 1000 ml + <strong data-rolle="v">${num(V)}</strong> mm³<br>` +
+    (t === 0 ? "" : `Seit 0 °C: ΔV = ${num(V)} mm³ − ${num(WASSER_MM3[0])} mm³ = <strong data-rolle="dv">${num(dV)}</strong> mm³; Spiegel: ${num(dV)} mm³ : ${num(ROHR_MM2)} mm² = <strong data-rolle="dh">${num(dh, 1)}</strong> mm<br>`) +
+    `Noch 1 °C wärmer (${num(t + 1)} °C): ${num(WASSER_MM3[t + 1])} mm³ − ${num(V)} mm³ = <strong data-rolle="schritt">${num(d)}</strong> mm³ — das einfache Modell sagt „mehr Platz“ voraus: <span class="${d > 0 ? "wa" : "wg"}" data-rolle="urteil">${d > 0 ? "stimmt" : "stimmt nicht"}</span>`);
+  setzeText("wa-text", t < 4
+    ? `Von 0 °C bis 4 °C sinkt der Spiegel: Das Wasser zieht sich beim Erwärmen zusammen. Das einfache Teilchenmodell sagt das Gegenteil voraus.`
+    : t === 4
+      ? `Tiefster Stand: Bei 4 °C braucht 1 kg Wasser am wenigsten Platz. Ob du von hier aus kühlst oder erwärmst — der Spiegel steigt.`
+      : `Über 4 °C steigt der Spiegel: Jetzt verhält sich das Wasser, wie das einfache Teilchenmodell es sagt.`);
+}
+
+// Das Eisgitter in der Ebene: Zickzackreihen aus Kugeln vom Durchmesser D, die nur an ihren Zacken aufeinander stehen
+// (Bienenwabe). Die Reihen rutschen seitlich und bleiben dabei immer in Berührung: Bei der Verschiebung s (in
+// Durchmessern) ist der Reihenabstand H = 0,5 + √(1 − s²). Vier Reihen sind 3 H + 1,5 Durchmesser hoch, im Eis (H = 1,5) also 6;
+// H ist so gewählt, dass diese Höhe genau so weit schrumpft wie das Volumen beim Schmelzen — der Rahmen umschließt die Kugeln immer.
+const V_EIS = 1091, V_WASSER0 = 1000;    // ml für 1 kg bei 0 °C (Dichte des Eises 917 kg/m³)
+const GI = { D: 26, reihen: 4, je: 9, x0: 60, boden: 212 };
+const gitterVolumen = (p) => V_EIS + ((V_WASSER0 - V_EIS) * p) / 100;
+function gitterLagen(V) {
+  const H = (2 * V) / V_EIS - 0.5, s = Math.sqrt(Math.max(0, 1 - (H - 0.5) ** 2));
+  const l = [];
+  for (let r = 0; r < GI.reihen; r++) for (let k = 0; k < GI.je; k++) {
+    // Die Zacken der Nachbarreihe treffen aufeinander: jede zweite Reihe ist um einen Zacken versetzt.
+    l.push({ r, x: k * (Math.sqrt(3) / 2) + (r % 2 ? s : 0), y: r * H + ((k + r) % 2 ? 0.5 : 0) });
+  }
+  return { H, l };
+}
+function renderGitter() {
+  const p = reglerZahl("gi-p"), V = gitterVolumen(p);
+  setzeText("gi-p-anzeige", `${num(p)} %`);
+  const { H, l } = gitterLagen(V);
+  const svg = flaeche(560, 252, "Eisgitter mit Hohlräumen, das beim Schmelzen einbricht");
+  const links = GI.x0 - 0.75 * GI.D, breite = (GI.je - 1) * (Math.sqrt(3) / 2) * GI.D + 2.1 * GI.D, hoch = (h) => (3 * h + 1.5) * GI.D;
+  // Rahmen: der Platz, den die vier Reihen brauchen — gestrichelt im Eis, durchgezogen jetzt.
+  svg.appendChild(svgEl("rect", { x: links, y: (GI.boden - hoch(1.5)).toFixed(3), width: breite.toFixed(3), height: hoch(1.5).toFixed(3), class: "ta-flaeche alt", "data-rolle": "platz-eis" }));
+  svg.appendChild(svgEl("rect", { x: links, y: (GI.boden - hoch(H)).toFixed(3), width: breite.toFixed(3), height: hoch(H).toFixed(3), class: "ta-flaeche", "data-rolle": "platz" }));
+  for (const q of l) svg.appendChild(svgEl("circle", { cx: (GI.x0 + q.x * GI.D).toFixed(3), cy: (GI.boden - (q.y + 0.5) * GI.D).toFixed(3), r: GI.D / 2, class: "ta-teilchen fluessig", "data-rolle": "teilchen", "data-reihe": String(q.r) }));
+  svg.appendChild(svgText(links + breite / 2, GI.boden + 22, p === 0 ? "Eis: weites Gitter mit Löchern" : p === 100 ? "Wasser: das Gitter ist eingebrochen" : "das Gitter bricht ein", { class: "ta-titel" }));
+  // Rechts: das Volumen von 1 kg als Säule, derselbe Maßstab für Eis und Wasser (von null an).
+  const sx = 400, sb = 60, sh = (v) => (v / V_EIS) * 170;
+  svg.appendChild(svgEl("rect", { x: sx, y: (GI.boden - sh(V_EIS)).toFixed(3), width: sb, height: sh(V_EIS).toFixed(3), class: "ta-flaeche alt" }));
+  svg.appendChild(svgEl("rect", { x: sx, y: (GI.boden - sh(V)).toFixed(3), width: sb, height: sh(V).toFixed(3), class: "ta-wasser", "data-rolle": "saeule" }));
+  svg.appendChild(svgText(sx + sb + 8, GI.boden - sh(V_EIS) + 2, `Eis: ${num(V_EIS)} ml`, { class: "ta-klein", "text-anchor": "start" }));
+  svg.appendChild(svgText(sx + sb / 2, GI.boden - sh(V) / 2 + 4, `${num(V, 0)} ml`, { class: "ta-text", "data-rolle": "saeule-text" }));
+  svg.appendChild(svgText(sx + sb / 2, GI.boden + 22, "Volumen von 1 kg", { class: "ta-titel" }));
+  zeige("gi-mount", svg);
+  const anteil = (V / V_EIS) * 100;
+  setzeHtml("gi-bilanz",
+    `Teilchen im Bild: <strong data-rolle="anzahl">${num(l.length)}</strong> — immer gleich viele und gleich große<br>` +
+    `Volumen von 1 kg: ${num(V_EIS)} ml (Eis) → <strong data-rolle="v">${num(V, 1)}</strong> ml, das sind ${zeichen(anteil, 1)} <strong data-rolle="anteil">${num(anteil, 1)}</strong> % des Eises`);
+  setzeText("gi-text", p === 0
+    ? "Im Eis stehen die Teilchenreihen nur auf ihren Zacken. Dazwischen bleiben Löcher, in die kein Teilchen passt — Eis braucht viel Platz."
+    : p === 100
+      ? "Die Reihen sind in die Lücken gerutscht. Aus 1091 ml Eis sind 1000 ml Wasser geworden — deshalb schwimmt Eis auf Wasser. Im Bild schrumpft die Fläche so stark wie in Wirklichkeit das Volumen."
+      : "Die Reihen rutschen seitlich und sinken dabei ein. Sie berühren sich die ganze Zeit, kein Teilchen verschwindet und keines wird kleiner.");
+}
+
+// Gespanntes Gummi: ideales Gummi mit festem Gewicht, λ − 1/λ² ~ 1 : T (λ = Länge : ungespannte Länge). Das Band ist bei
+// 20 °C auf das Doppelte gedehnt, 10 cm → 20 cm. Kein Schülerstoff: Die Seite nennt es eine Modellrechnung.
+const GU_L0 = 10, GU_START = 20;
+function gummiLaenge(theta) {
+  const ziel = ((2 - 1 / 4) * kelvin(GU_START)) / kelvin(theta);
+  let a = 1, b = 3;
+  for (let i = 0; i < 80; i++) { const m = (a + b) / 2; if (m - 1 / (m * m) > ziel) b = m; else a = m; }
+  return GU_L0 * a;
+}
+const ALPHA_CU = 0.017;                 // mm je Meter und Kelvin (Thema 1)
+const KETTE = { glied: 14, cmPx: 14, muster: [1, 1, -1, -1, -1, 1, 1, -1, 1, 1, -1, -1, 1, -1, -1, 1] };
+// Eine Kette aus 32 gleich langen Gliedern, jedes um denselben Winkel nach oben oder unten geneigt: Ihre Enden sind
+// L · 14 Bildpunkte auseinander, die Kette selbst bleibt immer gleich lang.
+function kettePunkte(L, x0, y0) {
+  const n = 2 * KETTE.muster.length, dx = (L * KETTE.cmPx) / n, dy = Math.sqrt(KETTE.glied ** 2 - dx * dx);
+  const pts = [[x0, y0]];
+  for (let i = 0; i < n; i++) { const [x, y] = pts[i]; pts.push([x + dx, y - dy * KETTE.muster[i % KETTE.muster.length]]); }
+  return pts;
+}
+function renderGummi() {
+  const t = reglerZahl("gu-t"), dT = t - GU_START;
+  setzeText("gu-t-anzeige", `${num(t)} °C`);
+  const L = runde(gummiLaenge(t), 1), dCu = ALPHA_CU * (GU_START / 100) * dT, LCu = GU_START + dCu / 10;
+  const svg = flaeche(600, 300, "Gespanntes Gummiband und Kupferdraht mit Gewicht, daneben ein Kettenmolekül des Gummis");
+  const oben = 26, cm = 10.5, Y = (l) => oben + cm * l;
+  svg.appendChild(svgEl("line", { x1: 40, x2: 210, y1: oben, y2: oben, class: "ta-zylinder" }));
+  for (let l = 0; l <= 20; l += 5) {
+    svg.appendChild(svgEl("line", { x1: 34, x2: 42, y1: Y(l), y2: Y(l), class: "ta-skala", "data-wert": String(l) }));
+    svg.appendChild(svgText(30, Y(l) + 4, num(l), { class: "ta-achsentext", "text-anchor": "end" }));
+  }
+  svg.appendChild(svgText(30, 12, "cm", { class: "ta-achsentext", "text-anchor": "end" }));
+  svg.appendChild(svgEl("line", { x1: 42, x2: 214, y1: Y(20), y2: Y(20), class: "ta-ruhe" }));
+  for (const [x, l, b, klasse, rolle, name] of [[84, L, 9, "ta-gummi", "gummi", "Gummi"], [168, LCu, 3, "ta-draht", "draht", "Kupfer"]]) {
+    svg.appendChild(svgEl("rect", { x: x - b / 2, y: oben, width: b, height: (cm * l).toFixed(3), class: klasse, "data-rolle": rolle }));
+    svg.appendChild(svgEl("rect", { x: x - 16, y: Y(l).toFixed(3), width: 32, height: 24, rx: 3, class: "ta-kolben" }));
+    svg.appendChild(svgText(x, 16, name, { class: "ta-text" }));
+  }
+  // Rechts: ein Kettenmolekül. Gestrichelt bei 20 °C, durchgezogen jetzt.
+  const x0 = 286, y0 = 120;
+  const zug = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"} ${x.toFixed(3)} ${y.toFixed(3)}`).join(" ");
+  svg.appendChild(svgText(x0 + 140, 34, "ein Teilchen des Gummis: eine Kette", { class: "ta-text" }));
+  if (dT > 0) svg.appendChild(svgEl("path", { d: zug(kettePunkte(20, x0, y0)), class: "ta-kurve blass" }));
+  svg.appendChild(svgEl("path", { d: zug(kettePunkte(L, x0, y0)), class: "ta-kurve", "data-rolle": "kette" }));
+  const ende = x0 + L * KETTE.cmPx;
+  for (const x of [x0, ende]) svg.appendChild(svgEl("circle", { cx: x.toFixed(3), cy: y0, r: 5, class: "ta-punkt", "data-rolle": "kettenende" }));
+  svg.appendChild(svgEl("line", { x1: x0, x2: ende.toFixed(3), y1: 192, y2: 192, class: "ta-mass" }));
+  for (const x of [x0, ende]) svg.appendChild(svgEl("line", { x1: x.toFixed(3), x2: x.toFixed(3), y1: 186, y2: 198, class: "ta-mass" }));
+  svg.appendChild(svgText((x0 + ende) / 2, 212, dT > 0 ? "Die Enden rücken zusammen." : "gespannt: weit auseinandergezogen", { class: "ta-text" }));
+  svg.appendChild(svgText(x0 + 140, 234, "Die Kette selbst bleibt gleich lang,", { class: "ta-klein" }));
+  svg.appendChild(svgText(x0 + 140, 249, "sie knäuelt sich nur stärker.", { class: "ta-klein" }));
+  zeige("gu-mount", svg);
+  setzeHtml("gu-bilanz",
+    `Gummiband: 20 cm bei 20 °C → <strong data-rolle="l">${num(L, 1)}</strong> cm bei ${num(t)} °C` + (dT > 0 ? `, also <strong data-rolle="dl">${num(20 - L, 1)}</strong> cm <span class="wg">kürzer</span>` : "") + `<br>` +
+    `Kupferdraht: ΔL = α · L<sub>0</sub> · ΔT = 0,017 · 0,2 · ${num(dT)} = <strong data-rolle="dcu">${num(dCu, 3)}</strong> mm` + (dT > 0 ? ` <span class="wa">länger</span> — im Bild nicht zu sehen` : "") +
+    `<br><span class="progress-note">Das Gummi ist eine Modellrechnung für ein „ideales“ Gummi; ein echtes Band zieht sich ähnlich, aber nicht genau so stark zusammen.</span>`);
+  setzeText("gu-text", dT === 0
+    ? "Das Gewicht zieht die Ketten auseinander. Das einfache Teilchenmodell sagt voraus: Wird es wärmer, werden beide länger."
+    : `Der Kupferdraht wird länger, wie das einfache Modell es sagt. Das Gummiband hebt sein Gewicht an: Die Ketten zappeln bei ${num(t)} °C heftiger, knäueln sich stärker und ziehen ihre Enden zueinander.`);
+}
+
+// ================= 5. Bindungsenergie: die Energiemulde =================
 
 // Energie zweier Teilchen beim Abstand r (in Vielfachen von r0), in Vielfachen der Bindungsenergie:
 // tiefster Punkt −1 bei r = 1, für großes r gegen 0. Links steil (Abstoßung), rechts flach (Anziehung).
@@ -406,6 +571,12 @@ const QUIZZE = {
     correct: 0,
     explain: "Solange Wasser verdampft, geht die zugeführte Energie in das Lösen der Teilchen voneinander — die Temperatur bleibt bei 100 °C (waagerechtes Stück der Kurve). Erst wenn alles verdampft ist, steigt sie wieder.",
   },
+  "quiz-grenzen": {
+    q: "Ein gespanntes Gummiband wird erwärmt und zieht sich zusammen. Was folgt daraus für das einfache Teilchenmodell mit den Kugeln?",
+    options: ["Die Messung muss falsch sein, denn das Modell gilt für jeden Stoff", "Das Modell ist falsch und wird nirgends mehr gebraucht", "Die Teilchen des Gummis werden beim Erwärmen kleiner", "Für diesen Vorgang reicht es nicht — man erweitert es um Teilchen, die lange Ketten sind"],
+    correct: 3,
+    explain: "Widerspricht eine Messung dem Modell, gilt die Messung. Trotzdem bleibt das einfache Modell brauchbar: Für Schienen, Thermometer und Gase sagt es das Richtige voraus. Für Gummi braucht man zusätzlich die Form der Teilchen — lange Ketten, die sich beim Erwärmen stärker verknäueln. Kleiner werden Teilchen dabei nie.",
+  },
   "quiz-bindung": {
     q: "Warum dehnt sich ein Stoff beim Erwärmen aus?",
     options: ["Die Teilchen werden beim Erwärmen größer", "Die Bindungsenergie wird kleiner", "Es kommen Teilchen hinzu", "Die Teilchen schwingen weiter, nach außen aber weiter als nach innen"],
@@ -421,6 +592,9 @@ const REGLER = [
   [["tc-t"], renderTeilchen],
   [["kv-stufe"], renderKelvin],
   [["ue-q"], renderUebergaenge],
+  [["wa-t"], renderWasser],
+  [["gi-p"], renderGitter],
+  [["gu-t"], renderGummi],
   [["bi-w"], renderBindung],
 ];
 for (const [ids, render] of REGLER) {

@@ -16,6 +16,15 @@ import re
 from tf_kopf import (BLAU, GRUEN, ORANGE, ROT, VIOLETT, GRAU, SCHWARZ,
                      de, f, lin, rect, kreis, polyline, pruefe_im_bild, setze_flaeche, svg, txt)
 
+_de = de
+
+
+def de(x, stellen=0):
+    """Vierstellige Zahlen ohne Tausenderpunkt wie auf der Seite (2256 kJ), ab fünf Stellen mit (10.000)."""
+    s = _de(x, stellen)
+    return s.replace(".", "") if abs(x) < 9999.5 else s
+
+
 T0 = 273.15
 R_GAS, M_WASSER = 8.314462618, 0.018015
 TUERKIS = "#0f766e"
@@ -465,8 +474,29 @@ def fig_gasgleichung():
 # ---------- Die Zahlen im Text der Quelle ----------
 # Jede Rechnung steht wörtlich in der Quelle und wird hier nachgerechnet (Zahlen mit Komma, · und :).
 
+# ---------- Figur 8: Volumen von 1 kg Wasser um 4 °C ----------
+
+def fig_wasser():
+    """Die Werte der Seite (aggregatzustaende.js, Tanaka u. a. 2001), hier gegen die Dichteformel von Kell (1975) gehalten."""
+    js = (pathlib.Path(__file__).resolve().parents[2] / "physik/klasse-8/thermische-ausdehnung/aggregatzustaende.js").read_text(encoding="utf-8")
+    werte = [int(x) for x in re.search(r"const WASSER_MM3 = \[([\d, ]+)\];", js).group(1).split(",")][:11]
+    kell = lambda t: 1e9 / ((999.83952 + 16.945176 * t - 7.9870401e-3 * t ** 2 - 46.170461e-6 * t ** 3 + 105.56302e-9 * t ** 4) / (1 + 16.87985e-3 * t)) - 1e6
+    for t_, v in enumerate(werte):
+        gleich(v, kell(t_), f"Volumen von 1 kg Wasser bei {t_} °C", 5)
+    assert min(werte) == werte[4], "Das kleinste Volumen muss bei 4 °C liegen"
+    B_, H_ = 300.0, 80.0
+    setze_flaeche(B_, H_)
+    r = Rahmen(24, 8, 266, 52, 0, 10, 0, 300)
+    t = r.achsen([0, 2, 4, 6, 8, 10], [0, 100, 200, 300], "ϑ in °C", "Volumen von 1 kg Wasser: 1000 ml und … mm³", 0, 0)
+    t.append(r.zug(list(enumerate(werte)), BLAU, 1.6))
+    for t_, v in enumerate(werte):
+        t.append(f'<circle cx="{r.X(t_):.2f}" cy="{r.Y(v):.2f}" r="{2.4 if t_ == 4 else 1.7}" fill="{ROT if t_ == 4 else BLAU}"/>')
+    t.append(txt(r.X(4), r.Y(werte[4]) - 8, "4 °C: kleinstes Volumen", ROT, 5.8, 700))
+    return svg(B_, H_, t)
+
+
 def wert(ausdruck):
-    s = ausdruck.replace("−", "-").replace("·", "*").replace(":", "/").replace(",", ".")
+    s = ausdruck.replace(" ml", "").replace("−", "-").replace("·", "*").replace(":", "/").replace(",", ".")
     assert re.fullmatch(r"[0-9+\-*/(). ]+", s), f"nicht lesbar: {ausdruck!r}"
     return eval(s, {"__builtins__": {}}, {})
 
@@ -488,6 +518,8 @@ RECHNUNGEN = [
     ("4,0 · 1,0 : 0,26 · 223,15 : 288,15", "11,91", 0.005),
     ("37 + 273,15", "310,15", 1e-9),
     ("77 − 273,15", "−196,15", 1e-9),
+    ("700 ml · 1,09", "763 ml", 1e-9),
+    ("545 ml : 1,09", "500 ml", 1e-9),
 ]
 
 
@@ -501,7 +533,7 @@ def pruefe_quelle():
 
 
 FIGUREN = [fig_teilchen, fig_kelvin, fig_uebergaenge, fig_erwaermung, tabelle_energie, fig_mulde, fig_messreihe, tabelle_alpha, fig_bimetall, tabelle_gamma,
-           fig_gay_lussac, fig_boyle, fig_amontons, fig_gasgleichung]
+           fig_gay_lussac, fig_boyle, fig_amontons, fig_gasgleichung, fig_wasser]
 
 if __name__ == "__main__":
     print(f"{pruefe_quelle()} Rechnungen der Quelle nachgerechnet")

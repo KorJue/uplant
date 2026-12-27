@@ -3,7 +3,7 @@
 // Reglerwerten, nie mit Bildschirmkoordinaten; Gitterlinien tragen data-wert (y), Achsenmarken
 // data-wert-x (x) — daraus liest die Prüfung den Maßstab zurück.
 
-import { svgEl, svgText, num } from "./seite.js?v=2";
+import { svgEl, svgText, num } from "./seite.js?v=3";
 
 // ---------- Physikalische Größen ----------
 

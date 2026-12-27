@@ -84,6 +84,14 @@ def energie_je_kilogramm():
     return {"eis": eis, "schmelzen": schmelzen, "wasser": wasser, "verdampfen": verdampfen, "dampf": dampf}
 
 
+def wasser_mm3():
+    """Volumen von 1 kg Wasser über 1000 ml, in mm³, bei 0, 1, 2 … °C — aus dem Skript der Seite „Aggregatzustände“."""
+    m = re.search(r"const WASSER_MM3 = \[([\d, ]+)\];", (EINHEIT / "aggregatzustaende.js").read_text(encoding="utf-8"))
+    werte = [int(x) for x in m.group(1).split(",")]
+    assert min(werte) == werte[4] and werte[:5] == sorted(werte[:5], reverse=True) and werte[4:] == sorted(werte[4:]), "Wasser: kleinstes Volumen nicht bei 4 °C"
+    return werte
+
+
 def koeffizienten(zeichen):
     """α- oder γ-Tabelle der Seite Längenausdehnung: {Stoff: Wert}."""
     s = _seite("laengenausdehnung")
@@ -494,7 +502,7 @@ def erwaermung(E):
     return teile, summen
 
 
-def abb_erwaermung(E=None, loesung=False):
+def abb_erwaermung(E=None, loesung=False, skala=1.0):
     a = Achsen(11, 4.5, 76, 37, 0, 320, -20, 120)
     t = a.gitter(40, 20, "zugeführte Energie in kJ", "Temperatur in °C", xfein=20, yfein=10)
     if loesung:
@@ -504,7 +512,7 @@ def abb_erwaermung(E=None, loesung=False):
         lagen = [((punkte[0][0] + punkte[1][0]) / 2 + 9, -12), ((punkte[1][0] + punkte[2][0]) / 2, 6), ((punkte[2][0] + punkte[3][0]) / 2 - 9, 55), ((punkte[3][0] + punkte[4][0]) / 2, 106)]
         for (bx, by_), (name, *_rest) in zip(lagen, teile):
             t.append(text(a.X(bx), a.Y(by_), name, 2.8, SCHWARZ, fett=True, data_abschnitt_kurve=name))
-    return svg(91, 50, t, data_abb="erwaermung")
+    return svg(91, 50, t, skala, data_abb="erwaermung")
 
 
 def abb_bindungen():
@@ -534,6 +542,19 @@ def abb_bindungen():
     return svg(154, 27, t)
 
 
+WASSER_TEMP = [0, 2, 4, 6, 8, 10]          # Messwerte zum Einzeichnen
+
+
+def abb_wasser(werte=None, skala=1.0):
+    a = Achsen(11, 4.5, 72, 36, 0, 10, 0, 300)
+    t = a.gitter(2, 50, "Temperatur ϑ in °C", "Volumen von 1 kg Wasser: 1000 ml und … mm³", xfein=1, yfein=25)
+    if werte:
+        t.append(a.zug([(x, werte[x]) for x in range(11)], BLAU, 0.45, data_kurve="wasser"))
+        for x in WASSER_TEMP:
+            t.append(a.punkt(x, werte[x], BLAU, data_messpunkt=json.dumps([x, werte[x]])))
+    return svg(87, 49, t, skala, data_abb="wasser")
+
+
 def abb_verdunsten():
     t = [kasten(1, 21, 66, 5, GRAU, "#e5e7ea", 0.25, 0), text(34, 24.6, "Haut", 2.3, SCHWARZ)]
     t.append(kasten(1, 13.2, 66, 7.8, "#9db7e3", "#eef4fc", 0.2, 0))
@@ -550,10 +571,12 @@ def abb_verdunsten():
 
 def blatt1():
     E = energie_je_kilogramm()
-    titel = "Aggregatzustände, Temperatur und Übergänge – Bindungsenergie"
+    titel = "Aggregatzustände, Temperatur und Übergänge – Teilchenmodell"
     begriffe = ["Teilchenmodell", "Aggregatzustände", "Bewegungsenergie", "Bindungen", "Bindungsenergie", "schwingen",
                 "verschiebbar", "Schmelztemperatur", "Siedetemperatur", "Schmelzen", "Erstarren", "Verdampfen",
-                "Kondensieren", "Sublimieren", "Resublimieren", "Verdunsten"]
+                "Kondensieren", "Sublimieren", "Resublimieren", "Verdunsten", "absolute Nullpunkt", "Kelvin-Skala",
+                "kleinstes Volumen", "Anomalie des Wassers"]
+    W_ = wasser_mm3()
     l1 = Lueckentext(["Mit dem ", (26, "Teilchenmodell"), " erklärt man die drei ", (34, "Aggregatzustände"),
                       " fest, flüssig und gasförmig. Je höher die Temperatur ist, desto größer ist die ", (30, "Bewegungsenergie"),
                       " der Teilchen. Zwischen den Teilchen wirken Anziehungskräfte, die ", (20, "Bindungen"),
@@ -566,6 +589,14 @@ def blatt1():
                       (34, "Bindungsenergie"), "."], begriffe)
     l7 = Lueckentext(["Wer nass aus dem Wasser kommt, friert, auch bei warmer Luft. Erkläre das mit dem ", (22, "Verdunsten"),
                       " des Wassers und der dafür nötigen Energie (Abb. 5)."], begriffe)
+    # Aufgabe 4 (Abschnitt 2) und Aufgabe 8 (Abschnitt 4)
+    lk = Lueckentext(["Je kälter ein Stoff wird, desto langsamer bewegen sich seine Teilchen. Bei −273,15 °C stehen sie still: Das ist der ",
+                      (34, "absolute Nullpunkt"), ". Dort beginnt die ", (26, "Kelvin-Skala"), "."], begriffe)
+    lg1 = Lueckentext(["Bei 4 °C hat Wasser sein ", (32, "kleinstes Volumen"), ". Dieses ungewöhnliche Verhalten heißt ",
+                       (38, "Anomalie des Wassers"), "."], begriffe)
+    umrechnen = [("Wasser gefriert", 0, None), ("Körpertemperatur", 37, None), ("Gefrierschrank", -18, None), ("Stickstoff siedet", None, 77), ("Raumtemperatur", None, 293.15)]
+    voll, fass = 750, 800          # ml Wasser, ml Fassungsvermögen
+    assert voll * 1.09 > fass, "Die Flasche soll platzen"
     teile_, summen = erwaermung(E)
     verh = E["verdampfen"] / E["schmelzen"]
 
@@ -579,7 +610,7 @@ def blatt1():
             + "".join(f'<th class="mitte">bei {de(t_, 0)} °C</th>' for t_ in PRUEF_TEMP) + "</tr>"
             + "".join(f'<tr data-stoff="{s}" data-schmelz="{a}" data-siede="{b}"><td>{s}</td><td>{de(a, 0)} °C</td><td>{de(b, 0)} °C</td>' + '<td></td>' * len(PRUEF_TEMP) + "</tr>"
                       for s, a, b in STOFFE_TEMP) + "</table>")
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l3, l7, l6], [[u[2] for u in UEBERGAENGE]])
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l3, lk, l7, lg1, l6], [[u[2] for u in UEBERGAENGE]])
           + aufgabe(1, "Teilchenmodell wiederholen", "sec-teilchen", f"<p>{l1.blatt()}</p>")
           + aufgabe(2, "Aggregatzustände im Teilchenmodell", "sec-teilchen",
                     "<p>Die Teilchenbilder A bis C zeigen jeweils einen Aggregatzustand. Ergänze die Tabelle in Stichworten.</p>" + tab2)
@@ -595,24 +626,43 @@ def blatt1():
     tab5 = ('<table data-tabelle="erwaermung"><tr><th colspan="2">Abschnitt</th><th>Energie</th></tr>'
             + "".join(f'<tr><th>{n}</th><td>{txt}</td><td>{w(e, de(e, 1) + " kJ", "energie_" + art, **geg)}</td></tr>' for n, txt, e, art, geg in teile_)
             + "</table>")
-    s2 = (aufgabe(4, "Übergänge zwischen den Aggregatzuständen", "sec-uebergaenge",
+    tab4 = ('<table data-tabelle="kelvin"><tr><th></th>' + "".join(f"<th>{n}</th>" for n, *_ in umrechnen) + "</tr>"
+            + "<tr><th>ϑ in °C</th>" + "".join(f'<td class="leer">{de(t_, 2) if t_ is not None else ""}</td>' for _, t_, _k in umrechnen) + "</tr>"
+            + "<tr><th>T in K</th>" + "".join(f'<td class="leer">{de(k_, 2) if k_ is not None else ""}</td>' for _, _t, k_ in umrechnen) + "</tr></table>")
+    tab8 = ('<table data-tabelle="wasser"><tr><th>ϑ in °C</th>' + "".join(f'<th class="mitte">{t_}</th>' for t_ in WASSER_TEMP) + "</tr>"
+            + "<tr><th>1000 ml und … mm³</th>" + "".join(f'<td class="mitte">{W_[t_]}</td>' for t_ in WASSER_TEMP) + "</tr></table>")
+    s2 = (aufgabe(4, "Der absolute Nullpunkt und die Kelvin-Skala", "sec-kelvin",
+                  teil("a", lk.blatt()) + teil("b", "Rechne um und ergänze die Tabelle.") + tab4
+                  + teil("c", "Jemand sagt: „40 °C ist doppelt so warm wie 20 °C.“ Prüfe das mit den Temperaturen in Kelvin.") + linien(3))
+          + aufgabe(5, "Übergänge zwischen den Aggregatzuständen", "sec-uebergaenge",
                   "<p>Beschrifte die sechs Pfeile in Abb. 3 mit den Fachbegriffen. Die beiden äußeren Pfeile führen direkt von fest nach gasförmig "
                   "und zurück. Schreibe in das Kästchen daneben „+“, wenn Energie aufgenommen wird, und „−“, wenn sie abgegeben wird.</p>"
                   + figur(abb_uebergaenge(), "Abb. 3: Übergänge zwischen fest, flüssig und gasförmig", True))
-          + aufgabe(5, "Erwärmen von Eis bis zum Verdampfen", "sec-uebergaenge",
+          + aufgabe(6, "Erwärmen von Eis bis zum Verdampfen", "sec-uebergaenge",
                     "<p>100 g Eis (−10 °C) werden mit konstanter Heizleistung erhitzt, bis alles Wasser verdampft ist. Die Dauer jedes Abschnitts "
                     "ist proportional zur nötigen Energie.</p>"
                     + '<div class="neben"><div style="flex: 0 0 92mm">' + figur(abb_erwaermung(), "Abb. 4: Koordinatensystem zum Einzeichnen") + "</div><div>"
                     + tab5 + teil("a", "Zeichne den Temperaturverlauf in Abb. 4 ein und beschrifte die Abschnitte A bis D.")
-                    + teil("b", "Beschreibe die Temperatur in B und D, obwohl Energie zugeführt wird.") + linien(2) + "</div></div>")
-          + aufgabe(6, "Verdunsten", "sec-uebergaenge",
+                    + teil("b", "Beschreibe die Temperatur in B und D, obwohl Energie zugeführt wird.") + linien(3) + "</div></div>")
+          + aufgabe(7, "Verdunsten", "sec-uebergaenge",
                     '<div class="neben"><div style="flex: 0 0 72mm">' + figur(abb_verdunsten(), "Abb. 5: Wasserfilm auf der Haut") + "</div><div>"
-                    + f"<p>{l7.blatt()}</p>" + linien(2) + "</div></div>")
-          + aufgabe(7, "Bindungsenergie", "sec-bindung",
-                    figur(abb_bindungen(), "Abb. 6: Bindungen zwischen den Teilchen im festen, flüssigen und gasförmigen Zustand", True)
+                    + f"<p>{l7.blatt()}</p>" + linien(4) + "</div></div>"))
+
+    # ---- Seite 3 ----
+    s3 = (aufgabe(8, "Grenzen des Teilchenmodells", "sec-grenzen",
+                  "<p>Das einfache Teilchenmodell sagt: Wärmer heißt mehr Bewegung, also mehr Abstand und mehr Platz. Prüfe es an 1 kg Wasser:</p>" + tab8
+                  + '<div class="neben"><div style="flex: 0 0 90mm">' + figur(abb_wasser(), "Abb. 6: Koordinatensystem zum Einzeichnen") + "</div><div>"
+                  + teil("a", "Trage die Messwerte in Abb. 6 ein und verbinde sie.") + teil("b", lg1.blatt())
+                  + teil("c", "In welchem Temperaturbereich widerspricht die Messung dem Modell? Erkläre es mit dem Gitter der Teilchen im Eis.") + linien(3) + "</div></div>"
+                  + teil("d", f"In eine Flasche passen {fass} ml. Darf man sie mit {voll} ml Wasser ins Gefrierfach legen? Wasser braucht nach dem Gefrieren 1,09-mal so viel Platz. Rechne.") + linien(3)
+                  + teil("e", "Ein Gummiband, an dem ein Gewicht hängt, zieht sich beim Erwärmen zusammen. Seine Teilchen sind keine Kugeln, sondern lange Ketten. "
+                              "Erkläre damit, warum das Gewicht angehoben wird.") + linien(3)
+                  + teil("f", "Ist das einfache Teilchenmodell deshalb falsch? Nenne einen Vorgang, den es richtig beschreibt.") + linien(2))
+          + aufgabe(9, "Bindungsenergie", "sec-bindung",
+                    figur(abb_bindungen(), "Abb. 7: Bindungen zwischen den Teilchen im festen, flüssigen und gasförmigen Zustand", True)
                     + teil("a", l6.blatt())
                     + teil("b", f"Zum Schmelzen von 1 kg Eis braucht man {de(E['schmelzen'], 0)} kJ, zum Verdampfen von 1 kg Wasser "
-                                f"{de(E['verdampfen'], 0)} kJ. Berechne, wievielmal so viel Energie das Verdampfen braucht, und erkläre den Unterschied mit Abb. 6.")
+                                f"{de(E['verdampfen'], 0)} kJ. Berechne, wievielmal so viel Energie das Verdampfen braucht, und erkläre den Unterschied mit Abb. 7.")
                     + linien(2) + teil("c", "Dampf von 100 °C verbrüht stärker als Wasser von 100 °C. Begründe mit der Bindungsenergie.") + linien(1), optional=True)
           + nachschlagen([
               ("LEIFIphysik – Teilchenmodell", "(mit Animation)", "https://www.leifiphysik.de/waermelehre/temperatur-und-teilchenmodell/grundwissen/teilchenmodell"),
@@ -631,6 +681,8 @@ def blatt1():
                       for s, a, b in STOFFE_TEMP) + "</table>")
     lsg4 = " · ".join(f'<span data-uebergang="{v}|{n}" data-begriff="{b}" data-vz="{z}">{"außen: " if {v, n} == {"fest", "gasförmig"} and v == "fest" else ""}{v} → {n}: {b} ({z})</span>'
                       for v, n, b, z in UEBERGAENGE)
+    lsg_k = " · ".join(f"{n}: " + (w(K(t_), de(K(t_), 2) + " K", "kelvin", t=t_) if t_ is not None else w(k_ - NULLPUNKT, de(k_ - NULLPUNKT, 2) + " °C", "celsius", T=k_))
+                       for n, t_, k_ in umrechnen)
     # Aufzählung „a, b, c und d“ — aus der Liste gebaut, nicht durch Zerlegen des Textes (die Werte tragen JSON).
     summen_w = [w(s_, de(s_, 1) + " kJ", "summe", werte=[t_[2] for t_ in teile_[:i + 1]]) for i, s_ in enumerate(summen)]
     summen_txt = ", ".join(summen_w[:-1]) + " und " + summen_w[-1]
@@ -640,21 +692,31 @@ def blatt1():
                + "<h2>Aufgabe 3</h2><p><b>a)</b> " + l3.loesung(f"Schmelztemperatur {de(STOFFE_TEMP[0][1], 0)} °C, Siedetemperatur {de(STOFFE_TEMP[0][2], 0)} °C") + ". <b>b)</b></p>" + lsg3
                + "<p><b>c)</b> Zwischen den Eisenteilchen wirken so starke Bindungen, dass die Bewegungsenergie bei 20 °C nicht zum Lösen reicht. "
                  "Stickstoffteilchen sind nur sehr schwach gebunden. Je stärker die Bindungen, desto höher liegen Schmelz- und Siedetemperatur.</p>"
-               + "<h2>Aufgabe 4</h2><p>" + lsg4 + ".</p>"
-               + '<h2>Aufgabe 5</h2><div class="neben"><div style="flex: 0 0 96mm">' + figur(abb_erwaermung(E, True), "Temperaturverlauf") + "</div><div>"
+               + "<h2>Aufgabe 4</h2><p><b>a)</b> " + lk.loesung() + ". <b>b)</b> " + lsg_k + ". <b>c)</b> Nein: "
+               + w(K(20), de(K(20), 2) + " K", "kelvin", t=20) + " und " + w(K(40), de(K(40), 2) + " K", "kelvin", t=40)
+               + ", das ist nur das " + w(K(40) / K(20), de(K(40) / K(20), 2), "verhaeltnis_kelvin", t1=20, t2=40) + "-Fache.</p>"
+               + "<h2>Aufgabe 5</h2><p>" + lsg4 + ".</p>"
+               + '<h2>Aufgabe 6</h2><div class="neben"><div style="flex: 0 0 66mm">' + figur(abb_erwaermung(E, True, 0.7), "Temperaturverlauf") + "</div><div>"
                + "<p><b>a)</b> Kurve mit zwei waagerechten Stücken (B bei 0 °C, D bei 100 °C). Die Abschnitte sind "
                + " : ".join(de(t_[2], 1) for t_ in teile_) + f" lang. Die Energien addieren sich zu {summen_txt}.</p>"
                + "<p><b>b)</b> In B und D bleibt die Temperatur konstant: Die Energie wird gebraucht, um die Bindungen zwischen den Teilchen zu lösen (Schmelzen, Verdampfen).</p></div></div>"
-               + "<h2>Aufgabe 6</h2><p>Lücke: " + l7.loesung() + ". Beim Verdunsten verlassen die schnellsten Wasserteilchen die Flüssigkeit und lösen dabei ihre Bindungen. "
+               + "<h2>Aufgabe 7</h2><p>Lücke: " + l7.loesung() + ". Beim Verdunsten verlassen die schnellsten Wasserteilchen die Flüssigkeit und lösen dabei ihre Bindungen. "
                  "Die nötige Energie wird der Haut entzogen, die Haut kühlt ab.</p>"
-               + "<h2>Aufgabe 7 " + OPTIONAL + "</h2><p><b>a)</b> " + l6.loesung() + ". <b>b)</b> "
+               + '<h2>Aufgabe 8</h2><div class="neben"><div style="flex: 0 0 62mm">' + figur(abb_wasser(W_, 0.69), "Volumen von 1 kg Wasser") + "</div><div>"
+               + "<p><b>a)</b> Kurve mit dem tiefsten Punkt bei 4 °C. <b>b)</b> " + lg1.loesung() + ". <b>c)</b> Zwischen 0 °C und 4 °C: "
+                 "Das Volumen wird kleiner, obwohl das Wasser wärmer wird. Im Eis bilden die Teilchen ein weites Gitter mit Löchern. Reste davon lösen sich "
+                 "zwischen 0 °C und 4 °C auf, die Teilchen rücken dichter zusammen. <b>d)</b> Nein: "
+               + f"{voll} ml · 1,09 = " + w(voll * 1.09, de(voll * 1.09, 1) + " ml", "eis", V=voll) + f", mehr als {fass} ml. Die Flasche platzt.</p></div></div>"
+               + "<p><b>e)</b> Das Gewicht zieht die Ketten auseinander. Beim Erwärmen zappeln sie heftiger, knäueln sich stärker und ziehen ihre Enden zueinander. "
+                 "<b>f)</b> Nein, es hat nur Grenzen. Richtig sagt es voraus, dass Schienen länger werden und Luft sich ausdehnt.</p>"
+               + "<h2>Aufgabe 9 " + OPTIONAL + "</h2><p><b>a)</b> " + l6.loesung() + ". <b>b)</b> "
                + f"{de(E['verdampfen'], 0)} : {de(E['schmelzen'], 0)} ≈ " + w(verh, de(verh, 1), "verhaeltnis", a=E["verdampfen"], b=E["schmelzen"], stellen=1)
                + ". Beim Schmelzen werden die Bindungen nur gelockert, beim Verdampfen ganz gelöst und die Teilchen weit voneinander entfernt. "
                  "<b>c)</b> Beim Kondensieren auf der Haut wird die gesamte Bindungsenergie wieder frei, zusätzlich zur Wärme des 100 °C heißen Wassers.</p>"
                + f'<p class="quelle">Zahlenwerte wie auf der Seite „Aggregatzustände“ (Abschnitt 3, Tabelle „Energie je Kilogramm“): Schmelzen {de(E["schmelzen"], 0)} kJ, '
                  f'Verdampfen {de(E["verdampfen"], 0)} kJ, Eis erwärmen {de(E["eis"], 1)} kJ je Kelvin, Wasser erwärmen {de(E["wasser"], 2)} kJ je Kelvin, jeweils für 1 kg. '
                  "Schmelz- und Siedetemperaturen bei normalem Luftdruck.</p>")
-    return {"seite": "aggregatzustaende", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
+    return {"seite": "aggregatzustaende", "titel": titel, "seiten": [s1, s2, s3], "loesung": loesung}
 
 
 def nachschlagen(eintraege, titel="Nachschlagen und Animationen (online):"):

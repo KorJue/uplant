@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Wie Kräfte wirken</h1>
-  <p>Ein Selbstlernpfad: Trägheit, Kräfte messen, Kraft und Beschleunigung, Reibung, Gewichtskraft, Kräfte zusammensetzen und das Wechselwirkungsprinzip — mit Kontrollfragen und acht Übungsaufgaben.</p>
+  <p>Ein Selbstlernpfad: Trägheit, Kräfte messen, Kraft und Beschleunigung, Reibung, Gewichtskraft, Kräfte zusammensetzen, das Wechselwirkungsprinzip und Kräfte ohne Berührung — mit Kontrollfragen und zwölf Übungsaufgaben.</p>
 </header>
 
 <main class="menu-main">
@@ -35,6 +35,7 @@
       <li>die <span class="term">Gewichtskraft</span> mit F<sub>G</sub> = m · g berechnen und von der Masse unterscheiden</li>
       <li>mehrere Kräfte zu einer <span class="term">resultierenden Kraft</span> zusammensetzen</li>
       <li>das <span class="term">Wechselwirkungsprinzip</span> anwenden und vom Kräftegleichgewicht unterscheiden</li>
+      <li>mit <span class="term">Feldern</span> erklären, wie Körper Kräfte aufeinander ausüben, ohne sich zu berühren</li>
     </ul>
     <p class="hinweis-box">💡 Du brauchst aus <a href="koerper-in-bewegung.html">Thema 1</a> die <a href="koerper-in-bewegung.html#sec-gleichfoermig">gleichförmige Bewegung</a>, die <a href="koerper-in-bewegung.html#sec-beschleunigung">Beschleunigung</a> und die <a href="koerper-in-bewegung.html#sec-vektoren">Vektoren</a>; aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">proportionale Zuordnungen</a>.</p>
   </section>
@@ -283,23 +284,67 @@
     <div class="quiz" id="quiz-wechselwirkung"></div>
   </section>
 
+  <!-- 8. Felder -->
+  <section class="card" id="sec-felder">
+    <h2>8. Kräfte ohne Berührung: Felder</h2>
+    <p>Simone musste Thomas berühren, um Kraft auszuüben. Es geht auch ohne: Ein Magnet zieht Eisen aus der Ferne an, und die Erde zieht an einem fallenden Ball, den nichts berührt. Hier gleitet eine Stahlscheibe (0,2 kg) mit 40 cm/s auf einem Luftkissentisch, also fast ohne Reibung, an einem runden Magneten vorbei. Der Magnet ist am Tisch befestigt, du siehst von oben darauf. Ohne Magnet ginge es nach dem Trägheitsgesetz geradeaus weiter (gestrichelt). Wähle den Abstand d der geraden Bahn vom Magneten und lass die Zeit t laufen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Abstand d: <input type="range" id="fe-d" min="6" max="10" step="0.5" value="7" style="vertical-align:middle;width:9rem"> <span id="fe-d-anzeige" class="wert farbe-blau"></span></label>
+        <label>Zeit t: <input type="range" id="fe-t" min="0" max="0.9" step="0.05" value="0.45" style="vertical-align:middle;width:13rem"> <span id="fe-t-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="fe-mount"></div>
+      <div class="th-bilanz" id="fe-bilanz"></div>
+      <div id="fe-text" class="event-result"></div>
+    </div>
+    <p>Die kleinen grauen Pfeile zeigen, in welche Richtung eine Stahlscheibe an dieser Stelle gezogen würde; je kräftiger der Pfeil, desto größer die Kraft. Der Raum um den Magneten ist also auch dort verändert, wo gerade keine Scheibe liegt. Man sagt: Um den Magneten besteht ein <span class="term">Feld</span>.</p>
+    <p>Auch die Erde hat ein Feld. Es wirkt auf jeden Körper, der eine Masse hat, und heißt <span class="term">Gravitationsfeld</span>. Seine Stärke kennst du schon: Es ist der Ortsfaktor g aus Abschnitt 5, die Kraft auf jedes Kilogramm. Hebe einen Körper von 1 kg immer weiter von der Erde weg. Zeichnung und Diagramm haben denselben Maßstab.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Höhe über dem Boden: <input type="range" id="gf-h" min="0" max="36" step="0.2" value="0.4" style="vertical-align:middle;width:18rem"> <span id="gf-h-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="th-wrap" id="gf-mount"></div>
+      <div class="th-bilanz" id="gf-bilanz"></div>
+      <div id="gf-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Felder vermitteln Kräfte ohne Berührung</span>
+      <ul>
+        <li>Um einen Magneten besteht ein <strong>Magnetfeld</strong>. Es wirkt auf andere Magnete und auf Körper aus Eisen, Nickel oder Kobalt.</li>
+        <li>Um jeden Körper mit Masse besteht ein <strong>Gravitationsfeld</strong>. Es wirkt auf jeden anderen Körper mit Masse und zieht ihn an.</li>
+        <li>Mit wachsendem Abstand werden beide Felder schwächer.</li>
+      </ul>
+      Auch ohne Berührung gilt das Wechselwirkungsprinzip: Die Kräfte zweier Körper aufeinander sind gleich groß und entgegengesetzt gerichtet.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwei Magnetwagen</span>
+      Zwei Wagen tragen Magnete, die sich abstoßen. Lässt man sie los, wird Wagen 1 (0,2 kg) anfangs mit 1,5 m/s² beschleunigt. Kraft auf Wagen 1: F = m · a = 0,2 kg · 1,5 m/s² = 0,3 N. Dieselbe Kraft wirkt in Gegenrichtung auf Wagen 2 (0,3 kg): a = 0,3 N : 0,3 kg = 1 m/s² — ohne dass sich die Wagen berühren.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Felder brauchen keine Luft</span>
+      Viele glauben, die Schwerkraft höre mit der Lufthülle auf, weil Astronauten schweben. In 400 km Höhe, wo die Raumstation fliegt, ist das Gravitationsfeld der Erde aber noch 8,69 N/kg stark — fast so stark wie am Boden. Ohne diese Kraft flöge die Station nach dem Trägheitsgesetz geradeaus davon.
+    </div>
+    <div class="quiz" id="quiz-felder"></div>
+  </section>
+
   <!-- Vernetzung -->
   <section class="card" id="sec-vernetzung">
-    <h2>8. Zusammenhänge</h2>
+    <h2>9. Zusammenhänge</h2>
     <ul class="vernetzung-liste">
       <li><strong>Baut auf:</strong> <a href="koerper-in-bewegung.html#sec-beschleunigung">Der beschleunigten Bewegung</a> aus Thema 1 — a = Δv : Δt, v = a · t und s = ½ · a · t² beschreiben, <em>wie</em> sich ein Körper bewegt; F = m · a sagt, <em>warum</em>.</li>
       <li><strong>Baut auf:</strong> <a href="koerper-in-bewegung.html#sec-vektoren">Den Vektoren</a> aus Thema 1 — Kräfte setzt man mit Pfeilen zusammen wie Geschwindigkeiten.</li>
       <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">Proportionalen Zuordnungen</a> — Verlängerung und Kraft (Hooke), Gewichtskraft und Masse, Beschleunigung und Kraft.</li>
       <li><strong>Gleiche Struktur:</strong> Federkonstante D, Ortsfaktor g und Masse m sind Proportionalitätsfaktoren: F = D · s, F<sub>G</sub> = m · g, F = m · a.</li>
       <li><strong>Führt weiter zu:</strong> <a href="kraftwandler.html">Thema 3 „Werkzeuge erleichtern die Arbeit“</a> — mit schiefer Ebene, Hebel und Flaschenzug hebt man eine große Gewichtskraft mit einer kleinen Kraft, muss dafür aber einen längeren Weg gehen.</li>
-      <li><strong>Führt weiter zu:</strong> Dem Basiskonzept Wechselwirkung in anderen Themenfeldern: Auch magnetische und elektrische Kräfte treten immer paarweise auf.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-9/spannung-und-induktion/induktion.html#sec-magnetfeld">Dem Magnetfeld</a> in der Klasse 9 — dort bekommt das Feld aus Abschnitt 8 Feldlinien und wird mit elektrischem Strom erzeugt.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-9/kosmos-und-forschung/universum.html#sec-gravitation">Der Gravitation</a> in der Klasse 9 — das Gravitationsfeld hält Mond, Planeten und Raumstationen auf ihren Bahnen.</li>
     </ul>
   </section>
 
   <!-- Formelsammlung -->
   <section class="card" id="sec-formelsammlung">
-    <h2>9. Formelsammlung</h2>
-    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Geschwindigkeit, Mittelwert, Beschleunigung und Diagramme der Bewegungen; Trägheit, Kraft und Federkraftmesser, F = m · a, Reibung, Gewichtskraft, Kräfte zusammensetzen und Wechselwirkung; schiefe Ebene, Arbeit, Hebel und Flaschenzug — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Videoanalyse und Anhalteweg stehen gestrichelt darin.</p>
+    <h2>10. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Geschwindigkeit, Mittelwert, Beschleunigung und Diagramme der Bewegungen; Trägheit, Kraft und Federkraftmesser, F = m · a, Reibung, Gewichtskraft, Kräfte zusammensetzen, Wechselwirkung und Felder; schiefe Ebene, Arbeit, Hebel, Flaschenzug, Kraft und Energie — mit gerechneten Bildern, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte Videoanalyse und Anhalteweg stehen gestrichelt darin.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
     </div>
@@ -307,8 +352,8 @@
 
   <!-- Übungsaufgaben -->
   <section class="card" id="sec-uebungen">
-    <h2>10. Übungsaufgaben</h2>
-    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <h2>11. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
     <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 49,05. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
     <div id="exercises-mount"></div>
   </section>
@@ -325,6 +370,7 @@
       <li data-abschnitt="sec-gewichtskraft">Ich kann die Gewichtskraft berechnen und von der Masse unterscheiden.</li>
       <li data-abschnitt="sec-kraefte-addieren">Ich kann mehrere Kräfte zu einer resultierenden Kraft zusammensetzen.</li>
       <li data-abschnitt="sec-wechselwirkung">Ich kann das Wechselwirkungsprinzip anwenden und vom Kräftegleichgewicht unterscheiden.</li>
+      <li data-abschnitt="sec-felder">Ich kann mit Feldern erklären, wie Körper Kräfte aufeinander ausüben, ohne sich zu berühren.</li>
     </ul>
     <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
   </section>
@@ -340,6 +386,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="kraefte.js?v=1"></script>
+<script type="module" src="kraefte.js?v=2"></script>
 </body>
 </html>

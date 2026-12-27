@@ -16,8 +16,8 @@ nach, bevor er etwas erfindet:
 | Körper (Klasse 8, fünf Seiten, Raumpunkte, Schrägbild, Netze, Zylinder) | `mathematik/klasse-8/koerper/` |
 | Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
 | Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt — ebenso je ein LK-Abschnitt in den Themen 1–6; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
-| Thermische Ausdehnung (Physik, Klasse 8, TF 3, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
-| Dynamische Prozesse (Physik, Klasse 8, TF 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm und zwei Skatern; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
+| Thermische Ausdehnung (Physik, Klasse 8, TF 3, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen, den Grenzen des Modells an Wasser und Gummi und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
+| Dynamische Prozesse (Physik, Klasse 8, TF 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm, zwei Skatern und einer Stahlscheibe, die im Magnetfeld abgelenkt wird; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug und einer Kiste, an der sich Kraft und Energie unterscheiden; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
 | Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall, Energiedosis und Äquivalenzdosis an Zellen mit dichter und lockerer Spur, Früh- und Spätschäden auf der Dosisleiter, Strahlenschutz mit 1 : d²; Kernspaltung mit Massendefekt und E = Δm · c² vor der Fusion, Kettenreaktion als Baum, Abklingen des Abfalls; optional die Nacht von Tschernobyl Schritt für Schritt und der Gewinnfaktor Q von JET, NIF und ITER) | `physik/klasse-9/atombau-und-strahlung/` |
 | Spannung und Induktion (Physik, Klasse 9, TF 6, drei Seiten: Elektrostatik mit Ballon und Pullover, Kraftpfeilen ~ Q₁ · Q₂, Spannung als Energie je Coulomb mit Wasseranalogie und Stromkreis mit beiden Richtungen; Induktion mit Spule als Stabmagnet und rechter Hand, Magnet mit zwei Geschwindigkeiten durch die Spule, Transformator mit Energiebilanz und Generator mit Wechselspannung ohne Sinus; Energie mit Energieflussdiagramm, Solaranlage Monat für Monat, Pumpspeicher und CO₂-Messreihe) | `physik/klasse-9/spannung-und-induktion/` |
 | Kosmos und Forschung (Physik, Klasse 9, TF 7, zwei Seiten: Erde auf ihrer Ellipse mit Uhrzeit in Mainz, Jahreszeiten durch die schräge Achse mit dem Breitenkreis im Licht, Lichtbündel von 1 m Breite auf dem Boden, Mondphasen aus zwei Sichten, Finsternisse mit maßstäblichen Schattenkegeln; Sonnensystem als Modell, Newtons Kanone mit gerechneter Flugbahn, Leiter der Entfernungen, Fernrohr aus kleinen Öffnungen mit wachsendem Sternhimmel, Lebenslauf der Sterne; optional Urknall als rückwärts laufender Film und die Marsschleife in zwei Weltbildern) | `physik/klasse-9/kosmos-und-forschung/` |
@@ -325,7 +325,7 @@ Umformung („Terme vereinfachen“, Aufgabe 4) stehen gemischt da, und der Text
 an, wenn eine Aufzählung im Aufgabentext ohne `auswahl()` dieselbe Reihenfolge hat wie die Lösung.
 
 **Arbeitsblätter mit Lösungen der Physik** (Einheit Thermische Ausdehnung, Vorgabe des Projektinhabers mit eigener Vorlage
-für die Aggregatzustände): Arbeitsblatt über **zwei** Seiten A4 hoch, Lösungen über eine; Fachbegriffe zum Einsetzen, nummerierte
+für die Aggregatzustände): Arbeitsblatt über **zwei** Seiten A4 hoch (Aggregatzustände seit den Grenzen des Teilchenmodells drei), Lösungen über eine; Fachbegriffe zum Einsetzen, nummerierte
 Aufgaben mit Abbildungen, Tabellen und Koordinatensystemen, ein Merke-Kasten und Hinweise zum Nachschlagen. Blatt 1 setzt die
 Vorlage um (Zahlenwerte wie auf der Seite, Eisen mit 1538 °C und 2862 °C), Blatt 2 und 3 folgen ihr für Längenausdehnung und
 Gasgesetze mit je einer Aufgabe zu jedem Abschnitt. Gebaut von `tools/arbeitsblatt/ta-arbeitsblaetter.py` (liest die Tabellenwerte
@@ -616,10 +616,10 @@ Energiebilanzen und Wirkungsgrade, Sensoren im Alltag, Praxis und Forschung —,
 Blickpunktseiten in `physik/themenfelder-7-10.md`. Eine neue Physikeinheit nimmt Titel, Teilkapitel und Reihenfolge von dort.
 Der Projektinhaber kürzt die Themenfelder mit **„TF 1“ bis „TF 12“** ab; TF x ist Kapitel x des Verzeichnisses (Index mit den
 Kurznamen des Projektinhabers am Anfang der Datei). Die Klassenstufen sagt das Verzeichnis nicht, sie legt der Projektinhaber fest:
-**TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 in Klasse 10** (also Thermische Ausdehnung
+**TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 bis TF 12 in Klasse 10** (also Thermische Ausdehnung
 und Dynamische Prozesse unter `physik/klasse-8/`, Atombau und ionisierende Strahlung, Spannung und Induktion und Kosmos und Forschung
-unter `physik/klasse-9/`, Wärmetransporte und ihre Beeinflussung unter `physik/klasse-10/`); für TF 9 bis TF 12 steht die Klasse noch aus
-und wird erfragt, nicht angenommen. Eine Einheit für Klasse 7 braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
+unter `physik/klasse-9/`, Wärmetransporte und ihre Beeinflussung unter `physik/klasse-10/`; die Einheiten zu TF 9 bis
+TF 12 kommen dort in dieser Reihenfolge dazu, im Bereich `physik-klasse-10`). Eine Einheit für Klasse 7 braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
 Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel hinausgehen).
 
 **Lehrplan Physik Rheinland-Pfalz, Klassenstufen 7 bis 9/10 (2014)** (Vorgabe des Projektinhabers: für die Arbeit verwenden): Er ist die
@@ -639,7 +639,7 @@ Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 8. Für d
 
 Die **Physikseiten** (`physik/`, Klasse 8 bis 10; hier zuerst am Beispiel der Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
 Bauplan und derselben Arbeitsanweisung wie die Mathematikseiten: Kontrollfrage je Abschnitt, Vernetzung,
-Formelsammlung als gerechnetes PDF, acht Übungsaufgaben über `mountUebungsaufgaben()`, Selbsteinschätzung,
+Formelsammlung als gerechnetes PDF, acht Übungsaufgaben über `mountUebungsaufgaben()` (zwölf auf Seiten mit Lehrplanabschnitten, die später dazukamen), Selbsteinschätzung,
 Hinweise für Lehrkräfte (dort mit dem Lehrplan Physik und den Bildungsstandards Physik), Menükarten mit
 `data-section="physik-klasse-8"` unterhalb der Fach-Karte (Code (Jahr + 8 × 2) × Monat, siehe „Zugangscodes“). Eine Einheit steht in einem eigenen Ordner mit Menü (`thermische-ausdehnung/index.html`)
 und teilt sich `seite.js` (eine Kopie von `koerper/seite.js` mit Einheiten der Wärmelehre in `parseZahl()`:
@@ -648,9 +648,9 @@ Zylinder), `lernpfad.css` und die Formelsammlung (`formelsammlung.pdf`, Präfix 
 Reihe nach aufeinander auf (Reihenfolge des Projektinhabers): 1 Längenausdehnung (Messreihe → ΔL ~ ΔT, Meterstücke →
 ΔL ~ L₀, α, rückwärts, Dehnungsfuge, Bimetall, Thermometer), 2 Gasgesetze (Gay-Lussac mit absolutem Nullpunkt und
 Kelvin-Skala, Boyle-Mariotte, Amontons, allgemeine Gasgleichung), 3 Aggregatzustände (Teilchenmodell, absoluter Nullpunkt
-im Teilchenmodell, Übergänge, Energiemulde). Die Dateinamen und `id`s sind geblieben; die Nummern stehen im Menü der
+im Teilchenmodell, Übergänge, Grenzen des Teilchenmodells, Energiemulde). Die Dateinamen und `id`s sind geblieben; die Nummern stehen im Menü der
 Einheit, in den Brotkrumen und in jedem „Thema N“. **Optional** sind Volumen und Thermometer (Thema 1, Abschnitt 7)
-und die Energiemulde (Thema 3, Abschnitt 4) — Vorgabe des Projektinhabers; nichts Pflichtiges baut auf ihnen auf. Die
+und die Energiemulde (Thema 3, Abschnitt 5) — Vorgabe des Projektinhabers; nichts Pflichtiges baut auf ihnen auf. Die
 Erwärmungskurve (Thema 3, Abschnitt 3) beginnt bei −120 °C (Vorgabe des Projektinhabers): Von −20 °C aus wäre das
 Erwärmen des Eises (42 kJ) neben dem Verdampfen (2256 kJ) nur ein Strich; ab −120 °C sind es 252 kJ, in der üblichen
 Breite der Zeichnungen. Ihr Regler liegt genau unter der Energieachse (`.ta-kurvenfeld`), und die Seite sagt dazu,
@@ -663,7 +663,11 @@ besonders § 1: Modelle (Teilchenbewegung, Energiemulde) dürfen vereinfachen, a
 — die Teilchen bewegen sich im Verhältnis der wirklichen mittleren Geschwindigkeiten, und was übertrieben
 gezeichnet ist (Verlängerung 100-fach, Bimetallkrümmung 5-fach), sagt die Zeichnung dazu; der Ausschnitt der
 Dehnungsfuge ist maßstäblich. Der Bimetallkontakt sitzt auf einer Feder und folgt der Spitze bis zum
-Anschlag — so zeigt das Bild „geschlossen“ nie mit einer Lücke. Kelvin entsteht auf
+Anschlag — so zeigt das Bild „geschlossen“ nie mit einer Lücke. Die **Grenzen des Teilchenmodells** (Thema 3, Abschnitt 4, laut Lehrplan
+Pflicht) stehen auf Messwerten: das Volumen von 1 kg Wasser in ganzen mm³ über 1000 ml (Tanaka u. a. 2001; Seite, Aufgaben, Formelsammlung
+und Arbeitsblatt benutzen dieselbe Liste `WASSER_MM3`, die Prüfungen rechnen mit der Dichteformel von Kell dagegen). Im Bild des Eisgitters
+berühren sich die Teilchenreihen in jeder Stellung, und der Rahmen schrumpft genau wie das Volumen; das Gummiband ist eine Modellrechnung für
+ideales Gummi, und die Seite sagt das dazu. Zahlen mit vier Stellen stehen in der ganzen Einheit ohne Tausenderpunkt. Kelvin entsteht auf
 jeder Seite auf ihrem Weg (Entscheidung des Projektinhabers): Thema 1 führt ϑ, ΔT und Kelvin nur als Einheit für
 Temperaturunterschiede ein (1 K ist ein Unterschied von 1 °C) — nirgends „273“ oder „absolut“. Thema 2 verlängert die
 Gerade von Gay-Lussac bis zum Volumen null, nennt dort den absoluten Nullpunkt (ein kälteres Gas hätte ein negatives
@@ -683,8 +687,8 @@ vierstelligen Zahlen ohne Tausenderpunkt), `gemeinsam.js` (Ortsfaktoren, Diagram
 Strecken mit `data-wert-x` und Skalen mit `data-wert`), `lernpfad.css` (Präfix `dp-`), Formelsammlung `dp`. Die drei Seiten sind
 die drei Kapitel des Buchs: 1 Körper in Bewegung (gleichförmig, Messungenauigkeit, Durchschnitt und Momentangeschwindigkeit,
 Vektoren, gleichmäßig beschleunigt; optional Videoanalyse), 2 Wie Kräfte wirken (Trägheit, Kräfte messen, F = m · a mit der
-Festlegung des Newton, Reibung, Gewichtskraft, Kräfte zusammensetzen, Wechselwirkung), 3 Werkzeuge erleichtern die Arbeit
-(schiefe Ebene, goldene Regel und Arbeit, Hebel, Flaschenzug; optional Anhalteweg). Methode- und Blickpunktseiten sind in die
+Festlegung des Newton, Reibung, Gewichtskraft, Kräfte zusammensetzen, Wechselwirkung, Felder), 3 Werkzeuge erleichtern die Arbeit
+(schiefe Ebene, goldene Regel und Arbeit, Hebel, Flaschenzug, Kraft und Energie; optional Anhalteweg). Methode- und Blickpunktseiten sind in die
 Abschnitte eingearbeitet (Messen in Abschnitt 1, Schwerelosigkeit als Hinweis), die Videoanalyse und das Autofahren sind die
 optionalen Abschnitte. **Kein Vorgriff auf die Mathematik:** Die s-t-Kurve der beschleunigten Bewegung heißt nirgends Parabel,
 schräge Pfeillängen und die Diagonale des Kräfteparallelogramms sind „gemessen“ (Pythagoras kommt in Klasse 9), und die Kraft an
@@ -695,7 +699,11 @@ Abschnitt 5 kommt. Gemessene Werte (die Wege am gedrehten Hebel) stehen auf Mill
 Produkte mit genau diesen Zahlen — sie sagt dazu, dass F₁ · Weg und F₂ · Weg nur bis auf das Runden gleich sind, statt mit
 ungerundeten Werten eine Gleichheit vorzuführen, die die angezeigten Zahlen nicht zeigen. Wo eine Beschriftung zwangsläufig auf
 Linien liegt (die Arbeit im Bild der gleich großen Rechtecke), stellt die Klasse `dp-frei` sie mit einem Rand in Hintergrundfarbe
-frei. `pruefeGeruest()` nimmt für die zweite Einheit `einheit`, `einheitKarte` und `praefix` (ohne Angabe: Thermische Ausdehnung).
+frei. **Felder und „Kraft ist nicht Energie“** sind verbindlicher Lehrplanstoff, den das Buch hier nicht hat: Das Feld heißt „an jeder
+Stelle steht fest, welche Kraft dort wirkte“ (keine Feldlinien, die kommen in Klasse 9), der Magnet ist ein Modell (0,3 N bei 5 cm, mit der
+dritten Potenz fallend), und seine Bahn wird in kleinen Zeitschritten gerechnet; der Ortsfaktor aus Abschnitt 5 wird zur Stärke des
+Gravitationsfelds. Die Bewegungsenergie kommt nur als Rest der Energiebilanz vor, (F − F<sub>R</sub>) · s — ½ · m · v² nennt keine Seite, die
+Prüfung rechnet damit dagegen. `pruefeGeruest()` nimmt für die zweite Einheit `einheit`, `einheitKarte` und `praefix` (ohne Angabe: Thermische Ausdehnung).
 Die Prüfungen stehen in `tests/physik/test-koerper-in-bewegung.js`, `test-kraefte.js`, `test-kraftwandler.js`; die
 Arbeitsblätter baut `tools/arbeitsblatt/dp-arbeitsblaetter.py` mit den Setz- und Zeichenhelfern von `ta-arbeitsblaetter.py`
 (per `importlib` geladen — wer dort einen Helfer ändert, baut beide Einheiten neu), geprüft von

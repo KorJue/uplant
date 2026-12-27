@@ -9,6 +9,7 @@
 //   5. GEWICHTSKRAFT: Kraftmesser an vier Orten, Geraden F_G = m · g, Bilanz.
 //   6. KRÄFTE ZUSAMMENSETZEN: Pfeile maßstäblich, Diagonale des Parallelogramms, „gemessen“, Bilanz.
 //   7. WECHSELWIRKUNG: gleich große Kräfte, Wege und Geschwindigkeiten beider Skater, m · v gleich.
+//   8. FELDER: Bahn der Stahlscheibe am Magneten (eigenes Lösungsverfahren), Kräftepaar, Feldpfeile; Gravitationsfeld über der Höhe.
 //   Dazu die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst und der Dunkelmodus.
 
 "use strict";
@@ -16,7 +17,7 @@
 const { neuerBericht } = require("../lib/pruefen");
 const { setzeRegler } = require("../lib/seite");
 const { pruefeAufgabe } = require("../lib/aufgaben");
-const { nahe, z, r2, trifft, lies, welt, weltY, pfad, pkt, rolle, kasten, waehle, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
+const { nahe, z, r2, trifft, lies, rollen, welt, weltY, pfad, pkt, rolle, kasten, waehle, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
 
 const bericht = neuerBericht();
 const { pruefe } = bericht;
@@ -228,11 +229,78 @@ async function wechselwirkung(page) {
   pruefe(bsp.includes("150 N : 50 kg = 3 m/s²") && bsp.includes("v = 3 m/s² · 0,5 s = 1,5 m/s") && bsp.includes("150 N : 75 kg = 2 m/s²") && bsp.includes("v = 1 m/s") && bsp.includes("= 75 kg · m/s") && 50 * 1.5 === 75 && 75 * 1 === 75, "Wechselwirkung: das Beispiel rechnet falsch");
 }
 
+// ════════════════ 8. Felder ════════════════
+
+// Eigene Rechnung mit dem Runge-Kutta-Verfahren: Kraft zum Magneten hin, 0,3 N bei 5 cm, mit der dritten Potenz fallend;
+// Scheibe 0,2 kg, Start bei x = 1 cm mit 40 cm/s, Magnet bei (21 | 0).
+const magnetF = (r) => 0.3 * (5 / r) ** 3;
+function gleite(d, t) {
+  const f = ([x, y, u, w]) => { const dx = 21 - x, dy = -y, r = Math.hypot(dx, dy), a = (magnetF(r) / 0.2) * 100; return [u, w, (a * dx) / r, (a * dy) / r]; };
+  let q = [1, d, 40, 0];
+  const n = Math.max(1, Math.round(t / 0.002)), h = t / n, plus = (a, b, k) => a.map((v, i) => v + b[i] * k);
+  for (let i = 0; i < n; i++) { const k1 = f(q), k2 = f(plus(q, k1, h / 2)), k3 = f(plus(q, k2, h / 2)), k4 = f(plus(q, k3, h)); q = q.map((v, j) => v + (h / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); }
+  return q;
+}
+const r3 = (x) => Math.round(x * 1000) / 1000;
+async function felder(page) {
+  let vorV = null;
+  for (const [dw, tw] of [[7, 0], [7, 0.45], [6, 0.5], [6, 0.9], [8.5, 0.4], [10, 0.9], [10, 0.55]]) {
+    const d = await setzeRegler(page, "fe-d", dw), t = r2(await setzeRegler(page, "fe-t", tw)), wo = `Magnet d = ${d} cm, t = ${t} s`;
+    const [x, y, u, w] = gleite(d, t), r = Math.hypot(21 - x, y), F = magnetF(r), v = Math.hypot(u, w);
+    const s = await lies(page, "#fe-mount"), wx = weltX(s), o = await rollen(page, "#fe-mount"), cm = wx.sx;
+    const M = o.magnet[0], P = o.scheibe[0], px = [(P.cx - M.cx) / cm + 21, (M.cy - P.cy) / cm];
+    pruefe(nahe(wx.X(M.cx), 21, 0.01) && nahe(px[0], x, 0.05) && nahe(px[1], y, 0.05), `${wo}: die Scheibe liegt bei ${px.map((q) => q.toFixed(2))}, nachgerechnet ${x.toFixed(2)} | ${y.toFixed(2)}`);
+    pruefe(o.gerade.length === 1 && nahe((M.cy - o.gerade[0].y1) / cm, d, 0.01) && o.gerade[0].y1 === o.gerade[0].y2, `${wo}: die Bahn ohne Magnet liegt nicht im Abstand d`);
+    const spur = (o.spur || []).map((q) => [(q.cx - M.cx) / cm + 21, (M.cy - q.cy) / cm]), sollSpur = Array.from({ length: Math.floor(t / 0.1 + 1e-9) + 1 }, (_, i) => gleite(d, i / 10));
+    pruefe(spur.length === sollSpur.length && spur.every((q, i) => nahe(q[0], sollSpur[i][0], 0.05) && nahe(q[1], sollSpur[i][1], 0.05)), `${wo}: die Marken alle 0,1 s stehen falsch`);
+    // Die gezeichnete Bahn: ein Punkt je Hundertstelsekunde, zuletzt die Scheibe selbst.
+    const zug = o.bahn[0].z, bahn = Array.from({ length: zug.length / 2 }, (_, i) => [(zug[2 * i] - M.cx) / cm + 21, (M.cy - zug[2 * i + 1]) / cm]);
+    pruefe(bahn.length === Math.round(t * 100) + 1 && bahn.every((q, i) => { const [bx, by] = gleite(d, i / 100); return nahe(q[0], bx, 0.05) && nahe(q[1], by, 0.05); }), `${wo}: die gezeichnete Bahn weicht von der gerechneten ab`);
+    const ks = o["kraft-scheibe"][0], km = o["kraft-magnet"][0], lk = (l) => [l.x2 - l.x1, l.y2 - l.y1];
+    const [a, b] = [lk(ks), lk(km)], L = Math.hypot(...a);
+    pruefe(nahe(L / 110, F, 0.001) && nahe(a[0], -b[0], 0.03) && nahe(a[1], -b[1], 0.03), `${wo}: die Kraftpfeile sind nicht gleich lang und entgegengesetzt (${(L / 110).toFixed(3)} N statt ${F.toFixed(3)} N)`);
+    pruefe(L < 1 || nahe((a[0] * (M.cx - P.cx) + a[1] * (M.cy - P.cy)) / (L * Math.hypot(M.cx - P.cx, M.cy - P.cy)), 1, 0.002), `${wo}: die Kraft zeigt nicht zum Magneten`);
+    const pv = lk(o.v[0]);
+    pruefe(nahe(pv[0] / 1.2, u, 0.1) && nahe(-pv[1] / 1.2, w, 0.1), `${wo}: der Geschwindigkeitspfeil stimmt nicht`);
+    const B = (q) => rolle(page, "#fe-bilanz", q), Fr = r3(F);
+    pruefe(trifft(await B("r"), r, 1) && trifft(await B("f"), F, 3) && trifft(await B("a"), Fr / 0.2, 3) && nahe(z(await B("v")), v, 0.11) && nahe(z(await B("winkel")), (Math.atan2(-w, u) * 180) / Math.PI, 0.55), `${wo}: die Bilanz stimmt nicht`);
+    const text = await page.evaluate(() => document.getElementById("fe-text").textContent), naehert = u * (21 - x) - w * y > 0;
+    pruefe(t === 0 ? /^Start/.test(text) : naehert ? /nähert sich/.test(text) && /schneller/.test(text) : /entfernt sich/.test(text) && /langsamer/.test(text), `${wo}: der Text beschreibt die Bewegung falsch — „${text}“`);
+    if (t > 0) { const [, , u2, w2] = gleite(d, t + 0.01), v2 = Math.hypot(u2, w2); pruefe(naehert ? v2 > v : v2 < v, `${wo}: schneller/langsamer passt nicht zur Rechnung`); }
+    vorV = v;
+  }
+  pruefe(vorV > 39, "Magnet: am Ende ist die Scheibe nicht wieder etwa 40 cm/s schnell");
+  // Die Feldpfeile: jeder zeigt zum Magneten, näher liegende sind kräftiger.
+  const pf = await page.evaluate(() => { const M = document.querySelector('#fe-mount [data-rolle="magnet"]'), mx = +M.getAttribute("cx"), my = +M.getAttribute("cy");
+    return [...document.querySelectorAll("#fe-mount [data-feld]")].map((g) => { const q = g.querySelector("path").getAttribute("d").match(/-?\d+(\.\d+)?/g).map(Number), x = (q[0] + q[2]) / 2, y = (q[1] + q[3]) / 2, dx = q[2] - q[0], dy = q[3] - q[1], e = Math.hypot(mx - x, my - y);
+      return { e, cos: (dx * (mx - x) + dy * (my - y)) / (Math.hypot(dx, dy) * e), o: +g.getAttribute("opacity") }; }); });
+  pf.sort((a, b) => a.e - b.e);
+  pruefe(pf.length > 80 && pf.every((q) => q.cos > 0.999) && pf.every((q, i) => i === 0 || q.o <= pf[i - 1].o + 0.0011) && pf[0].o > 2 * pf[pf.length - 1].o, "Magnet: ein Feldpfeil zeigt nicht zum Magneten, oder ferne Pfeile sind nicht schwächer");
+
+  // Gravitationsfeld: Newtons Gesetz mit Erdmasse und Gravitationskonstante statt über den Ortsfaktor am Boden.
+  const feldG = (hKm) => (3.986004e14 / ((6371 + hKm) * 1000) ** 2) * (9.81 / 9.8203);
+  for (const hw of [0, 0.4, 3, 6.4, 20.2, 35.8]) {
+    const h = r2(await setzeRegler(page, "gf-h", hw)), g = feldG(h * 1000), wo = `Gravitationsfeld ${h * 1000} km`;
+    const s = await lies(page, "#gf-mount"), wl = welt(s), o = await rollen(page, "#gf-mount");
+    const [p] = pkt(s, wl, "jetzt");
+    pruefe(nahe(p[0], h, 0.02) && nahe(p[1], g, 0.02) && pfad(s, wl, "kurve").every(([x, y]) => nahe(y, feldG(x * 1000), 0.03)), `${wo}: Punkt oder Kurve im Diagramm falsch`);
+    const E = o.erde[0], K = o.koerper[0], kf = o.kraft[0], px = wl.sx;
+    pruefe(nahe(E.r / px, 6.371, 0.02) && nahe(wl.X(E.cx), -6.371, 0.02) && nahe(wl.X(K.cx), h, 0.02) && nahe(E.cy, K.cy, 0.01), `${wo}: Erde und Körper sind nicht im Maßstab des Diagramms gezeichnet`);
+    pruefe(nahe((kf.x1 - kf.x2) / 8, g, 0.01) && kf.y1 === kf.y2 && nahe(kf.x1, K.cx, 0.01), `${wo}: der Kraftpfeil ist nicht ${g.toFixed(2)} N lang oder zeigt nicht zur Erde`);
+    const B = (q) => rolle(page, "#gf-bilanz", q);
+    pruefe(nahe(z(await B("g")), g, 0.0065) && nahe(z(await B("anteil")), (g / 9.81) * 100, 0.6) && nahe(z(await B("fg")), 80 * z(await B("g")), 0.051), `${wo}: die Bilanz stimmt nicht`);
+  }
+  const [bsp, acht] = [await kasten(page, "sec-felder"), await kasten(page, "sec-felder", "achtung-box")];
+  pruefe(bsp.includes("0,2 kg · 1,5 m/s² = 0,3 N") && bsp.includes("0,3 N : 0,3 kg = 1 m/s²") && nahe(0.2 * 1.5, 0.3, 1e-9), "Felder: das Beispiel rechnet falsch");
+  const iss = Number((acht.match(/noch (\d+,\d+) N\/kg/) || [])[1]?.replace(",", "."));
+  pruefe(nahe(iss, feldG(400), 0.006), `Felder: in 400 km Höhe steht ${iss} N/kg, nachgerechnet ${feldG(400).toFixed(3)}`);
+}
+
 // ════════════════ Kontrollfragen ════════════════
 
 async function quizze(page) {
   const zahlIn = (o) => z((o.match(/[\d,.]+/) || [""])[0]);
-  await pruefeQuizze(page, pruefe, 7, {
+  await pruefeQuizze(page, pruefe, 8, {
     "quiz-traegheit": (o) => /Trägheit/.test(o),
     "quiz-kraft-messen": (o) => nahe(zahlIn(o), 3 / (2 / 5), 1e-9),
     "quiz-kraft-bewegung": (o) => nahe(zahlIn(o), 6 / 2, 1e-9) && /m\/s²/.test(o),
@@ -240,16 +308,17 @@ async function quizze(page) {
     "quiz-gewichtskraft": (o) => nahe(zahlIn(o), 98.1 / G.erde, 1e-9) && /kg/.test(o),
     "quiz-kraefte-addieren": (o) => nahe(zahlIn(o), 40 - 30, 1e-9),
     "quiz-wechselwirkung": (o) => /gleich groß/.test(o) && /kleinere Masse/.test(o),
+    "quiz-felder": (o) => /gegenseitig/.test(o) && /gleich großen Kräften/.test(o),
   });
 }
 
 // ════════════════ Übungsaufgaben ════════════════
 
 // Gemessen mit werkzeug-streuung.js (UPLANT_ZUEGE=20): verschieden in 200 Würfen und geschätzte Größe des Vorrats —
-// E1 149/200 (n ≈ 321), E2 51/200 (n ≈ 52), M1 159/200 (n ≈ 417), M2 187/200 (n ≈ 1464), S1 165/200 (n ≈ 500), S2 43/200 (n ≈ 43),
-// K1 150/200 (n ≈ 329), K2 175/200 (n ≈ 729).
+// E1 157/200 (n ≈ 394), E2 49/200 (n ≈ 50), E3 67/200 (n ≈ 71), M1 167/200 (n ≈ 535), M2 191/200 (n ≈ 2145), M3 167/200 (n ≈ 535),
+// S1 174/200 (n ≈ 698), S2 42/200 (n ≈ 42), S3 30/200 (n ≈ 30), K1 153/200 (n ≈ 354), K2 166/200 (n ≈ 517), K3 39/200 (n ≈ 39).
 const RUNDEN = 20;
-const SCHRANKE = [15, 10, 16, 17, 16, 10, 15, 16];
+const SCHRANKE = [15, 10, 11, 15, 17, 16, 16, 10, 8, 15, 16, 9];
 const TOL = 0.0051;
 const GD = { Erde: 9.81, Mond: 1.62, Mars: 3.71 };
 async function aufgaben(page) {
@@ -267,6 +336,13 @@ async function aufgaben(page) {
       return { richtig: r2(masse * g), toleranz: TOL, falsch: [[masse, "Das ist die Masse"], [ort === "Erde" ? NaN : masse * GD.Erde, "Gewichtskraft auf der Erde"], [masse / g, "Geteilt statt malgenommen"]],
         pruefe: (frage) => pruefe(nahe(z(m[3]), g, 1e-9), `E2: der Ortsfaktor ${m[3]} ist nicht der des ${ort} — „${frage}“`) };
     }],
+    ["E3 Kraft in der Höhe", (f) => {
+      const m = f.match(/In ([\d.]+) km Höhe ist das Gravitationsfeld der Erde noch ([\d,]+) N\/kg stark\. .* Masse (\d+) kg an/);
+      if (!m) return null;
+      const h = z(m[1]), g = z(m[2]), masse = Number(m[3]);
+      return { richtig: r2(masse * g), toleranz: TOL, falsch: [[0, "Schwerelos schweben"], [masse * GD.Erde, "Gewichtskraft am Boden"], [masse, "Das ist die Masse"], [masse / g, "Geteilt statt malgenommen"]],
+        pruefe: (frage) => pruefe(nahe(g, 9.81 * (6371 / (6371 + h)) ** 2, 0.0051), `E3: in ${h} km Höhe ist das Feld nicht ${g} N/kg stark — „${frage}“`) };
+    }],
     ["M1 Geschwindigkeit", (f) => {
       const m = f.match(/Masse ([\d,]+) kg .* wird (\d+) s lang mit der gleichbleibenden Kraft (\d+) N gezogen/);
       if (!m) return null;
@@ -278,6 +354,13 @@ async function aufgaben(page) {
       if (!m) return null;
       const [l1, l2, r1, rr] = m.slice(1).map(Number);
       return { richtig: Math.abs(l1 + l2 - r1 - rr), toleranz: 0.01, falsch: [[l1 + l2 + r1 + rr, "Alle Kräfte addiert"], [l1 + l2, "nur die Kraft der linken"], [r1 + rr, "nur die Kraft der rechten"]] };
+    }],
+    ["M3 Magnetwagen", (f) => {
+      const m = f.match(/Wagen 1 \(([\d,]+) kg\) wird im ersten Moment mit ([\d,]+) m\/s² beschleunigt\. .* Wagen 2 \(([\d,]+) kg\)/);
+      if (!m) return null;
+      const [m1, a1, m2] = m.slice(1).map(z);
+      return { richtig: r2((m1 * a1) / m2), toleranz: TOL, falsch: [[a1, "nicht die Beschleunigungen"], [(m2 * a1) / m1, "Massen sind vertauscht"], [m1 * a1, "Das ist die Kraft"]],
+        pruefe: (frage, rueck) => pruefe(/anziehen/.test(frage) ? /auf Wagen 1 zu/.test(rueck) : /von Wagen 1 weg/.test(rueck), `M3: die Richtung passt nicht — „${frage}“`) };
     }],
     ["S1 Rutschende Kiste", (f) => {
       const m = f.match(/Eine Kiste \(([\d,]+) kg\) haftet auf dem Boden bis zu einer Zugkraft von (\d+) N; rutscht sie, bremst die Gleitreibung mit (\d+) N\. Simone zieht mit (\d+) N/);
@@ -291,6 +374,13 @@ async function aufgaben(page) {
       if (!m) return null;
       const D = z(m[1]), ort = m[2], masse = Number(m[3]) / 1000, g = GD[ort];
       return { richtig: r2((masse * g) / D), toleranz: TOL, falsch: [[masse / D, "nicht die Masse"], [(masse * 1000 * g) / D, "in Kilogramm"], [masse * g * D, "Malgenommen statt geteilt"], [ort === "Erde" ? NaN : (masse * GD.Erde) / D, "Dehnung auf der Erde"]] };
+    }],
+    ["S3 Magnet hebt Kugel", (f) => {
+      const m = f.match(/Stahlkugel \((\d+) g\) .* zieht sie mit ([\d,]+) N nach oben/);
+      if (!m) return null;
+      const kg = Number(m[1]) / 1000, F = z(m[2]), FG = kg * GD.Erde;
+      return { richtig: r2((F - FG) / kg), toleranz: TOL, falsch: [[F / kg, "Die Gewichtskraft fehlt"], [(F + FG) / kg, "abziehen, nicht addieren"], [F - FG, "Das ist die resultierende Kraft"], [GD.Erde, "fiele die Kugel"]],
+        pruefe: (frage) => pruefe(F > FG, `S3: die Kugel hebt gar nicht ab — „${frage}“`) };
     }],
     ["K1 Skateboards", (f) => {
       const m = f.match(/Simone \((\d+) kg\) und Thomas \((\d+) kg\) .* ([\d,]+) s lang voneinander ab\. Danach rollt Simone mit ([\d,]+) m\/s davon/);
@@ -306,6 +396,13 @@ async function aufgaben(page) {
       return { richtig: r2(masse * a + FR), toleranz: TOL, falsch: [[masse * a, "Die Reibung fehlt"], [masse * a - FR, "zusätzlich aufbringen"], [FR, "gleich schnell"]],
         pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `K2: keine Probe — „${frage}“`) };
     }],
+    ["K3 Schwebender Magnet", (f) => {
+      const m = f.match(/Ringmagnet \((\d+) g\) schwebt ruhig über einem zweiten Ringmagneten \((\d+) g\)/);
+      if (!m) return null;
+      const m1 = Number(m[1]), m2 = Number(m[2]), F1 = (m1 / 1000) * GD.Erde, F2 = (m2 / 1000) * GD.Erde;
+      return { richtig: r2(F1 + F2), toleranz: TOL, falsch: [[F2, "drückt über das Magnetfeld"], [F1, "nur die Gewichtskraft des schwebenden"], [Math.abs(F2 - F1), "Die Kräfte kommen zusammen"], [(m1 + m2) * GD.Erde, "in Kilogramm um"]],
+        pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `K3: keine Probe — „${frage}“`) };
+    }],
   ];
   for (let i = 0; i < auf.length; i++) {
     const [name, deute] = auf[i];
@@ -315,13 +412,13 @@ async function aufgaben(page) {
 
 // ════════════════ Gerüst ════════════════
 
-const ABSCHNITTE = ["sec-traegheit", "sec-kraft-messen", "sec-kraft-bewegung", "sec-reibung", "sec-gewichtskraft", "sec-kraefte-addieren", "sec-wechselwirkung"];
+const ABSCHNITTE = ["sec-traegheit", "sec-kraft-messen", "sec-kraft-bewegung", "sec-reibung", "sec-gewichtskraft", "sec-kraefte-addieren", "sec-wechselwirkung", "sec-felder"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 7, brot: "2. Wie Kräfte wirken",
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 8, brot: "2. Wie Kräfte wirken",
     einheit: "dynamische-prozesse", einheitKarte: "2. Dynamische Prozesse", praefix: "dp",
     karten: [["physik/klasse-8/dynamische-prozesse/index.html", "kraefte.html", "2. Wie Kräfte wirken"]],
-    formeln: ["F = m · a", "F = D · s", "FG = m · g", "Wechselwirkungsprinzip", "Reibungskräfte", "Kräfte zusammensetzen", "Trägheit und Masse"],
+    formeln: ["F = m · a", "F = D · s", "FG = m · g", "Wechselwirkungsprinzip", "Reibungskräfte", "Kräfte zusammensetzen", "Trägheit und Masse", "Kräfte ohne Berührung: Felder"],
     optionalKaesten: ["Videoanalyse", "Anhalteweg"],
     nurOptional: /Videoanalyse|Einzelbild|Bildabstand|Anhalteweg|Bremsweg|Reaktionsweg/,
     // m und s sind auch die Einheiten Meter und Sekunde (8 m/s im ersten Satz) — ein Muster könnte das Formelzeichen
@@ -343,5 +440,5 @@ async function geruest(page) {
 
 fuehreAus(bericht, SEITE, [
   ["geruest", geruest], ["traegheit", traegheit], ["kraftMessen", kraftMessen], ["kraftBewegung", kraftBewegung], ["reibung", reibung],
-  ["gewichtskraft", gewichtskraft], ["kraefteAddieren", kraefteAddieren], ["wechselwirkung", wechselwirkung], ["quizze", quizze], ["aufgaben", aufgaben],
+  ["gewichtskraft", gewichtskraft], ["kraefteAddieren", kraefteAddieren], ["wechselwirkung", wechselwirkung], ["felder", felder], ["quizze", quizze], ["aufgaben", aufgaben],
 ], ".dp-kurve, .dp-achse, .dp-pfeil, .dp-sekante, .dp-seil");
