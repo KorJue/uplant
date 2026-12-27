@@ -75,6 +75,10 @@
   .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
   .schritt:last-child { margin-bottom: 0; }
   .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  .zwei.stapelzeile { gap: 2.1mm; }
+  /* Spalten, die jede für sich gestapelt sind: So bleibt neben einem niedrigen Kasten kein Platz leer. */
+  .stapel { display: grid; gap: 2.1mm; align-items: start; }
+  .stapel.wide { grid-column: span 2; }
   .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
   .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
   .gh { color: #6d28d9; font-weight: 700; }
@@ -166,34 +170,47 @@
       </div>
     </div>
 
+    <div class="stapel">
     <div class="box">
       <h2>Solaranlage und Kilowattstunde</h2>
       <figure>[[FIG10]]</figure>
       <p class="zentral f">W<sub>Jahr</sub> = 1000 <span class="bruch"><span class="z">kWh</span><span class="n">m² · a</span></span> · A · η &nbsp;&nbsp; 1 kWh = 1000 · 3600 = 3.600.000 J</p>
       <p>kW ist eine Leistung, kWh eine Energie. <b>30 m², 16 %:</b> 1000 · 30 · 0,16 = 4800 kWh im Jahr, mehr als 3500 kWh Verbrauch (Plusenergiehaus) — aber in 5 Monaten zu wenig.</p>
     </div>
-
-    <div class="box">
-      <h2>Speicher</h2>
-      <p class="zentral f gross">W = m · g · h &nbsp;&nbsp; W<sub>nutz</sub> ≈ 0,75 · W</p>
-      <p>Energie muss bereitstehen, wenn sie gebraucht wird. Pumpspeicherkraftwerk: Wasser hochpumpen, bei Bedarf durch Turbinen zurück. 1 m³ Wasser: 1000 kg; g = 9,81 N/kg; 1 MWh = 1000 kWh. Weitere Speicher: Akkus, Wasserstoff, Wärmespeicher. Ein Speicher erzeugt keine Energie.</p>
-      <p><b>12 Mio. m³, 300 m:</b> 1,2 · 10<sup>10</sup> kg · 9,81 N/kg · 300 m ≈ 3,53 · 10<sup>13</sup> J = 9810 MWh; zurück 0,75 · 9810 = 7357,5 MWh.</p>
-    </div>
-
-    <div class="box">
-      <h2>Kraftwerke im Vergleich</h2>
-      [[FIG9]]
-      <p style="margin-top:0.8mm">Typische, gerundete Wirkungsgrade. Hochspannung bis 380.000 V: bei gleicher Energie je Sekunde kleinere Stromstärke, weniger Erwärmung der Leitungen.</p>
-    </div>
-
     <div class="box">
       <h2>Der Einfluss des Menschen</h2>
       <figure>[[FIG11]]</figure>
       <p class="zentral f">mittlerer Anstieg = <span class="bruch"><span class="z">Zunahme</span><span class="n">Zeitraum</span></span></p>
       <p>CO₂ aus dem Verbrennen hält Wärmestrahlung zurück (Treibhauseffekt). Messreihe Mauna Loa, Jahresmittel in ppm: von Jahrzehnt zu Jahrzehnt schnellerer Anstieg. <b>2000 bis 2010:</b> (390 − 370) : 10 = 2 ppm je Jahr. <b>1 kg Kohlenstoff:</b> 44 : 12 ≈ 3,67 kg CO₂.</p>
     </div>
+    </div>
 
-    <div class="box wide">
+    <div class="stapel wide">
+      <div class="zwei stapelzeile">
+    <div class="box">
+      <h2>Speicher</h2>
+      <p class="zentral f gross">W = m · g · h &nbsp;&nbsp; W<sub>nutz</sub> ≈ 0,75 · W</p>
+      <p>Energie muss bereitstehen, wenn sie gebraucht wird. Pumpspeicherkraftwerk: Wasser hochpumpen, bei Bedarf durch Turbinen zurück. 1 m³ Wasser: 1000 kg; g = 9,81 N/kg; 1 MWh = 1000 kWh. Weitere Speicher: Akkus, Wasserstoff, Wärmespeicher. Ein Speicher erzeugt keine Energie.</p>
+      <p><b>12 Mio. m³, 300 m:</b> 1,2 · 10<sup>10</sup> kg · 9,81 N/kg · 300 m ≈ 3,53 · 10<sup>13</sup> J = 9810 MWh; zurück 0,75 · 9810 = 7357,5 MWh.</p>
+    </div>
+    <div class="box">
+      <h2>Kraftwerke im Vergleich</h2>
+      [[FIG9]]
+      <p style="margin-top:0.8mm">Typische, gerundete Wirkungsgrade. Hochspannung bis 380.000 V: bei gleicher Energie je Sekunde kleinere Stromstärke, weniger Erwärmung der Leitungen.</p>
+    </div>
+      </div>
+    <div class="box">
+      <h2>Energie im Haushalt</h2>
+      <div class="zwei">
+        <div>[[FIG12]]</div>
+        <div>
+          <p class="zentral f gross">W = P · t &nbsp; Kosten = W · Preis je kWh</p>
+          <p>P in kW und t in h ergibt W in kWh; auch ΔE = P · Δt geschrieben. Die Leistung ist die Stärke des Energiestroms: 100 W sind 100 J in jeder Sekunde. Im Gerät wechselt die Energie den Träger: Elektrizität bringt sie, Wasser, Luft oder Licht nimmt sie mit. Entscheidend ist Leistung mal Zeit, nicht die Leistung allein.</p>
+          <p><b>LED (8 W) statt Glühlampe (60 W):</b> 0,052 · 5 · 365 = 94,9 kWh im Jahr weniger; 94,9 · 0,35 ≈ 33,22 € gespart.</p>
+        </div>
+      </div>
+    </div>
+    <div class="box">
       <h2>Größen und Einheiten</h2>
       <table>
         <tr><th>Größe</th><th>Zeichen</th><th>Einheit</th><th>Größe</th><th>Zeichen</th><th>Einheit</th></tr>
@@ -203,6 +220,7 @@
         <tr><td class="l">Energie</td><td>W</td><td>J, kJ, MJ, kWh</td><td class="l">Leistung</td><td>P</td><td>W = J/s (Watt), kW, MW</td></tr>
         <tr><td class="l">Windungszahl</td><td>N</td><td>—</td><td class="l">CO₂-Anteil</td><td></td><td>ppm (Teilchen je Million)</td></tr>
       </table>
+    </div>
     </div>
 
   </div>

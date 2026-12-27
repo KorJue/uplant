@@ -185,7 +185,8 @@ Grundwissen (296) · Überprüfe dich selbst (298) · Basiskonzepte (299)
 > Beispiel dazu, „Elektromagnete — vielfältig im Einsatz“ und „Gitarrenphysik“ stecken im Magnetfeld und in der Induktion,
 > „Wechselspannung“ im Generator. Im dritten Kapitel sind „Verbrennungskraftwerke“, „Regenerative Energiequellen“ (mit dem
 > Plusenergiehaus), „Bereitstellung von Energie“ (Speicher) und „Der Einfluss des Menschen“ (Methode „Messwerte interpretieren“ an
-> der CO₂-Messreihe) je ein Abschnitt; „Die energetische Erneuerung“ steht im letzten Abschnitt, die Podiumsdiskussion in den
+> der CO₂-Messreihe) je ein Abschnitt; dazwischen steht „Energie im Haushalt“, das der Lehrplan verlangt und das
+> Buch nicht als Teilkapitel hat; „Die energetische Erneuerung“ steht im letzten Abschnitt, die Podiumsdiskussion in den
 > Hinweisen für Lehrkräfte. Widerstand und Ohmsches Gesetz fehlen bewusst: Sie gehören zu TF 9.
 
 ## 7. Kosmos und Forschung (S. 300) — TF 7, Klasse 9

@@ -170,9 +170,10 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 **Abgleich**
 
-* Da: Spannung mit Wasseranalogie als Antrieb, geschlossener Stromkreis, Induktion, Generator, Feldlinien, Kraftwerke und regenerative Quellen, Kilowattstunde.
-* **Dünn (verbindlich):** ΔE = P · Δt im Haushalt — ein Rechenbeispiel zum Wasserkocher, keine Geräte im Vergleich, keine Stromkosten.
-  Trägerwechsel und Nachhaltigkeit kommen der Sache nach vor (Umwandlungen im Kraftwerk, CO₂), werden aber nicht so benannt.
+* Da: Spannung mit Wasseranalogie als Antrieb, geschlossener Stromkreis, Induktion, Generator, Feldlinien, Kraftwerke und regenerative
+  Quellen, Kilowattstunde; ΔE = P · Δt im Haushalt mit acht Geräten im Vergleich und Stromkosten, die Leistung als Stärke des
+  Energiestroms, der Trägerwechsel und die Nachhaltigkeit (Energie, Abschnitt 4).
+* Im Unterricht: das Messen von Spannungen und die Maschenregel als Schülerversuch.
 * Weicht ab: I = Q : t und W = U · I · t stehen schon hier (Gliederung des Schulbuchs); der Lehrplan hebt sie für TF 9 auf.
 * Geht darüber hinaus: Transformator mit Energiebilanz, Elektromotor, CO₂-Messreihe. Wirkungsgrad ist erst in TF 10 Fachbegriff.
 

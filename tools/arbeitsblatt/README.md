@@ -121,7 +121,7 @@ node blatt.js as
 ```
 
 Die Blätter zur Einheit **„Spannung und Induktion“** der Klasse 9 (`si-arbeitsblaetter.py`) folgen demselben Bauplan: je Seite
-eine Aufgabe zu jedem Abschnitt und „Finde den Fehler“. Was die Prüfung zurückliest, tragen die Figuren als Attribute: Bänder des
+eine Aufgabe zu jedem Abschnitt und „Finde den Fehler“; das dritte Blatt hat fünf Abschnitte und braucht drei Seiten (`UMFANG` in der Prüfung). Was die Prüfung zurückliest, tragen die Figuren als Attribute: Bänder des
 Energieflussdiagramms und Monatsbalken als `rect[data-rechteck]` (JSON mit Art und Wert, `html.escape` — sonst bricht das
 Attribut an den Anführungszeichen), die Stromrichtung auf der Spule und der Nordpol als `line[data-rolle]`, die Stromrichtungen im
 Kreis als `g[data-von][data-nach]`. Die Kurven der Induktions- und der Wechselspannung heißen nirgends Sinus. Geprüft von

@@ -317,6 +317,24 @@ def fig_solar():
     return svg(B_, H_, t)
 
 
+# ---------- Tabelle 12: Geräte im Haushalt ----------
+
+# Dieselben Modellwerte wie auf der Seite (GERAETE in energie.js): Leistung in W, typische Zeit am Tag in min.
+GERAETE = [("Herdplatte", 2000, 30), ("Wasserkocher", 2000, 6), ("Spielkonsole", 200, 120), ("Fernseher", 100, 180), ("WLAN-Router", 10, 1440), ("Glühlampe", 60, 300), ("LED-Lampe", 8, 300)]
+PREIS = 0.35
+
+
+def tabelle_geraete():
+    kopf = "<tr><th>Gerät</th><th>P</th><th>t am Tag</th><th>W im Jahr</th><th>bei 0,35 €/kWh</th></tr>"
+    reihen = []
+    for name, P, minuten in GERAETE:
+        w = P / 1000 * minuten / 60 * 365
+        zeit = f"{minuten} min" if minuten < 60 else f"{minuten // 60} h"
+        euro = math.floor(w * PREIS * 100 + 0.5 + 1e-6) / 100
+        reihen.append(f"<tr><td class='l'>{name}</td><td>{P} W</td><td>{zeit}</td><td class='b'>{de(w, 1)} kWh</td><td>{euro:.2f} €</td></tr>".replace(f"{euro:.2f}", f"{euro:.2f}".replace(".", ",")))
+    return "<table>" + kopf + "".join(reihen) + "</table>"
+
+
 # ---------- Figur 11: CO₂-Messreihe ----------
 
 def fig_co2():
@@ -366,6 +384,8 @@ RECHNUNGEN = [
     ("0,75 · 9810", "7357,5", 1e-9),
     ("(390 − 370) : 10", "2", 1e-9),
     ("44 : 12", "3,67", 0.005),
+    ("0,052 · 5 · 365", "94,9", 1e-9),
+    ("94,9 · 0,35", "33,22", 0.0051),
 ]
 # Rechnungen mit Zehnerpotenzen stehen als HTML in der Quelle: (Ausschnitt, Wert links, Ergebnis, Toleranz).
 ZEHNER = [("1,2 · 10<sup>10</sup> kg · 9,81 N/kg · 300 m ≈ 3,53 · 10<sup>13</sup> J", 1.2e10 * G * 300, 3.53e13, 0.005e13),
@@ -387,7 +407,7 @@ def pruefe_quelle():
 
 
 FIGUREN = [fig_ladung, fig_spannung, fig_strom, fig_spule, fig_induktion, tabelle_trafo, fig_wechsel,
-           fig_fluss, tabelle_kraftwerke, fig_solar, fig_co2]
+           fig_fluss, tabelle_kraftwerke, fig_solar, fig_co2, tabelle_geraete]
 
 if __name__ == "__main__":
     print(f"{pruefe_quelle()} Rechnungen der Quelle nachgerechnet")

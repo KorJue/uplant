@@ -4,7 +4,7 @@
 // Achsenmarken data-wert-x (x) — daraus liest die Prüfung den Maßstab zurück; Pfeile sind Linien mit data-rolle, ihre
 // Spitze ist ein eigenes Dreieck ohne Rolle.
 
-import { svgEl, svgText, num } from "./seite.js?v=1";
+import { svgEl, svgText, num } from "./seite.js?v=2";
 
 export const runde = (x, st) => Math.round(x * 10 ** st) / 10 ** st;
 export const bruch = (z, n) => `<span class="bruch"><span class="z">${z}</span><span class="n">${n}</span></span>`;

@@ -5,13 +5,14 @@
 //   1. Verbrennungskraftwerk: Energiekette, Wirkungsgrad η = W_nutz : W_ein, Leistung P = W : t mit 1 W = 1 J/s
 //   2. Regenerativ: Photovoltaik, 1 kWh = 3.600.000 J, Jahresertrag 1000 kWh/(m² · a) · A · η, Monate im Vergleich
 //   3. Bereitstellung: Speicher, Pumpspeicher W = m · g · h mit η ≈ 75 %
-//   4. Einfluss des Menschen: CO₂-Messreihe vom Mauna Loa, mittlerer Anstieg je Jahr (Methode Messwerte interpretieren)
+//   4. Haushalt: W = P · t und Stromkosten an acht Geräten, Leistung als Stärke des Energiestroms, Trägerwechsel
+//   5. Einfluss des Menschen: CO₂-Messreihe vom Mauna Loa, mittlerer Anstieg je Jahr (Methode Messwerte interpretieren)
 // Kein Ohmsches Gesetz und keine Leitungsverluste in Zahlen (TF 9).
 // Die Übungsaufgaben stehen in energie-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { bruch, diagramm, linienzug, punkt, balken, zehner } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./energie-aufgaben.js?v=1";
+import { svgEl, svgText, flaeche, zeige, num, zwei, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { bruch, diagramm, linienzug, punkt, balken, pfeil, zehner } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./energie-aufgaben.js?v=2";
 
 export const G = 9.81;
 
@@ -157,7 +158,86 @@ function renderSpeicher() {
   setzeText("ps-text", `${V} Millionen m³ Wasser, ${h} m hoch gepumpt, speichern ${num(MWh, 1)} MWh. Zurück kommen ${num(zurueck, 1)} MWh — das reicht etwa ${num(Math.round(haushalte / 1000) * 1000, 0)} Haushalten für einen Tag. Doppelte Höhe oder doppelte Wassermenge: doppelte Energie.`);
 }
 
-// ================= 4. CO₂-Messreihe =================
+// ================= 4. Energie im Haushalt =================
+
+// Modellwerte: typische, gerundete Leistung in W und typische Zeit am Tag in min. `zeiten` sind die sieben Stellungen des
+// Reglers — je Gerät eigene, weil 6 min beim Föhn und 24 h beim Router üblich sind. `traeger`: womit die Energie das
+// Gerät verlässt.
+export const GERAETE = {
+  herd: { name: "Herdplatte", der: "Die Herdplatte", P: 2000, zeiten: [0, 6, 12, 18, 30, 45, 60], typisch: 4, traeger: "heißer Topf" },
+  kocher: { name: "Wasserkocher", der: "Der Wasserkocher", P: 2000, zeiten: [0, 6, 12, 18, 24, 30, 36], typisch: 1, traeger: "heißes Wasser" },
+  foehn: { name: "Föhn", der: "Der Föhn", P: 1500, zeiten: [0, 6, 12, 18, 24, 30, 36], typisch: 1, traeger: "warme Luft" },
+  konsole: { name: "Spielkonsole", der: "Die Spielkonsole", P: 200, zeiten: [0, 60, 120, 180, 240, 300, 360], typisch: 2, traeger: "warme Luft" },
+  tv: { name: "Fernseher", der: "Der Fernseher", P: 100, zeiten: [0, 60, 120, 180, 240, 300, 360], typisch: 3, traeger: "Licht, Schall, warme Luft" },
+  router: { name: "WLAN-Router", der: "Der WLAN-Router", P: 10, zeiten: [0, 240, 480, 720, 960, 1200, 1440], typisch: 6, traeger: "Funkwellen, warme Luft" },
+  gluehlampe: { name: "Glühlampe", der: "Die Glühlampe", P: 60, zeiten: [0, 60, 120, 180, 240, 300, 360], typisch: 5, traeger: "Infrarot, wenig Licht" },
+  led: { name: "LED-Lampe", der: "Die LED-Lampe", P: 8, zeiten: [0, 60, 120, 180, 240, 300, 360], typisch: 5, traeger: "Licht, warme Luft" },
+};
+const zeitText = (min) => (min === 0 ? "aus" : min < 60 ? `${min} min` : `${num(min / 60, 2)} h`);
+// Geldbeträge auf Cent: 109,5 · 0,35 = 38,325 liegt als Gleitkommazahl knapp darunter und würde sonst zu 38,32 €.
+const euro = (x) => zwei(x + 1e-9);
+const jahresEnergie = (P, min) => (P * min * 365) / 60000;
+let hhGeraet = null;
+
+function renderHaushalt() {
+  const wer = wahl("hh-geraet"), G4 = GERAETE[wer];
+  // Ein neues Gerät beginnt bei seiner typischen Zeit; der Regler wird mitgestellt, damit er nichts anderes zeigt.
+  if (wer !== hhGeraet) { document.getElementById("hh-t").value = String(G4.typisch); hhGeraet = wer; }
+  const min = G4.zeiten[reglerZahl("hh-t")], preis = reglerZahl("hh-preis"), PkW = G4.P / 1000, h = min / 60;
+  setzeText("hh-t-anzeige", min === 0 ? "aus" : zeitText(min));
+  setzeText("hh-preis-anzeige", `${zwei(preis)} € je kWh`);
+  const svg = flaeche(600, 348, "Acht Geräte eines Haushalts und ihre Energie im Jahr");
+  // Oben der Trägerwechsel: Die Elektrizität bringt die Energie, ein anderer Träger nimmt sie mit.
+  svg.appendChild(svgEl("rect", { x: 235, y: 18, width: 130, height: 34, rx: 6, class: "si-koerper", "data-rolle": "geraet" }));
+  svg.appendChild(svgText(300, 40, G4.name, { class: "si-text" }));
+  if (min > 0) {
+    pfeil(svg, 40, 35, 230, 35, "blau", { "data-rolle": "hinein" });
+    pfeil(svg, 370, 35, 560, 35, "orange", { "data-rolle": "hinaus" });
+    svg.appendChild(svgText(135, 24, `${G4.P} J in jeder Sekunde`, { class: "si-text", "data-rolle": "strom-text" }));
+    svg.appendChild(svgText(465, 24, "ebenso viel", { class: "si-klein" }));
+  }
+  svg.appendChild(svgText(135, 54, "Träger: Elektrizität", { class: "si-klein" }));
+  svg.appendChild(svgText(465, 54, `Träger: ${G4.traeger}`, { class: "si-klein", "data-rolle": "traeger" }));
+  // Darunter die acht Geräte: fester Maßstab, 800 kWh sind 320 Bildpunkte.
+  const g = svgEl("g", { "data-diagramm": "geraete" }), x0 = 226, PX = 320 / 800, y0 = 84, zeile = 27;
+  svg.appendChild(g);
+  for (let w = 0; w <= 800; w += 200) {
+    g.appendChild(svgEl("line", { x1: x0 + w * PX, x2: x0 + w * PX, y1: y0 - 6, y2: y0 + 8 * zeile, class: "si-gitter", "data-wert-x": String(w) }));
+    g.appendChild(svgText(x0 + w * PX, y0 + 8 * zeile + 16, num(w, 0), { class: "si-achsentext" }));
+  }
+  g.appendChild(svgText(x0 + 320, y0 + 8 * zeile + 34, "Energie im Jahr in kWh", { class: "si-achsentext", "text-anchor": "end" }));
+  let summe = 0, mehr = 0;
+  const W = jahresEnergie(G4.P, min), typisch = jahresEnergie(G4.P, G4.zeiten[G4.typisch]);
+  Object.entries(GERAETE).forEach(([id, d], i) => {
+    const ist = id === wer, m = ist ? min : d.zeiten[d.typisch], w = jahresEnergie(d.P, m), y = y0 + i * zeile;
+    summe += w;
+    if (!ist && w > W + 1e-9) mehr++;
+    g.appendChild(svgText(x0 - 106, y + 13, d.name, { class: ist ? "si-text" : "si-klein", "text-anchor": "end" }));
+    g.appendChild(svgText(x0 - 8, y + 13, m === 0 ? `${d.P} W · aus` : `${d.P} W · ${zeitText(m)}`, { class: "si-klein", "text-anchor": "end", "data-rolle": "last", "data-geraet": id }));
+    g.appendChild(svgEl("rect", { x: x0, y, width: (w * PX).toFixed(3), height: 17, class: ist ? "si-balken aktiv" : "si-balken", "data-rolle": "energie", "data-geraet": id, "data-wert": String(w) }));
+    if (ist && min !== d.zeiten[d.typisch]) g.appendChild(svgEl("rect", { x: x0, y: y - 2, width: (typisch * PX).toFixed(3), height: 21, class: "si-hilfe", "data-rolle": "typisch", "data-wert": String(typisch) }));
+    // Der Wert steht rechts vom Balken; hat das gewählte Gerät eine längere gestrichelte Marke, dahinter.
+    g.appendChild(svgText(x0 + Math.max(w, ist ? typisch : 0) * PX + 6, y + 13, `${num(w, 1)} kWh`, { class: ist ? "si-gruen-text si-frei" : "si-klein si-frei", "text-anchor": "start", "data-rolle": "energie-text", "data-geraet": id }));
+  });
+  g.appendChild(svgEl("line", { x1: x0, x2: x0, y1: y0 - 6, y2: y0 + 8 * zeile, class: "si-achse" }));
+  if (min !== G4.zeiten[G4.typisch]) svg.appendChild(svgText(x0, y0 + 8 * zeile + 34, "gestrichelt: typische Zeit", { class: "si-klein", "text-anchor": "start", "data-rolle": "legende" }));
+  zeige("hh-mount", svg);
+  const tag = PkW * h, kosten = W * preis;
+  setzeHtml("hh-bilanz",
+    `am Tag: W = P · t = ${num(PkW, 3)} kW · ${num(h, 2)} h = <strong data-rolle="tag">${num(tag, 3)}</strong> kWh &nbsp; im Jahr: 365 · ${num(tag, 3)} kWh = <strong data-rolle="jahr">${num(W, 2)}</strong> kWh<br>` +
+    `Kosten im Jahr: ${num(W, 2)} kWh · ${zwei(preis)} €/kWh ${zeichen(kosten, 2)} <strong data-rolle="kosten">${euro(kosten)}</strong> €<br>` +
+    `alle acht Geräte zusammen: <strong data-rolle="summe">${num(summe, 2)}</strong> kWh, das sind <strong data-rolle="summe-kosten">${euro(summe * preis)}</strong> € im Jahr`);
+  const unterschied = W - typisch;
+  setzeText("hh-text", (min === 0
+    ? `${G4.der} bleibt aus und braucht keine Energie.`
+    : `${G4.der} braucht im Jahr ${num(W, 1)} kWh. ` + (mehr === 0 ? "Kein anderes Gerät im Bild braucht mehr." : `${mehr === 1 ? "Ein anderes Gerät" : `${ZAHLWORT[mehr]} andere Geräte`} im Bild ${mehr === 1 ? "braucht" : "brauchen"} mehr.`)) +
+    (Math.abs(unterschied) < 1e-9
+      ? " Das ist die typische Zeit — verändere sie und beobachte den Balken."
+      : ` Gegenüber der typischen Zeit (${zeitText(G4.zeiten[G4.typisch])}) sind das ${num(Math.abs(unterschied), 1)} kWh und ${euro(Math.abs(unterschied) * preis)} € im Jahr ${unterschied > 0 ? "mehr" : "weniger"}.`));
+}
+const ZAHLWORT = ["Kein", "Ein", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben"];
+
+// ================= 5. CO₂-Messreihe =================
 
 // Jahresmittelwerte vom Mauna Loa (Hawaii), auf ganze ppm gerundet.
 export const CO2 = [[1960, 317], [1970, 326], [1980, 339], [1990, 354], [2000, 370], [2010, 390], [2020, 414], [2023, 421]];
@@ -206,6 +286,12 @@ const QUIZZE = {
     correct: 0,
     explain: "W = m · g · h ist proportional zu h: doppelte Höhe, doppelte Energie. Zurück kommen davon wieder etwa 75 %.",
   },
+  "quiz-haushalt": {
+    q: "Welches Gerät braucht an einem Tag am meisten Energie?",
+    options: ["Ein Föhn mit 1500 W, 6 min", "Ein Fernseher mit 100 W, 2 h", "Ein WLAN-Router mit 10 W, 24 h", "Ein Toaster mit 900 W, 6 min"],
+    correct: 2,
+    explain: "W = P · t: Föhn 1,5 kW · 0,1 h = 0,15 kWh, Fernseher 0,1 kW · 2 h = 0,2 kWh, Toaster 0,9 kW · 0,1 h = 0,09 kWh — und der Router 0,01 kW · 24 h = 0,24 kWh. Die kleinste Leistung läuft hier am längsten.",
+  },
   "quiz-klima": {
     q: "Von 1980 bis 2000 stieg der CO₂-Anteil von 339 ppm auf 370 ppm. Wie groß war der mittlere Anstieg je Jahr?",
     options: ["31 ppm", "15,5 ppm", "1,55 ppm", "0,65 ppm"],
@@ -220,6 +306,7 @@ const REGLER = [
   [["kw-art", "kw-ein"], renderKraftwerk],
   [["pv-a", "pv-eta"], renderSolar],
   [["ps-v", "ps-h"], renderSpeicher],
+  [["hh-geraet", "hh-t", "hh-preis"], renderHaushalt],
   [["co-k"], renderKlima],
 ];
 for (const [ids, render] of REGLER) {

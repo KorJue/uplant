@@ -7,7 +7,9 @@
 //   2. SOLARANLAGE: Jahresertrag 1000 kWh/(m² · a) · A · η, die zwölf Monatsbalken aus den Anteilen, der Verbrauch,
 //      Überschuss und die Monate mit zu wenig Ertrag.
 //   3. SPEICHER: W = m · g · h in MWh, 75 % zurück, Haushalte für einen Tag; Balken und Höhenmaß aus dem SVG.
-//   4. CO₂: Messpunkte, Steigungsdreieck und mittlerer Anstieg; von Jahrzehnt zu Jahrzehnt schneller, die letzten drei Jahre
+//   4. HAUSHALT: acht Geräte mit eigenen Leistungen und Zeiten, W = P · t am Tag und im Jahr, Kosten, die Summe, die Balken im
+//      festen Maßstab und der Trägerwechsel; ein neues Gerät beginnt bei seiner typischen Zeit, und der Regler steht dort.
+//   5. CO₂: Messpunkte, Steigungsdreieck und mittlerer Anstieg; von Jahrzehnt zu Jahrzehnt schneller, die letzten drei Jahre
 //      etwas langsamer — wie die Seite sagt.
 //   Dazu die Beispiele, die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst und der Dunkelmodus.
 
@@ -124,7 +126,59 @@ async function speicher(page) {
   pruefe(bsp.includes("9.810.000 kWh = 9810 MWh") && bsp.includes("≈ 7358 MWh") && bsp.includes("767.000 Haushalte") && nahe(1.2e10 * G * 300 / 3.6e6, 9.81e6, 1e-3) && nahe(0.75 * 9810, 7357.5, 1e-9) && nahe(7357500 / (3500 / 365), 767000, 500), "Speicher: das Beispiel rechnet falsch");
 }
 
-// ════════════════ 4. CO₂ ════════════════
+// ════════════════ 4. Haushalt ════════════════
+
+// Eigene Tabelle: Leistung in W, die sieben Zeiten in min, die typische Zeit, ein Wort aus dem Träger hinter dem Gerät.
+const HH = {
+  herd: ["Herdplatte", 2000, [0, 6, 12, 18, 30, 45, 60], 30, /Topf/], kocher: ["Wasserkocher", 2000, [0, 6, 12, 18, 24, 30, 36], 6, /Wasser/],
+  foehn: ["Föhn", 1500, [0, 6, 12, 18, 24, 30, 36], 6, /Luft/], konsole: ["Spielkonsole", 200, [0, 60, 120, 180, 240, 300, 360], 120, /Luft/],
+  tv: ["Fernseher", 100, [0, 60, 120, 180, 240, 300, 360], 180, /Licht/], router: ["WLAN-Router", 10, [0, 240, 480, 720, 960, 1200, 1440], 1440, /Funk/],
+  gluehlampe: ["Glühlampe", 60, [0, 60, 120, 180, 240, 300, 360], 300, /Infrarot/], led: ["LED-Lampe", 8, [0, 60, 120, 180, 240, 300, 360], 300, /Licht/],
+};
+const proJahr = (P, min) => ((P / 1000) * min * 365) / 60;
+const cent = (x) => Math.round(x * 100 + 1e-6) / 100;
+
+async function haushalt(page) {
+  const wahlliste = await page.evaluate(() => [...document.querySelectorAll("#hh-geraet option")].map((o) => [o.value, o.textContent]));
+  pruefe(wahlliste.length === 8 && wahlliste.every(([v, t]) => HH[v] && t === `${HH[v][0]} (${HH[v][1]} W)`), `Haushalt: die Auswahl nennt andere Geräte oder Leistungen — ${JSON.stringify(wahlliste)}`);
+  for (const [id, [name, P, zeiten, typ, traeger]] of Object.entries(HH)) {
+    await waehle(page, "hh-geraet", id);
+    pruefe(Number(await page.evaluate(() => document.getElementById("hh-t").value)) === zeiten.indexOf(typ), `Haushalt ${name}: der Regler steht nach der Wahl nicht auf der typischen Zeit`);
+    for (const [k, pr] of [[zeiten.indexOf(typ), 0.35], [0, 0.25], [6, 0.45], [2, 0.4], [3, 0.3]]) {
+      await stelle(page, "hh-t", k);
+      const preis = await stelle(page, "hh-preis", pr), min = zeiten[k], wo = `Haushalt ${name}, ${min} min, ${preis} €`;
+      const tag = (P / 1000) * (min / 60), W = proJahr(P, min), wTyp = proJahr(P, typ);
+      const alle = Object.entries(HH).map(([i, g]) => [i, i === id ? W : proJahr(g[1], g[3])]), summe = alle.reduce((a, b) => a + b[1], 0);
+      const B = (r) => rolle(page, "#hh-bilanz", r);
+      pruefe(trifft(await B("tag"), tag, 3) && trifft(await B("jahr"), W, 2) && nahe(z(await B("kosten")), cent(W * preis), 1e-9), `${wo}: die Bilanz nennt ${await B("tag")} und ${await B("jahr")} kWh und ${await B("kosten")} € statt ${tag}, ${W} und ${cent(W * preis)}`);
+      pruefe(trifft(await B("summe"), summe, 2) && nahe(z(await B("summe-kosten")), cent(summe * preis), 1e-9), `${wo}: die Summe aller Geräte stimmt nicht (${summe} kWh)`);
+      const s = await lies(page, "#hh-mount"), m = [...s.marken].sort((a, b) => a.wert - b.wert), px = (m[m.length - 1].x - m[0].x) / (m[m.length - 1].wert - m[0].wert);
+      const d = await page.evaluate(() => {
+        const q = (r) => [...document.querySelectorAll(`#hh-mount [data-rolle="${r}"]`)];
+        const R = (e) => ({ id: e.dataset.geraet, x: +e.getAttribute("x"), b: +e.getAttribute("width"), aktiv: e.classList.contains("aktiv") });
+        return { balken: q("energie").map(R), last: q("last").map((e) => [e.dataset.geraet, e.textContent]), text: q("energie-text").map((e) => [e.dataset.geraet, e.textContent]), typisch: q("typisch").map(R), traeger: q("traeger").map((e) => e.textContent)[0],
+          strom: q("strom-text").map((e) => e.textContent)[0] || "", pfeile: q("hinein").length + q("hinaus").length, legende: q("legende").length, geraet: document.querySelector('#hh-mount [data-rolle="geraet"]').nextSibling.textContent };
+      });
+      pruefe(d.balken.length === 8 && alle.every(([i, w]) => { const b = d.balken.find((x) => x.id === i); return b && nahe(b.x, m[0].x, 1e-6) && nahe(b.b / px, w, 0.01) && b.aktiv === (i === id); }), `${wo}: die Balken zeigen nicht die Energie im Jahr`);
+      pruefe(alle.every(([i, w]) => { const t = d.text.find((x) => x[0] === i); return t && trifft(t[1].replace(/ kWh$/, ""), w, 1); }), `${wo}: die Zahlen an den Balken stimmen nicht`);
+      pruefe(Object.entries(HH).every(([i, g]) => { const t = d.last.find((x) => x[0] === i), mm = i === id ? min : g[3]; return t && t[1] === `${g[1]} W · ${mm === 0 ? "aus" : mm < 60 ? `${mm} min` : `${mm / 60} h`}`; }), `${wo}: Leistung oder Zeit neben den Namen stimmt nicht — ${JSON.stringify(d.last)}`);
+      pruefe(min === typ ? d.typisch.length === 0 && d.legende === 0 : d.typisch.length === 1 && d.legende === 1 && nahe(d.typisch[0].b / px, wTyp, 0.01), `${wo}: die gestrichelte Marke steht nicht bei der typischen Zeit`);
+      // Leistung als Energiestrom: P in J je Sekunde; ausgeschaltet strömt nichts.
+      pruefe(d.geraet === name && traeger.test(d.traeger) && (min === 0 ? d.pfeile === 0 && d.strom === "" : d.pfeile === 2 && d.strom === `${P} J in jeder Sekunde`), `${wo}: das Bild des Trägerwechsels stimmt nicht („${d.strom}“, „${d.traeger}“)`);
+      const txt = await page.evaluate(() => document.getElementById("hh-text").innerText), mehr = alle.filter(([i, w]) => i !== id && w > W + 1e-9).length;
+      const wort = ["Kein", "Ein", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben"][mehr];
+      pruefe(min === 0 ? /bleibt aus/.test(txt) : txt.includes(`${wort} ander`), `${wo}: der Text zählt die Geräte mit mehr Energie falsch (${mehr}) — „${txt}“`);
+      const u = W - wTyp;
+      pruefe(nahe(u, 0, 1e-9) ? /typische Zeit/.test(txt) && !/Gegenüber/.test(txt) : trifft((txt.match(/sind das ([\d.,]+) kWh/) || [])[1], Math.abs(u), 1) && nahe(z((txt.match(/und ([\d.,]+) € im Jahr/) || [])[1]), cent(Math.abs(u) * preis), 1e-9) && txt.includes(u > 0 ? "mehr." : "weniger."), `${wo}: der Text vergleicht falsch mit der typischen Zeit — „${txt}“`);
+    }
+  }
+  const bsp = await kasten(page, "sec-haushalt");
+  pruefe(bsp.includes("0,052 kW · 5 h · 365 = 94,9 kWh") && bsp.includes("94,9 · 0,35 € ≈ 33,22 €") && nahe(0.052 * 5 * 365, 94.9, 1e-9) && nahe(94.9 * 0.35, 33.22, 0.0051), "Haushalt: das Beispiel rechnet falsch");
+  const acht = await kasten(page, "sec-haushalt", "achtung-box");
+  pruefe(acht.includes("1,5 kW · 0,1 h = 0,15 kWh") && acht.includes("0,01 kW · 24 h = 0,24 kWh") && nahe(1.5 * 0.1, 0.15, 1e-9) && nahe(0.01 * 24, 0.24, 1e-9), "Haushalt: der Achtung-Kasten rechnet falsch");
+}
+
+// ════════════════ 5. CO₂ ════════════════
 
 async function klima(page) {
   const anstieg = CO2.slice(1).map(([j, c], i) => (c - CO2[i][1]) / (j - CO2[i][0]));
@@ -152,10 +206,15 @@ async function klima(page) {
 // ════════════════ Kontrollfragen ════════════════
 
 async function quizze(page) {
-  await pruefeQuizze(page, pruefe, 4, {
+  await pruefeQuizze(page, pruefe, 5, {
     "quiz-kraftwerk": (o) => z(o.replace(/ %$/, "")) === (100 * 600) / 1000,
     "quiz-regenerativ": (o) => nahe(z(o.replace(/ kWh$/, "")), 2 * (6 / 60), 1e-9),
     "quiz-speicher": (o) => o === "Sie verdoppelt sich",
+    // Energie am Tag aus Leistung und Zeit in der Antwort — richtig ist die größte der vier.
+    "quiz-haushalt": (o) => {
+      const e = (t) => { const m = t.match(/mit (\d+) W, (\d+) (min|h)$/); return m ? Number(m[1]) * Number(m[2]) * (m[3] === "h" ? 60 : 1) : NaN; };
+      return ["Ein Föhn mit 1500 W, 6 min", "Ein Fernseher mit 100 W, 2 h", "Ein WLAN-Router mit 10 W, 24 h", "Ein Toaster mit 900 W, 6 min"].every((t) => t === o || e(t) < e(o));
+    },
     "quiz-klima": (o) => nahe(z(o.replace(/ ppm$/, "")), (370 - 339) / 20, 1e-9),
   });
 }
@@ -163,10 +222,10 @@ async function quizze(page) {
 // ════════════════ Übungsaufgaben ════════════════
 
 // Gemessen mit werkzeug-streuung.js (UPLANT_ZUEGE=20): verschieden in 200 Würfen und geschätzte Größe des Vorrats —
-// E1 44/200 (n ≈ 44), E2 75/200 (n ≈ 82), M1 106/200 (n ≈ 139), M2 68/200 (n ≈ 73), S1 29/200 (n ≈ 29), S2 36/200 (n ≈ 36),
-// K1 42/200 (n ≈ 42), K2 7/200 (n ≈ 7). K2 hat wenige Fälle, weil nur realistische 0,9 bis 1,3 kg CO₂ je kWh zugelassen sind.
+// E1 44/200 (n ≈ 44), E2 75/200 (n ≈ 82), E3 26/200 (n ≈ 26), M1 110/200 (n ≈ 148), M2 68/200 (n ≈ 73), M3 66/200 (n ≈ 70),
+// S1 30/200 (n ≈ 30), S2 36/200 (n ≈ 36), S3 139/200 (n ≈ 256), K1 41/200 (n ≈ 41), K2 7/200 (n ≈ 7), K3 138/200 (n ≈ 251). K2 hat wenige Fälle, weil nur realistische 0,9 bis 1,3 kg CO₂ je kWh zugelassen sind.
 const RUNDEN = 20;
-const SCHRANKE = [10, 12, 13, 12, 8, 9, 10, 3];
+const SCHRANKE = [10, 12, 8, 13, 11, 11, 8, 9, 15, 10, 3, 15];
 const TOL = 0.0051;
 
 async function aufgaben(page) {
@@ -183,6 +242,12 @@ async function aufgaben(page) {
       const P = Number(m[1]), t = Number(m[2]);
       return { richtig: (P * t) / 60000, toleranz: 0.00051, falsch: [[(P * t) / 1000, "in Stunden umgerechnet"], [(P * t) / 60, "Wattstunden"], [P * t, "Leistung in kW"]] };
     }],
+    ["E3 Energie im Jahr", (f) => {
+      const m = f.match(/mit (\d+) W läuft jeden Tag (\d+) Stunden\. Wie viel Energie/);
+      if (!m) return null;
+      const P = Number(m[1]), t = Number(m[2]);
+      return { richtig: (P / 1000) * t * 365, toleranz: TOL, falsch: [[(P * t) / 1000, "Energie an einem Tag"], [P * t * 365, "Wattstunden"], [(P * 365) / 1000, "Zeit fehlt"]] };
+    }],
     ["M1 Wirkungsgrad", (f) => {
       const m = f.match(/bekommt ([\d,]+) kJ .+ und gibt ([\d,]+) kJ .+ ab/);
       if (!m) return null;
@@ -194,6 +259,12 @@ async function aufgaben(page) {
       if (!m) return null;
       const a = Number(m[1]), p = Number(m[2]);
       return { richtig: (1000 * a * p) / 100, toleranz: TOL, falsch: [[1000 * a, "Wirkungsgrad fehlt"], [1000 * a * p, "Prozentsatz"], [10 * p, "Fläche fehlt"]] };
+    }],
+    ["M3 Stromkosten", (f) => {
+      const m = f.match(/mit (\d+) W läuft jeden Tag (\d+) Stunden\. 1 kWh kostet ([\d,]+) €/);
+      if (!m) return null;
+      const P = Number(m[1]), t = Number(m[2]), p = z(m[3]), w = (P / 1000) * t * 365;
+      return { richtig: r2(w * p), toleranz: TOL, falsch: [[(w * p) / 365, "Kosten für einen Tag"], [w, "Energie in kWh"], [w * p * 1000, "in kW einsetzen"], [w / p, "Geteilt statt malgenommen"]] };
     }],
     ["S1 Fläche", (f) => {
       const m = f.match(/braucht im Jahr (\d+) kWh\. .* Wirkungsgrad (\d+) %/);
@@ -207,6 +278,13 @@ async function aufgaben(page) {
       if (!m) return null;
       const v = z(m[1]), h = Number(m[2]), W = (v * 1000 * G * h) / 3.6e6;
       return { felder: [W, 0.75 * W], toleranz: TOL, falschFelder: [[0, W / 1000, "Masse fehlt"], [0, W * 3.6e6, "Energie in J"], [0, W / G, "Ortsfaktor fehlt"], [1, W / 0.75, "geteilt statt malgenommen"], [1, W * 0.25, "verloren geht"], [1, W, "25 % verloren"]] };
+    }],
+    ["S3 Zeit aus Kosten", (f) => {
+      const m = f.match(/\((\d+) W\) sollen im Monat höchstens ([\d,]+) € Stromkosten entstehen\. 1 kWh kostet ([\d,]+) €/);
+      if (!m) return null;
+      const P = Number(m[1]), k = z(m[2]), p = z(m[3]), w = k / p;
+      return { richtig: r2(w / (P / 1000)), toleranz: TOL, falsch: [[w, "Energie in kWh"], [w / P, "in kW einsetzen"], [(w * P) / 1000, "Mit der Leistung malgenommen"], [(k * p) / (P / 1000), "Mit dem Preis malgenommen"]],
+        pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `S3: keine Probe — „${frage}“`) };
     }],
     ["K1 Kraftwerk für eine Stadt", (f) => {
       const m = f.match(/Wirkungsgrad (\d+) % liefert die elektrische Leistung (\d+) MW und läuft im Jahr (\d+) Stunden/);
@@ -222,6 +300,13 @@ async function aufgaben(page) {
       return { felder: [co2, co2 / P], toleranz: TOL, falschFelder: [[0, mc, "erst der Kohlenstoff"], [0, (mk * 44) / 12, "Nur 30 %"], [0, (mc * 12) / 44, "Umgekehrt"],
         [1, co2 / (P * 1000), "In kg umrechnen"], [1, (co2 * 1000) / P, "kg je MWh"], [1, mc / P, "Kohlenstoffs statt"]] };
     }],
+    ["K3 Heizungspumpe", (f) => {
+      const m = f.match(/hat (\d+) W, eine neue schafft dasselbe mit (\d+) W\. Die Pumpe läuft im Jahr (\d+) Stunden, 1 kWh kostet ([\d,]+) €\. Die neue Pumpe kostet mit Einbau (\d+) €/);
+      if (!m) return null;
+      const alt = Number(m[1]), neu = Number(m[2]), h = Number(m[3]), p = z(m[4]), preis = Number(m[5]), w = ((alt - neu) / 1000) * h, e = w * p;
+      return { felder: [r2(e), r2(preis / e)], toleranz: TOL, falschFelder: [[0, (alt / 1000) * h * p, "Kosten der alten Pumpe"], [0, w, "gesparten Kilowattstunden"], [0, e * 1000, "in kW einsetzen"],
+        [1, e / preis, "Umgekehrt"], [1, preis / ((alt / 1000) * h * p), "nicht durch die Kosten der alten"], [1, preis / w, "Ersparnis in €"]] };
+    }],
   ];
   for (let i = 0; i < auf.length; i++) {
     const [name, deute] = auf[i];
@@ -231,17 +316,17 @@ async function aufgaben(page) {
 
 // ════════════════ Gerüst ════════════════
 
-const ABSCHNITTE = ["sec-kraftwerk", "sec-regenerativ", "sec-speicher", "sec-klima"];
+const ABSCHNITTE = ["sec-kraftwerk", "sec-regenerativ", "sec-speicher", "sec-haushalt", "sec-klima"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 4, brot: "3. Bereitstellung und Nutzung von Energie",
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 5, brot: "3. Bereitstellung und Nutzung von Energie",
     klasse: 9, einheit: "spannung-und-induktion", einheitKarte: "2. Spannung und Induktion", praefix: "si",
     karten: [["physik/klasse-9/spannung-und-induktion/index.html", "energie.html", "3. Bereitstellung und Nutzung von Energie"]],
-    formeln: ["Wnutz = η · Wein", "W = m · g · h", "1 kWh = 1000 · 3600 = 3.600.000 J", "Kraftwerk und Wirkungsgrad", "Solaranlage und Kilowattstunde", "Speicher", "Der Einfluss des Menschen"],
+    formeln: ["Wnutz = η · Wein", "W = m · g · h", "1 kWh = 1000 · 3600 = 3.600.000 J", "Kraftwerk und Wirkungsgrad", "Solaranlage und Kilowattstunde", "Speicher", "Energie im Haushalt", "ΔE = P · Δt", "Der Einfluss des Menschen"],
     groessen: [
       ["η", /Wirkungsgrad η/], ["Wein", /eingesetzten Energie Wein/], ["Wnutz", /nutzbare Energie Wnutz/], ["P", /Leistung P/], ["MW", /1 MW \(Megawatt\)/],
       ["MJ", /1 MJ \(Megajoule\)/], ["kWh", /Kilowattstunden: 1 kWh/], ["kW", /1 kW = 1000 W/], ["a", /im Jahr \(a\)/], ["A", /Fläche A/],
-      ["MWh", /1 MWh \(Megawattstunde\)/], ["g", /Gespeichert ist die Energie, die beim Heben/], ["ppm", /in ppm angegeben/], ["CO₂", /Kohlenstoffdioxid \(CO₂\)/],
+      ["MWh", /1 MWh \(Megawattstunde\)/], ["g", /Gespeichert ist die Energie, die beim Heben/], ["€", /nach richtet sich die Stromrechnung/], ["ppm", /in ppm angegeben/], ["CO₂", /Kohlenstoffdioxid \(CO₂\)/],
     ],
   });
   // Kein Vorgriff auf den Stromkreis (TF 9) — außer unter „Führt weiter zu“.
@@ -250,7 +335,7 @@ async function geruest(page) {
 }
 
 fuehreAus(bericht, SEITE, [
-  ["geruest", geruest], ["kraftwerk", kraftwerk], ["solar", solar], ["speicher", speicher], ["klima", klima],
+  ["geruest", geruest], ["kraftwerk", kraftwerk], ["solar", solar], ["speicher", speicher], ["haushalt", haushalt], ["klima", klima],
   ["quizze", quizze], ["aufgaben", aufgaben],
 ], ".si-kurve, .si-achse, .si-hilfe, .si-sekante, .si-seil", async (page) => {
   await setzeRegler(page, "co-k", 3);
