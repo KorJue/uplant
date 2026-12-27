@@ -206,8 +206,9 @@ Grundwissen (326) · Überprüfe dich selbst (328) · Basiskonzepte (329)
 > Planet im Sonnensystem: „Jahreszeiten“ sind drei Abschnitte (Tag und Jahr mit dem Umlauf, Jahreszeiten durch die schräge Achse,
 > Einstrahlung), „Licht und Schatten im Weltraum“ zwei (Mondphasen, Finsternisse). 2 Ein Blick ins Universum: Sonnensystem im Maßstab,
 > Gravitation, Lichtjahr, Fernrohre mit der Methode „Mit Informationen kritisch umgehen“, Leben der Sterne. Gravitation und Lichtjahr sind
-> eigene Abschnitte, weil beide Kapitel sie brauchen, ohne sie im Verzeichnis zu nennen. Die Blickpunkte „Der Urknall“ und „Weltbilder“
-> sind die beiden optionalen Abschnitte am Ende; „Umgang mit Simulationen“ steht in den Hinweisen für Lehrkräfte.
+> eigene Abschnitte, weil beide Kapitel sie brauchen, ohne sie im Verzeichnis zu nennen. „Wie Physik zu Wissen kommt“ und „Recherchieren und
+> vorstellen“ stehen nicht im Verzeichnis, sondern im Lehrplan (TF 7, verbindliche Kompetenzen). Die Blickpunkte „Der Urknall“ und
+> „Weltbilder“ sind die beiden optionalen Abschnitte am Ende; „Umgang mit Simulationen“ steht in den Hinweisen für Lehrkräfte.
 
 ## 8. Wärmetransporte und ihre Beeinflussung (S. 330) — TF 8, Klasse 10
 

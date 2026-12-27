@@ -8,8 +8,12 @@
 //   3. LICHTJAHR: Laufzeit und Kilometer, jede Marke auf der Zehnerleiter an ihrem Platz.
 //   4. FERNROHRE: k² Kästchen, dieselben Sterne und neue dazu — (2 · k³), weil die Helligkeiten so verteilt sind —, Licht gegen das Auge.
 //   5. STERNE: Hauptzeit aus Masse und Leuchtkraft, Reste nach der Masse, Stationen.
-//   6. URKNALL (optional): v ~ Entfernung, alle Abstände schrumpfen gemeinsam, dieselbe Zeit für jede Galaxie.
-//   7. WELTBILDER (optional): Orte aus gleichmäßigem Umlauf, dieselbe Blickrichtung in beiden Bildern, Schleife und Rückwärtslauf.
+//   6. WEG DER ERKENNTNIS: Die Seite rechnet die gestörte Bahn des Uranus Schritt für Schritt; hier stehen dagegen die linearen
+//      Störungsgleichungen im mitlaufenden Bezugssystem (radial und längs der Bahn) — Kurve, Messpunkte, Vorhersage, Orte, Zugrichtung;
+//      genau eine von 36 Stellungen passt. Vier Beispiele in fünf Schritten: Rückweg zur Hypothese oder zur Vorhersage.
+//   7. VORSTELLEN: 5 Themen × 3 Arten Publikum, jeder Satz anders, seine Zahlen mit eigenen Werten nachgerechnet.
+//   8. URKNALL (optional): v ~ Entfernung, alle Abstände schrumpfen gemeinsam, dieselbe Zeit für jede Galaxie.
+//   9. WELTBILDER (optional): Orte aus gleichmäßigem Umlauf, dieselbe Blickrichtung in beiden Bildern, Schleife und Rückwärtslauf.
 //   Dazu die Beispiele, die Kontrollfragen, alle Aufgaben mit ihren Fehlern, das Gerüst und der Dunkelmodus.
 
 "use strict";
@@ -17,7 +21,7 @@
 const { neuerBericht } = require("../lib/pruefen");
 const { setzeRegler } = require("../lib/seite");
 const { pruefeAufgabe } = require("../lib/aufgaben");
-const { nahe, z, trifft, lies, welt, rollen, rolle, kasten, waehle, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
+const { nahe, z, trifft, lies, welt, pfad, pkt, rollen, rolle, kasten, waehle, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
 
 const bericht = neuerBericht();
 const { pruefe } = bericht;
@@ -244,6 +248,107 @@ async function weltbilder(page) {
   pruefe(nahe(tage / 7, 10, 0.7), `Weltbild: der Mars läuft ${(tage / 7).toFixed(1)} Wochen rückwärts, die Seite sagt etwa zehn`);
 }
 
+// ════════════════ 6. Weg der Erkenntnis ════════════════
+
+const AU = 19.2, AN = 30.1, WU = 16.4, MN = 1 / 19412, MESS = [1790, 1800, 1810, 1820, 1830, 1840, 1846];
+const nPlanet = (a) => (2 * Math.PI) / a ** 1.5;               // Umlauf in rad je Jahr
+const lU = (j) => (WU * Math.PI) / 180 + nPlanet(AU) * (j - 1846), lN = (w, j) => (w * Math.PI) / 180 + nPlanet(AN) * (j - 1846);
+// Störungsgleichungen einer Kreisbahn: x (nach außen), y (nach vorn) gegen den ungestörten Ort, R und S der störende Zug darin.
+//   x'' = 3 n² x + 2 n y' + R,   y'' = −2 n x' + S      (Runge-Kutta, Schritt 0,1 Jahre). Abweichung = y : a.
+const HILL = new Map();
+function hill(w) {
+  if (HILL.has(w)) return HILL.get(w);
+  const G = 4 * Math.PI ** 2, n = nPlanet(AU), h = 0.1;
+  const zug = (j) => {
+    const p = lN(w, j) - lU(j), X = AN * Math.cos(p), Y = AN * Math.sin(p), d3 = Math.hypot(X - AU, Y) ** 3;
+    return [G * MN * ((X - AU) / d3 - X / AN ** 3), G * MN * (Y / d3 - Y / AN ** 3)];
+  };
+  const f = (j, [x, y, u, v]) => { const [R, S] = zug(j); return [u, v, 3 * n * n * x + 2 * n * v + R, -2 * n * u + S]; };
+  const plus = (a, b, k) => a.map((q, i) => q + k * b[i]);
+  let s = [0, 0, 0, 0]; const l = [0];
+  for (let i = 0; i < 650; i++) {
+    const j = 1781 + i * h, a = f(j, s), b = f(j + h / 2, plus(s, a, h / 2)), c = f(j + h / 2, plus(s, b, h / 2)), d = f(j + h, plus(s, c, h));
+    s = s.map((q, k) => q + (h / 6) * (a[k] + 2 * b[k] + 2 * c[k] + d[k]));
+    if ((i + 1) % 10 === 0) l.push((s[1] / AU) * (180 / Math.PI) * 3600);
+  }
+  HILL.set(w, l);
+  return l;
+}
+const gleich = (a, b) => nahe(a, b, 1.6 + 0.02 * Math.abs(b));  // Bogensekunden: Rundung, Bildpunkte und das Lineare der Gleichungen
+
+async function erkenntnis(page) {
+  const winkel = (o, m) => (Math.atan2(m.cy - o.cy, o.cx - m.cx) * 180) / Math.PI;
+  const echt = MESS.map((j) => hill(330)[j - 1781]);
+  let passend = 0;
+  for (let w = 0; w < 360; w += 10) if (Math.max(...MESS.map((j, i) => Math.abs(hill(w)[j - 1781] - echt[i]))) <= 10) passend += 1;
+  pruefe(passend === 1, `Erkenntnis: ${passend} Stellungen passen zu den Messpunkten, es soll genau eine sein`);
+  for (const [w, j] of [[90, 1846], [140, 1846], [0, 1781], [180, 1800], [240, 1830], [270, 1846], [310, 1815], [320, 1846], [330, 1821], [330, 1828], [330, 1846], [340, 1846], [350, 1810]]) {
+    await stelle(page, "ew-w", w); await stelle(page, "ew-j", j);
+    const wo = `Erkenntnis ${w}°, ${j}`, h = hill(w), s = await rollen(page, "#ew-mount"), so = s.sonne[0], u = s.uranus[0], x = s.unbekannt[0];
+    const rad = (o) => Math.hypot(o.cx - so.cx, o.cy - so.cy), wk = (o) => Math.atan2(so.cy - o.cy, o.cx - so.cx);
+    const dif = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+    pruefe(nahe(rad(x) / rad(u), AN / AU, 0.01) && dif(wk(u), lU(j)) < 0.005 && dif(wk(x), lN(w, j)) < 0.005, `${wo}: Uranus oder der unbekannte Planet steht falsch`);
+    const p = s.zug[0], pw = Math.atan2(p.y1 - p.y2, p.x2 - p.x1), zw = Math.atan2(u.cy - x.cy, x.cx - u.cx);
+    pruefe(dif(pw, zw) < 0.01, `${wo}: der Pfeil zeigt nicht vom Uranus zum unbekannten Planeten`);
+    const d = await lies(page, "#ew-mount"), wt = welt(d), kv = pfad(d, wt, "rechnung"), mp = pkt(d, wt, "messung");
+    pruefe(kv.length === 66 && kv.every(([jj, a]) => gleich(a, h[Math.round(jj) - 1781])), `${wo}: die Kurve stimmt nicht mit den Störungsgleichungen überein`);
+    pruefe(mp.length === 7 && mp.every(([jj, a], i) => nahe(jj, MESS[i], 0.1) && gleich(a, echt[i])), `${wo}: die Messpunkte liegen nicht bei der Bahn des Neptun`);
+    const unt = Math.max(...MESS.map((jj, i) => Math.abs(h[jj - 1781] - echt[i])));
+    pruefe(gleich(z(await rolle(page, "#ew-bilanz", "vorhersage")), h[65]) && gleich(z(await rolle(page, "#ew-bilanz", "gemessen")), echt[6]) && nahe(z(await rolle(page, "#ew-bilanz", "unterschied")), unt, 2.5 + 0.02 * unt), `${wo}: die Bilanz stimmt nicht`);
+    const t = await textVon(page, "#ew-text");
+    pruefe(w === 330 ? /Passt: Mit einem Planeten bei 330°/.test(t) && /23\. September 1846/.test(t) && /Johann Galle/.test(t) && !/widerlegt/.test(t) : /Passt nicht: .*widerlegt|Fast: /.test(t) && !/Passt: /.test(t), `${wo}: der Text passt nicht — „${t}“`);
+    if (w !== 330) pruefe(/Fast: /.test(t) === unt <= 80 && (!/Fast: /.test(t) || nahe(z(t.match(/bis zu (\d+)″/)[1]), unt, 2.5 + 0.02 * unt)), `${wo}: „fast“ bei ${unt.toFixed(0)}″ Unterschied`);
+    const laengs = Math.sin(lN(w, j) - lU(j));
+    pruefe(j === 1846 ? !/Im Jahr/.test(t) : (Math.abs(laengs) < 0.05 ? /weder nach vorn noch zurück/ : laengs > 0 ? /nach vorn\./ : /auf seiner Bahn zurück\./).test(t), `${wo}: der Zug längs der Bahn ist ${laengs.toFixed(2)} — „${t}“`);
+  }
+  // Der Weg in fünf Schritten: Stationen der Reihe nach, erst am Ende der Rückweg — rot zur Hypothese oder grün zur Vorhersage.
+  const NAMEN = ["Beobachtung", "Hypothese", "Vorhersage", "Prüfung", "Ergebnis"];
+  const FAKT = { neptun: [/Uranus/, /unbekannter Planet/, /Herbst 1846/, /Johann Galle/, /^Ergebnis: Bestätigt: Es ist der Neptun/], vulkan: [/574″.*531″/, /Vulkan/, /vor der Sonne/, /Kein Fund/, /^Ergebnis: Widerlegt: .*1915.*43″/],
+    jahreszeiten: [/warm/, /näher an der Sonne/, /auf der ganzen Erde/, /Australien ist im Januar Sommer.*Anfang Januar/, /^Ergebnis: Widerlegt.*Erdachse steht schräg/], schweben: [/schwebt/, /keine Gravitation/, /geradeaus/, /92 min/, /^Ergebnis: Widerlegt.*fallen gemeinsam/] };
+  for (const [fall, muster] of Object.entries(FAKT)) {
+    await waehle(page, "ek-f", fall);
+    for (let i = 1; i <= 5; i++) {
+      await stelle(page, "ek-s", i);
+      const wo = `Weg ${fall}, Schritt ${i}`, s = await rollen(page, "#ek-mount"), t = await textVon(page, "#ek-text");
+      pruefe(t.startsWith(`${NAMEN[i - 1]}: `) && muster[i - 1].test(t), `${wo}: der Text passt nicht — „${t}“`);
+      const st = s.station.sort((a, b) => a.x - b.x);
+      pruefe(st.length === 5 && st.every((q, k) => q["data-nr"] === k + 1 && /jetzt/.test(q.klasse) === (k + 1 === i) && /fertig/.test(q.klasse) === k + 1 < i), `${wo}: die Stationen sind falsch hervorgehoben`);
+      const rw = s.rueckweg && s.rueckweg[0], pf = s.rueckpfeil && s.rueckpfeil[0], gut = fall === "neptun", ziel = st[gut ? 2 : 1];
+      pruefe(i < 5 ? !rw && !pf : !!rw && !!pf && /gut/.test(rw.klasse) === gut && (gut ? /gruen/ : /rot/).test(pf.klasse) && nahe(pf.x2, ziel.x + ziel.width / 2, 0.5) && pf.y2 > ziel.y + ziel.height && nahe(rw.z[0], st[4].x + st[4].width / 2, 0.5), `${wo}: der Rückweg ${i < 5 ? "ist schon zu sehen" : "führt nicht zur " + (gut ? "Vorhersage" : "Hypothese")}`);
+      const b = await textVon(page, "#ek-mount");
+      if (i === 5) pruefe((gut ? /Modell gestärkt.*passt: mit dem Modell/ : /widerlegt.*passt nicht: neue Hypothese/).test(b), `${wo}: das Bild nennt das falsche Ergebnis — „${b}“`);
+    }
+  }
+}
+
+// ════════════════ 7. Recherchieren und vorstellen ════════════════
+
+async function vorstellen(page) {
+  const saetze = {}, tipps = new Set(), fragen = new Set();
+  const P = ["klasse", "grundschule", "grosseltern"];
+  for (const t of ["iss", "exoplaneten", "schwarzesloch", "navigation", "teilchen"]) for (const p of P) {
+    await waehle(page, "fo-t", t); await waehle(page, "fo-p", p);
+    const g = await page.evaluate(() => { const k = document.getElementById("fo-karte"); const o = Object.fromEntries([...k.querySelectorAll("[data-rolle]")].map((e) => [e.dataset.rolle, e.textContent.trim()])); o.worte = [...k.querySelectorAll(".kf-stichwort")].map((e) => e.textContent); o.links = k.querySelectorAll("a").length; o.text = k.innerText.replace(/\s+/g, " "); return o; });
+    const wo = `Vorstellen ${t}/${p}`;
+    pruefe(/\?$/.test(g.frage || "") && g.worte.length === 4 && new Set(g.worte).size === 4 && (g.stellen || "").length > 15 && (g.zahlen || "").length > 15 && g.links === 0, `${wo}: Leitfrage, Stichwörter, Stellen oder Zahlen fehlen`);
+    pruefe(g.text.includes(`Ein Beispielsatz für ${{ klasse: "deine Klasse", grundschule: "eine Grundschulklasse", grosseltern: "deine Großeltern" }[p]}:`), `${wo}: das Publikum wird nicht genannt`);
+    saetze[`${t}/${p}`] = g.satz; tipps.add(g.tipp); fragen.add(g.frage);
+    // Grundschule: keine Fachwörter, keine Zahlen über zehn, keine Prozente.
+    if (p === "grundschule") pruefe(!/%|\d{2,}|Transit|Mikrogravitation|Laufzeit|Proton/.test(g.satz), `${wo}: das ist kein Satz für Grundschulkinder — ${g.satz}`);
+  }
+  pruefe(new Set(Object.values(saetze)).size === 15 && tipps.size === 3 && fragen.size === 5, "Vorstellen: Sätze, Hinweise oder Leitfragen wiederholen sich");
+  // Die Zahlen darin, mit eigenen Werten: ISS auf 6771 km; Jupiter vor der Sonne; Erde als Schwarzes Loch 2 · 2GM : c²; Licht; LHC.
+  const G = 6.674e-11, ME = 5.972e24, c = 299792.458, min = (2 * Math.PI * Math.sqrt(R0 ** 3 / GM)) / 60;
+  pruefe(saetze["iss/klasse"].includes(`in ${min.toFixed(0)} min`) && nahe(min, 90, 5) && /zwei Schulstunden/.test(saetze["iss/grundschule"]) && /Fußballspiel/.test(saetze["iss/grosseltern"]), `Vorstellen: ein Umlauf der ISS dauert ${min.toFixed(1)} min`);
+  pruefe(saetze["exoplaneten/klasse"].includes(`etwa ${((142984 / DS) ** 2 * 100).toFixed(0)} %`) && /1995/.test(saetze["exoplaneten/grosseltern"]) && /mehr als 6000/.test(saetze["exoplaneten/grosseltern"]), "Vorstellen: Jupiter vor der Sonne oder die Zahl der Exoplaneten stimmt nicht");
+  const kirsche = ((4 * G * ME) / (c * 1000) ** 2) * 1000;
+  pruefe(kirsche > 15 && kirsche < 25 && /Größe einer Kirsche/.test(saetze["schwarzesloch/grosseltern"]), `Vorstellen: die Erde wäre als Schwarzes Loch ${kirsche.toFixed(1)} mm groß`);
+  pruefe(nahe(c / 1000, 300, 1) && /einer Millionstel Sekunde .* 300 m/.test(saetze["navigation/klasse"]) && /vier Satelliten/.test(saetze["navigation/grundschule"]) && /mindestens vier Satelliten/.test(saetze["navigation/grosseltern"]), "Vorstellen: Laufzeit oder Zahl der Satelliten stimmt nicht");
+  pruefe(nahe(c / 26.659, 11245, 5) && /27 km langen Ring .* etwa 11\.000-mal/.test(saetze["teilchen/klasse"]) && /1989 .* CERN/.test(saetze["teilchen/grosseltern"]), "Vorstellen: Umläufe im LHC oder das Jahr des World Wide Web stimmen nicht");
+  const schritte = await page.evaluate(() => [...document.querySelectorAll("#sec-vorstellen ol.kf-vortrag li strong:first-child")].map((e) => e.textContent.trim()));
+  pruefe(schritte.join(" ") === "Eingrenzen: Suchen und prüfen: Auswählen: Den Weg zeigen: Vorstellen:", `Vorstellen: die Schritte heißen ${schritte.join(" ")}`);
+}
+
 // ════════════════ Beispiele ════════════════
 
 async function beispiele(page) {
@@ -257,6 +362,9 @@ async function beispiele(page) {
   pruefe(nahe((4.2 * LJ) / 4515e6, 8800, 150) && nahe(LJ / 1e12, 9.47, 0.005), "Lichtjahr: „fast 9000-mal“ oder 9,47 Billionen km stimmt nicht");
   await hat("sec-teleskope", "beispiel-box", [`≈ ${deZ(DM / 384400, 5)}`, `≈ ${deZ(6792 / 55.8e6, 6)}`, `≈ ${deZ(DM / 384400 / (6792 / 55.8e6), 0)}-mal`]);
   await hat("sec-sterne", "beispiel-box", ["16 : 16.000 = 10 Milliarden Jahre : 1000 = 10 Millionen Jahre", "10 − 4,6 = 5,4 Milliarden Jahre"]);
+  await hat("sec-erkenntnis", "beispiel-box", [`574″ − 531″ = ${574 - 531}″`, `≈ ${deZ(43 / 3600, 3)}° in 100 Jahren`, `3600 : 43 ≈ ${deZ(3600 / 43, 0)} Jahrhunderte`]);
+  const um = 2 * Math.PI * R0;
+  await hat("sec-vorstellen", "beispiel-box", [`≈ ${deZ(Math.round(um / 100) * 100, 0)} km lang`, `≈ ${de(Math.round(um / 7.7 / 100) * 100, 0)} s`, `etwa ${deZ((2 * Math.PI * Math.sqrt(R0 ** 3 / GM)) / 60, 0)} min`]);
   await hat("sec-urknall", "beispiel-box", [`22 · 400 = ${22 * 400} km/s`, `≈ ${deZ(C / 8800, 1)}-mal`, `≈ ${deZ((400 * C) / 8800 / 1000, 1)} Milliarden Jahre`]);
   const we = 360 / JAHR, wm = 360 / 687;
   await hat("sec-weltbilder", "beispiel-box", [`≈ ${deZ(we, 4)}°`, `≈ ${deZ(wm, 4)}°`, `um ${deZ(we - wm, 4)}°`, `≈ ${deZ(360 / (we - wm), 0)} Tage`]);
@@ -265,12 +373,14 @@ async function beispiele(page) {
 // ════════════════ Kontrollfragen ════════════════
 
 async function quizze(page) {
-  await pruefeQuizze(page, pruefe, 7, {
+  await pruefeQuizze(page, pruefe, 9, {
     "quiz-sonnensystem": (o) => { const m = o.match(/, ([\d,]+) m entfernt$/); return nahe(z(m[1]), (149.6e6 / (DS / 14)) / 100, 0.5) && nahe((12756 / (DS / 14)) * 10, 1.2, 0.2) && /Sandkorn von gut 1 mm/.test(o); },
     "quiz-gravitation": (o) => /beim Fallen immer an der Erde vorbeifällt/.test(o),
     "quiz-lichtjahr": (o) => /wie er vor 100 Jahren war/.test(o),
     "quiz-teleskope": (o) => o === `${(20 / 5) ** 2}-mal so viel`,
     "quiz-sterne": (o) => /16\.000-mal so schnell verbraucht, aber nur 16-mal/.test(o),
+    "quiz-erkenntnis": (o) => /Je größer die Öffnung eines Fernrohrs, desto schwächere Sterne/.test(o),
+    "quiz-vorstellen": (o) => /Zieht der Planet vor seinem Stern vorbei, wird der Stern ein kleines bisschen dunkler/.test(o),
     "quiz-urknall": (o) => /Raum dehnt sich aus/.test(o),
     "quiz-weltbilder": (o) => /überholt den Mars auf ihrer schnelleren Innenbahn/.test(o),
   });
@@ -280,9 +390,9 @@ async function quizze(page) {
 
 // Gemessen mit werkzeug-streuung.js (UPLANT_ZUEGE=20): verschieden in 200 Würfen und geschätzte Größe des Vorrats —
 // E1 58/200 (n ≈ 60), E2 14/200 (n ≈ 14), M1 56/200 (n ≈ 58), M2 30/200 (n ≈ 30), S1 15/200 (n ≈ 15), S2 109/200 (n ≈ 146),
-// K1 73/200 (n ≈ 79), K2 42/200 (n ≈ 42). E2 und S1 haben wenige Fälle, weil es wirkliche Sterne und Monde sind.
+// K1 73/200 (n ≈ 79), K2 42/200 (n ≈ 42); später dazu E3 107/200 (n ≈ 141), M3 24/200 (n ≈ 24), S3 36/200 (n ≈ 36), K3 161/200 (n ≈ 442). E2 und S1 haben wenige Fälle, weil es wirkliche Sterne und Monde sind.
 const RUNDEN = 20;
-const SCHRANKE = [11, 6, 11, 9, 6, 13, 12, 10];
+const SCHRANKE = [11, 6, 13, 11, 8, 7, 6, 13, 9, 11, 10, 16];
 // Wirkliche Entfernungen der Sterne in Lichtjahren (gerundet) — die Aufgaben dürfen keine anderen nennen.
 const NAHE_STERNE = { "Proxima Centauri": 4.2, "Barnards Stern": 6, Sirius: 8.6, Prokyon: 11.5, "Tau Ceti": 11.9, Atair: 16.7, Wega: 25, Fomalhaut: 25.1, Pollux: 34, Arktur: 36.7, Kapella: 42.9, Kastor: 51, Aldebaran: 65, Regulus: 79 };
 
@@ -302,6 +412,15 @@ async function aufgaben(page) {
       pruefe(NAHE_STERNE[m[1]] === lj, `E2: ${m[1]} ist nicht ${lj} Lichtjahre entfernt`);
       return { richtig: lj * 9.47, toleranz: 0.5001, falsch: [[lj / 9.47, "Geteilt statt malgenommen"], [lj * 9.47e12, "Das sind Kilometer"], [lj * 300000, "in einer Sekunde"]] };
     }],
+    ["E3 Vorhersage einer Hypothese", (f) => {
+      const fall = /Stahlkugel/.test(f), m = f.match(fall ? /Für ([\d,]+) m braucht sie ([\d,]+) s\. .* für ([\d,]+) m voraus/ : /an einem ([\d,]+) m langen Pendel ([\d,]+) s .* für ([\d,]+) m Länge/);
+      if (!m) return null;
+      const [x0, y0, x] = [z(m[1]), z(m[2]), z(m[3])], wahr = (l) => (fall ? Math.sqrt(l / 4.905) : 2 * Math.PI * Math.sqrt(l / 9.81));
+      pruefe(nahe(y0, wahr(x0), 0.0051), `E3: bei ${x0} m misst man ${wahr(x0).toFixed(2)} s, nicht ${y0} s`);
+      const w = Math.round(wahr(x) * 100) / 100;
+      return { richtig: (y0 * x) / x0, toleranz: 0.0051, falsch: [[(y0 * x0) / x, "Geteilt statt malgenommen"], [x0 === 1 ? NaN : y0 * x, "Mit der neuen Größe selbst"], [y0 + x - x0, "Addiert"], [w, "Das misst man wirklich"]],
+        pruefe: (frage, rueck) => pruefe(rueck.includes(`etwa ${de(w, 2)} s — die Vorhersage trifft nicht ein, die Hypothese ist widerlegt`), `E3: die Musterlösung nennt nicht den Messwert ${w}`) };
+    }],
     ["M1 Licht", (f) => {
       const m = f.match(/Öffnung von (\d+) cm Durchmesser, ein anderes eine von (\d+) cm/);
       if (!m) return null;
@@ -316,6 +435,12 @@ async function aufgaben(page) {
       pruefe(L / (1.4 * M ** 3.5) > 0.5 && L / (1.4 * M ** 3.5) < 2, `M2: ${M} Sonnenmassen und ${L}-fache Leuchtkraft passen nicht zusammen`);
       return { richtig: t, toleranz: 0.0501, falsch: [[(10000 * L) / M, "Umgekehrt"], [10000 / L, "Der Vorrat fehlt"], [10000 * M, "Der Verbrauch fehlt"], [t / 1000, "Milliarden Jahre"]] };
     }],
+    ["M3 Haarscharf vorbei", (f) => {
+      const m = f.match(/Der Abstand beträgt ([\d,]+) Millionen km/);
+      if (!m) return null;
+      const d = z(m[1]);
+      return { richtig: (d * 1000) / 384.4, toleranz: 0.0501, falsch: [[384.4 / (d * 1000), "Umgekehrt geteilt"], [(d * 1e6) / DM, "Durch den Durchmesser"], [d / 384400, "Die Millionen fehlen"]] };
+    }],
     ["S1 Umlaufbahn", (f) => {
       const m = f.match(/mit dem Radius ([\d.,]+) (Millionen )?km, ein Umlauf dauert ([\d.,]+) Tage/);
       if (!m) return null;
@@ -328,6 +453,14 @@ async function aufgaben(page) {
       const v = Number(m[1]), lj = z(m[3]), t = (lj * C) / v;
       pruefe(NAHE_STERNE[m[2]] === lj, `S2: ${m[2]} ist nicht ${lj} Lichtjahre entfernt`);
       return { richtig: t, toleranz: 0.51, falsch: [[lj, "So lange braucht das Licht"], [C / v, "fehlen noch"], [(lj * v) / C, "Umgekehrt"], [t / JAHR, "nicht noch einmal"]], pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `S2: keine Probe — „${frage}“`) };
+    }],
+    ["S3 Reisevergleich", (f) => {
+      const m = f.match(/Wie viele (Tage|Jahre) würde eine Reise (im \S+) mit (\d+) km\/h ohne Pause (zu\S*) (\S+?),? .*Die Strecke ist ([\d.,]+) (Millionen )?km lang/);
+      if (!m) return null;
+      const s = z(m[6]) * (m[7] ? 1e6 : 1), h = s / Number(m[3]), tage = m[1] === "Tage", x = tage ? h / 24 : h / 8766;
+      const ZIEL = { Mond: 384400, Mars: 55.8e6, Venus: 38.3e6, Sonne: 149.6e6 };
+      pruefe(ZIEL[m[5]] === s, `S3: ${m[5]} ist nicht ${s} km entfernt`);
+      return { richtig: x, toleranz: 0.0501, falsch: [[h, "Das sind Stunden"], [tage ? h / 8766 : h / 24, tage ? "Das sind Jahre" : "Das sind Tage"], [tage ? h / 60 : h / 365.25, tage ? "nicht 60" : "noch nicht in Tage"]], pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `S3: keine Probe — „${frage}“`) };
     }],
     ["K1 Planetenweg", (f) => {
       const m = f.match(/Neptun am Ende, ([\d.,]+) m weiter\. .* entfernt, (\S+) ([\d.,]+) Millionen km\. Die Sonne/);
@@ -346,6 +479,16 @@ async function aufgaben(page) {
       pruefe(!!p && p[1] === d && a >= NAECHSTE[m[1]] && a <= p[2] + 149.6, `K2: ${m[1]} in ${a} Millionen km Entfernung gibt es nicht`);
       return { felder: [fach, nah], toleranz: 0.2, falschFelder: [[0, 1 / fach, "Umgekehrt"], [0, d / DM, "nur die Durchmesser"], [0, (a * 1e6) / 384400, "nur die Abstände"], [1, 384.4, "steht der Mond"], [1, (384.4 * DM) / d, "Umgekehrt"], [1, Math.round(nah) * 1000, "Das sind Kilometer"]] };
     }],
+    ["K3 Zwei Hypothesen", (f) => {
+      const m = f.match(/Gemessen wird: ([\d,]+) (\S+) → ([\d,]+) (\S+), ([\d,]+) \S+ → ([\d,]+) \S+\. .* für ([\d,]+) \S+ voraus/);
+      if (!m) return null;
+      const [x1, y1, x2, y2, x3] = [1, 3, 5, 6, 7].map((i) => z(m[i])), hoch = Math.log(y2 / y1) / Math.log(x2 / x1), q = x3 / x1;
+      pruefe(nahe(hoch, 1, 1e-9) || nahe(hoch, 2, 1e-9), `K3: die Messwerte passen zu keiner der beiden Hypothesen — „${f}“`);
+      // Welche Hypothese passt, folgt aus der Sache: aus der Ruhe rollen und Licht sammeln quadratisch, gleichmäßig fahren und Feder proportional.
+      pruefe((/Rinne|Fernrohren/.test(f) ? 2 : /Spielzeuglok|Schraubenfeder/.test(f) ? 1 : 0) === Math.round(hoch), `K3: die Messwerte passen nicht zur Sache — „${f}“`);
+      const quadr = Math.round(hoch) === 2;
+      return { richtig: y1 * q ** hoch, toleranz: 0.051, falsch: [[quadr ? y1 * q : y1 * q * q, quadr ? "proportional" : "quadratisch"], [quadr ? y2 + (q - 2) * (y2 - y1) : NaN, "gleiche Schritte"], [y2 * q ** hoch, "Vom zweiten Messwert"]] };
+    }],
   ];
   for (let i = 0; i < auf.length; i++) {
     const [name, deute] = auf[i];
@@ -355,16 +498,16 @@ async function aufgaben(page) {
 
 // ════════════════ Gerüst ════════════════
 
-const ABSCHNITTE = ["sec-sonnensystem", "sec-gravitation", "sec-lichtjahr", "sec-teleskope", "sec-sterne", "sec-urknall", "sec-weltbilder"];
+const ABSCHNITTE = ["sec-sonnensystem", "sec-gravitation", "sec-lichtjahr", "sec-teleskope", "sec-sterne", "sec-erkenntnis", "sec-vorstellen", "sec-urknall", "sec-weltbilder"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 7, brot: "2. Ein Blick ins Universum",
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 9, brot: "2. Ein Blick ins Universum",
     klasse: 9, einheit: "kosmos-und-forschung", einheitKarte: "3. Kosmos und Forschung", praefix: "kf",
     karten: [["physik/klasse-9/kosmos-und-forschung/index.html", "universum.html", "2. Ein Blick ins Universum"]],
     optional: ["sec-urknall", "sec-weltbilder"], optionalKaesten: ["Der Urknall", "Weltbilder"],
     nurOptional: /Urknall|Marsschleife|Weltbild|[Gg]eozentrisch|[Hh]eliozentrisch|Ptolem|Kopernik/,
-    formeln: ["Unser Sonnensystem", "Gravitation und Umlauf", "Fernrohre", "Lichtjahr (Lj)", "Das Leben der Sterne", "Meldungen prüfen"],
-    groessen: [["Lj", /das Lichtjahr \(Lj\)/], ["Öffnung", /Entscheidend ist die Öffnung: der Durchmesser/], ["Leuchtkraft", /heißt Leuchtkraft/], ["Sonnenmassen", /misst sie in Sonnenmassen/], ["Trägheit", /wegen ihrer Trägheit geradeaus/], ["Milchstraße", /Unsere Galaxie, die Milchstraße/]],
+    formeln: ["Unser Sonnensystem", "Gravitation und Umlauf", "Fernrohre", "Lichtjahr (Lj)", "Das Leben der Sterne", "Meldungen prüfen", "Der Weg der Erkenntnis", "Recherchieren und vorstellen"],
+    groessen: [["Hypothese", /heißt Hypothese/], ["″", /Bogensekunden \(″\): 1° = 3600″/], ["Lj", /das Lichtjahr \(Lj\)/], ["Öffnung", /Entscheidend ist die Öffnung: der Durchmesser/], ["Leuchtkraft", /heißt Leuchtkraft/], ["Sonnenmassen", /misst sie in Sonnenmassen/], ["Trägheit", /wegen ihrer Trägheit geradeaus/], ["Milchstraße", /Unsere Galaxie, die Milchstraße/]],
   });
   // Kein Vorgriff: keine Winkelfunktionen und kein Logarithmus, keine Formel der Gravitationskraft, keine Keplerschen Gesetze.
   const t = await page.evaluate(() => { const k = document.querySelector("main").cloneNode(true); k.querySelectorAll("section[data-lehrkraft], #sec-vernetzung").forEach((x) => x.remove()); return k.textContent; });
@@ -373,8 +516,9 @@ async function geruest(page) {
 }
 
 fuehreAus(bericht, SEITE, [
-  ["geruest", geruest], ["sonnensystem", sonnensystem], ["gravitation", gravitation], ["lichtjahr", lichtjahr], ["teleskope", teleskope], ["sterne", sterne],
+  ["geruest", geruest], ["sonnensystem", sonnensystem], ["gravitation", gravitation], ["lichtjahr", lichtjahr], ["teleskope", teleskope], ["sterne", sterne], ["erkenntnis", erkenntnis], ["vorstellen", vorstellen],
   ["urknall", urknall], ["weltbilder", weltbilder], ["beispiele", beispiele], ["quizze", quizze], ["aufgaben", aufgaben],
-], ".kf-kurve, .kf-achse, .kf-hilfe, .kf-h-linie, .kf-h-spur, .kf-h-breite", async (page) => {
+], ".kf-kurve, .kf-achse, .kf-hilfe, .kf-h-linie, .kf-h-spur, .kf-h-breite, .kf-station, .kf-rueckweg", async (page) => {
+  await setzeRegler(page, "ek-s", 5);
   await setzeRegler(page, "gr-t", 60);
 });

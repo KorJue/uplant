@@ -38,7 +38,7 @@ const SPAETER = {
 };
 // Stoff der optionalen Abschnitte (Urknall, Weltbilder) gehört nur in die optionalen Aufgaben; Thema 1 hat keine.
 // Seiten je Blatt: Arbeitsblatt, Lösungsblatt.
-const UMFANG = { erde: [2, 1], universum: [2, 1] };
+const UMFANG = { erde: [2, 1], universum: [3, 2] };
 const NUR_OPTIONAL = { erde: /(?!)/, universum: /Urknall|22 km\/s|Weltbild|Kopernikus|Ptolem|rückwärts/u };
 
 const zahlAus = (s) => Number(String(s).replace(/−/g, "-").replace(/\s/g, "").replace(",", "."));
@@ -74,6 +74,9 @@ const FORMEL = {
   hauptzeit: (g) => (10 * g.M) / g.L,
   hauptzeit_mio: (g) => (10000 * g.M) / g.L,
   hubble: (g) => 22 * g.mio,
+  proportional: (g) => g.y * g.f,
+  quadrat: (g) => g.y * g.f ** 2,
+  flug_a: (g) => (g.mio * 1e6) / (g.v * 8766),
   hubble_d: (g) => g.v / 22,
 };
 
@@ -405,6 +408,17 @@ function welt(achsen) {
         pruefe(A.abb.tempo.messpunkte.length === 0 && A.abb.tempo.kurven.length === 0 && mp.length === 5 && mp.every(([r, v], i) => nahe(r, PL[i][1], 2) && nahe(v, PL[i][2], 0.2)), `${wo}: die Planeten fehlen im Diagramm, liegen falsch oder stehen schon auf dem Arbeitsblatt`);
         pruefe(!!ku && inWelt(L.abb.tempo, ku.punkte).every(([r, v]) => nahe(v, 29.8 * Math.sqrt(149.6 / r), 0.25)), `${wo}: die Kurve der Geschwindigkeit stimmt nicht`);
         pruefe(nahe(29.8 * Math.sqrt(149.6 / 414), 18, 0.5) && /Etwa 18 km\/s/.test(L.loesungsteile[2]) && nahe(welt(L.abb.tempo.achsen).X(L.abb.tempo.rollen.ceres.x), 414, 2), `${wo}: Ceres ist nicht bei 414 Millionen km und 18 km/s abgelesen`);
+        // Aufgabe 6: Welcher Schritt ein Satz ist, folgt aus seinem Sinn — nicht aus der Reihenfolge im Skript.
+        const SCHRITT = [[/schneller als berechnet/, "Beobachtung"], [/^Ein unbekannter Planet/, "Hypothese"], [/^Man müsste/, "Vorhersage"], [/sucht man/, "Prüfung"], [/^Niemand findet/, "Ergebnis"]];
+        const saetze = A.aufgaben[5].roh.split("\n").map((t) => t.trim()).filter((t) => SCHRITT.some(([re]) => re.test(t))), folge6 = saetze.map((t) => SCHRITT.find(([re]) => re.test(t))[1]);
+        pruefe(folge6.length === 5 && L.loesungsteile[6].includes(`b) ${folge6.join(", ")}.`), `${wo}, Aufgabe 6: zu den Sätzen gehören ${folge6.join(", ")}, die Lösung nennt es anders`);
+        // Abb. 3: die vier Messungen, auf dem Lösungsblatt beide Vorhersagen. Die Messungen passen zum Quadrat, nicht zur Proportionalität.
+        const hy = A.abb.hypothesen, hl = L.abb.hypothesen, m6 = inWelt(hy, hy.messpunkte), M6 = [[1, 10], [2, 41], [3, 89], [4, 161]];
+        pruefe(hy.kurven.length === 0 && m6.length === 4 && m6.every(([x, y], i) => nahe(x, M6[i][0], 0.02) && nahe(y, M6[i][1], 0.6)) && M6.every(([x, y]) => new RegExp(`(?<!\\d)${y}(?!\\d)`).test(A.aufgaben[5].text)), `${wo}: die Messpunkte in Abb. 3 liegen nicht bei den Werten der Tabelle, oder die Kurven stehen schon da`);
+        pruefe(m6.every(([x, y]) => nahe(y / (10 * x * x), 1, 0.07)) && m6.slice(1).every(([x, y]) => y > 1.5 * 10 * x), `${wo}: die Messungen entscheiden nicht zwischen den Hypothesen`);
+        const k6 = Object.fromEntries(hl.kurven.map((x) => [x.art, inWelt(hl, x.punkte)]));
+        pruefe(k6.proportional && k6.quadrat && k6.proportional.every(([x, y]) => nahe(y, 10 * x, 0.6)) && k6.quadrat.every(([x, y]) => nahe(y, 10 * x * x, 0.9)) && k6.quadrat.length > 40, `${wo}: die Vorhersagen im Lösungsbild stimmen nicht`);
+        pruefe(/Thomas’ Hypothese ist widerlegt/.test(L.loesungsteile[6]) && /19\. Geburtstag/.test(L.loesungsteile[7]) && Math.round(149.6e6 / 900 / 8766) === 19, `${wo}: das Ergebnis von Aufgabe 6 oder der Vergleich in Aufgabe 7 stimmt nicht`);
         // Was am Ende bleibt: unter 8 Sonnenmassen ein Weißer Zwerg, bis etwa 25 ein Neutronenstern.
         const ende = [...L.loesungsteile[5].matchAll(/^([ABC])\t[^\t]*\t(.+)$/gm)].map((m) => m[2].trim());
         pruefe(JSON.stringify(ende) === JSON.stringify([0.5, 2, 10].map((m) => (m < 8 ? "Weißer Zwerg" : m < 25 ? "Neutronenstern" : "Schwarzes Loch"))), `${wo}: am Ende bleibt ${ende.join(", ")}`);

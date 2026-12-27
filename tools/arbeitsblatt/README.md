@@ -133,8 +133,8 @@ python3 si-arbeitsblaetter.py        # → arbeitsblatt-si<k>[-loesung].html, si
 node blatt.js si
 ```
 
-Die Blätter zur Einheit **„Kosmos und Forschung“** der Klasse 9 (`kf-arbeitsblaetter.py`) folgen demselben Bauplan, je zwei Seiten mit
-einer Lösungsseite. Winkel, Lichtbündel, Mondphasen und Schattenkegel werden aus denselben Größen gezeichnet, mit denen die Aufgaben
+Die Blätter zur Einheit **„Kosmos und Forschung“** der Klasse 9 (`kf-arbeitsblaetter.py`) folgen demselben Bauplan: Blatt 1 über zwei
+Seiten mit einer Lösungsseite, Blatt 2 über drei mit zweien (Weg der Erkenntnis mit zwei Hypothesen an vier Messungen, Recherchekarte). Winkel, Lichtbündel, Mondphasen und Schattenkegel werden aus denselben Größen gezeichnet, mit denen die Aufgaben
 rechnen; was zum Messen da ist (die Länge des beleuchteten Bodens), ist maßstäblich, und wo ein Bild zwei Maßstäbe braucht
 (Schattenkegel), steht es daran. Geprüft von `tests/physik/test-kf-arbeitsblaetter.js`.
 

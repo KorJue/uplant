@@ -7,13 +7,16 @@
 //   3. Lichtjahr: Entfernungen jenseits des Sonnensystems, Blick in die Vergangenheit
 //   4. Fernrohre: Lichtsammeln wächst mit dem Quadrat der Öffnung; Weltraumteleskope; Methode „Informationen kritisch prüfen“
 //   5. Leben der Sterne: Lebensdauer = 10 Milliarden Jahre · Masse : Leuchtkraft (beides in Sonnen), Endstadien
-//   6. Urknall (optional): Geschwindigkeit ~ Entfernung, Film rückwärts
-//   7. Weltbilder (optional): Marsschleife aus zwei Sichten
+//   6. Weg der Erkenntnis (Lehrplan, verbindlich): Ein unbekannter Planet stört Uranus — die Hypothese wird eingestellt, ihre
+//      Vorhersage mit den Messpunkten verglichen; dann vier Beispiele Schritt für Schritt, drei davon scheitern an der Prüfung
+//   7. Recherchieren und vorstellen (Lehrplan, verbindlich): fünf Themen, drei Arten Publikum, je ein Beispielsatz
+//   8. Urknall (optional): Geschwindigkeit ~ Entfernung, Film rückwärts
+//   9. Weltbilder (optional): Marsschleife aus zwei Sichten
 // Die Übungsaufgaben stehen in universum-aufgaben.js.
 
 import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
 import { runde, bruch, zehner, diagramm, linienzug, punkt, pfeil, grad, PLANETEN, D_SONNE, C_KMS, JAHR, LJ_KM, STERNE } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./universum-aufgaben.js?v=1";
+import { AUFGABEN } from "./universum-aufgaben.js?v=2";
 
 const himmel = (svg, x, y, b, h) => svg.appendChild(svgEl("rect", { x, y, width: b, height: h, rx: 8, class: "kf-himmel" }));
 const F = (x) => Number(x).toFixed(2);
@@ -262,7 +265,149 @@ function renderSterne() {
     st.spaet, st.rest][ph]);
 }
 
-// ================= 6. Urknall (optional) =================
+// ================= 6. Der Weg der Erkenntnis =================
+
+// Uranus und ein unbekannter Planet auf Kreisbahnen (19,2 AE und 30,1 AE, Masse des Neptun: 1/19412 der Sonne). Orte 1846 nach
+// den mittleren Bahnelementen von Standish (JPL): Uranus 16,4°, Neptun 330°. Gerechnet wird Uranus ab seiner Entdeckung 1781
+// zweimal — mit und ohne den Zug des anderen — in Schritten von 0,02 Jahren (Verlet); die Abweichung ist der Winkel dazwischen,
+// von der Sonne aus gesehen. Weil die Sonne im Ursprung bleibt, wird ihre eigene Beschleunigung abgezogen.
+export const ANFANG = 1781, ENDE = 1846, W_NEPTUN = 330;
+const GS = 4 * Math.PI ** 2, A_U = 19.2, A_N = 30.1, W_URANUS = 16.4, M_N = 1 / 19412;
+const n_U = 360 / A_U ** 1.5, n_N = 360 / A_N ** 1.5;             // Grad je Jahr (3. Keplersches Gesetz, nur hier im Quelltext)
+const ortU = (j) => grad(W_URANUS + n_U * (j - ENDE)), ortN = (w, j) => grad(w + n_N * (j - ENDE));
+const STOERUNG = new Map();
+export function stoerung(w) {
+  if (STOERUNG.has(w)) return STOERUNG.get(w);
+  const dt = 0.02, v = Math.sqrt(GS / A_U), l0 = ortU(ANFANG);
+  let x = A_U * Math.cos(l0), y = A_U * Math.sin(l0), vx = -v * Math.sin(l0), vy = v * Math.cos(l0);
+  const zug = (i) => {
+    const a = ortN(w, ANFANG + i * dt), X = A_N * Math.cos(a), Y = A_N * Math.sin(a), r3 = Math.hypot(x, y) ** 3, d3 = Math.hypot(X - x, Y - y) ** 3, R3 = A_N ** 3;
+    return [GS * (-x / r3 + M_N * ((X - x) / d3 - X / R3)), GS * (-y / r3 + M_N * ((Y - y) / d3 - Y / R3))];
+  };
+  const l = [];
+  let [ax, ay] = zug(0);
+  for (let i = 0; i <= Math.round((ENDE - ANFANG) / dt); i++) {
+    if (i % 50 === 0) { const d = Math.atan2(y, x) - ortU(ANFANG + i * dt); l.push([ANFANG + i / 50, (Math.atan2(Math.sin(d), Math.cos(d)) * 180 * 3600) / Math.PI]); }
+    x += vx * dt + (ax * dt * dt) / 2; y += vy * dt + (ay * dt * dt) / 2;
+    const [bx, by] = zug(i + 1);
+    vx += ((ax + bx) * dt) / 2; vy += ((ay + by) * dt) / 2; ax = bx; ay = by;
+  }
+  STOERUNG.set(w, l);
+  return l;
+}
+export const MESSJAHRE = [1790, 1800, 1810, 1820, 1830, 1840, 1846];
+export const messung = () => MESSJAHRE.map((j) => [j, Math.round(stoerung(W_NEPTUN)[j - ANFANG][1])]);
+
+function renderNeptun() {
+  const w = reglerZahl("ew-w"), j = reglerZahl("ew-j"), k = stoerung(w), mess = messung();
+  setzeText("ew-w-anzeige", `${num(w)}°`); setzeText("ew-j-anzeige", String(j));
+  const svg = flaeche(600, 346, "Uranus und ein unbekannter Planet: Bahnen und Abweichung");
+  himmel(svg, 4, 4, 300, 338);
+  // Unter der äußeren Bahn bleibt Platz für zwei Zeilen: Steht der unbekannte Planet ganz unten, verdeckt er sonst den Text.
+  const MX = 154, MY = 160, K = 4.4, O = (r, a) => [MX + r * K * Math.cos(a), MY - r * K * Math.sin(a)];
+  for (const r of [A_U, A_N]) svg.appendChild(svgEl("circle", { cx: MX, cy: MY, r: F(r * K), class: r === A_U ? "kf-h-linie" : "kf-h-hilfe" }));
+  const [ux, uy] = O(A_U, ortU(j)), [nx, ny] = O(A_N, ortN(w, j));
+  svg.appendChild(svgEl("circle", { cx: MX, cy: MY, r: 9, class: "kf-sonne", "data-rolle": "sonne" }));
+  // Der Pfeil zeigt nur die Richtung des Zugs, nicht seine Größe.
+  const L = Math.hypot(nx - ux, ny - uy), ex = (nx - ux) / L, ey = (ny - uy) / L;
+  pfeil(svg, ux + ex * 8, uy + ey * 8, ux + ex * 40, uy + ey * 40, "gefallen", { "data-rolle": "zug" });
+  svg.appendChild(svgEl("circle", { cx: F(ux), cy: F(uy), r: 7, class: "kf-planet", fill: PLANETFARBE.Uranus, "data-rolle": "uranus" }));
+  svg.appendChild(svgEl("circle", { cx: F(nx), cy: F(ny), r: 9, class: "kf-h-geist", "data-rolle": "unbekannt" }));
+  svg.appendChild(svgText(nx, ny + 4, "?", { class: "kf-h-stark" }));
+  svg.appendChild(svgText(14, 22, `Jahr ${j}`, { class: "kf-h-text", "text-anchor": "start" }));
+  svg.appendChild(svgText(14, 320, "innen Uranus, außen der unbekannte Planet", { class: "kf-h-klein", "text-anchor": "start" }));
+  svg.appendChild(svgText(14, 335, "Pfeil: Richtung, in die er zieht", { class: "kf-h-klein", "text-anchor": "start" }));
+  const d = diagramm(svg, { name: "stoerung", x0: 356, y0: 34, b: 232, h: 248, xmin: 1780, xmax: 1850, xSchritt: 20, xText: String, ymin: -400, ymax: 300, ySchritt: 100, yStellen: 0, xName: "Jahr", yName: "Abweichung des Uranus in ″" });
+  d.g.appendChild(svgEl("line", { x1: 356, x2: 588, y1: F(d.Y(0)), y2: F(d.Y(0)), class: "kf-achse" }));
+  linienzug(d, k, { class: "kf-kurve", "data-rolle": "rechnung" });
+  for (const [mj, a] of mess) punkt(d, mj, a, "kf-punkt orange", { "data-rolle": "messung", "data-jahr": String(mj) });
+  if (j < ENDE) linienzug(d, [[j, -400], [j, 300]], { class: "kf-hilfe", "data-rolle": "jahr" });
+  zeige("ew-mount", svg);
+  const unterschied = mess.map(([mj, a]) => [mj, Math.abs(Math.round(k[mj - ANFANG][1]) - a)]).reduce((a, b) => (b[1] > a[1] ? b : a));
+  const zug = Math.sin(ortN(w, j) - ortU(j)), ende = Math.round(k[ENDE - ANFANG][1]);
+  setzeHtml("ew-bilanz",
+    `Vorhersage der Hypothese für 1846: <strong data-rolle="vorhersage">${num(ende)}</strong>″ &nbsp; gemessen: <strong data-rolle="gemessen">${num(mess[mess.length - 1][1])}</strong>″<br>` +
+    `größter Unterschied zu einem Messpunkt: <strong data-rolle="unterschied">${num(unterschied[1])}</strong>″${unterschied[1] ? ` (im Jahr ${unterschied[0]})` : ""}`);
+  setzeText("ew-text", (j < ENDE ? `Im Jahr ${j} zieht der unbekannte Planet den Uranus ${Math.abs(zug) < 0.05 ? "weder nach vorn noch zurück" : zug > 0 ? "auf seiner Bahn nach vorn" : "auf seiner Bahn zurück"}. ` : "") +
+    (unterschied[1] <= 10 ? `Passt: Mit einem Planeten bei ${num(w)}° trifft die Rechnung jeden Messpunkt. So rechnete Urbain Le Verrier in Paris. Johann Galle sah in Berlin in der Nacht des 23. September 1846 an der berechneten Stelle nach und fand den Neptun, nur etwa 1° daneben.`
+      : unterschied[1] <= 80 ? `Fast: Die Kurve kommt in die Nähe, verfehlt aber noch Messpunkte um bis zu ${num(unterschied[1])}″. Wird es besser oder schlechter, wenn du den Planeten weiterschiebst?`
+        : "Passt nicht: Ein Planet an dieser Stelle würde den Uranus ganz anders ablenken. Diese Hypothese ist widerlegt. Probiere eine andere Stelle."));
+}
+
+const STATIONEN = ["Beobachtung", "Hypothese", "Vorhersage", "Prüfung", "Ergebnis"];
+// passt: Hat die Hypothese die Prüfung bestanden? Drei der vier Beispiele scheitern — auch das ist Erkenntnis.
+export const WEGE = {
+  neptun: { passt: true, schritte: ["Der Uranus läuft anders als berechnet: erst etwas voraus, dann immer weiter zurück.", "Weiter außen zieht ein unbekannter Planet an ihm.", "Dann muss dieser Planet im Herbst 1846 an einer bestimmten Stelle am Himmel stehen.",
+    "In Berlin richtet Johann Galle das Fernrohr auf diese Stelle und findet einen Stern, der auf der Himmelskarte fehlt.", "Bestätigt: Es ist der Neptun. Newtons Gravitation hat eine harte Prüfung bestanden."] },
+  vulkan: { passt: false, schritte: ["Die sonnennächste Stelle der Merkurbahn wandert in 100 Jahren um 574″. Die bekannten Planeten erklären nur 531″.", "Dicht an der Sonne zieht ein unbekannter Planet am Merkur. Er bekommt schon einen Namen: Vulkan.", "Dann müsste man ihn als dunklen Punkt vor der Sonne vorbeiziehen sehen.",
+    "Jahrzehntelang wird gesucht. Kein Fund lässt sich bestätigen.", "Widerlegt: Den Planeten Vulkan gibt es nicht. Eine neue Hypothese muss her — Albert Einsteins Gravitationstheorie von 1915 erklärt die fehlenden 43″."] },
+  jahreszeiten: { passt: false, schritte: ["Im Sommer ist es warm, im Winter kalt.", "Im Sommer ist die Erde näher an der Sonne.", "Dann wäre auf der ganzen Erde gleichzeitig Sommer, und im Juli wäre der Abstand zur Sonne am kleinsten.",
+    "In Australien ist im Januar Sommer. Und gerade Anfang Januar ist die Erde der Sonne am nächsten.", "Widerlegt, obwohl es so einleuchtend klingt. Das bessere Modell kennst du aus Thema 1: Die Erdachse steht schräg."] },
+  schweben: { passt: false, schritte: ["In der Raumstation schwebt alles frei im Raum.", "In 400 km Höhe gibt es keine Gravitation mehr.", "Dann flöge auch die Station selbst geradeaus weiter, von der Erde weg.",
+    "Sie bleibt da: Alle 92 min hat sie die Erde einmal umrundet.", "Widerlegt: Die Gravitation hält die Station auf ihrer Bahn. Station und Mensch fallen gemeinsam — deshalb schwebt man (Abschnitt 2)."] },
+};
+function renderWeg() {
+  const fall = WEGE[wahl("ek-f")], s = reglerZahl("ek-s");
+  setzeText("ek-s-anzeige", `${s}. ${STATIONEN[s - 1]}`);
+  const svg = flaeche(600, 190, "Der Weg der Erkenntnis in fünf Schritten");
+  const B = 104, X = (i) => 8 + i * 120, Y = 42;
+  for (let i = 0; i < 5; i++) {
+    const klasse = i + 1 === s ? "jetzt" : i + 1 < s ? "fertig" : "";
+    svg.appendChild(svgEl("rect", { x: X(i), y: Y, width: B, height: 44, rx: 8, class: `kf-station ${klasse}`, "data-rolle": "station", "data-nr": String(i + 1) }));
+    svg.appendChild(svgText(X(i) + B / 2, Y + 27, i === 4 && s === 5 ? (fall.passt ? "Modell gestärkt" : "widerlegt") : STATIONEN[i], { class: `kf-station-text ${klasse}` }));
+    if (i < 4) pfeil(svg, X(i) + B + 1, Y + 22, X(i + 1) - 2, Y + 22, i + 1 < s ? "blau" : "grau", { "data-rolle": "weiter" });
+  }
+  // Der Rückweg: Eine widerlegte Hypothese führt zu einer neuen, ein bestätigtes Modell zu neuen Vorhersagen.
+  const ziel = fall.passt ? 2 : 1, x1 = X(4) + B / 2, x2 = X(ziel) + B / 2, y2 = Y + 46;
+  if (s === 5) {
+    svg.appendChild(svgEl("path", { d: `M ${x1} ${y2} L ${x1} 132 L ${x2} 132`, class: `kf-rueckweg ${fall.passt ? "gut" : ""}`, "data-rolle": "rueckweg", "data-ziel": String(ziel + 1) }));
+    pfeil(svg, x2, 133, x2, y2 + 2, fall.passt ? "gruen" : "rot", { "data-rolle": "rueckpfeil" });
+    svg.appendChild(svgText((x1 + x2) / 2, 154, fall.passt ? "passt: mit dem Modell Neues vorhersagen" : "passt nicht: neue Hypothese suchen", { class: fall.passt ? "kf-gruen-text" : "kf-rot-text" }));
+  }
+  zeige("ek-mount", svg);
+  setzeText("ek-text", `${STATIONEN[s - 1]}: ${fall.schritte[s - 1]}`);
+}
+
+// ================= 7. Recherchieren und vorstellen =================
+
+// Je Thema Leitfrage, Stichwörter, Stellen und gesuchte Zahlen — keine Verweise nach außen, weil sich ihre Adressen ändern — und
+// für jedes Publikum ein Beispielsatz. Zahlen darin: ISS 92 min; Jupiter deckt (71492 : 696350)² ≈ 1 % der Sonne ab; über 6000
+// Exoplaneten (NASA, September 2025), der erste bei einem sonnenähnlichen Stern 1995; Erde als Schwarzes Loch 2 · 8,9 mm;
+// Licht 300 m in einer Mikrosekunde; LHC 27 km, 300.000 : 26,7 ≈ 11.000 Umläufe je Sekunde; World Wide Web 1989 am CERN.
+export const FORSCHUNG = {
+  iss: { frage: "Wie lebt und forscht man, wenn alles schwebt?", worte: ["ISS", "Mikrogravitation", "Experiment", "Tagesablauf"], stellen: "Europäische Weltraumorganisation (ESA), Deutsches Zentrum für Luft- und Raumfahrt (DLR)",
+    zahlen: "Höhe, Geschwindigkeit, Zahl der Sonnenaufgänge am Tag",
+    satz: { klasse: "Die ISS umrundet die Erde in 92 min, weil sie ständig an ihr vorbeifällt.", grundschule: "Die Raumstation ist so schnell, dass sie in zwei Schulstunden einmal um die ganze Erde fliegt.", grosseltern: "Während ihr ein Fußballspiel anschaut, fliegt die Raumstation einmal um die Erde." } },
+  exoplaneten: { frage: "Wie findet man einen Planeten, den man nicht sehen kann?", worte: ["Exoplanet", "Transit", "bewohnbare Zone", "James Webb"], stellen: "Max-Planck-Institut für Astronomie, Europäische Südsternwarte (ESO), NASA",
+    zahlen: "Zahl der bekannten Exoplaneten mit Datum, Entfernung in Lichtjahren",
+    satz: { klasse: "Zieht ein Planet wie Jupiter vor seinem Stern vorbei, wird der Stern um etwa 1 % dunkler.", grundschule: "Fliegt eine Mücke vor einer Lampe vorbei, wird es ein winziges bisschen dunkler. So verrät sich auch ein Planet vor seinem Stern.", grosseltern: "Bis 1995 kannte niemand einen Planeten bei einem Stern wie unserer Sonne. Heute sind es mehr als 6000 bei anderen Sternen." } },
+  schwarzesloch: { frage: "Wie macht man ein Bild von etwas, das kein Licht aussendet?", worte: ["Schwarzes Loch", "Event Horizon Telescope", "M87", "Schatten"], stellen: "Max-Planck-Institut für Radioastronomie, Europäische Südsternwarte (ESO)",
+    zahlen: "Masse in Sonnenmassen, Entfernung in Lichtjahren, Zahl der beteiligten Teleskope",
+    satz: { klasse: "Das Bild von 2019 zeigt leuchtendes Gas und darin den Schatten des Schwarzen Lochs.", grundschule: "Ein Schwarzes Loch ist kein Loch, sondern sehr viel Masse auf sehr wenig Platz. Sogar das Licht kommt nicht mehr weg.", grosseltern: "Man müsste die ganze Erde auf die Größe einer Kirsche zusammendrücken, damit sie ein Schwarzes Loch wird." } },
+  navigation: { frage: "Woher weiß das Handy, wo es ist?", worte: ["Galileo", "GPS", "Atomuhr", "Laufzeit"], stellen: "Europäische Weltraumorganisation (ESA), Physikalisch-Technische Bundesanstalt (PTB)",
+    zahlen: "Höhe und Zahl der Satelliten, Genauigkeit der Uhren und des Ortes",
+    satz: { klasse: "Ein Fehler von einer Millionstel Sekunde in der Laufzeit wären 300 m auf der Karte.", grundschule: "Das Handy hört vier Satelliten zu. Jeder ruft, wie spät es bei ihm ist, und daraus rechnet das Handy aus, wo du bist.", grosseltern: "Früher habt ihr die Karte gelesen. Heute misst das Gerät, wie lange das Funksignal von mindestens vier Satelliten braucht." } },
+  teilchen: { frage: "Was lernt man, wenn man Protonen zusammenstoßen lässt?", worte: ["CERN", "LHC", "Higgs-Teilchen", "Detektor"], stellen: "CERN in Genf, Deutsches Elektronen-Synchrotron (DESY)",
+    zahlen: "Länge des Rings, Zahl der Umläufe je Sekunde, Jahr einer Entdeckung",
+    satz: { klasse: "Im 27 km langen Ring des LHC laufen Protonen jede Sekunde etwa 11.000-mal herum, fast so schnell wie Licht.", grundschule: "Wer wissen will, was in einer Nuss steckt, muss sie knacken. Mit den kleinsten Teilchen machen Forscher es ähnlich.", grosseltern: "Das World Wide Web, mit dem wir uns Bilder schicken, wurde 1989 am Forschungszentrum CERN erfunden." } },
+};
+export const PUBLIKUM = {
+  klasse: { name: "deine Klasse", tipp: "Fachwörter aus dem Unterricht dürfen vorkommen, neue erklärst du. Eine Zahl mit Einheit gehört dazu, und ihr könnt sie nachrechnen." },
+  grundschule: { name: "eine Grundschulklasse", tipp: "Kurze Sätze, keine Fachwörter, ein Vergleich aus dem Alltag, etwas zum Anfassen oder Mitmachen. Lass Fragen zu, sobald sie kommen." },
+  grosseltern: { name: "deine Großeltern", tipp: "Fang bei etwas an, das sie erlebt haben. Sag, was sich seitdem geändert hat und wozu die Forschung im Alltag nützt." },
+};
+function renderForschung() {
+  const T = FORSCHUNG[wahl("fo-t")], p = wahl("fo-p"), Z = PUBLIKUM[p];
+  setzeHtml("fo-karte",
+    `<p><strong>Leitfrage:</strong> <span data-rolle="frage">${T.frage}</span></p>` +
+    `<p><strong>Stichwörter:</strong> ${T.worte.map((x) => `<span class="kf-stichwort">${x}</span>`).join(" ")}</p>` +
+    `<p><strong>Hier wissen Fachleute Bescheid:</strong> <span data-rolle="stellen">${T.stellen}</span></p>` +
+    `<p><strong>Diese Zahlen gehören dazu:</strong> <span data-rolle="zahlen">${T.zahlen}</span></p>` +
+    `<p><strong>Ein Beispielsatz für ${Z.name}:</strong> <span data-rolle="satz">„${T.satz[p]}“</span></p>` +
+    `<p><strong>Achte darauf:</strong> <span data-rolle="tipp">${Z.tipp}</span></p>`);
+}
+
+// ================= 8. Urknall (optional) =================
 
 export const H0 = 22;    // km/s je Million Lichtjahre (gerundet; 70 km/s je Megaparsec sind 21,5)
 const GALAXIEN = (() => { const w = zufall(12), l = []; for (let i = 0; i < 40; i++) { const a = w() * 2 * Math.PI, r = 0.18 + 0.8 * Math.sqrt(w()); l.push([r * Math.cos(a), r * Math.sin(a)]); } return l; })();
@@ -291,7 +436,7 @@ function renderUrknall() {
     : s === 100 ? "Heute: Eine doppelt so weit entfernte Galaxie entfernt sich doppelt so schnell. Deshalb kommt für jede dieselbe Zeit heraus." : "Der Film läuft rückwärts: Alle Abstände schrumpfen im selben Verhältnis. Kein Ort ist dabei die Mitte — von jeder Galaxie aus sieht es genauso aus.");
 }
 
-// ================= 7. Weltbilder (optional) =================
+// ================= 9. Weltbilder (optional) =================
 
 export const R_MARS = 1.524, T_MARS = 687;     // AE, Tage; Bahnen als Kreise
 // Orte in AE; am Tag 390 steht die Erde genau zwischen Sonne und Mars.
@@ -378,6 +523,18 @@ const QUIZZE = {
     correct: 1,
     explain: "Schwere Sterne sind in ihrem Inneren viel heißer, die Kernfusion läuft dort viel schneller ab. 16-facher Vorrat, 16.000-facher Verbrauch: 10 Milliarden Jahre · 16 : 16.000 = 10 Millionen Jahre. Die Sonne reicht tausendmal so lange.",
   },
+  "quiz-erkenntnis": {
+    q: "Welche Aussage ist eine Hypothese, die man prüfen kann?",
+    options: ["Der Saturn ist der schönste Planet", "Außerirdische beobachten uns so geschickt, dass man es nie bemerken kann", "Vielleicht passiert morgen etwas Besonderes am Himmel", "Je größer die Öffnung eines Fernrohrs, desto schwächere Sterne zeigt es"],
+    correct: 3,
+    explain: "Aus einer Hypothese folgt eine Vorhersage, die auch falsch sein könnte: Mit der größeren Öffnung müssten neue Sterne auftauchen — das kann man nachsehen. „Schön“ kann man nicht messen, „nie bemerken“ schließt jede Prüfung aus, und „etwas Besonderes“ sagt nichts Bestimmtes voraus.",
+  },
+  "quiz-vorstellen": {
+    q: "Du erklärst einer Grundschulklasse, wie man Planeten bei anderen Sternen findet. Welcher Satz ist richtig und passt zum Publikum?",
+    options: ["Beim Transit sinkt die Lichtkurve um das Quadrat des Radienverhältnisses", "Zieht der Planet vor seinem Stern vorbei, wird der Stern ein kleines bisschen dunkler", "Auf den Fotos der Planeten erkennt man schon Städte", "Die Planeten leuchten hell wie ihr Stern, deshalb findet man sie leicht"],
+    correct: 1,
+    explain: "Gut vorstellen heißt: sachgerecht und adressatengerecht. Der Satz mit der Lichtkurve stimmt, aber kein Grundschulkind versteht ihn. Die Städte und die hell leuchtenden Planeten klingen spannend, sind aber falsch.",
+  },
   "quiz-urknall": {
     q: "Fast alle Galaxien entfernen sich von uns. Was folgt daraus?",
     options: ["Wir stehen in der Mitte des Weltalls", "Unsere Galaxie stößt die anderen ab", "Die Galaxien fliegen in einen leeren Raum hinaus", "Der Raum dehnt sich aus; von jeder Galaxie aus sieht es genauso aus"],
@@ -400,6 +557,9 @@ const REGLER = [
   [["lj-z"], renderLichtjahr],
   [["te-k", "te-g"], renderTeleskop],
   [["st-m", "st-p"], renderSterne],
+  [["ew-w", "ew-j"], renderNeptun],
+  [["ek-f", "ek-s"], renderWeg],
+  [["fo-t", "fo-p"], renderForschung],
   [["uk-s", "uk-d"], renderUrknall],
   [["wb-m", "wb-t"], renderWeltbilder],
 ];

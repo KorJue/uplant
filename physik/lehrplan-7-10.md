@@ -192,9 +192,11 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 **Abgleich**
 
-* Da: eigene Vorstellungen zu Tag, Jahreszeiten und Sonnensystem, Quellen prüfen (Universum, Abschnitt 4), Weltbilder (optional).
-* **Fehlt (verbindlich):** der Weg der Erkenntnisgewinnung als eigener Gegenstand (Beobachtung → Hypothese → Prüfung → Modell) und ein
-  Auftrag zum Recherchieren und Präsentieren.
+* Da: eigene Vorstellungen zu Tag, Jahreszeiten und Sonnensystem, Quellen prüfen (Universum, Abschnitt 4), der Weg der
+  Erkenntnisgewinnung von der Beobachtung über Hypothese, Vorhersage und Prüfung zum Modell (Universum, Abschnitt 6, am Neptun und am
+  widerlegten Planeten Vulkan), Recherche und adressatengerechte Darstellung zu fünf Themen moderner Forschung (Universum,
+  Abschnitt 7, mit Karte auf dem Arbeitsblatt), Weltbilder (optional).
+* Der Vortrag selbst und die freie Wahl der Quellen gehören in den Unterricht; das steht in den Hinweisen für Lehrkräfte.
 * Der astronomische Stoff ist im Lehrplan nur ein möglicher Kontext; er folgt dem Schulbuch.
 
 ## TF 8 — Wärmetransporte und ihre Beeinflussung

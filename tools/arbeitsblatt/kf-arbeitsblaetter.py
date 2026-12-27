@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Arbeitsblätter mit Lösungen zur Einheit „Kosmos und Forschung“ (Physik, Klasse 9, zwei Seiten).
 
-Derselbe Bauplan wie bei „Spannung und Induktion“ (si-arbeitsblaetter.py): ein Arbeitsblatt über zwei Seiten DIN A4 hoch —
+Derselbe Bauplan wie bei „Spannung und Induktion“ (si-arbeitsblaetter.py): ein Arbeitsblatt über zwei Seiten DIN A4 hoch, zu
+„Ein Blick ins Universum“ über drei (Weg der Erkenntnis, Recherchieren und Vorstellen), mit zweiseitigem Lösungsblatt —
 Fachbegriffe zum Einsetzen, eine nummerierte Aufgabe zu jedem Abschnitt der Seite mit Abbildungen, Tabellen und
 Koordinatensystemen, ein Merke-Kasten, „Finde den Fehler“ mit den typischen Fehlern aus den Achtung-Kästen und Hinweise zum
-Nachschlagen im Lernpfad — und ein Lösungsblatt über eine Seite. Die Aufgaben zu den optionalen Abschnitten der zweiten Seite
+Nachschlagen im Lernpfad — und ein Lösungsblatt. Die Aufgaben zu den optionalen Abschnitten der zweiten Seite
 (Urknall, Weltbilder) stehen gestrichelt hinter allen Pflichtaufgaben.
 
 Setzen und Zeichnen übernimmt das Skript von ta-arbeitsblaetter.py. Jede Zahl einer Lösung entsteht hier aus den Angaben der
@@ -20,6 +21,8 @@ import json
 import math
 import pathlib
 import sys
+
+from mischen import auswahl
 
 HIER = pathlib.Path(__file__).resolve().parent
 ZIEL = "physik/klasse-9/kosmos-und-forschung"
@@ -253,7 +256,7 @@ def blatt1():
                + "<b>b)</b> Im Dezember ist δ = −23,4°: 90° − (50° + 23,4°) = " + w(16.6, "16,6", "mittag_c", m=50, q=-23.4) + "° (Abschnitt 3). "
                + "<b>c)</b> Der Mond steht meist über oder unter der Ebene der Erdbahn, sein Schatten geht an der Erde vorbei (Abschnitt 5). "
                + "<b>d)</b> Abend wird es, weil sich die Erde dreht. Der Umlauf dauert ein ganzes Jahr (Abschnitt 1).</p>")
-    return {"seite": "erde", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
+    return {"seite": "erde", "titel": titel, "seiten": [s1, s2], "loesung": [loesung]}
 
 
 # ════════════════ Blatt 2: Ein Blick ins Universum ════════════════
@@ -305,14 +308,45 @@ def abb_bahn(skala=1.0):
     return svg(62, 33, t, skala, data_abb="bahn")
 
 
+# Weg einer Kugel in einer schrägen Rinne (Aufgabe 6): gemessen, also nicht ganz genau 10 · t².
+ROLLEN = [(1, 10), (2, 41), (3, 89), (4, 161)]
+
+
+def abb_hypothesen(loesung=False, skala=1.0):
+    """Vier Messungen; auf dem Lösungsblatt dazu die Vorhersagen beider Hypothesen aus der ersten Messung."""
+    a = Achsen(12, 4.5, 56, 40, 0, 5, 0, 180)
+    t = a.gitter(1, 20, "Zeit in s", "Weg in cm", xfein=0.5, yfein=10)
+    if loesung:
+        y1 = ROLLEN[0][1]
+        t.append(a.zug([(x / 20, y1 * x / 20) for x in range(0, 101)], ORANGE, 0.35, data_kurve="proportional"))
+        t.append(a.zug([(x / 20, y1 * (x / 20) ** 2) for x in range(0, 85)], BLAU, 0.35, data_kurve="quadrat"))
+        t.append(text(a.X(4.95), a.Y(56), "Thomas", 2.6, ORANGE, "end"))
+        t.append(text(a.X(3.55), a.Y(150), "Petra", 2.6, BLAU, "end"))
+    for x, y in ROLLEN:
+        t.append(a.punkt(x, y, ROT, data_messpunkt=json.dumps([x, y])))
+    return svg(74, 53, t, skala, data_abb="hypothesen")
+
+
 def blatt2():
     titel = "Ein Blick ins Universum"
-    begriffe = ["Gesteinsplaneten", "Gasplaneten", "Eisriesen", "Gravitation", "Trägheit", "Lichtjahr", "Milchstraße", "Öffnung", "Weltraumteleskope", "Hauptzeit", "Supernova", "Weißer Zwerg"]
+    begriffe = ["Hypothese", "widerlegt", "Theorie", "sachgerecht", "adressatengerecht", "Gesteinsplaneten", "Gasplaneten", "Eisriesen", "Gravitation", "Trägheit", "Lichtjahr", "Milchstraße", "Öffnung", "Weltraumteleskope", "Hauptzeit", "Supernova", "Weißer Zwerg"]
     l1 = Lueckentext(["Merkur, Venus, Erde und Mars sind ", (28, "Gesteinsplaneten"), ", Jupiter und Saturn ", (22, "Gasplaneten"), ", Uranus und Neptun ", (18, "Eisriesen"), "."], begriffe)
     l2 = Lueckentext(["Ein Satellit flöge wegen seiner ", (16, "Trägheit"), " geradeaus; die ", (20, "Gravitation"), " lenkt ihn zur Erde."], begriffe)
     l3 = Lueckentext(["Ein ", (18, "Lichtjahr"), " ist der Weg, den Licht in einem Jahr zurücklegt. Unsere Galaxie heißt ", (22, "Milchstraße"), "."], begriffe)
     l4 = Lueckentext(["Wie viel Licht ein Fernrohr sammelt, bestimmt seine ", (16, "Öffnung"), ". Strahlung, die die Lufthülle zurückhält, messen ", (32, "Weltraumteleskope"), "."], begriffe)
     l5 = Lueckentext(["Den größten Teil seines Lebens verbringt ein Stern in der ", (18, "Hauptzeit"), ". Bei der Sonne bleibt am Ende ein ", (22, "Weißer Zwerg"), "; schwere Sterne explodieren als ", (18, "Supernova"), "."], begriffe)
+    l6 = Lueckentext(["Eine Vermutung, die man prüfen kann, heißt ", (20, "Hypothese"), ". Trifft ihre Vorhersage nicht ein, ist sie ", (18, "widerlegt"), ". Ein Modell, das viele Prüfungen bestanden hat, nennt man in der Physik ", (16, "Theorie"), "."], begriffe)
+    l7 = Lueckentext(["Ein Vortrag ist ", (22, "sachgerecht"), ", wenn alles stimmt und belegt ist, und ", (32, "adressatengerecht"), ", wenn das Publikum ihn versteht."], begriffe)
+    # Merkur und der vermutete Planet Vulkan: die Sätze stehen durcheinander, zugeordnet wird der Schritt.
+    vulkan = [("Hypothese", "Ein unbekannter Planet innerhalb der Merkurbahn zieht am Merkur."), ("Ergebnis", "Niemand findet ihn. Man braucht eine andere Erklärung."),
+              ("Beobachtung", "Die Bahn des Merkur dreht sich etwas schneller als berechnet."), ("Prüfung", "Jahrzehntelang sucht man bei Sonnenfinsternissen nach ihm."),
+              ("Vorhersage", "Man müsste ihn manchmal vor der Sonne vorbeiziehen sehen.")]
+    tab6a = '<table data-tabelle="vulkan">' + "".join(f'<tr><td style="text-align:left">{s}</td><td class="leer" style="width:42mm"></td></tr>' for _, s in vulkan) + "</table>"
+    tab6b = ('<table data-tabelle="rollen"><tr><th>Zeit in s</th>' + "".join(f'<td class="mitte">{x}</td>' for x, _ in ROLLEN) + '</tr><tr><th>gemessen in cm</th>' + "".join(f'<td class="mitte">{y}</td>' for _, y in ROLLEN)
+             + "</tr>" + "".join(f'<tr><th>{n}</th><td class="mitte">{ROLLEN[0][1]}</td><td class="leer"></td><td class="leer"></td><td class="leer"></td></tr>' for n in ("Thomas", "Petra")) + "</table>")
+    tab7 = ('<table data-tabelle="recherche">' + "".join(f'<tr><th style="width:52mm;text-align:left">{z}</th><td class="leer"></td></tr>' for z in
+            ["Thema und Leitfrage", "Quelle 1: Wer? Von wann?", "Quelle 2: Wer? Von wann?", "Der wichtigste Satz", "Eine Zahl und ein Vergleich dazu", "Woher weiß man das?", "Publikum und Form"]) + "</table>")
+    v9, s9 = 900, 149600000
     cm = 10
     eins = D_SONNE / cm
     mod = [("Erde", 12756, 149.6), ("Mars", 6792, 228.0), ("Jupiter", 142984, 778.5)]
@@ -329,7 +363,7 @@ def blatt2():
             + "".join(f'<tr><td>{n}</td><td class="mitte">{de(m, 1)}</td><td class="mitte">{de(l)}</td><td class="leer"></td><td class="leer"></td></tr>' for n, m, l in sterne) + "</table>")
     g7, v7 = 300, 3300
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5])
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5, l6, l7])
           + aufgabe(1, "Unser Sonnensystem im Maßstab", "sec-sonnensystem",
                     f"<p>In einem Modell ist die Sonne (Durchmesser 1.392.700 km) ein Ball mit {cm} cm Durchmesser.</p>"
                     + teil("a", "Für wie viele Kilometer steht 1 cm im Modell? Ergänze danach die Tabelle.") + linien(1) + tab1
@@ -358,18 +392,33 @@ def blatt2():
                     teil("a", "Bei der Sonne dauert die Hauptzeit 10 Milliarden Jahre. Ergänze die Tabelle.") + tab5
                     + teil("b", "Warum lebt Stern C am kürzesten, obwohl er am meisten Brennstoff hat?") + linien(2)
                     + teil("c", l5.blatt()))
-          + aufgabe(6, "Finde den Fehler", "sec-sonnensystem sec-gravitation sec-lichtjahr sec-teleskope sec-sterne",
+          + aufgabe(6, "Wie Physik zu Wissen kommt", "sec-erkenntnis",
+                    teil("a", l6.blatt())
+                    + teil("b", "Merkur und der Planet Vulkan: Schreibe zu jedem Satz, welcher Schritt das ist. Zur Auswahl stehen: " + auswahl([s for s, _ in vulkan]) + ".") + tab6a
+                    + '<div class="neben"><div>'
+                    + teil("c", f"Eine Kugel rollt aus der Ruhe eine Rinne hinunter, nach 1 s ist sie {ROLLEN[0][1]} cm weit. Thomas vermutet: Der Weg ist proportional zur Zeit. Petra vermutet: Der Weg wächst mit dem Quadrat der Zeit. Berechne aus der ersten Messung beide Vorhersagen und trage sie in Abb. 3 ein.") + tab6b
+                    + teil("d", "Welche Hypothese ist widerlegt? Was sagt die andere für 5 s voraus?") + linien(2)
+                    + '</div><div style="flex: 0 0 74mm">' + figur(abb_hypothesen(), "Abb. 3: vier Messungen") + "</div></div>"))
+    s3 = (aufgabe(7, "Recherchieren und vorstellen", "sec-vorstellen",
+                    teil("a", l7.blatt())
+                    + teil("b", f"Für einen Vortrag vor Großeltern: Wie viele Jahre würde ein Flug zur Sonne (149,6 Millionen km) ohne Pause dauern, wenn das Flugzeug {v9} km/h schnell ist? Schreibe den Satz auf, den du sagen würdest.") + linien(3)
+                    + teil("c", "Schreibe für eine Grundschulklasse um: „Beim Transit eines Exoplaneten sinkt der gemessene Lichtstrom des Sterns um etwa 1 %.“") + linien(2)
+                    + teil("d", "Dein Rechercheauftrag: Wähle im Lernpfad (Abschnitt 7) ein Thema und ein Publikum, suche zwei Quellen, die nicht voneinander abgeschrieben haben, und fülle die Karte aus.") + tab7)
+          + aufgabe(8, "Finde den Fehler", "sec-sonnensystem sec-gravitation sec-lichtjahr sec-teleskope sec-sterne sec-erkenntnis sec-vorstellen",
                     teil("a", "Johannes sagt: „In der Raumstation schwebt man, weil es dort keine Gravitation gibt.“") + linien(1)
                     + teil("b", "Simone meint: „Ein Lichtjahr ist die Zeit, die das Licht bis zu einem Stern braucht.“") + linien(1)
                     + teil("c", "Thomas rechnet: „20 cm Öffnung statt 10 cm, also doppelt so viel Licht.“") + linien(1)
-                    + teil("d", "Petra sagt: „Am Ende explodiert die Sonne und wird ein Schwarzes Loch.“") + linien(1))
-          + aufgabe(7, "Der Urknall", "sec-urknall",
+                    + teil("d", "Petra sagt: „Am Ende explodiert die Sonne und wird ein Schwarzes Loch.“") + linien(1)
+                    + teil("e", "Caroline sagt: „Newtons Theorie der Gravitation ist nur eine Theorie, also bloß eine Vermutung.“") + linien(1)
+                    + teil("f", "Michael schreibt für ein Plakat: „Schwarze Löcher saugen wie ein Staubsauger alles im Weltall auf.“") + linien(1))
+          + aufgabe(9, "Der Urknall", "sec-urknall",
                     teil("a", f"Je Million Lichtjahre Abstand entfernt sich eine Galaxie um 22 km/s schneller. Wie schnell entfernt sich eine in {g7} Millionen Lj Entfernung? Wie weit ist eine mit {v7} km/s entfernt?") + linien(2), optional=True)
-          + aufgabe(8, "Weltbilder", "sec-weltbilder",
+          + aufgabe(10, "Weltbilder", "sec-weltbilder",
                     teil("a", "Warum wandert der Mars von uns aus gesehen manchmal rückwärts? Antworte wie Kopernikus.") + linien(2), optional=True)
           + nachschlagen([
               ("Lernpfad „Ein Blick ins Universum“, Abschnitte 1 bis 3", "– Modell des Sonnensystems, Newtons Kanone, Leiter der Entfernungen", None),
-              ("Abschnitte 4 bis 7", "– Fernrohre, Leben der Sterne; optional Urknall und Weltbilder", None)],
+              ("Abschnitte 4 bis 7", "– Fernrohre, Leben der Sterne, Suche nach dem Neptun, Themen und Publikum für den Vortrag", None),
+              ("Abschnitte 8 und 9 (optional)", "– Urknall und Weltbilder", None)],
               "Nachschlagen und Ausprobieren im Lernpfad:"))
 
     # ---- Lösungsblatt ----
@@ -401,12 +450,28 @@ def blatt2():
                + f"-mal so groß; die Meldung ist falsch. <b>c)</b> Zum Beispiel: Wer sagt es? Welche Messung oder Quelle ist genannt? Wie alt ist die Meldung? <b>d)</b> {l4.loesung()}.</p>"
                + '<h2>Aufgabe 5</h2><div class="neben"><div><p><b>b)</b> Er hat 10-mal so viel Brennstoff wie die Sonne, verbraucht ihn aber 5000-mal so schnell. '
                + f"<b>c)</b> {l5.loesung()}.</p></div>" + '<div style="flex: 0 0 92mm"><table><tr><th>Stern</th><th>Hauptzeit</th><th>am Ende</th></tr>' + zeilen5 + "</table></div></div>"
-               + "<h2>Aufgabe 6</h2><p><b>a)</b> In 400 km Höhe ist die Gewichtskraft noch fast 90 % so groß wie am Boden. Man schwebt, weil Station und Menschen gemeinsam fallen (Abschnitt 2). "
+               )
+    sonne_a = s9 / v9 / 24 / 365.25
+    y1 = ROLLEN[0][1]
+    zeile6 = lambda n, art, hoch: f"<tr><th>{n}</th><td>{y1}</td>" + "".join(f"<td>{w(y1 * x ** hoch, de(y1 * x ** hoch, 0), art, y=y1, f=x)}</td>" for x, _ in ROLLEN[1:]) + "</tr>"
+    loesung2 = (f'<h2>Aufgabe 6</h2><div class="neben"><div><p><b>a)</b> {l6.loesung()}. <b>b)</b> ' + ", ".join(s for s, _ in vulkan)
+               + ". Danach beginnt der Weg von vorn: 1915 erklärt Einsteins neue Theorie die Drehung ohne zusätzlichen Planeten. "
+               + "<b>c)</b> Thomas: 1 s → 10 cm, also 2-mal, 3-mal, 4-mal so viel. Petra: 2 · 2, 3 · 3, 4 · 4-mal so viel.</p>"
+               + '<table data-tabelle="rollen"><tr><th>Zeit in s</th>' + "".join(f"<td>{x}</td>" for x, _ in ROLLEN) + "</tr>" + zeile6("Thomas", "proportional", 1) + zeile6("Petra", "quadrat", 2) + "</table>"
+               + f"<p><b>d)</b> Thomas’ Hypothese ist widerlegt: Nach 4 s misst man {ROLLEN[3][1]} cm, nicht 40 cm. Petras Vorhersagen treffen bis auf die Messungenauigkeit ein. Für 5 s sagt sie {y1} cm · 5 · 5 = " + w(y1 * 25, de(y1 * 25, 0), "quadrat", y=y1, f=5)
+               + ' cm voraus.</p></div><div style="flex: 0 0 74mm">' + figur(abb_hypothesen(True), "orange proportional, blau Quadrat der Zeit") + "</div></div>"
+               + f"<h2>Aufgabe 7</h2><p><b>a)</b> {l7.loesung()}. <b>b)</b> {gross(s9)} km : {v9} km/h ≈ {gross(s9 / v9)} h ≈ {gross(s9 / v9 / 24)} Tage ≈ " + w(sonne_a, de(sonne_a, 0), "flug_a", v=v9, mio=149.6)
+               + " Jahre. Zum Beispiel: „Wer am Tag der Geburt eurer Enkelin losfliegt, kommt erst zu ihrem 19. Geburtstag an.“ "
+               + "<b>c)</b> Zum Beispiel: „Manchmal fliegt ein Planet vor seinem Stern vorbei. Dann ist der Stern ein kleines bisschen dunkler. So findet man Planeten, die man gar nicht sehen kann.“ Fachwörter und Prozente fallen weg, falsch wird nichts. "
+               + "<b>d)</b> Gut ist die Karte, wenn die Leitfrage eine Frage ist, beide Quellen mit Namen und Datum genannt sind, sie in der wichtigsten Zahl übereinstimmen und jemand aus dem Publikum den Satz versteht (Abschnitt 7).</p>"
+               + "<h2>Aufgabe 8</h2><p><b>a)</b> In 400 km Höhe ist die Gewichtskraft noch fast 90 % so groß wie am Boden. Man schwebt, weil Station und Menschen gemeinsam fallen (Abschnitt 2). "
                + "<b>b)</b> Ein Lichtjahr ist eine Länge: der Weg des Lichts in einem Jahr (Abschnitt 3). <b>c)</b> Es kommt auf die Fläche an: 20 : 10 = 2, also 2 · 2 = " + w(4, "4", "licht", D1=20, D2=10)
-               + "-mal so viel (Abschnitt 4). <b>d)</b> Dafür ist die Sonne zu leicht. Sie wird ein Roter Riese und endet als Weißer Zwerg (Abschnitt 5).</p>"
-               + f"<h2>Aufgabe 7 {opt}</h2><p><b>a)</b> 22 km/s · {g7} = " + w(22 * g7, de(22 * g7, 0), "hubble", mio=g7) + f" km/s; {v7} km/s : 22 km/s = " + w(v7 / 22, de(v7 / 22, 0), "hubble_d", v=v7) + ", also 150 Millionen Lj.</p>"
-               + f"<h2>Aufgabe 8 {opt}</h2><p><b>a)</b> Die Erde läuft innen und schneller. Alle gut zwei Jahre überholt sie den Mars; dabei dreht sich unsere Blickrichtung einige Wochen lang zurück, obwohl er gleichmäßig weiterläuft.</p>")
-    return {"seite": "universum", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
+               + "-mal so viel (Abschnitt 4). <b>d)</b> Dafür ist die Sonne zu leicht. Sie wird ein Roter Riese und endet als Weißer Zwerg (Abschnitt 5). "
+               + "<b>e)</b> In der Physik ist eine Theorie ein Modell, das viele Prüfungen bestanden hat; mit Newtons Theorie wurde der Neptun gefunden. Die bloße Vermutung heißt Hypothese (Abschnitt 6, Achtung-Kasten). "
+               + "<b>f)</b> Falsch vereinfacht: Aus der Ferne zieht ein Schwarzes Loch nicht stärker als ein Stern mit derselben Masse. Nur wer ihm sehr nahe kommt, entkommt nicht mehr (Abschnitt 7, Achtung-Kasten).</p>"
+               + f"<h2>Aufgabe 9 {opt}</h2><p><b>a)</b> 22 km/s · {g7} = " + w(22 * g7, de(22 * g7, 0), "hubble", mio=g7) + f" km/s; {v7} km/s : 22 km/s = " + w(v7 / 22, de(v7 / 22, 0), "hubble_d", v=v7) + ", also 150 Millionen Lj.</p>"
+               + f"<h2>Aufgabe 10 {opt}</h2><p><b>a)</b> Die Erde läuft innen und schneller. Alle gut zwei Jahre überholt sie den Mars; dabei dreht sich unsere Blickrichtung einige Wochen lang zurück, obwohl er gleichmäßig weiterläuft.</p>")
+    return {"seite": "universum", "titel": titel, "seiten": [s1, s2, s3], "loesung": [loesung, loesung2]}
 
 
 def main():
@@ -417,7 +482,7 @@ def main():
     liste = []
     for k, bau in enumerate(BLAETTER, start=1):
         b = bau()
-        for name, seiten, loesung in ((f"arbeitsblatt-kf{k}.html", b["seiten"], False), (f"arbeitsblatt-kf{k}-loesung.html", [b["loesung"]], True)):
+        for name, seiten, loesung in ((f"arbeitsblatt-kf{k}.html", b["seiten"], False), (f"arbeitsblatt-kf{k}-loesung.html", b["loesung"], True)):
             (aus / name).write_text(dokument(("Lösungen – " if loesung else "") + b["titel"], seiten, loesung), encoding="utf-8")
             ziel = f'{ZIEL}/{b["seite"]}-arbeitsblatt{"-loesung" if loesung else ""}.pdf'
             liste.append(f"{name}|{ziel}")
