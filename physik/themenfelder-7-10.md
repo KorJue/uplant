@@ -7,7 +7,14 @@ ihrer Reihenfolge (CLAUDE.md, § 5, „Physikseiten“).
 
 Was das Bild **nicht** sagt: welche Klassenstufe welches Themenfeld behandelt. Das legt der Projektinhaber fest (18. und
 25.12.2026): TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 in Klasse 10; für TF 9 bis TF 12
-steht die Klasse noch aus. Der Lehrplan selbst war aus dieser Umgebung nicht abrufbar.
+steht die Klasse noch aus. Auch der Lehrplan nennt keine Klassenstufen, nur Lernjahre: TF 1–4 im ersten, TF 5–8 im zweiten,
+TF 9–12 im dritten (S. 192–194).
+
+**Was der Lehrplan verlangt**, steht seit dem 27.12.2026 als Auszug in [`lehrplan-7-10.md`](lehrplan-7-10.md) (Vorgabe des
+Projektinhabers: für die Arbeit verwenden): je Themenfeld Kompetenzen, Teilkonzepte und Fachbegriffe, dazu der Abgleich mit den
+gebauten Einheiten. Dieses Verzeichnis sagt, wie eine Einheit gegliedert ist, der Lehrplan, was sie leisten muss. Wo das Schulbuch
+Stoff an anderer Stelle hat als der Lehrplan (Rampe, Hebel und Flaschenzug in TF 4 statt TF 10, die Stromstärke in TF 6 statt TF 9),
+folgen die Seiten dem Schulbuch, und die Hinweise für Lehrkräfte sagen es.
 
 Jedes Kapitel endet mit **Grundwissen**, **Überprüfe dich selbst** und **Basiskonzepte**. Neben den Lernseiten gibt es
 **Methode**-Seiten (Arbeitsweisen) und **Blickpunkt**-Seiten (Anwendung, Vertiefung). Ein ▣ markiert Einträge, die im
@@ -33,8 +40,8 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 11 | Sensoren | 11. Sensoren im Alltag | offen | — |
 | TF 12 | Experimentieren / praxisbezogene Anwendung | 12. Praxis und Forschung | offen | — |
 
-TF 4 heißt im Lehrplan „Dynamische Phänomene — Bewegungsänderungen“ (Basiskonzept Wechselwirkung); so nennen es die Hinweise für
-Lehrkräfte der Einheit.
+TF 4 heißt im Lehrplan „Dynamische Phänomene — Bewegungsänderungen im Basiskonzept Wechselwirkung“. Die Hinweise für Lehrkräfte nennen
+jedes Themenfeld mit Titel, Untertitel und Seiten des Lehrplans; `tests/physik/test-lehrplan.js` vergleicht sie mit dem Auszug.
 
 ---
 
@@ -143,7 +150,7 @@ Grundwissen (238) · Überprüfe dich selbst (240) · Basiskonzepte (241)
 > „Arbeiten mit der Nuklidkarte“ ist ein eigener Abschnitt (Zerfallsgleichungen und Nuklidkarte), der Blickpunkt „Atommodelle“ steckt
 > im Streuversuch, „Natürliche und zivilisatorische Strahlung“ auf der Dosisleiter und „Strahlenmedizin“ beim Strahlenschutz,
 > „Bindungsenergie“ als Hinweis bei der Kernfusion, „Nutzung der Kernenergie“ im Abschnitt Kraftwerk und Abfall. „Bausteine der
-> Materie“ (Quarks) fehlt: Es geht über den Lehrplan der Klasse 9 hinaus.
+> Materie“ (Quarks) fehlt: Der Lehrplan nennt sie nicht.
 >
 > **Abweichungen im zweiten Kapitel** (Vorgabe des Projektinhabers, 19.12.2026): Die Strahlenschäden sind drei Abschnitte —
 > Energiedosis und Äquivalenzdosis, Früh- und Spätschäden, Strahlenschutz —, und sie stehen seit dem 23.12.2026 am Ende des **ersten**
