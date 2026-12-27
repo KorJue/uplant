@@ -15,7 +15,7 @@
 const { neuerBericht } = require("../lib/pruefen");
 const { setzeRegler } = require("../lib/seite");
 const { pruefeAufgabe } = require("../lib/aufgaben");
-const { nahe, z, r2, trifft, lies, welt, weltY, pfad, pkt, rolle, kasten, waehle, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
+const { nahe, z, r2, trifft, lies, rollen, welt, weltY, pfad, pkt, rolle, kasten, waehle, pruefeQuizze, pruefeGeruest, fuehreAus } = require("../lib/physik");
 
 const bericht = neuerBericht();
 const { pruefe } = bericht;
@@ -154,7 +154,39 @@ async function flaschenzug(page) {
   pruefe(bsp.includes("2400 N : 6 = 400 N") && bsp.includes("s = 6 · 5 m = 30 m") && bsp.includes("400 N · 30 m = 12.000 J = 2400 N · 5 m") && 2400 / 6 === 400 && 400 * 30 === 2400 * 5, "Flaschenzug: das Beispiel rechnet falsch");
 }
 
-// ════════════════ 5. Anhalteweg (optional) ════════════════
+// ════════════════ 5. Kraft und Energie ════════════════
+
+// Eigene Rechnung über die Bewegung statt über die Energie: a = (F − F_R) : m beim Ziehen, a = −F_R : m danach, und die
+// Bewegungsenergie aus Masse und Geschwindigkeit, ½ · m · v² — die Formel, die die Seite nicht benutzt.
+async function energie(page) {
+  const mass = 10;
+  for (const [Fw, Rw] of [[40, 10], [60, 10], [45, 25], [35, 15], [30, 20]]) for (const kw of [0, 3, 8, 13, 20]) {
+    const F = await setzeRegler(page, "en-f", Fw), R = await setzeRegler(page, "en-fr", Rw), k = await setzeRegler(page, "en-t", kw), wo = `Energie F = ${F}, F_R = ${R}, Schritt ${k}`;
+    const aZug = (F - R) / mass, v0q = 2 * aZug * 2, halt = 2 + v0q / (2 * (R / mass));
+    const s = k <= 8 ? k / 4 : 2 + ((halt - 2) * (k - 8)) / 12, vq = Math.max(0, s <= 2 ? 2 * aZug * s : v0q - 2 * (R / mass) * (s - 2));
+    const eb = 0.5 * mass * vq, rein = F * Math.min(s, 2), innen = rein - eb;
+    const wl = welt(await lies(page, "#en-mount")), o = await rollen(page, "#en-mount"), eins = (q) => (o[q] || [])[0], L = (q) => { const l = eins(q); return l ? l.x2 - l.x1 : null; };
+    pruefe(nahe(wl.X(eins("kiste").x), s, 0.02) && nahe(wl.X(eins("ort").x1), s, 0.02) && nahe(wl.X(eins("loslassen").x1), 2, 0.02), `${wo}: die Kiste steht bei ${wl.X(eins("kiste").x).toFixed(2)} m, nachgerechnet ${s.toFixed(2)} m`);
+    pruefe(k > 0 && k < 8 ? nahe(L("zug"), F, 0.05) : L("zug") === null, `${wo}: der Pfeil der Zugkraft stimmt nicht`);
+    pruefe(k > 0 && k < 20 ? nahe(L("reibung"), -R, 0.05) : L("reibung") === null, `${wo}: der Pfeil der Reibung stimmt nicht`);
+    pruefe(vq > 0.05 ? nahe(L("v") / 9, Math.sqrt(vq), 0.01) : L("v") === null, `${wo}: der Geschwindigkeitspfeil stimmt nicht`);
+    const flaecheJ = (q) => { const e = eins(q); return e ? (e.width / wl.sx) * (e.height / Math.abs(wl.sy)) : 0; };
+    pruefe(nahe(flaecheJ("flaeche-zug"), rein, 0.3) && nahe(flaecheJ("flaeche-reibung"), innen, 0.3), `${wo}: die Flächen im Diagramm sind nicht ${rein.toFixed(1)} J und ${innen.toFixed(1)} J groß`);
+    const [bz, bi, bb] = ["balken-zug", "balken-innen", "balken-bewegung"].map(eins);
+    pruefe(nahe(bz.width / 3.7, rein, 0.05) && nahe(bi.width / 3.7, innen, 0.05) && nahe(bb.width / 3.7, eb, 0.05) && nahe(bi.width + bb.width, bz.width, 0.01) && nahe(bb.x, bi.x + bi.width, 0.02) && bi.x === bz.x, `${wo}: die Energiebalken stimmen nicht`);
+    const B = (q) => rolle(page, "#en-bilanz", q);
+    pruefe(trifft(await B("rein"), rein, 2) && trifft(await B("innen"), innen, 2) && nahe(z(await B("bewegung")), eb, 0.011), `${wo}: die Bilanz stimmt nicht`);
+    const fres = await B("fres");
+    pruefe(k === 0 || k === 20 ? fres === null : trifft(fres, k < 8 ? F - R : R, 0), `${wo}: die resultierende Kraft stimmt nicht`);
+    if (k === 20) pruefe(nahe(eins("flaeche-zug").width * eins("flaeche-zug").height, eins("flaeche-reibung").width * eins("flaeche-reibung").height, 0.5), `${wo}: beim Stillstand sind die Flächen nicht gleich groß`);
+  }
+  const bsp = await kasten(page, "sec-energie");
+  pruefe(bsp.includes("40 N · 2 m = 80 J") && bsp.includes("10 N · 2 m = 20 J") && bsp.includes("60 J : 10 N = 6 m") && bsp.includes("10 N · 8 m = 80 J") && 40 * 2 - 10 * 2 === 60 && 10 * (2 + 6) === 40 * 2, "Energie: das Beispiel rechnet falsch");
+  const tab = await page.evaluate(() => [...document.querySelectorAll("#sec-energie .wissen-box tr")].map((r) => r.innerText.replace(/\s+/g, " ").trim()));
+  pruefe(tab.some((r) => /^Einheit Newton \(N\) Joule \(J\)/.test(r)) && tab.some((r) => /^Richtung ja.* nein$/.test(r)) && tab.some((r) => /speichern nein.* ja/.test(r)), "Energie: die Gegenüberstellung von Kraft und Energie stimmt nicht");
+}
+
+// ════════════════ 6. Anhalteweg (optional) ════════════════
 
 async function autofahren(page) {
   for (const str of ["trocken", "nass"]) {
@@ -185,11 +217,12 @@ async function autofahren(page) {
 
 async function quizze(page) {
   const zahlIn = (o) => z((o.match(/[\d,.]+/) || [""])[0]);
-  await pruefeQuizze(page, pruefe, 5, {
+  await pruefeQuizze(page, pruefe, 6, {
     "quiz-schiefe-ebene": (o) => nahe(zahlIn(o), (800 * 1) / 4, 1e-9),
     "quiz-arbeit": (o) => /bleibt gleich/.test(o) && /viermal so weit/.test(o),
     "quiz-hebel": (o) => nahe(zahlIn(o), (400 * 1.5) / 300, 1e-9),
     "quiz-flaschenzug": (o) => nahe(zahlIn(o), 4 * 2, 1e-9),
+    "quiz-energie": (o) => /innerer Energie/.test(o) && /wärmer/.test(o),
     "quiz-autofahren": (o) => /vervierfacht/.test(o),
   });
 }
@@ -197,10 +230,10 @@ async function quizze(page) {
 // ════════════════ Übungsaufgaben ════════════════
 
 // Gemessen mit werkzeug-streuung.js (UPLANT_ZUEGE=20): verschieden in 200 Würfen und geschätzte Größe des Vorrats —
-// E1 147/200 (n ≈ 306), E2 74/200 (n ≈ 81), M1 164/200 (n ≈ 485), M2 57/200 (n ≈ 59), S1 141/200 (n ≈ 267), S2 150/200 (n ≈ 329),
-// K1 115/200 (n ≈ 162), K2 50/200 (n ≈ 51).
+// E1 152/200 (n ≈ 346), E2 72/200 (n ≈ 78), E3 186/200 (n ≈ 1355), M1 159/200 (n ≈ 417), M2 56/200 (n ≈ 58), M3 171/200 (n ≈ 618),
+// S1 141/200 (n ≈ 267), S2 152/200 (n ≈ 346), S3 154/200 (n ≈ 364), K1 114/200 (n ≈ 159), K2 50/200 (n ≈ 51), K3 150/200 (n ≈ 329).
 const RUNDEN = 20;
-const SCHRANKE = [15, 12, 16, 11, 15, 15, 14, 10];
+const SCHRANKE = [15, 12, 17, 16, 11, 16, 15, 15, 15, 14, 10, 15];
 const TOL = 0.0051;
 async function aufgaben(page) {
   const auf = [
@@ -216,6 +249,12 @@ async function aufgaben(page) {
       const masse = Number(m[1]), h = z(m[2]);
       return { richtig: r2(masse * G * h), toleranz: TOL, falsch: [[masse * h, "Masse mal Höhe"], [masse * G, "Das ist die Gewichtskraft"], [(masse * G) / h, "Geteilt statt malgenommen"]] };
     }],
+    ["E3 Energie beim Schieben", (f) => {
+      const m = f.match(/\((\d+) kg\) mit gleichbleibender Geschwindigkeit ([\d,]+) m weit über den Boden\. Die Gleitreibung beträgt (\d+) N/);
+      if (!m) return null;
+      const masse = Number(m[1]), s = z(m[2]), R = Number(m[3]);
+      return { richtig: r2(R * s), toleranz: TOL, falsch: [[masse * G * s, "rechnet man beim Heben"], [R / s, "Geteilt statt malgenommen"], [R, "Das ist die Reibungskraft"]] };
+    }],
     ["M1 Hebelgesetz", (f) => {
       const m = f.match(/die mit (\d+) N drückt\. Die Last greift (\d+) cm vom Drehpunkt an, die Hand (\d+) cm/);
       if (!m) return null;
@@ -227,6 +266,13 @@ async function aufgaben(page) {
       if (!m) return null;
       const n = Number(m[1]), masse = Number(m[2]);
       return { richtig: r2((masse * G) / n), toleranz: TOL, falsch: [[masse * G, "die ganze Gewichtskraft"], [masse / n, "Die Masse ist keine Kraft"], [masse * G * n, "Malgenommen statt geteilt"]] };
+    }],
+    ["M3 Eisstock", (f) => {
+      const m = f.match(/Bewegungsenergie von (\d+) J; auf dem Eis bremst ihn eine Reibungskraft von ([\d,]+) N/);
+      if (!m) return null;
+      const E = Number(m[1]), R = z(m[2]);
+      return { richtig: r2(E / R), toleranz: TOL, falsch: [[E * R, "Malgenommen statt geteilt"], [R / E, "Bruch umgedreht"], [E - R, "nicht voneinander abziehen"]],
+        pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `M3: keine Probe — „${frage}“`) };
     }],
     ["S1 Rampenlänge", (f) => {
       const m = f.match(/höchstens (\d+) N ziehen\. .*Gewichtskraft (\d+) N\) ohne Reibung über eine Rampe auf ([\d,]+) m Höhe/);
@@ -241,6 +287,12 @@ async function aufgaben(page) {
       const a2 = Number(m[1]), a1 = Number(m[2]), hl = z(m[4]);
       return { richtig: r2((hl * a1) / a2), toleranz: TOL, falsch: [[(hl * a2) / a1, "Verhältnis umgedreht"], [hl, "nicht gleich weit"], [hl * (a1 - a2), "wie die Arme"]] };
     }],
+    ["S3 Bewegungsenergie", (f) => {
+      const m = f.match(/aus der Ruhe ([\d,]+) m weit mit (\d+) N; die Gleitreibung bremst mit (\d+) N/);
+      if (!m) return null;
+      const s = z(m[1]), F = Number(m[2]), R = Number(m[3]);
+      return { richtig: r2(F * s - R * s), toleranz: TOL, falsch: [[F * s, "die ganze übertragene Energie"], [R * s, "der zu innerer Energie wird"], [(F + R) * s, "abziehen, nicht addieren"], [F - R, "resultierende Kraft in Newton"]] };
+    }],
     ["K1 Arbeit über die Rampe", (f) => {
       const m = f.match(/Fass \((\d+) kg\) ohne Reibung über eine ([\d,]+) m lange Rampe auf eine ([\d,]+) m hohe Ladefläche/);
       if (!m) return null;
@@ -254,6 +306,13 @@ async function aufgaben(page) {
       return { richtig: n, toleranz: 0.01, falsch: [[Math.floor(q) === n ? NaN : Math.floor(q), "Abgerundet"], [Math.ceil(masse / Fmax) === n ? NaN : Math.ceil(masse / Fmax), "Die Masse ist keine Kraft"], [n + 1, "Zugseil"]],
         pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck) && (masse * G) / n <= Fmax && (masse * G) / (n - 1) > Fmax, `K2: ${n} Seilstücke sind nicht die kleinste Zahl, oder die Probe fehlt — „${frage}“`) };
     }],
+    ["K3 Loslassen und rutschen", (f) => {
+      const m = f.match(/aus der Ruhe ([\d,]+) m weit mit (\d+) N und lässt sie dann los\. Die Gleitreibung beträgt die ganze Zeit (\d+) N/);
+      if (!m) return null;
+      const s = z(m[1]), F = Number(m[2]), R = Number(m[3]), ganz = (F * s) / R;
+      return { richtig: r2(ganz - s), toleranz: TOL, falsch: [[ganz, "Das ist der ganze Weg"], [(F * s) / (F - R), "allein die Reibung"], [(F - R) * s, "Das ist die Bewegungsenergie"], [s, "genau doppelt so groß"]],
+        pruefe: (frage, rueck) => pruefe(/Probe:/.test(rueck), `K3: keine Probe — „${frage}“`) };
+    }],
   ];
   for (let i = 0; i < auf.length; i++) {
     const [name, deute] = auf[i];
@@ -263,13 +322,13 @@ async function aufgaben(page) {
 
 // ════════════════ Gerüst ════════════════
 
-const ABSCHNITTE = ["sec-schiefe-ebene", "sec-arbeit", "sec-hebel", "sec-flaschenzug", "sec-autofahren"];
+const ABSCHNITTE = ["sec-schiefe-ebene", "sec-arbeit", "sec-hebel", "sec-flaschenzug", "sec-energie", "sec-autofahren"];
 async function geruest(page) {
   await pruefeGeruest(page, pruefe, {
-    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 5, brot: "3. Werkzeuge erleichtern die Arbeit",
+    seite: SEITE, abschnitte: ABSCHNITTE, ziele: 6, brot: "3. Werkzeuge erleichtern die Arbeit",
     einheit: "dynamische-prozesse", einheitKarte: "2. Dynamische Prozesse", praefix: "dp",
     karten: [["physik/klasse-8/dynamische-prozesse/index.html", "kraftwandler.html", "3. Werkzeuge erleichtern die Arbeit"]],
-    formeln: ["W = F · s", "1 J = 1 N · m", "F1 · a1 = F2 · a2", "s = n · h", "Goldene Regel der Mechanik", "Schiefe Ebene, goldene Regel und Arbeit", "Rollen und Flaschenzug"],
+    formeln: ["W = F · s", "1 J = 1 N · m", "F1 · a1 = F2 · a2", "s = n · h", "Goldene Regel der Mechanik", "Schiefe Ebene, goldene Regel und Arbeit", "Rollen und Flaschenzug", "Kraft und Energie", "ΔE = F · s"],
     optional: ["sec-autofahren"], optionalKaesten: ["Videoanalyse", "Anhalteweg"],
     nurOptional: /Anhalteweg|Bremsweg|Reaktionsweg|Videoanalyse/,
     groessen: [
@@ -281,6 +340,8 @@ async function geruest(page) {
       ["n", /Ein Werkzeug teilt die Kraft durch n/],
       ["a2", /im Abstand a2 vom Drehpunkt/],
       ["a1", /im Abstand a1 — dem Kraftarm/],
+      ["innere Energie", /Diese Energie heißt innere Energie/],
+      ["ΔE", /überträgt sie die Energie\s+ΔE = F · s/],
     ],
   });
   // Kein Vorgriff auf Klasse 9: Die Kraft an der schiefen Ebene ist ein Messergebnis, keine Kräftezerlegung.
@@ -289,6 +350,6 @@ async function geruest(page) {
 }
 
 fuehreAus(bericht, SEITE, [
-  ["geruest", geruest], ["schiefeEbene", schiefeEbene], ["arbeit", arbeit], ["hebel", hebel], ["flaschenzug", flaschenzug], ["autofahren", autofahren],
+  ["geruest", geruest], ["schiefeEbene", schiefeEbene], ["arbeit", arbeit], ["hebel", hebel], ["flaschenzug", flaschenzug], ["energie", energie], ["autofahren", autofahren],
   ["quizze", quizze], ["aufgaben", aufgaben],
 ], ".dp-kurve, .dp-achse, .dp-pfeil, .dp-sekante, .dp-seil");

@@ -234,9 +234,9 @@ def abb_hooke(punkte=None, D=None, skala=1.0):
 
 def blatt2():
     g = ortsfaktoren()
-    titel = "Wie Kräfte wirken – Trägheit, Kraft, Reibung, Gewichtskraft und Wechselwirkung"
+    titel = "Wie Kräfte wirken – Trägheit, Kraft, Reibung, Gewichtskraft, Wechselwirkung und Felder"
     begriffe = ["Trägheit", "Masse", "Newton", "Federkonstante", "proportional", "Haftreibung", "Gleitreibung", "Rollreibung",
-                "Gewichtskraft", "Ortsfaktor", "resultierende Kraft", "Kräftegleichgewicht", "Wechselwirkungsprinzip"]
+                "Gewichtskraft", "Ortsfaktor", "resultierende Kraft", "Kräftegleichgewicht", "Wechselwirkungsprinzip", "Magnetfeld", "Gravitationsfeld"]
     l1 = Lueckentext(["Ein Körper bleibt in Ruhe oder bewegt sich gleichförmig geradeaus weiter, solange keine Kraft auf ihn wirkt. Diese Eigenschaft heißt ",
                       (22, "Trägheit"), ". Wie träge ein Körper ist, gibt seine ", (18, "Masse"), " in kg an."], begriffe)
     l2 = Lueckentext(["Die Verlängerung einer Feder ist ", (24, "proportional"), " zur Kraft; der Quotient F : s heißt ", (28, "Federkonstante"), "."], begriffe)
@@ -245,6 +245,7 @@ def blatt2():
     l5 = Lueckentext(["Die Erde zieht jeden Körper mit seiner ", (26, "Gewichtskraft"), " F = m · g an; g heißt ", (22, "Ortsfaktor"), "."], begriffe)
     l6 = Lueckentext(["Mehrere Kräfte ersetzt man durch die ", (32, "resultierende Kraft"), ". Ist sie null, herrscht ", (32, "Kräftegleichgewicht"), "."], begriffe)
     l7 = Lueckentext(["Nach dem ", (40, "Wechselwirkungsprinzip"), " sind die Kräfte zweier Körper aufeinander gleich groß und entgegengesetzt."], begriffe)
+    l8 = Lueckentext(["Ohne Berührung wirken Felder: Um einen Magneten besteht ein ", (20, "Magnetfeld"), ", um jeden Körper mit Masse ein ", (26, "Gravitationsfeld"), "."], begriffe)
 
     # 2: Messreihe Feder
     D2 = 0.25
@@ -264,11 +265,14 @@ def blatt2():
     k6 = (300, 200)
     # 7: Wechselwirkung
     w7 = dict(m1=80, m2=40, F=160, dt=0.5)
-    # 8: Finde den Fehler
+    # 8: Felder
+    w8 = dict(m1=0.4, a1=0.9, m2=0.3)
+    g8 = dict(m=80, gh=8.69)
+    # 9: Finde den Fehler
     f8 = dict(L0=10, L=14, F=2)
     m8 = 50
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5, l6, l7])
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l1, l2, l3, l4, l5, l6, l7, l8])
           + aufgabe(1, "Im bremsenden Bus", "sec-traegheit",
                     "<p>Ein Bus bremst kräftig. Ein Ball, der auf dem glatten Boden liegt, rollt nach vorn.</p>"
                     + teil("a", l1.blatt())
@@ -287,8 +291,11 @@ def blatt2():
           + aufgabe(4, "Reibung an einer Kiste", "sec-reibung",
                     f"<p>Eine Kiste ({r4['m']} kg) haftet bis zu einer Zugkraft von {r4['haft']} N; rutscht sie, bremst die Gleitreibung mit {r4['gleit']} N.</p>"
                     + teil("a", "Petra zieht mit 15 N. Was geschieht? Wie groß ist die Reibungskraft?") + linien(2)
-                    + teil("b", "Petra zieht mit 25 N. Berechne die resultierende Kraft und die Beschleunigung.") + linien(3)
-                    + teil("c", l4.blatt())))
+                    + teil("b", "Petra zieht mit 25 N. Berechne die resultierende Kraft und die Beschleunigung.") + linien(2)
+                    + teil("c", l4.blatt()))
+          + '<div class="merke"><p><b>Merke:</b> Kraft F in Newton (N), dargestellt als Pfeil. Hookesches Gesetz F = D · s. Grundgleichung F = m · a, also 1 N = 1 kg · m/s². '
+            'Gewichtskraft F<sub>G</sub> = m · g (Erde: 9,81 N/kg). Reibung: Haftreibung &gt; Gleitreibung &gt; Rollreibung. '
+            'Wechselwirkung: Die Kräfte zweier Körper aufeinander sind gleich groß und entgegengesetzt — sie greifen an verschiedenen Körpern an, auch wenn ein Feld sie überträgt.</p></div>')
 
     tab5 = ('<table data-tabelle="ortsfaktor"><tr><th>Ort</th>' + "".join(f'<td class="mitte">{o}</td>' for o in g) + "</tr>"
             '<tr><th>g in N/kg</th>' + "".join(f'<td class="mitte">{de(x, 2)}</td>' for x in g.values()) + "</tr>"
@@ -303,22 +310,24 @@ def blatt2():
                     + teil("b", "Eine Kraft von 300 N zieht nach rechts, eine von 400 N nach oben. Zeichne das Kräfteparallelogramm in Abb. 2 (1 Kästchen ≙ 100 N) und miss die resultierende Kraft.") + linien(1)
                     + teil("c", l6.blatt()) + '</div><div style="flex: 0 0 52mm">'
                     + figur(kaestchen(50, 34, 9, NY, "parallelogramm"), "Abb. 2: Kästchenfeld") + "</div></div>")
-          + '<div class="merke"><p><b>Merke:</b> Kraft F in Newton (N), dargestellt als Pfeil. Hookesches Gesetz F = D · s. Grundgleichung F = m · a, also 1 N = 1 kg · m/s². '
-            'Gewichtskraft F<sub>G</sub> = m · g (Erde: 9,81 N/kg). Reibung: Haftreibung &gt; Gleitreibung &gt; Rollreibung. '
-            'Wechselwirkung: Die Kräfte zweier Körper aufeinander sind gleich groß und entgegengesetzt — sie greifen an verschiedenen Körpern an.</p></div>'
           + aufgabe(7, "Abstoßen auf Skateboards", "sec-wechselwirkung",
                     f"<p>Michael ({w7['m1']} kg) und Petra ({w7['m2']} kg) stehen auf Skateboards und stoßen sich {de(w7['dt'], 1)} s lang mit {w7['F']} N voneinander ab.</p>"
-                    + teil("a", "Mit welcher Kraft drückt Petra auf Michael?") + linien(2)
+                    + teil("a", "Mit welcher Kraft drückt Petra auf Michael?") + linien(1)
                     + teil("b", "Berechne für beide die Beschleunigung und die Geschwindigkeit nach dem Abstoßen.") + linien(3)
                     + teil("c", l7.blatt()))
-          + aufgabe(8, "Finde den Fehler", "sec-kraft-messen sec-gewichtskraft sec-wechselwirkung",
-                    teil("a", f"Eine {f8['L0']} cm lange Feder ist mit {f8['F']} N {f8['L']} cm lang. Caroline rechnet D = {f8['F']} N : {f8['L']} cm ≈ {de(f8['F'] / f8['L'], 2)} N/cm.") + linien(2)
-                    + teil("b", f"Thomas sagt: „Ich wiege {m8} kg, also ist meine Gewichtskraft {m8} kg.“") + linien(2)
-                    + teil("c", "Johannes meint: „Beim Zusammenstoß übt der schwere Lkw die größere Kraft auf das kleine Auto aus.“") + linien(2))
+          + aufgabe(8, "Kräfte ohne Berührung", "sec-felder",
+                    teil("a", f"Zwei Wagen tragen Magnete, die sich anziehen. Nach dem Loslassen wird Wagen 1 ({de(w8['m1'], 1)} kg) anfangs mit {de(w8['a1'], 1)} m/s² beschleunigt. Welche Kraft wirkt auf Wagen 2 ({de(w8['m2'], 1)} kg), und wie groß ist seine Beschleunigung?") + linien(2)
+                    + teil("b", f"In 400 km Höhe ist das Gravitationsfeld der Erde noch {de(g8['gh'], 2)} N/kg stark. Welche Gewichtskraft hat dort ein Astronaut ({g8['m']} kg)? Vergleiche mit dem Erdboden.") + linien(1)
+                    + teil("c", l8.blatt()))
+          + aufgabe(9, "Finde den Fehler", "sec-kraft-messen sec-gewichtskraft sec-wechselwirkung sec-felder",
+                    teil("a", f"Eine {f8['L0']} cm lange Feder ist mit {f8['F']} N {f8['L']} cm lang. Caroline rechnet D = {f8['F']} N : {f8['L']} cm ≈ {de(f8['F'] / f8['L'], 2)} N/cm.") + linien(1)
+                    + teil("b", f"Thomas sagt: „Ich wiege {m8} kg, also ist meine Gewichtskraft {m8} kg.“") + linien(1)
+                    + teil("c", "Johannes meint: „Beim Zusammenstoß übt der schwere Lkw die größere Kraft auf das kleine Auto aus.“") + linien(1)
+                    + teil("d", "Simone sagt: „In der Raumstation schwebt alles, also reicht die Schwerkraft der Erde nicht bis dorthin.“") + linien(2))
           + nachschlagen([
               ("Lernpfad „Wie Kräfte wirken“, Abschnitte 1 bis 3", "– Ball im Bus aus zwei Sichten, Federkraftmesser, Wagen auf der Fahrbahn", None),
               ("Abschnitte 4 und 5", "– Reibungskraft über der Zugkraft, Balkenwaage und Federkraftmesser auf vier Himmelskörpern", None),
-              ("Abschnitte 6 und 7", "– Kräfteparallelogramm, zwei Skater stoßen sich ab", None)],
+              ("Abschnitte 6 bis 8", "– Kräfteparallelogramm, zwei Skater stoßen sich ab, Stahlscheibe am Magneten", None)],
               "Nachschlagen und Ausprobieren im Lernpfad:"))
 
     # ---- Lösungsblatt ----
@@ -326,6 +335,7 @@ def blatt2():
     a_a = a3["F"] / a3["m"]
     F_b = b3["m"] * b3["a"]
     Fres = 25 - r4["gleit"]
+    F8 = w8["m1"] * w8["a1"]
     a1_, a2_ = w7["F"] / w7["m1"], w7["F"] / w7["m2"]
     v1_, v2_ = a1_ * w7["dt"], a2_ * w7["dt"]
     loesung = (f"<h1>Lösungen – {titel}</h1>"
@@ -351,10 +361,16 @@ def blatt2():
                + f"<b>b)</b> Michael: a = {w7['F']} N : {w7['m1']} kg = " + w(a1_, de(a1_, 2), "a_kraft", F=w7["F"], m=w7["m1"]) + " m/s², v = a · 0,5 s = " + w(v1_, de(v1_, 2), "v_at", a=a1_, t=w7["dt"])
                + f" m/s. Petra: a = {w7['F']} N : {w7['m2']} kg = " + w(a2_, de(a2_, 2), "a_kraft", F=w7["F"], m=w7["m2"]) + " m/s², v = " + w(v2_, de(v2_, 2), "v_at", a=a2_, t=w7["dt"])
                + " m/s — die Leichtere wird stärker beschleunigt. <b>c)</b> " + l7.loesung() + ".</p>"
-               + f"<h2>Aufgabe 8</h2><p><b>a)</b> Proportional zur Kraft ist die Verlängerung, nicht die Länge: s = {f8['L']} cm − {f8['L0']} cm = {f8['L'] - f8['L0']} cm, D = {f8['F']} N : {f8['L'] - f8['L0']} cm = "
+               + f"<h2>Aufgabe 8</h2><p><b>a)</b> Kraft auf Wagen 1: F = m · a = {de(w8['m1'], 1)} kg · {de(w8['a1'], 1)} m/s² = " + w(F8, de(F8, 2), "kraft", m=w8["m1"], a=w8["a1"])
+               + f" N. Auf Wagen 2 wirkt dieselbe Kraft in Gegenrichtung: a = {de(F8, 2)} N : {de(w8['m2'], 1)} kg = " + w(F8 / w8["m2"], de(F8 / w8["m2"], 1), "gegenwagen", **w8) + " m/s². "
+               + f"<b>b)</b> F<sub>G</sub> = {g8['m']} kg · {de(g8['gh'], 2)} N/kg = " + w(g8["m"] * g8["gh"], de(g8["m"] * g8["gh"], 1), "gewicht_hoehe", **g8)
+               + f" N, am Boden {g8['m']} kg · {de(g['Erde'], 2)} N/kg = " + w(g8["m"] * g["Erde"], de(g8["m"] * g["Erde"], 1), "gewicht", m=g8["m"], g=g["Erde"])
+               + " N: Das Feld ist oben nur wenig schwächer. <b>c)</b> " + l8.loesung() + ".</p>"
+               + f"<h2>Aufgabe 9</h2><p><b>a)</b> Proportional zur Kraft ist die Verlängerung, nicht die Länge: s = {f8['L']} cm − {f8['L0']} cm = {f8['L'] - f8['L0']} cm, D = {f8['F']} N : {f8['L'] - f8['L0']} cm = "
                + w(f8["F"] / (f8["L"] - f8["L0"]), de(f8["F"] / (f8["L"] - f8["L0"]), 2), "federkonstante", zwischen=("s",), F=f8["F"], s=f8["L"] - f8["L0"]) + " N/cm. "
                + f"<b>b)</b> {m8} kg ist die Masse. Die Gewichtskraft ist F<sub>G</sub> = {m8} kg · {de(g['Erde'], 2)} N/kg = " + w(m8 * g["Erde"], de(m8 * g["Erde"], 2), "gewicht", zwischen=("g",), m=m8, g=g["Erde"]) + " N. "
-               + "<b>c)</b> Nach dem Wechselwirkungsprinzip sind beide Kräfte gleich groß. Das Auto wird stärker abgebremst, weil es die kleinere Masse hat (a = F : m).</p>")
+               + "<b>c)</b> Nach dem Wechselwirkungsprinzip sind beide Kräfte gleich groß. Das Auto wird stärker abgebremst, weil es die kleinere Masse hat (a = F : m). "
+               + "<b>d)</b> Das Gravitationsfeld ist in 400 km Höhe noch 8,69 N/kg stark (Aufgabe 8). Ohne diese Kraft flöge die Station nach dem Trägheitsgesetz geradeaus davon.</p>")
     return {"seite": "kraefte", "titel": titel, "seiten": [s1, s2], "loesung": loesung}
 
 
@@ -403,14 +419,17 @@ def abb_flaschenzug():
 
 def blatt3():
     g = ortsfaktoren()
-    titel = "Werkzeuge erleichtern die Arbeit – schiefe Ebene, Arbeit, Hebel und Flaschenzug"
+    titel = "Werkzeuge erleichtern die Arbeit – schiefe Ebene, Arbeit, Hebel, Flaschenzug, Kraft und Energie"
     begriffe = ["Kraftwandler", "goldene Regel der Mechanik", "Arbeit", "Joule", "Hubarbeit", "Drehpunkt", "Kraftarm", "Lastarm",
-                "feste Rolle", "lose Rolle", "Flaschenzug", "tragende Seilstücke"]
+                "feste Rolle", "lose Rolle", "Flaschenzug", "tragende Seilstücke",
+                "Bewegungsenergie", "innere Energie", "Energieerhaltung"]
     l2 = Lueckentext(["Ein Werkzeug, das eine Kraft verkleinert oder umlenkt, heißt ", (26, "Kraftwandler"), ". Nach der ", (44, "goldene Regel der Mechanik"),
                       " muss man an Weg zusetzen, was man an Kraft spart. Das Produkt aus Kraft und Weg heißt ", (18, "Arbeit"), " und wird in ",
                       (16, "Joule"), " gemessen; beim Heben heißt es ", (20, "Hubarbeit"), "."], begriffe)
     l4 = Lueckentext(["Eine ", (22, "feste Rolle"), " lenkt das Seil nur um; an einer ", (22, "lose Rolle"), " tragen zwei Seilstücke die Last. Ein ",
                       (22, "Flaschenzug"), " verbindet mehrere Rollen: Die Kraft ist F<sub>G</sub> geteilt durch die Zahl der ", (34, "tragende Seilstücke"), "."], begriffe)
+    l5 = Lueckentext(["Beim Rutschen macht die Reibung aus der ", (32, "Bewegungsenergie"), " der Kiste ", (28, "innere Energie"), ": Kiste und Boden werden etwas wärmer. Keine Energie geht verloren; das heißt ",
+                      (32, "Energieerhaltung"), "."], begriffe)
     # 1: schiefe Ebene
     FG1, h1 = 800, 1
     ls = [1, 2, 4, 5]
@@ -424,15 +443,17 @@ def blatt3():
     h3b = dict(F2=1500, a2=0.1, a1=1.5)
     # 4: Flaschenzug
     FG4, n4, hub4 = 1000, 4, 2
-    # 5: Finde den Fehler
+    # 5: Kraft und Energie
+    e5 = dict(F=50, FR=20, s=2)
+    # 6: Finde den Fehler
     f5 = dict(FG=600, h=1, l=4)
-    # 6: Anhalteweg (optional)
+    # 7: Anhalteweg (optional)
     v6, a6 = 72, 8
 
-    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l2, l4])
+    s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, [l2, l4, l5])
           + aufgabe(1, "Ein Fass auf die Ladefläche", "sec-schiefe-ebene",
                     f"<p>Michael bringt ein Fass mit der Gewichtskraft {FG1} N auf eine {h1} m hohe Ladefläche — über verschieden lange Rampen, ohne Reibung.</p>"
-                    + tab1 + teil("a", "Berechne die nötige Kraft F = F<sub>G</sub> · h : l und das Produkt F · l. Was fällt auf?") + linien(3))
+                    + tab1 + teil("a", "Berechne die nötige Kraft F = F<sub>G</sub> · h : l und das Produkt F · l. Was fällt auf?") + linien(2))
           + aufgabe(2, "Kraft mal Weg: die Arbeit", "sec-arbeit",
                     '<div class="neben"><div>'
                     + teil("a", "Zeichne für die Rampen mit 2 m und 4 m aus Aufgabe 1 die Rechtecke Kraft · Weg in Abb. 1. Vergleiche ihre Flächen.") + linien(2)
@@ -443,27 +464,35 @@ def blatt3():
                     figur(abb_hebel(), "Abb. 2: Ein Hebel", True)
                     + teil("a", "Benenne ①, ② und ③ in Abb. 2.") + linien(1)
                     + teil("b", f"Auf einer Wippe sitzt Thomas ({h3a['F2']} N) {h3a['a2']} m vom Drehpunkt. Wie weit vom Drehpunkt muss Simone ({h3a['F1']} N) sitzen?") + linien(2)
-                    + teil("c", f"Mit einer Brechstange wird eine Last von {h3b['F2']} N gehoben: Lastarm {de(h3b['a2'], 1)} m, Kraftarm {de(h3b['a1'], 1)} m. Welche Kraft ist nötig?") + linien(2)))
-    s2 = ('<div class="merke"><p><b>Merke:</b> Schiefe Ebene: F · l = F<sub>G</sub> · h. Arbeit W = F · s in Joule (1 J = 1 N · m), Hubarbeit W = F<sub>G</sub> · h. '
+                    + teil("c", f"Mit einer Brechstange wird eine Last von {h3b['F2']} N gehoben: Lastarm {de(h3b['a2'], 1)} m, Kraftarm {de(h3b['a1'], 1)} m. Welche Kraft ist nötig?") + linien(2))
+          + '<div class="merke"><p><b>Merke:</b> Schiefe Ebene: F · l = F<sub>G</sub> · h. Arbeit W = F · s in Joule (1 J = 1 N · m), Hubarbeit W = F<sub>G</sub> · h. '
           'Hebelgesetz: F₁ · a₁ = F₂ · a₂. Flaschenzug mit n tragenden Seilstücken: F = F<sub>G</sub> : n, Seilweg s = n · h. '
-          'Goldene Regel: Was man an Kraft spart, muss man an Weg zusetzen — die Arbeit bleibt gleich.</p></div>'
-          + aufgabe(4, "Ein Flaschenzug", "sec-flaschenzug",
+          'Goldene Regel: Was man an Kraft spart, muss man an Weg zusetzen — die Arbeit bleibt gleich. '
+          'Eine Kraft F überträgt auf dem Weg s die Energie ΔE = F · s; Reibung macht daraus innere Energie.</p></div>')
+    s2 = (aufgabe(4, "Ein Flaschenzug", "sec-flaschenzug",
                     f"<p>Die Last hat die Gewichtskraft {FG4} N.</p>"
                     + '<div class="neben"><div style="flex: 0 0 60mm">' + figur(abb_flaschenzug(), "Abb. 3: Flaschenzug") + "</div><div>"
                     + teil("a", f"Wie viele Seilstücke tragen die Last? Mit welcher Kraft muss man ziehen, und wie viel Seil muss man ziehen, damit die Last {hub4} m steigt?") + linien(3)
                     + teil("b", l4.blatt()) + "</div></div>")
-          + aufgabe(5, "Finde den Fehler", "sec-schiefe-ebene sec-arbeit sec-hebel sec-flaschenzug",
+          + aufgabe(5, "Eine Kiste ziehen und loslassen", "sec-energie",
+                    f"<p>Thomas zieht eine Kiste aus der Ruhe {e5['s']} m weit mit {e5['F']} N und lässt los. Die Gleitreibung beträgt die ganze Zeit {e5['FR']} N.</p>"
+                    + teil("a", "Wie viel Energie überträgt Thomas, wie viel davon wird bis zum Loslassen zu innerer Energie, wie viel zu Bewegungsenergie?") + linien(2)
+                    + teil("b", "Wie weit rutscht die Kiste nach dem Loslassen noch?") + linien(1)
+                    + teil("c", l5.blatt()))
+          + aufgabe(6, "Finde den Fehler", "sec-schiefe-ebene sec-arbeit sec-hebel sec-flaschenzug sec-energie",
                     teil("a", f"Caroline rechnet für eine {f5['l']} m lange Rampe auf {f5['h']} m Höhe (F<sub>G</sub> = {f5['FG']} N): F = {f5['FG']} · {f5['l']} N = {f5['FG'] * f5['l']} N.") + linien(2)
                     + teil("b", "Johannes sagt: „Mit einem Flaschenzug spart man Arbeit.“") + linien(2)
                     + teil("c", "Michael zählt am Flaschenzug aus Abb. 3 auch das Seilstück zur Hand mit und rechnet F = 1000 N : 5 = 200 N.") + linien(2)
-                    + teil("d", "Simone misst an einer 2 m langen Brechstange den Kraftarm als ganze Länge der Stange, 2 m — obwohl der Drehpunkt 10 cm vom Ende liegt, an dem die Last angreift.") + linien(2))
-          + aufgabe(6, "Der Anhalteweg", "sec-autofahren",
+                    + teil("d", "Simone misst an einer 2 m langen Brechstange den Kraftarm als ganze Länge der Stange, 2 m — obwohl der Drehpunkt 10 cm vom Ende liegt, an dem die Last angreift.") + linien(2)
+                    + teil("e", "Petra sagt über die Kiste aus Aufgabe 5: „Nach dem Loslassen steckt noch Kraft in ihr. Erst wenn die Kraft verbraucht ist, bleibt sie liegen.“") + linien(2))
+          + aufgabe(7, "Der Anhalteweg", "sec-autofahren",
                     f"<p>Ein Auto fährt {v6} km/h. Die Reaktionszeit ist 1 s, danach bremst es mit {a6} m/s².</p>"
                     + teil("a", "Berechne Reaktionsweg, Bremszeit, Bremsweg und Anhalteweg.") + linien(4), optional=True)
           + nachschlagen([
               ("Lernpfad „Werkzeuge erleichtern die Arbeit“, Abschnitte 1 und 2", "– Rampe mit Kraft-Weg-Rechteck, goldene Regel mit n = 1 bis 6", None),
               ("Abschnitte 3 und 4", "– Hebel zum Drehen, Flaschenzug mit 1 bis 6 Seilstücken", None),
-              ("Abschnitt 5", "– Reaktionsweg und Bremsweg im Zeit-Geschwindigkeit-Diagramm (optional)", None)],
+              ("Abschnitt 5", "– Kiste ziehen und loslassen, mit Energiebalken", None),
+              ("Abschnitt 6", "– Reaktionsweg und Bremsweg im Zeit-Geschwindigkeit-Diagramm (optional)", None)],
               "Nachschlagen und Ausprobieren im Lernpfad:"))
 
     # ---- Lösungsblatt ----
@@ -486,11 +515,17 @@ def blatt3():
                + f"<b>c)</b> F₁ = {h3b['F2']} N · {de(h3b['a2'], 1)} m : {de(h3b['a1'], 1)} m = " + w(F3, de(F3, 0), "hebel", **h3b) + " N.</p>"
                + f"<h2>Aufgabe 4</h2><p><b>a)</b> {n4} tragende Seilstücke: F = {FG4} N : {n4} = " + w(FG4 / n4, de(FG4 / n4, 0), "flaschenzug", zwischen=("n",), FG=FG4, n=n4)
                + f" N; Seilweg s = {n4} · {hub4} m = " + w(n4 * hub4, de(n4 * hub4, 0), "seilweg", zwischen=("n",), n=n4, h=hub4) + " m. <b>b)</b> " + l4.loesung() + ".</p>"
-               + f"<h2>Aufgabe 5</h2><p><b>a)</b> Malgenommen statt geteilt: F = {f5['FG']} N · {f5['h']} m : {f5['l']} m = " + w(f5["FG"] * f5["h"] / f5["l"], de(f5["FG"] * f5["h"] / f5["l"], 0), "rampe", **f5)
+               + f"<h2>Aufgabe 5</h2><p><b>a)</b> Übertragen: {e5['F']} N · {e5['s']} m = " + w(e5["F"] * e5["s"], de(e5["F"] * e5["s"], 0), "energie", F=e5["F"], s=e5["s"])
+               + f" J; innere Energie: {e5['FR']} N · {e5['s']} m = " + w(e5["FR"] * e5["s"], de(e5["FR"] * e5["s"], 0), "energie", F=e5["FR"], s=e5["s"])
+               + " J; Bewegungsenergie: 100 J − 40 J = " + w((e5["F"] - e5["FR"]) * e5["s"], de((e5["F"] - e5["FR"]) * e5["s"], 0), "bewegungsenergie", **e5)
+               + f" J. <b>b)</b> Die Reibung wandelt auch diesen Rest um: s = 60 J : {e5['FR']} N = " + w((e5["F"] - e5["FR"]) * e5["s"] / e5["FR"], de((e5["F"] - e5["FR"]) * e5["s"] / e5["FR"], 0), "rutschweg", **e5)
+               + " m. Probe: 20 N · 5 m = 100 J. <b>c)</b> " + l5.loesung() + ".</p>"
+               + f"<h2>Aufgabe 6</h2><p><b>a)</b> Malgenommen statt geteilt: F = {f5['FG']} N · {f5['h']} m : {f5['l']} m = " + w(f5["FG"] * f5["h"] / f5["l"], de(f5["FG"] * f5["h"] / f5["l"], 0), "rampe", **f5)
                + " N — eine Rampe macht die Kraft kleiner, nicht größer. <b>b)</b> Falsch: Nach der goldenen Regel spart man Kraft, muss aber entsprechend mehr Seil ziehen; die Arbeit bleibt gleich. "
                + "<b>c)</b> Das Zugseil trägt nicht mit. Es sind 4 tragende Seilstücke: F = 1000 N : 4 = " + w(FG4 / n4, de(FG4 / n4, 0), "flaschenzug", FG=FG4, n=n4) + " N. "
-               + "<b>d)</b> Der Kraftarm wird vom Drehpunkt aus gemessen: 2 m − 0,1 m = 1,9 m, nicht die ganze Stange.</p>"
-               + "<h2>Aufgabe 6 " + OPTIONAL + f"</h2><p>v = {v6} : 3,6 m/s = " + w(v6ms, de(v6ms, 0), "ms", kmh=v6) + " m/s. Reaktionsweg: 20 m/s · 1 s = "
+               + "<b>d)</b> Der Kraftarm wird vom Drehpunkt aus gemessen: 2 m − 0,1 m = 1,9 m, nicht die ganze Stange. "
+               + "<b>e)</b> In der Kiste steckt keine Kraft, sondern Bewegungsenergie. Nach dem Loslassen wirkt in Bewegungsrichtung keine Kraft mehr, nur die Reibung bremst; sie macht aus der Bewegungsenergie innere Energie.</p>"
+               + "<h2>Aufgabe 7 " + OPTIONAL + f"</h2><p>v = {v6} : 3,6 m/s = " + w(v6ms, de(v6ms, 0), "ms", kmh=v6) + " m/s. Reaktionsweg: 20 m/s · 1 s = "
                + w(v6ms * 1, de(v6ms, 0), "weg", zwischen=("v",), v=v6ms, t=1) + " m. Bremszeit: 20 m/s : " + f"{a6} m/s² = " + w(tB, de(tB, 1), "bremszeit", zwischen=("v",), v=v6ms, a=a6)
                + " s. Bremsweg: ½ · 20 m/s · 2,5 s = " + w(sB, de(sB, 0), "dreieck", zwischen=("v", "t"), v=v6ms, t=tB) + " m. Anhalteweg: 20 m + 25 m = " + w(v6ms + sB, de(v6ms + sB, 0), "summe", werte=[v6ms, sB]) + " m.</p>")
     return {"seite": "kraftwandler", "titel": titel, "seiten": [s1, s2], "loesung": loesung}

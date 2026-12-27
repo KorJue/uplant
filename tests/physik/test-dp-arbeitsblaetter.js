@@ -90,6 +90,12 @@ const FORMEL = {
   seilweg: (g) => g.n * g.h,
   weg: (g) => g.v * g.t,
   bremszeit: (g) => g.v / g.a,
+  gegenwagen: (g) => (g.m1 * g.a1) / g.m2,
+  // Gewichtskraft in 400 km Höhe: Die Feldstärke muss auch zu Newtons Gesetz passen, nicht nur zum Produkt.
+  gewicht_hoehe: (g) => (nahe(g.gh, 9.81 * (6371 / 6771) ** 2, 0.0051) ? g.m * g.gh : NaN),
+  energie: (g) => g.F * g.s,
+  bewegungsenergie: (g) => g.F * g.s - g.FR * g.s,
+  rutschweg: (g) => (g.F * g.s) / g.FR - g.s,
 };
 
 // ---------- SVG zurücklesen ----------
