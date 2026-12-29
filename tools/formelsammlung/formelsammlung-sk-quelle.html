@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Gesetzmäßigkeiten im elektrischen Stromkreis</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1.zweites { margin-top: 2.4mm; }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  /* Zwei Spalten, die jede für sich gestapelt sind: So bleibt neben einem niedrigen Kasten kein Platz leer. */
+  .stapel { display: grid; gap: 2.1mm; align-items: start; }
+  .stapel.wide { grid-column: span 2; }
+  /* Bild links schmaler als der Text rechts: sonst bestimmt der Text die Höhe, und neben dem Bild bleibt Platz leer. */
+  .zwei.bild { grid-template-columns: 2fr 3fr; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.regeln td.f { white-space: nowrap; width: 27%; }
+  .gr { text-transform: none; }
+  sub { font-size: 75%; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Gesetzmäßigkeiten im elektrischen Stromkreis — Größen des elektrischen Stromkreises<span class="klein">Physik · Klasse 10 · Thema 1</span></h1>
+  <div class="grid">
+
+    <div class="stapel wide">
+      <div class="box merk">
+        <h2>Stromstärke und Knotenregel</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG1]]</figure></div>
+          <div><p>Die Stromstärke I sagt, wie viel Ladung je Sekunde fließt. An einem Knoten fließt so viel weg, wie ankommt.</p><p class="zentral f gross">I = <span class="bruch"><span class="z">Q</span><span class="n">t</span></span> &nbsp;&nbsp; I = I<sub>1</sub> + I<sub>2</sub></p><p>Der <b>Strommesser</b> wird in den Draht eingebaut (in Reihe).</p><p class="rechnung"><b>Akku, 6,2 A:</b> Scheinwerfer 0,4 A, Rücklicht 0,1 A; durch den Motor 6,2 A − 0,4 A − 0,1 A = 5,7 A. In 60 s: Q = 6,2 A · 60 s = 372 C.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Spannung und Maschenregel</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG2]]</figure></div>
+          <div><p>Die Spannung U sagt, wie viel Energie jedes Coulomb zwischen zwei Punkten abgibt oder bekommt. Auf jedem Umlauf ist beides gleich viel.</p><p class="zentral f gross">U = U<sub>1</sub> + U<sub>2</sub></p><p>Der <b>Spannungsmesser</b> liegt neben dem Bauteil (parallel).</p><p class="rechnung"><b>5-V-Lüfter an 12 V:</b> Davor muss ein Bauteil 12 V − 5 V = 7 V aufnehmen.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Widerstand und Ohmsches Gesetz</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG3]]</figure></div>
+          <div><p class="zentral f gross">R = <span class="bruch"><span class="z">U</span><span class="n">I</span></span> &nbsp;&nbsp; U = R · I &nbsp;&nbsp; I = <span class="bruch"><span class="z">U</span><span class="n">R</span></span></p><p><b>Ohmsches Gesetz:</b> Bei Metallen mit gleichbleibender Temperatur ist I proportional zu U. Die Kennlinie ist eine Gerade durch den Ursprung, R bleibt gleich. Für die Glühlampe gilt das nicht: Ihr Draht wird heiß.</p><p class="rechnung"><b>Glühlampe:</b> 1 V : 0,11 A ≈ 9,1 Ω, aber 12 V : 0,42 A ≈ 28,6 Ω.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Leistung und Energie</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG6]]</figure></div>
+          <div><p class="zentral f gross">P = U · I &nbsp;&nbsp; E = P · t = U · I · t</p><p>Mit U = R · I folgt P = R · I² und P = U² : R. Doppelte Spannung am selben Widerstand: vierfache Leistung.</p><p class="rechnung"><b>Wasserkocher, 230 V, 2300 W:</b> I = 2300 W : 230 V = 10 A, R = 230 V : 10 A = 23 Ω. In 180 s: E = 2300 W · 180 s = 414.000 J = 414 kJ.</p></div>
+        </div>
+      </div>
+
+      <div class="box warn">
+        <h2>Strom durch den Körper — bei 50 Hz, Modellwerte</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG7]]</figure></div>
+          <div><p>Entscheidend sind Stromstärke und Dauer. Gerechnet ist mit 2000 Ω (trocken) und 1000 Ω (nass) an 230 V: 230 V : 1000 Ω = 0,23 A. An 24 V isoliert die Haut etwa dreimal so gut. Ab etwa 10 mA kann man nicht mehr loslassen.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stapel">
+      <div class="box">
+        <h2>Größen und Einheiten</h2>
+        <ul>
+          <li><b>Q</b> Ladung in Coulomb (C)</li>
+          <li><b>I</b> Stromstärke in Ampere: 1 A = 1 C/s = 1000 mA</li>
+          <li><b>U</b> Spannung in Volt: 1 V = 1 J/C</li>
+          <li><b>R</b> Widerstand in Ohm: 1 Ω = 1 V/A</li>
+          <li><b>P</b> Leistung in Watt: 1 W = 1 J/s = 1 V · 1 A</li>
+          <li><b>E</b> Energie in Joule (J); 1 kWh = 3600 kJ</li>
+          <li><b>ρ</b> (Rho) spezifischer Widerstand in Ω·mm²/m</li>
+          <li><b>l</b> Länge in m, <b>A</b> Querschnitt in mm²</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Draht und Wand</h2>
+        <figure>[[FIG5]]</figure>
+        <p class="zentral f gross">R = ρ · <span class="bruch"><span class="z">l</span><span class="n">A</span></span> &nbsp;&nbsp; I = <span class="bruch"><span class="z">U</span><span class="n">R</span></span></p><p class="zentral f">Wand: R = <span class="bruch"><span class="z">d</span><span class="n">λ · A</span></span> &nbsp;&nbsp; P = <span class="bruch"><span class="z">ΔT</span><span class="n">R</span></span></p>
+        <p>Dasselbe Muster: <b>Antrieb, Strom, Widerstand</b>. Doppelte Länge: doppelter Widerstand. Doppelter Querschnitt: halber Widerstand.</p><p class="rechnung"><b>50 m Kupfer, 1,5 mm²:</b> 0,017 Ω·mm²/m · 50 m : 1,5 mm² ≈ 0,57 Ω. Bei 10 A bleiben dort 0,57 Ω · 10 A = 5,7 V hängen.</p>
+      </div>
+
+      <div class="box">
+        <h2>Spezifischer Widerstand <span class="gr">ρ</span> bei 20 °C</h2>
+        [[FIG4]]
+      </div>
+
+      <div class="box merk">
+        <h2>Schutzmaßnahmen</h2>
+        <ul>
+          <li><b>Schutzleiter:</b> verbindet das Gehäuse mit der Erde; bei einem Defekt schaltet die Sicherung ab.</li>
+          <li><b>FI-Schalter:</b> vergleicht den Strom hin und zurück und schaltet ab, wenn 30 mA fehlen. 3000 mA − 2955 mA = 45 mA: aus.</li>
+          <li><b>Schutzisolierung:</b> Das Gehäuse leitet nicht.</li>
+          <li><b>Kleinspannung</b> für Spielzeug und Schülerversuche.</li>
+          <li><b>Unfall:</b> zuerst abschalten, dann 112.</li>
+        </ul>
+      </div>
+
+      <div class="box warn">
+        <h2>Typische Fehler</h2>
+        <ul>
+          <li>Strom wird nicht verbraucht: Er ist hinter dem Lämpchen so groß wie davor.</li>
+          <li>Spannung fließt nicht, sie liegt an.</li>
+          <li>R = U : I ist noch nicht das Ohmsche Gesetz: Erst wenn immer derselbe Wert herauskommt, gilt es.</li>
+          <li>Doppelter Durchmesser heißt vierfacher Querschnitt.</li>
+          <li>Halbe Spannung heißt ein Viertel der Leistung.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Gesetzmäßigkeiten im elektrischen Stromkreis · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Gesetzmäßigkeiten im elektrischen Stromkreis — Arbeiten mit Schaltungen<span class="klein">Physik · Klasse 10 · Thema 2</span></h1>
+  <div class="grid">
+
+    <div class="stapel wide">
+      <div class="box merk">
+        <h2>Reihenschaltung</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG8]]</figure></div>
+          <div><p class="zentral f gross">I überall gleich &nbsp;&nbsp; U = U<sub>1</sub> + U<sub>2</sub> &nbsp;&nbsp; R = R<sub>1</sub> + R<sub>2</sub></p><p>Am doppelt so großen Widerstand liegt die doppelte Spannung. Fällt ein Bauteil aus, ist der Kreis unterbrochen. Die Reihenfolge ist egal.</p><p class="rechnung"><b>LED mit 2 V und 20 mA an 9 V:</b> Vorwiderstand mit 9 V − 2 V = 7 V, also R = 7 V : 0,02 A = 350 Ω.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Parallelschaltung</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG9]]</figure></div>
+          <div><p class="zentral f gross">U überall gleich &nbsp;&nbsp; I = I<sub>1</sub> + I<sub>2</sub> &nbsp;&nbsp; <span class="bruch"><span class="z">1</span><span class="n">R</span></span> = <span class="bruch"><span class="z">1</span><span class="n">R<sub>1</sub></span></span> + <span class="bruch"><span class="z">1</span><span class="n">R<sub>2</sub></span></span></p><p>Durch den kleineren Widerstand fließt der größere Strom. R ist kleiner als der kleinste Einzelwiderstand. Fällt ein Bauteil aus, laufen die anderen weiter.</p><p class="rechnung"><b>12 Heizdrähte, je 9,6 Ω, an 12 V:</b> 12 V : 9,6 Ω = 1,25 A je Draht, zusammen 12 · 1,25 A = 15 A, R = 12 V : 15 A = 0,8 Ω.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Stromkreise im Haushalt</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG10]]</figure></div>
+          <div><p>Alle Geräte liegen parallel an 230 V. In der gemeinsamen Leitung addieren sich die Ströme.</p><ul><li><b>Überlast:</b> zusammen mehr als 16 A, also mehr als 230 V · 16 A = 3680 W.</li><li><b>Kurzschluss:</b> ein Weg ohne Gerät, mehrere Hundert Ampere.</li></ul><p class="rechnung"><b>15 m Kabel, hin und zurück 30 m:</b> R = 0,017 Ω·mm²/m · 30 m : 1,5 mm² = 0,34 Ω. Bei 16 A: P = 0,34 Ω · (16 A)² ≈ 87 W. Kurzschluss: 230 V : 0,34 Ω ≈ 676 A.</p></div>
+        </div>
+      </div>
+
+      <div class="box optional">
+        <h2>Gemischte Schaltungen vereinfachen <span class="optional-marke">optional</span></h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG11]]</figure></div>
+          <div><p>Von innen nach außen zusammenfassen, dann mit Strom und Spannung zurück.</p><p class="rechnung"><b>An 12 V:</b> R = 8 Ω + 12 Ω = 20 Ω, I = 12 V : 20 Ω = 0,6 A. Zurück: U<sub>1</sub> = 8 Ω · 0,6 A = 4,8 V, U<sub>23</sub> = 12 V − 4,8 V = 7,2 V, I<sub>2</sub> = 7,2 V : 20 Ω = 0,36 A, I<sub>3</sub> = 7,2 V : 30 Ω = 0,24 A.</p></div>
+        </div>
+      </div>
+
+      <div class="box optional">
+        <h2>Zu Thema 1: Supraleiter und Halbleiter <span class="optional-marke">optional</span></h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG12]]</figure></div>
+          <div><p><b>Metall:</b> R steigt mit der Temperatur, bei Kupfer um etwa 4 % je 10 °C. <b>Halbleiter:</b> R sinkt. <b>Supraleiter:</b> unterhalb der Sprungtemperatur R = 0.</p><p class="rechnung"><b>Kupferleitung, 2 Ω, 30 °C wärmer:</b> 12 % mehr, 1,12 · 2 Ω = 2,24 Ω.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stapel">
+      <div class="box">
+        <h2>Der Vergleich</h2>
+        <table><tr><th></th><th>Reihe</th><th>parallel</th></tr>
+          <tr><td class="l">Wege für den Strom</td><td>einer</td><td>mehrere</td></tr>
+          <tr><td class="l">überall gleich</td><td>Stromstärke</td><td>Spannung</td></tr>
+          <tr><td class="l">teilt sich auf</td><td>Spannung</td><td>Stromstärke</td></tr>
+          <tr><td class="l">zusammen</td><td>R größer</td><td>R kleiner</td></tr>
+          <tr><td class="l">ein Bauteil fällt aus</td><td>alles aus</td><td>Rest läuft</td></tr>
+          <tr><td class="l">Beispiel</td><td>alte Lichterkette</td><td>Steckdosenleiste</td></tr></table>
+      </div>
+
+      <div class="box warn">
+        <h2>Typische Fehler</h2>
+        <ul>
+          <li>Der „erste“ Verbraucher bekommt nicht mehr Strom.</li>
+          <li>Ein weiteres Gerät parallel macht den Gesamtwiderstand kleiner, nicht größer.</li>
+          <li>1 : R ist noch nicht R: am Ende den Kehrwert bilden.</li>
+          <li>Die Sicherung schützt die Leitung, nicht den Menschen; das tut der FI-Schalter.</li>
+          <li>Nie eine stärkere Sicherung einbauen.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Messgeräte</h2>
+        <p><b>Strommesser:</b> in Reihe, sehr kleiner Widerstand. Nie direkt an beide Pole einer Quelle. <b>Spannungsmesser:</b> parallel, sehr großer Widerstand.</p>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Gesetzmäßigkeiten im elektrischen Stromkreis · Seite 2 von 2</p>
+</div>
+</body>
+</html>

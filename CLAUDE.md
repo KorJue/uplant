@@ -22,6 +22,7 @@ nach, bevor er etwas erfindet:
 | Spannung und Induktion (Physik, Klasse 9, TF 6, drei Seiten: Elektrostatik mit Ballon und Pullover, Kraftpfeilen ~ Q₁ · Q₂, Spannung als Energie je Coulomb mit Wasseranalogie und Stromkreis mit beiden Richtungen; Induktion mit Spule als Stabmagnet und rechter Hand, Magnet mit zwei Geschwindigkeiten durch die Spule, Transformator mit Energiebilanz und Generator mit Wechselspannung ohne Sinus; Energie mit Energieflussdiagramm, Solaranlage Monat für Monat, Pumpspeicher, acht Haushaltsgeräten mit Stromkosten und CO₂-Messreihe) | `physik/klasse-9/spannung-und-induktion/` |
 | Kosmos und Forschung (Physik, Klasse 9, TF 7, zwei Seiten: Erde auf ihrer Ellipse mit Uhrzeit in Mainz, Jahreszeiten durch die schräge Achse mit dem Breitenkreis im Licht, Lichtbündel von 1 m Breite auf dem Boden, Mondphasen aus zwei Sichten, Finsternisse mit maßstäblichen Schattenkegeln; Sonnensystem als Modell, Newtons Kanone mit gerechneter Flugbahn, Leiter der Entfernungen, Fernrohr aus kleinen Öffnungen mit wachsendem Sternhimmel, Lebenslauf der Sterne, Suche nach dem Neptun über die Störungen des Uranus als Weg der Erkenntnis, fünf Forschungsthemen für drei Arten Publikum; optional Urknall als rückwärts laufender Film und die Marsschleife in zwei Weltbildern) | `physik/klasse-9/kosmos-und-forschung/` |
 | Wärmetransporte und ihre Beeinflussung (Physik, Klasse 10, TF 8, zwei Seiten: drei Wege der Energie als Bewegung in Stahlstab, Zimmerluft und Weltraum, Wand mit Temperaturverlauf und Dämmung, Strahlung mit Rettungsdecke, Erwärmungsgeraden, Mischen als gleich große Rechtecke, Thermoskanne, ein Prozessor, der mit und ohne Kühlkörper warm wird; springender Ball vor- und rückwärts, Teilchen im Kasten zum Abzählen, Energiefluss einer thermischen Maschine, Entropiebilanz, höchstmöglicher Wirkungsgrad als Rechtecke aus Temperatur und Entropie, Kühlschrank und Wärmepumpe als rückwärts laufende Maschine; optional der Versuch von Mayer und Joule und der Stirlingmotor) | `physik/klasse-10/waermetransporte/` |
+| Gesetzmäßigkeiten im elektrischen Stromkreis (Physik, Klasse 10, TF 9, zwei Seiten: Ladungspunkte, die am Knoten auseinanderlaufen und wieder zusammenkommen, Spannung als Höhe über dem Stromkreis mit zwei Messspitzen, Kennlinien von Draht und Glühlampe, Draht und Wand mit demselben Muster, Leistung als Rechteck am Tauchsieder, Körperstrom auf einer Zehnerleiter mit Schutzleiter und FI-Schalter; Drahtstücke, die man in Reihe und parallel zusammenschiebt, Steckdosenleiste mit Sicherung und Kurzschluss; optional Supraleiter und Halbleiter und gemischte Schaltungen Schritt für Schritt) | `physik/klasse-10/stromkreis/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -801,6 +802,22 @@ der Breite S und der Höhe T. Eigene Dateien wie bei Kosmos und Forschung: `seit
 Die Prüfungen stehen in `tests/physik/test-energietransport.js`, `test-energieumwandlungen.js` und `test-wt-arbeitsblaetter.js`;
 `pruefeGeruest()` nimmt dafür `klasse: 10`.
 
+Die zweite Einheit der Klasse 10, **Gesetzmäßigkeiten im elektrischen Stromkreis** (`physik/klasse-10/stromkreis/`, TF 9, Kapitel 9 des
+Verzeichnisses), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Größen des elektrischen Stromkreises (Stromstärke mit Knotenregel,
+Spannung mit Maschenregel, Widerstand mit Kennlinien, Draht und Wand, Leistung und Energie, Sicherheit; optional Supraleiter und
+Halbleiter), 2 Arbeiten mit Schaltungen (Reihe, Parallel, Haushalt; optional gemischte Schaltungen). **Draht und Wand** (R = ρ · l : A
+neben d : (λ · A)) ist die Analogie zu thermischen Strömen, die der Lehrplan verlangt; sie baut auf TF 8 auf. **Zwei Bilder tragen die
+ganze Einheit:** Punkte zu je 0,1 C, die in allen Drähten gleich dicht liegen und im Zweig mit der größeren Stromstärke schneller laufen
+— keiner geht verloren —, und die Energie je Coulomb als Höhe über dem Stromkreis, an der die Spannung der Höhenunterschied zwischen zwei
+Messspitzen ist. Die Regeln für Reihe und Parallel entstehen aus denselben Drahtstücken: hintereinander addieren sich die Längen,
+nebeneinander die Querschnitte. **Modelle mit festen Zahlen** (die Seite sagt es dazu): Körperwiderstand 2000 Ω trocken und 1000 Ω nass
+an 230 V, 6000 und 3000 Ω an 24 V, Glühlampe I = 420 mA · (U : 12 V)<sup>0,54</sup> auf ganze mA. **Farben:** Spannung blau, Stromstärke
+orange, Widerstand violett, Leistung und Energie grün, Gefahr rot. Eigene Dateien wie bei den Wärmetransporten: `seite.js` (mA, Ω, kΩ,
+mAh, Ω·mm²/m … in `parseZahl()`), `gemeinsam.js` (Leitungen, Lampen, Messgeräte, Knoten, Wege für die Ladungspunkte), `lernpfad.css` (Präfix
+`sk-`), Formelsammlung `sk`, Arbeitsblätter `sk`. **Fehlerwerte sehr verschiedener Größe** (350 Ω und 0,35 bei vergessenem Umrechnen)
+vergleichen die Aufgaben relativ, nicht mit festem Abstand — `verschieden()` und `hinweisAus()` in den Aufgabendateien. Die Prüfungen
+stehen in `tests/physik/test-groessen.js`, `test-schaltungen.js` und `test-sk-arbeitsblaetter.js`.
+
 Ebenfalls geteilt ist `mathematik/terme.js`: die **Termaufgaben** (Ableitung,
 f′ und f″, Stammfunktion als Term eintippen) mit beliebig vielen Funktionen.
 Eine Funktion wird aus Gliedern zusammengesetzt (`pot`, `trig`, `kette`,
@@ -1022,6 +1039,8 @@ ein Klick muss dort ankommen, wo er hinzeigt.
 * **Aufgaben von beiden Seiten prüfen** (`pruefeAufgabe()`): Die richtige
   Antwort muss anerkannt werden, und **jeder** vorgesehene Fehlerwert muss genau
   seinen Hinweis auslösen.
+  Mit `loesung: true` liest sie auch die Musterlösung: Die fett gesetzten Ergebnisse müssen der Reihe nach die nachgerechneten Antworten
+  zeigen. Neue Prüfungen schalten das ein — ohne es blieb eine Musterlösung mit falscher Spannung unbemerkt.
 * **Auch im Dunkelmodus laufen** und dort `pruefeKontrast()` mitnehmen;
   `pruefeNotation()` in beiden Modi.
 * **Skriptfehler sind Fehler**: `for (const s of page.stoerungen) pruefe(false, s)`.

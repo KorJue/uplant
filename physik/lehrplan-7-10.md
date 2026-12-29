@@ -224,7 +224,7 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 ## TF 9 — Gesetzmäßigkeiten im elektrischen Stromkreis
 
-*Elektrizität im Basiskonzept System* · S. 116/117 · Auf uplant: —
+*Elektrizität im Basiskonzept System* · S. 116/117 · Auf uplant: `physik/klasse-10/stromkreis/` (Klasse 10)
 
 * **Intention:** Strom – Antrieb – Widerstand quantitativ. Jetzt kommt die Stromstärke dazu. Eine Größe zu ändern beeinflusst das ganze
   System. Analogie zur Wärmeleitung (TF 8). Anwendungen aus dem Alltag.
@@ -234,6 +234,16 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 * **Teilkonzepte:** Stromstärke hängt vom Widerstand ab · Energie aus U, I, t bestimmen · Leistung als Energiestromstärke.
 * **Fachbegriffe (verbindlich):** Spannung · Stromstärke · Widerstand · Leistung
 * **Vertiefung:** verzweigte Stromkreise quantitativ, temperatur- und lichtabhängige Widerstände, induktive und deduktive Herleitungen.
+
+**Abgleich**
+
+* Da: Strom- und Spannungsmesser im Stromkreis mit Knoten- und Maschenregel (Thema 1, Abschnitte 1 und 2), U-I-Kennlinien (3),
+  spezifischer Widerstand und die Gegenüberstellung von elektrischem und thermischem Strom an Draht und Wand (4), P = U · I und
+  E = U · I · t, nachgeprüft am erwärmten Wasser (5), Körperstrom, Schutzleiter und FI-Schalter (6), Sicherung und Kurzschluss
+  (Thema 2, Abschnitt 3).
+* Nur im Unterricht: selbst messen und Schaltungen aufbauen (Hinweise für Lehrkräfte).
+* Vertiefung: Reihen- und Parallelschaltung quantitativ (Thema 2, Pflicht, weil das Schulbuch sie so führt), Supraleiter und Halbleiter
+  sowie gemischte Schaltungen (optional). Lichtabhängige Widerstände gehören zu den Sensoren (TF 11).
 
 ## TF 10 — Energiebilanzen und Wirkungsgrade
 

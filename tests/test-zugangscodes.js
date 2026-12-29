@@ -113,8 +113,9 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   await gibEin(code(10 * FACH.Physik));
   pruefe(gleich(await sichtbar("/index.html"), ["physik/index.html"]), "Physik Klasse 10: auf der Startseite ist nicht genau die Physik-Karte zu sehen");
   pruefe(gleich(await sichtbar("/physik/index.html"), ["klasse-10/index.html"]), "Physik Klasse 10: unter Physik ist nicht genau die Karte „Klasse 10“ zu sehen");
-  pruefe(gleich(await sichtbar("/physik/klasse-10/index.html"), ["waermetransporte/index.html"]), "Physik Klasse 10: die Karte „Wärmetransporte und ihre Beeinflussung“ ist nicht genau die sichtbare Karte");
+  pruefe(gleich(await sichtbar("/physik/klasse-10/index.html"), ["waermetransporte/index.html", "stromkreis/index.html"]), "Physik Klasse 10: die Einheiten (Wärmetransporte, Stromkreis) sind nicht genau die sichtbaren Karten");
   pruefe(gleich(await sichtbar("/physik/klasse-10/waermetransporte/index.html"), ["energietransport.html", "energieumwandlungen.html"]), "Physik Klasse 10: die zwei Themen der Wärmetransporte sind nicht beide zu sehen");
+  pruefe(gleich(await sichtbar("/physik/klasse-10/stromkreis/index.html"), ["groessen.html", "schaltungen.html"]), "Physik Klasse 10: die zwei Themen des Stromkreises sind nicht beide zu sehen");
   pruefe((await sichtbar("/physik/klasse-8/index.html")).length === 0 && (await sichtbar("/physik/klasse-9/index.html")).length === 0 && (await sichtbar("/mathematik/index.html")).length === 0, "Physik Klasse 10: eine andere Klasse oder Mathematik ist mit freigeschaltet");
 
   // Mathematik Klasse 8 (8 × 1) zeigt keine Physik.
@@ -126,7 +127,7 @@ const code = (kennzahl, datum = new Date()) => String(((datum.getFullYear() + ke
   await gibEin(code(FACH.Physik));
   pruefe((await sichtbar("/physik/klasse-8/thermische-ausdehnung/index.html")).length === 3 && (await sichtbar("/physik/klasse-8/dynamische-prozesse/index.html")).length === 3, "Physik: der Fach-Code zeigt die Themen der Klasse 8 nicht");
   pruefe((await sichtbar("/physik/klasse-9/atombau-und-strahlung/index.html")).length === 2 && (await sichtbar("/physik/klasse-9/spannung-und-induktion/index.html")).length === 3 && (await sichtbar("/physik/klasse-9/kosmos-und-forschung/index.html")).length === 2, "Physik: der Fach-Code zeigt die Themen der Klasse 9 nicht");
-  pruefe((await sichtbar("/physik/klasse-10/waermetransporte/index.html")).length === 2, "Physik: der Fach-Code zeigt die Themen der Klasse 10 nicht");
+  pruefe((await sichtbar("/physik/klasse-10/waermetransporte/index.html")).length === 2 && (await sichtbar("/physik/klasse-10/stromkreis/index.html")).length === 2, "Physik: der Fach-Code zeigt die Themen der Klasse 10 nicht");
 
   for (const s of page.stoerungen) pruefe(false, s);
   await browser.close();

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Größen des elektrischen Stromkreises</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Gesetzmäßigkeiten im elektrischen Stromkreis</a><span class="sep">/</span>
+  1. Größen des elektrischen Stromkreises
+</nav>
+<header class="page-header">
+  <h1>Größen des elektrischen Stromkreises</h1>
+  <p>Ein Selbstlernpfad: Stromstärke und Spannung messen, Widerstand und Ohmsches Gesetz, Drähte und ihr Widerstand, elektrische Leistung, sicher mit Strom umgehen — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben. Optional: Supraleiter und Halbleiter.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Eine Spannungsquelle treibt einen Strom an, und jedes Bauteil hemmt ihn. Antrieb, Strom, Widerstand: Aus diesen drei Größen folgt fast alles, was in einem Stromkreis geschieht — wie hell ein Lämpchen leuchtet, wie warm ein Draht wird und wann es gefährlich ist. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>die <span class="term">Stromstärke</span> messen und mit der Knotenregel vorhersagen, wie sie sich verzweigt</li>
+      <li>die <span class="term">Spannung</span> zwischen zwei Punkten messen und mit der Maschenregel rechnen</li>
+      <li>den <span class="term">Widerstand</span> aus Messwerten berechnen und prüfen, ob das Ohmsche Gesetz gilt</li>
+      <li>vorhersagen, wie der Widerstand eines Drahts von <span class="term">Länge, Querschnitt und Material</span> abhängt, und den Stromkreis mit einem Wärmestrom vergleichen</li>
+      <li>elektrische <span class="term">Leistung und Energie</span> aus Spannung, Stromstärke und Zeit berechnen</li>
+      <li>die <span class="term">Gefahren</span> des elektrischen Stroms beurteilen und Schutzmaßnahmen erklären</li>
+      <li>beschreiben, wie der Widerstand von <span class="term">Supraleitern und Halbleitern</span> von der Temperatur abhängt <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus der Klasse 9 die <a href="../../klasse-9/spannung-und-induktion/elektrostatik.html#sec-spannung">Spannung als Energie je Ladung</a>, den <a href="../../klasse-9/spannung-und-induktion/elektrostatik.html#sec-strom">Strom als bewegte Ladung</a> und die <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-haushalt">Energie im Haushalt</a>, aus dieser Klasse die <a href="../waermetransporte/energietransport.html#sec-leitung">Wärmeleitung durch eine Wand</a> und die <a href="../waermetransporte/energietransport.html#sec-waermekapazitaet">Wärmekapazität</a>, aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-proportional">proportionale</a> und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html#sec-antiproportional">antiproportionale Zuordnungen</a>.</p>
+  </section>
+
+  <!-- 1. Stromstärke -->
+  <section class="card" id="sec-stromstaerke">
+    <h2>1. Die elektrische Stromstärke: messen, wo sie sich teilt</h2>
+    <p>Die <span class="term">Stromstärke</span> I sagt, wie viel Ladung Q in jeder Sekunde durch einen Draht fließt: I = Q : t mit der Zeit t. Die Ladung misst man in Coulomb (C), die Stromstärke in Ampere (A): 1 A = 1 C/s. Ein <span class="term">Strommesser</span> (Zeichen: A im Kreis) wird in den Draht eingebaut, sodass der ganze Strom durch ihn hindurchfließt. Eine Stelle, an der sich der Draht verzweigt, heißt <span class="term">Knoten</span>. Im Bild treibt eine Batterie zwei verschiedene Lämpchen an. Jeder blaue Punkt steht für Elektronen mit zusammen 0,1 C; sie laufen vom Minuspol zum Pluspol. (Die technische Stromrichtung zeigt umgekehrt, von + nach −.) Setze den Strommesser an verschiedene Stellen und lass die Zeit laufen. Wohin gehen die Punkte am Knoten?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Lämpchen 1: <input type="range" id="is-a" min="1" max="4" step="1" value="3" style="vertical-align:middle;width:6rem"> <span id="is-a-anzeige" class="wert farbe-orange"></span></label>
+        <label>Lämpchen 2: <input type="range" id="is-b" min="1" max="4" step="1" value="1" style="vertical-align:middle;width:6rem"> <span id="is-b-anzeige" class="wert farbe-orange"></span></label>
+        <label>Messstelle: <input type="range" id="is-m" min="1" max="5" step="1" value="1" style="vertical-align:middle;width:7rem"> <span id="is-m-anzeige" class="wert farbe-violett"></span></label>
+        <label>Zeit: <input type="range" id="is-t" min="0" max="5" step="0.05" value="0" style="vertical-align:middle;width:12rem"> <span id="is-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="is-mount"></div>
+      <div class="th-bilanz" id="is-bilanz"></div>
+      <div id="is-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Knotenregel</span>
+      In einem Stromkreis ohne Verzweigung ist die Stromstärke überall gleich. An einem Knoten fließt genauso viel Ladung weg, wie ankommt:
+      <div class="formula-block">I = I<sub>1</sub> + I<sub>2</sub></div>
+      Hinter den Lämpchen kommt alles wieder zusammen. Ladung geht unterwegs nicht verloren und sammelt sich nirgends an.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Fahrradakku</span>
+      Vom Akku eines Pedelecs fließen 6,2 A weg. Durch den Scheinwerfer gehen 0,4 A, durch das Rücklicht 0,1 A, der Rest fließt durch den Motor: 6,2 A − 0,4 A − 0,1 A = 5,7 A. Zurück zum Akku fließen wieder 6,2 A. In einer Minute sind das Q = I · t = 6,2 A · 60 s = 372 C.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Strommesser gehört in den Kreis, nicht an die Batterie</span>
+      Ein Strommesser hemmt den Strom fast gar nicht, sonst würde er die Messung verfälschen. Hält man ihn direkt an beide Pole einer Quelle, fließt ein riesiger Strom: Das Gerät geht kaputt oder seine Sicherung brennt durch. Beginne immer im größten Messbereich.
+    </div>
+    <div class="quiz" id="quiz-stromstaerke"></div>
+  </section>
+
+  <!-- 2. Spannung -->
+  <section class="card" id="sec-spannung">
+    <h2>2. Die elektrische Spannung: messen zwischen zwei Punkten</h2>
+    <p>Die <span class="term">Spannung</span> U sagt, wie viel Energie jedes Coulomb zwischen zwei Punkten abgibt oder bekommt; ihre Einheit ist das Volt (V): 1 V = 1 J/C. Eine Stromstärke gibt es an einer Stelle, eine Spannung immer nur <em>zwischen zwei Stellen</em>. Darum hat ein <span class="term">Spannungsmesser</span> (Zeichen: V im Kreis) zwei Messspitzen und wird neben das Bauteil geschaltet, der Stromkreis bleibt dabei geschlossen. Das Bild unter dem Stromkreis zeigt die Energie je Coulomb wie eine Höhe: Die Batterie hebt an, jedes Lämpchen ist eine Stufe nach unten. Jede Batteriezelle liefert 1,5 V, und das zweite Lämpchen nimmt doppelt so viel Spannung auf wie das erste. Halte die Messspitzen an verschiedene Punkte von A bis F.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Batteriezellen: <input type="range" id="us-n" min="1" max="6" step="1" value="4" style="vertical-align:middle;width:7rem"> <span id="us-n-anzeige" class="wert farbe-blau"></span></label>
+        <label>rote Messspitze: <input type="range" id="us-p" min="0" max="5" step="1" value="1" style="vertical-align:middle;width:7rem"> <span id="us-p-anzeige" class="wert farbe-rot"></span></label>
+        <label>schwarze Messspitze: <input type="range" id="us-q" min="0" max="5" step="1" value="2" style="vertical-align:middle;width:7rem"> <span id="us-q-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="us-mount"></div>
+      <div class="th-bilanz" id="us-bilanz"></div>
+      <div id="us-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Maschenregel</span>
+      Ein geschlossener Weg durch einen Stromkreis heißt <strong>Masche</strong>. Auf jedem Umlauf gibt die Ladung genau so viel Energie ab, wie die Quelle ihr mitgibt:
+      <div class="formula-block">U = U<sub>1</sub> + U<sub>2</sub></div>
+      Zwischen zwei Punkten desselben Drahts misst man keine Spannung: Ein guter Draht nimmt der Ladung fast keine Energie ab.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Lüfter am falschen Netzteil</span>
+      Ein Netzteil liefert 12 V, ein kleiner Lüfter verträgt nur 5 V. Vor den Lüfter kommt ein Bauteil, das die übrige Spannung aufnimmt: 12 V − 5 V = 7 V. Jedes Coulomb gibt dort 7 J ab und im Lüfter 5 J, zusammen die 12 J, die es vom Netzteil bekommen hat.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Spannung fließt nicht</span>
+      Durch ein Lämpchen fließt ein Strom, und <em>an</em> ihm liegt eine Spannung. Auch wo nichts fließt, kann eine Spannung sein: Zwischen den Polen einer Batterie, die im Regal liegt, misst man 1,5 V.
+    </div>
+    <div class="quiz" id="quiz-spannung"></div>
+  </section>
+
+  <!-- 3. Widerstand -->
+  <section class="card" id="sec-widerstand">
+    <h2>3. Der elektrische Widerstand und das Ohmsche Gesetz</h2>
+    <p>Wie viel Strom fließt bei welcher Spannung? Thomas nimmt eine Messreihe auf: Er erhöht die Spannung an einem Bauteil in Schritten von 1 V und misst jedes Mal die Stromstärke in Milliampere (1 mA = 0,001 A). Trägt man I über U auf, entsteht die <span class="term">Kennlinie</span> des Bauteils. Der Quotient R = U : I heißt <span class="term">Widerstand</span>: Er sagt, wie viel Volt man für jedes Ampere braucht. Seine Einheit ist das Ohm (Ω, griechisch Omega): 1 Ω = 1 V/A. Vergleiche zwei Drähte aus Konstantan (einer Metallmischung aus Kupfer und Nickel) mit einer Glühlampe.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Bauteil:
+          <select id="rw-b" class="eingabe" style="padding:0.4rem">
+            <option value="d20" selected>Konstantandraht 1</option>
+            <option value="d40">Konstantandraht 2, doppelt so lang</option>
+            <option value="gl">Glühlampe</option>
+          </select>
+        </label>
+        <label>Messen bis: <input type="range" id="rw-u" min="1" max="12" step="1" value="4" style="vertical-align:middle;width:12rem"> <span id="rw-u-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="rw-mount"></div>
+      <div class="th-bilanz" id="rw-bilanz"></div>
+      <div id="rw-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Widerstand und Ohmsches Gesetz</span>
+      <div class="formula-block">R = <span class="bruch gross"><span class="z">U</span><span class="n">I</span></span> &nbsp;&nbsp;&nbsp; U = R · I &nbsp;&nbsp;&nbsp; I = <span class="bruch gross"><span class="z">U</span><span class="n">R</span></span> &nbsp;&nbsp;&nbsp; 1 Ω = 1 V/A</div>
+      <strong>Ohmsches Gesetz:</strong> Bei Metallen, deren Temperatur sich nicht ändert, ist die Stromstärke proportional zur Spannung. Dann ist R immer gleich, und die Kennlinie ist eine Gerade durch den Ursprung. Bei gleicher Spannung sind Stromstärke und Widerstand antiproportional: doppelter Widerstand, halbe Stromstärke.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Glühlampe wird heiß</span>
+      Bei 1 V misst man 110 mA = 0,11 A: R = 1 V : 0,11 A ≈ 9,1 Ω. Bei 12 V sind es 420 mA = 0,42 A: R = 12 V : 0,42 A ≈ 28,6 Ω, dreimal so viel. Der Glühdraht ist heiß geworden. Seine Atome schwingen heftiger und stehen den Elektronen mehr im Weg.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — R = U : I ist nicht das Ohmsche Gesetz</span>
+      R = U : I darf man für jedes Bauteil und jede Spannung ausrechnen, auch für die Glühlampe. Das Ohmsche Gesetz sagt mehr: dass dabei <em>immer derselbe</em> Wert herauskommt. Für die Glühlampe gilt es nicht.
+    </div>
+    <div class="quiz" id="quiz-widerstand"></div>
+  </section>
+
+  <!-- 4. Draht und Wand -->
+  <section class="card" id="sec-leiter">
+    <h2>4. Wovon der Widerstand eines Drahts abhängt — und was eine Wand damit zu tun hat</h2>
+    <p>Ein langer Draht hemmt den Strom mehr als ein kurzer, ein dicker weniger als ein dünner. Wie stark das Material hemmt, sagt der <span class="term">spezifische Widerstand</span> ρ (griechisch Rho): der Widerstand eines Drahts mit der Länge l = 1 m und dem Querschnitt A = 1 mm², in Ω · mm²/m. Das kennst du von der <a href="../waermetransporte/energietransport.html#sec-leitung">Wärmeleitung</a>: Eine dicke Wand lässt weniger Energie durch als eine dünne, eine große mehr als eine kleine. Dort treibt der Temperaturunterschied ΔT einen Energiestrom P an, gemessen in Watt (1 W = 1 J/s). Links fließt Strom durch einen Draht, an dem 0,1 V liegen; rechts fließt Energie durch eine Ziegelwand (Wärmeleitfähigkeit λ = 0,8 W/(m·K), innen 20 °C, außen 0 °C). Dicke d und Fläche der Wand ändern sich mit Länge und Querschnitt des Drahts: 1 m Draht entspricht 5 cm Wand, 0,1 mm² Querschnitt 1 m² Fläche.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Material:
+          <select id="rl-s" class="eingabe" style="padding:0.4rem">
+            <option value="Kupfer">Kupfer</option>
+            <option value="Eisen">Eisen</option>
+            <option value="Konstantan" selected>Konstantan</option>
+          </select>
+        </label>
+        <label>Drahtlänge: <input type="range" id="rl-l" min="1" max="10" step="1" value="5" style="vertical-align:middle;width:10rem"> <span id="rl-l-anzeige" class="wert farbe-blau"></span></label>
+        <label>Querschnitt: <input type="range" id="rl-a" min="0.1" max="1" step="0.1" value="0.5" style="vertical-align:middle;width:10rem"> <span id="rl-a-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="rl-mount"></div>
+      <div class="th-bilanz" id="rl-bilanz"></div>
+      <div id="rl-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Widerstand eines Drahts</span>
+      <div class="formula-block">R = ρ · <span class="bruch gross"><span class="z">l</span><span class="n">A</span></span> &nbsp;&nbsp;&nbsp; l: Länge in m, A: Querschnitt in mm²</div>
+      <table class="sk-tabelle" id="tab-rho">
+        <tr><th>Material</th><th>Silber</th><th>Kupfer</th><th>Aluminium</th><th>Wolfram</th><th>Eisen</th><th>Konstantan</th></tr>
+        <tr><th>ρ in Ω · mm²/m bei 20 °C</th><td>0,016</td><td>0,017</td><td>0,028</td><td>0,055</td><td>0,1</td><td>0,5</td></tr>
+      </table>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Zwei Ströme, ein Muster: Antrieb, Strom, Widerstand</span>
+      <table class="sk-tabelle">
+        <tr><th></th><th>Stromkreis</th><th>Wand</th></tr>
+        <tr><th>Antrieb</th><td>Spannung U</td><td>Temperaturunterschied ΔT</td></tr>
+        <tr><th>Strom</th><td>Ladung je Sekunde: I</td><td>Energie je Sekunde: P</td></tr>
+        <tr><th>Widerstand</th><td>R = ρ · l : A in V/A</td><td>R = d : (λ · A) in K/W</td></tr>
+        <tr><th>Gesetz</th><td>I = U : R</td><td>P = ΔT : R</td></tr>
+      </table>
+      Ein guter Leiter hat ein kleines ρ, aber ein großes λ. Kupfer leitet beides gut: Dieselben Elektronen tragen Ladung und Energie.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — eine Verlängerungsleitung</span>
+      Eine 25 m lange Verlängerungsleitung aus Kupfer hat Adern mit 1,5 mm² Querschnitt. Der Strom fließt hin und zurück, also durch 50 m Draht: R = 0,017 Ω·mm²/m · 50 m : 1,5 mm² ≈ 0,57 Ω. Fließen 10 A, bleiben an der Leitung U = R · I ≈ 0,57 Ω · 10 A = 5,7 V hängen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Querschnitt ist nicht Durchmesser</span>
+      Ein doppelt so dicker Draht hat den vierfachen Querschnitt, also ein Viertel des Widerstands. In der Formel steht die Fläche A des Querschnitts, nicht der Durchmesser.
+    </div>
+    <div class="quiz" id="quiz-leiter"></div>
+  </section>
+
+  <!-- 5. Leistung und Energie -->
+  <section class="card" id="sec-leistung">
+    <h2>5. Elektrische Leistung und Energie</h2>
+    <p>Jedes Coulomb gibt an einem Bauteil so viel Joule ab, wie die Spannung in Volt sagt; in jeder Sekunde kommen so viele Coulomb an, wie die Stromstärke in Ampere sagt. Zusammen ergibt das die Energie je Sekunde, die <span class="term">Leistung</span> P in Watt (1 W = 1 J/s): P = U · I. Sie ist die Stärke des Energiestroms, der im Bauteil ankommt. In der Zeit t kommt die Energie E = P · t zusammen. Simone prüft das mit einem Tauchsieder: Ein Heizdraht mit dem Widerstand R erwärmt 200 g Wasser von 20 °C; für die innere Energie des Wassers gilt E = c · m · ΔT mit der Masse m und der spezifischen Wärmekapazität c = 4,19 kJ/(kg·K). Das Gefäß ist so gut gedämmt, dass kaum Energie nach außen geht.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Spannung: <input type="range" id="pl-u" min="2" max="12" step="1" value="6" style="vertical-align:middle;width:9rem"> <span id="pl-u-anzeige" class="wert farbe-blau"></span></label>
+        <label>Heizdraht: <input type="range" id="pl-r" min="2" max="8" step="1" value="3" style="vertical-align:middle;width:7rem"> <span id="pl-r-anzeige" class="wert farbe-violett"></span></label>
+        <label>Zeit: <input type="range" id="pl-t" min="0" max="10" step="0.5" value="5" style="vertical-align:middle;width:10rem"> <span id="pl-t-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="pl-mount"></div>
+      <div class="th-bilanz" id="pl-bilanz"></div>
+      <div id="pl-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Leistung und Energie</span>
+      <div class="formula-block">P = U · I &nbsp;&nbsp;&nbsp; E = P · t = U · I · t</div>
+      Mit U = R · I wird daraus P = R · I² und P = <span class="bruch"><span class="z">U²</span><span class="n">R</span></span>. Doppelte Spannung am selben Widerstand: doppelte Stromstärke und <strong>vierfache</strong> Leistung. Kabel sollen möglichst wenig Energie aufnehmen; bei doppelter Stromstärke werden sie aber viermal so stark geheizt.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Wasserkocher</span>
+      Auf dem Wasserkocher steht 230 V, 2300 W. Stromstärke: I = P : U = 2300 W : 230 V = 10 A. Widerstand: R = U : I = 230 V : 10 A = 23 Ω. In 3 min = 180 s kommt E = 2300 W · 180 s = 414.000 J = 414 kJ zusammen. Das reicht, um 1,2 kg Wasser um 414 kJ : (4,19 kJ/(kg·K) · 1,2 kg) ≈ 82 K zu erwärmen, von 18 °C auf 100 °C.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — halbe Spannung, halbe Leistung?</span>
+      Ein Gerät für 230 V mit 1000 W schafft an 115 V nicht 500 W, sondern etwa 250 W: Mit der Spannung halbiert sich auch die Stromstärke, und beide stecken in P = U · I. (Bei gleichem Widerstand — wird der Heizdraht weniger heiß, ist sein Widerstand etwas kleiner.)
+    </div>
+    <div class="quiz" id="quiz-leistung"></div>
+  </section>
+
+  <!-- 6. Sicherheit -->
+  <section class="card" id="sec-sicherheit">
+    <h2>6. Sicher mit Strom umgehen</h2>
+    <div class="sk-warnung"><strong>⚠️ Niemals an der Steckdose experimentieren.</strong> Schülerversuche macht man nur mit Batterien oder einem Netzgerät mit Kleinspannung. Stecker ziehen, bevor man ein Gerät öffnet.</div>
+    <p>Auch dein Körper leitet Strom. Entscheidend ist die Stromstärke, die durch ihn fließt, und wie lange. Sie hängt von der Spannung und vom Widerstand des Körpers ab, und der ist bei nasser Haut viel kleiner. Als Modell rechnen wir bei 230 V mit 2000 Ω bei trockener und 1000 Ω bei nasser Haut; bei 24 V isoliert die Haut noch besser, dort nehmen wir das Dreifache. Bei einer Waschmaschine ist innen ein Draht lose und berührt das Gehäuse aus Metall. Michael steht barfuß davor und fasst sie an; der Strom fließt durch ihn in den Boden, also zur Erde. Vergleiche mit einer Spielzeugeisenbahn (24 V), bei der er beide Schienen berührt, und probiere die Schutzmaßnahmen aus. Die Skala rechts reicht von 0,1 Milliampere bis 1 Ampere; jeder große Strich ist zehnmal so viel wie der darunter.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Spannung:
+          <select id="kb-u" class="eingabe" style="padding:0.4rem">
+            <option value="24">Spielzeugeisenbahn, 24 V</option>
+            <option value="230" selected>Waschmaschine, 230 V</option>
+          </select>
+        </label>
+        <label>Haut:
+          <select id="kb-h" class="eingabe" style="padding:0.4rem">
+            <option value="trocken" selected>trocken</option>
+            <option value="nass">nass</option>
+          </select>
+        </label>
+        <label>Schutz:
+          <select id="kb-s" class="eingabe" style="padding:0.4rem">
+            <option value="ohne" selected>ohne Schutz</option>
+            <option value="leiter">Schutzleiter</option>
+            <option value="fi">FI-Schalter</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="kb-mount"></div>
+      <div class="th-bilanz" id="kb-bilanz"></div>
+      <div id="kb-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Gefahren und Schutzmaßnahmen</span>
+      <ul style="margin:0.3rem 0 0;padding-left:1.2rem">
+        <li><strong>Schutzleiter</strong> (gelb-grüner Draht): verbindet das Gehäuse mit der Erde. Bei einem Defekt fließt sofort ein sehr großer Strom an dir vorbei, und die Sicherung schaltet ab.</li>
+        <li><strong>FI-Schalter</strong>: vergleicht den Strom hin und zurück. Nach der Knotenregel müssen beide gleich sein. Fehlen 30 mA, fließen sie woanders entlang, vielleicht durch einen Menschen: Er schaltet in weniger als 0,3 s ab.</li>
+        <li><strong>Schutzisolierung</strong> (Zeichen: Quadrat im Quadrat): Das Gehäuse leitet nicht.</li>
+        <li><strong>Kleinspannung</strong>: Spielzeug läuft mit höchstens 24 V, Schülerversuche mit höchstens 25 V Wechselspannung.</li>
+      </ul>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — der FI-Schalter zählt nach</span>
+      Eine Bohrmaschine mit 690 W läuft an 230 V: I = 690 W : 230 V = 3 A = 3000 mA fließen hin. Zurück kommen nur 2955 mA. Es fehlen 45 mA, mehr als 30 mA: Der FI-Schalter schaltet ab. Eine Sicherung für 16 A würde diesen Fehler nie bemerken.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — wenn doch etwas passiert</span>
+      Hängt jemand am Strom, fass die Person nicht an, sonst fließt der Strom auch durch dich. Zuerst abschalten: Sicherung oder Not-Aus, Stecker ziehen. Dann den Notruf 112 wählen und Erste Hilfe leisten. Von Hochspannungsleitungen und Bahnstrom immer weit wegbleiben; dort springt der Strom auch durch die Luft.
+    </div>
+    <p class="hinweis-box">💡 Der FI-Schalter hilft nicht, wenn man beide Drähte einer Steckdose zugleich berührt: Dann fließt der Strom hin und zurück, und es fehlt nichts.</p>
+    <div class="quiz" id="quiz-sicherheit"></div>
+  </section>
+
+  <!-- 7. Supraleiter und Halbleiter (optional) -->
+  <section class="card optional-teil" id="sec-temperatur">
+    <h2>7. Supraleiter und Halbleiter <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Was geschieht mit dem Widerstand, wenn es kalt wird? Du kannst diesen Abschnitt überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Der Widerstand eines Metalls wächst mit der Temperatur. Andere Stoffe verhalten sich ganz anders. In einem <span class="term">Halbleiter</span> wie Silicium sind die meisten Elektronen gebunden; Wärme löst einige davon, und der Widerstand <em>sinkt</em>. Ein <span class="term">Supraleiter</span> verliert unterhalb seiner Sprungtemperatur den Widerstand ganz. Das Diagramm zeigt, wie viel mal so groß der Widerstand ist wie bei 20 °C: für einen Kupferdraht, einen Heißleiter (ein Bauteil aus Halbleitern) und eine Keramik aus Yttrium, Barium, Kupfer und Sauerstoff.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Stoff:
+          <select id="tp-s" class="eingabe" style="padding:0.4rem">
+            <option value="kupfer" selected>Kupfer (Metall)</option>
+            <option value="heiss">Heißleiter (Halbleiter)</option>
+            <option value="supra">Keramik (Supraleiter)</option>
+          </select>
+        </label>
+        <label>Temperatur: <input type="range" id="tp-t" min="-270" max="100" step="5" value="20" style="vertical-align:middle;width:14rem"> <span id="tp-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="tp-mount"></div>
+      <div class="th-bilanz" id="tp-bilanz"></div>
+      <div id="tp-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Drei Arten von Leitern</span>
+      <strong>Metalle:</strong> Der Widerstand steigt mit der Temperatur, bei Kupfer um etwa 4 % je 10 °C. <strong>Halbleiter:</strong> Er sinkt mit der Temperatur, ein Heißleiter eignet sich deshalb als Temperaturfühler. <strong>Supraleiter:</strong> Unterhalb der Sprungtemperatur ist er null. Ein Strom fließt dann ohne Antrieb weiter; man baut daraus sehr starke Elektromagnete.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Kabel in der Sommerhitze</span>
+      Eine Leitung aus Kupfer hat bei 20 °C den Widerstand 2 Ω. An einem Sommertag wird sie 50 °C warm, also 30 °C wärmer. Das sind 3 · 4 % = 12 % mehr: 1,12 · 2 Ω = 2,24 Ω.
+    </div>
+    <div class="quiz" id="quiz-temperatur"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../../klasse-9/spannung-und-induktion/elektrostatik.html">Ladung, Spannung und Strom</a> aus der Klasse 9 — neu ist, wovon die Stromstärke abhängt.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-haushalt">Energie im Haushalt</a> aus der Klasse 9 — die Leistung der Geräte lässt sich jetzt aus U und I berechnen.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html">Zuordnungen</a> — I ist proportional zu U und antiproportional zu R.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../waermetransporte/energietransport.html#sec-leitung">Wärmeleitung</a> und <a href="../waermetransporte/energietransport.html#sec-kuehlen">Kühlen</a> — Antrieb, Strom und Widerstand, dort mit R = ΔT : P.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="schaltungen.html">Thema 2 „Arbeiten mit Schaltungen“</a> — mehrere Widerstände in einem Stromkreis, und warum die Sicherung herausspringt.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Stromstärke und Knotenregel, Spannung und Maschenregel, Widerstand, Draht und Wand, Leistung und Energie, Sicherheit; Reihenschaltung, Parallelschaltung und Stromkreise im Haushalt — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zu Supraleitern und Halbleitern und zu gemischten Schaltungen stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-stromstaerke">Ich kann die Stromstärke messen und mit der Knotenregel vorhersagen, wie sie sich verzweigt.</li>
+      <li data-abschnitt="sec-spannung">Ich kann die Spannung zwischen zwei Punkten messen und mit der Maschenregel rechnen.</li>
+      <li data-abschnitt="sec-widerstand">Ich kann den Widerstand aus Messwerten berechnen und prüfen, ob das Ohmsche Gesetz gilt.</li>
+      <li data-abschnitt="sec-leiter">Ich kann vorhersagen, wie der Widerstand eines Drahts von Länge, Querschnitt und Material abhängt, und den Stromkreis mit einem Wärmestrom vergleichen.</li>
+      <li data-abschnitt="sec-leistung">Ich kann elektrische Leistung und Energie aus Spannung, Stromstärke und Zeit berechnen.</li>
+      <li data-abschnitt="sec-sicherheit">Ich kann die Gefahren des elektrischen Stroms beurteilen und Schutzmaßnahmen erklären.</li>
+      <li data-abschnitt="sec-temperatur">Ich kann beschreiben, wie der Widerstand von Supraleitern und Halbleitern von der Temperatur abhängt. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="groessen-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Gesetzmäßigkeiten im elektrischen Stromkreis</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="groessen.js?v=1"></script>
+</body>
+</html>

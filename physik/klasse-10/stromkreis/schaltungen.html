@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbeiten mit Schaltungen</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Gesetzmäßigkeiten im elektrischen Stromkreis</a><span class="sep">/</span>
+  2. Arbeiten mit Schaltungen
+</nav>
+<header class="page-header">
+  <h1>Arbeiten mit Schaltungen</h1>
+  <p>Ein Selbstlernpfad: Bauteile hintereinander, Bauteile nebeneinander, Stromkreise im Haushalt mit Sicherung und Kurzschluss — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben. Optional: gemischte Schaltungen.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Eine Lichterkette und eine Mehrfachsteckdose verbinden beide viele Geräte mit einer Quelle, aber auf ganz verschiedene Art. Wer weiß, wie sich Spannung und Stromstärke dabei aufteilen, kann vorhersagen, was passiert, wenn ein Bauteil dazukommt oder ausfällt. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>in einer <span class="term">Reihenschaltung</span> den Gesamtwiderstand und die Teilspannungen berechnen</li>
+      <li>in einer <span class="term">Parallelschaltung</span> die Teilströme und den Gesamtwiderstand berechnen</li>
+      <li>erklären, wann im Haushalt die <span class="term">Sicherung</span> abschaltet und was bei einem Kurzschluss geschieht</li>
+      <li>eine <span class="term">gemischte Schaltung</span> schrittweise vereinfachen <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus Thema 1 die <a href="groessen.html#sec-stromstaerke">Knotenregel</a>, die <a href="groessen.html#sec-spannung">Maschenregel</a>, den <a href="groessen.html#sec-widerstand">Widerstand</a> R = U : I, den <a href="groessen.html#sec-leiter">Widerstand eines Drahts</a> R = ρ · l : A und die <a href="groessen.html#sec-leistung">Leistung</a> P = U · I. Aus der Mathematik brauchst du das <a href="../../../mathematik/grundwissen-5-10/01-groessen-und-rechnen/04-addieren-subtrahieren/index.html#sec-ungleichnamig">Addieren von Brüchen</a>.</p>
+  </section>
+
+  <!-- 1. Reihenschaltung -->
+  <section class="card" id="sec-reihe">
+    <h2>1. Reihenschaltung: hintereinander</h2>
+    <p>In einer <span class="term">Reihenschaltung</span> liegen die Bauteile hintereinander in einem einzigen Weg. Durch jedes fließt deshalb derselbe Strom. Wie groß ist der Widerstand beider zusammen, ihr <span class="term">Gesamtwiderstand</span> R? Stell dir zwei Stücke desselben Drahts vor, gleich dick und so lang, wie ihr Widerstand groß ist: 1 cm für jedes Ohm. Schiebe sie zusammen. Darunter siehst du wieder die Energie je Coulomb als Höhe: In den Drahtstücken fällt sie gleichmäßig ab, in den dicken Kupferleitungen dazwischen fast gar nicht.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Widerstand 1: <input type="range" id="rs-a" min="10" max="100" step="10" value="30" style="vertical-align:middle;width:8rem"> <span id="rs-a-anzeige" class="wert farbe-blau"></span></label>
+        <label>Widerstand 2: <input type="range" id="rs-b" min="10" max="100" step="10" value="60" style="vertical-align:middle;width:8rem"> <span id="rs-b-anzeige" class="wert farbe-orange"></span></label>
+        <label>Spannung: <input type="range" id="rs-u" min="3" max="12" step="1" value="9" style="vertical-align:middle;width:7rem"> <span id="rs-u-anzeige" class="wert"></span></label>
+        <label>zusammenschieben: <input type="range" id="rs-s" min="0" max="100" step="5" value="0" style="vertical-align:middle;width:9rem"> <span id="rs-s-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="rs-mount"></div>
+      <div class="th-bilanz" id="rs-bilanz"></div>
+      <div id="rs-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Reihenschaltung</span>
+      <div class="formula-block">I überall gleich &nbsp;&nbsp;&nbsp; U = U<sub>1</sub> + U<sub>2</sub> &nbsp;&nbsp;&nbsp; R = R<sub>1</sub> + R<sub>2</sub></div>
+      Die Spannung teilt sich im Verhältnis der Widerstände: Am doppelt so großen Widerstand liegt die doppelte Spannung. Fällt ein Bauteil aus, ist der ganze Kreis unterbrochen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Vorwiderstand für eine LED</span>
+      Eine rote LED braucht 2 V und verträgt 20 mA. An einer 9-V-Batterie muss ein Vorwiderstand die übrige Spannung aufnehmen: 9 V − 2 V = 7 V. Durch ihn fließt derselbe Strom, 20 mA = 0,02 A. Also R = 7 V : 0,02 A = 350 Ω.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der erste Verbraucher bekommt nicht mehr</span>
+      In einer Reihenschaltung ist die Reihenfolge egal. Zwei gleiche Lämpchen leuchten gleich hell, auch wenn eines „zuerst“ kommt: Der Strom ist überall gleich, und verbraucht wird er nirgends.
+    </div>
+    <div class="quiz" id="quiz-reihe"></div>
+  </section>
+
+  <!-- 2. Parallelschaltung -->
+  <section class="card" id="sec-parallel">
+    <h2>2. Parallelschaltung: nebeneinander</h2>
+    <p>In einer <span class="term">Parallelschaltung</span> hat jedes Bauteil seinen eigenen Weg von einem Pol zum anderen. An jedem liegt dieselbe Spannung, und der Strom teilt sich auf. Jetzt sind beide Drahtstücke gleich lang, aber verschieden dick: je kleiner der Widerstand, desto größer der Querschnitt. Schiebe sie aneinander. Aus zwei Wegen wird ein dickerer, der den Strom <em>weniger</em> hemmt als jeder allein.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Widerstand 1: <input type="range" id="pr-a" min="10" max="60" step="5" value="20" style="vertical-align:middle;width:8rem"> <span id="pr-a-anzeige" class="wert farbe-blau"></span></label>
+        <label>Widerstand 2: <input type="range" id="pr-b" min="10" max="60" step="5" value="30" style="vertical-align:middle;width:8rem"> <span id="pr-b-anzeige" class="wert farbe-orange"></span></label>
+        <label>Spannung: <input type="range" id="pr-u" min="3" max="12" step="1" value="12" style="vertical-align:middle;width:7rem"> <span id="pr-u-anzeige" class="wert"></span></label>
+        <label>zusammenschieben: <input type="range" id="pr-s" min="0" max="100" step="5" value="0" style="vertical-align:middle;width:9rem"> <span id="pr-s-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="pr-mount"></div>
+      <div class="th-bilanz" id="pr-bilanz"></div>
+      <div id="pr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Parallelschaltung</span>
+      <div class="formula-block">U überall gleich &nbsp;&nbsp;&nbsp; I = I<sub>1</sub> + I<sub>2</sub> &nbsp;&nbsp;&nbsp; <span class="bruch gross"><span class="z">1</span><span class="n">R</span></span> = <span class="bruch gross"><span class="z">1</span><span class="n">R<sub>1</sub></span></span> + <span class="bruch gross"><span class="z">1</span><span class="n">R<sub>2</sub></span></span></div>
+      Durch den kleineren Widerstand fließt der größere Strom. Der Gesamtwiderstand ist kleiner als der kleinste Einzelwiderstand. Fällt ein Bauteil aus, laufen die anderen weiter.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Heckscheibenheizung</span>
+      In der Heckscheibe eines Autos liegen 12 Heizdrähte mit je 9,6 Ω parallel an 12 V. Durch jeden fließen 12 V : 9,6 Ω = 1,25 A, zusammen 12 · 1,25 A = 15 A. Gesamtwiderstand: 12 V : 15 A = 0,8 Ω, ein Zwölftel von 9,6 Ω. Reißt ein Draht, bleibt nur ein Streifen beschlagen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — mehr Geräte, weniger Widerstand</span>
+      Ein zweites Bauteil parallel dazu macht den Gesamtwiderstand <em>kleiner</em>, nicht größer. Es ist wie eine zweite Kasse im Supermarkt: Jede hält auf, aber zusammen kommen mehr Leute durch.
+    </div>
+    <p class="hinweis-box">💡 Jetzt ist auch klar, wie Messgeräte gebaut sein müssen. Ein Strommesser liegt in Reihe und soll nichts verändern: Sein Widerstand ist sehr klein. Ein Spannungsmesser liegt parallel und soll fast keinen Strom durchlassen: Sein Widerstand ist sehr groß, oft 10 Millionen Ohm.</p>
+    <div class="quiz" id="quiz-parallel"></div>
+  </section>
+
+  <!-- 3. Haushalt -->
+  <section class="card" id="sec-haushalt">
+    <h2>3. Stromkreise im Haushalt: Steckdosenleiste, Sicherung, Kurzschluss</h2>
+    <p>Alle Geräte im Haushalt sind parallel geschaltet: Jedes bekommt 230 V, egal was sonst noch läuft. Dafür addieren sich die Ströme in der gemeinsamen Leitung, und die wird warm. Hier sind es 15 m Kabel mit 1,5 mm² Querschnitt vom Sicherungskasten in die Küche. Das Kabel verträgt 16 A; darüber schaltet die <span class="term">Sicherung</span> ab. Schalte Geräte ein und aus. Beim <span class="term">Kurzschluss</span> berühren sich zwei blanke Drähte: Der Strom hat dann einen Weg ohne Gerät.</p>
+    <div class="widget">
+      <div class="btn-row" id="hh-geraete">
+        <label><input type="checkbox" id="hh-0" checked> Wasserkocher, 2300 W</label>
+        <label><input type="checkbox" id="hh-1" checked> Toaster, 920 W</label>
+        <label><input type="checkbox" id="hh-2"> Mikrowelle, 1150 W</label>
+        <label><input type="checkbox" id="hh-3"> Heizlüfter, 1840 W</label>
+        <label><input type="checkbox" id="hh-4" checked> Radio, 23 W</label>
+      </div>
+      <div class="btn-row">
+        <label>Kabel:
+          <select id="hh-k" class="eingabe" style="padding:0.4rem">
+            <option value="heil" selected>in Ordnung</option>
+            <option value="kurz">Kurzschluss an der Leiste</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="hh-mount"></div>
+      <div class="th-bilanz" id="hh-bilanz"></div>
+      <div id="hh-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Sicherung und Kurzschluss</span>
+      Die Sicherung schützt die Leitung vor Überhitzung. Sie schaltet ab bei <strong>Überlast</strong> — zu viele starke Geräte, der Gesamtstrom ist größer als 16 A — und bei <strong>Kurzschluss</strong>: Fast ohne Widerstand fließen mehrere Hundert Ampere. Mehr als 230 V · 16 A = 3680 W dürfen an einem solchen Stromkreis nicht zugleich laufen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — so warm wird die Leitung</span>
+      15 m Kabel sind hin und zurück 30 m Kupfer: R = 0,017 Ω·mm²/m · 30 m : 1,5 mm² = 0,34 Ω. Bei 8 A wird es mit P = R · I² = 0,34 Ω · (8 A)² ≈ 22 W erwärmt, bei 16 A mit 87 W, viermal so viel. Ohne Sicherung wären es bei 32 A schon 348 W; die Isolierung könnte schmelzen und sich entzünden.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — keine stärkere Sicherung einbauen</span>
+      Springt die Sicherung immer wieder heraus, ist nicht sie schuld. Sie meldet, dass die Leitung überlastet ist oder ein Gerät einen Kurzschluss hat. Auch zwei Steckdosenleisten hintereinander helfen nicht: Alle Ströme fließen weiter durch dieselbe Leitung.
+    </div>
+    <div class="quiz" id="quiz-haushalt"></div>
+  </section>
+
+  <!-- 4. Gemischte Schaltungen (optional) -->
+  <section class="card optional-teil" id="sec-gemischt">
+    <h2>4. Gemischte Schaltungen vereinfachen <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Reihen- und Parallelschaltung in einem Stromkreis. Du kannst diesen Abschnitt überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Ein Widerstand R<sub>1</sub> liegt in Reihe mit zwei parallelen Widerständen R<sub>2</sub> und R<sub>3</sub>. Mit einem Trick rechnet man das aus: Man ersetzt Schritt für Schritt eine Gruppe durch einen einzigen Widerstand, der genauso stark hemmt, bis nur noch einer übrig ist. Dann geht man den Weg zurück und findet jede Spannung und jeden Strom.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>R<sub>1</sub>: <input type="range" id="gm-a" min="5" max="30" step="1" value="8" style="vertical-align:middle;width:8rem"> <span id="gm-a-anzeige" class="wert farbe-blau"></span></label>
+        <label>R<sub>2</sub>: <input type="range" id="gm-b" min="10" max="60" step="10" value="20" style="vertical-align:middle;width:7rem"> <span id="gm-b-anzeige" class="wert farbe-orange"></span></label>
+        <label>R<sub>3</sub>: <input type="range" id="gm-c" min="10" max="60" step="10" value="30" style="vertical-align:middle;width:7rem"> <span id="gm-c-anzeige" class="wert farbe-gruen"></span></label>
+        <label>Schritt: <input type="range" id="gm-s" min="0" max="4" step="1" value="0" style="vertical-align:middle;width:8rem"> <span id="gm-s-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="gm-mount"></div>
+      <div class="th-bilanz" id="gm-bilanz"></div>
+      <div id="gm-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Von innen nach außen, dann zurück</span>
+      Zusammenfassen: erst die Gruppe, die nur aus Reihen- oder nur aus Parallelschaltung besteht, dann die nächste. Zurück: Der Gesamtstrom liefert die Teilspannungen, die Teilspannungen liefern die Teilströme.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwei Lautsprecher mit Schutzwiderstand</span>
+      Zwei Lautsprecher mit je 8 Ω liegen parallel, davor ein Widerstand mit 2 Ω. Zwei gleiche Widerstände parallel hemmen halb so stark: 4 Ω. Mit dem Widerstand davor sind es 2 Ω + 4 Ω = 6 Ω. An 12 V fließen 2 A; durch jeden Lautsprecher geht davon die Hälfte, 1 A.
+    </div>
+    <div class="quiz" id="quiz-gemischt"></div>
+    </details>
+  </section>
+
+  <!-- Vernetzung -->
+  <section class="card" id="sec-vernetzung">
+    <h2>5. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="groessen.html">Thema 1 „Größen des elektrischen Stromkreises“</a> — Knotenregel, Maschenregel und Widerstand stecken in jeder Schaltung.</li>
+      <li><strong>Baut auf:</strong> <a href="groessen.html#sec-leiter">Widerstand eines Drahts</a> — Länge erklärt die Reihenschaltung, Querschnitt die Parallelschaltung.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../waermetransporte/energietransport.html#sec-leitung">Wärmeleitung</a> — Mauer und Dämmung liegen für die Energie in Reihe, Wand und Fenster parallel.</li>
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/01-groessen-und-rechnen/04-addieren-subtrahieren/index.html#sec-ungleichnamig">Brüche addieren</a> — beim Gesamtwiderstand der Parallelschaltung addiert man Kehrwerte.</li>
+    </ul>
+  </section>
+
+  <!-- Formelsammlung -->
+  <section class="card" id="sec-formelsammlung">
+    <h2>6. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Stromstärke und Knotenregel, Spannung und Maschenregel, Widerstand, Draht und Wand, Leistung und Energie, Sicherheit; Reihenschaltung, Parallelschaltung und Stromkreise im Haushalt — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zu Supraleitern und Halbleitern und zu gemischten Schaltungen stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>7. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-reihe">Ich kann in einer Reihenschaltung den Gesamtwiderstand und die Teilspannungen berechnen.</li>
+      <li data-abschnitt="sec-parallel">Ich kann in einer Parallelschaltung die Teilströme und den Gesamtwiderstand berechnen.</li>
+      <li data-abschnitt="sec-haushalt">Ich kann erklären, wann im Haushalt die Sicherung abschaltet und was bei einem Kurzschluss geschieht.</li>
+      <li data-abschnitt="sec-gemischt">Ich kann eine gemischte Schaltung schrittweise vereinfachen. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="schaltungen-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Gesetzmäßigkeiten im elektrischen Stromkreis</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="schaltungen.js?v=1"></script>
+</body>
+</html>

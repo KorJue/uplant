@@ -35,7 +35,7 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 6 | Spannung und Induktion | 6. Spannung und Induktion | 9 | `physik/klasse-9/spannung-und-induktion/` |
 | TF 7 | Kosmos und Forschung | 7. Kosmos und Forschung | 9 | `physik/klasse-9/kosmos-und-forschung/` |
 | TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | 10 | `physik/klasse-10/waermetransporte/` |
-| TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | 10 | — |
+| TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | 10 | `physik/klasse-10/stromkreis/` |
 | TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | 10 | — |
 | TF 11 | Sensoren | 11. Sensoren im Alltag | 10 | — |
 | TF 12 | Experimentieren / praxisbezogene Anwendung | 12. Praxis und Forschung | 10 | — |
@@ -251,6 +251,17 @@ Grundwissen (358) · Überprüfe dich selbst (360) · Basiskonzepte (361)
    - Parallelschaltung (390)
 
 Grundwissen (394) · Überprüfe dich selbst (396) · Basiskonzepte (397)
+
+> **Auf uplant:** die Einheit `physik/klasse-10/stromkreis/` (Klasse 10) mit den zwei Kapiteln als Seiten. 1 Größen des elektrischen
+> Stromkreises: Stromstärke mit Knotenregel, Spannung mit Maschenregel, Widerstand mit Kennlinien, Leistung und Energie; „Stromstärke
+> richtig messen“ und „Spannung richtig messen“ stecken in den Abschnitten, „Sicher mit Strom umgehen“ ist ein eigener
+> Abschnitt, „Supraleiter und Halbleiter“ der optionale. 2 Arbeiten mit Schaltungen: Reihen- und Parallelschaltung.
+>
+> **Abweichung:** Die Blickpunkte „Elektrizität im Tierreich“ und „Elektrolyse“ und die Methodenseite zu proportionalen Zusammenhängen
+> haben keinen eigenen Abschnitt; proportional und nicht proportional unterscheiden die Kennlinien.
+>
+> **Zusätzlich** hat das erste Kapitel den Abschnitt „Wovon der Widerstand eines Drahts abhängt“ mit Draht und Wand (der Lehrplan verlangt den spezifischen Widerstand und
+> die Analogie zu thermischen Strömen), das zweite „Stromkreise im Haushalt“ (Sicherung, Kurzschluss) und optional gemischte Schaltungen.
 
 ## 10. Energiebilanzen und Wirkungsgrade (S. 398) — TF 10, Klasse 10
 
