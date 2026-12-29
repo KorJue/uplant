@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Effizienz</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Energiebilanzen und Wirkungsgrade</a><span class="sep">/</span>
+  2. Effizienz
+</nav>
+<header class="page-header">
+  <h1>Effizienz</h1>
+  <p>Ein Selbstlernpfad: Leistung, Wirkungsgrad von Flaschenzug und Elektromotor, Wirkungsgradketten und der Transport elektrischer Energie — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben. Optional: Energie von der Sonne.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Energie bleibt erhalten, aber keine Maschine macht aus der eingesetzten Energie nur das, was man haben will. Wie viel davon nutzt sie? Und wo lohnt es sich, sie zu verbessern? Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>die <span class="term">Leistung</span> aus Energie und Zeit und aus Kraft und Geschwindigkeit berechnen</li>
+      <li>den <span class="term">Wirkungsgrad</span> einer Maschine aus Messwerten berechnen und den realen mit dem idealen Flaschenzug vergleichen</li>
+      <li>erklären, wovon der Wirkungsgrad eines <span class="term">Elektromotors</span> abhängt</li>
+      <li>den Wirkungsgrad einer <span class="term">Kette</span> berechnen und beurteilen, welche Verbesserung sich lohnt</li>
+      <li>begründen, warum elektrische Energie mit <span class="term">Hochspannung</span> transportiert wird</li>
+      <li>Flächen für <span class="term">Energie von der Sonne</span> vergleichen <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus Thema 1 die <a href="energieformen.html#sec-mechanisch">Lageenergie</a> m · g · h und das <a href="energieformen.html#sec-verbrauch">Energieflussdiagramm</a>, aus der Klasse 8 den <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-flaschenzug">Flaschenzug</a> ohne Reibung, aus der Klasse 9 den <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-kraftwerk">Wirkungsgrad</a> und den <a href="../../klasse-9/spannung-und-induktion/induktion.html#sec-transformator">Transformator</a>, aus der Klasse 10 <a href="../stromkreis/groessen.html#sec-leistung">E = U · I · t und P = R · I²</a>. Aus der Mathematik brauchst du <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/02-prozent-und-zinsrechnung/index.html">Prozentrechnung</a>.</p>
+  </section>
+
+  <!-- 1. Leistung -->
+  <section class="card" id="sec-leistung">
+    <h2>1. Leistung: wie schnell Energie übertragen wird</h2>
+    <p>Simone steigt in den dritten Stock, 9 m hoch. Ob sie rennt oder schlendert: Am Ende hat sie dieselbe Lageenergie ΔE = m · g · h dazubekommen (m ist ihre Masse, g = 9,81 N/kg). Der Unterschied ist die Zeit Δt. Die <span class="term">Leistung</span> P sagt, wie viel Energie in jeder Sekunde übertragen wird, gemessen in Watt: 1 W = 1 J/s. Im Diagramm ist sie die Steigung der Linie. Gestrichelt siehst du zum Vergleich 100 W, das hält ein Mensch lange durch, und 1 PS (Pferdestärke) = 735 W.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Masse: <input type="range" id="le-m" min="40" max="90" step="5" value="60" style="vertical-align:middle;width:8rem"> <span id="le-m-anzeige" class="wert"></span></label>
+        <label>Dauer: <input type="range" id="le-d" min="8" max="40" step="1" value="20" style="vertical-align:middle;width:10rem"> <span id="le-d-anzeige" class="wert"></span></label>
+        <label>Hinaufsteigen: <input type="range" id="le-p" min="0" max="100" step="5" value="50" style="vertical-align:middle;width:12rem"> <span id="le-p-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="le-mount"></div>
+      <div class="th-bilanz" id="le-bilanz"></div>
+      <div id="le-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Leistung</span>
+      <div class="formula-block">P = <span class="bruch"><span class="z">ΔE</span><span class="n">Δt</span></span> &nbsp;&nbsp;&nbsp; P = F · v</div>
+      Die zweite Formel folgt aus der ersten: Eine Kraft F überträgt längs des Wegs Δs die Energie F · Δs. Geteilt durch Δt bleibt F mal Δs : Δt, und das ist die Geschwindigkeit v. Aus P und Δt bekommt man die Energie zurück: ΔE = P · Δt.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Caroline auf dem Rad</span>
+      Bei 25 km/h bremst der Fahrtwind zusammen mit den Reifen Carolines Rad mit etwa 18 N. Um das Tempo zu halten, muss sie mit derselben Kraft antreiben: v = 25 : 3,6 m/s ≈ 6,94 m/s, P = 18 N · 6,94 m/s ≈ 125 W. In einer Stunde sind das ΔE = 125 W · 3600 s = 450.000 J = 0,125 kWh.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — viel Leistung ist nicht viel Energie</span>
+      Wer mit 900 W zehn Sekunden sprintet, überträgt 9000 J. Wer mit 100 W eine Viertelstunde radelt, überträgt 90.000 J, das Zehnfache. Leistung und Energie verhalten sich wie Geschwindigkeit und Weg.
+    </div>
+    <div class="quiz" id="quiz-leistung"></div>
+  </section>
+
+  <!-- 2. Wirkungsgrad -->
+  <section class="card" id="sec-wirkungsgrad">
+    <h2>2. Der Wirkungsgrad: ein Flaschenzug mit Reibung</h2>
+    <p>In der Klasse 8 galt für den Flaschenzug: F · s = F<sub>G</sub> · h, also Zugkraft mal Seilweg gleich Last mal Hubhöhe. Kraft und Weg tauschen sich genau aus. Das stimmt nur ohne Reibung und mit Rollen ohne Gewicht. Im echten Flaschenzug muss jede Rolle gedreht werden: Sie gibt nur einen Teil der Seilkraft weiter, zum Beispiel 95 %. Und jede lose Rolle wiegt hier 20 N und wird mitgehoben. Ist n die Zahl der tragenden Seilstücke, dann ist der Seilweg s = n · h. Die Kraft F an der Hand ist jetzt aber größer als F<sub>G</sub> : n, und die aufgewendete Energie F · s ist größer als die genutzte F<sub>G</sub> · h. Der <span class="term">Wirkungsgrad</span> η (eta) vergleicht beide. Stell n, die Last F<sub>G</sub> und die Reibung ein.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Tragende Seilstücke: <input type="range" id="fz-n" min="1" max="6" step="1" value="4" style="vertical-align:middle;width:8rem"> <span id="fz-n-anzeige" class="wert"></span></label>
+        <label>Last: <input type="range" id="fz-f" min="100" max="1000" step="100" value="400" style="vertical-align:middle;width:8rem"> <span id="fz-f-anzeige" class="wert farbe-blau"></span></label>
+        <label>Eine Rolle gibt weiter:
+          <select id="fz-e" class="eingabe" style="padding:0.4rem">
+            <option value="100">100 % (ohne Reibung)</option>
+            <option value="98">98 % (Kugellager)</option>
+            <option value="95" selected>95 % (einfache Rolle)</option>
+            <option value="90">90 % (rostig)</option>
+          </select>
+        </label>
+        <label>Heben: <input type="range" id="fz-h" min="0" max="2" step="0.1" value="1" style="vertical-align:middle;width:10rem"> <span id="fz-h-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="fz-mount"></div>
+      <div class="th-bilanz" id="fz-bilanz"></div>
+      <div id="fz-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Wirkungsgrad</span>
+      <div class="formula-block"><span class="gr">η</span> = <span class="bruch"><span class="z">E<sub>genutzt</sub></span><span class="n">E<sub>aufgewendet</sub></span></span> = <span class="bruch"><span class="z">P<sub>genutzt</sub></span><span class="n">P<sub>aufgewendet</sub></span></span></div>
+      Der Wirkungsgrad hat keine Einheit und ist immer kleiner als 1 (100 %). Der Rest ist nicht verschwunden: Er wird zu innerer Energie oder steckt in Teilen, die mitbewegt werden.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Kiste auf der Rampe</span>
+      Johannes schiebt eine Kiste (400 N) auf einer 4 m langen Rampe 1 m hoch und braucht dafür 140 N. Genutzt: 400 N · 1 m = 400 J. Aufgewendet: 140 N · 4 m = 560 J. Wirkungsgrad: η = 400 J : 560 J ≈ 0,71 = 71 %. Ohne Reibung hätten 100 N gereicht. Senkrecht heben hätte nur 400 J gekostet, aber die volle Kraft von 400 N.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Kraft sparen heißt nicht Energie sparen</span>
+      Eine Maschine, die die Kraft verkleinert, spart keine Energie, sie kostet sogar etwas mehr. Man nimmt sie trotzdem: weil man die nötige Kraft sonst gar nicht aufbringen könnte.
+    </div>
+    <div class="quiz" id="quiz-wirkungsgrad"></div>
+  </section>
+
+  <!-- 3. Elektromotor -->
+  <section class="card" id="sec-motor">
+    <h2>3. Der Wirkungsgrad eines Elektromotors</h2>
+    <p>Beim Elektromotor misst man die zugeführte Energie elektrisch: Spannung U, Stromstärke I und Zeit t ergeben U · I · t. Genutzt ist die Energie, die er auf die Last überträgt: Kraft F mal Hubhöhe h. Der kleine Motor im Bild ist ein Modell mit festen Werten: Er läuft an 12 V, seine Wicklung hat den Widerstand R = 2 Ω. Mehr Last braucht mehr Strom, und dann wird die Wicklung warm, denn dort bleibt die Energie R · I² · t. Außerdem reibt es im Motor, auch ohne Last. Hebe verschieden schwere Lasten.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Last: <input type="range" id="mo-f" min="0" max="50" step="1" value="10" style="vertical-align:middle;width:14rem"> <span id="mo-f-anzeige" class="wert farbe-blau"></span></label>
+        <label>Heben: <input type="range" id="mo-h" min="0" max="1.5" step="0.05" value="1" style="vertical-align:middle;width:11rem"> <span id="mo-h-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="mo-mount"></div>
+      <div class="th-bilanz" id="mo-bilanz"></div>
+      <div id="mo-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Wirkungsgrad einer Maschine messen</span>
+      <div class="formula-block"><span class="gr">η</span> = <span class="bruch"><span class="z">F · h</span><span class="n">U · I · t</span></span></div>
+      Der Wirkungsgrad ist keine feste Zahl. Er hängt von der Last ab: Bei kleiner Last überwiegt die Reibung, bei großer die Wärme in der Wicklung. Dazwischen liegt der günstigste Bereich. Eine Maschine soll zu ihrer Aufgabe passen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Akkuschrauber zieht eine Tasche hoch</span>
+      Petra zieht mit einem Akkuschrauber eine Tasche (3 kg) an einer Schnur 1,5 m hoch. Er läuft mit 18 V, der Strommesser zeigt 1,2 A, es dauert 4 s. Zugeführt: 18 V · 1,2 A · 4 s = 86,4 J. Genutzt: 3 kg · 9,81 N/kg · 1,5 m ≈ 44,1 J. Wirkungsgrad: 44,1 J : 86,4 J ≈ 0,51 = 51 %.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — größte Leistung ist nicht bester Wirkungsgrad</span>
+      Der Motor im Bild überträgt am meisten Energie je Sekunde bei einer Last von knapp 30 N. Der Wirkungsgrad ist dort aber schon unter 50 % gesunken; am besten ist er bei etwa 9 N. Schnell und sparsam sind zwei verschiedene Ziele.
+    </div>
+    <div class="quiz" id="quiz-motor"></div>
+  </section>
+
+  <!-- 4. Wirkungsgradketten -->
+  <section class="card" id="sec-kette">
+    <h2>4. Wirkungsgradketten: Wo lohnt sich eine Verbesserung?</h2>
+    <p>Mit Windstrom kann man auf drei Arten Auto fahren: Man lädt damit einen Akku. Man stellt Wasserstoff her, und eine Brennstoffzelle im Auto macht daraus wieder Strom. Oder man stellt aus dem Wasserstoff einen flüssigen Kraftstoff her (E-Fuel) und verbrennt ihn im Motor. Jedes Mal durchläuft die Energie eine Kette von Umwandlungen, und jede Stufe hat ihren Wirkungsgrad. Die Prozentwerte sind gerundet und können sich mit der Technik ändern. Verfolge 100 kWh bis zu den Rädern. Dann verbessere eine Stufe.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Antrieb:
+          <select id="ke-w" class="eingabe" style="padding:0.4rem">
+            <option value="strom" selected>Strom im Akku</option>
+            <option value="wasserstoff">Wasserstoff und Brennstoffzelle</option>
+            <option value="efuel">E-Fuel im Verbrennungsmotor</option>
+          </select>
+        </label>
+        <label>Stufe: <input type="range" id="ke-k" min="1" max="6" step="1" value="3" style="vertical-align:middle;width:8rem"> <span id="ke-k-anzeige" class="wert"></span></label>
+        <label>verbessern: <input type="range" id="ke-d" min="0" max="20" step="1" value="0" style="vertical-align:middle;width:9rem"> <span id="ke-d-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="th-wrap" id="ke-mount"></div>
+      <div class="th-bilanz" id="ke-bilanz"></div>
+      <div id="ke-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Wirkungsgrad einer Kette</span>
+      <div class="formula-block"><span class="gr">η</span> = <span class="gr">η</span><sub>1</sub> · <span class="gr">η</span><sub>2</sub> · <span class="gr">η</span><sub>3</sub> · …</div>
+      Der Gesamtwirkungsgrad ist kleiner als der kleinste der Kette. Am meisten bringt es, die schwächste Stufe zu verbessern — oder eine Stufe ganz wegzulassen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwei Lampen am Kohlestrom</span>
+      Das Kraftwerk hat 40 %, das Stromnetz 95 % Wirkungsgrad. Eine Glühlampe macht aus 5 % der elektrischen Energie Licht, eine LED aus 40 %. Glühlampe: 0,40 · 0,95 · 0,05 = 0,019 = 1,9 %. LED: 0,40 · 0,95 · 0,40 = 0,152 = 15,2 %, das Achtfache. Ein Kraftwerk mit 45 % statt 40 % brächte nur ein Achtel mehr.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — effizienter heißt nicht immer weniger</span>
+      Wer eine sparsame Lampe hat, lässt sie vielleicht länger brennen; wer ein sparsames Auto hat, kauft vielleicht ein größeres oder fährt mehr. So wird ein Teil des Gewinns wieder aufgezehrt. Zum Beurteilen einer Maschine gehört deshalb auch die Frage, wie oft und wofür man sie benutzt, und wie viel Energie ihre Herstellung kostet.
+    </div>
+    <div class="quiz" id="quiz-kette"></div>
+  </section>
+
+  <!-- 5. Transport -->
+  <section class="card" id="sec-transport">
+    <h2>5. Transport elektrischer Energie</h2>
+    <p>Windräder stehen oft an der Küste, gebraucht wird die Energie aber im ganzen Land. Leitungen haben einen Widerstand R und werden warm, wenn Strom durch sie fließt. Diese Wärme ist verloren. Die Leistung P = U · I kann man mit kleiner Spannung U und großer Stromstärke I übertragen oder umgekehrt. Was ist besser? Im Modell hat die Leitung (hin und zurück) 0,1 Ω je Kilometer Entfernung. Leistungen stehen in Megawatt: 1 MW = 1.000.000 W, Spannungen in Kilovolt: 1 kV = 1000 V. Mit P<sub>V</sub> ist die Verlustleistung gemeint.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Spannung: <input type="range" id="tr-u" min="0" max="3" step="1" value="1" style="vertical-align:middle;width:8rem"> <span id="tr-u-anzeige" class="wert farbe-blau"></span></label>
+        <label>Leistung: <input type="range" id="tr-p" min="10" max="200" step="10" value="100" style="vertical-align:middle;width:10rem"> <span id="tr-p-anzeige" class="wert farbe-gruen"></span></label>
+        <label>Entfernung: <input type="range" id="tr-l" min="20" max="200" step="10" value="100" style="vertical-align:middle;width:9rem"> <span id="tr-l-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="tr-mount"></div>
+      <div class="th-bilanz" id="tr-bilanz"></div>
+      <div id="tr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Warum Hochspannung?</span>
+      <div class="formula-block">I = <span class="bruch"><span class="z">P</span><span class="n">U</span></span> &nbsp;&nbsp;&nbsp; P<sub>V</sub> = R · I²</div>
+      Doppelte Spannung halbiert die Stromstärke und senkt den Verlust auf ein Viertel, zehnfache Spannung auf ein Hundertstel. Transformatoren setzen die Spannung am Kraftwerk herauf und vor der Stadt wieder herunter.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — 100 MW über 100 km</span>
+      R = 0,1 Ω/km · 100 km = 10 Ω. Mit 110 kV: I = 100.000.000 W : 110.000 V ≈ 909 A, P<sub>V</sub> = 10 Ω · (909 A)² ≈ 8,3 MW, also 8,3 %. Mit 380 kV: I ≈ 263 A, P<sub>V</sub> ≈ 0,69 MW, also 0,7 %. Im ganzen deutschen Netz gehen einige Prozent verloren, die meisten auf den letzten Kilometern mit kleinerer Spannung.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — P = U² : R passt hier nicht</span>
+      Man könnte denken, mehr Spannung mache mehr Wärme, denn P = U² : R. In dieser Formel ist U aber die Spannung, die an der Leitung selbst abfällt, nicht die 380 kV zwischen den Leitungen. Für den Verlust rechnet man mit der Stromstärke: P<sub>V</sub> = R · I².
+    </div>
+    <div class="quiz" id="quiz-transport"></div>
+  </section>
+
+  <!-- 6. Energie von der Sonne (optional) -->
+  <section class="card optional-teil" id="sec-sonne">
+    <h2>6. Energie von der Sonne: Acker oder Solaranlage? <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Wie viel Fläche braucht ein Auto? Du kannst diesen Abschnitt überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Auf einen <span class="term">Hektar</span> (1 ha = 10.000 m²) treffen in Deutschland im Jahr etwa 10 Millionen kWh Sonnenenergie. Man kann darauf Raps anbauen und Biodiesel daraus machen, Mais für Biomethan (gereinigtes Biogas) oder eine Solaranlage bauen. Nach Zahlen des Thünen-Instituts kommt ein Auto mit dem Ertrag eines Hektars und eines Jahres mit Biodiesel rund 33.000 km weit, mit Biomethan 66.000 km und mit Solarstrom 4.000.000 km. Wie viel Fläche braucht dann ein einziges Auto?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Das Auto fährt: <input type="range" id="so-k" min="5000" max="30000" step="1000" value="15000" style="vertical-align:middle;width:14rem"> <span id="so-k-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="so-mount"></div>
+      <div class="th-bilanz" id="so-bilanz"></div>
+      <div id="so-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Auch das ist eine Wirkungsgradkette</span>
+      Pflanzen brauchen das meiste Licht für sich selbst und speichern nur einen winzigen Teil; ein Solarmodul macht aus etwa 20 % des Lichts Strom. Dazu kommt der Motor: Ein Elektromotor nutzt die Energie viel besser als ein Verbrennungsmotor.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie viel vom Sonnenlicht?</span>
+      Ein Verbrenner braucht etwa 60 kWh für 100 km. Der Biodiesel eines Hektars enthält also 33.000 km : 100 km · 60 kWh = 19.800 kWh, das sind 0,2 % von 10 Millionen kWh. Ein E-Auto braucht 20 kWh für 100 km: 4.000.000 km : 100 km · 20 kWh = 800.000 kWh, das sind 8 %.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Fläche ist nicht alles</span>
+      Biodiesel und Biomethan lassen sich lagern, Solarstrom muss man speichern oder sofort nutzen. Aus Raps entsteht nebenbei Tierfutter. Und unter manchen Solaranlagen weiden Schafe. Wer beurteilt, muss mehr als eine Zahl ansehen.
+    </div>
+    <div class="quiz" id="quiz-sonne"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>7. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="energieformen.html">Thema 1 „Speicherung und Umwandlung von Energie“</a> — ohne Energiebilanz kein Wirkungsgrad.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-flaschenzug">Rollen und Flaschenzug</a> aus der Klasse 8 — jetzt mit Reibung und Gewicht der Rollen.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-9/spannung-und-induktion/induktion.html#sec-generator">Elektromotor und Generator</a> und <a href="../../klasse-9/spannung-und-induktion/induktion.html#sec-transformator">Transformator</a> aus der Klasse 9.</li>
+      <li><strong>Baut auf:</strong> <a href="../stromkreis/groessen.html#sec-leistung">Elektrische Leistung</a> — aus P = U · I und U = R · I wird der Verlust R · I².</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../waermetransporte/energieumwandlungen.html#sec-grenze">Der höchstmögliche Wirkungsgrad</a> — thermische Maschinen haben eine Grenze, die keine Verbesserung überwindet; Elektromotoren nicht.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/02-prozent-und-zinsrechnung/index.html">Prozentrechnung</a> — Wirkungsgrade multipliziert man wie Wachstumsfaktoren.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>8. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Lage-, Bewegungs- und Spannenergie, Energiekonten, Speicher, Energiefluss; Leistung, Wirkungsgrad, Elektromotor, Wirkungsgradketten und der Transport elektrischer Energie — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zum Stabhochsprung und zur Energie von der Sonne stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>9. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter. Rechne überall mit g = 9,81 N/kg.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-leistung">Ich kann die Leistung aus Energie und Zeit und aus Kraft und Geschwindigkeit berechnen.</li>
+      <li data-abschnitt="sec-wirkungsgrad">Ich kann den Wirkungsgrad einer Maschine aus Messwerten berechnen und den realen mit dem idealen Flaschenzug vergleichen.</li>
+      <li data-abschnitt="sec-motor">Ich kann erklären, wovon der Wirkungsgrad eines Elektromotors abhängt.</li>
+      <li data-abschnitt="sec-kette">Ich kann den Wirkungsgrad einer Kette berechnen und beurteilen, welche Verbesserung sich lohnt.</li>
+      <li data-abschnitt="sec-transport">Ich kann begründen, warum elektrische Energie mit Hochspannung transportiert wird.</li>
+      <li data-abschnitt="sec-sonne">Ich kann Flächen für Energie von der Sonne vergleichen. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="effizienz-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Energiebilanzen und Wirkungsgrade</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="effizienz.js?v=1"></script>
+</body>
+</html>

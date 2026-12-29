@@ -247,7 +247,7 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 ## TF 10 — Energiebilanzen und Wirkungsgrade
 
-*Maschinen im Basiskonzept Energie* · S. 118/119 · Auf uplant: —
+*Maschinen im Basiskonzept Energie* · S. 118/119 · Auf uplant: `physik/klasse-10/energiebilanzen/` (Klasse 10)
 
 * **Intention:** Energieerhaltung als nie widerlegte Erfahrung, Wirkungsgrad als genutzte durch aufgewendete Energie,
   ΔE = P · Δt = F · Δs für einfache Maschinen (Flaschenzug), Wirkungsgrade komplizierterer Maschinen (Elektromotor).
@@ -259,6 +259,16 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 * **Vertiefung:** lose Rolle und Flaschenzug ideal und real, Formeln herleiten, Maschinen vergleichen.
 * **Hinweis für die Einheit:** Rampe, Hebel und Flaschenzug stehen auf uplant schon in TF 4 — TF 10 greift sie als reale Maschinen
   mit Wirkungsgrad unter 1 wieder auf, statt sie neu einzuführen.
+
+**Abgleich**
+
+* Da: Energieerhaltung mit Energiekonten, dazu der Satz, dass sie sich nicht beweisen lässt, ihr aber keine Messung widersprochen hat
+  (Thema 1, Abschnitt 2), Energie aus gemessenen Größen bestimmen und Geschwindigkeiten und Höhen vorhersagen (Abschnitte 1 bis 4),
+  Trägerwechsel (4), Energieflussdiagramm und „Energieverbrauch“ (5); ΔE = P · Δt = F · Δs (Thema 2, Abschnitte 1 und 2), Wirkungsgrad am
+  Flaschenzug (2) und am Elektromotor (3), Maschinen und ihre Verbesserung bewerten mit Nachhaltigkeit und Rebound-Effekt (4).
+* Nur im Unterricht: Wirkungsgrade an echten Maschinen messen (Hinweise für Lehrkräfte).
+* Vertiefung: Flaschenzug ideal und real (Thema 2, Pflicht, weil er dort zum Wirkungsgrad führt), Formeln herleiten.
+* Darüber hinaus: Transport elektrischer Energie (Kapitel des Schulbuchs, Pflicht), Stabhochsprung und Energie von der Sonne (optional).
 
 ## TF 11 — Sensoren im Alltag
 

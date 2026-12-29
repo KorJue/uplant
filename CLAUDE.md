@@ -23,6 +23,7 @@ nach, bevor er etwas erfindet:
 | Kosmos und Forschung (Physik, Klasse 9, TF 7, zwei Seiten: Erde auf ihrer Ellipse mit Uhrzeit in Mainz, Jahreszeiten durch die schräge Achse mit dem Breitenkreis im Licht, Lichtbündel von 1 m Breite auf dem Boden, Mondphasen aus zwei Sichten, Finsternisse mit maßstäblichen Schattenkegeln; Sonnensystem als Modell, Newtons Kanone mit gerechneter Flugbahn, Leiter der Entfernungen, Fernrohr aus kleinen Öffnungen mit wachsendem Sternhimmel, Lebenslauf der Sterne, Suche nach dem Neptun über die Störungen des Uranus als Weg der Erkenntnis, fünf Forschungsthemen für drei Arten Publikum; optional Urknall als rückwärts laufender Film und die Marsschleife in zwei Weltbildern) | `physik/klasse-9/kosmos-und-forschung/` |
 | Wärmetransporte und ihre Beeinflussung (Physik, Klasse 10, TF 8, zwei Seiten: drei Wege der Energie als Bewegung in Stahlstab, Zimmerluft und Weltraum, Wand mit Temperaturverlauf und Dämmung, Strahlung mit Rettungsdecke, Erwärmungsgeraden, Mischen als gleich große Rechtecke, Thermoskanne, ein Prozessor, der mit und ohne Kühlkörper warm wird; springender Ball vor- und rückwärts, Teilchen im Kasten zum Abzählen, Energiefluss einer thermischen Maschine, Entropiebilanz, höchstmöglicher Wirkungsgrad als Rechtecke aus Temperatur und Entropie, Kühlschrank und Wärmepumpe als rückwärts laufende Maschine; optional der Versuch von Mayer und Joule und der Stirlingmotor) | `physik/klasse-10/waermetransporte/` |
 | Gesetzmäßigkeiten im elektrischen Stromkreis (Physik, Klasse 10, TF 9, zwei Seiten: Ladungspunkte, die am Knoten auseinanderlaufen und wieder zusammenkommen, Spannung als Höhe über dem Stromkreis mit zwei Messspitzen, Kennlinien von Draht und Glühlampe, Draht und Wand mit demselben Muster, Leistung als Rechteck am Tauchsieder, Körperstrom auf einer Zehnerleiter mit Schutzleiter und FI-Schalter; Drahtstücke, die man in Reihe und parallel zusammenschiebt, Steckdosenleiste mit Sicherung und Kurzschluss; optional Supraleiter und Halbleiter und gemischte Schaltungen Schritt für Schritt) | `physik/klasse-10/stromkreis/` |
+| Energiebilanzen und Wirkungsgrade (Physik, Klasse 10, TF 10, zwei Seiten: Wagen, dessen Bewegungsenergie als Rechteck F · s wächst, Achterbahn mit Energiekonten und Energielinie, Feder, die einen Ball hochschießt, Energiespeicher auf einer Zehnerleiter mit Lastwagen, Energiefluss einer Autofahrt bis alles entwertet ist; Leistung auf der Treppe als Steigung, realer Flaschenzug mit Reibung und schweren Rollen, Elektromotor, dessen Wirkungsgrad von der Last abhängt, Wirkungsgradketten, in denen man eine Stufe verbessert, Fernleitung mit vier Spannungen; optional Stabhochsprung und Flächen für Energie von der Sonne) | `physik/klasse-10/energiebilanzen/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -619,14 +620,15 @@ Der Projektinhaber kürzt die Themenfelder mit **„TF 1“ bis „TF 12“** ab
 Kurznamen des Projektinhabers am Anfang der Datei). Die Klassenstufen sagt das Verzeichnis nicht, sie legt der Projektinhaber fest:
 **TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 bis TF 12 in Klasse 10** (also Thermische Ausdehnung
 und Dynamische Prozesse unter `physik/klasse-8/`, Atombau und ionisierende Strahlung, Spannung und Induktion und Kosmos und Forschung
-unter `physik/klasse-9/`, Wärmetransporte und ihre Beeinflussung unter `physik/klasse-10/`; die Einheiten zu TF 9 bis
-TF 12 kommen dort in dieser Reihenfolge dazu, im Bereich `physik-klasse-10`). Eine Einheit für Klasse 7 braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
+unter `physik/klasse-9/`, Wärmetransporte und ihre Beeinflussung, Gesetzmäßigkeiten im elektrischen
+Stromkreis und Energiebilanzen und Wirkungsgrade unter `physik/klasse-10/`; die Einheiten zu TF 11 und TF 12 kommen dort in dieser
+Reihenfolge dazu, im Bereich `physik-klasse-10`). Eine Einheit für Klasse 7 braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
 Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel hinausgehen).
 
 **Lehrplan Physik Rheinland-Pfalz, Klassenstufen 7 bis 9/10 (2014)** (Vorgabe des Projektinhabers: für die Arbeit verwenden): Er ist die
 verbindliche Grundlage jeder Physikeinheit; das Schulbuch-Verzeichnis gibt die Gliederung. Der Auszug `physik/lehrplan-7-10.md` nennt je
 Themenfeld Intention, Kompetenzen, Teilkonzepte und Fachbegriffe (**verbindlich**) und mögliche Vertiefungen (nicht verbindlich), mit
-Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 8. Für die Arbeit heißt das:
+Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 10. Für die Arbeit heißt das:
 * **Eine neue Einheit beginnt mit ihrem Themenfeld im Auszug.** Jede verbindliche Kompetenz und jedes Teilkonzept bekommt einen Ort auf
   einer Seite, jeder Fachbegriff wird in einem Pflichtteil benutzt und erklärt; was Vertiefung ist, wird eher optional. Was eine Seite
   nicht leisten kann (Schülerversuche, Präsentationen), steht in den Hinweisen für Lehrkräfte unter „Vorschlag für den Unterricht“.
@@ -817,6 +819,23 @@ mAh, Ω·mm²/m … in `parseZahl()`), `gemeinsam.js` (Leitungen, Lampen, Messge
 `sk-`), Formelsammlung `sk`, Arbeitsblätter `sk`. **Fehlerwerte sehr verschiedener Größe** (350 Ω und 0,35 bei vergessenem Umrechnen)
 vergleichen die Aufgaben relativ, nicht mit festem Abstand — `verschieden()` und `hinweisAus()` in den Aufgabendateien. Die Prüfungen
 stehen in `tests/physik/test-groessen.js`, `test-schaltungen.js` und `test-sk-arbeitsblaetter.js`.
+
+Die dritte Einheit der Klasse 10, **Energiebilanzen und Wirkungsgrade** (`physik/klasse-10/energiebilanzen/`, TF 10, Kapitel 10 des
+Verzeichnisses), hat zwei Seiten nach den zwei Kapiteln des Buchs: 1 Speicherung und Umwandlung von Energie (Lage- und
+Bewegungsenergie, Energiekonten, Spannenergie, Speichern und Übertragen, „Energieverbrauch“; optional Energie im Sport), 2 Effizienz
+(Leistung, Wirkungsgrad, Elektromotor, Wirkungsgradketten, Transport elektrischer Energie; optional Energie von der Sonne). **½ · m · v² wird
+hier hergeleitet** (F · s mit F = m · a und der Dreiecksfläche im v-t-Diagramm); in TF 4 war die Bewegungsenergie noch der Rest der
+Bilanz. Die erste Seite benutzt weder Leistung noch Wirkungsgrad, die Prüfung sucht danach. **Flaschenzug und Motor sind reale
+Maschinen** (der Lehrplan verlangt sie): Eine Rolle gibt 90 bis 98 % der Seilkraft weiter und wiegt lose 20 N; der Motor ist ein Modell mit
+festen Werten (12 V, 2 Ω, 0,2 A im Leerlauf, 10 N je Ampere). **Abgelesen und gerechnet:** Die Bahn der Achterbahn wird auf 0,1 m und 1 m
+genau abgelesen, und die Bilanz rechnet mit genau diesen Zahlen weiter, in kJ mit bis zu vier Stellen — so geben die angezeigten Beträge
+zusammen genau die Energie vom Start (mit zwei Stellen kämen aus 24,53 + 10 + 63,58 schon 98,11 statt 98,1 kJ heraus). **Modelle und gerundete
+Werte** nennt die Seite als solche: Energie je Kilogramm Speicher, Fahrt über 100 km, Ketten vom Windstrom bis zu den Rädern
+(Größenordnung nach Agora Verkehrswende), 0,1 Ω je Kilometer Leitung, Fahrstrecke je Hektar (Thünen-Institut). **Farben:** Lageenergie
+blau, Bewegungsenergie orange, Spannenergie violett, innere und entwertete Energie rot, genutzte Energie grün. Eigene Dateien wie beim
+Stromkreis: `seite.js`, `gemeinsam.js` (`konten()`, `band()`, Modellwerte), `lernpfad.css` (Präfix `eb-`), Formelsammlung `eb`,
+Arbeitsblätter `eb`. Die Prüfungen stehen in `tests/physik/test-energieformen.js`, `test-effizienz.js` und `test-eb-arbeitsblaetter.js`; ihre
+Aufgaben laufen in zwei Teilen (`aufgaben-a`, `aufgaben-b`), damit man sie beim Entwickeln gleichzeitig starten kann.
 
 Ebenfalls geteilt ist `mathematik/terme.js`: die **Termaufgaben** (Ableitung,
 f′ und f″, Stammfunktion als Term eintippen) mit beliebig vielen Funktionen.

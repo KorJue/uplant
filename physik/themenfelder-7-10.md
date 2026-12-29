@@ -36,7 +36,7 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 7 | Kosmos und Forschung | 7. Kosmos und Forschung | 9 | `physik/klasse-9/kosmos-und-forschung/` |
 | TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | 10 | `physik/klasse-10/waermetransporte/` |
 | TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | 10 | `physik/klasse-10/stromkreis/` |
-| TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | 10 | — |
+| TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | 10 | `physik/klasse-10/energiebilanzen/` |
 | TF 11 | Sensoren | 11. Sensoren im Alltag | 10 | — |
 | TF 12 | Experimentieren / praxisbezogene Anwendung | 12. Praxis und Forschung | 10 | — |
 
@@ -276,6 +276,15 @@ Grundwissen (394) · Überprüfe dich selbst (396) · Basiskonzepte (397)
    - Transport elektrischer Energie (422)
 
 Grundwissen (426) · Überprüfe dich selbst (428) · Basiskonzepte (429)
+
+> **Auf uplant:** die Einheit `physik/klasse-10/energiebilanzen/` (Klasse 10) mit den zwei Kapiteln als Seiten. 1 Speicherung und Umwandlung
+> von Energie: Lage- und Bewegungsenergie, Energiekonten, Spannenergie, Speichern und Übertragen, „Energieverbrauch“; die fossilen
+> Energiespeicher sind ein Hinweis bei den Speichern, der verantwortungsvolle Umgang steht im Merkkasten zum Energieverbrauch, „Energie im
+> Sport“ ist der optionale Abschnitt. 2 Effizienz: Leistung, Wirkungsgrad, Transport elektrischer Energie; „Energie von der Sonne“ ist optional.
+>
+> **Abweichung:** „Verbrennungskraftwerke und Abwärme“ hat keinen eigenen Abschnitt; das Kraftwerk steht in TF 6 und TF 8.
+>
+> **Zusätzlich** hat das zweite Kapitel den Elektromotor (der Lehrplan nennt ihn) und die Wirkungsgradketten (Maschinen bewerten und optimieren).
 
 ## 11. Sensoren im Alltag (S. 430) — TF 11, Klasse 10
 
