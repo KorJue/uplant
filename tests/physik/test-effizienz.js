@@ -267,8 +267,9 @@ async function aufgaben(page, von, bis) {
       const m = f.match(/mit (\d+) tragenden Seilstücken hebt eine Last mit ([\d.]+) N um ([\d,]+) m\. Der Kraftmesser am Zugseil zeigt (\d+) N/);
       if (!m) return null;
       const [n, L, h, F] = m.slice(1).map(z), x = (100 * (L * h)) / (F * (n * h));
-      // Der angezeigte Wert gehört zu einem echten Flaschenzug: mehr Kraft als ohne Reibung, und keine unsinnig große.
-      pruefe(F > L / n && x > 60, `M2: ${F} N für ${L} N an ${n} Seilstücken`);
+      // Der angezeigte Wert gehört zu einem echten Flaschenzug: 90 oder 95 % je Rolle, auf 5 N abgelesen. Eine Grenze für η taugt hier
+      // nicht — bei 200 N Last und sechs Seilstücken wiegen die mitgehobenen Rollen 60 N, und η liegt wirklich bei 55,6 %.
+      pruefe([0.9, 0.95].some((e) => Math.abs(zug(n, L, e).F - F) <= 2.5 + 1e-6), `M2: ${F} N für ${L} N an ${n} Seilstücken`);
       return { richtig: x, toleranz: 1e-6, falsch: [[n * x, "n-mal so lang"], [1e4 / x, "Umgekehrt"], [100 - x, "nicht genutzt wird"], [x / 100, "als Zahl"]] };
     }],
     ["M3 Motor im Test", (f) => {
