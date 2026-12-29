@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Energiebilanzen und Wirkungsgrade</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1.zweites { margin-top: 2.4mm; }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table + p { margin-top: 0.8mm; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  /* Zwei Spalten, die jede für sich gestapelt sind: So bleibt neben einem niedrigen Kasten kein Platz leer. */
+  .stapel { display: grid; gap: 2.1mm; align-items: start; }
+  .stapel.wide { grid-column: span 2; }
+  /* Bild links schmaler als der Text rechts: sonst bestimmt der Text die Höhe, und neben dem Bild bleibt Platz leer. */
+  .zwei.bild { grid-template-columns: 2fr 3fr; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.regeln td.f { white-space: nowrap; width: 27%; }
+  .gr { text-transform: none; }
+  sub { font-size: 75%; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Energiebilanzen und Wirkungsgrade — Speicherung und Umwandlung von Energie<span class="klein">Physik · Klasse 10 · Thema 1</span></h1>
+  <div class="grid">
+
+    <div class="stapel wide">
+      <div class="box merk">
+        <h2>Lageenergie und Bewegungsenergie</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG1]]</figure></div>
+          <div><p class="zentral f gross">E<sub>Lage</sub> = m · g · h &nbsp;&nbsp; E<sub>Bew</sub> = ½ · m · v²</p><p>h ist der Höhenunterschied, v die Geschwindigkeit in m/s (km/h durch 3,6 teilen). Doppelte Geschwindigkeit: vierfache Energie.</p><p class="rechnung"><b>Auto, 1000 kg:</b> bei 20 m/s ½ · 1000 kg · (20 m/s)² = 200.000 J. So viel wie 1000 kg in h = 200.000 J : (1000 kg · 9,81 N/kg) ≈ 20,4 m Höhe.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Energieerhaltung mit Energiekonten</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG2]]</figure></div>
+          <div><p>Energie wird weder erzeugt noch vernichtet. Die Summe aller Konten bleibt gleich; die Reibung bucht F<sub>R</sub> · s auf das Konto innere Energie.</p><p class="zentral f gross">E<sub>Lage</sub> + E<sub>Bew</sub> + E<sub>innen</sub> = konstant</p><p>Fallen oder Rollen ohne Reibung: <b>v = √(2 · g · h)</b>, die Masse fällt heraus.</p><p class="rechnung"><b>Wagen, 500 kg, 18 m hoch, F<sub>R</sub> = 100 N:</b> auf dem Berg (12 m, nach s = 85 m) bleiben 88.290 J − 58.860 J − 8500 J = 20.930 J, also v = √(2 · 20.930 J : 500 kg) ≈ 9,1 m/s.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Spannenergie</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG3]]</figure></div>
+          <div><p class="zentral f gross">E<sub>Spann</sub> = ½ · D · s²</p><p>Die Kraft wächst beim Spannen von 0 auf D · s. Die Energie ist die Dreiecksfläche. D ist die Federkonstante in N/m, s der Spannweg in m.</p><p class="rechnung"><b>D = 200 N/m, s = 0,1 m:</b> Kraft am Ende 200 N/m · 0,1 m = 20 N, Energie ½ · 200 N/m · (0,1 m)² = 1 J. Sie hebt 20 g um 1 J : (0,02 kg · 9,81 N/kg) ≈ 5,1 m.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Energieflussdiagramm: „verbrauchen“ heißt entwerten</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG4]]</figure></div>
+          <div><p>Die Breite jedes Bandes ist die Energie. Am Ziel steckt alles als innere Energie in der Umgebung: gleich viel, aber nicht mehr nutzbar.</p><p class="rechnung"><b>Benzinauto, 100 km mit 100 km/h (Modell):</b> an den Rädern 8 kWh Luft + 5 kWh Reifen + 2 kWh Bremsen = 15 kWh. Getankt: 15 kWh : 0,25 = 60 kWh. E-Auto: 14,4 kWh : 0,72 = 20 kWh.</p><p>Luft: Energie ~ v². Bei 130 km/h sind es 8 kWh · 1,3² = 13,52 kWh.</p></div>
+        </div>
+      </div>
+
+      <div class="box optional">
+        <h2>Stabhochsprung <span class="optional-marke">optional</span></h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG5]]</figure></div>
+          <div><p>Bewegungsenergie → Spannenergie des Stabs → Lageenergie. Ohne Verluste steigt der Schwerpunkt um h = <span class="bruch"><span class="z">v²</span><span class="n">2 · g</span></span>.</p><p class="rechnung"><b>v = 10 m/s:</b> h = (10 m/s)² : (2 · 9,81 m/s²) ≈ 5,1 m; dazu 1 m, denn so hoch ist der Schwerpunkt schon beim Laufen.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stapel">
+      <div class="box">
+        <h2>Größen und Einheiten</h2>
+        <ul><li><b>E</b> Energie in Joule: 1 J = 1 N·m = 1 W·s</li><li>1 kWh = 3.600.000 J = 3600 kJ</li><li><b>m</b> Masse in kg, <b>h</b> Höhe in m, <b>v</b> in m/s</li><li><b>g</b> = 9,81 N/kg = 9,81 m/s² Ortsfaktor</li><li><b>D</b> Federkonstante in N/m, <b>s</b> Weg in m</li><li><b>F<sub>R</sub></b> Reibungskraft in N</li><li><b>c</b> Wärmekapazität, Wasser: 4,19 kJ/(kg·K)</li></ul>
+      </div>
+
+      <div class="box">
+        <h2>Energie aus Messwerten</h2>
+        <table><tr><th>Was geschieht</th><th>Energie</th></tr>
+          <tr><td class="l">heben</td><td>m · g · h</td></tr>
+          <tr><td class="l">beschleunigen (aus dem Stand)</td><td>½ · m · v²</td></tr>
+          <tr><td class="l">Feder spannen</td><td>½ · D · s²</td></tr>
+          <tr><td class="l">schieben, ziehen</td><td>F · s</td></tr>
+          <tr><td class="l">erwärmen</td><td>c · m · ΔT</td></tr>
+          <tr><td class="l">elektrisches Gerät</td><td>U · I · t</td></tr>
+          <tr><td class="l">Brennstoff</td><td>m · Heizwert</td></tr></table>
+      </div>
+
+      <div class="box">
+        <h2>Energie je Kilogramm Speicher</h2>
+        [[FIG6]]<p>Der Tank ist nicht mitgerechnet. Energie = Masse · Energie je Kilogramm.</p><p class="rechnung"><b>40 kWh</b> brauchen 40 kWh : 0,2 kWh/kg = 200 kg Akkuzellen oder 40 kWh : 12 kWh/kg ≈ 3,3 kg Benzin.</p>
+      </div>
+
+      <div class="box">
+        <h2><span class='gr'>1 kWh</span> kann ohne Verluste …</h2>
+        <ul><li>einen Lastwagen (40 t) heben: 3.600.000 J : (40.000 kg · 9,81 N/kg) ≈ 9,2 m</li><li>ihn auf √(2 · 3.600.000 J : 40.000 kg) ≈ 13,4 m/s bringen</li><li>Wasser um 80 K erwärmen: 3600 kJ : (4,19 kJ/(kg·K) · 80 K) ≈ 10,7 kg</li></ul>
+      </div>
+
+      <div class="box warn">
+        <h2>Typische Fehler</h2>
+        <ul><li>cm und km/h zuerst in m und m/s umrechnen.</li><li>Das ½ bei Bewegung und Feder nicht vergessen.</li><li>Eine Bilanz geht nicht auf: Ein Konto fehlt, meist die innere Energie.</li><li>Kein Gerät „erzeugt“ oder „verbraucht“ Energie; es wandelt sie um.</li></ul>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Energiebilanzen und Wirkungsgrade · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Energiebilanzen und Wirkungsgrade — Effizienz<span class="klein">Physik · Klasse 10 · Thema 2</span></h1>
+  <div class="grid">
+
+    <div class="stapel wide">
+      <div class="box merk">
+        <h2>Leistung</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG7]]</figure></div>
+          <div><p class="zentral f gross">P = <span class="bruch"><span class="z">ΔE</span><span class="n">Δt</span></span> &nbsp;&nbsp; P = F · v &nbsp;&nbsp; ΔE = P · Δt</p><p>Die Leistung ist die Steigung im Energie-Zeit-Diagramm. 1 W = 1 J/s. Dauerleistung eines Menschen: etwa 100 W; 1 PS = 735 W.</p><p class="rechnung"><b>60 kg, 9 m hoch, 20 s:</b> P = 60 kg · 9,81 N/kg · 9 m : 20 s ≈ 265 W. <b>Rad, 18 N, 25 km/h:</b> P = 18 N · 25 : 3,6 m/s = 125 W.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Wirkungsgrad</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG8]]</figure></div>
+          <div><p class="zentral f gross">η = <span class="bruch"><span class="z">E<sub>genutzt</sub></span><span class="n">E<sub>aufgewendet</sub></span></span> = <span class="bruch"><span class="z">P<sub>genutzt</sub></span><span class="n">P<sub>aufgewendet</sub></span></span></p><p>Immer kleiner als 1. <b>Flaschenzug</b> mit n Seilstücken: Seilweg s = n · h, also η = F<sub>G</sub> : (n · F). Mehr Rollen: weniger Kraft, aber mehr Reibung und mehr Gewicht, das mitgehoben wird.</p><p class="rechnung"><b>Rampe, 4 m lang, 1 m hoch, Kiste 400 N, Zugkraft 140 N:</b> η = (400 N · 1 m) : (140 N · 4 m) ≈ 0,71 = 71 %.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Elektromotor</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG9]]</figure></div>
+          <div><p class="zentral f gross">η = <span class="bruch"><span class="z">F · h</span><span class="n">U · I · t</span></span></p><p>Bei kleiner Last überwiegt die Reibung im Motor, bei großer die Wärme R · I² · t in der Wicklung. Dazwischen liegt der günstigste Bereich: Die Maschine muss zur Last passen.</p><p class="rechnung"><b>Tasche, 3 kg, 1,5 m hoch, 18 V, 1,2 A, 4 s:</b> genutzt 3 kg · 9,81 N/kg · 1,5 m ≈ 44,1 J, zugeführt 18 V · 1,2 A · 4 s = 86,4 J, η = 44,1 J : 86,4 J ≈ 0,51.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Wirkungsgradketten</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG10]]</figure></div>
+          <div><p class="zentral f gross">η = η<sub>1</sub> · η<sub>2</sub> · η<sub>3</sub> · …</p><p>Jede Stufe bekommt nur, was die vorige übrig lässt. Am meisten bringt es, die schwächste Stufe zu verbessern oder eine Stufe wegzulassen.</p><p class="rechnung"><b>E-Auto:</b> 0,95 · 0,9 · 0,85 · 0,95 ≈ 0,69. <b>Mit Brennstoffzelle:</b> 0,95 · 0,7 · 0,8 · 0,6 · 0,85 · 0,95 ≈ 0,26. <b>Mit E-Fuel:</b> 0,7 · 0,7 · 0,95 · 0,3 · 0,95 ≈ 0,13.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Transport elektrischer Energie</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG11]]</figure></div>
+          <div><p class="zentral f gross">I = <span class="bruch"><span class="z">P</span><span class="n">U</span></span> &nbsp;&nbsp; P<sub>V</sub> = R · I²</p><p>Doppelte Spannung: halbe Stromstärke, ein Viertel des Verlusts. Zehnfache Spannung: ein Hundertstel. Transformatoren setzen die Spannung herauf und herunter.</p><p class="rechnung"><b>100 MW über 10 Ω:</b> bei 110 kV I ≈ 909 A und P<sub>V</sub> = 10 Ω · (909 A)² ≈ 8,3 MW; bei 380 kV I ≈ 263 A und P<sub>V</sub> = 10 Ω · (263 A)² ≈ 0,69 MW.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stapel">
+      <div class="box">
+        <h2>Größen und Einheiten</h2>
+        <ul><li><b>P</b> Leistung in Watt: 1 W = 1 J/s = 1 N·m/s</li><li>1 kW = 1000 W, 1 MW = 1.000.000 W</li><li><b><span class='gr'>η</span></b> (eta) Wirkungsgrad, ohne Einheit; 0,71 = 71 %</li><li><b>P<sub>V</sub></b> Verlustleistung in W</li><li><b>U</b> Spannung in V, 1 kV = 1000 V</li><li><b>I</b> Stromstärke in A, <b>R</b> Widerstand in Ω</li></ul>
+      </div>
+
+      <div class="box">
+        <h2>Flaschenzug, 400 N Last</h2>
+        [[FIG12]]<p>Jede Rolle gibt 95 % der Seilkraft weiter, jede lose Rolle wiegt 20 N (Modell). Ohne Reibung und Rollengewicht wäre F = 400 N : n.</p>
+      </div>
+
+      <div class="box">
+        <h2>Verbessern lohnt sich …</h2>
+        <p><b>… bei der schwächsten Stufe.</b> Kette 0,9 · 0,4 = 0,36:</p><ul><li>erste Stufe + 10 Prozentpunkte: 1 · 0,4 = 0,4</li><li>zweite Stufe + 10 Prozentpunkte: 0,9 · 0,5 = 0,45</li></ul><p>Zum Beurteilen gehören auch Herstellung und Nutzung: Wer sparsame Geräte öfter benutzt, zehrt den Gewinn wieder auf.</p>
+      </div>
+
+      <div class="box optional">
+        <h2>Energie von der Sonne <span class="optional-marke">optional</span></h2>
+        <figure>[[FIG13]]</figure><p>Fläche für ein Auto mit 15.000 km im Jahr. Ein Hektar (10.000 m²) reicht im Jahr für 33.000 km (Biodiesel), 66.000 km (Biomethan), 4.000.000 km (Solarstrom).</p>
+      </div>
+
+      <div class="box warn">
+        <h2>Typische Fehler</h2>
+        <ul><li>Leistung ist nicht Energie: Es fehlt die Zeit.</li><li>Kraft sparen heißt nicht Energie sparen.</li><li>Beim Flaschenzug ist der Seilweg n · h, nicht h.</li><li>Wirkungsgrade werden multipliziert, nicht addiert.</li><li>Verlust der Leitung mit R · I² rechnen, nicht mit U² : R.</li></ul>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Energiebilanzen und Wirkungsgrade · Seite 2 von 2</p>
+</div>
+</body>
+</html>

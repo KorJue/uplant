@@ -64,6 +64,22 @@ async function antworteFelder(page, box, werte) {
   return (await page.locator(`${box} .aufgabe-feedback`).innerText()).replace(/\s+/g, " ").trim();
 }
 
+// Das erste Ergebnis, das unter den fett gesetzten Stellen der Musterlösung fehlt; null, wenn alle der Reihe nach dastehen.
+function fehlendesErgebnis(fett, ergebnisse) {
+  let i = 0;
+  for (const soll of ergebnisse) {
+    if (typeof soll !== "number") continue;
+    const zeigt = (text) => (String(text).replace(/−/g, "-").replace(/\.(?=\d{3}\b)/g, "").match(/-?\d+(?:,\d+)?/g) || []).some((t) => {
+      const stellen = (t.split(",")[1] || "").length;
+      return Math.abs(parseFloat(t.replace(",", ".")) - soll) <= 0.5 * 10 ** -stellen + 1e-9 * Math.max(1, Math.abs(soll));
+    });
+    while (i < fett.length && !zeigt(fett[i])) i++;
+    if (i === fett.length) return deutsch(soll);
+    i++;
+  }
+  return null;
+}
+
 // Treibt eine Aufgabe über viele Runden.
 //
 //   deute(frage, roh) → null (unlesbar) oder
@@ -73,9 +89,13 @@ async function antworteFelder(page, box, werte) {
 // die Aufgabe Brüche als übereinandergesetzte Elemente zeigt: Im reinen Text
 // stünde dann nur „3 4“, und Zähler und Nenner wären nicht zu unterscheiden.
 //
+// `loesung: true` liest auch die Musterlösung: Die fett gesetzten Ergebnisse müssen der Reihe nach die
+// nachgerechneten Antworten zeigen, gerundet auf die Stellen, die dort stehen. Ohne diese Option fiele
+// eine Musterlösung mit falschem Rechenweg nicht auf, solange die Seite die richtige Antwort anerkennt.
+//
 // `mindestensVerschieden` ist die Streuungsschranke; sie gehört im Aufrufer
 // ausgerechnet und kommentiert (E − 3σ), nicht geraten.
-async function pruefeAufgabe(page, bericht, { nr, name, runden = 40, mindestensVerschieden, deute, liesRoh }) {
+async function pruefeAufgabe(page, bericht, { nr, name, runden = 40, mindestensVerschieden, deute, liesRoh, loesung = false }) {
   const proReiter = await aufgabenProReiter(page);
   const box = await oeffneAufgabe(page, nr, proReiter);
   const soll = STUFEN[Math.floor((nr - 1) / proReiter)];
@@ -104,6 +124,11 @@ async function pruefeAufgabe(page, bericht, { nr, name, runden = 40, mindestensV
     bericht.pruefe(rueck.includes("✓ Richtig"),
       `${name}: die nachgerechnete Antwort ${d.felder ? d.felder.join(" | ") : d.richtig} wird nicht anerkannt — „${frage}“`);
     bericht.pruefe(rueck.includes("Musterlösung"), `${name}: keine Musterlösung — „${frage}“`);
+    if (loesung) {
+      const fett = await page.evaluate((s) => [...document.querySelectorAll(`${s} .musterloesung strong`)].map((e) => e.textContent), box);
+      const fehlt = fehlendesErgebnis(fett, d.felder || [d.richtig]);
+      bericht.pruefe(fehlt === null, `${name}: in der Musterlösung steht das Ergebnis ${fehlt} nicht (fett: ${fett.join(" | ")}) — „${frage}“`);
+    }
     if (d.pruefe) d.pruefe(frage, rueck);
 
     // Bei mehreren Feldern wird jedes einzeln verdorben: Sonst bliebe unbemerkt, wenn die Seite

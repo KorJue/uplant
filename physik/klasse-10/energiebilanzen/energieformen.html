@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speicherung und Umwandlung von Energie</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Energiebilanzen und Wirkungsgrade</a><span class="sep">/</span>
+  1. Speicherung und Umwandlung von Energie
+</nav>
+<header class="page-header">
+  <h1>Speicherung und Umwandlung von Energie</h1>
+  <p>Ein Selbstlernpfad: Lage-, Bewegungs- und Spannenergie berechnen, Energiekonten führen, Speicher vergleichen und klären, was „Energieverbrauch“ bedeutet — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben. Optional: der Stabhochsprung.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Energie kann man nicht sehen. Man kann aber messen, was sich bei einem Körper ändert, und daraus berechnen, wie viel Energie übertragen wurde. In allen Messungen, die es bisher gab, blieb die Summe gleich. Damit lässt sich vorhersagen, wie schnell eine Achterbahn wird oder wie hoch ein Ball fliegt. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li><span class="term">Lageenergie</span> und <span class="term">Bewegungsenergie</span> berechnen</li>
+      <li>mit <span class="term">Energiekonten</span> eine Bilanz aufstellen und Geschwindigkeiten vorhersagen</li>
+      <li>die <span class="term">Spannenergie</span> einer Feder berechnen</li>
+      <li><span class="term">Energiespeicher</span> vergleichen und Energie aus Messwerten berechnen</li>
+      <li>an einem <span class="term">Energieflussdiagramm</span> erklären, was „Energieverbrauch“ bedeutet</li>
+      <li>die Energieumwandlungen beim <span class="term">Stabhochsprung</span> beschreiben <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus der Klasse 8 die <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-energie">übertragene Energie</a> ΔE = F · s, die <a href="../../klasse-8/dynamische-prozesse/koerper-in-bewegung.html#sec-beschleunigung">gleichmäßig beschleunigte Bewegung</a>, <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-kraft-bewegung">F = m · a</a> und die <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-kraft-messen">Federkonstante</a>, aus der Klasse 10 die <a href="../waermetransporte/energietransport.html#sec-waermekapazitaet">spezifische Wärmekapazität</a>. Aus der Mathematik brauchst du <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/07-quadratwurzeln/index.html">Quadratwurzeln</a>.</p>
+  </section>
+
+  <!-- 1. Lage- und Bewegungsenergie -->
+  <section class="card" id="sec-mechanisch">
+    <h2>1. Lageenergie und Bewegungsenergie</h2>
+    <p>Wer einen Körper mit der Masse m um die Höhe h hebt, überträgt auf ihn die Energie F<sub>G</sub> · h = m · g · h, mit g = 9,81 N/kg. Sie heißt <span class="term">Lageenergie</span>. Und wie viel Energie steckt in einem Körper, der sich mit der Geschwindigkeit v bewegt? Das lässt sich ausrechnen: Eine Kraft F schiebt einen Wagen, der erst steht, auf einer Bahn ohne Reibung an. Nach der Zeit t hat er die Geschwindigkeit v erreicht und den Weg s zurückgelegt. Die übertragene Energie ist F · s, gemessen in Joule (J). Sie steckt jetzt in der Bewegung.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Masse des Wagens: <input type="range" id="me-m" min="1" max="4" step="1" value="2" style="vertical-align:middle;width:7rem"> <span id="me-m-anzeige" class="wert"></span></label>
+        <label>Kraft: <input type="range" id="me-f" min="2" max="8" step="1" value="6" style="vertical-align:middle;width:8rem"> <span id="me-f-anzeige" class="wert farbe-rot"></span></label>
+        <label>Zeit: <input type="range" id="me-t" min="0" max="3" step="0.1" value="1.5" style="vertical-align:middle;width:12rem"> <span id="me-t-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="me-mount"></div>
+      <div class="th-bilanz" id="me-bilanz"></div>
+      <div id="me-text" class="event-result"></div>
+    </div>
+    <p>Warum passen beide Rechnungen immer zusammen? Setze in F · s ein, was du aus der Klasse 8 weißt: F = m · a und s = ½ · v · t (die Dreiecksfläche). Das gibt F · s = m · a · ½ · v · t. Und a · t ist gerade wieder v. Übrig bleibt ½ · m · v². Kraft und Zeit kommen nicht mehr vor: Es ist egal, wie der Wagen so schnell geworden ist.</p>
+    <div class="wissen-box">
+      <span class="box-label">Lageenergie und Bewegungsenergie</span>
+      <div class="formula-block">E<sub>Lage</sub> = m · g · h &nbsp;&nbsp;&nbsp; E<sub>Bew</sub> = ½ · m · v²</div>
+      m in kg, h in m, v in m/s, E in J. Bewegungsenergie heißt auch kinetische Energie, Lageenergie auch potenzielle Energie. Die Höhe h zählt von einer Stelle aus, die du selbst festlegst, zum Beispiel vom Boden.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Auto in der Stadt und auf der Landstraße</span>
+      Ein Auto mit 1200 kg fährt 50 km/h = 50 : 3,6 m/s ≈ 13,89 m/s: E = ½ · 1200 kg · (13,89 m/s)² ≈ 116.000 J = 116 kJ. Bei 100 km/h ≈ 27,78 m/s sind es ½ · 1200 kg · (27,78 m/s)² ≈ 463.000 J = 463 kJ, das Vierfache. So viel Energie müssen die Bremsen aufnehmen, wenn das Auto anhält.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — doppelt so schnell, doppelt so viel Energie?</span>
+      Nein, viermal so viel: v steht im Quadrat. Deshalb ist auch der Bremsweg bei doppelter Geschwindigkeit viermal so lang, denn die Bremskraft muss F · s = ½ · m · v² aufnehmen.
+    </div>
+    <div class="quiz" id="quiz-mechanisch"></div>
+  </section>
+
+  <!-- 2. Energiekonten -->
+  <section class="card" id="sec-konten">
+    <h2>2. Energieerhaltung mit Energiekonten</h2>
+    <p>Stell dir jede Energieform als Konto vor. Wird Energie umgewandelt, bucht man sie von einem Konto auf ein anderes. Ein Wagen einer Achterbahn hat drei Konten: Lageenergie, Bewegungsenergie und — wegen der Reibungskraft F<sub>R</sub> — <span class="term">innere Energie</span> von Schienen, Rädern und Luft. Auf dem Weg s wandern F<sub>R</sub> · s auf dieses dritte Konto. (Im Modell ist die Reibungskraft überall gleich groß.) Die gestrichelte Linie zeigt, wie hoch der Wagen mit seiner Lage- und Bewegungsenergie an jeder Stelle noch käme. Lass ihn aus der Höhe h<sub>0</sub> losrollen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Starthöhe: <input type="range" id="ko-h" min="10" max="20" step="1" value="18" style="vertical-align:middle;width:8rem"> <span id="ko-h-anzeige" class="wert farbe-blau"></span></label>
+        <label>Reibungskraft: <input type="range" id="ko-r" min="0" max="400" step="50" value="100" style="vertical-align:middle;width:8rem"> <span id="ko-r-anzeige" class="wert farbe-rot"></span></label>
+        <label>Wagen:
+          <select id="ko-m" class="eingabe" style="padding:0.4rem">
+            <option value="500" selected>leer (500 kg)</option>
+            <option value="1000">voll besetzt (1000 kg)</option>
+          </select>
+        </label>
+        <label>Wagen fahren: <input type="range" id="ko-x" min="0" max="120" step="1" value="30" style="vertical-align:middle;width:14rem"> <span id="ko-x-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="ko-mount"></div>
+      <div class="th-bilanz" id="ko-bilanz"></div>
+      <div id="ko-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Energieerhaltung</span>
+      Energie wird weder erzeugt noch vernichtet. Zählt man alle Konten zusammen, bleibt die Summe immer gleich:
+      <div class="formula-block">E<sub>Lage</sub> + E<sub>Bew</sub> + E<sub>innen</sub> + … = konstant</div>
+      Fällt ein Körper ohne Reibung aus der Höhe h, wird aus m · g · h ganz ½ · m · v². Die Masse fällt heraus: <strong>v = √(2 · g · h)</strong>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — vom Zehnmeterturm</span>
+      Simone (50 kg) lässt sich vom 10-m-Turm fallen. Oben: E<sub>Lage</sub> = 50 kg · 9,81 N/kg · 10 m = 4905 J. Unten ist alles Bewegungsenergie: v = √(2 · 4905 J : 50 kg) = √(196,2) m/s ≈ 14,0 m/s, das sind 50,4 km/h. Mit 80 kg käme dieselbe Geschwindigkeit heraus.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein leeres Konto ist kein Verlust</span>
+      Hinter dem Berg hat der Wagen weniger Bewegungsenergie als ohne Reibung. Verloren ist nichts: Der fehlende Betrag steht auf dem Konto innere Energie. Wer eine Bilanz aufstellt und auf eine kleinere Summe kommt, hat ein Konto vergessen.
+    </div>
+    <p class="hinweis-box">💡 Eine Maschine, die mehr Energie abgibt, als sie bekommt, heißt Perpetuum mobile. Viele haben versucht, eine zu bauen; keine hat funktioniert. Schon 1775 beschloss die Akademie der Wissenschaften in Paris, solche Entwürfe nicht mehr zu prüfen. Die Energieerhaltung lässt sich nicht beweisen, aber keine Messung hat ihr je widersprochen.</p>
+    <div class="quiz" id="quiz-konten"></div>
+  </section>
+
+  <!-- 3. Spannenergie -->
+  <section class="card" id="sec-spannenergie">
+    <h2>3. Spannenergie</h2>
+    <p>Auch eine gespannte Feder speichert Energie: <span class="term">Spannenergie</span>. Wie viel? Die Federkonstante D sagt, wie hart die Feder ist, hier in Newton je Meter (N/m). Beim Spannen um den Weg s wächst die Kraft gleichmäßig von null bis D · s. Im Kraft-Weg-Diagramm ist die Energie wieder die Fläche unter der Linie — diesmal ein Dreieck, halb so groß wie das Rechteck darum. Die Feder schießt einen Ball senkrecht hoch. Die Höhe zählt von der Stelle, an der er losgelassen wird; Reibung gibt es im Modell nicht.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Federkonstante: <input type="range" id="fe-d" min="100" max="400" step="50" value="200" style="vertical-align:middle;width:8rem"> <span id="fe-d-anzeige" class="wert farbe-violett"></span></label>
+        <label>Spannweg: <input type="range" id="fe-s" min="4" max="12" step="1" value="10" style="vertical-align:middle;width:8rem"> <span id="fe-s-anzeige" class="wert farbe-violett"></span></label>
+        <label>Ball:
+          <select id="fe-m" class="eingabe" style="padding:0.4rem">
+            <option value="50" selected>50 g</option>
+            <option value="100">100 g</option>
+            <option value="200">200 g</option>
+          </select>
+        </label>
+        <label>Loslassen: <input type="range" id="fe-p" min="0" max="100" step="1" value="0" style="vertical-align:middle;width:13rem"> <span id="fe-p-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="fe-mount"></div>
+      <div class="th-bilanz" id="fe-bilanz"></div>
+      <div id="fe-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Spannenergie</span>
+      <div class="formula-block">E<sub>Spann</sub> = ½ · D · s²</div>
+      D in N/m, s in m, E in J. In der Klasse 8 stand D in N/cm: 1 N/cm = 100 N/m. Doppelter Spannweg heißt vierfache Energie.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — eine Tafel Schokolade für die Feder</span>
+      Eine Feder mit D = 50 N/m wird um 20 cm = 0,2 m gedehnt. Am Ende braucht man F = 50 N/m · 0,2 m = 10 N. Gespeichert sind E = ½ · 50 N/m · (0,2 m)² = 1 J. So viel Energie hebt eine Tafel Schokolade (100 g) um h = 1 J : (0,1 kg · 9,81 N/kg) ≈ 1,02 m.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das ½ nicht vergessen</span>
+      F · s mit der Kraft am <em>Ende</em> des Spannens gibt das ganze Rechteck, also doppelt so viel. Die Kraft war aber nur am Schluss so groß; im Mittel war es die Hälfte.
+    </div>
+    <div class="quiz" id="quiz-spannenergie"></div>
+  </section>
+
+  <!-- 4. Speichern und übertragen -->
+  <section class="card" id="sec-speicher">
+    <h2>4. Energie speichern und übertragen</h2>
+    <p>Damit Energie da ist, wenn man sie braucht, speichert man sie. Große Mengen gibt man in Kilowattstunden an: 1 kWh = 3.600.000 J. Für Autos und Handys kommt es darauf an, wie viel Energie ein <span class="term">Speicher</span> je Kilogramm fasst, in kWh/kg. Die Werte unterscheiden sich so stark, dass sie nur auf eine Zehnerleiter passen. Wähle einen Speicher. Darunter steht, was seine Energie bewirken könnte: einen Lastwagen mit 40 t = 40.000 kg heben, denselben Lastwagen aus dem Stand beschleunigen oder Wasser erwärmen (mit der spezifischen Wärmekapazität c = 4,19 kJ/(kg·K) und dem Temperaturunterschied ΔT = 80 K, also von 20 °C auf 100 °C).</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Speicher:
+          <select id="sp-was" class="eingabe" style="padding:0.4rem">
+            <option value="hoch">Wasser, 300 m hoch gelegen</option>
+            <option value="blei">Bleiakku</option>
+            <option value="warm">heißes Wasser</option>
+            <option value="lithium" selected>Lithium-Ionen-Akku (Zellen)</option>
+            <option value="holz">Holz</option>
+            <option value="kohle">Steinkohle</option>
+            <option value="benzin">Benzin</option>
+            <option value="wasserstoff">Wasserstoff</option>
+          </select>
+        </label>
+        <label>Masse des Speichers: <input type="range" id="sp-m" min="1" max="10" step="1" value="5" style="vertical-align:middle;width:10rem"> <span id="sp-m-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="sp-mount"></div>
+      <div class="th-bilanz" id="sp-bilanz"></div>
+      <div id="sp-text" class="event-result"></div>
+    </div>
+    <p>Um Energie zu nutzen, muss sie übertragen werden. Dabei wechselt sie oft den <span class="term">Energieträger</span>: Aus dem Kraftwerk bringt sie die Elektrizität ins Haus, im Wasserkocher übernimmt sie das heiße Wasser. Wie viel es ist, berechnet man bei jedem Träger aus Größen, die man messen kann:</p>
+    <table class="eb-tabelle">
+      <tr><th>Was sich ändert</th><th>messen</th><th>übertragene Energie</th></tr>
+      <tr><td>Ein Körper wird gehoben</td><td>Masse m, Höhe h</td><td>m · g · h</td></tr>
+      <tr><td>Ein Körper wird aus dem Stand schnell</td><td>Masse m, Geschwindigkeit v</td><td>½ · m · v²</td></tr>
+      <tr><td>Eine Feder wird gespannt</td><td>Federkonstante D, Spannweg s</td><td>½ · D · s²</td></tr>
+      <tr><td>Ein Körper wird wärmer</td><td>Masse m, Temperaturunterschied ΔT</td><td>c · m · ΔT</td></tr>
+      <tr><td>Eine Kraft schiebt längs eines Wegs</td><td>Kraft F, Weg s</td><td>F · s</td></tr>
+      <tr><td>Ein elektrisches Gerät läuft</td><td>Spannung U, Stromstärke I, Zeit t</td><td>U · I · t</td></tr>
+      <tr><td>Ein Brennstoff verbrennt</td><td>Masse m, Heizwert in kWh/kg</td><td>m · Heizwert</td></tr>
+    </table>
+    <div class="wissen-box">
+      <span class="box-label">Energie je Kilogramm</span>
+      Energie eines Speichers = Masse · Energie je Kilogramm. In 1 kg Benzin steckt 60-mal so viel wie in 1 kg Akkuzellen und 15.000-mal so viel wie in 1 kg Wasser, das 300 m hoch liegt. Dafür lassen sich Akku und Pumpspeicher viele Male wieder füllen; ein verbrannter Brennstoff ist weg.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie weit reicht 1 kWh?</span>
+      1 kWh = 3.600.000 J. Einen Lastwagen mit 40 t heben: h = 3.600.000 J : (40.000 kg · 9,81 N/kg) ≈ 9,17 m, so hoch wie ein Haus. Ihn beschleunigen: v = √(2 · 3.600.000 J : 40.000 kg) ≈ 13,4 m/s ≈ 48,3 km/h. Wasser um 80 K erwärmen: m = 3600 kJ : (4,19 kJ/(kg·K) · 80 K) ≈ 10,7 kg, nur ein Eimer voll. Heben und Beschleunigen brauchen wenig Energie, Erwärmen braucht sehr viel.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das Kilogramm Speicher ist nicht alles</span>
+      Wasserstoff fasst je Kilogramm fast dreimal so viel Energie wie Benzin. Als Gas braucht er aber einen Tank für sehr hohen Druck. Rechnet man den Tank mit, bleiben gut 1 kWh je Kilogramm — das ist mehr als beim Akku, aber viel weniger als bei Benzin.
+    </div>
+    <p class="hinweis-box">💡 <strong>Fossile Energiespeicher:</strong> Kohle, Erdöl und Erdgas sind aus Pflanzen und Kleinstlebewesen entstanden, die vor vielen Millionen Jahren Sonnenenergie aufgenommen haben. In wenigen Jahrhunderten verbrennen wir, was sich in Jahrmillionen gebildet hat; dabei entsteht <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-klima">Kohlenstoffdioxid</a>.</p>
+    <div class="quiz" id="quiz-speicher"></div>
+  </section>
+
+  <!-- 5. Energieverbrauch -->
+  <section class="card" id="sec-verbrauch">
+    <h2>5. Was bedeutet „Energieverbrauch“?</h2>
+    <p>Wenn Energie erhalten bleibt, warum muss man dann tanken? Ein <span class="term">Energieflussdiagramm</span> zeigt es: Die Breite jedes Bandes ist die Energie, hier für 100 km Fahrt. Grün ist Energie, die noch nutzbar ist, rot ist <span class="term">entwertete</span> Energie: innere Energie der Umgebung. Die Zahlen sind ein Modell mit gerundeten Werten. Um die Luft beiseitezuschieben, braucht ein Auto bei 100 km/h etwa 8 kWh; das wächst mit dem Quadrat der Geschwindigkeit v. Verfolge die Energie vom Speicher bis zum Ziel.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Auto:
+          <select id="fl-w" class="eingabe" style="padding:0.4rem">
+            <option value="benzin" selected>Benzinauto</option>
+            <option value="strom">E-Auto</option>
+          </select>
+        </label>
+        <label>Tempo: <input type="range" id="fl-v" min="60" max="150" step="10" value="100" style="vertical-align:middle;width:9rem"> <span id="fl-v-anzeige" class="wert"></span></label>
+        <label>Im Auto: <input type="range" id="fl-p" min="1" max="4" step="1" value="1" style="vertical-align:middle;width:6rem"> <span id="fl-p-anzeige" class="wert"></span></label>
+        <label>Energie verfolgen: <input type="range" id="fl-s" min="0" max="3" step="1" value="0" style="vertical-align:middle;width:9rem"> <span id="fl-s-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="fl-mount"></div>
+      <div class="th-bilanz" id="fl-bilanz"></div>
+      <div id="fl-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Verbrauchen heißt entwerten</span>
+      „Energieverbrauch“ meint: Nutzbare Energie wird umgewandelt, bis sie als innere Energie in der Umgebung verteilt ist. Die Menge bleibt gleich, aber nutzen kann man sie kaum noch. Das kennst du aus dem <a href="../waermetransporte/energieumwandlungen.html#sec-irreversibel">Thema über unumkehrbare Vorgänge</a>.<br>
+      <strong>Verantwortungsvoll umgehen</strong> heißt deshalb, in dieser Reihenfolge zu fragen: Brauche ich das überhaupt (kürzere Wege, langsamer fahren)? Geht es mit einer Maschine, die weniger entwertet? Und kommt der Rest aus einer regenerativen Quelle?
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — 130 statt 100 km/h</span>
+      E-Auto bei 130 km/h: Die Luft kostet 8 kWh · 1,3² = 13,52 kWh. Mit Reifen (5 kWh) und Bremsen (1,4 kWh) sind das 19,92 kWh an den Rädern. Vom Netz braucht es 19,92 kWh : 0,72 ≈ 27,7 kWh; bei 100 km/h waren es 14,4 kWh : 0,72 = 20 kWh. 30 % schneller kosten also 38 % mehr Energie. Ein Pedelec kommt mit etwa 1 kWh auf 100 km aus.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — „Energie erzeugen“</span>
+      Kein Kraftwerk erzeugt Energie, und kein Gerät verbraucht sie. Beides sind Abkürzungen der Alltagssprache. Ein Kraftwerk wandelt Energie um, und ein Gerät entwertet sie. In einer Energiebilanz stehen links und rechts immer gleich viel Joule.
+    </div>
+    <div class="quiz" id="quiz-verbrauch"></div>
+  </section>
+
+  <!-- 6. Energie im Sport (optional) -->
+  <section class="card optional-teil" id="sec-sport">
+    <h2>6. Energie im Sport: der Stabhochsprung <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Wie hoch kann ein Mensch mit dem Stab springen? Du kannst diesen Abschnitt überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Im Anlauf sammelt der Springer Bewegungsenergie. Der Stab biegt sich, speichert sie als Spannenergie und gibt sie als Lageenergie zurück. Gerechnet wird mit dem <span class="term">Schwerpunkt</span> des Springers, der beim Laufen etwa 1 m hoch liegt, und mit 75 kg. Ein Teil der Energie geht beim Einstich in innere Energie; mit den Armen kann er am Ende noch Arbeit dazugeben. Stell alles ein und führe den Sprung aus.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Anlauf: <input type="range" id="st-v" min="6" max="10" step="0.1" value="9" style="vertical-align:middle;width:9rem"> <span id="st-v-anzeige" class="wert farbe-orange"></span></label>
+        <label>davon genutzt: <input type="range" id="st-e" min="80" max="100" step="5" value="90" style="vertical-align:middle;width:7rem"> <span id="st-e-anzeige" class="wert"></span></label>
+        <label>Arbeit der Arme: <input type="range" id="st-a" min="0" max="600" step="50" value="300" style="vertical-align:middle;width:8rem"> <span id="st-a-anzeige" class="wert farbe-blau"></span></label>
+        <label>Sprung: <input type="range" id="st-s" min="0" max="2" step="1" value="0" style="vertical-align:middle;width:7rem"> <span id="st-s-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="st-mount"></div>
+      <div class="th-bilanz" id="st-bilanz"></div>
+      <div id="st-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Vom Anlauf zur Höhe</span>
+      Ohne Verluste und ohne Arme hebt der Anlauf den Schwerpunkt um h = <span class="bruch"><span class="z">v²</span><span class="n">2 · g</span></span>. Die Masse fällt heraus, und die Geschwindigkeit zählt im Quadrat: Der Anlauf entscheidet.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie nah ist das am Weltrekord?</span>
+      Mit 10 m/s Anlauf, also fast Sprinttempo: h = (10 m/s)² : (2 · 9,81 m/s²) ≈ 5,10 m. Dazu 1 m, weil der Schwerpunkt schon so hoch war: 6,10 m. Den Rest geben die Arme dazu, wenn sie die Verluste übertreffen. Der Weltrekord der Männer stand im September 2025 bei 6,30 m.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Stab liefert keine Energie</span>
+      Ein Stab, der sich stärker biegt, macht den Sprung nicht von allein höher. Er kann nur zurückgeben, was vorher aus dem Anlauf und den Muskeln hineinkam.
+    </div>
+    <div class="quiz" id="quiz-sport"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>7. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/kraftwandler.html#sec-energie">Kraft und Energie</a> aus der Klasse 8 — dort war die Bewegungsenergie der Rest der Bilanz, jetzt kannst du sie aus m und v berechnen.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-9/spannung-und-induktion/energie.html#sec-speicher">Bereitstellung von Energie</a> aus der Klasse 9 — das Pumpspeicherwerk ist ein Speicher für Lageenergie.</li>
+      <li><strong>Baut auf:</strong> <a href="../waermetransporte/energieumwandlungen.html#sec-irreversibel">Unumkehrbare Vorgänge</a> — innere Energie der Umgebung wird nicht von selbst wieder zu Bewegungsenergie.</li>
+      <li><strong>Baut auf:</strong> <a href="../stromkreis/groessen.html#sec-leistung">Elektrische Leistung und Energie</a> — E = U · I · t steht in derselben Tabelle wie m · g · h.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/08-quadratische-funktionen/index.html">Quadratische Funktionen</a> — ½ · m · v² und ½ · D · s² wachsen beide mit dem Quadrat.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="effizienz.html">Thema 2 „Effizienz“</a> — wie schnell Energie übertragen wird und welcher Teil davon nutzt.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>8. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Lage-, Bewegungs- und Spannenergie, Energiekonten, Speicher, Energiefluss; Leistung, Wirkungsgrad, Elektromotor, Wirkungsgradketten und der Transport elektrischer Energie — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte zum Stabhochsprung und zur Energie von der Sonne stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>9. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter. Rechne überall mit g = 9,81 N/kg.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-mechanisch">Ich kann Lageenergie und Bewegungsenergie berechnen.</li>
+      <li data-abschnitt="sec-konten">Ich kann mit Energiekonten eine Bilanz aufstellen und Geschwindigkeiten vorhersagen.</li>
+      <li data-abschnitt="sec-spannenergie">Ich kann die Spannenergie einer Feder berechnen.</li>
+      <li data-abschnitt="sec-speicher">Ich kann Energiespeicher vergleichen und Energie aus Messwerten berechnen.</li>
+      <li data-abschnitt="sec-verbrauch">Ich kann an einem Energieflussdiagramm erklären, was „Energieverbrauch“ bedeutet.</li>
+      <li data-abschnitt="sec-sport">Ich kann die Energieumwandlungen beim Stabhochsprung beschreiben. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="energieformen-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Energiebilanzen und Wirkungsgrade</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="energieformen.js?v=1"></script>
+</body>
+</html>
