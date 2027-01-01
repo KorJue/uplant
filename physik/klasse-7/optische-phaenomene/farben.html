@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farben des Lichts</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 7</a><span class="sep">/</span>
+  <a href="index.html">Optische Phänomene an Grenzflächen</a><span class="sep">/</span>
+  3. Farben des Lichts
+</nav>
+<header class="page-header">
+  <h1>Farben des Lichts</h1>
+  <p>Ein Selbstlernpfad: Was in weißem Licht steckt, warum Dinge farbig sind und wie ein Bildschirm aus drei Farben alle anderen macht — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Warum ist die Tomate rot, und warum sieht sie unter grünem Licht schwarz aus? Auf dieser Seite zerlegst du weißes Licht, nimmst Farben weg und mischst sie neu. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>erklären, woher die Farben im <span class="term">Spektrum</span> kommen, und es mit zwei Versuchen belegen</li>
+      <li>begründen, welche Farbe ein Gegenstand in weißem und in farbigem Licht hat</li>
+      <li>vorhersagen, welches Licht durch <span class="term">Farbfilter</span> kommt</li>
+      <li>rotes, grünes und blaues Licht mischen und erklären, wie ein Display Farben erzeugt</li>
+      <li>erklären, wie das Auge mit drei Arten von <span class="term">Zapfen</span> Farben unterscheidet</li>
+      <li>erklären, warum der Himmel blau und die Abendsonne rot ist <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst Reflexion, Absorption und Brechung aus <a href="lichtausbreitung.html">Thema 1 „Wie breitet Licht sich aus?“</a>, die Sammellinse und die Netzhaut aus <a href="linsen.html">Thema 2 „Bildentstehung durch Linsen“</a> und das Rechnen mit Prozenten aus der Mathematik.</p>
+  </section>
+
+  <!-- 1. Weißes Licht ist bunt -->
+  <section class="card" id="sec-spektrum">
+    <h2>1. Weißes Licht ist bunt</h2>
+    <p>Ein <span class="term">Prisma</span> ist ein dreikantiges Stück Glas. Trifft ein schmaler weißer Lichtstrahl darauf, erscheint dahinter ein buntes Band: das <span class="term">Spektrum</span>. Macht das Glas die Farben, oder waren sie schon im Licht? Probiere zwei Versuche dazu: Lass mit einer <span class="term">Blende</span>, einer Platte mit Loch, nur eine Farbe auf ein zweites Prisma fallen. Und sammle alle Farben mit einer Linse wieder ein.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Hinter dem Prisma: <select id="pr-a"><option value="schirm">ein Schirm</option><option value="rot">Blende für Rot und zweites Prisma</option><option value="gruen">Blende für Grün und zweites Prisma</option><option value="violett">Blende für Violett und zweites Prisma</option><option value="linse">eine Sammellinse</option></select></label>
+      </div>
+      <div class="th-wrap" id="pr-mount"></div>
+      <div class="th-bilanz" id="pr-bilanz"></div>
+      <div id="pr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Spektrum</span>
+      Weißes Licht ist ein <strong>Gemisch</strong> aus vielen Farben. Glas bricht jede Farbe etwas anders: Rot am wenigsten, Violett am stärksten. Deshalb laufen die Farben hinter dem Prisma auseinander. Die Farben des Spektrums lassen sich nicht weiter zerlegen. Alle zusammen ergeben wieder Weiß.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie breit wird das Spektrum?</span>
+      Auf einem Schirm in 50 cm Abstand ist das Spektrum 1,2 cm breit. Licht läuft geradeaus, der Fächer wird also gleichmäßig breiter. In 2 m = 200 cm Abstand ist er 200 : 50 = 4-mal so breit: 4 · 1,2 cm = 4,8 cm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das Prisma färbt das Licht nicht</span>
+      Eine gefärbte Scheibe nimmt Farben weg. Das Prisma nimmt nichts weg und gibt nichts dazu, es sortiert nur. Sonst könnte eine Linse aus den Farben nicht wieder Weiß machen.
+    </div>
+    <p class="hinweis-box">💡 In einem Regenbogen sind Millionen Wassertropfen die Prismen. Neben Rot und Violett geht das Spektrum weiter, nur sieht unser Auge es nicht: Auf der einen Seite liegt <strong>Infrarot</strong>, das wir als Wärme spüren, auf der anderen <strong>Ultraviolett</strong>, von dem man Sonnenbrand bekommt.</p>
+    <div class="quiz" id="quiz-spektrum"></div>
+  </section>
+
+  <!-- 2. Warum ist die Tomate rot? -->
+  <section class="card" id="sec-koerperfarben">
+    <h2>2. Warum ist die Tomate rot?</h2>
+    <p>Eine Tomate leuchtet nicht selbst. Ihre Farbe entsteht an ihrer Oberfläche: Einen Teil des Lichts reflektiert sie, den Rest absorbiert sie. Um das zu rechnen, teilen wir weißes Licht in nur drei Anteile auf: <strong>Rot, Grün und Blau</strong>, zu je 10 Teilen. Das ist ein vereinfachtes Modell. Wähle einen Gegenstand und dann verschiedenes Licht.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Gegenstand: <select id="kf-d"><option value="tomate">Tomate</option><option value="blatt">grünes Blatt</option><option value="banane">Banane</option><option value="jeans">Jeans</option><option value="papier">weißes Papier</option><option value="shirt">schwarzes T-Shirt</option></select></label>
+        <label>Licht: <select id="kf-l"><option value="weiss">weiß</option><option value="rot">rot</option><option value="gruen">grün</option><option value="blau">blau</option></select></label>
+      </div>
+      <div class="th-wrap" id="kf-mount"></div>
+      <div class="th-bilanz" id="kf-bilanz"></div>
+      <div id="kf-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Farben von Gegenständen</span>
+      Ein Gegenstand hat die Farbe des Lichts, das er <strong>reflektiert</strong>. Die übrigen Farben <strong>absorbiert</strong> er. Weiß reflektiert fast alles, Schwarz fast nichts. Fehlt im Licht die Farbe, die ein Gegenstand reflektieren kann, sieht er fast schwarz aus.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein T-Shirt im Scheinwerfer</span>
+      Ein gelbes T-Shirt reflektiert von je 100 Teilen 90 Teile Rot, 80 Teile Grün und 10 Teile Blau. Ein Scheinwerfer schickt 200 Teile Rot, 0 Teile Grün und 50 Teile Blau. Zurück kommen 0,9 · 200 = 180 Teile Rot, 0 Teile Grün und 0,1 · 50 = 5 Teile Blau. Das T-Shirt sieht rot aus.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Farbe gehört nicht nur dem Gegenstand</span>
+      Was du siehst, hängt vom Gegenstand <strong>und</strong> vom Licht ab. Unter einer grünen Lampe ist die Tomate nicht rot, sondern fast schwarz. Deshalb geht man mit einem neuen Pullover besser ans Fenster, um seine Farbe zu prüfen.
+    </div>
+    <div class="quiz" id="quiz-koerper"></div>
+  </section>
+
+  <!-- 3. Farbfilter nehmen Farben weg -->
+  <section class="card" id="sec-filter">
+    <h2>3. Farbfilter nehmen Farben weg</h2>
+    <p>Ein <span class="term">Farbfilter</span> ist eine durchsichtige farbige Folie oder Scheibe. Er lässt einen Teil der Farben durch und absorbiert die anderen. Zwei Farben haben hier besondere Namen: <span class="term">Cyan</span> ist ein helles Blaugrün, <span class="term">Magenta</span> ein kräftiges Pink. Stelle zwei Filter hintereinander in weißes Licht. Gezeichnet sind Filter, die ihre Farbe ganz durchlassen und den Rest ganz absorbieren.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Filter 1: <select id="fi-a"><option value="gelb">Gelb</option><option value="ohne">kein Filter</option><option value="magenta">Magenta</option><option value="cyan">Cyan</option><option value="rot">Rot</option><option value="gruen">Grün</option><option value="blau">Blau</option></select></label>
+        <label>Filter 2: <select id="fi-b"><option value="ohne">kein Filter</option><option value="gelb">Gelb</option><option value="magenta">Magenta</option><option value="cyan">Cyan</option><option value="rot">Rot</option><option value="gruen">Grün</option><option value="blau">Blau</option></select></label>
+      </div>
+      <div class="th-wrap" id="fi-mount"></div>
+      <div class="th-bilanz" id="fi-bilanz"></div>
+      <div id="fi-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Mischen durch Wegnehmen</span>
+      Jeder Filter <strong>absorbiert</strong> einen Teil des Spektrums. Gelb nimmt Blau weg, Magenta nimmt Grün weg, Cyan nimmt Rot weg. Hinter mehreren Filtern bleibt nur, was <strong>alle</strong> durchlassen. Das heißt <span class="term">subtraktive Farbmischung</span>. Farben im Malkasten und im Drucker mischen sich genauso.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwei Folien hintereinander</span>
+      Eine Folie lässt 80 % des roten Lichts durch, eine zweite 50 %. Von 100 Teilen Rot kommen durch die erste 80 Teile. Davon lässt die zweite die Hälfte durch: 0,5 · 80 = 40 Teile. Absorbiert werden insgesamt 100 − 40 = 60 Teile.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein roter Filter macht das Licht nicht rot</span>
+      Er fügt nichts hinzu. Rot war schon im weißen Licht, der Filter entfernt Grün und Blau. Darum ist es hinter jedem Filter <strong>dunkler</strong> als davor. Und grünes Licht kommt durch einen roten Filter gar nicht hindurch.
+    </div>
+    <div class="quiz" id="quiz-filter"></div>
+  </section>
+
+  <!-- 4. Licht mischen: Bühne und Bildschirm -->
+  <section class="card" id="sec-mischung">
+    <h2>4. Licht mischen: Bühne und Bildschirm</h2>
+    <p>Was geschieht, wenn rotes, grünes und blaues Licht auf dieselbe Stelle fallen? Auf einer dunklen Bühne überlappen sich drei Scheinwerfer. Auf einem <span class="term">Display</span> leuchten in jedem <span class="term">Bildpunkt</span> drei winzige Streifen nebeneinander; aus der Ferne verschwimmen sie. Stelle ein, wie hell jedes Licht leuchtet.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Rot: <input type="range" id="ad-r" min="0" max="100" step="25" value="100" style="vertical-align:middle;width:12rem"> <span id="ad-r-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Grün: <input type="range" id="ad-g" min="0" max="100" step="25" value="100" style="vertical-align:middle;width:12rem"> <span id="ad-g-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Blau: <input type="range" id="ad-b" min="0" max="100" step="25" value="0" style="vertical-align:middle;width:12rem"> <span id="ad-b-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ad-mount"></div>
+      <div class="th-bilanz" id="ad-bilanz"></div>
+      <div id="ad-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Mischen durch Dazugeben</span>
+      Kommt Licht zu Licht, wird es immer <strong>heller</strong>:<br>Rot + Grün = Gelb, Rot + Blau = Magenta, Grün + Blau = Cyan, alle drei = Weiß.<br>Das heißt <span class="term">additive Farbmischung</span>. So erzeugt jeder Bildschirm seine Farben.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie viele Leuchtpunkte hat ein Handy?</span>
+      Ein Display hat 2400 mal 1080 Bildpunkte: 2400 · 1080 = 2.592.000. Jeder hat drei Leuchtpunkte, zusammen sind es 3 · 2.592.000 = 7.776.000, also rund 7,78 Millionen. Ist das Bild gelb, leuchten davon nur Rot und Grün: 2 · 2.592.000 = 5.184.000, rund 5,18 Millionen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Licht mischt sich anders als Farbe im Malkasten</span>
+      Gelb und Blau aus dem Malkasten geben Grün. Gelbes und blaues <strong>Licht</strong> zusammen geben Weiß. Beim Malen nimmt jede Farbe Licht weg, auf der Bühne kommt mit jedem Scheinwerfer Licht dazu.
+    </div>
+    <div class="quiz" id="quiz-mischung"></div>
+  </section>
+
+  <!-- 5. Wie das Auge Farben sieht -->
+  <section class="card" id="sec-zapfen">
+    <h2>5. Wie das Auge Farben sieht</h2>
+    <p>Auf der Netzhaut sitzen zwei Sorten Sinneszellen. Die <span class="term">Stäbchen</span> melden nur hell und dunkel, sie genügen in der Nacht. Für Farben gibt es die <span class="term">Zapfen</span>. Drei Arten davon reagieren verschieden stark auf rotes, grünes und blaues Licht. Aus ihren drei Signalen macht das Gehirn die Farbe. Vergleiche zwei Lichter. Die Zahlen sind Modellwerte.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>links: <select id="za-l"><option value="gelb">reines gelbes Licht</option><option value="rot">rotes Licht</option><option value="gruen">grünes Licht</option><option value="misch">rotes und grünes gemischt</option><option value="blau">blaues Licht</option><option value="weiss">weißes Licht</option></select></label>
+        <label>rechts: <select id="za-r"><option value="misch">rotes und grünes gemischt</option><option value="rot">rotes Licht</option><option value="gruen">grünes Licht</option><option value="gelb">reines gelbes Licht</option><option value="blau">blaues Licht</option><option value="weiss">weißes Licht</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Auge: <select id="za-a"><option value="alle">mit allen drei Zapfenarten</option><option value="ohne">ohne Grünzapfen</option></select></label>
+      </div>
+      <div class="th-wrap" id="za-mount"></div>
+      <div class="th-bilanz" id="za-bilanz"></div>
+      <div id="za-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Farbe entsteht im Kopf</span>
+      Das Auge misst nicht, welche Farben im Licht stecken. Es kennt nur die Signale von <strong>drei Zapfenarten</strong>. Lösen zwei verschiedene Lichter dieselben Signale aus, sehen wir <strong>dieselbe Farbe</strong>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Gelb nachgemacht</span>
+      1 Teil rotes Licht löst in den Rotzapfen das Signal 5 und in den Grünzapfen das Signal 1 aus, 1 Teil grünes Licht 5 und 7. Zusammen sind das 5 + 5 = 10 und 1 + 7 = 8. Reines gelbes Licht löst ebenfalls 10 und 8 aus. Beide sehen gleich aus.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — gleich sehen heißt nicht gleich sein</span>
+      Das Gelb einer Natriumlampe und das Gelb eines Bildschirms sehen gleich aus. Ein Prisma verrät den Unterschied: Hinter ihm bleibt das eine Gelb gelb, das andere zerfällt in Rot und Grün.
+    </div>
+    <p class="hinweis-box">💡 Starre eine halbe Minute auf einen knallroten Punkt und dann auf ein weißes Blatt: Du siehst ein blaugrünes <strong>Nachbild</strong>. Die Rotzapfen sind ermüdet und melden zu wenig. Farben wirken auch auf die Stimmung. Rot und Orange empfinden viele als warm, Blau als kühl, obwohl das mit der Temperatur nichts zu tun hat.</p>
+    <div class="quiz" id="quiz-zapfen"></div>
+  </section>
+
+  <!-- 6. Blauer Himmel, rote Abendsonne (optional) -->
+  <section class="card optional-teil" id="sec-himmel">
+    <h2>6. Blauer Himmel, rote Abendsonne <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Ein Zusatz für Neugierige. Du kannst ihn überspringen und mit den Übungsaufgaben weitermachen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Luft ist durchsichtig, und doch wird ein kleiner Teil des Lichts an ihren Teilchen in alle Richtungen abgelenkt. Das heißt <span class="term">Streuung</span>. Blaues Licht wird viel stärker gestreut als rotes. Lass die Sonne sinken und beobachte, was auf geradem Weg noch bei dir ankommt.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Sonne steht: <input type="range" id="hi-h" min="0" max="5" step="1" value="0" style="vertical-align:middle;width:14rem"> <span id="hi-h-anzeige" class="wert farbe-orange"></span></label>
+        </div>
+        <div class="th-wrap" id="hi-mount"></div>
+        <div class="th-bilanz" id="hi-bilanz"></div>
+        <div id="hi-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Streuung in der Luft</span>
+        Das gestreute blaue Licht erreicht dich aus allen Richtungen: Der Himmel ist <strong>blau</strong>. Steht die Sonne tief, ist der Weg durch die Luft viel länger. Blau und Grün gehen unterwegs verloren, übrig bleibt <strong>Rot</strong>.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — doppelter Weg, halb so viel?</span>
+        Steht die Sonne genau über dir, kommen von 100 Teilen Blau 80 geradeaus an. Bei einer Sonne 30° über dem Horizont ist der Weg doppelt so lang. Dann bleiben von den 80 Teilen noch einmal nur 80 von 100: 0,8 · 80 = 64 Teile.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — der Himmel spiegelt nicht das Meer</span>
+        Es ist eher umgekehrt: Ein Teil des Blaus auf dem Meer ist gespiegelter Himmel. Auf dem Mond gibt es keine Luft und deshalb auch keine Streuung. Dort ist der Himmel am hellen Tag schwarz.
+      </div>
+      <div class="quiz" id="quiz-himmel"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>7. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="lichtausbreitung.html#sec-brechung">Thema 1, Brechung</a> — das Prisma bricht jede Farbe etwas anders.</li>
+      <li><strong>Baut auf:</strong> <a href="lichtausbreitung.html#sec-grenzflaechen">Thema 1, Licht trifft auf Gegenstände</a> — reflektiert, absorbiert, durchgelassen, hier für jede Farbe einzeln.</li>
+      <li><strong>Baut auf:</strong> <a href="linsen.html#sec-auge">Thema 2, das Auge</a> — wie das Bild auf die Netzhaut kommt.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-10/sensoren/anwendungen.html#sec-kamera">Die Kamera im Smartphone</a> in der Klasse 10 — ein Chip mit roten, grünen und blauen Filtern.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-10/waermetransporte/energietransport.html#sec-strahlung">Wärmestrahlung</a> in der Klasse 10 — was jenseits von Rot liegt.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-9/kosmos-und-forschung/universum.html">Ein Blick ins Universum</a> in der Klasse 9 — fast alles, was wir über Sterne wissen, verrät ihr Licht.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>8. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit. Zu dieser Seite gehören darin das Spektrum, die Farben von Gegenständen, das Mischen durch Wegnehmen und durch Dazugeben sowie die drei Zapfenarten. Himmelsblau und Abendrot stehen gestrichelt darin, sie sind optional.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>9. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-spektrum">Ich kann erklären, woher die Farben im Spektrum kommen, und es mit zwei Versuchen belegen.</li>
+      <li data-abschnitt="sec-koerperfarben">Ich kann begründen, welche Farbe ein Gegenstand in weißem und in farbigem Licht hat.</li>
+      <li data-abschnitt="sec-filter">Ich kann vorhersagen, welches Licht durch Farbfilter kommt.</li>
+      <li data-abschnitt="sec-mischung">Ich kann rotes, grünes und blaues Licht mischen und erklären, wie ein Display Farben erzeugt.</li>
+      <li data-abschnitt="sec-zapfen">Ich kann erklären, wie das Auge mit drei Arten von Zapfen Farben unterscheidet.</li>
+      <li data-abschnitt="sec-himmel">Ich kann erklären, warum der Himmel blau und die Abendsonne rot ist. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="farben-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Optische Phänomene an Grenzflächen</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="farben.js?v=1"></script>
+</body>
+</html>

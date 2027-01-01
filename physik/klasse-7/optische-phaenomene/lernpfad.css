@@ -1,0 +1,593 @@
+/* Didaktische Bausteine der Physikseiten der Klasse 7, Einheit „Optische Phänomene an Grenzflächen“ — eine Kopie von
+   ../akustische-phaenomene/lernpfad.css mit dem Präfix op- statt ak-. Die ersten Abschnitte (Karte, Widget, Quiz,
+   Merkboxen, gestaffelte Übungsaufgaben, Vernetzung, Zeichenflächen, Bilanz, Dunkelmodus, Brüche)
+   sind wortgleich aus mathematik/klasse-8/koerper/lernpfad.css übernommen — dieselbe Optik, damit ein
+   Lernpfad überall gleich aussieht. Darunter folgen die Zeichenbausteine
+   (Diagramme, Pfeile, Körper) und am Ende, was Lichtstrahlen, Spiegel, Linsen und Farben brauchen. */
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  margin-bottom: 1.5rem;
+}
+.card h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+.card h3 {
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.6rem;
+  color: var(--accent-dark);
+}
+.card h3:first-of-type { margin-top: 0.5rem; }
+
+.lern-intro-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.3rem;
+}
+.lern-intro-list li { margin-bottom: 0.3rem; }
+
+.term {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.hinweis-box {
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.9rem 0;
+  font-size: 0.92rem;
+}
+
+/* ---------- Widget-Rahmen ---------- */
+
+.widget {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: var(--bg);
+}
+.widget-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.widget-col { flex: 1 1 260px; min-width: 240px; }
+
+.btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  font-family: inherit;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.75rem 0; }
+
+/* ---------- Ergebnisanzeige ---------- */
+
+.event-result {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin-top: 0.5rem;
+  font-family: "Cambria Math", Cambria, serif;
+}
+
+/* ---------- Quiz ---------- */
+
+.quiz {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin: 1.1rem 0 0.5rem;
+}
+.quiz-q { font-weight: 700; margin: 0 0 0.6rem; }
+.quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+.quiz-opt {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+.quiz-opt:hover { border-color: var(--accent); }
+.quiz-opt.correct { border-color: #157347; background: #e7f6ec; color: #157347; font-weight: 700; }
+.quiz-opt.wrong { border-color: #b3261e; background: #fdecec; color: #b3261e; font-weight: 700; }
+:root[data-theme="dark"] .quiz-opt.correct { background: #17321f; color: #6fd68f; border-color: #6fd68f; }
+:root[data-theme="dark"] .quiz-opt.wrong { background: #3a1f1f; color: #ff8a8a; border-color: #ff8a8a; }
+.quiz-feedback { margin-top: 0.6rem; font-size: 0.9rem; }
+.quiz-feedback.ok { color: #157347; }
+.quiz-feedback.err { color: #b3261e; }
+:root[data-theme="dark"] .quiz-feedback.ok { color: #6fd68f; }
+:root[data-theme="dark"] .quiz-feedback.err { color: #ff8a8a; }
+
+/* ---------- Übungsaufgaben ---------- */
+
+.exercise {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+}
+.exercise h3 { margin-top: 0; }
+.exercise-input-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 0.6rem; }
+.exercise-input-row input {
+  width: 11rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--card-bg);
+  color: var(--text);
+}
+.exercise-feedback { margin-top: 0.6rem; font-size: 0.92rem; font-weight: 600; }
+.exercise-feedback.ok { color: #157347; }
+.exercise-feedback.err { color: #b3261e; }
+:root[data-theme="dark"] .exercise-feedback.ok { color: #6fd68f; }
+:root[data-theme="dark"] .exercise-feedback.err { color: #ff8a8a; }
+
+.formula-block {
+  font-family: "Cambria Math", Cambria, "STIX Two Math", serif;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin: 0.5rem 0;
+  overflow-x: auto;
+}
+
+.progress-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Definition / Wissen / Beispiel — farbige Merkboxen wie im Lehrbuch ---------- */
+
+.definition-box, .wissen-box, .beispiel-box {
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin: 0.9rem 0;
+}
+.definition-box .box-label, .wissen-box .box-label, .beispiel-box .box-label {
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+.definition-box, .wissen-box {
+  background: #fdecec;
+  border-left: 4px solid #b3261e;
+}
+.definition-box .box-label, .wissen-box .box-label { color: #b3261e; }
+:root[data-theme="dark"] .definition-box, :root[data-theme="dark"] .wissen-box { background: #3a1f1f; }
+:root[data-theme="dark"] .definition-box .box-label, :root[data-theme="dark"] .wissen-box .box-label { color: #ff8a8a; }
+.beispiel-box {
+  background: #e7f6ec;
+  border-left: 4px solid #157347;
+}
+.beispiel-box .box-label { color: #157347; }
+:root[data-theme="dark"] .beispiel-box { background: #17321f; }
+:root[data-theme="dark"] .beispiel-box .box-label { color: #6fd68f; }
+
+/* ---------- Gestaffelte Übungsaufgaben (Reiter Mittel/Schwierig/Komplex) ---------- */
+
+.schwierigkeit-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  margin-left: 0.6rem;
+  vertical-align: middle;
+}
+.schwierigkeit-badge.einfach { background: #e7f6ec; color: #157347; }
+.schwierigkeit-badge.mittel { background: #eef2ff; color: #1d4ed8; }
+.schwierigkeit-badge.schwierig { background: #fff4e0; color: #b3650a; }
+.schwierigkeit-badge.komplex { background: #fdecec; color: #b3261e; }
+:root[data-theme="dark"] .schwierigkeit-badge.einfach { background: #17321f; color: #6fd68f; }
+:root[data-theme="dark"] .schwierigkeit-badge.mittel { background: #1e2a4a; color: #93a9ff; }
+:root[data-theme="dark"] .schwierigkeit-badge.schwierig { background: #3a2a10; color: #ffbf6e; }
+:root[data-theme="dark"] .schwierigkeit-badge.komplex { background: #3a1f1f; color: #ff8a8a; }
+
+.schwierigkeit-tabs { display: flex; gap: 0.4rem; margin: 1rem 0 0; flex-wrap: wrap; }
+.schwierigkeit-tabs button {
+  padding: 0.5rem 1rem;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.schwierigkeit-tabs button.active { background: var(--card-bg); color: var(--text); border-color: var(--accent); }
+.schwierigkeit-tab-panel { border: 1px solid var(--border); border-radius: 0 10px 10px 10px; padding: 0; margin-bottom: 1rem; }
+.schwierigkeit-tab-panel .aufgabe-box { border: none; margin: 0; }
+
+.aufgabe-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+}
+.aufgabe-box h3 { margin: 0 0 0.5rem; display: flex; align-items: center; flex-wrap: wrap; }
+.aufgabe-box .aufgabe-prompt { margin: 0.5rem 0; }
+.aufgabe-box .btn-row { margin-top: 0.5rem; }
+.aufgabe-feedback { margin-top: 0.7rem; font-size: 0.92rem; }
+.aufgabe-feedback .status { font-weight: 700; margin-bottom: 0.3rem; }
+.aufgabe-feedback .status.ok { color: #157347; }
+.aufgabe-feedback .status.err { color: #b3261e; }
+:root[data-theme="dark"] .aufgabe-feedback .status.ok { color: #6fd68f; }
+:root[data-theme="dark"] .aufgabe-feedback .status.err { color: #ff8a8a; }
+.musterloesung {
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.musterloesung .ml-label { font-weight: 700; color: var(--accent-dark); display: block; margin-bottom: 0.3rem; }
+
+/* ---------- Achtung-Box: typische Fehlvorstellungen ---------- */
+
+.achtung-box {
+  background: #fff4e0;
+  border-left: 4px solid #b3650a;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin: 0.9rem 0;
+}
+.achtung-box .box-label {
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+  color: #b3650a;
+}
+:root[data-theme="dark"] .achtung-box { background: #3a2a10; }
+:root[data-theme="dark"] .achtung-box .box-label { color: #ffbf6e; }
+
+/* ---------- Innermathematische Vernetzung ---------- */
+
+.vernetzung-liste { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+.vernetzung-liste li {
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 0.5rem;
+  font-size: 0.94rem;
+}
+.vernetzung-liste a { font-weight: 700; }
+
+
+
+/* ---------- Zeichenflächen der Lernpfad-Abschnitte ---------- */
+
+/* Eigene Klasse statt .geo-svg: Jene gehört dem Konstruktionswerkzeug in geometrie.css und
+   bringt dort Regeln für Vollbild und Zeigerverhalten mit, die hier nichts zu suchen haben. */
+.th-wrap { display: flex; justify-content: center; margin: 1rem 0; overflow-x: auto; }
+.th-flaeche {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  background: var(--card-bg);
+  border-radius: 8px;
+}
+
+/* ---------- Bilanzzeile unter den Zeichnungen ---------- */
+
+.th-bilanz {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--card-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+/* Hervorhebung einzelner Größen in der Bilanz — dieselben Farben wie in der Zeichnung. */
+.th-bilanz .wa, .th-name-a { color: #157347; font-weight: 700; }
+.th-bilanz .wb, .th-name-b { color: #b3650a; font-weight: 700; }
+.th-bilanz .wc, .th-name-c { color: #1d4ed8; font-weight: 700; }
+.th-bilanz .wr, .th-name-r { color: #6d28d9; font-weight: 700; }
+.th-bilanz .wg, .th-name-g { color: #b3261e; font-weight: 700; }
+
+/* ---------- Beschriftungen in den Zeichnungen ---------- */
+
+.th-text { font-size: 13px; font-weight: 700; }
+.th-text-klein { font-size: 11px; }
+.th-punkt { fill: #1f2328; }
+.th-punkt-name { font-size: 13px; font-weight: 700; fill: #1f2328; }
+
+/* ---------- Dunkler Modus ---------- */
+
+:root[data-theme="dark"] .th-flaeche { background: #10141a; }
+:root[data-theme="dark"] .th-bilanz .wa, :root[data-theme="dark"] .th-name-a { color: #6fd68f; }
+:root[data-theme="dark"] .th-bilanz .wb, :root[data-theme="dark"] .th-name-b { color: #ffbf6e; }
+:root[data-theme="dark"] .th-bilanz .wc, :root[data-theme="dark"] .th-name-c { color: #8ab4ff; }
+:root[data-theme="dark"] .th-bilanz .wr, :root[data-theme="dark"] .th-name-r { color: #c4a7ff; }
+:root[data-theme="dark"] .th-bilanz .wg, :root[data-theme="dark"] .th-name-g { color: #ff8a8a; }
+:root[data-theme="dark"] .th-punkt { fill: #e6e8eb; }
+:root[data-theme="dark"] .th-punkt-name { fill: #e6e8eb; }
+
+
+/* ---------- Bruchdarstellung ---------- */
+
+/* Echter Bruchstrich statt „(a+c)/2“: Zähler über Nenner, damit die Notation der aus dem Buch
+   entspricht. Gleiche Bauweise wie in den Grundwissen-Pfaden. */
+.bruch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.bruch .z { padding: 0 0.3em; border-bottom: 2px solid currentColor; }
+.bruch .n { padding: 0 0.3em; }
+.bruch.gross { font-size: 1.3rem; font-weight: 700; }
+
+
+
+
+/* ================= Optische Phänomene an Grenzflächen ================= */
+
+/* Farben: Licht orange, einfallender Winkel und Gegenstand blau, Bild und Ergebnis grün, Linse und gebrochener Winkel violett,
+   Gefahr rot, Lot und rückwärtige Verlängerungen grau gestrichelt. */
+
+/* display: block mit eigenem Rollbalken: Auf dem Telefon war die Tabelle breiter als das Fenster und
+   schob die ganze Seite seitlich weg. */
+/* ---------- Zeichnungen ---------- */
+.op-tabelle { border-collapse: collapse; margin: 0.5rem 0; font-size: 0.92rem; display: block; max-width: 100%; overflow-x: auto; }
+.op-tabelle th, .op-tabelle td { border: 1px solid var(--border); padding: 0.25rem 0.55rem; text-align: center; }
+.op-tabelle th { background: var(--card-bg); }
+
+.op-rahmen { fill: none; stroke: #59636e; stroke-width: 1.4; }
+.op-feld { fill: #f6f8fa; stroke: #c9d0d8; stroke-width: 1; }
+.op-titel { font-size: 13px; font-weight: 800; fill: #1f2328; }
+.op-klein { font-size: 11px; fill: #59636e; }
+.op-text { font-size: 12px; font-weight: 700; fill: #1f2328; }
+.op-gitter { stroke: #d5dae0; stroke-width: 1; }
+.op-achse { stroke: #59636e; stroke-width: 1.4; }
+.op-achsentext { font-size: 11px; fill: #59636e; }
+.op-kurve { fill: none; stroke: #1d4ed8; stroke-width: 2.4; stroke-linejoin: round; }
+.op-kurve.extra { stroke-dasharray: 6 4; stroke-width: 1.8; }
+.op-kurve.blass { stroke: #9aa4b1; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.op-kurve.zwei { stroke: #b3650a; }
+.op-sekante { stroke: #b3650a; stroke-width: 2.4; }
+.op-punkt { fill: #157347; stroke: var(--card-bg); stroke-width: 1.5; }
+.op-punkt.blau { fill: #1d4ed8; }
+.op-punkt.orange { fill: #b3650a; }
+.op-punkt.mess { fill: #1d4ed8; fill-opacity: 0.85; }
+.op-mitte { stroke: #157347; stroke-width: 2.2; }
+.op-hilfe { stroke: #9aa4b1; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+.op-flaeche { fill: #157347; fill-opacity: 0.18; stroke: #157347; stroke-width: 1.6; }
+.op-flaeche.alt { fill: none; stroke: #59636e; stroke-dasharray: 5 4; }
+.op-flaeche.orange { fill: #b3650a; fill-opacity: 0.16; stroke: #b3650a; }
+.op-boden { stroke: #59636e; stroke-width: 2; }
+.op-koerper { fill: #dbe5ff; stroke: #1d4ed8; stroke-width: 1.6; }
+.op-koerper.orange { fill: #fdebd3; stroke: #b3650a; }
+.op-koerper.grau { fill: #e6e9ed; stroke: #59636e; }
+.op-seil { stroke: #59636e; stroke-width: 1.8; fill: none; }
+.op-skala { stroke: #59636e; stroke-width: 1; }
+/* Pfeile: Farbe der Größe, zu der sie gehören */
+.op-pfeil { stroke-width: 3; stroke-linecap: round; fill: none; }
+.op-pfeil.blau { stroke: #1d4ed8; }  .op-spitze.blau { fill: #1d4ed8; }
+.op-pfeil.orange { stroke: #b3650a; }  .op-spitze.orange { fill: #b3650a; }
+.op-pfeil.gruen { stroke: #157347; }  .op-spitze.gruen { fill: #157347; }
+.op-pfeil.rot { stroke: #b3261e; }  .op-spitze.rot { fill: #b3261e; }
+.op-pfeil.violett { stroke: #6d28d9; }  .op-spitze.violett { fill: #6d28d9; }
+.op-blau-text { fill: #1d4ed8; color: #1d4ed8; font-weight: 700; }
+.op-orange-text { fill: #b3650a; color: #b3650a; font-weight: 700; }
+.op-gruen-text { fill: #157347; color: #157347; font-weight: 700; }
+.op-rot-text { fill: #b3261e; color: #b3261e; font-weight: 700; }
+.op-violett-text { fill: #6d28d9; color: #6d28d9; font-weight: 700; }
+/* In den Zeichnungen so groß wie die übrige Beschriftung; im Fließtext behalten die farbigen Wörter ihre Größe. */
+text.op-blau-text, text.op-orange-text, text.op-gruen-text, text.op-rot-text, text.op-violett-text { font-size: 12.5px; }
+/* Schrift auf Linien: ein Rand in Hintergrundfarbe stellt sie frei (paint-order malt ihn unter die Füllung). */
+text.op-frei { paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; stroke-linejoin: round; }
+
+:root[data-theme="dark"] .op-feld { fill: #161b22; stroke: #3a424d; }
+:root[data-theme="dark"] .op-titel, :root[data-theme="dark"] .op-text { fill: #e6e8eb; }
+:root[data-theme="dark"] .op-klein, :root[data-theme="dark"] .op-achsentext { fill: #9aa4b1; }
+:root[data-theme="dark"] .op-rahmen, :root[data-theme="dark"] .op-achse, :root[data-theme="dark"] .op-boden, :root[data-theme="dark"] .op-skala { stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-gitter { stroke: #2d333b; }
+:root[data-theme="dark"] .op-kurve { stroke: #8ab4ff; }
+:root[data-theme="dark"] .op-kurve.blass { stroke: #8b949e; }
+:root[data-theme="dark"] .op-kurve.zwei, :root[data-theme="dark"] .op-sekante { stroke: #ffbf6e; }
+:root[data-theme="dark"] .op-punkt { fill: #6fd68f; }
+:root[data-theme="dark"] .op-punkt.blau, :root[data-theme="dark"] .op-punkt.mess { fill: #8ab4ff; }
+:root[data-theme="dark"] .op-punkt.orange { fill: #ffbf6e; }
+:root[data-theme="dark"] .op-mitte { stroke: #6fd68f; }
+:root[data-theme="dark"] .op-hilfe { stroke: #8b949e; }
+:root[data-theme="dark"] .op-flaeche { fill: #6fd68f; stroke: #6fd68f; }
+:root[data-theme="dark"] .op-flaeche.alt { fill: none; stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-flaeche.orange { fill: #ffbf6e; stroke: #ffbf6e; }
+:root[data-theme="dark"] .op-koerper { fill: #1e2a4a; stroke: #8ab4ff; }
+:root[data-theme="dark"] .op-koerper.orange { fill: #3a2a10; stroke: #ffbf6e; }
+:root[data-theme="dark"] .op-koerper.grau { fill: #262c34; stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-seil { stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-pfeil.blau { stroke: #8ab4ff; }  :root[data-theme="dark"] .op-spitze.blau { fill: #8ab4ff; }
+:root[data-theme="dark"] .op-pfeil.orange { stroke: #ffbf6e; }  :root[data-theme="dark"] .op-spitze.orange { fill: #ffbf6e; }
+:root[data-theme="dark"] .op-pfeil.gruen { stroke: #6fd68f; }  :root[data-theme="dark"] .op-spitze.gruen { fill: #6fd68f; }
+:root[data-theme="dark"] .op-pfeil.rot { stroke: #ff8a8a; }  :root[data-theme="dark"] .op-spitze.rot { fill: #ff8a8a; }
+:root[data-theme="dark"] .op-pfeil.violett { stroke: #c4a7ff; }  :root[data-theme="dark"] .op-spitze.violett { fill: #c4a7ff; }
+:root[data-theme="dark"] .op-blau-text { fill: #8ab4ff; color: #8ab4ff; }
+:root[data-theme="dark"] .op-orange-text { fill: #ffbf6e; color: #ffbf6e; }
+:root[data-theme="dark"] .op-gruen-text { fill: #6fd68f; color: #6fd68f; }
+:root[data-theme="dark"] .op-rot-text { fill: #ff8a8a; color: #ff8a8a; }
+:root[data-theme="dark"] .op-violett-text { fill: #c4a7ff; color: #c4a7ff; }
+
+/* ---------- Messgeräte, Messreihen, Versuchsaufbauten ---------- */
+.op-kasten { fill: #f6f8fa; stroke: #59636e; stroke-width: 1.6; }
+.op-kasten.aktiv { stroke: #157347; stroke-width: 2.8; }
+.op-kasten.orange { fill: #fdebd3; stroke: #b3650a; }
+.op-kasten.blau { fill: #dbe5ff; stroke: #1d4ed8; }
+.op-kasten.violett { fill: #ede4ff; stroke: #6d28d9; }
+.op-kasten.gruen { fill: #e7f6ec; stroke: #157347; }
+.op-kasten.rot { fill: #fdecec; stroke: #b3261e; }
+.op-balken { stroke: none; }
+.op-balken.orange { fill: #b3650a; fill-opacity: 0.7; }
+.op-balken.blau { fill: #1d4ed8; fill-opacity: 0.7; }
+.op-balken.violett { fill: #6d28d9; fill-opacity: 0.65; }
+.op-balken.gruen { fill: #157347; fill-opacity: 0.7; }
+.op-balken.rot { fill: #b3261e; fill-opacity: 0.65; }
+.op-balken.grau { fill: #8b949e; fill-opacity: 0.45; }
+.op-balken.blass { fill-opacity: 0.25; }
+.op-draht { fill: none; stroke: #59636e; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.op-bauteil { fill: #ede4ff; stroke: #6d28d9; stroke-width: 1.8; }
+.op-bauteil.fest { fill: #f6f8fa; stroke: #59636e; }
+.op-geraet { fill: var(--card-bg); stroke: #59636e; stroke-width: 1.8; }
+.op-wasser { fill: #bfdbfe; fill-opacity: 0.7; stroke: #1d4ed8; stroke-width: 1; }
+.op-feder { fill: none; stroke: #6d28d9; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.op-schwelle { stroke: #b3261e; stroke-width: 2; stroke-dasharray: 7 4; }
+.op-schwelle.aus { stroke: #157347; }
+.op-punkt.rot { fill: #b3261e; }
+.op-punkt.violett { fill: #6d28d9; }
+.op-punkt.grau { fill: #8b949e; }
+.op-klein.dunkel { fill: #1f2328; }
+.op-kurve.gruen { stroke: #157347; }
+.op-kurve.rot { stroke: #b3261e; }
+.op-kurve.violett { stroke: #6d28d9; }
+
+:root[data-theme="dark"] .op-kasten { fill: #161b22; stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-kasten.aktiv { stroke: #6fd68f; }
+:root[data-theme="dark"] .op-kasten.orange { fill: #3a2a10; stroke: #ffbf6e; }
+:root[data-theme="dark"] .op-kasten.blau { fill: #1e2a4a; stroke: #8ab4ff; }
+:root[data-theme="dark"] .op-kasten.violett { fill: #2b2145; stroke: #c4a7ff; }
+:root[data-theme="dark"] .op-kasten.gruen { fill: #17321f; stroke: #6fd68f; }
+:root[data-theme="dark"] .op-kasten.rot { fill: #3a1f1f; stroke: #ff8a8a; }
+:root[data-theme="dark"] .op-balken.orange { fill: #ffbf6e; }
+:root[data-theme="dark"] .op-balken.blau { fill: #8ab4ff; }
+:root[data-theme="dark"] .op-balken.violett { fill: #c4a7ff; }
+:root[data-theme="dark"] .op-balken.gruen { fill: #6fd68f; }
+:root[data-theme="dark"] .op-balken.rot { fill: #ff8a8a; }
+:root[data-theme="dark"] .op-balken.grau { fill: #9aa4b1; }
+:root[data-theme="dark"] .op-draht { stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-bauteil { fill: #2b2145; stroke: #c4a7ff; }
+:root[data-theme="dark"] .op-bauteil.fest { fill: #161b22; stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-geraet { stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-wasser { fill: #1e3a5f; stroke: #8ab4ff; }
+:root[data-theme="dark"] .op-feder { stroke: #c4a7ff; }
+:root[data-theme="dark"] .op-schwelle { stroke: #ff8a8a; }
+:root[data-theme="dark"] .op-schwelle.aus { stroke: #6fd68f; }
+:root[data-theme="dark"] .op-punkt.rot { fill: #ff8a8a; }
+:root[data-theme="dark"] .op-punkt.violett { fill: #c4a7ff; }
+:root[data-theme="dark"] .op-punkt.grau { fill: #9aa4b1; }
+:root[data-theme="dark"] .op-klein.dunkel { fill: #e6e8eb; }
+:root[data-theme="dark"] .op-kurve.gruen { stroke: #6fd68f; }
+:root[data-theme="dark"] .op-kurve.rot { stroke: #ff8a8a; }
+:root[data-theme="dark"] .op-kurve.violett { stroke: #c4a7ff; }
+
+/* Licht: gezeichnete Strahlen, schwache (Teil-)Strahlen, gedachte Verlängerungen hinter einen Spiegel */
+.op-strahl { fill: none; stroke: #b3650a; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.op-strahl.stark { stroke-width: 3.4; }
+.op-strahl.schwach { stroke-opacity: 0.45; stroke-width: 1.6; }
+.op-strahl.gruen { stroke: #157347; }
+.op-strahl.blau { stroke: #1d4ed8; }
+.op-strahl.violett { stroke: #6d28d9; }
+.op-strahl.gedacht { stroke: #59636e; stroke-width: 1.4; stroke-dasharray: 6 4; }
+.op-strahlspitze { fill: #b3650a; stroke: none; }
+.op-strahlspitze.gruen { fill: #157347; }
+.op-strahlspitze.blau { fill: #1d4ed8; }
+.op-strahlspitze.violett { fill: #6d28d9; }
+.op-strahlspitze.schwach { fill-opacity: 0.5; }
+.op-buendel { fill: #f5b942; fill-opacity: 0.3; stroke: none; }
+.op-lampe { fill: #ffd44d; stroke: #b3650a; stroke-width: 1.6; }
+.op-lampe.aus { fill: #e6e9ed; stroke: #59636e; }
+.op-spiegel { stroke: #1d4ed8; stroke-width: 5; stroke-linecap: round; }
+.op-schraffur { stroke: #59636e; stroke-width: 1.2; fill: none; }
+.op-lot { stroke: #59636e; stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+.op-winkel { fill: none; stroke: #1d4ed8; stroke-width: 2; }
+.op-winkel.violett { stroke: #6d28d9; }
+.op-winkel.gruen { stroke: #157347; }
+.op-holz { fill: #fdebd3; stroke: #b3650a; stroke-width: 1.4; }
+.op-haut { fill: #fdebd3; stroke: #b3650a; stroke-width: 1.8; }
+.op-figur { fill: none; stroke: #1f2328; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.op-glas { fill: #dbeafe; fill-opacity: 0.75; stroke: #1d4ed8; stroke-width: 1.4; }
+.op-linse { fill: #dbeafe; fill-opacity: 0.85; stroke: #6d28d9; stroke-width: 1.8; }
+.op-auge { fill: var(--card-bg); stroke: #1f2328; stroke-width: 1.8; }
+.op-netzhaut { fill: none; stroke: #b3261e; stroke-width: 4; stroke-linecap: round; }
+.op-iris { stroke: #59636e; stroke-width: 5; }
+:root[data-theme="dark"] .op-iris { stroke: #9aa4b1; }
+.op-stoff { fill: #f6f8fa; stroke: #59636e; stroke-width: 1.2; }
+.op-stoff.wasser { fill: #bfdbfe; }
+.op-gitterkasten { fill: none; stroke: #59636e; stroke-width: 1.2; }
+/* Schatten: unabhängig vom Modus dunkler als das Beleuchtete daneben */
+.op-kern { fill: #2b3440; stroke: none; }
+.op-schattenraum { fill: #59636e; fill-opacity: 0.22; stroke: none; }
+.op-halb { fill: #8b949e; stroke: none; }
+.op-hell { fill: #ffe9a8; stroke: none; }
+.op-pfeil.grau { stroke: #8b949e; }
+.op-spitze.grau { fill: #8b949e; }
+.op-liste { list-style: none; margin: 0.5rem 0; padding-left: 0.5rem; }
+/* Versuche im abgedunkelten Raum (Farben): in beiden Modi derselbe dunkle Grund, damit die Farben dieselben sind */
+.op-dunkelraum { fill: #10141a; stroke: #59636e; stroke-width: 1; }
+text.op-auf-dunkel { fill: #e6e8eb; font-size: 12px; font-weight: 700; }
+text.op-auf-dunkel.klein { fill: #c9d0d8; font-size: 11px; font-weight: 400; }
+
+:root[data-theme="dark"] .op-strahl { stroke: #ffbf6e; }
+:root[data-theme="dark"] .op-strahl.gruen { stroke: #6fd68f; }
+:root[data-theme="dark"] .op-strahl.blau { stroke: #8ab4ff; }
+:root[data-theme="dark"] .op-strahl.violett { stroke: #c4a7ff; }
+:root[data-theme="dark"] .op-strahl.gedacht { stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-strahlspitze { fill: #ffbf6e; }
+:root[data-theme="dark"] .op-strahlspitze.gruen { fill: #6fd68f; }
+:root[data-theme="dark"] .op-strahlspitze.blau { fill: #8ab4ff; }
+:root[data-theme="dark"] .op-strahlspitze.violett { fill: #c4a7ff; }
+:root[data-theme="dark"] .op-lampe.aus { fill: #2d333b; stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-spiegel { stroke: #8ab4ff; }
+:root[data-theme="dark"] .op-schraffur, :root[data-theme="dark"] .op-lot, :root[data-theme="dark"] .op-gitterkasten { stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-winkel { stroke: #8ab4ff; }
+:root[data-theme="dark"] .op-winkel.violett { stroke: #c4a7ff; }
+:root[data-theme="dark"] .op-winkel.gruen { stroke: #6fd68f; }
+:root[data-theme="dark"] .op-holz, :root[data-theme="dark"] .op-haut { fill: #3a2a10; stroke: #ffbf6e; }
+:root[data-theme="dark"] .op-figur, :root[data-theme="dark"] .op-auge { stroke: #e6e8eb; }
+:root[data-theme="dark"] .op-glas { fill: #1e2a4a; stroke: #8ab4ff; }
+:root[data-theme="dark"] .op-linse { fill: #2b2145; stroke: #c4a7ff; }
+:root[data-theme="dark"] .op-netzhaut { stroke: #ff8a8a; }
+:root[data-theme="dark"] .op-stoff { fill: #161b22; stroke: #9aa4b1; }
+:root[data-theme="dark"] .op-stoff.wasser { fill: #1e3a5f; }
+:root[data-theme="dark"] .op-hell { fill: #7a6320; }
+:root[data-theme="dark"] .op-kern { fill: #05070a; }
+:root[data-theme="dark"] .op-schattenraum { fill: #9aa4b1; }
+:root[data-theme="dark"] .op-halb { fill: #4a525c; }

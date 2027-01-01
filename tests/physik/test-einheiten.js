@@ -17,7 +17,7 @@ const bericht = neuerBericht();
 const { pruefe } = bericht;
 const WURZEL = path.resolve(__dirname, "../..");
 // Platzhalter, die keine Einheit sind: die Namen der Größen, die in das Feld gehören.
-const KEINE_EINHEIT = ["Antwort", "?", "", "ganze Zahl"];
+const KEINE_EINHEIT = ["Antwort", "?", "", "ganze Zahl", "Zahl", "zwei Ziffern"];
 const GROESSEN = {
   "atome-und-strahlung": ["A", "Z", "N", "α", "β"],
   energie: ["W_nutz", "W_ein"],

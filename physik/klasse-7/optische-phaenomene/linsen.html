@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bildentstehung durch Linsen</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 7</a><span class="sep">/</span>
+  <a href="index.html">Optische Phänomene an Grenzflächen</a><span class="sep">/</span>
+  2. Bildentstehung durch Linsen
+</nav>
+<header class="page-header">
+  <h1>Bildentstehung durch Linsen</h1>
+  <p>Ein Selbstlernpfad: Wie in einer Kamera und im Auge ein Bild entsteht, was eine Brille tut und warum eine Lupe vergrößert — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Kamera, Auge, Brille, Lupe: In allen steckt eine Linse. Was macht sie mit dem Licht? Du beginnst mit einer Kamera ganz ohne Linse und baust sie Schritt für Schritt aus. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>erklären, wie in einer <span class="term">Lochkamera</span> ein Bild entsteht, und seine Größe berechnen</li>
+      <li>sagen, was eine <span class="term">Sammellinse</span> mit parallelem Licht macht und was die <span class="term">Brennweite</span> ist</li>
+      <li>mit drei besonderen Strahlen das Bild eines Gegenstands zeichnen</li>
+      <li>erklären, wie das <span class="term">Auge</span> auf nah und fern scharf stellt</li>
+      <li>begründen, welche Brille bei Kurz- und welche bei Weitsichtigkeit hilft</li>
+      <li>die Vergrößerung einer <span class="term">Lupe</span> berechnen</li>
+      <li>erklären, wie zwei Linsen ein Fernrohr oder ein Mikroskop ergeben <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst Lichtstrahlen und die Brechung aus <a href="lichtausbreitung.html">Thema 1 „Wie breitet Licht sich aus?“</a> und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html">proportionale Zuordnungen</a> aus der Mathematik.</p>
+  </section>
+
+  <!-- 1. Die Lochkamera: ein Bild ohne Linse -->
+  <section class="card" id="sec-lochkamera">
+    <h2>1. Die Lochkamera: ein Bild ohne Linse</h2>
+    <p>Ein dunkler Kasten, vorn ein kleines Loch, hinten durchscheinendes Papier, die <span class="term">Mattscheibe</span>: Mehr braucht eine <span class="term">Lochkamera</span> nicht. Vor ihr steht eine 10 cm hohe Kerze. Verfolge das Licht von der Flamme und vom Fuß der Kerze. Dann vergrößere das Loch.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Kerze bis Loch: <input type="range" id="lk-g" min="20" max="60" step="5" value="40" style="vertical-align:middle;width:14rem"> <span id="lk-g-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Loch bis Mattscheibe: <input type="range" id="lk-b" min="10" max="30" step="5" value="20" style="vertical-align:middle;width:12rem"> <span id="lk-b-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Durchmesser des Lochs: <input type="range" id="lk-d" min="0.5" max="4" step="0.5" value="0.5" style="vertical-align:middle;width:12rem"> <span id="lk-d-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="lk-mount"></div>
+      <div class="th-bilanz" id="lk-bilanz"></div>
+      <div id="lk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Warum ein Bild entsteht</span>
+      Durch das Loch kommt von jedem Punkt der Kerze nur ein schmales Bündel. Es trifft die Mattscheibe an <strong>einer</strong> Stelle. Alle diese Lichtflecke zusammen ergeben das <span class="term">Bild</span>. Es steht auf dem Kopf und ist seitenverkehrt. Ist die Mattscheibe halb so weit vom Loch entfernt wie der Gegenstand, ist das Bild auch halb so groß.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie hoch wird das Bild?</span>
+      Ein 6 m hoher Baum steht 20 m vor einer Lochkamera, die 15 cm tief ist. Die Höhe ist 6 : 20 = 0,3-mal so groß wie der Abstand. Dasselbe gilt in der Kamera: 0,3 · 15 cm = 4,5 cm. So hoch ist das Bild.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein größeres Loch macht kein schärferes Bild</span>
+      Ein großes Loch lässt mehr Licht herein, aber jeder Punkt wird dann zu einem großen Fleck. Die Flecken überlappen sich, und das Bild verschwimmt. Scharf und hell zugleich geht nur mit einer Linse.
+    </div>
+    <div class="quiz" id="quiz-lochkamera"></div>
+  </section>
+
+  <!-- 2. Die Sammellinse und ihr Brennpunkt -->
+  <section class="card" id="sec-sammellinse">
+    <h2>2. Die Sammellinse und ihr Brennpunkt</h2>
+    <p>Eine <span class="term">Sammellinse</span> ist ein Stück Glas, das in der Mitte dicker ist als am Rand. Licht wird beim Eintritt und beim Austritt gebrochen, am Rand stärker als in der Mitte. Paralleles Licht läuft deshalb hinter ihr in einem Punkt zusammen, dem <span class="term">Brennpunkt F</span>. Sein Abstand von der Linse heißt <span class="term">Brennweite f</span>. Wähle die Wölbung und suche mit dem Schirm den Brennpunkt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Wölbung der Linse: <input type="range" id="sl-f" min="0" max="5" step="1" value="2" style="vertical-align:middle;width:12rem"> <span id="sl-f-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Abstand des Schirms: <input type="range" id="sl-s" min="1" max="16" step="1" value="3" style="vertical-align:middle;width:18rem"> <span id="sl-s-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="sl-mount"></div>
+      <div class="th-bilanz" id="sl-bilanz"></div>
+      <div id="sl-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Brennpunkt und Brennweite</span>
+      Eine Sammellinse lenkt parallel einfallendes Licht in den <strong>Brennpunkt</strong>. Je stärker sie gewölbt ist, desto kürzer ist ihre <strong>Brennweite</strong>. Davor und dahinter ist der Lichtfleck breiter.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie breit ist der Fleck hinter dem Brennpunkt?</span>
+      Ein 4 cm breites Bündel trifft auf eine Linse mit f = 10 cm. Auf 10 cm Weg wird es 4 cm schmaler, also auf je 1 cm um 0,4 cm. Nach 7 cm fehlen noch 3 cm bis zum Brennpunkt: 3 · 0,4 cm = 1,2 cm. Nach 15 cm ist man 5 cm darüber hinaus: 5 · 0,4 cm = 2 cm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Brennpunkt ist kein Ende</span>
+      Das Licht bleibt dort nicht stehen. Es läuft geradeaus weiter und wieder auseinander. Hinter dem Brennpunkt ist das Bündel umgedreht: Was oben war, ist jetzt unten.
+    </div>
+    <p class="hinweis-box">💡 In der Sonne wird es im Brennpunkt heiß genug, um Papier zu entzünden. Lass keine Lupe und keine Glaskugel in der Sonne liegen, und schau nie durch eine Linse in die Sonne.</p>
+    <div class="quiz" id="quiz-sammellinse"></div>
+  </section>
+
+  <!-- 3. Bilder konstruieren -->
+  <section class="card" id="sec-bilder">
+    <h2>3. Bilder konstruieren</h2>
+    <p>Von der Flammenspitze einer Kerze geht Licht in alle Richtungen. Die Sammellinse führt es dahinter wieder in einem Punkt zusammen: Dort entsteht das Bild der Spitze. Um ihn zu finden, genügen drei besondere Strahlen. Der Abstand des Gegenstands von der Linse heißt <span class="term">Gegenstandsweite g</span>, der Abstand des Bildes <span class="term">Bildweite b</span>. Die Höhen heißen <span class="term">Gegenstandsgröße G</span> und <span class="term">Bildgröße B</span>. Gehe die Schritte durch und verschiebe dann die Kerze. Die Linse hat immer die Brennweite f = 5 cm.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Gegenstandsweite g: <input type="range" id="bk-g" min="7" max="30" step="1" value="15" style="vertical-align:middle;width:18rem"> <span id="bk-g-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Schritt: <input type="range" id="bk-n" min="0" max="4" step="1" value="4" style="vertical-align:middle;width:10rem"> <span id="bk-n-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="th-wrap" id="bk-mount"></div>
+      <div class="th-bilanz" id="bk-bilanz"></div>
+      <div id="bk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Drei besondere Strahlen</span>
+      Der <strong>Parallelstrahl</strong> läuft hinter der Linse durch den Brennpunkt. Der <strong>Mittelpunktstrahl</strong> geht geradeaus weiter. Der <strong>Brennpunktstrahl</strong> läuft hinter der Linse parallel zur Achse. Zwei davon genügen. Für die Größe gilt dasselbe wie in der Lochkamera:<div class="formula-block">Bildgröße : Gegenstandsgröße = Bildweite : Gegenstandsweite</div>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Kerze im Beamer</span>
+      Eine 3 cm hohe Figur steht 6 cm vor einer Linse. Ihr Bild entsteht scharf auf einer Wand, 30 cm hinter der Linse. Die Wand ist 30 : 6 = 5-mal so weit von der Linse entfernt wie die Figur, also ist auch das Bild 5-mal so groß: 5 · 3 cm = 15 cm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — eine halbe Linse macht kein halbes Bild</span>
+      Verdeckt man die untere Hälfte der Linse, bleibt das ganze Bild zu sehen, nur dunkler. Von jedem Punkt geht Licht durch <strong>alle</strong> Teile der Linse. Die drei Strahlen sind nur die, die man leicht zeichnen kann.
+    </div>
+    <div class="quiz" id="quiz-bilder"></div>
+  </section>
+
+  <!-- 4. Wie das Auge scharf stellt -->
+  <section class="card" id="sec-auge">
+    <h2>4. Wie das Auge scharf stellt</h2>
+    <p>Dein Auge ist eine Kamera. Durch die <span class="term">Pupille</span> fällt Licht hinein. Hornhaut und <span class="term">Augenlinse</span> wirken zusammen wie eine Sammellinse. Das Bild entsteht auf der <span class="term">Netzhaut</span>, und der Sehnerv meldet es dem Gehirn. Die Netzhaut bleibt immer gleich weit weg. Wie siehst du trotzdem Nahes und Fernes scharf? Lass die Augenlinse erst entspannt, dann darf sie sich anpassen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Du schaust auf etwas in: <input type="range" id="au-g" min="0" max="5" step="1" value="2" style="vertical-align:middle;width:12rem"> <span id="au-g-anzeige" class="wert farbe-orange"></span></label>
+        <label>Die Augenlinse <select id="au-l"><option value="aus">bleibt entspannt</option><option value="an">passt sich an</option></select></label>
+      </div>
+      <div class="th-wrap" id="au-mount"></div>
+      <div class="th-bilanz" id="au-bilanz"></div>
+      <div id="au-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Anpassung an die Entfernung</span>
+      Zum Sehen in der <strong>Nähe</strong> wird die Augenlinse <strong>dicker</strong>: Ihre Brennweite wird kürzer, und das Licht trifft sich genau auf der Netzhaut. In der <strong>Ferne</strong> ist sie <strong>flach</strong>. Diese Anpassung heißt <span class="term">Akkommodation</span>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie groß ist das Bild auf der Netzhaut?</span>
+      Ein 1,8 m großer Mensch steht 9 m entfernt. Seine Höhe ist 1,8 : 9 = 0,2-mal so groß wie der Abstand. Von der Linse bis zur Netzhaut sind es im Augenmodell 17 mm. Das Bild ist 0,2 · 17 mm = 3,4 mm hoch.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das Bild steht auf dem Kopf</span>
+      Auf der Netzhaut ist alles umgekehrt, genau wie in der Lochkamera. Trotzdem siehst du die Welt nicht verkehrt herum: Das Gehirn hat von klein auf gelernt, welche Stelle der Netzhaut zu „oben“ gehört.
+    </div>
+    <div class="quiz" id="quiz-auge"></div>
+  </section>
+
+  <!-- 5. Kurzsichtig, weitsichtig — was die Brille tut -->
+  <section class="card" id="sec-brille">
+    <h2>5. Kurzsichtig, weitsichtig — was die Brille tut</h2>
+    <p>Bei vielen Menschen passt die Länge des Augapfels nicht zur Linse. Eine Brille hilft. Neben der Sammellinse gibt es dafür die <span class="term">Zerstreuungslinse</span>: Sie ist in der Mitte dünner als am Rand und lenkt paralleles Licht auseinander. Wähle ein Auge und suche die passende Brille. Das Auge schaut in die Ferne.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Auge: <select id="fe-a"><option value="normal">normalsichtig</option><option value="kurz">kurzsichtig</option><option value="weit">weitsichtig</option></select></label>
+        <label>Brille: <select id="fe-b"><option value="keine">ohne Brille</option><option value="zer">Zerstreuungslinse</option><option value="sam">Sammellinse</option></select></label>
+      </div>
+      <div class="th-wrap" id="fe-mount"></div>
+      <div class="th-bilanz" id="fe-bilanz"></div>
+      <div id="fe-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Zwei Sehfehler, zwei Brillen</span>
+      <strong>Kurzsichtig:</strong> Der Augapfel ist zu lang, das Licht trifft sich <strong>vor</strong> der Netzhaut. Nahes sieht man scharf, Fernes nicht. Es hilft eine <strong>Zerstreuungslinse</strong>.<br><strong>Weitsichtig:</strong> Der Augapfel ist zu kurz, das Licht trifft sich erst <strong>hinter</strong> der Netzhaut. Vor allem Nahes ist anstrengend oder unscharf. Es hilft eine <strong>Sammellinse</strong>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — was bedeuten die Dioptrien?</span>
+      Auf dem Brillenpass steht die Stärke in <strong>Dioptrien</strong>, kurz dpt: 1 geteilt durch die Brennweite in Metern. Eine Sammellinse mit 50 cm = 0,5 m Brennweite hat 1 : 0,5 = 2 dpt. Bei Zerstreuungslinsen steht ein Minus davor. Ein Glas mit −4 dpt hat also eine Brennweite von 1 : 4 = 0,25, das sind 25 cm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Name sagt, was gut geht</span>
+      Kurzsichtige sehen in der <strong>Nähe</strong> gut, Weitsichtige in der <strong>Ferne</strong>. Der Name nennt also nicht das Problem, sondern das, was ohne Brille klappt.
+    </div>
+    <p class="hinweis-box">💡 Im Alter wird die Augenlinse hart und lässt sich nicht mehr verformen. Dann braucht fast jeder eine Lesebrille, auch wer immer gut gesehen hat.</p>
+    <div class="quiz" id="quiz-brille"></div>
+  </section>
+
+  <!-- 6. Die Lupe -->
+  <section class="card" id="sec-lupe">
+    <h2>6. Die Lupe</h2>
+    <p>Je näher du etwas vor das Auge hältst, desto größer ist sein Bild auf der Netzhaut. Aber unter etwa 25 cm wird das Scharfstellen anstrengend, und ganz nah geht es gar nicht mehr. Eine <span class="term">Lupe</span> hilft: Liegt der Gegenstand in ihrem Brennpunkt, kommt sein Licht parallel aus der Linse, als käme es aus der Ferne. Betrachte einen 5 mm langen Käfer.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Brennweite der Lupe: <input type="range" id="lu-f" min="0" max="3" step="1" value="2" style="vertical-align:middle;width:12rem"> <span id="lu-f-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="th-wrap" id="lu-mount"></div>
+      <div class="th-bilanz" id="lu-bilanz"></div>
+      <div id="lu-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Vergrößerung einer Lupe</span>
+      Verglichen wird mit dem bloßen Auge in 25 cm Entfernung:<div class="formula-block">Vergrößerung = 25 cm : Brennweite</div>Mit 5 cm Brennweite kommt man 5-mal so nah heran: Die Lupe vergrößert 5-fach.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — welche Brennweite hat eine 10×-Lupe?</span>
+      Auf einer Lupe steht „10×“. Sie vergrößert 10-fach, ihre Brennweite ist also 25 cm : 10 = 2,5 cm. So eine Lupe ist klein und stark gewölbt. Man hält sie dicht vor das Auge.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Lupe macht den Käfer nicht größer</span>
+      Der Käfer bleibt 5 mm lang. Größer wird nur sein Bild auf der Netzhaut, weil du ihn aus geringerer Entfernung ansiehst. Mit einer Zerstreuungslinse geht das nicht.
+    </div>
+    <div class="quiz" id="quiz-lupe"></div>
+  </section>
+
+  <!-- 7. Fernrohr und Mikroskop (optional) -->
+  <section class="card optional-teil" id="sec-fernrohr">
+    <h2>7. Fernrohr und Mikroskop <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Ein Zusatz für Neugierige. Du kannst ihn überspringen und mit den Übungsaufgaben weitermachen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Ein Fernrohr besteht aus zwei Sammellinsen. Das <span class="term">Objektiv</span> vorn macht vom fernen Gegenstand ein kleines Bild in seinem Brennpunkt. Das <span class="term">Okular</span> hinten ist eine Lupe, mit der man dieses Bild betrachtet. Beide Brennpunkte fallen zusammen. Wähle die Linsen.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Brennweite des Objektivs: <input type="range" id="fr-o" min="0" max="3" step="1" value="2" style="vertical-align:middle;width:12rem"> <span id="fr-o-anzeige" class="wert farbe-violett"></span></label>
+        </div>
+        <div class="btn-row">
+          <label>Brennweite des Okulars: <input type="range" id="fr-e" min="0" max="3" step="1" value="1" style="vertical-align:middle;width:12rem"> <span id="fr-e-anzeige" class="wert farbe-violett"></span></label>
+        </div>
+        <div class="th-wrap" id="fr-mount"></div>
+        <div class="th-bilanz" id="fr-bilanz"></div>
+        <div id="fr-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Vergrößerung</span>
+        <div class="formula-block">Vergrößerung des Fernrohrs = Brennweite des Objektivs : Brennweite des Okulars</div>Beim <strong>Mikroskop</strong> liegt der Gegenstand dicht vor dem Objektiv. Es macht davon ein schon vergrößertes Bild, und das Okular vergrößert noch einmal. Deshalb werden die beiden Zahlen malgenommen.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — das Schulmikroskop</span>
+        Auf dem Objektiv steht 40×, auf dem Okular 10×. Zusammen vergrößert das Mikroskop 40 · 10 = 400-fach. Eine 0,05 mm kleine Zelle erscheint so groß wie ein Gegenstand von 400 · 0,05 mm = 20 mm, den man aus 25 cm ansieht.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — mehr Vergrößerung heißt nicht mehr Einzelheiten</span>
+        Ein unscharfes Bild wird durch das Okular nur größer, nicht schärfer. Wie fein ein Fernrohr zeichnet, hängt vom Durchmesser seines Objektivs ab.
+      </div>
+      <div class="quiz" id="quiz-fernrohr"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="lichtausbreitung.html">Thema 1 „Wie breitet Licht sich aus?“</a> — die geradlinige Ausbreitung macht die Lochkamera möglich, die Brechung die Linse.</li>
+      <li><strong>Baut auf:</strong> <a href="../akustische-phaenomene/schallwahrnehmung.html">Wie wird Schall empfangen?</a> — das Ohr als Empfänger für Schall, hier das Auge als Empfänger für Licht.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="farben.html">Thema 3 „Farben des Lichts“</a> — wie die Netzhaut Farben unterscheidet.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-9/kosmos-und-forschung/universum.html#sec-teleskope">Die Teleskope der Astronomie</a> in der Klasse 9 — warum große Öffnungen wichtiger sind als starke Vergrößerung.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-10/sensoren/anwendungen.html#sec-kamera">Die Kamera im Smartphone</a> in der Klasse 10 — was hinter der Linse mit dem Bild geschieht.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit. Zu dieser Seite gehören darin die Lochkamera, Brennpunkt und Brennweite, die drei besonderen Strahlen mit dem Verhältnis der Größen, Auge und Brille sowie die Lupe. Fernrohr und Mikroskop stehen gestrichelt darin, sie sind optional.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-lochkamera">Ich kann erklären, wie in einer Lochkamera ein Bild entsteht, und seine Größe berechnen.</li>
+      <li data-abschnitt="sec-sammellinse">Ich kann sagen, was eine Sammellinse mit parallelem Licht macht und was die Brennweite ist.</li>
+      <li data-abschnitt="sec-bilder">Ich kann mit drei besonderen Strahlen das Bild eines Gegenstands zeichnen.</li>
+      <li data-abschnitt="sec-auge">Ich kann erklären, wie das Auge auf nah und fern scharf stellt.</li>
+      <li data-abschnitt="sec-brille">Ich kann begründen, welche Brille bei Kurz- und welche bei Weitsichtigkeit hilft.</li>
+      <li data-abschnitt="sec-lupe">Ich kann die Vergrößerung einer Lupe berechnen.</li>
+      <li data-abschnitt="sec-fernrohr">Ich kann erklären, wie zwei Linsen ein Fernrohr oder ein Mikroskop ergeben. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="linsen-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Optische Phänomene an Grenzflächen</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="linsen.js?v=1"></script>
+</body>
+</html>

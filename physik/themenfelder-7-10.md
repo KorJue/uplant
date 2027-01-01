@@ -27,8 +27,8 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 
 | TF | Kurzname | Kapitel im Verzeichnis | Klasse | Auf uplant |
 | --- | --- | --- | --- | --- |
-| TF 1 | Akustische Phänomene (Schall) | 1. Akustische Phänomene | 7 | — |
-| TF 2 | Optische Phänomene an Grenzflächen | 2. Optische Phänomene an Grenzflächen | 7 | — |
+| TF 1 | Akustische Phänomene (Schall) | 1. Akustische Phänomene | 7 | `physik/klasse-7/akustische-phaenomene/` |
+| TF 2 | Optische Phänomene an Grenzflächen | 2. Optische Phänomene an Grenzflächen | 7 | `physik/klasse-7/optische-phaenomene/` |
 | TF 3 | Thermische Ausdehnung in Experiment und Modell | 3. Thermische Ausdehnung in Experiment und Modell | 8 | `physik/klasse-8/thermische-ausdehnung/` |
 | TF 4 | Dynamische Phänomene (Kräfte und Bewegung) | 4. Dynamische Prozesse | 8 | `physik/klasse-8/dynamische-prozesse/` |
 | TF 5 | Atombau und Strahlung | 5. Atombau und ionisierende Strahlung | 9 | `physik/klasse-9/atombau-und-strahlung/` |
@@ -58,6 +58,12 @@ jedes Themenfeld mit Titel, Untertitel und Seiten des Lehrplans; `tests/physik/t
 
 Grundwissen (38) · Überprüfe dich selbst (40) · Basiskonzepte (41)
 
+> **Auf uplant:** die Einheit `physik/klasse-7/akustische-phaenomene/` (Klasse 7) mit den drei Kapiteln als Seiten. 1 Wie entsteht Schall?:
+> Schwingung, Versuch mit Protokoll (Methode), Schwingungsbild und Amplitude, Frequenz, Saite, Ton – Klang – Geräusch – Knall; optional
+> Stimme und Musikinstrumente (Blickpunkte). 2 Wie breitet sich Schall aus?: Träger, Teilchen, Schallgeschwindigkeit, Luft – Wasser – Eisen,
+> Echo und Echolot (technische Anwendungen), Reflexion und Absorption; optional Resonanz. 3 Wie wird Schall empfangen?: Ohr, Hör- und
+> Stimmbereiche, Schallpegel, Hörschäden, Lärmschutz; optional Richtungshören.
+
 ## 2. Optische Phänomene an Grenzflächen (S. 42) — TF 2, Klasse 7
 
 1. **Wie breitet Licht sich aus?**
@@ -79,6 +85,16 @@ Grundwissen (38) · Überprüfe dich selbst (40) · Basiskonzepte (41)
    - Sehen und Wahrnehmen (94) · Blickpunkt: Wirkung von Farben (96)
 
 Grundwissen (98) · Überprüfe dich selbst (100) · Basiskonzepte (101)
+
+> **Auf uplant:** die Einheit `physik/klasse-7/optische-phaenomene/` (Klasse 7) mit den drei Kapiteln als Seiten. 1 Wie breitet Licht sich
+> aus?: Sehen, Strahlenmodell, Schatten, Lichtgeschwindigkeit, Licht trifft auf Gegenstände, Reflexionsgesetz und Reflektor, Spiegelbild,
+> Brechung mit Diagramm (Methode), Totalreflexion und Lichtleiter. 2 Bildentstehung durch Linsen: Lochkamera, Sammellinse, Konstruktion, Auge,
+> Fehlsichtigkeit, Lupe; optional Fernrohr und Mikroskop. 3 Farben des Lichts: Spektrum, Körperfarben, Filter, Licht mischen, Farbensehen;
+> optional Himmelsblau und Abendrot.
+>
+> **Abweichung:** Mondphasen sowie Sonnen- und Mondfinsternis (Blickpunkte, S. 52/53) stehen auf uplant in TF 7,
+> `physik/klasse-9/kosmos-und-forschung/erde.html`; die Schattenseite verweist dorthin. Die Lichtgeschwindigkeit hat einen eigenen Abschnitt,
+> weil der Lehrplan sie verbindlich verlangt.
 
 ## 3. Thermische Ausdehnung in Experiment und Modell (S. 102) — TF 3, Klasse 8
 

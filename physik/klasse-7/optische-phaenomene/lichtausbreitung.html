@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wie breitet Licht sich aus?</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 7</a><span class="sep">/</span>
+  <a href="index.html">Optische Phänomene an Grenzflächen</a><span class="sep">/</span>
+  1. Wie breitet Licht sich aus?
+</nav>
+<header class="page-header">
+  <h1>Wie breitet Licht sich aus?</h1>
+  <p>Ein Selbstlernpfad: Wie Licht von der Lampe über die Dinge in dein Auge kommt und was mit ihm an Spiegel, Wasser und Glas geschieht — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Ohne Licht sehen wir nichts. Aber was tut das Licht auf seinem Weg? Auf dieser Seite verfolgst du es von der Lampe bis ins Auge: geradeaus, an Gegenständen vorbei, in Spiegel, ins Wasser und durch Glasfasern. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>erklären, warum wir Dinge sehen, und <span class="term">Lichtquellen</span> von beleuchteten Körpern unterscheiden</li>
+      <li>den Weg des Lichts mit <span class="term">Lichtstrahlen</span> zeichnen und die Größe eines Lichtflecks vorhersagen</li>
+      <li>Größe und Art eines <span class="term">Schattens</span> mit Randstrahlen vorhersagen</li>
+      <li>mit der <span class="term">Lichtgeschwindigkeit</span> Zeiten und Entfernungen berechnen</li>
+      <li>sagen, was mit Licht an einem Gegenstand geschieht: <span class="term">Reflexion</span>, <span class="term">Absorption</span> oder Durchlassen</li>
+      <li>das <span class="term">Reflexionsgesetz</span> anwenden</li>
+      <li>angeben, wo ein <span class="term">Spiegelbild</span> liegt</li>
+      <li>Messwerte zur <span class="term">Brechung</span> in einem Diagramm darstellen und daraus ablesen</li>
+      <li>erklären, wie <span class="term">Totalreflexion</span> das Licht in einem Lichtleiter hält</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst nur Winkel messen und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html">proportionale Zuordnungen</a> aus der Mathematik. Ein Geodreieck und eine Taschenlampe sind nützlich, wenn du etwas selbst ausprobieren willst.</p>
+  </section>
+
+  <!-- 1. Wie wir sehen -->
+  <section class="card" id="sec-sehen">
+    <h2>1. Wie wir sehen</h2>
+    <p>Auf dem Tisch liegt ein Buch. Warum siehst du es? Verfolge das Licht. Eine <span class="term">Lichtquelle</span> ist ein Körper, der selbst leuchtet, hier die Lampe. Schiebe die Pappe durch das Zimmer und schalte die Lampe aus. Wann siehst du das Buch, wann nicht?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Lampe: <select id="se-l"><option value="an">eingeschaltet</option><option value="aus">ausgeschaltet</option></select></label>
+        <label>Die Pappe steht <input type="range" id="se-k" min="0" max="12" step="1" value="7" style="vertical-align:middle;width:16rem"> <span id="se-k-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="th-wrap" id="se-mount"></div>
+      <div class="th-bilanz" id="se-bilanz"></div>
+      <div id="se-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Sehen heißt: Licht kommt ins Auge</span>
+      Wir sehen einen Körper nur, wenn <strong>Licht von ihm in unser Auge</strong> gelangt. Lichtquellen senden selbst Licht aus. Alle anderen Körper müssen beleuchtet werden: Sie werfen einen Teil des Lichts in viele Richtungen zurück. Das heißt <span class="term">Streuung</span>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Ein Beispiel — der Mond</span>
+      Der Mond ist keine Lichtquelle. Die Sonne beleuchtet ihn, seine graue Oberfläche streut das Licht, und ein kleiner Teil davon kommt in dein Auge. Der Weg heißt also: Sonne, Mond, Auge. Selbst leuchten die Sonne, Flammen, Blitze, Lampen, Bildschirme und Glühwürmchen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das Auge sendet nichts aus</span>
+      In Zeichentrickfilmen schießen Strahlen aus den Augen. In Wirklichkeit ist es umgekehrt: Das Auge empfängt nur. Auch Katzenaugen leuchten nicht selbst, sie werfen das Licht zurück, das in sie hineinfällt.
+    </div>
+    <p class="hinweis-box">💡 Schau nie direkt in die Sonne oder in einen Laserstrahl. So viel Licht verletzt das Auge in Sekundenbruchteilen, und man spürt es nicht einmal.</p>
+    <div class="quiz" id="quiz-sehen"></div>
+  </section>
+
+  <!-- 2. Licht läuft geradeaus: das Strahlenmodell -->
+  <section class="card" id="sec-strahlen">
+    <h2>2. Licht läuft geradeaus: das Strahlenmodell</h2>
+    <p>Eine kleine Lampe leuchtet in alle Richtungen. Eine Blende, also eine Pappe mit einem Spalt, lässt nur ein <span class="term">Lichtbündel</span> durch. Auf einem Schirm dahinter entsteht ein Lichtfleck. Wähle die Breite der Blende und verschiebe den Schirm. Die Blende steht immer 10 cm vor der Lampe.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Breite der Blende: <input type="range" id="st-b" min="1" max="4" step="0.5" value="2" style="vertical-align:middle;width:12rem"> <span id="st-b-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Abstand des Schirms von der Lampe: <input type="range" id="st-s" min="10" max="60" step="5" value="30" style="vertical-align:middle;width:18rem"> <span id="st-s-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="st-mount"></div>
+      <div class="th-bilanz" id="st-bilanz"></div>
+      <div id="st-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Lichtstrahlen</span>
+      Licht breitet sich <strong>geradlinig</strong> aus. Wir zeichnen seinen Weg mit <span class="term">Lichtstrahlen</span>: geraden Linien mit einem Pfeil. Die beiden äußersten Strahlen eines Bündels heißen <span class="term">Randstrahlen</span>. Sie zeigen, bis wohin das Licht kommt.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie breit wird der Lichtfleck?</span>
+      Die Blende ist 2 cm breit und 10 cm von der Lampe entfernt. Der Schirm steht 40 cm von der Lampe entfernt, also 40 : 10 = 4-mal so weit. Auf je 10 cm Weg rücken die Randstrahlen 2 cm weiter auseinander. Der Lichtfleck ist 4 · 2 cm = 8 cm breit.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Lichtstrahlen sind ein Modell</span>
+      Im Licht stecken keine dünnen Fäden. Der Lichtstrahl ist eine gedachte Linie, mit der wir den Weg des Lichts zeichnen und vorhersagen. Auch ein Laserstrahl ist ein Bündel, nur ein sehr schmales.
+    </div>
+    <div class="quiz" id="quiz-strahlen"></div>
+  </section>
+
+  <!-- 3. Licht und Schatten -->
+  <section class="card" id="sec-schatten">
+    <h2>3. Licht und Schatten</h2>
+    <p>Hinter einem undurchsichtigen Körper fehlt Licht: Dort ist <span class="term">Schatten</span>. Die Randstrahlen, die den Gegenstand gerade noch streifen, zeigen seine Grenzen. Verschiebe den Gegenstand. Dann rücke zwei Lampen auseinander und beobachte den Schirm.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Abstand des Gegenstands von der Lampe: <input type="range" id="sc-g" min="0" max="4" step="1" value="2" style="vertical-align:middle;width:12rem"> <span id="sc-g-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Abstand der beiden Lampen: <input type="range" id="sc-a" min="0" max="12" step="2" value="0" style="vertical-align:middle;width:14rem"> <span id="sc-a-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="sc-mount"></div>
+      <div class="th-bilanz" id="sc-bilanz"></div>
+      <div id="sc-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Kernschatten und Halbschatten</span>
+      In den <span class="term">Kernschatten</span> gelangt Licht von <strong>keiner</strong> Lampe. In den <span class="term">Halbschatten</span> gelangt nur Licht von <strong>einem Teil</strong> der Lampen. Ein Schatten ist umso größer, je näher der Gegenstand an der Lampe steht.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Schattentheater</span>
+      Eine 15 cm hohe Figur steht 40 cm vor einer kleinen Lampe, die Wand ist 120 cm von der Lampe entfernt. Bis zur Wand ist es 120 : 40 = 3-mal so weit wie bis zur Figur. Der Schatten ist deshalb 3 · 15 cm = 45 cm hoch. Rückt man die Figur auf 60 cm, sind es nur noch 120 : 60 = 2-mal, also 2 · 15 cm = 30 cm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — gezählt wird ab der Lampe</span>
+      Steht die Wand 80 cm hinter der Figur, ist sie nicht 80 cm, sondern 40 cm + 80 cm = 120 cm von der Lampe entfernt. Nur mit diesem Abstand stimmt die Rechnung.
+    </div>
+    <p class="hinweis-box">💡 Eine große Lampe wirkt wie viele kleine nebeneinander. Deshalb hat ihr Schatten einen weichen Rand. Die größten Schatten, die wir kennen, werfen Erde und Mond: Sie machen die Finsternisse.</p>
+    <div class="quiz" id="quiz-schatten"></div>
+  </section>
+
+  <!-- 4. Wie schnell ist Licht? -->
+  <section class="card" id="sec-lichtgeschwindigkeit">
+    <h2>4. Wie schnell ist Licht?</h2>
+    <p>Drückst du auf den Schalter, ist es sofort hell. Wirklich sofort? Licht ist so schnell, dass man die Zeit erst auf riesigen Strecken bemerkt: In jeder Sekunde schafft es 300.000 Kilometer. Man schreibt dafür 300.000 km/s und liest: Kilometer pro Sekunde. Schicke einen Lichtblitz auf die Reise.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Strecke: <select id="lg-w"><option value="erde">einmal um die Erde</option><option value="mond">von der Erde zum Mond</option><option value="sonne">von der Sonne zur Erde</option></select></label>
+        <label>Zeit: <input type="range" id="lg-t" min="0" max="20" step="1" value="4" style="vertical-align:middle;width:18rem"> <span id="lg-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="lg-mount"></div>
+      <div class="th-bilanz" id="lg-bilanz"></div>
+      <div id="lg-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Lichtgeschwindigkeit</span>
+      Licht legt in jeder Sekunde rund <strong>300.000 Kilometer</strong> zurück. Die <span class="term">Lichtgeschwindigkeit</span> ist 300.000 Kilometer pro Sekunde, kurz <strong>300.000 km/s</strong>. Nichts ist schneller. Licht braucht keinen Stoff, der es trägt: Es kommt auch durch den leeren Weltraum.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie lange braucht Licht zum Mond?</span>
+      Der Mond ist 384.000 km entfernt. 384.000 : 300.000 = 1,28, das Licht braucht also 1,28 s. Ein Flugzeug mit 900 km in der Stunde wäre dafür 384.000 : 900 ≈ 427 Stunden unterwegs, fast 18 Tage.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Licht ist sehr schnell, aber nicht unendlich schnell</span>
+      Von der Sonne braucht es 500 s, also 8 min 20 s. Wenn du sie aufgehen siehst, ist ihr Licht schon über acht Minuten alt.
+    </div>
+    <div class="quiz" id="quiz-lichtgeschwindigkeit"></div>
+  </section>
+
+  <!-- 5. Licht trifft auf Gegenstände -->
+  <section class="card" id="sec-grenzflaechen">
+    <h2>5. Licht trifft auf Gegenstände</h2>
+    <p>Wo zwei Stoffe aneinanderstoßen, etwa Luft und Glas, liegt eine <span class="term">Grenzfläche</span>. Trifft Licht darauf, teilt es sich auf: Ein Teil wird zurückgeworfen, er wird <span class="term">reflektiert</span>. Ein Teil bleibt im Körper stecken, er wird <span class="term">absorbiert</span>. Der Rest geht hindurch. Denke dir das Licht in 100 gleiche Teile geteilt. Wähle einen Gegenstand und lass ihn in der Sonne stehen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Gegenstand: <select id="gf-m"><option value="spiegel">Spiegel</option><option value="wand">weiße Wand</option><option value="karton">schwarzer Karton</option><option value="glas">Fensterscheibe</option><option value="milch">Milchglas</option></select></label>
+        <label>Zeit in der Sonne: <input type="range" id="gf-t" min="0" max="15" step="1" value="5" style="vertical-align:middle;width:14rem"> <span id="gf-t-anzeige" class="wert farbe-rot"></span></label>
+      </div>
+      <div class="th-wrap" id="gf-mount"></div>
+      <div class="th-bilanz" id="gf-bilanz"></div>
+      <div id="gf-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Reflexion, Absorption, Durchlassen</span>
+      <strong>Reflexion:</strong> Licht wird zurückgeworfen, an glatten Flächen in eine Richtung, an rauen in viele (Streuung). <strong>Absorption:</strong> Der Körper nimmt das Licht auf und wird wärmer. <strong>Durchlassen:</strong> Licht geht hindurch, bei klaren Stoffen ungestört, bei trüben gestreut. Zusammen ergeben die drei Teile immer das ganze Licht.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie viel absorbiert ein Vorhang?</span>
+      Von 100 Teilen Sonnenlicht reflektiert ein Vorhang 45 und lässt 30 durch. Absorbiert werden 100 − 45 − 30 = 25 Teile. Davon wird der Vorhang warm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — absorbiertes Licht ist nicht einfach weg</span>
+      Es gibt seine Energie an den Körper ab. Darum wird schwarzer Asphalt im Sommer heiß, während die helle Steinplatte daneben kühler bleibt. Schwarz sendet nichts aus: Schwarz ist, wo fast kein Licht zurückkommt.
+    </div>
+    <div class="quiz" id="quiz-grenzflaechen"></div>
+  </section>
+
+  <!-- 6. Das Reflexionsgesetz -->
+  <section class="card" id="sec-reflexion">
+    <h2>6. Das Reflexionsgesetz</h2>
+    <p>Ein Spiegel wirft das Licht nicht irgendwohin. Um die Richtung zu messen, zeichnet man das <span class="term">Lot</span>: eine Hilfslinie senkrecht auf dem Spiegel, dort, wo das Licht auftrifft. Der Winkel zwischen Lot und ankommendem Strahl heißt <span class="term">Einfallswinkel</span>, der Winkel zwischen Lot und reflektiertem Strahl <span class="term">Reflexionswinkel</span>. Drehe die Lichtquelle. Was fällt dir auf?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Versuch: <select id="rf-m"><option value="eins">ein Spiegel</option><option value="zwei">zwei Spiegel im rechten Winkel (Reflektor)</option></select></label>
+        <label>Einfallswinkel: <input type="range" id="rf-a" min="0" max="80" step="5" value="40" style="vertical-align:middle;width:16rem"> <span id="rf-a-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="rf-mount"></div>
+      <div class="th-bilanz" id="rf-bilanz"></div>
+      <div id="rf-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Reflexionsgesetz</span>
+      <div class="formula-block">Einfallswinkel = Reflexionswinkel</div>Einfallender Strahl, Lot und reflektierter Strahl liegen in einer Ebene. Läuft das Licht den Weg rückwärts, nimmt es genau denselben Weg.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — welcher Winkel liegt zwischen den Strahlen?</span>
+      Der Einfallswinkel ist 35°. Der Reflexionswinkel ist dann auch 35°. Zwischen den beiden Strahlen liegen 35° + 35° = 70°. Zwischen Strahl und Spiegel sind es 90° − 35° = 55°.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — gemessen wird vom Lot aus</span>
+      Wer den Winkel zwischen Strahl und Spiegel misst, bekommt etwas anderes: Beide ergänzen sich zu 90°. Fällt Licht senkrecht auf den Spiegel, ist der Einfallswinkel 0° und nicht 90°.
+    </div>
+    <div class="quiz" id="quiz-reflexion"></div>
+  </section>
+
+  <!-- 7. Wo liegt das Spiegelbild? -->
+  <section class="card" id="sec-spiegelbild">
+    <h2>7. Wo liegt das Spiegelbild?</h2>
+    <p>Vor einem Spiegel steht eine Kerze. Du siehst sie im Spiegel, aber wo genau? Ihr Licht wird am Spiegel reflektiert und gelangt in dein Auge. Verschiebe die Kerze und dein Auge. Du schaust von oben auf den Versuch.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Abstand der Kerze vom Spiegel: <input type="range" id="sb-g" min="0.5" max="3" step="0.25" value="1.5" style="vertical-align:middle;width:16rem"> <span id="sb-g-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Das Auge steht weiter unten um: <input type="range" id="sb-v" min="0.5" max="2.25" step="0.25" value="1.5" style="vertical-align:middle;width:14rem"> <span id="sb-v-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="sb-mount"></div>
+      <div class="th-bilanz" id="sb-bilanz"></div>
+      <div id="sb-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Spiegelbild</span>
+      Das Spiegelbild liegt <strong>hinter</strong> dem Spiegel, genauso weit dahinter, wie der Gegenstand davorsteht. Es ist genauso groß wie der Gegenstand. Dort ist in Wirklichkeit kein Licht: Nur die rückwärts verlängerten Strahlen treffen sich dort.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie weit ist dein Spiegelbild entfernt?</span>
+      Caroline steht 1,2 m vor dem Badezimmerspiegel. Ihr Bild liegt 1,2 m dahinter. Von ihr bis zu ihrem Bild sind es 1,2 m + 1,2 m = 2,4 m. Geht sie 0,4 m näher heran, sind es noch 2 · 0,8 m = 1,6 m.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Spiegel vertauscht nicht links und rechts</span>
+      Hebst du die rechte Hand, hebt dein Spiegelbild die Hand auf <strong>derselben</strong> Seite. Vertauscht sind vorn und hinten: Du schaust zum Spiegel hin, dein Bild schaut dir entgegen. Nur weil wir uns in Gedanken an seine Stelle stellen, halten wir diese Hand für die linke.
+    </div>
+    <div class="quiz" id="quiz-spiegelbild"></div>
+  </section>
+
+  <!-- 8. Brechung: Licht knickt ab -->
+  <section class="card" id="sec-brechung">
+    <h2>8. Brechung: Licht knickt ab</h2>
+    <p>Ein Strohhalm im Wasserglas sieht geknickt aus. Der Halm ist heil, aber das Licht knickt: Geht es schräg von einem Stoff in einen anderen über, ändert es an der Grenzfläche seine Richtung. Das heißt <span class="term">Brechung</span>. Der Winkel zwischen Lot und einfallendem Strahl ist wieder der Einfallswinkel, kurz <strong>α</strong> (sprich: Alpha). Der Winkel zwischen Lot und gebrochenem Strahl heißt <span class="term">Brechungswinkel</span>, kurz <strong>β</strong> (sprich: Beta). Miss beide für Wasser und für Glas. Rechts entsteht das Diagramm dazu.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Das Licht kommt aus der Luft und trifft auf <select id="br-s"><option value="wasser">Wasser</option><option value="glas">Glas</option></select></label>
+        <label>Einfallswinkel α: <input type="range" id="br-a" min="0" max="80" step="5" value="50" style="vertical-align:middle;width:16rem"> <span id="br-a-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="br-mount"></div>
+      <div class="th-bilanz" id="br-bilanz"></div>
+      <div id="br-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Brechung</span>
+      Beim Übergang aus der <strong>Luft in Wasser oder Glas</strong> wird Licht <strong>zum Lot hin</strong> gebrochen, auf dem Rückweg <strong>vom Lot weg</strong>. Glas bricht stärker als Wasser. Senkrecht einfallendes Licht läuft geradeaus weiter.<table class="op-tabelle"><tr><th>Einfallswinkel α</th><td>10°</td><td>20°</td><td>30°</td><td>40°</td><td>50°</td><td>60°</td><td>70°</td><td>80°</td></tr><tr><th>β in Wasser</th><td>7,5°</td><td>15°</td><td>22°</td><td>29°</td><td>35°</td><td>40,5°</td><td>45°</td><td>47,5°</td></tr><tr><th>β in Glas</th><td>6,5°</td><td>13°</td><td>19,5°</td><td>25,5°</td><td>30,5°</td><td>35,5°</td><td>39°</td><td>41°</td></tr></table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — das Diagramm lesen</span>
+      Licht trifft unter α = 55° auf Wasser. Dieser Wert steht nicht in der Tabelle. Gehe im Diagramm bei 55° senkrecht nach oben bis zur Kurve und dann waagerecht nach links: β ≈ 38°. Der Wert liegt zwischen den Messwerten für 50° (35°) und 60° (40,5°), das passt.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — doppelter Winkel heißt nicht doppelte Brechung</span>
+      Bis etwa 30° sieht es so aus: Aus 10°, 20° und 30° werden 7,5°, 15° und 22°. Danach flacht die Kurve ab. Bei 80° ist β nicht 8 · 7,5° = 60°, sondern nur 47,5°. Der Zusammenhang ist nicht proportional. Deshalb brauchst du die ganze Messreihe.
+    </div>
+    <p class="hinweis-box">💡 Auch ein Schwimmbecken täuscht dich: Das Licht vom Boden knickt beim Austritt vom Lot weg. Dein Auge verlängert es gerade nach hinten, und das Becken wirkt flacher, als es ist.</p>
+    <div class="quiz" id="quiz-brechung"></div>
+  </section>
+
+  <!-- 9. Totalreflexion und Lichtleiter -->
+  <section class="card" id="sec-totalreflexion">
+    <h2>9. Totalreflexion und Lichtleiter</h2>
+    <p>Jetzt kommt das Licht von der anderen Seite: aus dem Wasser oder aus dem Glas in die Luft. Es knickt vom Lot weg und läuft immer flacher, je schräger es ankommt. Irgendwann geht es nicht mehr flacher. Vergrößere den Winkel Schritt für Schritt. Danach schicke das Licht durch eine Glasfaser.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Versuch: <select id="to-m"><option value="wasser">aus Wasser in Luft</option><option value="glas">aus Glas in Luft</option><option value="faser">in einer Glasfaser</option></select></label>
+        <label>Winkel zum Lot innen: <input type="range" id="to-a" min="0" max="80" step="1" value="30" style="vertical-align:middle;width:20rem"> <span id="to-a-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="to-mount"></div>
+      <div class="th-bilanz" id="to-bilanz"></div>
+      <div id="to-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Totalreflexion</span>
+      Beim Übergang in die Luft gibt es einen <span class="term">Grenzwinkel</span>: etwa <strong>49°</strong> für Wasser und <strong>42°</strong> für Glas. Ab diesem Winkel kommt kein Licht mehr hinaus, alles wird reflektiert. Das heißt <span class="term">Totalreflexion</span>. Ein <span class="term">Lichtleiter</span> ist eine dünne Glasfaser, in der das Licht durch Totalreflexion gefangen bleibt.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — bleibt das Licht in der Faser?</span>
+      In einer Glasfaser misst man zwischen Strahl und Wand 20°. Zum Lot sind es 90° − 20° = 70°. Das ist mehr als der Grenzwinkel 42°, also bleibt alles Licht in der Faser. Rückt es von einer Reflexion zur nächsten 0,25 mm weiter, sind es auf 1 m = 1000 mm schon 1000 : 0,25 = 4000 Reflexionen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nur von innen nach außen</span>
+      Kommt Licht aus der Luft, geht immer ein Teil in Wasser oder Glas hinein, auch wenn es ganz flach auftrifft. Totalreflexion gibt es nur, wenn das Licht im Wasser oder im Glas läuft und hinaus in die Luft will.
+    </div>
+    <p class="hinweis-box">💡 Durch Lichtleiter laufen Telefongespräche, Filme und Nachrichten rund um die Welt. Ärztinnen und Ärzte schauen damit in Magen und Gelenke, ohne große Schnitte zu machen.</p>
+    <div class="quiz" id="quiz-totalreflexion"></div>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>10. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html">Zuordnungen</a> — doppelt so weit, doppelt so breit; und der Unterschied zu Zusammenhängen, bei denen das nicht stimmt.</li>
+      <li><strong>Baut auf:</strong> <a href="../akustische-phaenomene/schallausbreitung.html#sec-absorption">Wie breitet sich Schall aus?</a> — auch Schall wird reflektiert und absorbiert. Anders als Licht braucht er einen Träger.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="linsen.html">Thema 2 „Bildentstehung durch Linsen“</a> — gekrümmte Glasflächen brechen das Licht so, dass Bilder entstehen.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="farben.html">Thema 3 „Farben des Lichts“</a> — was geschieht, wenn nur ein Teil des Lichts absorbiert wird.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-9/kosmos-und-forschung/erde.html#sec-finsternisse">Mondphasen und Finsternisse</a> in der Klasse 9 — Kern- und Halbschatten von Erde und Mond.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-10/waermetransporte/energietransport.html#sec-strahlung">Wärmestrahlung</a> in der Klasse 10 — warum dunkle Flächen wärmer werden, mit Zahlen.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>11. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit. Zu dieser Seite gehören darin der Sehvorgang, Lichtbündel und Schatten, die Lichtgeschwindigkeit, Reflexion, Absorption und Durchlassen, das Reflexionsgesetz, das Spiegelbild, die Messwerte zur Brechung mit ihrem Diagramm und die Totalreflexion.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>12. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-sehen">Ich kann erklären, warum wir Dinge sehen, und Lichtquellen von beleuchteten Körpern unterscheiden.</li>
+      <li data-abschnitt="sec-strahlen">Ich kann den Weg des Lichts mit Lichtstrahlen zeichnen und die Größe eines Lichtflecks vorhersagen.</li>
+      <li data-abschnitt="sec-schatten">Ich kann Größe und Art eines Schattens mit Randstrahlen vorhersagen.</li>
+      <li data-abschnitt="sec-lichtgeschwindigkeit">Ich kann mit der Lichtgeschwindigkeit Zeiten und Entfernungen berechnen.</li>
+      <li data-abschnitt="sec-grenzflaechen">Ich kann sagen, was mit Licht an einem Gegenstand geschieht: Reflexion, Absorption oder Durchlassen.</li>
+      <li data-abschnitt="sec-reflexion">Ich kann das Reflexionsgesetz anwenden.</li>
+      <li data-abschnitt="sec-spiegelbild">Ich kann angeben, wo ein Spiegelbild liegt.</li>
+      <li data-abschnitt="sec-brechung">Ich kann Messwerte zur Brechung in einem Diagramm darstellen und daraus ablesen.</li>
+      <li data-abschnitt="sec-totalreflexion">Ich kann erklären, wie Totalreflexion das Licht in einem Lichtleiter hält.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="lichtausbreitung-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Optische Phänomene an Grenzflächen</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="lichtausbreitung.js?v=1"></script>
+</body>
+</html>

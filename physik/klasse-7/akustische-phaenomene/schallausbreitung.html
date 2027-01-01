@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wie breitet sich Schall aus?</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 7</a><span class="sep">/</span>
+  <a href="index.html">Akustische Phänomene</a><span class="sep">/</span>
+  2. Wie breitet sich Schall aus?
+</nav>
+<header class="page-header">
+  <h1>Wie breitet sich Schall aus?</h1>
+  <p>Ein Selbstlernpfad: Was zwischen Schallquelle und Ohr geschieht, wie schnell der Schall ist, wie man mit ihm Entfernungen misst und warum ein Teppich den Hall schluckt — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Eine Schallquelle schwingt, und am anderen Ende des Raums hörst du sie. Was ist unterwegs geschehen? Auf dieser Seite verfolgst du den Schall auf seinem Weg. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li><span class="term">Sender</span>, <span class="term">Schallträger</span> und <span class="term">Empfänger</span> benennen und sagen, warum es im Weltall still ist</li>
+      <li>mit Teilchen erklären, wie Luft den Schall weitergibt</li>
+      <li>mit der <span class="term">Schallgeschwindigkeit</span> Entfernungen berechnen, zum Beispiel bei einem Gewitter</li>
+      <li>Zeiten für den Weg durch Luft, Wasser und Eisen vergleichen</li>
+      <li>mit einem <span class="term">Echo</span> Entfernungen bestimmen</li>
+      <li>sagen, welche Stoffe Schall reflektieren und welche ihn <span class="term">absorbieren</span></li>
+      <li>erklären, wann ein Körper von selbst mitschwingt <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst Schwingung, Amplitude und Frequenz aus <a href="schallentstehung.html">Thema 1 „Wie entsteht Schall?“</a> und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html">proportionale Zuordnungen</a> aus der Mathematik.</p>
+  </section>
+
+  <!-- 1. Schall braucht einen Träger -->
+  <section class="card" id="sec-traeger">
+    <h2>1. Schall braucht einen Träger</h2>
+    <p>Ein Wecker klingelt unter einer Glasglocke. Eine Pumpe saugt nach und nach die Luft heraus. Ein Mikrofon innen neben dem Wecker misst, wie stark der Schall noch ist. Die Glocke steht auf einer weichen Unterlage, damit der Schall nicht durch den Tisch entkommt. Pumpe die Luft ab. Was ändert sich am Hören, was am Sehen?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Luft in der Glocke: <input type="range" id="tr-l" min="0" max="100" step="10" value="100" style="vertical-align:middle;width:18rem"> <span id="tr-l-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="tr-mount"></div>
+      <div class="th-bilanz" id="tr-bilanz"></div>
+      <div id="tr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Sender, Träger, Empfänger</span>
+      Schall breitet sich nur aus, wo ein <strong>Stoff</strong> ist, der ihn weitergibt: Luft, Wasser, Holz, Eisen … Dieser Stoff heißt <span class="term">Schallträger</span>. Im luftleeren Raum gibt es keinen Schall. Mit dem Schall gelangt eine Nachricht vom <span class="term">Sender</span> über den Träger zum <span class="term">Empfänger</span>: vom Wecker durch die Luft zu deinem Ohr.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Ein Beispiel — das Schnurtelefon</span>
+      Zwei Becher sind mit einer straffen Schnur verbunden. Simone spricht in den einen, Michael hört am anderen. Sender ist Simones Stimme, Träger ist die Schnur, Empfänger ist Michaels Ohr. Hängt die Schnur durch, kommt nichts mehr an: Sie kann die Schwingung nur straff weitergeben.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — im Weltall kracht nichts</span>
+      In vielen Filmen hört man Raumschiffe explodieren. Zwischen den Planeten ist aber fast nichts, was Schall tragen könnte. Man sähe die Explosion und hörte nichts. Licht braucht nämlich keinen Träger, sonst sähen wir die Sonne nicht.
+    </div>
+    <div class="quiz" id="quiz-traeger"></div>
+  </section>
+
+  <!-- 2. Wie Luft den Schall weitergibt -->
+  <section class="card" id="sec-teilchen">
+    <h2>2. Wie Luft den Schall weitergibt</h2>
+    <p>Luft besteht aus winzigen Teilchen. Eine Lautsprechermembran schiebt die Teilchen vor ihr zusammen. Diese stoßen ihre Nachbarn an, die stoßen die nächsten an und so weiter. So entsteht eine <span class="term">Verdichtung</span>, in der die Teilchen enger liegen, und hinter ihr eine <span class="term">Verdünnung</span>. Schiebe die Zeit und beobachte zweierlei: die Verdichtungen und das eine orange Teilchen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zeit: <input type="range" id="te-t" min="0" max="6" step="0.25" value="2.5" style="vertical-align:middle;width:20rem"> <span id="te-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="te-mount"></div>
+      <div class="th-bilanz" id="te-bilanz"></div>
+      <div id="te-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Schall ist weitergegebene Bewegung</span>
+      Die Teilchen <strong>stoßen sich gegenseitig an</strong> und geben so die Schwingung weiter. Jedes Teilchen schwingt nur um seinen Platz. Durch den Raum wandern die <strong>Verdichtungen und Verdünnungen</strong>, nicht die Teilchen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie weit kommt die Verdichtung?</span>
+      In jeder Millisekunde rückt eine Verdichtung 34 cm weiter. Nach 5 ms ist sie 5 · 34 cm = 170 cm weit gekommen. Die Membran schwingt mit 500 Hz und schickt alle 2 ms eine neue los. Nach 5 ms sind deshalb drei unterwegs.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Schall ist kein Wind</span>
+      Wenn dir jemand etwas zuruft, weht dich keine Luft an. Bei Wind zieht die Luft selbst von einem Ort zum anderen, beim Schall bleibt sie, wo sie ist. Die Teilchen bewegen sich bei einem Gespräch weniger als einen Tausendstel Millimeter hin und her. Die Zeichnung übertreibt das stark.
+    </div>
+    <p class="hinweis-box">💡 Probiert es selbst: Stellt euch in einer Reihe dicht hintereinander auf, die Hände auf den Schultern der Person davor. Wer hinten steht, schubst sanft. Der Schubs läuft nach vorn, aber alle bleiben stehen.</p>
+    <div class="quiz" id="quiz-teilchen"></div>
+  </section>
+
+  <!-- 3. Die Schallgeschwindigkeit -->
+  <section class="card" id="sec-geschwindigkeit">
+    <h2>3. Die Schallgeschwindigkeit</h2>
+    <p>Petra schlägt auf dem Sportplatz eine Startklappe zusammen. Johannes steht weit weg. Er sieht die Klappe sofort zuschlagen, hört sie aber erst später. Mit der Stoppuhr misst er die Zeit dazwischen. Wähle die Entfernung und schiebe die Zeit, bis der Schall bei ihm ist.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Entfernung: <input type="range" id="ge-s" min="102" max="340" step="34" value="238" style="vertical-align:middle;width:14rem"> <span id="ge-s-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Zeit seit dem Zuschlagen: <input type="range" id="ge-t" min="0" max="1.1" step="0.05" value="0.4" style="vertical-align:middle;width:18rem"> <span id="ge-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ge-mount"></div>
+      <div class="th-bilanz" id="ge-bilanz"></div>
+      <div id="ge-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Schallgeschwindigkeit</span>
+      <div class="formula-block">Schallgeschwindigkeit = <span class="bruch"><span class="z">Weg</span><span class="n">Zeit</span></span></div>In Luft legt der Schall in jeder Sekunde etwa <strong>340 Meter</strong> zurück. Seine Geschwindigkeit ist 340 Meter pro Sekunde, kurz <strong>340 m/s</strong>. Wie laut oder wie hoch er ist, spielt dabei keine Rolle.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie weit ist das Gewitter weg?</span>
+      Blitz und Donner entstehen gleichzeitig. Zwischen beiden zählst du 6 s. Der Donner hat also 6 s · 340 m/s = 2040 m zurückgelegt. Als Faustregel reicht: Sekunden durch 3 teilen, das gibt Kilometer. 6 : 3 = 2, also etwa 2 km.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das Gewitter ist nicht 340 m weit weg</span>
+      Die 340 m gehören zu <strong>einer</strong> Sekunde. Für 6 Sekunden nimmst du mal, nicht geteilt. Und zähle richtig: Sage „einundzwanzig, zweiundzwanzig …“, dann dauert jede Zahl etwa eine Sekunde.
+    </div>
+    <p class="hinweis-box">💡 In warmer Luft ist der Schall etwas schneller: 331 m/s bei 0 °C und 343 m/s bei 20 °C. Wir rechnen mit dem runden Wert 340 m/s.</p>
+    <div class="quiz" id="quiz-geschwindigkeit"></div>
+  </section>
+
+  <!-- 4. Ein Wettlauf durch Luft, Wasser und Eisen -->
+  <section class="card" id="sec-stoffe">
+    <h2>4. Ein Wettlauf durch Luft, Wasser und Eisen</h2>
+    <p>Wale verständigen sich über viele Kilometer, und wer das Ohr an ein Geländer legt, hört ein Klopfen am anderen Ende deutlich. Wie schnell ist der Schall in anderen Stoffen? Starte einen Wettlauf über 1000 m.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zeit seit dem Start: <input type="range" id="st-t" min="0" max="3" step="0.05" value="0.15" style="vertical-align:middle;width:20rem"> <span id="st-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="st-mount"></div>
+      <div class="th-bilanz" id="st-bilanz"></div>
+      <div id="st-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Schallgeschwindigkeit in verschiedenen Stoffen</span>
+      <table class="ak-tabelle"><tr><th>Stoff</th><th>Schallgeschwindigkeit</th><th>Zeit für 1000 m</th></tr><tr><td>Luft</td><td>340 m/s</td><td>2,94 s</td></tr><tr><td>Wasser</td><td>1500 m/s</td><td>0,67 s</td></tr><tr><td>Eisen</td><td>5200 m/s</td><td>0,19 s</td></tr></table>In Flüssigkeiten ist der Schall schneller als in Gasen, in den meisten festen Stoffen noch schneller. Dort hängen die Teilchen fest aneinander und geben einen Stoß sofort weiter.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — das Bahngleis</span>
+      Ein Hammer schlägt auf ein 1040 m langes Stück Bahngleis. Durch das Eisen braucht der Schall 1040 : 5200 = 0,2 s, durch die Luft 1040 : 340 ≈ 3,06 s. Am anderen Ende hört man den Schlag deshalb zweimal, im Abstand von etwa 2,86 s.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — schwerer heißt nicht schneller</span>
+      Blei ist schwerer als Eisen, trotzdem ist der Schall darin langsamer. Entscheidend ist vor allem, wie fest die Teilchen zusammenhalten. Und: Lege nie dein Ohr auf ein Bahngleis, das ist lebensgefährlich.
+    </div>
+    <div class="quiz" id="quiz-stoffe"></div>
+  </section>
+
+  <!-- 5. Echo und Echolot -->
+  <section class="card" id="sec-echo">
+    <h2>5. Echo und Echolot</h2>
+    <p>Trifft Schall auf eine glatte, harte Fläche, kommt er zurück: Er wird <span class="term">reflektiert</span>. Ruft man gegen eine Felswand, hört man sich selbst noch einmal, das ist ein <span class="term">Echo</span>. Schiffe messen so die Wassertiefe. Ihr Gerät, das Echolot, schickt einen kurzen Schallstoß nach unten und stoppt die Zeit, bis er zurückkommt. Wähle Entfernung und Zeit.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Wer ruft? <select id="ec-w"><option value="berg">Thomas vor einer Felswand</option><option value="schiff">ein Echolot unter dem Schiff</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Entfernung: <input type="range" id="ec-d" min="0.5" max="20" step="0.5" value="10" style="vertical-align:middle;width:16rem"> <span id="ec-d-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Zeit seit dem Ruf: <input type="range" id="ec-t" min="0" max="2" step="0.05" value="0.3" style="vertical-align:middle;width:16rem"> <span id="ec-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ec-mount"></div>
+      <div class="th-bilanz" id="ec-bilanz"></div>
+      <div id="ec-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Der Weg zählt doppelt</span>
+      Bis das Echo ankommt, ist der Schall <strong>hin und zurück</strong> gelaufen. Die Entfernung ist deshalb nur der <strong>halbe</strong> Weg:<div class="formula-block">Entfernung = Schallgeschwindigkeit · Zeit : 2</div>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie tief ist das Meer?</span>
+      Das Echolot empfängt das Echo nach 0,8 s. Im Wasser läuft der Schall 1500 m in jeder Sekunde, in 0,8 s also 1500 · 0,8 = 1200 m. Das ist der Weg hin und zurück. Das Meer ist 1200 m : 2 = 600 m tief.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nicht jedes Echo hört man als Echo</span>
+      Unser Gehör trennt zwei Laute erst, wenn mindestens etwa 0,1 s dazwischenliegt. Ist die Wand näher als 17 m, verschmilzt das Echo mit dem Ruf: Es klingt länger nach. Das heißt <span class="term">Nachhall</span>, und man kennt es aus Turnhallen und Kirchen.
+    </div>
+    <p class="hinweis-box">💡 Fledermäuse jagen mit Echo im Dunkeln. Sie rufen so hoch, dass wir es nicht hören, mit <span class="term">Ultraschall</span>. Nach demselben Verfahren macht der Arzt Bilder aus dem Körper, und Autos messen beim Einparken den Abstand.</p>
+    <div class="quiz" id="quiz-echo"></div>
+  </section>
+
+  <!-- 6. Reflektiert oder verschluckt? -->
+  <section class="card" id="sec-absorption">
+    <h2>6. Reflektiert oder verschluckt?</h2>
+    <p>Warum hallt es in der leeren Wohnung, und nach dem Einzug nicht mehr? Ein Teil des Schalls wird an jeder Wand reflektiert, der Rest wird verschluckt: Er wird <span class="term">absorbiert</span>. Denke dir den Schall in 100 gleiche Teile geteilt. Er läuft zwischen zwei Wänden hin und her. Wähle, womit sie verkleidet sind, und zähle die Reflexionen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Wände aus: <select id="ab-m"><option value="beton">glattem Beton</option><option value="filz">dünnem Teppich</option><option value="teppich">dickem Teppich mit Filz</option><option value="schaum">Schaumstoff</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Reflexionen: <input type="range" id="ab-n" min="0" max="6" step="1" value="3" style="vertical-align:middle;width:12rem"> <span id="ab-n-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="ab-mount"></div>
+      <div class="th-bilanz" id="ab-bilanz"></div>
+      <div id="ab-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Reflexion und Absorption</span>
+      Glatte, harte Flächen <strong>reflektieren</strong> den Schall fast vollständig. Weiche, poröse Stoffe mit vielen kleinen Löchern <strong>absorbieren</strong> ihn: In den Löchern reiben sich die schwingenden Luftteilchen, und der Stoff wird dabei ein ganz klein wenig wärmer. Bei jeder Reflexion bleibt derselbe <strong>Anteil</strong> übrig.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — dreimal auf dünnen Teppich</span>
+      Der dünne Teppich verschluckt 18 von 100 Teilen, 82 von 100 bleiben übrig. Nach der ersten Reflexion sind es 82 Teile, nach der zweiten 82 · 0,82 ≈ 67,2 Teile, nach der dritten 67,2 · 0,82 ≈ 55,1 Teile. Es kommen also nicht jedes Mal 18 Teile weg, sondern immer weniger.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Schall verschwindet nicht einfach</span>
+      Was verschluckt wird, ist nicht weg. Aus der geordneten Bewegung des Schalls wird ungeordnete Bewegung der Teilchen: Der Stoff erwärmt sich. Das ist so wenig, dass man es nie spürt.
+    </div>
+    <div class="quiz" id="quiz-absorption"></div>
+  </section>
+
+  <!-- 7. Resonanz: Wenn etwas mitschwingt (optional) -->
+  <section class="card optional-teil" id="sec-resonanz">
+    <h2>7. Resonanz: Wenn etwas mitschwingt <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Ein Zusatz für Neugierige. Du kannst ihn überspringen und mit den Übungsaufgaben weitermachen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Schall bringt andere Körper zum Schwingen: das Trommelfell im Ohr, die Membran eines Mikrofons, manchmal sogar Gläser im Schrank. Besonders stark geschieht das bei der passenden Frequenz. Zwei Stimmgabeln stehen nebeneinander. Die zweite klingt von selbst mit 440 Hz. Verändere die Frequenz der ersten, schlage sie an und halte sie nach einer Weile fest. Klingt die zweite weiter?</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Frequenz der ersten Stimmgabel: <input type="range" id="rs-f" min="420" max="460" step="1" value="430" style="vertical-align:middle;width:18rem"> <span id="rs-f-anzeige" class="wert farbe-blau"></span></label>
+        </div>
+        <div class="th-wrap" id="rs-mount"></div>
+        <div class="th-bilanz" id="rs-bilanz"></div>
+        <div id="rs-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Resonanz</span>
+        Jeder Körper, der schwingen kann, hat eine <span class="term">Eigenfrequenz</span>: Mit ihr schwingt er, wenn man ihn einmal anstößt. Trifft ihn Schall mit genau dieser Frequenz, schwingt er stark mit. Das heißt <span class="term">Resonanz</span>.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Ein Beispiel — die Schaukel</span>
+        Eine Schaukel schwingt alle 3 s einmal hin und her. Wer sie alle 3 s anschubst, schaukelt ein Kind mit kleinen Stößen immer höher. Wer alle 2 s schubst, trifft sie manchmal im falschen Augenblick und bremst sie wieder. Auf den Takt kommt es an, nicht auf die Kraft.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — nicht jedes laute Geräusch lässt ein Glas klirren</span>
+        Ein Weinglas zerspringt nur, wenn der Ton seine Eigenfrequenz sehr genau trifft und dazu extrem laut ist. Wie das Glas klingt, hört man, wenn man es antippt: Das ist seine Eigenfrequenz.
+      </div>
+      <div class="quiz" id="quiz-resonanz"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="schallentstehung.html">Thema 1 „Wie entsteht Schall?“</a> — dort beginnt die Schwingung, die hier weitergegeben wird.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="schallwahrnehmung.html">Thema 3 „Wie wird Schall empfangen?“</a> — was im Ohr geschieht und wie man sich vor Lärm schützt.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../optische-phaenomene/lichtausbreitung.html">Wie breitet Licht sich aus?</a> — auch Licht wird reflektiert und absorbiert, braucht aber keinen Träger.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-8/thermische-ausdehnung/aggregatzustaende.html#sec-teilchen">Teilchenmodell</a> in der Klasse 8 — warum Teilchen in festen Stoffen fest zusammenhalten.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-8/dynamische-prozesse/koerper-in-bewegung.html">Körper in Bewegung</a> in der Klasse 8 — Weg, Zeit und Geschwindigkeit genau genommen.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-10/sensoren/anwendungen.html#sec-abstand">Einparkhilfe</a> in der Klasse 10 — das Echo als Abstandssensor.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit. Zu dieser Seite gehören darin Sender, Träger und Empfänger, die Weitergabe durch Teilchen, die Schallgeschwindigkeit in Luft, Wasser und Eisen, Gewitter und Echo sowie Reflexion und Absorption. Die Resonanz steht gestrichelt darin, sie ist optional.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-traeger">Ich kann Sender, Schallträger und Empfänger benennen und sagen, warum es im Weltall still ist.</li>
+      <li data-abschnitt="sec-teilchen">Ich kann mit Teilchen erklären, wie Luft den Schall weitergibt.</li>
+      <li data-abschnitt="sec-geschwindigkeit">Ich kann mit der Schallgeschwindigkeit Entfernungen berechnen, zum Beispiel bei einem Gewitter.</li>
+      <li data-abschnitt="sec-stoffe">Ich kann Zeiten für den Weg durch Luft, Wasser und Eisen vergleichen.</li>
+      <li data-abschnitt="sec-echo">Ich kann mit einem Echo Entfernungen bestimmen.</li>
+      <li data-abschnitt="sec-absorption">Ich kann sagen, welche Stoffe Schall reflektieren und welche ihn absorbieren.</li>
+      <li data-abschnitt="sec-resonanz">Ich kann erklären, wann ein Körper von selbst mitschwingt. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="schallausbreitung-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Akustische Phänomene</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="schallausbreitung.js?v=1"></script>
+</body>
+</html>

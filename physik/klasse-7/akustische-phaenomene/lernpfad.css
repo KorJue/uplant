@@ -1,0 +1,576 @@
+/* Didaktische Bausteine der Physikseiten der Klasse 7, Einheit „Akustische Phänomene“ — eine Kopie von
+   ../../klasse-10/praxis-und-forschung/lernpfad.css mit dem Präfix ak- statt pf-. Die ersten Abschnitte (Karte, Widget, Quiz,
+   Merkboxen, gestaffelte Übungsaufgaben, Vernetzung, Zeichenflächen, Bilanz, Dunkelmodus, Brüche)
+   sind wortgleich aus mathematik/klasse-8/koerper/lernpfad.css übernommen — dieselbe Optik, damit ein
+   Lernpfad überall gleich aussieht. Darunter folgen die Zeichenbausteine
+   (Diagramme, Pfeile, Körper) und am Ende, was Schwingungen, Schallwellen und das Ohr brauchen. */
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  margin-bottom: 1.5rem;
+}
+.card h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+.card h3 {
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.6rem;
+  color: var(--accent-dark);
+}
+.card h3:first-of-type { margin-top: 0.5rem; }
+
+.lern-intro-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.3rem;
+}
+.lern-intro-list li { margin-bottom: 0.3rem; }
+
+.term {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.hinweis-box {
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.9rem 0;
+  font-size: 0.92rem;
+}
+
+/* ---------- Widget-Rahmen ---------- */
+
+.widget {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: var(--bg);
+}
+.widget-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.widget-col { flex: 1 1 260px; min-width: 240px; }
+
+.btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  font-family: inherit;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.75rem 0; }
+
+/* ---------- Ergebnisanzeige ---------- */
+
+.event-result {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin-top: 0.5rem;
+  font-family: "Cambria Math", Cambria, serif;
+}
+
+/* ---------- Quiz ---------- */
+
+.quiz {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin: 1.1rem 0 0.5rem;
+}
+.quiz-q { font-weight: 700; margin: 0 0 0.6rem; }
+.quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+.quiz-opt {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+.quiz-opt:hover { border-color: var(--accent); }
+.quiz-opt.correct { border-color: #157347; background: #e7f6ec; color: #157347; font-weight: 700; }
+.quiz-opt.wrong { border-color: #b3261e; background: #fdecec; color: #b3261e; font-weight: 700; }
+:root[data-theme="dark"] .quiz-opt.correct { background: #17321f; color: #6fd68f; border-color: #6fd68f; }
+:root[data-theme="dark"] .quiz-opt.wrong { background: #3a1f1f; color: #ff8a8a; border-color: #ff8a8a; }
+.quiz-feedback { margin-top: 0.6rem; font-size: 0.9rem; }
+.quiz-feedback.ok { color: #157347; }
+.quiz-feedback.err { color: #b3261e; }
+:root[data-theme="dark"] .quiz-feedback.ok { color: #6fd68f; }
+:root[data-theme="dark"] .quiz-feedback.err { color: #ff8a8a; }
+
+/* ---------- Übungsaufgaben ---------- */
+
+.exercise {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+}
+.exercise h3 { margin-top: 0; }
+.exercise-input-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 0.6rem; }
+.exercise-input-row input {
+  width: 11rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--card-bg);
+  color: var(--text);
+}
+.exercise-feedback { margin-top: 0.6rem; font-size: 0.92rem; font-weight: 600; }
+.exercise-feedback.ok { color: #157347; }
+.exercise-feedback.err { color: #b3261e; }
+:root[data-theme="dark"] .exercise-feedback.ok { color: #6fd68f; }
+:root[data-theme="dark"] .exercise-feedback.err { color: #ff8a8a; }
+
+.formula-block {
+  font-family: "Cambria Math", Cambria, "STIX Two Math", serif;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin: 0.5rem 0;
+  overflow-x: auto;
+}
+
+.progress-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Definition / Wissen / Beispiel — farbige Merkboxen wie im Lehrbuch ---------- */
+
+.definition-box, .wissen-box, .beispiel-box {
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin: 0.9rem 0;
+}
+.definition-box .box-label, .wissen-box .box-label, .beispiel-box .box-label {
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+.definition-box, .wissen-box {
+  background: #fdecec;
+  border-left: 4px solid #b3261e;
+}
+.definition-box .box-label, .wissen-box .box-label { color: #b3261e; }
+:root[data-theme="dark"] .definition-box, :root[data-theme="dark"] .wissen-box { background: #3a1f1f; }
+:root[data-theme="dark"] .definition-box .box-label, :root[data-theme="dark"] .wissen-box .box-label { color: #ff8a8a; }
+.beispiel-box {
+  background: #e7f6ec;
+  border-left: 4px solid #157347;
+}
+.beispiel-box .box-label { color: #157347; }
+:root[data-theme="dark"] .beispiel-box { background: #17321f; }
+:root[data-theme="dark"] .beispiel-box .box-label { color: #6fd68f; }
+
+/* ---------- Gestaffelte Übungsaufgaben (Reiter Mittel/Schwierig/Komplex) ---------- */
+
+.schwierigkeit-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  margin-left: 0.6rem;
+  vertical-align: middle;
+}
+.schwierigkeit-badge.einfach { background: #e7f6ec; color: #157347; }
+.schwierigkeit-badge.mittel { background: #eef2ff; color: #1d4ed8; }
+.schwierigkeit-badge.schwierig { background: #fff4e0; color: #b3650a; }
+.schwierigkeit-badge.komplex { background: #fdecec; color: #b3261e; }
+:root[data-theme="dark"] .schwierigkeit-badge.einfach { background: #17321f; color: #6fd68f; }
+:root[data-theme="dark"] .schwierigkeit-badge.mittel { background: #1e2a4a; color: #93a9ff; }
+:root[data-theme="dark"] .schwierigkeit-badge.schwierig { background: #3a2a10; color: #ffbf6e; }
+:root[data-theme="dark"] .schwierigkeit-badge.komplex { background: #3a1f1f; color: #ff8a8a; }
+
+.schwierigkeit-tabs { display: flex; gap: 0.4rem; margin: 1rem 0 0; flex-wrap: wrap; }
+.schwierigkeit-tabs button {
+  padding: 0.5rem 1rem;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.schwierigkeit-tabs button.active { background: var(--card-bg); color: var(--text); border-color: var(--accent); }
+.schwierigkeit-tab-panel { border: 1px solid var(--border); border-radius: 0 10px 10px 10px; padding: 0; margin-bottom: 1rem; }
+.schwierigkeit-tab-panel .aufgabe-box { border: none; margin: 0; }
+
+.aufgabe-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+}
+.aufgabe-box h3 { margin: 0 0 0.5rem; display: flex; align-items: center; flex-wrap: wrap; }
+.aufgabe-box .aufgabe-prompt { margin: 0.5rem 0; }
+.aufgabe-box .btn-row { margin-top: 0.5rem; }
+.aufgabe-feedback { margin-top: 0.7rem; font-size: 0.92rem; }
+.aufgabe-feedback .status { font-weight: 700; margin-bottom: 0.3rem; }
+.aufgabe-feedback .status.ok { color: #157347; }
+.aufgabe-feedback .status.err { color: #b3261e; }
+:root[data-theme="dark"] .aufgabe-feedback .status.ok { color: #6fd68f; }
+:root[data-theme="dark"] .aufgabe-feedback .status.err { color: #ff8a8a; }
+.musterloesung {
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.musterloesung .ml-label { font-weight: 700; color: var(--accent-dark); display: block; margin-bottom: 0.3rem; }
+
+/* ---------- Achtung-Box: typische Fehlvorstellungen ---------- */
+
+.achtung-box {
+  background: #fff4e0;
+  border-left: 4px solid #b3650a;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin: 0.9rem 0;
+}
+.achtung-box .box-label {
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+  color: #b3650a;
+}
+:root[data-theme="dark"] .achtung-box { background: #3a2a10; }
+:root[data-theme="dark"] .achtung-box .box-label { color: #ffbf6e; }
+
+/* ---------- Innermathematische Vernetzung ---------- */
+
+.vernetzung-liste { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+.vernetzung-liste li {
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 0.5rem;
+  font-size: 0.94rem;
+}
+.vernetzung-liste a { font-weight: 700; }
+
+
+
+/* ---------- Zeichenflächen der Lernpfad-Abschnitte ---------- */
+
+/* Eigene Klasse statt .geo-svg: Jene gehört dem Konstruktionswerkzeug in geometrie.css und
+   bringt dort Regeln für Vollbild und Zeigerverhalten mit, die hier nichts zu suchen haben. */
+.th-wrap { display: flex; justify-content: center; margin: 1rem 0; overflow-x: auto; }
+.th-flaeche {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  background: var(--card-bg);
+  border-radius: 8px;
+}
+
+/* ---------- Bilanzzeile unter den Zeichnungen ---------- */
+
+.th-bilanz {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--card-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+/* Hervorhebung einzelner Größen in der Bilanz — dieselben Farben wie in der Zeichnung. */
+.th-bilanz .wa, .th-name-a { color: #157347; font-weight: 700; }
+.th-bilanz .wb, .th-name-b { color: #b3650a; font-weight: 700; }
+.th-bilanz .wc, .th-name-c { color: #1d4ed8; font-weight: 700; }
+.th-bilanz .wr, .th-name-r { color: #6d28d9; font-weight: 700; }
+.th-bilanz .wg, .th-name-g { color: #b3261e; font-weight: 700; }
+
+/* ---------- Beschriftungen in den Zeichnungen ---------- */
+
+.th-text { font-size: 13px; font-weight: 700; }
+.th-text-klein { font-size: 11px; }
+.th-punkt { fill: #1f2328; }
+.th-punkt-name { font-size: 13px; font-weight: 700; fill: #1f2328; }
+
+/* ---------- Dunkler Modus ---------- */
+
+:root[data-theme="dark"] .th-flaeche { background: #10141a; }
+:root[data-theme="dark"] .th-bilanz .wa, :root[data-theme="dark"] .th-name-a { color: #6fd68f; }
+:root[data-theme="dark"] .th-bilanz .wb, :root[data-theme="dark"] .th-name-b { color: #ffbf6e; }
+:root[data-theme="dark"] .th-bilanz .wc, :root[data-theme="dark"] .th-name-c { color: #8ab4ff; }
+:root[data-theme="dark"] .th-bilanz .wr, :root[data-theme="dark"] .th-name-r { color: #c4a7ff; }
+:root[data-theme="dark"] .th-bilanz .wg, :root[data-theme="dark"] .th-name-g { color: #ff8a8a; }
+:root[data-theme="dark"] .th-punkt { fill: #e6e8eb; }
+:root[data-theme="dark"] .th-punkt-name { fill: #e6e8eb; }
+
+
+/* ---------- Bruchdarstellung ---------- */
+
+/* Echter Bruchstrich statt „(a+c)/2“: Zähler über Nenner, damit die Notation der aus dem Buch
+   entspricht. Gleiche Bauweise wie in den Grundwissen-Pfaden. */
+.bruch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.bruch .z { padding: 0 0.3em; border-bottom: 2px solid currentColor; }
+.bruch .n { padding: 0 0.3em; }
+.bruch.gross { font-size: 1.3rem; font-weight: 700; }
+
+
+
+
+/* ================= Akustische Phänomene ================= */
+
+/* Farben: Schwingungsbild blau, zweites Schwingungsbild und einzelnes Teilchen orange, was schwingt violett, Ergebnis und
+   Hörbares grün, Gefahr rot, Ruhelage grau gestrichelt. */
+
+/* display: block mit eigenem Rollbalken: Auf dem Telefon war die Tabelle breiter als das Fenster und
+   schob die ganze Seite seitlich weg. */
+/* ---------- Zeichnungen ---------- */
+.ak-tabelle { border-collapse: collapse; margin: 0.5rem 0; font-size: 0.92rem; display: block; max-width: 100%; overflow-x: auto; }
+.ak-tabelle th, .ak-tabelle td { border: 1px solid var(--border); padding: 0.25rem 0.55rem; text-align: center; }
+.ak-tabelle th { background: var(--card-bg); }
+
+.ak-rahmen { fill: none; stroke: #59636e; stroke-width: 1.4; }
+.ak-feld { fill: #f6f8fa; stroke: #c9d0d8; stroke-width: 1; }
+.ak-titel { font-size: 13px; font-weight: 800; fill: #1f2328; }
+.ak-klein { font-size: 11px; fill: #59636e; }
+.ak-text { font-size: 12px; font-weight: 700; fill: #1f2328; }
+.ak-gitter { stroke: #d5dae0; stroke-width: 1; }
+.ak-achse { stroke: #59636e; stroke-width: 1.4; }
+.ak-achsentext { font-size: 11px; fill: #59636e; }
+.ak-kurve { fill: none; stroke: #1d4ed8; stroke-width: 2.4; stroke-linejoin: round; }
+.ak-kurve.extra { stroke-dasharray: 6 4; stroke-width: 1.8; }
+.ak-kurve.blass { stroke: #9aa4b1; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.ak-kurve.zwei { stroke: #b3650a; }
+.ak-sekante { stroke: #b3650a; stroke-width: 2.4; }
+.ak-punkt { fill: #157347; stroke: var(--card-bg); stroke-width: 1.5; }
+.ak-punkt.blau { fill: #1d4ed8; }
+.ak-punkt.orange { fill: #b3650a; }
+.ak-punkt.mess { fill: #1d4ed8; fill-opacity: 0.85; }
+.ak-mitte { stroke: #157347; stroke-width: 2.2; }
+.ak-hilfe { stroke: #9aa4b1; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+.ak-flaeche { fill: #157347; fill-opacity: 0.18; stroke: #157347; stroke-width: 1.6; }
+.ak-flaeche.alt { fill: none; stroke: #59636e; stroke-dasharray: 5 4; }
+.ak-flaeche.orange { fill: #b3650a; fill-opacity: 0.16; stroke: #b3650a; }
+.ak-boden { stroke: #59636e; stroke-width: 2; }
+.ak-koerper { fill: #dbe5ff; stroke: #1d4ed8; stroke-width: 1.6; }
+.ak-koerper.orange { fill: #fdebd3; stroke: #b3650a; }
+.ak-koerper.grau { fill: #e6e9ed; stroke: #59636e; }
+.ak-seil { stroke: #59636e; stroke-width: 1.8; fill: none; }
+.ak-skala { stroke: #59636e; stroke-width: 1; }
+/* Pfeile: Farbe der Größe, zu der sie gehören */
+.ak-pfeil { stroke-width: 3; stroke-linecap: round; fill: none; }
+.ak-pfeil.blau { stroke: #1d4ed8; }  .ak-spitze.blau { fill: #1d4ed8; }
+.ak-pfeil.orange { stroke: #b3650a; }  .ak-spitze.orange { fill: #b3650a; }
+.ak-pfeil.gruen { stroke: #157347; }  .ak-spitze.gruen { fill: #157347; }
+.ak-pfeil.rot { stroke: #b3261e; }  .ak-spitze.rot { fill: #b3261e; }
+.ak-pfeil.violett { stroke: #6d28d9; }  .ak-spitze.violett { fill: #6d28d9; }
+.ak-blau-text { fill: #1d4ed8; color: #1d4ed8; font-weight: 700; }
+.ak-orange-text { fill: #b3650a; color: #b3650a; font-weight: 700; }
+.ak-gruen-text { fill: #157347; color: #157347; font-weight: 700; }
+.ak-rot-text { fill: #b3261e; color: #b3261e; font-weight: 700; }
+.ak-violett-text { fill: #6d28d9; color: #6d28d9; font-weight: 700; }
+/* In den Zeichnungen so groß wie die übrige Beschriftung; im Fließtext behalten die farbigen Wörter ihre Größe. */
+text.ak-blau-text, text.ak-orange-text, text.ak-gruen-text, text.ak-rot-text, text.ak-violett-text { font-size: 12.5px; }
+/* Schrift auf Linien: ein Rand in Hintergrundfarbe stellt sie frei (paint-order malt ihn unter die Füllung). */
+text.ak-frei { paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; stroke-linejoin: round; }
+
+:root[data-theme="dark"] .ak-feld { fill: #161b22; stroke: #3a424d; }
+:root[data-theme="dark"] .ak-titel, :root[data-theme="dark"] .ak-text { fill: #e6e8eb; }
+:root[data-theme="dark"] .ak-klein, :root[data-theme="dark"] .ak-achsentext { fill: #9aa4b1; }
+:root[data-theme="dark"] .ak-rahmen, :root[data-theme="dark"] .ak-achse, :root[data-theme="dark"] .ak-boden, :root[data-theme="dark"] .ak-skala { stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-gitter { stroke: #2d333b; }
+:root[data-theme="dark"] .ak-kurve { stroke: #8ab4ff; }
+:root[data-theme="dark"] .ak-kurve.blass { stroke: #8b949e; }
+:root[data-theme="dark"] .ak-kurve.zwei, :root[data-theme="dark"] .ak-sekante { stroke: #ffbf6e; }
+:root[data-theme="dark"] .ak-punkt { fill: #6fd68f; }
+:root[data-theme="dark"] .ak-punkt.blau, :root[data-theme="dark"] .ak-punkt.mess { fill: #8ab4ff; }
+:root[data-theme="dark"] .ak-punkt.orange { fill: #ffbf6e; }
+:root[data-theme="dark"] .ak-mitte { stroke: #6fd68f; }
+:root[data-theme="dark"] .ak-hilfe { stroke: #8b949e; }
+:root[data-theme="dark"] .ak-flaeche { fill: #6fd68f; stroke: #6fd68f; }
+:root[data-theme="dark"] .ak-flaeche.alt { fill: none; stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-flaeche.orange { fill: #ffbf6e; stroke: #ffbf6e; }
+:root[data-theme="dark"] .ak-koerper { fill: #1e2a4a; stroke: #8ab4ff; }
+:root[data-theme="dark"] .ak-koerper.orange { fill: #3a2a10; stroke: #ffbf6e; }
+:root[data-theme="dark"] .ak-koerper.grau { fill: #262c34; stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-seil { stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-pfeil.blau { stroke: #8ab4ff; }  :root[data-theme="dark"] .ak-spitze.blau { fill: #8ab4ff; }
+:root[data-theme="dark"] .ak-pfeil.orange { stroke: #ffbf6e; }  :root[data-theme="dark"] .ak-spitze.orange { fill: #ffbf6e; }
+:root[data-theme="dark"] .ak-pfeil.gruen { stroke: #6fd68f; }  :root[data-theme="dark"] .ak-spitze.gruen { fill: #6fd68f; }
+:root[data-theme="dark"] .ak-pfeil.rot { stroke: #ff8a8a; }  :root[data-theme="dark"] .ak-spitze.rot { fill: #ff8a8a; }
+:root[data-theme="dark"] .ak-pfeil.violett { stroke: #c4a7ff; }  :root[data-theme="dark"] .ak-spitze.violett { fill: #c4a7ff; }
+:root[data-theme="dark"] .ak-blau-text { fill: #8ab4ff; color: #8ab4ff; }
+:root[data-theme="dark"] .ak-orange-text { fill: #ffbf6e; color: #ffbf6e; }
+:root[data-theme="dark"] .ak-gruen-text { fill: #6fd68f; color: #6fd68f; }
+:root[data-theme="dark"] .ak-rot-text { fill: #ff8a8a; color: #ff8a8a; }
+:root[data-theme="dark"] .ak-violett-text { fill: #c4a7ff; color: #c4a7ff; }
+
+/* ---------- Messgeräte, Messreihen, Versuchsaufbauten ---------- */
+.ak-kasten { fill: #f6f8fa; stroke: #59636e; stroke-width: 1.6; }
+.ak-kasten.aktiv { stroke: #157347; stroke-width: 2.8; }
+.ak-kasten.orange { fill: #fdebd3; stroke: #b3650a; }
+.ak-kasten.blau { fill: #dbe5ff; stroke: #1d4ed8; }
+.ak-kasten.violett { fill: #ede4ff; stroke: #6d28d9; }
+.ak-kasten.gruen { fill: #e7f6ec; stroke: #157347; }
+.ak-kasten.rot { fill: #fdecec; stroke: #b3261e; }
+.ak-balken { stroke: none; }
+.ak-balken.orange { fill: #b3650a; fill-opacity: 0.7; }
+.ak-balken.blau { fill: #1d4ed8; fill-opacity: 0.7; }
+.ak-balken.violett { fill: #6d28d9; fill-opacity: 0.65; }
+.ak-balken.gruen { fill: #157347; fill-opacity: 0.7; }
+.ak-balken.rot { fill: #b3261e; fill-opacity: 0.65; }
+.ak-balken.grau { fill: #8b949e; fill-opacity: 0.45; }
+.ak-balken.blass { fill-opacity: 0.25; }
+.ak-draht { fill: none; stroke: #59636e; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ak-bauteil { fill: #ede4ff; stroke: #6d28d9; stroke-width: 1.8; }
+.ak-bauteil.fest { fill: #f6f8fa; stroke: #59636e; }
+.ak-geraet { fill: var(--card-bg); stroke: #59636e; stroke-width: 1.8; }
+.ak-wasser { fill: #bfdbfe; fill-opacity: 0.7; stroke: #1d4ed8; stroke-width: 1; }
+.ak-feder { fill: none; stroke: #6d28d9; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.ak-schwelle { stroke: #b3261e; stroke-width: 2; stroke-dasharray: 7 4; }
+.ak-schwelle.aus { stroke: #157347; }
+.ak-punkt.rot { fill: #b3261e; }
+.ak-punkt.violett { fill: #6d28d9; }
+.ak-punkt.grau { fill: #8b949e; }
+.ak-klein.dunkel { fill: #1f2328; }
+.ak-kurve.gruen { stroke: #157347; }
+.ak-kurve.rot { stroke: #b3261e; }
+.ak-kurve.violett { stroke: #6d28d9; }
+
+:root[data-theme="dark"] .ak-kasten { fill: #161b22; stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-kasten.aktiv { stroke: #6fd68f; }
+:root[data-theme="dark"] .ak-kasten.orange { fill: #3a2a10; stroke: #ffbf6e; }
+:root[data-theme="dark"] .ak-kasten.blau { fill: #1e2a4a; stroke: #8ab4ff; }
+:root[data-theme="dark"] .ak-kasten.violett { fill: #2b2145; stroke: #c4a7ff; }
+:root[data-theme="dark"] .ak-kasten.gruen { fill: #17321f; stroke: #6fd68f; }
+:root[data-theme="dark"] .ak-kasten.rot { fill: #3a1f1f; stroke: #ff8a8a; }
+:root[data-theme="dark"] .ak-balken.orange { fill: #ffbf6e; }
+:root[data-theme="dark"] .ak-balken.blau { fill: #8ab4ff; }
+:root[data-theme="dark"] .ak-balken.violett { fill: #c4a7ff; }
+:root[data-theme="dark"] .ak-balken.gruen { fill: #6fd68f; }
+:root[data-theme="dark"] .ak-balken.rot { fill: #ff8a8a; }
+:root[data-theme="dark"] .ak-balken.grau { fill: #9aa4b1; }
+:root[data-theme="dark"] .ak-draht { stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-bauteil { fill: #2b2145; stroke: #c4a7ff; }
+:root[data-theme="dark"] .ak-bauteil.fest { fill: #161b22; stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-geraet { stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-wasser { fill: #1e3a5f; stroke: #8ab4ff; }
+:root[data-theme="dark"] .ak-feder { stroke: #c4a7ff; }
+:root[data-theme="dark"] .ak-schwelle { stroke: #ff8a8a; }
+:root[data-theme="dark"] .ak-schwelle.aus { stroke: #6fd68f; }
+:root[data-theme="dark"] .ak-punkt.rot { fill: #ff8a8a; }
+:root[data-theme="dark"] .ak-punkt.violett { fill: #c4a7ff; }
+:root[data-theme="dark"] .ak-punkt.grau { fill: #9aa4b1; }
+:root[data-theme="dark"] .ak-klein.dunkel { fill: #e6e8eb; }
+:root[data-theme="dark"] .ak-kurve.gruen { stroke: #6fd68f; }
+:root[data-theme="dark"] .ak-kurve.rot { stroke: #ff8a8a; }
+:root[data-theme="dark"] .ak-kurve.violett { stroke: #c4a7ff; }
+
+/* Was schwingt: Lineal, Saite, Membran, Luftsäule */
+.ak-schwinger { fill: none; stroke: #6d28d9; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-schwinger.duenn { stroke-width: 2.4; }
+.ak-schwinger.blass { stroke: #9aa4b1; stroke-width: 1.6; stroke-dasharray: 4 4; }
+.ak-holz { fill: #fdebd3; stroke: #b3650a; stroke-width: 1.4; }
+.ak-platte { fill: #f6f8fa; stroke: #59636e; stroke-width: 1.2; }
+/* Luftteilchen; die Dichte zeigt die Verdichtung */
+.ak-teilchen { fill: #1d4ed8; fill-opacity: 0.55; stroke: none; }
+.ak-teilchen.wahl { fill: #b3650a; fill-opacity: 1; stroke: var(--card-bg); stroke-width: 1; }
+.ak-front { stroke: #157347; stroke-width: 3; }
+.ak-front.rueck { stroke: #b3650a; }
+.ak-figur { fill: none; stroke: #1f2328; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ak-haut { fill: #fdebd3; stroke: #b3650a; stroke-width: 1.8; }
+.ak-haut.blass { fill-opacity: 0.35; }
+.ak-stoff { fill: #f6f8fa; stroke: #59636e; stroke-width: 1.2; }
+.ak-stoff.stein { fill: #d5dae0; }
+.ak-stoff.wasser { fill: #bfdbfe; }
+.ak-stoff.eisen { fill: #c9d0d8; }
+.ak-pfeil.grau { stroke: #8b949e; }
+.ak-spitze.grau { fill: #8b949e; }
+.ak-knopfzeile { margin: 0.4rem 0 0; display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; font-size: 0.9rem; }
+
+:root[data-theme="dark"] .ak-schwinger { stroke: #c4a7ff; }
+:root[data-theme="dark"] .ak-schwinger.blass { stroke: #8b949e; }
+:root[data-theme="dark"] .ak-holz, :root[data-theme="dark"] .ak-haut { fill: #3a2a10; stroke: #ffbf6e; }
+:root[data-theme="dark"] .ak-platte, :root[data-theme="dark"] .ak-stoff { fill: #161b22; stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-stoff.stein, :root[data-theme="dark"] .ak-stoff.eisen { fill: #2d333b; }
+:root[data-theme="dark"] .ak-stoff.wasser { fill: #1e3a5f; }
+:root[data-theme="dark"] .ak-teilchen { fill: #8ab4ff; }
+:root[data-theme="dark"] .ak-teilchen.wahl { fill: #ffbf6e; }
+:root[data-theme="dark"] .ak-front { stroke: #6fd68f; }
+:root[data-theme="dark"] .ak-front.rueck { stroke: #ffbf6e; }
+:root[data-theme="dark"] .ak-figur { stroke: #e6e8eb; }
+
+/* Auswahl mit Nummern im Aufgabentext, Anzeige des Mikrofons, Schall zwischen zwei Wänden */
+.ak-liste { list-style: none; margin: 0.5rem 0; padding-left: 0.5rem; }
+.ak-gitterkasten { fill: none; stroke: #59636e; stroke-width: 1.2; }
+.ak-schall { stroke: #1d4ed8; stroke-opacity: 0.75; }
+:root[data-theme="dark"] .ak-gitterkasten { stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-schall { stroke: #8ab4ff; }
+
+/* Ohr, Lärmschutz */
+.ak-haut.an { stroke-width: 3; }
+.ak-schwinger.an { stroke: #b3650a; stroke-width: 6; }
+.ak-knochen, .ak-schnecke, .ak-nerv { fill: none; stroke: #59636e; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-schnecke { stroke-width: 9; }
+.ak-nerv { stroke-width: 3; }
+.ak-knochen.an, .ak-schnecke.an, .ak-nerv.an { stroke: #b3650a; }
+.ak-knochen.blass, .ak-schnecke.blass, .ak-nerv.blass { stroke-opacity: 0.55; }
+.ak-schild { fill: #ffffff; stroke: #b3261e; stroke-width: 4; }
+.ak-fenster { stroke: #1d4ed8; stroke-width: 5; stroke-linecap: round; }
+:root[data-theme="dark"] .ak-schwinger.an { stroke: #ffbf6e; }
+:root[data-theme="dark"] .ak-knochen, :root[data-theme="dark"] .ak-schnecke, :root[data-theme="dark"] .ak-nerv { stroke: #9aa4b1; }
+:root[data-theme="dark"] .ak-knochen.an, :root[data-theme="dark"] .ak-schnecke.an, :root[data-theme="dark"] .ak-nerv.an { stroke: #ffbf6e; }
+:root[data-theme="dark"] .ak-schild { fill: #161b22; stroke: #ff8a8a; }
+:root[data-theme="dark"] .ak-fenster { stroke: #8ab4ff; }

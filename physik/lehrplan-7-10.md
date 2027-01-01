@@ -60,7 +60,7 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 ## TF 1 — Akustische Phänomene
 
-*Schall im Basiskonzept Wechselwirkung* · S. 100/101 · Auf uplant: —
+*Schall im Basiskonzept Wechselwirkung* · S. 100/101 · Auf uplant: `physik/klasse-7/akustische-phaenomene/` (Klasse 7)
 
 * **Intention:** Einstieg in die Arbeitsweisen (beobachten, messen, Modell verwenden). Schallerzeugung durch Schwingung,
   Informationsübertragung Sender – Träger – Empfänger, Reflexion und Absorption, Lärmschutz an Quelle, Ausbreitung, Empfänger.
@@ -73,9 +73,22 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 * **Vertiefung:** Echo, Resonanz, Schallgeschwindigkeit in verschiedenen Trägern, Reflexion und Absorption an Materialien,
   quantitative Schwingungsbilder und Schallpegel.
 
+**Abgleich**
+
+* Da: Schallerzeugung beobachten und beschreiben (Thema 1, Abschnitt 1), Saitenlänge und Tonhöhe, Anregung und Lautstärke mit Protokoll
+  (Abschnitte 2 und 5), Schwingungsbilder (Abschnitte 3 und 6), Amplitude ↔ Lautstärke (Abschnitt 3), Frequenz ↔ Tonhöhe (Abschnitt 4),
+  Sender – Informationsträger – Empfänger (Thema 2, Abschnitt 1), Teilchenstöße übertragen Schall (Abschnitt 2), endliche Schallgeschwindigkeit
+  (Abschnitt 3), Schall versetzt Körper in Schwingung (Thema 2, Abschnitt 2, und Thema 3, Abschnitt 1), Schallpegel (Thema 3, Abschnitt 3),
+  eigene Hörgewohnheiten bewerten (Abschnitt 4), Lärmschutz an Quelle, Ausbreitung und Empfänger (Abschnitt 5).
+* Nur im Unterricht: Schallpegel selbst messen und Experimente selbst durchführen (Versuchsvorschläge in den Hinweisen für Lehrkräfte).
+* Vertiefung: Echo, Schallgeschwindigkeit in verschiedenen Trägern, Reflexion und Absorption an Materialien (Thema 2, Abschnitte 4 bis 6),
+  Resonanz (Abschnitt 7, optional), Schwingungsbilder und Schallpegel mit Zahlen (Regeln −6 dB, +3 dB).
+* Darüber hinaus: Antiproportionalität an der Saite (Thema 1, Abschnitt 5), Hör- und Stimmbereiche (Thema 3, Abschnitt 2, aus dem Schulbuch),
+  Stimme und Instrumente sowie Richtungshören (optional).
+
 ## TF 2 — Optische Phänomene an Grenzflächen
 
-*Licht im Basiskonzept Wechselwirkung* · S. 102/103 · Auf uplant: —
+*Licht im Basiskonzept Wechselwirkung* · S. 102/103 · Auf uplant: `physik/klasse-7/optische-phaenomene/` (Klasse 7)
 
 * **Intention:** Wechselwirkung von Strahlung und Materie: Reflexion, Absorption (Schatten), Brechung. Informationsübertragung ohne
   materiellen Träger. Strahlenmodell (Randstrahlen) zum Zeichnen und Vorhersagen.
@@ -86,6 +99,19 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 * **Fachbegriffe (verbindlich):** Licht · Brechung · Reflexion · Absorption · Lichtgeschwindigkeit
 * **Vertiefung:** Strahlenverläufe an beliebigen Grenzflächen konstruieren, Zusammenhang Einfalls- und Brechungswinkel, Dispersion,
   Farbe durch Absorption, Streuung, Totalreflexion. Linsen kommen im Grundverständnis nur als beobachteter Strahlenverlauf vor.
+
+**Abgleich**
+
+* Da: Strahlenmodell mit Randstrahlen zum Darstellen und Vorhersagen (Thema 1, Abschnitte 2 und 3; Thema 2, Abschnitte 1 bis 3), endliche
+  Lichtgeschwindigkeit (Thema 1, Abschnitt 4), Reflexion, Absorption und Erwärmung an Grenzflächen (Abschnitte 5 bis 7), Brechung mit Diagramm
+  aus Messwerten (Abschnitt 8), Informationsübertragung ohne Träger (Licht aus dem Weltraum, Abschnitt 4), Absorption von Teilen des Spektrums
+  ändert den Farbeindruck (Thema 3, Abschnitte 2 und 3).
+* Nur im Unterricht: Experimente zu Reflexion, Brechung und Absorption selbst planen, durchführen und protokollieren (Hinweise für Lehrkräfte);
+  Diagramme anfertigen üben zusätzlich die Arbeitsblätter.
+* Vertiefung: Einfalls- und Brechungswinkel (Thema 1, Abschnitt 8), Totalreflexion (Abschnitt 9), Konstruktion von Strahlenverläufen (Thema 2,
+  Abschnitt 3), Dispersion (Thema 3, Abschnitt 1), Farbe durch Absorption (Abschnitt 2), Streuung (Abschnitt 6, optional).
+* Darüber hinaus, nach dem Schulbuch: Brille, Lupe, Fernrohr (Thema 2, Abschnitte 5 bis 7, das letzte optional), additive Mischung und
+  Farbensehen (Thema 3, Abschnitte 4 und 5). Wer Zeit sparen muss, kürzt hier.
 
 ## TF 3 — Thermische Ausdehnung in Experiment und Modell
 
