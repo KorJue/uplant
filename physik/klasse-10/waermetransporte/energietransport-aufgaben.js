@@ -7,8 +7,8 @@
 // Jeder vorgesehene Fehler hat einen eigenen Wert; fallen zwei zusammen, steht NaN. Gewürfelt wird aus VORHER
 // gefilterten Listen — nie durch Verwerfen.
 
-import { num, zeichen, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=1";
-import { bruch, runde, strahlung, WKAP } from "./gemeinsam.js?v=1";
+import { num, zeichen, pick, trifft, ohneKollision, glatt, spaeter } from "./seite.js?v=2";
+import { bruch, runde, strahlung, WKAP } from "./gemeinsam.js?v=2";
 
 const hinweisAus = (liste, tol) => (roh, w) => (liste.find(([x]) => Number.isFinite(x) && trifft(w, x, tol + 1e-9)) || [0, ""])[1];
 const werteVon = (soll, fehler) => [soll, ...fehler.map((f) => f[0])];

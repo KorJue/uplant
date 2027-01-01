@@ -138,7 +138,7 @@ export function mountQuizze(quizze) {
 // Gefragt ist immer in der Einheit, die neben dem Feld oder in der Aufgabe steht.
 // Einheiten der Elektrizitätslehre, die hinter einer Zahl stehen dürfen — auch „uC“ statt „µC“. Groß- und Kleinschreibung
 // zählt: „mA“ und „MA“, „mW“ und „MW“ sind verschiedene Einheiten.
-const EINHEIT = /^(?:C|mC|µC|uC|nC|V|mV|kV|A|mA|J|kJ|MJ|W|kW|MW|GW|Wh|kWh|MWh|Hz|s|ms|min|h|a|m|cm|m²|m2|m³|m3|kg|t|g|%|ppm|€|Euro|Jahre|Windungen|Elektronen)$|^(?:ppm\/a|kWh\/a|kWh\/m²|kWh\/m2|m\/s|J\/C)$/;
+const EINHEIT = /^(?:C|mC|µC|uC|nC|V|mV|kV|A|mA|J|kJ|MJ|W|kW|MW|GW|Wh|kWh|MWh|Hz|s|ms|min|h|a|m|cm|m²|m2|m³|m3|kg|t|g|%|ppm|€|Euro|Jahre|Haushalte|Windungen|Elektronen)$|^(?:ppm\/a|kg\/kWh|g\/kWh|kWh\/a|kWh\/m²|kWh\/m2|m\/s|J\/C)$/;
 export function parseZahl(raw) {
   if (raw == null) return NaN;
   const s = String(raw).trim().replace(/\s/g, "").replace(/−/g, "-").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");

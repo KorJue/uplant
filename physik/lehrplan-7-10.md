@@ -272,7 +272,7 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 
 ## TF 11 — Sensoren im Alltag
 
-*Physikalische Grundprinzipien alltäglicher Technik* · S. 120/121 · Auf uplant: —
+*Physikalische Grundprinzipien alltäglicher Technik* · S. 120/121 · Auf uplant: `physik/klasse-10/sensoren/` (Klasse 10)
 
 * **Intention:** Sensoren wandeln Information aus der Umwelt in elektrische Signale. Bekannte Konzepte werden übertragen
   (veränderliche Widerstände, Absorption im CCD, Induktion im Mikrofon, elektrisches Feld im Touchscreen); klare Auswahl nötig.
@@ -282,9 +282,20 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 * **Fachbegriffe (verbindlich):** Signal · Wandlung · Sensor
 * **Vertiefung:** Aufbau von Sensoren und Aktoren, Halbleiter, elektromagnetische Wellen.
 
+**Abgleich**
+
+* Da: Signal, Wandlung und Sensor mit der Kette aus Aufnahme, Übertragung, Verarbeitung und Ausgabe (Thema 1, Abschnitt 2), veränderliche
+  Widerstände (Heißleiter, Abschnitte 3 und 4; Fotowiderstand, Abschnitt 5), Induktion im Mikrofon, elektrisches Feld im Touchscreen und
+  Absorption von Licht in der Kamera (Thema 2, Abschnitte 1, 3 und 4), Entwicklung der Signalwandlung an einem Beispiel (Mikrofone von 1861
+  bis heute, Abschnitt 2), Recherche und Präsentation mit Steckbrief in fünf Fragen (Abschnitt 9).
+* Nur im Unterricht: Experimente mit Sensoren (Kennlinie eines Heißleiters, Dämmerungsschaltung; Hinweise für Lehrkräfte), eigene Präsentationen.
+* Vertiefung: Halbleiter als Grund für den Heißleiter (ein Satz), Aktoren als Ausgabe der Kette.
+* Darüber hinaus: Abtasten und Bits (Thema 1, Abschnitt 6, Pflicht, weil die Kamera darauf aufbaut), Wetterstation und Warnsensoren (Kapitel des
+  Schulbuchs, Thema 2, Abschnitte 6 bis 8), Dehnungsmessstreifen (optional). Auswahl: Gruppen können je zwei der Abschnitte 3 bis 8 übernehmen.
+
 ## TF 12 — Praxis und Forschung
 
-*Selbstständig und fragengeleitet experimentieren* · S. 122/123 · Auf uplant: —
+*Selbstständig und fragengeleitet experimentieren* · S. 122/123 · Auf uplant: `physik/klasse-10/praxis-und-forschung/` (Klasse 10)
 
 * **Intention:** Wissen und Methoden zur Problemlösung nutzen; eigene Fragen, Hypothesen, Planung, Auswertung, Verbesserung.
 * **Kompetenzen:** Hypothesen aufstellen und überprüfen · Experimente planen, durchführen, dokumentieren · Kenntnisse zur Lösung
@@ -293,3 +304,13 @@ vergleicht sie mit den Seiten und mit den Hinweisen für Lehrkräfte.
 * **Fachbegriffe (verbindlich):** keine — die Lehrkraft entscheidet nach Thema
 * **Vertiefung:** komplexere Fragestellungen. Vorschläge: Mischungstemperaturen, Längenausdehnung nach Material, Solarzelle und
   Einfallswinkel, Leitfähigkeit von Kabeln, Auftrieb, Grenzen des Hookeschen Gesetzes.
+
+**Abgleich**
+
+* Da: Hypothesen aufstellen und überprüfen (Thema 1, Abschnitt 4; Thema 2, Abschnitte 1 bis 5), Experimente planen und dokumentieren (fairer
+  Vergleich und Projektplan, Thema 2, Abschnitte 1 und 6; Protokoll, Thema 1, Abschnitt 8), Kenntnisse zur Lösung nutzen (Auftrieb aus der
+  Gewichtskraft, Mischen aus der Energiebilanz), Fachsprache (Gegenüberstellung in Thema 2, Abschnitt 6).
+* Alle sechs Vorschläge des Lehrplans kommen vor: Mischungstemperaturen, Solarzelle, Auftrieb und Hookesches Gesetz als eigene Abschnitte,
+  Längenausdehnung und Leitfähigkeit von Kabeln als Projektpläne.
+* Nur im Unterricht: die Experimente selbst — planen, aufbauen, messen und die Ergebnisse vortragen (Hinweise für Lehrkräfte).
+* Darüber hinaus: der Methodenteil des Schulbuchs (Thema 1, Messbereiche, Vorsätze, Messrate) und die Fallbeschleunigung mit dem Handy (optional).

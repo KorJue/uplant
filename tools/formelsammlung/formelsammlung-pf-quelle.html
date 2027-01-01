@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Praxis und Forschung</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1.zweites { margin-top: 2.4mm; }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table + p { margin-top: 0.8mm; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  /* Zwei Spalten, die jede für sich gestapelt sind: So bleibt neben einem niedrigen Kasten kein Platz leer. */
+  .stapel { display: grid; gap: 2.1mm; align-items: start; }
+  .stapel.wide { grid-column: span 2; }
+  /* Bild links schmaler als der Text rechts: sonst bestimmt der Text die Höhe, und neben dem Bild bleibt Platz leer. */
+  .zwei.bild { grid-template-columns: 2fr 3fr; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.regeln td.f { white-space: nowrap; width: 27%; }
+  .gr { text-transform: none; }
+  sub { font-size: 75%; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Praxis und Forschung — Theoretische Grundlagen<span class="klein">Physik · Klasse 10 · Thema 1</span></h1>
+  <div class="grid">
+
+    <div class="stapel wide">
+      <div class="box merk">
+        <h2>Messbereich und Ablesen</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG1]]</figure></div>
+          <div><p class="zentral f gross">Teilstrich = <span class="bruch"><span class="z">Messbereich</span><span class="n">Zahl der Teilstriche</span></span></p><p>Spannungsmesser parallel, Strommesser in Reihe. Erst der größte Messbereich, dann so klein, dass der Zeiger weit ausschlägt, aber nicht über das Ende. Abgelesen wird auf einen halben Teilstrich genau.</p><p class="rechnung"><b>Messbereich 15 V, 30 Teilstriche:</b> 15 V : 30 = 0,5 V, abgelesen 14 · 0,5 V = 7 V, genau auf ± 0,25 V. Das sind 0,25 V : 7 V ≈ 0,036, rund 4 %.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Zufällige und systematische Abweichungen</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG3]]</figure></div>
+          <div><p><b>Zufällig:</b> streut nach beiden Seiten. Mehrmals messen, Mittelwert bilden.</p><p><b>Systematisch:</b> immer in dieselbe Richtung. Mitteln hilft nicht, die Ursache suchen.</p><p class="zentral f gross">Ergebnis = Mittelwert ± u</p><p>u ist die Messunsicherheit: die größte Abweichung eines Messwerts vom Mittelwert. Beide bekommen gleich viele Stellen.</p><p class="rechnung"><b>Zehn Schwingungen in 20,3 s, auf 0,2 s genau:</b> 20,3 s : 10 = 2,03 s und 0,2 s : 10 = 0,02 s, also T = (2,03 ± 0,02) s.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Von der Hypothese zum Naturgesetz</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG4]]</figure></div>
+          <div><p>Eine <b>Hypothese</b> ist eine begründete Vermutung, die eine Messung widerlegen könnte. Es wird immer nur eine Größe geändert. Bewährt sie sich immer wieder, wird sie zum <b>Naturgesetz</b>. Dazu gehört der Gültigkeitsbereich.</p><p class="rechnung"><b>Pendel:</b> viermal so lang, doppelt so lange. Vorhersage für 4 m: 2 · 2,01 s = 4,02 s. Die Masse hat keinen Einfluss, die Auslenkung erst bei großen Winkeln.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Ausgleichsgerade</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG5]]</figure></div>
+          <div><p>Nach rechts, was man einstellt, nach oben, was man misst. Die Gerade geht so zwischen den Punkten hindurch, dass die Abstände zusammen möglichst klein sind.</p><p class="zentral f gross">Steigung = <span class="bruch"><span class="z">Unterschied nach oben</span><span class="n">Unterschied nach rechts</span></span></p><p class="rechnung">80 mA : 4 V = 20 mA/V. Bei 1 V fließen 0,02 A, der Draht hat also 1 V : 0,02 A = 50 Ω.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Passende Messrate</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG7]]</figure></div>
+          <div><p class="zentral f gross">Abstand zweier Messwerte = <span class="bruch"><span class="z">1 s</span><span class="n">Messrate</span></span></p><p>Der Abstand muss viel kürzer sein als der Vorgang. Sonst fehlt der höchste Wert.</p><p class="rechnung"><b>20 Messwerte in einem Stoß von 0,01 s:</b> 20 : 0,01 s = 2000 Messwerte je Sekunde.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stapel">
+      <div class="box">
+        <h2>Größen und Einheiten</h2>
+        <ul><li><b>U</b> Spannung in V, <b>I</b> Stromstärke in A</li><li><b>R</b> Widerstand in Ω, R = U : I</li><li><b>T</b> Schwingungsdauer in s</li><li><b>u</b> Messunsicherheit, in der Einheit des Messwerts</li><li><b>Messrate</b> Messwerte je Sekunde</li></ul>
+      </div>
+
+      <div class="box merk">
+        <h2>Vorsätze</h2>
+        [[FIG2]]<p>Von einem zum nächsten drei Stellen, von Milli zu Kilo sechs. Zehnerpotenz: eine Ziffer vor dem Komma.</p><p class="rechnung"><b>Haar:</b> 0,00007 m = 7 · 10<sup>−5</sup> m = 70 µm. <b>Kraftwerk:</b> 1,4 GW = 1.400.000.000 W.</p>
+      </div>
+
+      <div class="box merk">
+        <h2>Zusammenhänge erkennen</h2>
+        <figure>[[FIG6]]</figure><table><tr><th>gleich bleibt</th><th>Zusammenhang</th></tr><tr><td class="f">y : x</td><td class="l">y ist proportional zu x</td></tr><tr><td class="f">y · x</td><td class="l">y ist antiproportional zu x</td></tr><tr><td class="f">y : x²</td><td class="l">y ist proportional zu x²</td></tr></table><p class="rechnung"><b>Fallender Stein:</b> 0,20 : 0,2² = 5,0 und 0,78 : 0,4² ≈ 4,9: fast gleich, also ist der Weg proportional zu t².</p>
+      </div>
+
+      <div class="box">
+        <h2>Das Protokoll</h2>
+        <div class="schritt"><b>1</b><span>Frage und Hypothese</span></div><div class="schritt"><b>2</b><span>Material und Aufbau, mit Skizze</span></div><div class="schritt"><b>3</b><span>Durchführung: ändern, messen, gleich lassen</span></div><div class="schritt"><b>4</b><span>Messwerte mit Einheiten, nichts weglassen</span></div><div class="schritt"><b>5</b><span>Auswertung: Mittelwert, Diagramm, Rechnung</span></div><div class="schritt"><b>6</b><span>Fehlerbetrachtung: Wie genau ist es?</span></div><div class="schritt"><b>7</b><span>Ergebnis: Antwort auf die Frage</span></div><p>Beobachtung und Erklärung trennen.</p>
+      </div>
+
+      <div class="box warn">
+        <h2>Typische Fehler</h2>
+        <ul><li>Strommesser nie parallel: Kurzschluss.</li><li>M ist Mega, m ist Milli.</li><li>Viele Ziffern machen nicht genau.</li><li>Ausreißer nachmessen, nicht wegradieren.</li><li>„Je mehr, desto mehr“ heißt nicht proportional.</li></ul>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Praxis und Forschung · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Praxis und Forschung — Selbstständig experimentieren<span class="klein">Physik · Klasse 10 · Thema 2</span></h1>
+  <div class="grid">
+
+    <div class="stapel wide">
+      <div class="box merk">
+        <h2>Fairer Vergleich</h2>
+        [[FIG8]]<p><b>Eine</b> Größe ändern, <b>eine</b> messen, <b>alle anderen</b> gleich lassen. Ein Ausgangsversuch und je ein Versuch mit genau einem Unterschied beantworten alle Fragen.</p>
+      </div>
+
+      <div class="box merk">
+        <h2>Hookesches Gesetz und seine Grenze</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG9]]</figure></div>
+          <div><p class="zentral f gross">F = D · s</p><p>F Kraft, s Verlängerung, D Federkonstante. Gilt nur bis zur Elastizitätsgrenze; darüber bleibt die Feder länger.</p><p class="rechnung"><b>Bis 6 N:</b> D = 6 N : 12 cm = 0,5 N/cm. <b>Bei 9 N</b> wären es 9 N : 0,5 N/cm = 18 cm; gemessen sind 22,5 cm, also 22,5 cm − 18 cm = 4,5 cm mehr. So viel bleibt sie nach dem Entlasten zu lang.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Auftriebskraft</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG10]]</figure></div>
+          <div><p class="zentral f gross">F<sub>A</sub> = <span class="gr">ρ</span> · V · g</p><p>Gewichtskraft der verdrängten Flüssigkeit. Sie hängt nur vom eingetauchten Volumen und von der Flüssigkeit ab, nicht von der Masse des Körpers und nicht von der Tiefe. Gemessen: Anzeige in Luft minus Anzeige in der Flüssigkeit.</p><p class="rechnung"><b>Stein, 200 cm³, in Wasser:</b> 0,2 kg · 9,81 N/kg ≈ 1,96 N. Anzeige in Luft 5,20 N, im Wasser 5,20 N − 1,96 N = 3,24 N.</p><p>Ein Körper schwimmt, wenn seine Dichte kleiner ist als die der Flüssigkeit.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Nullmessung an der Solarzelle</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG11]]</figure></div>
+          <div><p>So messen, dass null herauskommen müsste. Was das Gerät dann zeigt, steckt in jedem Messwert: abziehen oder die Ursache beseitigen. Abziehen darf man nur, was man gemessen hat.</p><p class="rechnung"><b>10 cm breit:</b> 132 mA − 12 mA = 120 mA. <b>5 cm breit:</b> 72 mA − 12 mA = 60 mA, genau die Hälfte.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Mischungstemperatur</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG12]]</figure></div>
+          <div><p class="zentral f gross"><span class="gr">ϑ</span> = <span class="bruch"><span class="z">m<sub>1</sub> · <span class="gr">ϑ</span><sub>1</sub> + m<sub>2</sub> · <span class="gr">ϑ</span><sub>2</sub></span><span class="n">m<sub>1</sub> + m<sub>2</sub></span></span></p><p>Liegen alle Messwerte auf derselben Seite der Vorhersage, gibt es einen Grund: den Aufbau oder das Modell verbessern.</p><p class="rechnung"><b>Nur Wasser:</b> (200 · 80 + 200 · 20) : 400 = 50, also 50 °C. <b>Mit Becherglas</b> (wie 40 g Wasser): (200 · 80 + 240 · 20) : 440 ≈ 47,3, also 47,3 °C.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stapel">
+      <div class="box">
+        <h2>Größen und Einheiten</h2>
+        <ul><li><b>F</b> Kraft in N, <b>s</b> Verlängerung in cm</li><li><b>D</b> Federkonstante in N/cm</li><li><b><span class="gr">ρ</span></b> (Rho) Dichte in g/cm³, Wasser 1, Salzwasser 1,2, Spiritus 0,8</li><li><b>V</b> Volumen in cm³, <b>m</b> Masse in g oder kg</li><li><b>g</b> = 9,81 N/kg Ortsfaktor</li><li><b><span class="gr">ϑ</span></b> (Theta) Temperatur in °C</li></ul>
+      </div>
+
+      <div class="box merk">
+        <h2>Dein Projekt in sechs Schritten</h2>
+        <div class="schritt"><b>1</b><span>Frage, klein genug für eine Messreihe</span></div><div class="schritt"><b>2</b><span>Hypothese, die widerlegt werden kann</span></div><div class="schritt"><b>3</b><span>Ändern, messen, gleich lassen</span></div><div class="schritt"><b>4</b><span>Aufbau und Durchführung</span></div><div class="schritt"><b>5</b><span>Auswertung: Mittelwert, Diagramm, Quotient</span></div><div class="schritt"><b>6</b><span>Ergebnis und nächste Frage</span></div><p>Mit Strom nur an Netzgeräten bis 24 V.</p>
+      </div>
+
+      <div class="box">
+        <h2>Fachsprache</h2>
+        [[FIG13]]
+      </div>
+
+      <div class="box optional">
+        <h2>Fallbeschleunigung mit dem Handy <span class="optional-marke">optional</span></h2>
+        <figure>[[FIG14]]</figure><p class="zentral f gross">g = <span class="bruch"><span class="z">2 · h</span><span class="n">t²</span></span></p><p>h Fallhöhe, t Zeit zwischen Start- und Aufprallgeräusch. Der Schall braucht Zeit: in 1 s läuft er 343 m. Auf halber Höhe kommen beide Geräusche gleich viel zu spät.</p><p class="rechnung"><b>h = 2 m, t = 0,639 s:</b> g = 4 : 0,639² ≈ 9,80, also 9,80 m/s²; Tabellenwert 9,81 m/s².</p>
+      </div>
+
+      <div class="box warn">
+        <h2>Typische Fehler</h2>
+        <ul><li>Zwei Größen zugleich geändert: Der Versuch sagt nichts.</li><li>Ein Gesetz über die Messwerte hinaus benutzt.</li><li>Schwer heißt nicht mehr Auftrieb.</li><li>Nichts abziehen, nur damit es passt.</li><li>Eine Abweichung ist kein Scheitern.</li></ul>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Praxis und Forschung · Seite 2 von 2</p>
+</div>
+</body>
+</html>

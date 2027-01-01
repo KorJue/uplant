@@ -9,9 +9,9 @@
 //   5. Finsternisse: Kernschatten über den Strahlensatz (Mathematik, Klasse 9), Bahnneigung als Grund, warum nicht jeden Monat
 // Die Übungsaufgaben stehen in erde-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { runde, bruch, pfeil, grad, AE, JAHR, C_KMS, D_SONNE, D_ERDE, D_MOND } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./erde-aufgaben.js?v=1";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { runde, bruch, pfeil, grad, AE, JAHR, C_KMS, D_SONNE, D_ERDE, D_MOND } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./erde-aufgaben.js?v=2";
 
 const himmel = (svg, x, y, b, h) => svg.appendChild(svgEl("rect", { x, y, width: b, height: h, rx: 8, class: "kf-himmel" }));
 const F = (x) => Number(x).toFixed(2);

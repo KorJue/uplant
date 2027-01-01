@@ -10,9 +10,9 @@
 // Kein Ohmsches Gesetz und keine Leitungsverluste in Zahlen (TF 9).
 // Die Übungsaufgaben stehen in energie-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zwei, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
-import { bruch, diagramm, linienzug, punkt, balken, pfeil, zehner } from "./gemeinsam.js?v=2";
-import { AUFGABEN } from "./energie-aufgaben.js?v=2";
+import { svgEl, svgText, flaeche, zeige, num, zwei, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=3";
+import { bruch, diagramm, linienzug, punkt, balken, pfeil, zehner } from "./gemeinsam.js?v=3";
+import { AUFGABEN } from "./energie-aufgaben.js?v=3";
 
 export const G = 9.81;
 

@@ -14,9 +14,9 @@
 //   9. Weltbilder (optional): Marsschleife aus zwei Sichten
 // Die Übungsaufgaben stehen in universum-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { runde, bruch, zehner, diagramm, linienzug, punkt, pfeil, grad, PLANETEN, D_SONNE, C_KMS, JAHR, LJ_KM, STERNE } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./universum-aufgaben.js?v=2";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { runde, bruch, zehner, diagramm, linienzug, punkt, pfeil, grad, PLANETEN, D_SONNE, C_KMS, JAHR, LJ_KM, STERNE } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./universum-aufgaben.js?v=3";
 
 const himmel = (svg, x, y, b, h) => svg.appendChild(svgEl("rect", { x, y, width: b, height: h, rx: 8, class: "kf-himmel" }));
 const F = (x) => Number(x).toFixed(2);

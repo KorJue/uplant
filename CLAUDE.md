@@ -24,6 +24,8 @@ nach, bevor er etwas erfindet:
 | Wärmetransporte und ihre Beeinflussung (Physik, Klasse 10, TF 8, zwei Seiten: drei Wege der Energie als Bewegung in Stahlstab, Zimmerluft und Weltraum, Wand mit Temperaturverlauf und Dämmung, Strahlung mit Rettungsdecke, Erwärmungsgeraden, Mischen als gleich große Rechtecke, Thermoskanne, ein Prozessor, der mit und ohne Kühlkörper warm wird; springender Ball vor- und rückwärts, Teilchen im Kasten zum Abzählen, Energiefluss einer thermischen Maschine, Entropiebilanz, höchstmöglicher Wirkungsgrad als Rechtecke aus Temperatur und Entropie, Kühlschrank und Wärmepumpe als rückwärts laufende Maschine; optional der Versuch von Mayer und Joule und der Stirlingmotor) | `physik/klasse-10/waermetransporte/` |
 | Gesetzmäßigkeiten im elektrischen Stromkreis (Physik, Klasse 10, TF 9, zwei Seiten: Ladungspunkte, die am Knoten auseinanderlaufen und wieder zusammenkommen, Spannung als Höhe über dem Stromkreis mit zwei Messspitzen, Kennlinien von Draht und Glühlampe, Draht und Wand mit demselben Muster, Leistung als Rechteck am Tauchsieder, Körperstrom auf einer Zehnerleiter mit Schutzleiter und FI-Schalter; Drahtstücke, die man in Reihe und parallel zusammenschiebt, Steckdosenleiste mit Sicherung und Kurzschluss; optional Supraleiter und Halbleiter und gemischte Schaltungen Schritt für Schritt) | `physik/klasse-10/stromkreis/` |
 | Energiebilanzen und Wirkungsgrade (Physik, Klasse 10, TF 10, zwei Seiten: Wagen, dessen Bewegungsenergie als Rechteck F · s wächst, Achterbahn mit Energiekonten und Energielinie, Feder, die einen Ball hochschießt, Energiespeicher auf einer Zehnerleiter mit Lastwagen, Energiefluss einer Autofahrt bis alles entwertet ist; Leistung auf der Treppe als Steigung, realer Flaschenzug mit Reibung und schweren Rollen, Elektromotor, dessen Wirkungsgrad von der Last abhängt, Wirkungsgradketten, in denen man eine Stufe verbessert, Fernleitung mit vier Spannungen; optional Stabhochsprung und Flächen für Energie von der Sonne) | `physik/klasse-10/energiebilanzen/` |
+| Sensoren im Alltag (Physik, Klasse 10, TF 11, zwei Seiten: Frequenzleiter mit den Hörbereichen von Tieren, Signalkette Station für Station neben dem eigenen Körper, Heißleiter mit Kennlinie, Spannungsteiler als geteilter Balken, Lampe, die in der Dämmerung mit zwei Schwellen schaltet, Signal, das abgetastet und in Stufen geteilt wird; Mikrofon mit Membran und Spule, fünf Erfindungen vom ersten Telefon bis zum Chip am selben Klang, Touchscreen mit gewichtetem Mittel, Kamera aus Pixeln, die wie Eimer voll werden, Masse an Federn als Lagesensor, Wetterstation an einem Tag mit Kaltfront, Einparkhilfe mit Echo, Rauchmelder mit Fehlalarmen und übersehenen Bränden, Steckbrief in fünf Fragen; optional der Dehnungsmessstreifen) | `physik/klasse-10/sensoren/` |
+| Praxis und Forschung (Physik, Klasse 10, TF 12, zwei Seiten: Zeigermessgerät mit drei Messbereichen in Reihe und parallel, Komma, das mit dem Vorsatz wandert, während die Ziffern stehen bleiben, 30 gestoppte Schwingungen mit zufälliger und systematischer Abweichung, drei Hypothesen am Pendel, Ausgleichsgerade mit Ausreißer, Messwerte auf drei Arten aufgetragen, ein Stoß, den der Computer verpasst, acht Sätze für ein Protokoll; fairer Vergleich mit zwei Teebechern, Feder bis über die Elastizitätsgrenze, Auftrieb mit Überlaufgefäß, Solarzelle mit Streulicht und Nullmessung, Mischungstemperatur mit und ohne Becher, fünf Projekte in sechs Schritten; optional die Fallbeschleunigung mit dem Handy) | `physik/klasse-10/praxis-und-forschung/` |
 
 ## Arbeitsablauf für eine neue Seite
 
@@ -621,14 +623,14 @@ Kurznamen des Projektinhabers am Anfang der Datei). Die Klassenstufen sagt das V
 **TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 bis TF 12 in Klasse 10** (also Thermische Ausdehnung
 und Dynamische Prozesse unter `physik/klasse-8/`, Atombau und ionisierende Strahlung, Spannung und Induktion und Kosmos und Forschung
 unter `physik/klasse-9/`, Wärmetransporte und ihre Beeinflussung, Gesetzmäßigkeiten im elektrischen
-Stromkreis und Energiebilanzen und Wirkungsgrade unter `physik/klasse-10/`; die Einheiten zu TF 11 und TF 12 kommen dort in dieser
-Reihenfolge dazu, im Bereich `physik-klasse-10`). Eine Einheit für Klasse 7 braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
+Stromkreis, Energiebilanzen und Wirkungsgrade, Sensoren im Alltag und Praxis und Forschung unter `physik/klasse-10/`, im Bereich
+`physik-klasse-10`; die Klassen 8 bis 10 sind damit vollständig, es fehlen TF 1 und TF 2). Eine Einheit für Klasse 7 braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
 Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel hinausgehen).
 
 **Lehrplan Physik Rheinland-Pfalz, Klassenstufen 7 bis 9/10 (2014)** (Vorgabe des Projektinhabers: für die Arbeit verwenden): Er ist die
 verbindliche Grundlage jeder Physikeinheit; das Schulbuch-Verzeichnis gibt die Gliederung. Der Auszug `physik/lehrplan-7-10.md` nennt je
 Themenfeld Intention, Kompetenzen, Teilkonzepte und Fachbegriffe (**verbindlich**) und mögliche Vertiefungen (nicht verbindlich), mit
-Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 10. Für die Arbeit heißt das:
+Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 12. Für die Arbeit heißt das:
 * **Eine neue Einheit beginnt mit ihrem Themenfeld im Auszug.** Jede verbindliche Kompetenz und jedes Teilkonzept bekommt einen Ort auf
   einer Seite, jeder Fachbegriff wird in einem Pflichtteil benutzt und erklärt; was Vertiefung ist, wird eher optional. Was eine Seite
   nicht leisten kann (Schülerversuche, Präsentationen), steht in den Hinweisen für Lehrkräfte unter „Vorschlag für den Unterricht“.
@@ -639,6 +641,8 @@ Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 10. Für 
 * Leitlinien, die jede Einheit betreffen (S. 92–95): Kraft als Maß einer Wechselwirkung; Strom – Antrieb – Widerstand in TF 6, 8 und 9
   als dasselbe Konzept; Zusammenhänge erst in Worten, dann als Formel.
 `tests/physik/test-lehrplan.js` prüft Fachbegriffe, Zuordnung und die Lehrplan-Punkte der Hinweise.
+`tests/physik/test-einheiten.js` verlangt auf jeder Physikseite, dass man die Einheit, die ein Antwortfeld zeigt, auch eintippen darf —
+eine neue Einheit in einer Aufgabe gehört also in `EINHEIT` der `seite.js`.
 
 Die **Physikseiten** (`physik/`, Klasse 8 bis 10; hier zuerst am Beispiel der Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
 Bauplan und derselben Arbeitsanweisung wie die Mathematikseiten: Kontrollfrage je Abschnitt, Vernetzung,
@@ -836,6 +840,40 @@ blau, Bewegungsenergie orange, Spannenergie violett, innere und entwertete Energ
 Stromkreis: `seite.js`, `gemeinsam.js` (`konten()`, `band()`, Modellwerte), `lernpfad.css` (Präfix `eb-`), Formelsammlung `eb`,
 Arbeitsblätter `eb`. Die Prüfungen stehen in `tests/physik/test-energieformen.js`, `test-effizienz.js` und `test-eb-arbeitsblaetter.js`; ihre
 Aufgaben laufen in zwei Teilen (`aufgaben-a`, `aufgaben-b`), damit man sie beim Entwickeln gleichzeitig starten kann.
+
+Die vierte Einheit der Klasse 10, **Sensoren im Alltag** (`physik/klasse-10/sensoren/`, TF 11, Kapitel 11 des Verzeichnisses), hat zwei
+Seiten nach den zwei Kapiteln des Buchs: 1 Erweiterung der menschlichen Sinne (Hörbereiche, Signalkette, Heißleiter, Spannungsteiler,
+Schwelle, vom Signal zur Zahl; optional Dehnungsmessstreifen), 2 Sensoren und ihre Anwendungen (Mikrofon, vom ersten Telefon zum
+Smartphone, Touchscreen, Kamera, Lagesensor, Wetterstation, Einparkhilfe, Rauchmelder, Sensoren vorstellen). **Die Signalkette ist der rote
+Faden:** Umwelt, Sensor, Übertragung, Verarbeitung, Ausgabe — jeder spätere Sensor wird darin eingeordnet, der Steckbrief am Ende fragt sie ab.
+Der Lehrplan verlangt eine klare Auswahl; die Hinweise sagen, welche Abschnitte man auf Gruppen verteilen kann. **Kein Vorgriff auf die
+Mathematik:** Die Leiter der Frequenzen ist gebaut wie die Dosisleiter (kein Logarithmus), die Kurven der Töne heißen nirgends Sinus, die
+Anteile der Gewichtskraft am Lagesensor sind „gemessen“. **Modelle mit festen Zahlen** nennt die Seite als solche: Heißleiter 10 kΩ bei 25 °C,
+Fotowiderstand 20 kΩ bei 10 lx (zehnmal so viel Licht: ein Fünftel), Mikrofon 1 mV je mm/s, Tastschwelle 40, 10.000 Elektronen je Pixel, Masse
+1 mg an Federn mit 1 µm je µN, Abend und Ereignisse mit festem Startwert. **Angezeigt ist gerechnet:** Heißleiter und Fotowiderstand gehen auf
+10 Ω gerundet in den Spannungsteiler, damit das Nachrechnen dasselbe Signal ergibt. **Zwei Schwellen** (ein und aus) entstehen aus dem Flackern
+bei einer; der Regler der unteren kommt nie über die obere. Eigene Dateien wie bei den Energiebilanzen: `seite.js`, `gemeinsam.js` (Kennlinien
+`ntc()`, `platin()`, `ldr()`, `kasten()`, `zufall()`), `lernpfad.css` (Präfix `sn-`), Formelsammlung `sn`, Arbeitsblätter `sn`. Die Prüfungen
+stehen in `tests/physik/test-sinne.js`, `test-anwendungen.js` und `test-sn-arbeitsblaetter.js`.
+
+Die fünfte Einheit der Klasse 10, **Praxis und Forschung** (`physik/klasse-10/praxis-und-forschung/`, TF 12, Kapitel 12 des
+Verzeichnisses), hat zwei Seiten: 1 Theoretische Grundlagen (das erste Kapitel des Buchs, der Methodenteil: Messgeräte, Vorsätze,
+Messabweichungen, Hypothese, Ausgleichsgerade, Zusammenhänge, Messrate, Protokoll), 2 Selbstständig experimentieren (fairer Vergleich,
+Hookesches Gesetz, Auftrieb, Solarzelle, Mischen, eigenes Projekt; optional Fallbeschleunigung mit dem Handy). **Die zweite Seite stammt
+nicht aus dem Buch:** Im Verzeichnis ist das Kapitel nach dem Methodenteil abgeschnitten; Titel und Versuche kommen aus den Vorschlägen
+des Lehrplans (S. 122/123), und die Hinweise für Lehrkräfte sagen das. Das Themenfeld schreibt keine Fachbegriffe vor, verbindlich sind vier
+Kompetenzen — experimentieren muss die Klasse selbst, die Seite übt das Denken davor und danach. **Jeder Versuch geht an einer Stelle
+schief, aus der man lernt:** ein Ausreißer, ein Stoß zwischen zwei Messwerten, eine überdehnte Feder, Streulicht, ein Becher, der mitwärmt,
+ein Handy, das den Schall zu spät hört. **Messwerte sind Modellwerte** mit festen Abweichungen (die Seite sagt es dazu), nie gewürfelt; die
+Schwingungsdauern passen zum Pendel auch bei großen Auslenkungen. **Kein Vorgriff:** keine Wurzel in T(l) (nur „viermal so lang, doppelt so
+lange“), keine Parabel, keine Standardabweichung — die Messunsicherheit ist die größte Abweichung vom Mittelwert; die Breite des
+Lichtstreifens an der Solarzelle ist abgemessen, nicht über den Kosinus gerechnet. **Realistische Angaben:** Dichten, Bremswege und
+ρ-Werte der Aufgaben gibt es wirklich, die Prüfung hält sie gegen eigene Tabellen. Wo Sätze zu ordnen sind (Protokoll), stehen zwei
+aufeinanderfolgende Teile nie nebeneinander. Eigene Dateien wie bei den Sensoren: `seite.js`, `gemeinsam.js` (`diagramm()`, `feder()`,
+`auswertung()`, `bruch()`), `lernpfad.css` (Präfix `pf-`), Formelsammlung `pf`, Arbeitsblätter `pf`. Die Prüfungen stehen in
+`tests/physik/test-grundlagen-messen.js`, `test-experimentieren.js` und `test-pf-arbeitsblaetter.js`.
+Neu für alle Einheiten ist `tests/lib/gleichungen.js`: Es rechnet Zahlengleichungen im Fließtext samt Einheiten nach, damit eine
+abgeschriebene Rechnung auffällt, wenn sich ein Messwert ändert.
 
 Ebenfalls geteilt ist `mathematik/terme.js`: die **Termaufgaben** (Ableitung,
 f′ und f″, Stammfunktion als Term eintippen) mit beliebig vielen Funktionen.

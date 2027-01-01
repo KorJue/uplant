@@ -11,9 +11,9 @@
 // Gerechnet wird mit Kelvin-Temperaturen; die Regler stehen deshalb gleich in Kelvin, die Celsius-Zahl daneben.
 // Die Übungsaufgaben stehen in energieumwandlungen-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { runde, bruch, zehner, diagramm, linienzug, punkt, pfeil, waermefarbe, zufall, G, MASCHINEN } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./energieumwandlungen-aufgaben.js?v=2";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { runde, bruch, zehner, diagramm, linienzug, punkt, pfeil, waermefarbe, zufall, G, MASCHINEN } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./energieumwandlungen-aufgaben.js?v=3";
 
 const F = (x) => Number(x).toFixed(2);
 const kelvin = (T) => `${num(T)} K (${num(T - 273.15, 0)} °C)`;

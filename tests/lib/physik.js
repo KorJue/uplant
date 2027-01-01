@@ -308,7 +308,8 @@ async function pruefeGeruest(page, pruefe, o) {
       k.querySelectorAll("section[data-lehrkraft], :scope > section.card:first-of-type, h2, h3").forEach((x) => x.remove());
       return k.textContent.replace(/\s+/g, " ");
     });
-    const rand = "A-Za-zÄÖÜäöüßα-ωΑ-Ω0-9₀-₉";
+    // µ (Mikro) gehört dazu: In „µm“ steht kein m für die Masse.
+    const rand = "A-Za-zÄÖÜäöüßα-ωΑ-Ω0-9₀-₉µ";
     for (const [zeichen, erklaerung] of o.groessen) {
       const re = new RegExp(`(?<![${rand}])${zeichen.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}(?![${rand}])`);
       const erst = t.search(re);

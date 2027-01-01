@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensoren und ihre Anwendungen</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Sensoren im Alltag</a><span class="sep">/</span>
+  2. Sensoren und ihre Anwendungen
+</nav>
+<header class="page-header">
+  <h1>Sensoren und ihre Anwendungen</h1>
+  <p>Ein Selbstlernpfad: Mikrofon, Touchscreen, Kamera und Lagesensor im Smartphone, die Wetterstation, die Einparkhilfe und der Rauchmelder — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>In einem Smartphone stecken mehr als zehn Sensoren, in einem Auto rund hundert. Hier siehst du, wie einige davon arbeiten. Fast immer steckt Physik dahinter, die du schon kennst. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>erklären, wie ein <span class="term">Mikrofon</span> mit Induktion Schall in eine Spannung wandelt</li>
+      <li>die <span class="term">Entwicklung</span> des Mikrofons vom ersten Telefon bis heute beschreiben</li>
+      <li>erklären, wie ein <span class="term">Touchscreen</span> mit dem elektrischen Feld den Finger findet</li>
+      <li>erklären, wie in einer <span class="term">Kamera</span> aus Licht ein Bild aus Zahlen wird</li>
+      <li>erklären, woran ein Smartphone seine <span class="term">Lage</span> erkennt</li>
+      <li>Messwerte einer <span class="term">Wetterstation</span> deuten</li>
+      <li>aus der Laufzeit eines <span class="term">Echos</span> einen Abstand berechnen</li>
+      <li>abwägen, wie empfindlich ein <span class="term">Warnsensor</span> sein soll</li>
+      <li>zu einem Sensor <span class="term">recherchieren</span> und ihn vorstellen</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus Thema 1 die <a href="sinne.html#sec-kette">Signalkette</a>, die <a href="sinne.html#sec-schwelle">Schwelle</a> und die <a href="sinne.html#sec-digital">Bits</a>, aus der Klasse 9 die <a href="../../klasse-9/spannung-und-induktion/induktion.html#sec-induktion">Induktion</a>, aus der Klasse 8 die <a href="../../klasse-8/dynamische-prozesse/koerper-in-bewegung.html#sec-momentan">Geschwindigkeit</a> und die <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-gewichtskraft">Gewichtskraft</a>.</p>
+  </section>
+
+  <!-- 1. Das Mikrofon: Schall wird Spannung -->
+  <section class="card" id="sec-mikrofon">
+    <h2>1. Das Mikrofon: Schall wird Spannung</h2>
+    <p>Im <span class="term">Mikrofon</span> sitzt eine dünne Membran. Schall lässt sie hin- und herschwingen, nur wenige Tausendstel Millimeter weit: 1 µm (Mikrometer) = 0,001 mm. An der Membran hängt eine kleine Spule, und die bewegt sich am Magneten. Das kennst du aus der Klasse 9: Ändert sich das Magnetfeld in einer Spule, entsteht eine Spannung U, und zwar umso mehr, je schneller sich die Spule bewegt. Bei diesem Mikrofon gibt 1 mm/s Geschwindigkeit v genau 1 mV Spannung. Die Auslenkung x sagt, wie weit die Membran gerade aus der Mitte ist. Lass die Zeit t laufen: Wann ist die Spannung am größten, und wann ist sie null?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Zeit: <input type="range" id="mi-t" min="0" max="10" step="0.1" value="2.5" style="vertical-align:middle;width:14rem"> <span id="mi-t-anzeige" class="wert"></span></label>
+        <label>Frequenz: <input type="range" id="mi-f" min="100" max="500" step="100" value="200" style="vertical-align:middle;width:8rem"> <span id="mi-f-anzeige" class="wert farbe-orange"></span></label>
+        <label>Lautstärke: <input type="range" id="mi-a" min="1" max="5" step="1" value="3" style="vertical-align:middle;width:7rem"> <span id="mi-a-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="mi-mount"></div>
+      <div class="th-bilanz" id="mi-bilanz"></div>
+      <div id="mi-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Mikrofon mit Spule</span>
+      Schall bewegt die Membran, die Membran bewegt die Spule, und im Magnetfeld entsteht eine Spannung (Induktion). Die Spannung folgt der Geschwindigkeit der Membran: gleich viele Schwingungen je Sekunde wie der Ton, lauter heißt höher. Umgekehrt geht es auch: Schickt man Strom durch die Spule, bewegt sie die Membran. Das ist der <span class="term">Lautsprecher</span>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Ton, abgelesen</span>
+      Die Spannung wiederholt sich alle 2,5 ms. Dann ist die Frequenz f = 1 : 0,0025 s = 400 Hz. Die höchste Spannung ist 5 mV, die Membran bewegt sich also höchstens mit 5 mm/s. In 0,1 ms schafft sie damit nur 0,5 µm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — weit draußen ist die Spannung null</span>
+      Wo die Membran am weitesten ausgelenkt ist, kehrt sie um. Dort steht sie einen Augenblick still, und ohne Bewegung gibt es keine Spannung. Am größten ist die Spannung in der Mitte, wo die Membran am schnellsten ist.
+    </div>
+    <div class="quiz" id="quiz-mikrofon"></div>
+  </section>
+
+  <!-- 2. Vom ersten Telefon zum Smartphone -->
+  <section class="card" id="sec-telefon">
+    <h2>2. Vom ersten Telefon zum Smartphone</h2>
+    <p>Die Aufgabe ist seit über 160 Jahren dieselbe: Schall soll zu einem elektrischen Signal werden. Gelöst wurde sie immer wieder anders. An dieser <span class="term">Entwicklung</span> sieht man, worauf es bei einer Wandlung ankommt: Was ändert sich im Takt des Schalls, und was geht dabei verloren? Oben siehst du immer denselben Schall, unten das Signal, das die Erfindung daraus macht. Geh durch die Jahre und verändere die Lautstärke.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Erfindung: <input type="range" id="tl-j" min="1" max="5" step="1" value="1" style="vertical-align:middle;width:10rem"> <span id="tl-j-anzeige" class="wert"></span></label>
+        <label>Lautstärke: <input type="range" id="tl-l" min="1" max="3" step="1" value="2" style="vertical-align:middle;width:7rem"> <span id="tl-l-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="tl-mount"></div>
+      <div class="th-bilanz" id="tl-bilanz"></div>
+      <div id="tl-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Fünf Wege, ein Ziel</span>
+      <table class="sn-tabelle">
+        <tr><th>Jahr</th><th>Erfindung</th><th>Was sich im Takt des Schalls ändert</th></tr>
+        <tr><td>1861</td><td>Kontakt (Philipp Reis)</td><td>Der Strom geht an und aus.</td></tr>
+        <tr><td>1876</td><td>Spule und Magnet (Alexander Graham Bell)</td><td>Das Magnetfeld: Es entsteht eine Spannung.</td></tr>
+        <tr><td>1878</td><td>Kohlemikrofon (David Edward Hughes und andere)</td><td>Der Widerstand, denn Kohlestücke werden zusammengedrückt.</td></tr>
+        <tr><td>1916</td><td>Kondensatormikrofon (Edward C. Wente)</td><td>Der Abstand zweier geladener Platten und damit die Spannung.</td></tr>
+        <tr><td>heute</td><td>Mikrofon auf einem Chip</td><td>Wie 1916, nur 1 mm groß, mit Wandler in Zahlen.</td></tr>
+      </table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgedacht — warum das Kohlemikrofon siegte</span>
+      Bells Spule gibt nur so viel Energie ab, wie der Schall mitbringt. Das ist sehr wenig, und nach einigen Kilometern Leitung hört man nichts mehr. Im Kohlemikrofon liefert eine Batterie die Energie, der Schall ändert nur den Widerstand und steuert so den Strom. Das Signal war viel stärker. Deshalb steckte es etwa hundert Jahre lang in fast jedem Telefon.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein starkes Signal ist noch kein gutes</span>
+      Der Kontakt von 1861 liefert ein kräftiges Signal, aber nur „an“ oder „aus“. Wie hoch ein Ton ist, kommt an. Wie laut er ist und wie er klingt, geht verloren. Eine gute Wandlung erhält die Form der Kurve.
+    </div>
+    <div class="quiz" id="quiz-telefon"></div>
+  </section>
+
+  <!-- 3. Der Touchscreen: ein Feld sucht den Finger -->
+  <section class="card" id="sec-touch">
+    <h2>3. Der Touchscreen: ein Feld sucht den Finger</h2>
+    <p>Unter dem Glas eines <span class="term">Touchscreens</span> liegt ein Gitter aus feinen, durchsichtigen Leiterbahnen. Zwischen ihnen besteht ein elektrisches Feld. Dein Finger leitet und zieht einen Teil des Felds an sich. Dadurch ändert sich das Signal der Bahnen in seiner Nähe. Hier liegen die Bahnen 5 mm auseinander. Trotzdem findet das Gerät den Finger auf einen halben Millimeter genau. Wie geht das? x und y sind die Abstände der Berührung vom linken und vom unteren Rand in Millimetern.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>x: <input type="range" id="to-x" min="10" max="40" step="0.5" value="23.5" style="vertical-align:middle;width:11rem"> <span id="to-x-anzeige" class="wert farbe-blau"></span></label>
+        <label>y: <input type="range" id="to-y" min="10" max="70" step="0.5" value="42" style="vertical-align:middle;width:11rem"> <span id="to-y-anzeige" class="wert farbe-blau"></span></label>
+        <label>Berührung:
+          <select id="to-o" class="eingabe" style="padding:0.4rem">
+            <option value="finger" selected>Finger</option>
+            <option value="stift">leitender Eingabestift</option>
+            <option value="handschuh">dicker Handschuh</option>
+            <option value="kunststoff">Kunststoffstift</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="to-mount"></div>
+      <div class="th-bilanz" id="to-bilanz"></div>
+      <div id="to-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Genauer als das Gitter</span>
+      <div class="formula-block">x = <span class="bruch"><span class="z">Summe aus Ort · Signal</span><span class="n">Summe der Signale</span></span></div>
+      Mehrere Bahnen spüren denselben Finger, die nächste am stärksten. Jede Bahn zählt so viel, wie ihr Signal stark ist. Das nennt man ein gewichtetes Mittel. Erst wenn ein Signal über der Schwelle liegt, gilt es als Berührung.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zwischen zwei Bahnen</span>
+      Drei Bahnen melden etwas: bei 20 mm 50, bei 25 mm 100, bei 30 mm 50. Dann ist x = (20 · 50 + 25 · 100 + 30 · 50) : 200 = 5000 : 200 = 25 mm. Melden sie dagegen 70, 80 und 30 und die Bahn bei 15 mm noch 20, ist x = (15 · 20 + 20 · 70 + 25 · 80 + 30 · 30) : 200 = 4600 : 200 = 23 mm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Druck zählt nicht</span>
+      Ein solcher Touchscreen spürt keine Kraft. Er braucht etwas Leitendes in der Nähe. Ein Kunststoffstift leitet nicht: Du kannst drücken, so fest du willst. Auch ein dicker Handschuh hält den Finger zu weit weg.
+    </div>
+    <div class="quiz" id="quiz-touch"></div>
+  </section>
+
+  <!-- 4. Die Kamera: Licht wird gezählt -->
+  <section class="card" id="sec-kamera">
+    <h2>4. Die Kamera: Licht wird gezählt</h2>
+    <p>Hinter der Linse einer <span class="term">Kamera</span> sitzt ein Chip (je nach Bauart CCD- oder CMOS-Sensor genannt) mit Millionen winziger Felder, den <span class="term">Pixeln</span>. Wie im Fotowiderstand nimmt das Silizium Licht auf und löst dabei Elektronen. Jedes Pixel sammelt seine Elektronen, solange belichtet wird. Diese Zeit heißt Belichtungszeit t, gemessen in Millisekunden (ms). Danach wird gezählt: Kein Elektron gibt die Zahl 0 (schwarz), ein volles Pixel die Zahl 255 (weiß). Hier ist ein Pixel bei 10.000 Elektronen voll. Ändere Pixelzahl und Belichtungszeit. Wann erkennt man das Haus, den Berg und die Sonne?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Pixel: <input type="range" id="ka-p" min="0" max="3" step="1" value="2" style="vertical-align:middle;width:7rem"> <span id="ka-p-anzeige" class="wert"></span></label>
+        <label>Belichtungszeit: <input type="range" id="ka-t" min="0" max="6" step="1" value="3" style="vertical-align:middle;width:9rem"> <span id="ka-t-anzeige" class="wert farbe-orange"></span></label>
+        <label>Gezählt wird:
+          <select id="ka-o" class="eingabe" style="padding:0.4rem">
+            <option value="himmel" selected>im Himmel</option>
+            <option value="sonne">in der Sonne</option>
+            <option value="berg">im Berg</option>
+            <option value="haus">im Haus</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="ka-mount"></div>
+      <div class="th-bilanz" id="ka-bilanz"></div>
+      <div id="ka-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Ein Bild aus Zahlen</span>
+      <div class="formula-block">Elektronen = Elektronen je ms · Belichtungszeit</div>
+      Aus der Zahl der Elektronen wird eine Zahl von 0 bis 255, das sind 8 Bit. Mehr Pixel zeigen feinere Einzelheiten. Farben sieht der Chip nicht: Über den Pixeln liegen rote, grüne und blaue Filter, und aus drei Helligkeiten wird eine Farbe.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie groß ist ein Foto?</span>
+      Ein Foto mit 4000 · 3000 Pixeln hat 12.000.000 Pixel, also 12 Megapixel. Für jedes Pixel speichert man drei Zahlen zu je 1 Byte: 36.000.000 Byte = 36 MB. Die Datei auf dem Handy ist viel kleiner, weil ein Programm ähnliche Nachbarpixel zusammenfasst.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — was voll ist, ist verloren</span>
+      Ist ein Pixel voll, macht mehr Licht es nicht heller: Sonne und helle Wolke werden beide 255. Später am Computer lässt sich das nicht mehr trennen. Bei zu kurzer Belichtung sind dagegen im Dunkeln fast alle Zahlen 0. Mehr Pixel helfen gegen beides nicht.
+    </div>
+    <div class="quiz" id="quiz-kamera"></div>
+  </section>
+
+  <!-- 5. Der Lagesensor: eine Masse an Federn -->
+  <section class="card" id="sec-beschleunigung">
+    <h2>5. Der Lagesensor: eine Masse an Federn</h2>
+    <p>Woher weiß ein Smartphone, dass du es quer hältst? In einem Chip hängt ein winziges Stück Silizium zwischen Federn. Seine Masse m ist hier 1 mg. Die Gewichtskraft F<sub>G</sub> = m · g (g = 9,81 N/kg) zieht es nach unten, bis die Federn dagegenhalten. Hier geben die Federn 1 µm nach für jedes Mikronewton (1 µN = 0,000001 N). Gemessen wird die Verschiebung s, einmal längs der kurzen und einmal längs der langen Kante des Geräts. So findet das Smartphone seine <span class="term">Lage</span>: Es merkt, wo unten ist. Drehe es, und lass es auch einmal fallen.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Drehung: <input type="range" id="ne-w" min="0" max="90" step="5" value="20" style="vertical-align:middle;width:14rem"> <span id="ne-w-anzeige" class="wert farbe-orange"></span></label>
+        <label>Das Smartphone:
+          <select id="ne-o" class="eingabe" style="padding:0.4rem">
+            <option value="ruht" selected>wird gehalten</option>
+            <option value="faellt">fällt frei</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="ne-mount"></div>
+      <div class="th-bilanz" id="ne-bilanz"></div>
+      <div id="ne-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Lage- und Beschleunigungssensor</span>
+      <div class="formula-block">s = <span class="bruch"><span class="z">F</span><span class="n">D</span></span></div>
+      D ist die Federkonstante: wie viel Kraft man je Meter Dehnung braucht. Aus der Verschiebung s folgt die Kraft F. Wird das Gerät geschüttelt, kommt die Kraft F = m · a dazu. Deshalb kann derselbe Sensor Schritte zählen, Stöße melden und im Auto den Airbag auslösen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Aufprall</span>
+      Bei einem Aufprall wird ein Auto mit a = 300 m/s² gebremst. Die Masse im Sensor drückt dann mit F = m · a = 0,000001 kg · 300 m/s² = 0,0003 N = 300 µN gegen ihre Federn. Mit D = 10 N/m = 10 µN je µm verschiebt sie sich um s = 300 : 10 = 30 µm. Härtere Federn braucht man hier, damit die Masse nicht anstößt.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — im freien Fall zeigt er null</span>
+      Beim Fallen wirkt die Gewichtskraft weiter. Aber Gehäuse und Masse fallen gleich schnell, und die Federn werden nicht mehr gedehnt. Der Sensor spürt also nicht die Gewichtskraft selbst, sondern nur, was die Federn halten müssen.
+    </div>
+    <div class="quiz" id="quiz-beschleunigung"></div>
+  </section>
+
+  <!-- 6. Das Wetter im Blick -->
+  <section class="card" id="sec-wetter">
+    <h2>6. Das Wetter im Blick</h2>
+    <p>Eine <span class="term">Wetterstation</span> misst rund um die Uhr. Die Temperatur ϑ (in °C) misst ein Widerstand aus Platin. Den Luftdruck p (in Hektopascal, hPa) misst eine dünne Membran, die sich durchbiegt. Den Regen zählt eine kleine Wippe: Nach jedem Zehntelmillimeter Regen ist sie voll, kippt und schließt einen Kontakt. Hier sind die Messwerte eines Tages, an dem eine Kaltfront durchzieht, also kalte Luft die warme verdrängt. Geh durch den Tag. Woran erkennst du, wann die Front da ist?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Uhrzeit: <input type="range" id="wt-t" min="0" max="24" step="1" value="14" style="vertical-align:middle;width:18rem"> <span id="wt-t-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="wt-mount"></div>
+      <div class="th-bilanz" id="wt-bilanz"></div>
+      <div id="wt-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Mehrere Sensoren zusammen</span>
+      1 mm Regen heißt: Auf jeden Quadratmeter ist 1 l Wasser gefallen. Ein Sensor allein sagt wenig: Kühler wird es auch am Abend. Fallen aber die Temperatur, steigt der Druck wieder und regnet es, alles innerhalb von zwei Stunden, dann ist eine Kaltfront durchgezogen. Aus vielen Stationen rechnen Computer die Vorhersage.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Regen auf dem Dach</span>
+      Die Wippe kippt in einer Stunde 58-mal. Das sind 58 · 0,1 mm = 5,8 mm Regen, also 5,8 l auf jeden Quadratmeter. Auf ein Dach mit 120 m² Grundfläche fallen 5,8 · 120 = 696 l, fast 700 Liter in einer Stunde.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein Druck hat zwei Gründe</span>
+      Ein Smartphone mit Drucksensor misst auch Höhen: Je 8 m weiter oben sinkt der Druck um etwa 1 hPa. Kommt aber ein Tief, sinkt er genauso. Das Gerät meldet dann eine Höhe, obwohl es auf dem Tisch liegt. Vor einer Wanderung stellt man den Höhenmesser deshalb neu ein.
+    </div>
+    <div class="quiz" id="quiz-wetter"></div>
+  </section>
+
+  <!-- 7. Die Einparkhilfe: auf das Echo warten -->
+  <section class="card" id="sec-abstand">
+    <h2>7. Die Einparkhilfe: auf das Echo warten</h2>
+    <p>Im Stoßfänger sitzen kleine Ultraschallsensoren. Jeder ruft kurz, für dich unhörbar, und lauscht auf das <span class="term">Echo</span>. Schall läuft in Luft in jeder Sekunde 343 m weit: v = 343 m/s. Je länger das Echo braucht, desto weiter weg ist die Wand. Gemessen wird nur die Laufzeit t vom Ruf bis zum Echo, in Millisekunden. Daraus wird der Abstand s berechnet. Stell den Abstand ein und verfolge den Schall.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Abstand: <input type="range" id="ab-s" min="0.2" max="2.5" step="0.1" value="1.2" style="vertical-align:middle;width:11rem"> <span id="ab-s-anzeige" class="wert farbe-violett"></span></label>
+        <label>Der Schall ist unterwegs: <input type="range" id="ab-t" min="0" max="100" step="1" value="60" style="vertical-align:middle;width:14rem"> <span id="ab-t-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="ab-mount"></div>
+      <div class="th-bilanz" id="ab-bilanz"></div>
+      <div id="ab-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Abstand aus der Laufzeit</span>
+      <div class="formula-block">s = <span class="bruch"><span class="z">v · t</span><span class="n">2</span></span></div>
+      Geteilt durch 2, weil der Schall hin und zurück läuft. Genauso arbeiten Fledermäuse, das Echolot auf Schiffen (im Wasser mit 1500 m/s) und Abstandssensoren mit Licht (300.000 km/s).
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — das Auto davor</span>
+      Das Echo kommt nach 5 ms zurück. In dieser Zeit ist der Schall 343 m/s · 0,005 s = 1,715 m weit gelaufen, hin und zurück. Der Abstand ist die Hälfte: s ≈ 0,86 m.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — was der Sensor nicht hört</span>
+      Ein dünner Pfahl, ein Maschendraht oder eine schräge Fläche werfen wenig oder gar kein Echo zum Sensor zurück. Dann bleibt es still, und das heißt nicht, dass nichts da ist. Auch eine Schneeschicht auf dem Sensor macht ihn taub.
+    </div>
+    <div class="quiz" id="quiz-abstand"></div>
+  </section>
+
+  <!-- 8. Der Rauchmelder: Wann soll er Alarm schlagen? -->
+  <section class="card" id="sec-alarm">
+    <h2>8. Der Rauchmelder: Wann soll er Alarm schlagen?</h2>
+    <p>In einem <span class="term">Rauchmelder</span> blinkt eine Lampe in eine dunkle Kammer. Der Lichtsensor sitzt so, dass er sie nicht direkt sieht. Erst wenn Rauch in die Kammer zieht, wird Licht zu ihm gestreut, und sein Signal steigt. Wasserdampf und Staub streuen aber auch. Jeder Punkt im Bild ist ein Ereignis mit seinem höchsten Signal (Skala von 0 bis 100): oben 50 harmlose, unten 20 echte Brände. Die Daten sind erfunden, aber typisch. Wo liegt die beste <span class="term">Schwelle</span>?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Schwelle: <input type="range" id="al-s" min="5" max="95" step="1" value="40" style="vertical-align:middle;width:16rem"> <span id="al-s-anzeige" class="wert farbe-rot"></span></label>
+        <label>Melder:
+          <select id="al-m" class="eingabe" style="padding:0.4rem">
+            <option value="rauch" selected>nur Rauch</option>
+            <option value="beides">Rauch und Wärme zusammen</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="al-mount"></div>
+      <div class="th-bilanz" id="al-bilanz"></div>
+      <div id="al-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Zwei Fehler, eine Schwelle</span>
+      <span class="term">Fehlalarm</span>: Alarm ohne Gefahr. <span class="term">Übersehen</span>: Gefahr ohne Alarm. Eine tiefere Schwelle übersieht weniger und meldet öfter falsch, eine höhere umgekehrt. Beide Fehler zugleich werden nur kleiner, wenn der Sensor besser unterscheidet, zum Beispiel weil er zwei Größen misst.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgedacht — welcher Fehler ist schlimmer?</span>
+      Übersieht der Melder nachts einen Brand, ersticken Menschen im Schlaf, denn im Schlaf riecht man nichts. Ein Fehlalarm kostet nur Nerven. Deshalb liegt die Schwelle tief. Zu tief darf sie aber auch nicht liegen: Nach dem fünften Fehlalarm nimmt jemand die Batterie heraus, und dann schützt der Melder niemanden mehr.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — kein Alarm heißt nicht „keine Gefahr“</span>
+      Kohlenmonoxid aus einer defekten Heizung ist giftig und unsichtbar. Es streut kein Licht, ein Rauchmelder bemerkt es nicht. Jeder Sensor warnt nur vor der Größe, für die er gebaut ist. Im Notfall gilt: raus, Türen zu, 112 wählen.
+    </div>
+    <div class="quiz" id="quiz-alarm"></div>
+  </section>
+
+  <!-- 9. Einen Sensor erforschen und vorstellen -->
+  <section class="card" id="sec-vorstellen">
+    <h2>9. Einen Sensor erforschen und vorstellen</h2>
+    <p>Jetzt bist du dran: Such dir einen Sensor, <span class="term">recherchiere</span> und stell ihn vor. Ein Steckbrief mit fünf Fragen hilft dir, denn die Fragen sind die Glieder der Signalkette. Wähle ein Gerät und überlege zu jeder Frage erst selbst, bevor du die Antwort aufdeckst.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Gerät:
+          <select id="vo-g" class="eingabe" style="padding:0.4rem">
+            <option value="airbag" selected>Airbag</option>
+            <option value="puls">Pulsuhr</option>
+            <option value="regen">Scheibenwischer mit Regensensor</option>
+            <option value="tacho">Fahrradtacho</option>
+            <option value="finger">Fingerabdruck am Smartphone</option>
+          </select>
+        </label>
+        <label>Antworten: <input type="range" id="vo-n" min="0" max="5" step="1" value="1" style="vertical-align:middle;width:9rem"> <span id="vo-n-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="vo-mount"></div>
+      <div class="th-bilanz" id="vo-bilanz"></div>
+      <div id="vo-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">So wird eine Recherche gut</span>
+      <ul>
+        <li><strong>Eingrenzen:</strong> eine Frage, zum Beispiel „Wie merkt die Pulsuhr meinen Herzschlag?“</li>
+        <li><strong>Zwei unabhängige Quellen:</strong> etwa das Schulbuch und eine Seite der Physikalisch-Technischen Bundesanstalt. Werbung des Herstellers zählt nicht als unabhängig.</li>
+        <li><strong>Prüfen:</strong> Wer schreibt das, wann, und was will die Person erreichen?</li>
+        <li><strong>Vorstellen:</strong> mit einem eigenen Bild der Signalkette, in eigenen Worten, mit Quellen. Am besten zeigst du den Sensor in einem kleinen Versuch.</li>
+      </ul>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Beispiel — ein Vortrag in vier Sätzen</span>
+      „Der Scheibenwischer meines Autos merkt selbst, dass es regnet. Eine Leuchtdiode schickt Licht schräg in die Scheibe, und bei trockenem Glas kommt fast alles zum Sensor zurück. Auf einem Tropfen tritt ein Teil des Lichts nach außen, das Signal wird kleiner. Sinkt es unter eine Schwelle, läuft der Wischer, und je kleiner es ist, desto schneller.“
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Sensoren sammeln auch Daten über dich</span>
+      Mikrofon, Kamera, Standort und Puls verraten viel über einen Menschen. Eine Taschenlampen-App braucht kein Mikrofon. Sieh in den Einstellungen nach, welche App welchen Sensor benutzen darf, und schalte ab, was nicht nötig ist. Auch das gehört in einen guten Vortrag.
+    </div>
+    <div class="hinweis-box">
+      💡 <strong>Rechercheauftrag.</strong> Wähle einen Sensor, der auf dieser Seite nicht erklärt ist, zum Beispiel: GPS-Empfänger, Magnetfeldsensor (Kompass), Feuchtesensor, Bewegungsmelder, Drehzahlsensor am Rad (ABS), Blutzuckersensor. Beantworte die fünf Fragen des Steckbriefs und dazu: Was kann den Sensor täuschen? Plane, wenn es geht, einen Versuch: Mit einer App für Messwerte kannst du die Sensoren deines Smartphones direkt ablesen.
+    </div>
+    <div class="quiz" id="quiz-vorstellen"></div>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>10. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="sinne.html">Thema 1 „Erweiterung der menschlichen Sinne“</a> — Signalkette, Schwelle und Bits.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-9/spannung-und-induktion/induktion.html#sec-induktion">Induktion</a> aus der Klasse 9 — die Spule im Mikrofon bewegt sich am Magneten.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-gewichtskraft">Gewichtskraft</a> und <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-kraft-bewegung">F = m · a</a> aus der Klasse 8 — im Lagesensor.</li>
+      <li><strong>Baut auf:</strong> <a href="../energiebilanzen/energieformen.html#sec-spannenergie">Federkonstante</a> aus der Einheit „Energiebilanzen und Wirkungsgrade“.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../klasse-9/kosmos-und-forschung/universum.html#sec-vorstellen">Recherchieren und Vorstellen</a> — dieselben Regeln wie bei den Forschungsthemen der Klasse 9.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../../mathematik/mss13/01-wahrscheinlichkeitsrechnung/08-testen-von-hypothesen/index.html">Testen von Hypothesen</a> — in der Oberstufe rechnet man mit denselben zwei Fehlern wie beim Rauchmelder.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>11. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Frequenz und Hörbereiche, Signalkette, Heißleiter, Spannungsteiler, Schwelle, Bits und Abtasten; Mikrofon, Touchscreen, Kamera, Beschleunigungssensor, Wetterstation, Abstand mit Ultraschall und Alarmschwellen — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Der optionale Abschnitt zur Waage steht gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>12. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-mikrofon">Ich kann erklären, wie ein Mikrofon mit Induktion Schall in eine Spannung wandelt.</li>
+      <li data-abschnitt="sec-telefon">Ich kann die Entwicklung des Mikrofons vom ersten Telefon bis heute beschreiben.</li>
+      <li data-abschnitt="sec-touch">Ich kann erklären, wie ein Touchscreen mit dem elektrischen Feld den Finger findet.</li>
+      <li data-abschnitt="sec-kamera">Ich kann erklären, wie in einer Kamera aus Licht ein Bild aus Zahlen wird.</li>
+      <li data-abschnitt="sec-beschleunigung">Ich kann erklären, woran ein Smartphone seine Lage erkennt.</li>
+      <li data-abschnitt="sec-wetter">Ich kann Messwerte einer Wetterstation deuten.</li>
+      <li data-abschnitt="sec-abstand">Ich kann aus der Laufzeit eines Echos einen Abstand berechnen.</li>
+      <li data-abschnitt="sec-alarm">Ich kann abwägen, wie empfindlich ein Warnsensor sein soll.</li>
+      <li data-abschnitt="sec-vorstellen">Ich kann zu einem Sensor recherchieren und ihn vorstellen.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="anwendungen-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Sensoren im Alltag</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="anwendungen.js?v=1"></script>
+</body>
+</html>

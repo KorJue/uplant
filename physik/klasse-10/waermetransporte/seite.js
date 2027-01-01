@@ -136,7 +136,7 @@ export function mountQuizze(quizze) {
 // dahinter darf stehen (auch „cm3“ statt „cm³“, „Grad C“ statt „°C“) — sie wird nicht umgerechnet:
 // Gefragt ist immer in der Einheit, die neben dem Feld oder in der Aufgabe steht.
 // Einheiten der Wärmelehre, die hinter einer Zahl stehen dürfen — auch ohne Hochzeichen („W/m2“, „W/(m2K)“).
-const EINHEIT = /^(?:J|kJ|MJ|GJ|Wh|kWh|MWh|W|kW|MW|°C|K|°|kg|g|t|l|Liter|m|cm|mm|m²|m2|m³|m3|s|min|h|d|a|%|J\/K|kJ\/K|N|bar|€|ct)$|^(?:W\/m²|W\/m2|W\/\(?m·?K\)?|W\/\(?m(?:²|2)·?K\)?|k?J\/\(?kg·?K\)?|kWh\/a|-?mal|Stunden|Minuten|Sekunden|Tage|Grad|Möglichkeiten|Euro)$/;
+const EINHEIT = /^(?:K\/W|W\/K|J|kJ|MJ|GJ|Wh|kWh|MWh|W|kW|MW|°C|K|°|kg|g|t|l|Liter|m|cm|mm|m²|m2|m³|m3|s|min|h|d|a|%|J\/K|kJ\/K|N|bar|€|ct)$|^(?:W\/m²|W\/m2|W\/\(?m·?K\)?|W\/\(?m(?:²|2)·?K\)?|k?J\/\(?kg·?K\)?|kWh\/a|-?mal|Stunden|Minuten|Sekunden|Tage|Grad|Möglichkeiten|Euro)$/;
 export function parseZahl(raw) {
   if (raw == null) return NaN;
   const s = String(raw).trim().replace(/\s/g, "").replace(/−/g, "-").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
