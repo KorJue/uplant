@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wie entsteht Schall?</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 7</a><span class="sep">/</span>
+  <a href="index.html">Akustische Phänomene</a><span class="sep">/</span>
+  1. Wie entsteht Schall?
+</nav>
+<header class="page-header">
+  <h1>Wie entsteht Schall?</h1>
+  <p>Ein Selbstlernpfad: Warum ein Lineal summt, was laut und leise, hoch und tief unterscheidet und woran man einen Ton von einem Geräusch erkennt — mit beweglichen Bildern, Tönen zum Anhören, Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Schall umgibt dich überall: Stimmen, Musik, Regen, der Gong in der Schule. Woher kommt er? Auf dieser Seite machst du sichtbar, was dein Auge nicht sieht. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>erklären, dass Schall durch <span class="term">Schwingungen</span> entsteht</li>
+      <li>einen Versuch planen, bei dem du nur eine Größe änderst, und ein <span class="term">Protokoll</span> schreiben</li>
+      <li>ein <span class="term">Schwingungsbild</span> lesen und aus der <span class="term">Amplitude</span> auf die Lautstärke schließen</li>
+      <li>die <span class="term">Frequenz</span> berechnen und mit ihr die Tonhöhe vergleichen</li>
+      <li>vorhersagen, wie eine kürzere, straffere oder dickere Saite klingt</li>
+      <li><span class="term">Ton, Klang, Geräusch und Knall</span> am Schwingungsbild unterscheiden</li>
+      <li>sagen, was bei Stimme und Instrumenten schwingt <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus der Mathematik <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html">proportionale und antiproportionale Zuordnungen</a> und das Umrechnen von <a href="../../../mathematik/grundwissen-5-10/01-groessen-und-rechnen/01-natuerliche-zahlen-und-groessen/index.html">Größen</a>.</p>
+  </section>
+
+  <!-- 1. Schall entsteht durch Schwingungen -->
+  <section class="card" id="sec-schwingung">
+    <h2>1. Schall entsteht durch Schwingungen</h2>
+    <p>Halte ein Lineal an der Tischkante fest und zupfe es an: Es summt. Lege die Hand auf einen Lautsprecher, aus dem Musik kommt: Er zittert. Überall, wo Schall entsteht, bewegt sich etwas schnell hin und her. Eine solche Bewegung heißt <span class="term">Schwingung</span>, und der Körper, der schwingt, heißt <span class="term">Schallquelle</span>. Für das Auge ist das zu schnell, deshalb siehst du hier eine Zeitlupe. Die Zeit wird in Millisekunden (ms) gemessen: 1000 ms sind 1 s. Die <span class="term">Auslenkung</span> sagt, wie weit der Körper gerade von seiner <span class="term">Ruhelage</span> entfernt ist. Wähle eine Schallquelle und schiebe die Zeit.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Schallquelle: <select id="sw-q"><option value="lineal">Lineal an der Tischkante</option><option value="saite">Gitarrensaite</option><option value="lautsprecher">Membran eines Lautsprechers</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Zeit seit dem Loslassen: <input type="range" id="sw-t" min="0" max="40" step="1" value="4" style="vertical-align:middle;width:18rem"> <span id="sw-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="sw-mount"></div>
+      <div class="th-bilanz" id="sw-bilanz"></div>
+      <div id="sw-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Schwingung</span>
+      Alles, was Schall erzeugt, schwingt. Bei einer Schwingung bewegt sich ein Körper <strong>immer wieder hin und her durch seine Ruhelage</strong>. Einmal hin und wieder zurück ist <strong>eine</strong> Schwingung. Hält man den Körper fest, hört die Schwingung auf, und es ist still.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wie oft schwingt das Lineal in einer Sekunde?</span>
+      Eine Schwingung des Lineals dauert 50 ms. In einer Sekunde, also in 1000 ms, passen 1000 : 50 = 20 Schwingungen hinein. So schnell kann kein Auge folgen: Du siehst nur einen verschwommenen Fächer.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — einmal hin ist nur eine halbe Schwingung</span>
+      Zählen darf man erst weiter, wenn der Körper wieder dort ist, wo er angefangen hat, und sich in dieselbe Richtung bewegt. Vom höchsten bis zum tiefsten Punkt ist es erst die Hälfte.
+    </div>
+    <p class="hinweis-box">💡 Mache Schwingungen sichtbar: Streue Reis auf eine Trommel und schlage daneben auf einen Topf. Tauche eine angeschlagene Stimmgabel in Wasser: Es spritzt. Lege zwei Finger an deinen Kehlkopf und summe.</p>
+    <div class="quiz" id="quiz-schwingung"></div>
+  </section>
+
+  <!-- 2. Ein Versuch und sein Protokoll -->
+  <section class="card" id="sec-versuch">
+    <h2>2. Ein Versuch und sein Protokoll</h2>
+    <p>Wovon hängt es ab, ob das Lineal hoch oder tief klingt, laut oder leise? Das findet man mit einem Versuch heraus. Zwei Dinge kannst du verändern: den <span class="term">Überstand</span>, also wie viele Zentimeter über die Tischkante ragen, und wie weit du die Spitze herunterdrückst. Ein Zeitlupenvideo zählt die Schwingungen in einer Sekunde. Wähle zuerst deine Frage. Stelle dann zwei Messungen so ein, dass sie die Frage beantworten.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Frage: <select id="vs-f"><option value="ton">Wovon hängt ab, wie hoch das Lineal klingt?</option><option value="laut">Wovon hängt ab, wie laut das Lineal klingt?</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Messung 1, Überstand: <input type="range" id="vs-l1" min="6" max="20" step="2" value="16" style="vertical-align:middle;width:9rem"> <span id="vs-l1-anzeige" class="wert farbe-blau"></span></label>
+        <label>heruntergedrückt: <select id="vs-a1"><option value="5">5 mm</option><option value="10">10 mm</option><option value="20">20 mm</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Messung 2, Überstand: <input type="range" id="vs-l2" min="6" max="20" step="2" value="10" style="vertical-align:middle;width:9rem"> <span id="vs-l2-anzeige" class="wert farbe-orange"></span></label>
+        <label>heruntergedrückt: <select id="vs-a2"><option value="5">5 mm</option><option value="10">10 mm</option><option value="20">20 mm</option></select></label>
+      </div>
+      <div class="th-wrap" id="vs-mount"></div>
+      <div class="th-bilanz" id="vs-bilanz"></div>
+      <div id="vs-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Ein guter Versuch</span>
+      Verändere immer nur <strong>eine</strong> Größe und lasse alles andere gleich. Nur dann weißt du, woran es lag. Ins <span class="term">Protokoll</span> gehören fünf Teile in dieser Reihenfolge:<ol><li><strong>Frage</strong>: Was will ich wissen?</li><li><strong>Material</strong> und Skizze: Was brauche ich?</li><li><strong>Durchführung</strong>: Was tue ich?</li><li><strong>Beobachtung</strong> und Messwerte: Was sehe, höre und messe ich?</li><li><strong>Auswertung</strong>: Was ist die Antwort auf meine Frage?</li></ol>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Ein Beispiel für ein Protokoll</span>
+      <strong>Frage:</strong> Wovon hängt ab, wie hoch das Lineal klingt?<br><strong>Material:</strong> Stahllineal, Tisch, Handy mit Zeitlupe<br><strong>Durchführung:</strong> Ich lasse das Lineal 20 cm über die Tischkante ragen, drücke die Spitze 10 mm herunter und lasse los. Dann wiederhole ich das mit 10 cm.<br><strong>Beobachtung:</strong> Bei 20 cm sind es 20 Schwingungen in einer Sekunde, der Ton ist sehr tief. Bei 10 cm sind es 80, der Ton ist höher.<br><strong>Auswertung:</strong> Je kürzer das schwingende Stück, desto schneller schwingt es und desto höher klingt es.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — beobachten und erklären sind zweierlei</span>
+      „Der Ton wird höher“ ist eine Beobachtung, das hören alle. „Weil das kurze Stück schneller schwingt“ ist schon eine Erklärung und gehört in die Auswertung.
+    </div>
+    <div class="quiz" id="quiz-versuch"></div>
+  </section>
+
+  <!-- 3. Schwingungsbild und Amplitude -->
+  <section class="card" id="sec-amplitude">
+    <h2>3. Schwingungsbild und Amplitude</h2>
+    <p>Eine Stimmgabel bekommt eine feine Schreibspitze. Zieht man eine berußte Glasplatte unter ihr weg, zeichnet sie ihre Bewegung selbst auf: ein <span class="term">Schwingungsbild</span>. Nach rechts läuft die Zeit, nach oben und unten die Auslenkung. Die größte Auslenkung heißt <span class="term">Amplitude</span>. Ziehe die Platte und schlage die Stimmgabel verschieden stark an.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Platte gezogen: <input type="range" id="am-t" min="0" max="10" step="0.5" value="6" style="vertical-align:middle;width:16rem"> <span id="am-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>So stark angeschlagen, Amplitude: <input type="range" id="am-a" min="0.1" max="0.5" step="0.1" value="0.3" style="vertical-align:middle;width:10rem"> <span id="am-a-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="am-mount"></div>
+      <div class="th-bilanz" id="am-bilanz"></div>
+      <div id="am-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Amplitude und Lautstärke</span>
+      Die <span class="term">Amplitude</span> ist die <strong>größte Auslenkung aus der Ruhelage</strong>. Je größer die Amplitude, desto <strong>lauter</strong> ist der Ton. Je kleiner sie ist, desto leiser ist er.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Amplitude ablesen</span>
+      Im Schwingungsbild liegt der höchste Punkt bei 0,4 mm über der Ruhelage und der tiefste bei 0,4 mm darunter. Die Amplitude ist 0,4 mm. Zwischen dem höchsten und dem tiefsten Punkt liegen 2 · 0,4 mm = 0,8 mm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das Schwingungsbild ist kein Weg durch den Raum</span>
+      Die Stimmgabel läuft nicht in Wellenlinien. Sie schwingt an derselben Stelle auf und ab. Die Wellenlinie entsteht erst, weil die Platte weitergezogen wird.
+    </div>
+    <p class="hinweis-box">💡 Heute braucht man keinen Ruß mehr: Apps zeigen das Schwingungsbild, das das Mikrofon des Handys aufnimmt. Sie heißen Oszilloskop.</p>
+    <div class="quiz" id="quiz-amplitude"></div>
+  </section>
+
+  <!-- 4. Frequenz und Tonhöhe -->
+  <section class="card" id="sec-frequenz">
+    <h2>4. Frequenz und Tonhöhe</h2>
+    <p>Die <span class="term">Frequenz</span> f sagt, wie oft etwas in einer Sekunde schwingt. Ihre Einheit ist das <span class="term">Hertz</span> (Hz), benannt nach dem Physiker Heinrich Hertz: 1 Hz heißt eine Schwingung in jeder Sekunde. Das Schwingungsbild zeigt nur 20 ms, das ist der fünfzigste Teil einer Sekunde. Zähle die Schwingungen und rechne hoch. Verändere dann die Amplitude: Was bleibt gleich?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Frequenz: <input type="range" id="fq-f" min="50" max="1000" step="50" value="200" style="vertical-align:middle;width:18rem"> <span id="fq-f-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Amplitude: <input type="range" id="fq-a" min="1" max="5" step="1" value="4" style="vertical-align:middle;width:9rem"> <span id="fq-a-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="fq-mount"></div>
+      <div class="th-bilanz" id="fq-bilanz"></div>
+      <div id="fq-text" class="event-result"></div>
+      <p class="ak-knopfzeile"><button type="button" class="btn" id="fq-hoeren">🔊 Ton anhören</button> <span>Kleine Lautsprecher geben Töne unter etwa 200 Hz kaum wieder. Nimm dafür Kopfhörer und stelle sie leise.</span></p>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Frequenz</span>
+      <div class="formula-block">Frequenz = <span class="bruch"><span class="z">Anzahl der Schwingungen</span><span class="n">Zeit in Sekunden</span></span></div>Je größer die Frequenz, desto <strong>höher</strong> ist der Ton. 1000 Hz sind 1 Kilohertz (1 kHz).
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — der Kammerton</span>
+      Eine Stimmgabel schwingt in 5 s genau 2200-mal. Ihre Frequenz ist 2200 : 5 = 440 Hz. Nach diesem Ton, dem Kammerton a, stimmt das Orchester seine Instrumente. Eine einzige Schwingung dauert 1000 ms : 440 ≈ 2,27 ms.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — laut ist nicht hoch</span>
+      Im Alltag sagt man „Dreh die Musik höher“ und meint lauter. In der Physik sind das zwei verschiedene Dinge: Die <strong>Amplitude</strong> bestimmt die Lautstärke, die <strong>Frequenz</strong> bestimmt die Tonhöhe. Man kann jede ändern, ohne die andere zu ändern.
+    </div>
+    <div class="quiz" id="quiz-frequenz"></div>
+  </section>
+
+  <!-- 5. Hohe und tiefe Töne auf einer Saite -->
+  <section class="card" id="sec-saite">
+    <h2>5. Hohe und tiefe Töne auf einer Saite</h2>
+    <p>Ein Monochord ist ein Holzkasten mit einer einzigen Saite. Ein Steg teilt ab, wie viel von ihr schwingt. Die ganze Saite ist 60 cm lang und schwingt mit 100 Hz. Verschiebe den Steg und miss die Frequenz. Danach spanne die Saite stärker, mit vier statt einem Gewichtsstück, oder nimm eine doppelt so dicke.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Schwingender Teil der Saite: <input type="range" id="sa-l" min="20" max="60" step="5" value="60" style="vertical-align:middle;width:16rem"> <span id="sa-l-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Gespannt mit: <select id="sa-w"><option value="1">einem Gewichtsstück</option><option value="4">vier Gewichtsstücken</option></select></label>
+        <label>Saite: <select id="sa-d"><option value="1">dünn</option><option value="2">doppelt so dick</option></select></label>
+      </div>
+      <div class="th-wrap" id="sa-mount"></div>
+      <div class="th-bilanz" id="sa-bilanz"></div>
+      <div id="sa-text" class="event-result"></div>
+      <p class="ak-knopfzeile"><button type="button" class="btn" id="sa-hoeren">🔊 Saite anhören</button></p>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Töne auf Saiten</span>
+      Eine Saite klingt <strong>höher</strong>, wenn sie <strong>kürzer</strong>, <strong>stärker gespannt</strong> oder <strong>dünner</strong> ist. Für die Länge gilt genau: halbe Länge, doppelte Frequenz; ein Drittel der Länge, dreifache Frequenz. Länge und Frequenz sind <span class="term">antiproportional</span>: Länge mal Frequenz ergibt immer dasselbe.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — welche Länge gibt 150 Hz?</span>
+      60 cm schwingen mit 100 Hz, das Produkt ist 60 · 100 = 6000. Für 150 Hz muss die Länge 6000 : 150 = 40 sein, also 40 cm. Probe: 40 · 150 = 6000. Man schiebt den Steg also um 20 cm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — lauter zupfen macht den Ton nicht höher</span>
+      Wer eine Saite stärker zupft, vergrößert die Amplitude: Der Ton wird lauter, bleibt aber derselbe. Für einen anderen Ton muss man Länge, Spannung oder Dicke ändern.
+    </div>
+    <p class="hinweis-box">💡 Ein Ton mit doppelter Frequenz klingt dem ersten sehr ähnlich. Musiker nennen den Abstand eine Oktave. Auf der Gitarre drückt man dafür die Saite genau in der Mitte, am zwölften Bund.</p>
+    <div class="quiz" id="quiz-saite"></div>
+  </section>
+
+  <!-- 6. Ton, Klang, Geräusch und Knall -->
+  <section class="card" id="sec-klang">
+    <h2>6. Ton, Klang, Geräusch und Knall</h2>
+    <p>Eine Stimmgabel, eine Geige, raschelndes Papier und ein platzender Ballon klingen ganz verschieden. Woran erkennt man das im Schwingungsbild? Prüfe, ob es sich <strong>wiederholt</strong>: Lege eine Kopie (orange gestrichelt) über das Bild und schiebe sie nach rechts, bis sie sich wieder deckt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Schallquelle: <select id="kl-q"><option value="ton">Stimmgabel</option><option value="klang">Geige</option><option value="geraeusch">raschelndes Papier</option><option value="knall">platzender Ballon</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Kopie verschoben um: <input type="range" id="kl-s" min="0" max="10" step="0.5" value="1.5" style="vertical-align:middle;width:16rem"> <span id="kl-s-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="kl-mount"></div>
+      <div class="th-bilanz" id="kl-bilanz"></div>
+      <div id="kl-text" class="event-result"></div>
+      <p class="ak-knopfzeile"><button type="button" class="btn" id="kl-hoeren">🔊 Anhören</button> <span>Stimmgabel und Geige spielt der Browser; Rascheln und Knall machst du besser selbst.</span></p>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Vier Arten von Schall</span>
+      <table class="ak-tabelle"><tr><th>Schall</th><th>Schwingungsbild</th><th>Beispiel</th></tr><tr><td>Ton</td><td>gleichmäßige Wellenlinie, wiederholt sich</td><td>Stimmgabel</td></tr><tr><td>Klang</td><td>Linie mit Zacken, wiederholt sich auch</td><td>Geige, Flöte, gesungenes „a“</td></tr><tr><td>Geräusch</td><td>unregelmäßig, wiederholt sich nie</td><td>Rascheln, Regen, Motor</td></tr><tr><td>Knall</td><td>ein plötzlicher, starker Ausschlag, der schnell abklingt</td><td>Ballon, Türschlag</td></tr></table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Frequenz eines Klangs</span>
+      Das Schwingungsbild der Geige wiederholt sich alle 5 ms. In eine Sekunde passen 1000 : 5 = 200 Wiederholungen, die Frequenz ist 200 Hz. Die kleinen Zacken dazwischen ändern daran nichts. Sie machen den Unterschied zwischen Geige und Stimmgabel: die <span class="term">Klangfarbe</span>.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein Klang ist nicht einfach „mehrere Töne nacheinander“</span>
+      In einem Klang stecken mehrere Töne <strong>gleichzeitig</strong>, die zueinander passen: der Grundton und höhere Töne mit der doppelten, dreifachen … Frequenz. Deshalb wiederholt sich das Bild im Takt des Grundtons.
+    </div>
+    <div class="quiz" id="quiz-klang"></div>
+  </section>
+
+  <!-- 7. Deine Stimme und die Musikinstrumente (optional) -->
+  <section class="card optional-teil" id="sec-instrumente">
+    <h2>7. Deine Stimme und die Musikinstrumente <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Ein Zusatz für Neugierige und für alle, die ein Instrument spielen. Du kannst ihn überspringen und mit den Übungsaufgaben weitermachen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>In einer Flöte schwingt nichts, was man sehen könnte: Es ist die <strong>Luft</strong> selbst. Bei der Panflöte ist jedes Rohr unten geschlossen. Bläst man über die Öffnung, schwingt die <span class="term">Luftsäule</span> darin. Wähle ein Rohr und vergleiche mit der Saite.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Rohr: <input type="range" id="pf-r" min="1" max="9" step="1" value="3" style="vertical-align:middle;width:14rem"> <span id="pf-r-anzeige" class="wert farbe-violett"></span></label>
+        </div>
+        <div class="th-wrap" id="pf-mount"></div>
+        <div class="th-bilanz" id="pf-bilanz"></div>
+        <div id="pf-text" class="event-result"></div>
+        <p class="ak-knopfzeile"><button type="button" class="btn" id="pf-hoeren">🔊 Rohr anhören</button></p>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Was in Instrumenten schwingt</span>
+        <table class="ak-tabelle"><tr><th>Instrument</th><th>Es schwingt</th><th>höherer Ton durch</th></tr><tr><td>Gitarre, Geige, Klavier</td><td>eine Saite</td><td>kürzere, straffere oder dünnere Saite</td></tr><tr><td>Flöte, Orgelpfeife, Trompete</td><td>eine Luftsäule</td><td>kürzere Luftsäule</td></tr><tr><td>Trommel, Pauke</td><td>ein gespanntes Fell</td><td>kleineres oder strafferes Fell</td></tr><tr><td>Xylofon, Triangel</td><td>ein Stab</td><td>kürzeren Stab</td></tr><tr><td>Stimme</td><td>die Stimmlippen im Kehlkopf</td><td>straffere Stimmlippen</td></tr></table>
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — das Rohr für 500 Hz</span>
+        Das 34 cm lange Rohr klingt mit 250 Hz, das Produkt ist 34 · 250 = 8500. Für 500 Hz braucht man 8500 : 500 = 17, also 17 cm: halb so lang, doppelt so hoch. Auch hier sind Länge und Frequenz antiproportional.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — die Zunge macht die Stimme nicht</span>
+        Den Ton erzeugen die Stimmlippen: Die Luft aus der Lunge drückt sie auf, und sie schlagen wieder zusammen, beim Sprechen meist 100- bis 300-mal in der Sekunde. Mund, Zunge und Lippen formen daraus Vokale und Konsonanten.
+      </div>
+      <div class="quiz" id="quiz-instrumente"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html">Zuordnungen</a> — Länge und Frequenz einer Saite sind antiproportional.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="schallausbreitung.html">Thema 2 „Wie breitet sich Schall aus?“</a> — wie die Schwingung zu deinem Ohr kommt.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-9/spannung-und-induktion/induktion.html#sec-generator">Generator</a> in der Klasse 9 — auch der Strom aus der Steckdose hat eine Frequenz: 50 Hz.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-10/sensoren/anwendungen.html#sec-mikrofon">Mikrofon</a> in der Klasse 10 — wie aus dem Schwingungsbild ein elektrisches Signal wird.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-10/praxis-und-forschung/grundlagen.html#sec-hypothese">Von der Hypothese zum Naturgesetz</a> in der Klasse 10 — wovon hängt ab, wie schnell ein Pendel schwingt?</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit, in ihrer Reihenfolge: Schwingung, Protokoll, Amplitude, Frequenz, Saite und Schallarten; Träger, Schallgeschwindigkeit, Echo und Absorption; Ohr, Hörbereiche, Schallpegel, Hörschutz und Lärmschutz — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Die optionalen Abschnitte stehen gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-schwingung">Ich kann erklären, dass Schall durch Schwingungen entsteht.</li>
+      <li data-abschnitt="sec-versuch">Ich kann einen Versuch planen, bei dem ich nur eine Größe ändere, und ein Protokoll schreiben.</li>
+      <li data-abschnitt="sec-amplitude">Ich kann ein Schwingungsbild lesen und aus der Amplitude auf die Lautstärke schließen.</li>
+      <li data-abschnitt="sec-frequenz">Ich kann die Frequenz berechnen und mit ihr die Tonhöhe vergleichen.</li>
+      <li data-abschnitt="sec-saite">Ich kann vorhersagen, wie eine kürzere, straffere oder dickere Saite klingt.</li>
+      <li data-abschnitt="sec-klang">Ich kann Ton, Klang, Geräusch und Knall am Schwingungsbild unterscheiden.</li>
+      <li data-abschnitt="sec-instrumente">Ich kann sagen, was bei Stimme und Instrumenten schwingt. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="schallentstehung-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Akustische Phänomene</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="schallentstehung.js?v=1"></script>
+</body>
+</html>

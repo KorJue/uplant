@@ -16,6 +16,8 @@ nach, bevor er etwas erfindet:
 | Körper (Klasse 8, fünf Seiten, Raumpunkte, Schrägbild, Netze, Zylinder) | `mathematik/klasse-8/koerper/` |
 | Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
 | Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt — ebenso je ein LK-Abschnitt in den Themen 1–6; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
+| Akustische Phänomene (Physik, Klasse 7, TF 1, drei Seiten: fünf Schallquellen in Zeitlupe, Lineal über der Tischkante mit fairem Vergleich und Protokoll, Stimmgabel, die ihr Schwingungsbild auf eine berußte Scheibe schreibt, Frequenz zum Abzählen, Saite mit Steg, vier Schwingungsbilder mit einer verschobenen Kopie, die sich deckt oder nicht; Wecker unter der Glasglocke, Luftteilchen mit wandernden Verdichtungen, Schallfront auf dem Schulhof, Wettlauf durch Luft, Wasser und Eisen, Echo, 100 Teile Schall an Wand, Teppich und Schaumstoff; Weg durch das Ohr mit dem Ort in der Hörschnecke, Hörbereiche auf einer Zehnerleiter, Schallpegel mit −6 dB und +3 dB, erlaubte Hördauer, Lärmschutz an Quelle, Weg und Empfänger mit 32 Kombinationen; optional Panflöte und Stimme, Resonanz und Richtungshören) | `physik/klasse-7/akustische-phaenomene/` |
+| Optische Phänomene an Grenzflächen (Physik, Klasse 7, TF 2, drei Seiten: Lampe, Buch und Auge mit einer Pappe dazwischen, Randstrahlen hinter einer Blende, Kern- und Halbschatten zweier Lampen, Lichtblitz um die Erde, zum Mond und zur Sonne, 100 Teile Licht an fünf Flächen mit Thermometer, Reflektor aus zwei Spiegeln, Spiegelbild von oben, Brechung mit Messpunkten und Kurve, Glasfaser mit Totalreflexion; Lochkamera mit unscharfer Mattscheibe, Sammellinse und Brennpunkt, Bildkonstruktion Strahl für Strahl, Augenmodell in Millimetern, das scharf stellt, Brille, Lupe über das Bild auf der Netzhaut; Prisma mit Blende, zweitem Prisma und Sammellinse, Gegenstände, Filter und Scheinwerfer aus drei Lichtanteilen, Zapfensignale für reines und gemischtes Gelb; optional Fernrohr und Himmelsblau) | `physik/klasse-7/optische-phaenomene/` |
 | Thermische Ausdehnung (Physik, Klasse 8, TF 3, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen, den Grenzen des Modells an Wasser und Gummi und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
 | Dynamische Prozesse (Physik, Klasse 8, TF 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm, zwei Skatern und einer Stahlscheibe, die im Magnetfeld abgelenkt wird; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug und einer Kiste, an der sich Kraft und Energie unterscheiden; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
 | Atombau und ionisierende Strahlung (Physik, Klasse 9, TF 5, zwei Seiten: Streuversuch mit Trefferquote (r_K : r_A)², Atom aus Protonen, Neutronen und Elektronen bauen, Zählrohr mit Nullrate und fünf schwankenden Messungen, Absorber für α, β und γ, Uran-Radium-Reihe Schritt für Schritt in der Nuklidkarte, 400 Kerne beim Münzwurfzerfall, Energiedosis und Äquivalenzdosis an Zellen mit dichter und lockerer Spur, Früh- und Spätschäden auf der Dosisleiter, Strahlenschutz mit 1 : d², vier Funde mit der Radiokarbonmethode datieren, Strahlen, die sich nur im Tumor kreuzen, und ein Rechercheauftrag; Kernspaltung mit Massendefekt und E = Δm · c² vor der Fusion, Kettenreaktion als Baum, Abklingen des Abfalls; optional die Nacht von Tschernobyl Schritt für Schritt und der Gewinnfaktor Q von JET, NIF und ITER) | `physik/klasse-9/atombau-und-strahlung/` |
@@ -254,7 +256,7 @@ Freigeschaltet wird auf der Startseite mit einem vierstelligen Code, der jeden M
   0 sind die Office-Tools.
 * **Eine neue Klasse eines Fachs** bekommt auf der Startseite einen Eintrag in `SECTIONS` mit
   `fach` und `klasse` (die Kennzahl Klasse × Fach rechnet die Seite daraus) und einen eigenen
-  Bereich: `<fach>-klasse-<n>` (bisher `physik-klasse-8`, `physik-klasse-9` mit 9 × 2 = 18 und `physik-klasse-10` mit 10 × 2 = 20; die Mathematik-Bereiche heißen aus
+  Bereich: `<fach>-klasse-<n>` (bisher `physik-klasse-7` mit 7 × 2 = 14, `physik-klasse-8`, `physik-klasse-9` mit 9 × 2 = 18 und `physik-klasse-10` mit 10 × 2 = 20; die Mathematik-Bereiche heißen aus
   Altbestand `klasse-8`, `mss11` …). Alle Menükarten **unterhalb** der Fach-Karte tragen dann
   diesen Bereich in `data-section`; die Fach-Karte auf der Startseite behält den Fach-Bereich.
 * **Keine Kennzahl doppelt:** Zwei Bereiche mit derselben Kennzahl hätten jeden Monat denselben
@@ -324,7 +326,8 @@ denen eine Abbildung beschriftet wird. `begriffe_kasten()` in `tools/arbeitsblat
 und bekommt dafür alle Lückentexte des Blatts in ihrer Reihenfolge; die Liste `begriffe` darf im Skript also geordnet stehen.
 **Ebenso jede Liste im Aufgabentext, aus der ausgewählt oder zugeordnet wird** (Vorgabe des Projektinhabers): Die Schritte einer
 Umformung („Terme vereinfachen“, Aufgabe 4) stehen gemischt da, und der Text sagt, dass sie durcheinander stehen. Dafür gibt es
-`auswahl()`; beides steht in `tools/arbeitsblatt/mischen.py`, wer einen Wortspeicher auf anderem Weg setzt, benutzt
+`auswahl()` — sie bekommt die Einträge in der Reihenfolge, in der sie auf dem Blatt einzutragen sind, sonst mischt sie an der Lösung
+vorbei; beides steht in `tools/arbeitsblatt/mischen.py`, wer einen Wortspeicher auf anderem Weg setzt, benutzt
 `mische_begriffe()` von dort. `tests/test-wortspeicher.js` findet neue Blätter selbst, prüft die Reihenfolge auch im PDF und schlägt
 an, wenn eine Aufzählung im Aufgabentext ohne `auswahl()` dieselbe Reihenfolge hat wie die Lösung.
 
@@ -620,17 +623,17 @@ Energiebilanzen und Wirkungsgrade, Sensoren im Alltag, Praxis und Forschung —,
 Blickpunktseiten in `physik/themenfelder-7-10.md`. Eine neue Physikeinheit nimmt Titel, Teilkapitel und Reihenfolge von dort.
 Der Projektinhaber kürzt die Themenfelder mit **„TF 1“ bis „TF 12“** ab; TF x ist Kapitel x des Verzeichnisses (Index mit den
 Kurznamen des Projektinhabers am Anfang der Datei). Die Klassenstufen sagt das Verzeichnis nicht, sie legt der Projektinhaber fest:
-**TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 bis TF 12 in Klasse 10** (also Thermische Ausdehnung
-und Dynamische Prozesse unter `physik/klasse-8/`, Atombau und ionisierende Strahlung, Spannung und Induktion und Kosmos und Forschung
+**TF 1 und TF 2 in Klasse 7, TF 3 und TF 4 in Klasse 8, TF 5 bis TF 7 in Klasse 9, TF 8 bis TF 12 in Klasse 10** (also Akustische Phänomene und Optische Phänomene an
+Grenzflächen unter `physik/klasse-7/`, Thermische Ausdehnung und Dynamische Prozesse unter `physik/klasse-8/`, Atombau und ionisierende Strahlung, Spannung und Induktion und Kosmos und Forschung
 unter `physik/klasse-9/`, Wärmetransporte und ihre Beeinflussung, Gesetzmäßigkeiten im elektrischen
 Stromkreis, Energiebilanzen und Wirkungsgrade, Sensoren im Alltag und Praxis und Forschung unter `physik/klasse-10/`, im Bereich
-`physik-klasse-10`; die Klassen 8 bis 10 sind damit vollständig, es fehlen TF 1 und TF 2). Eine Einheit für Klasse 7 braucht einen neuen Bereich `physik-klasse-7` mit eigener Kennzahl (§ 4, „Zugangscodes“; 7 × 2 = 14 ist frei). Weicht eine
+`physik-klasse-10`; damit sind alle zwölf Themenfelder gebaut). Weicht eine
 Einheit vom Verzeichnis ab, steht der Grund dort (so die Gasgesetze, die über das Kapitel hinausgehen).
 
 **Lehrplan Physik Rheinland-Pfalz, Klassenstufen 7 bis 9/10 (2014)** (Vorgabe des Projektinhabers: für die Arbeit verwenden): Er ist die
 verbindliche Grundlage jeder Physikeinheit; das Schulbuch-Verzeichnis gibt die Gliederung. Der Auszug `physik/lehrplan-7-10.md` nennt je
 Themenfeld Intention, Kompetenzen, Teilkonzepte und Fachbegriffe (**verbindlich**) und mögliche Vertiefungen (nicht verbindlich), mit
-Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 12. Für die Arbeit heißt das:
+Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 1 bis TF 12. Für die Arbeit heißt das:
 * **Eine neue Einheit beginnt mit ihrem Themenfeld im Auszug.** Jede verbindliche Kompetenz und jedes Teilkonzept bekommt einen Ort auf
   einer Seite, jeder Fachbegriff wird in einem Pflichtteil benutzt und erklärt; was Vertiefung ist, wird eher optional. Was eine Seite
   nicht leisten kann (Schülerversuche, Präsentationen), steht in den Hinweisen für Lehrkräfte unter „Vorschlag für den Unterricht“.
@@ -644,7 +647,7 @@ Seitenzahlen, dazu den Abgleich mit den gebauten Einheiten TF 3 bis TF 12. Für 
 `tests/physik/test-einheiten.js` verlangt auf jeder Physikseite, dass man die Einheit, die ein Antwortfeld zeigt, auch eintippen darf —
 eine neue Einheit in einer Aufgabe gehört also in `EINHEIT` der `seite.js`.
 
-Die **Physikseiten** (`physik/`, Klasse 8 bis 10; hier zuerst am Beispiel der Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
+Die **Physikseiten** (`physik/`, Klasse 7 bis 10; hier zuerst am Beispiel der Einheit Thermische Ausdehnung mit drei Seiten) sind Lernpfade nach demselben
 Bauplan und derselben Arbeitsanweisung wie die Mathematikseiten: Kontrollfrage je Abschnitt, Vernetzung,
 Formelsammlung als gerechnetes PDF, acht Übungsaufgaben über `mountUebungsaufgaben()` (zwölf auf Seiten mit Lehrplanabschnitten, die später dazukamen), Selbsteinschätzung,
 Hinweise für Lehrkräfte (dort mit dem Lehrplan Physik und den Bildungsstandards Physik), Menükarten mit
@@ -872,7 +875,40 @@ Lichtstreifens an der Solarzelle ist abgemessen, nicht über den Kosinus gerechn
 aufeinanderfolgende Teile nie nebeneinander. Eigene Dateien wie bei den Sensoren: `seite.js`, `gemeinsam.js` (`diagramm()`, `feder()`,
 `auswertung()`, `bruch()`), `lernpfad.css` (Präfix `pf-`), Formelsammlung `pf`, Arbeitsblätter `pf`. Die Prüfungen stehen in
 `tests/physik/test-grundlagen-messen.js`, `test-experimentieren.js` und `test-pf-arbeitsblaetter.js`.
-Neu für alle Einheiten ist `tests/lib/gleichungen.js`: Es rechnet Zahlengleichungen im Fließtext samt Einheiten nach, damit eine
+
+Die erste Einheit der **Klasse 7**, **Akustische Phänomene** (`physik/klasse-7/akustische-phaenomene/`, TF 1, Kapitel 1 des Verzeichnisses,
+Bereich `physik-klasse-7`), hat drei Seiten nach den drei Kapiteln des Buchs: 1 Wie entsteht Schall? (Schwingung, Versuch und Protokoll,
+Schwingungsbild und Amplitude, Frequenz, Saite, Ton – Klang – Geräusch – Knall; optional Stimme und Instrumente), 2 Wie breitet sich Schall
+aus? (Träger, Teilchen, Schallgeschwindigkeit, drei Stoffe, Echo, Reflexion und Absorption; optional Resonanz), 3 Wie wird Schall empfangen?
+(Ohr, Hörbereiche, Schallpegel, Hörschäden, Lärmschutz; optional Richtungshören). **Die Mathematik der Klasse 7 setzt die Grenze:** keine
+Winkelfunktion (die Kurve heißt Schwingungsbild, nicht Sinus), kein Logarithmus (Schallpegel nur als Regeln „doppelter Abstand −6 dB“, „zwei
+gleich laute Quellen +3 dB“, „je 3 dB mehr die halbe Zeit“; die Hörbereiche auf einer Zehnerleiter), keine Wurzel an der Saite (viermal so viel
+Spannkraft, doppelte Frequenz), nicht „Wellenlänge“. Die Wertepaare sind deshalb glatt: Saite 6000 : Länge in cm, Lineal 8000 : Überstand². **Es ist
+die erste Physikeinheit:** Protokoll und fairer Vergleich stehen im ersten Versuch und kehren in den Aufgaben wieder; jede Zeitlupe nennt
+ihren Faktor. **Gerundete Richtwerte nach Quellen** (in den Kommentaren): Hörbereiche, Absorptionsgrade der ASR A3.7, erlaubte Hördauer nach
+WHO und ITU (Kinder 75 dB für 40 h in der Woche); die Prüfung rechnet sie mit Greenwood-Formel, 20,05 · √T und Zehnerlogarithmus nach.
+Eigene Dateien: `seite.js`, `gemeinsam.js` (`V`, `spiele()` für die Töne zum Anhören, `zufall()`), `lernpfad.css` (Präfix `ak-`), Formelsammlung `ak`,
+Arbeitsblätter `ak`. Die Prüfungen stehen in `tests/physik/test-schallentstehung.js`, `test-schallausbreitung.js`, `test-schallwahrnehmung.js`
+und `test-ak-arbeitsblaetter.js`.
+
+Die zweite Einheit der Klasse 7, **Optische Phänomene an Grenzflächen** (`physik/klasse-7/optische-phaenomene/`, TF 2, Kapitel 2 des
+Verzeichnisses), hat ebenfalls drei Seiten nach den Kapiteln des Buchs: 1 Wie breitet Licht sich aus? (Sehen, Strahlenmodell, Schatten,
+Lichtgeschwindigkeit, Grenzflächen, Reflexionsgesetz, Spiegelbild, Brechung, Totalreflexion), 2 Bildentstehung durch Linsen (Lochkamera,
+Sammellinse, Konstruktion, Auge, Brille, Lupe; optional Fernrohr), 3 Farben des Lichts (Spektrum, Gegenstände, Filter, Licht mischen, Zapfen;
+optional Himmelsblau). Auf der ersten Seite stehen alle verbindlichen Fachbegriffe; was zu den Linsen und Farben über den Lehrplan
+hinausgeht, sagen die Hinweise. Mondphasen und Finsternisse stehen im Buch hier, auf uplant aber in TF 7 (Querverweis). **Gemessen statt
+berechnet:** Winkel bei der Brechung kommen aus Messpunkten und einer Kurve, auf halbe Grad abgelesen; kein Brechungsgesetz, keine Brechzahl,
+keine Linsengleichung, kein Name für die Strahlensätze (Klasse 9) — Lichtfleck, Schatten und Bildgröße wachsen „gleichmäßig mit dem Abstand“. Die
+Prüfungen suchen danach und rechnen selbst mit Snellius, Linsengleichung und der Datenblattformel von BK7 dagegen. **Drei Lichtanteile:**
+Ab Abschnitt 2 der dritten Seite besteht weißes Licht im Modell aus Rot, Grün und Blau; Gegenstände, Filter, Scheinwerfer und Display rechnen
+damit, und `erscheint()` nennt die Farbe (ab 60 % des stärksten Anteils zählt eine Farbe mit). **Übertrieben gezeichnet** ist der Fächer am Prisma
+(zehnfach) und der Fleck auf der Netzhaut (zehnfach), und beides steht daneben. Ein fester Blendenspalt ließ neben Rot auch Orange durch —
+das Loch reicht jetzt nur bis zur Mitte zwischen zwei Farben. Eigene Dateien: `seite.js`, `gemeinsam.js` (`strahl()`, `winkel()`, `linse()`,
+`lichtfarbe()`, `BRECHUNG`, `MISCHUNG`), `lernpfad.css` (Präfix `op-`; Lichtversuche stehen auf dunklem Grund, hell wie dunkel), Formelsammlung
+`op`, Arbeitsblätter `op`. Die Prüfungen stehen in `tests/physik/test-lichtausbreitung.js`, `test-linsen.js`, `test-farben.js` und
+`test-op-arbeitsblaetter.js`.
+
+Für alle Einheiten gibt es `tests/lib/gleichungen.js`: Es rechnet Zahlengleichungen im Fließtext samt Einheiten nach, damit eine
 abgeschriebene Rechnung auffällt, wenn sich ein Messwert ändert.
 
 Ebenfalls geteilt ist `mathematik/terme.js`: die **Termaufgaben** (Ableitung,

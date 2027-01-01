@@ -9,6 +9,8 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | Präfix | Blätter | Ziel |
 | --- | --- | --- |
 | `tm` | die fünf Termseiten der Klasse 8 (`tm-arbeitsblaetter.py`) | `mathematik/klasse-8/terme/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `ak` | die drei Physikseiten „Akustische Phänomene“ der Klasse 7 (`ak-arbeitsblaetter.py`, Bauplan wie `pf`) | `physik/klasse-7/akustische-phaenomene/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `op` | die drei Physikseiten „Optische Phänomene an Grenzflächen“ der Klasse 7 (`op-arbeitsblaetter.py`, Bauplan wie `ak`) | `physik/klasse-7/optische-phaenomene/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `ta` | die drei Physikseiten „Thermische Ausdehnung“ der Klasse 8 (`ta-arbeitsblaetter.py`, eigener Bauplan, siehe unten) | `physik/klasse-8/thermische-ausdehnung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `dp` | die drei Physikseiten „Dynamische Prozesse“ der Klasse 8 (`dp-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-8/dynamische-prozesse/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `si` | die drei Physikseiten „Spannung und Induktion“ der Klasse 9 (`si-arbeitsblaetter.py`, Bauplan wie `as`) | `physik/klasse-9/spannung-und-induktion/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
@@ -192,6 +194,18 @@ Messreihen stehen als Konstanten am Anfang des Abschnitts und speisen Tabelle, F
 ```bash
 python3 pf-arbeitsblaetter.py        # → arbeitsblatt-pf<k>[-loesung].html, pf-blaetter.txt
 node blatt.js pf
+```
+
+Die Blätter der **Klasse 7** (`ak-arbeitsblaetter.py` und `op-arbeitsblaetter.py`) folgen demselben Bauplan, je Seite ein Blatt: zwei Seiten
+mit einer Lösungsseite, nur „Wie breitet Licht sich aus?“ (neun Abschnitte) drei mit zwei. Was zu beschriften oder zuzuordnen ist, steht
+gemischt da (`auswahl()` bekommt die Liste in der Reihenfolge der Lösung — nur dann kann es sie vermeiden). Konstruktionen auf Kästchen sind so
+gewählt, dass die Lösung auf Kästchenecken fällt. Geprüft von `tests/physik/test-ak-arbeitsblaetter.js` und `test-op-arbeitsblaetter.js`.
+
+```bash
+python3 ak-arbeitsblaetter.py        # → arbeitsblatt-ak<k>[-loesung].html, ak-blaetter.txt
+node blatt.js ak
+python3 op-arbeitsblaetter.py        # → arbeitsblatt-op<k>[-loesung].html, op-blaetter.txt
+node blatt.js op
 ```
 
 

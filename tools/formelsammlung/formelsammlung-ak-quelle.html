@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Akustische Phänomene</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 9px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1.zweites { margin-top: 2.4mm; }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 9.2px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 10px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table + p { margin-top: 0.8mm; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 8.1px; }
+  td { font-size: 8.3px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  /* Zwei Spalten, die jede für sich gestapelt sind: So bleibt neben einem niedrigen Kasten kein Platz leer. */
+  .stapel { display: grid; gap: 2.1mm; align-items: start; }
+  .stapel.wide { grid-column: span 2; }
+  /* Bild links schmaler als der Text rechts: sonst bestimmt der Text die Höhe, und neben dem Bild bleibt Platz leer. */
+  .zwei.bild { grid-template-columns: 2fr 3fr; }
+  .zwei.breit { grid-template-columns: 11fr 6fr; }
+  .seite1 .zwei.bild { grid-template-columns: 1fr 1fr; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.regeln td.f { white-space: nowrap; width: 27%; }
+  .gr { text-transform: none; }
+  sub { font-size: 75%; }
+</style>
+</head>
+<body>
+<div class="page seite1">
+<h1>Akustische Phänomene — Wie entsteht Schall?<span class="klein">Physik · Klasse 7 · Thema 1</span></h1>
+<div class="grid">
+<div class="stapel wide">
+<div class="box merk"><h2>Schwingung und Amplitude</h2><div class="zwei bild"><div><figure>[[FIG1]]</figure></div><div><p>Was Schall erzeugt, <b>schwingt</b>: Es bewegt sich immer wieder hin und her durch seine <b>Ruhelage</b>. Einmal hin und zurück ist eine Schwingung.</p><p>Die <b>Amplitude</b> ist die größte Auslenkung aus der Ruhelage.</p><p><b>Große Amplitude: lauter Ton.</b> Kleine Amplitude: leiser Ton.</p></div></div></div>
+<div class="box merk"><h2>Frequenz und Tonhöhe</h2><div class="zwei bild"><div><figure>[[FIG2]]</figure></div><div><p class="zentral f gross">Frequenz = <span class="bruch"><span class="z">Anzahl der Schwingungen</span><span class="n">Zeit in Sekunden</span></span></p><p>Einheit Hertz (Hz): Schwingungen in jeder Sekunde. 1000 Hz = 1 kHz. <b>Große Frequenz: hoher Ton.</b></p><p class="rechnung"><b>Kammerton:</b> 2200 Schwingungen in 5 s, also 2200 : 5 = 440 Hz. <b>Schwingungsbild, das sich alle 5 ms wiederholt:</b> 1000 : 5 = 200 Hz.</p></div></div></div>
+<div class="box"><h2>Ton, Klang, Geräusch und Knall</h2><div class="zwei bild"><div><figure>[[FIG4]]</figure></div><div><p><b>Ton:</b> gleichmäßige Wellenlinie, wiederholt sich.</p><p><b>Klang:</b> mit Zacken, wiederholt sich auch.</p><p><b>Geräusch:</b> unregelmäßig, wiederholt sich nie.</p><p><b>Knall:</b> plötzlicher Ausschlag, klingt schnell ab.</p></div></div></div>
+</div>
+<div class="stapel">
+<div class="box merk"><h2>Töne auf einer Saite</h2><p>Höher klingt eine Saite, wenn sie <b>kürzer</b>, <b>stärker gespannt</b> oder <b>dünner</b> ist.</p>[[FIG3]]<p class="rechnung"><b>Für 150 Hz:</b> 6000 : 150 = 40 cm. Halbe Länge, doppelte Frequenz: antiproportional.</p></div>
+<div class="box"><h2>Versuch und Protokoll</h2><div class="schritt"><b>1</b><span><b>Frage:</b> Was will ich wissen?</span></div><div class="schritt"><b>2</b><span><b>Material</b> und Skizze</span></div><div class="schritt"><b>3</b><span><b>Durchführung:</b> Was tue ich?</span></div><div class="schritt"><b>4</b><span><b>Beobachtung</b> und Messwerte</span></div><div class="schritt"><b>5</b><span><b>Auswertung:</b> Antwort auf die Frage</span></div><p>Immer nur <b>eine</b> Größe verändern, alles andere gleich lassen.</p></div>
+<div class="box optional"><h2>Musikinstrumente <span class="optional-marke">optional</span></h2><p>Es schwingt eine Saite (Geige), eine Luftsäule (Flöte), ein Fell (Trommel), ein Stab (Xylofon) oder die Stimmlippen (Stimme). Kürzer heißt höher.</p><p class="rechnung"><b>Panflöte:</b> 34 · 250 = 8500; für 500 Hz 8500 : 500 = 17 cm.</p></div>
+</div>
+</div>
+<h1 class="zweites">Akustische Phänomene — Wie breitet sich Schall aus?<span class="klein">Physik · Klasse 7 · Thema 2</span></h1>
+<div class="grid">
+<div class="stapel wide">
+<div class="box"><h2>Sender, Träger, Empfänger</h2><div class="zwei bild"><div><figure>[[FIG5]]</figure></div><div><p>Schall braucht einen <b>Schallträger</b>, der die Schwingung weitergibt. Im luftleeren Raum und im Weltall ist es still.</p></div></div></div>
+<div class="box merk"><h2>Teilchen geben den Schall weiter</h2><div class="zwei bild"><div><figure>[[FIG6]]</figure></div><div><p>Jedes Teilchen schwingt um seinen Platz und stößt seine Nachbarn an. Durch den Raum wandern die <b>Verdichtungen</b> und <b>Verdünnungen</b>, nicht die Teilchen.</p></div></div></div>
+</div>
+<div class="stapel">
+<div class="box merk"><h2>Schallgeschwindigkeit</h2><p class="zentral f gross">Schallgeschwindigkeit = <span class="bruch"><span class="z">Weg</span><span class="n">Zeit</span></span></p>[[FIG7]]<p class="rechnung"><b>Gewitter, 6 s nach dem Blitz:</b> 6 s · 340 m/s = 2040 m. Faustregel: 6 : 3 = 2, also 2 km.</p><p class="rechnung"><b>Bahngleis, 1040 m:</b> im Eisen 1040 : 5200 = 0,2 s, in der Luft 1040 : 340 ≈ 3,06 s.</p></div>
+</div>
+</div>
+<p class="fuss">uplant · Physik Klasse 7 · Akustische Phänomene · Seite 1 von 2</p>
+</div>
+<div class="page">
+<h1>Akustische Phänomene — Wie breitet sich Schall aus?<span class="klein">Physik · Klasse 7 · Thema 2, Fortsetzung</span></h1>
+<div class="grid">
+<div class="box merk"><h2>Echo und Echolot</h2><figure>[[FIG8]]</figure><p class="zentral f gross">Entfernung = Schallgeschwindigkeit · Zeit : 2</p><p>Der Schall läuft hin <b>und</b> zurück. Ist eine Wand näher als 17 m, hört man kein Echo, sondern Nachhall.</p></div>
+<div class="box merk"><h2>Reflexion und Absorption</h2><figure>[[FIG9]]</figure><p>Von 100 Teilen Schall nach 0 bis 4 Reflexionen. Glatte, harte Flächen <b>reflektieren</b>, weiche mit Poren <b>absorbieren</b>: Der Stoff wird dabei ein wenig wärmer.</p><p class="rechnung"><b>Dünner Teppich:</b> 82 von 100 bleiben, dann 82 · 0,82 ≈ 67,2.</p></div>
+<div class="stapel">
+<div class="box optional"><h2>Resonanz <span class="optional-marke">optional</span></h2><p>Jeder Körper, der schwingen kann, hat eine <b>Eigenfrequenz</b>. Trifft ihn Schall genau dieser Frequenz, schwingt er stark mit: Stimmgabel, Weinglas, Schaukel.</p></div>
+<div class="box warn"><h2>Typische Fehler</h2><ul><li>Laut ist nicht hoch: Amplitude und Frequenz sind zweierlei.</li><li>Lauter zupfen macht die Saite nicht höher.</li><li>Schall ist kein Wind, die Teilchen bleiben am Platz.</li><li>Beim Echo den Weg halbieren.</li><li>Dezibel zählt man nicht zusammen.</li></ul></div>
+</div>
+</div>
+<h1 class="zweites">Akustische Phänomene — Wie wird Schall empfangen?<span class="klein">Physik · Klasse 7 · Thema 3</span></h1>
+<div class="grid">
+<div class="stapel wide">
+<div class="box merk"><h2>Hörbereich und Stimmbereich</h2><div class="zwei breit"><div><figure>[[FIG11]]</figure></div><div><p>Menschen hören etwa <b>20 Hz bis 20.000 Hz</b> (20 kHz). Im Alter geht das obere Ende verloren. Darunter: <b>Infraschall</b>, darüber: <b>Ultraschall</b>.</p><p class="rechnung"><b>Hundepfeife, 25 kHz:</b> 25 · 1000 = 25.000 Hz. Der Hund hört sie, der Mensch nicht.</p></div></div></div>
+<div class="box merk"><h2>Der Schallpegel</h2><div class="zwei bild"><div><figure>[[FIG12]]</figure></div><div><p>Einheit Dezibel (dB). <b>Doppelter Abstand: 6 dB weniger.</b> <b>Doppelt so viele gleiche Quellen: 3 dB mehr.</b> 10 dB mehr klingen etwa doppelt so laut.</p><p class="rechnung"><b>Motorsäge in 8 m Abstand</b> (dreimal verdoppelt): 110 dB − 3 · 6 dB = 92 dB. <b>Zwei Gespräche:</b> 60 dB + 3 dB = 63 dB.</p></div></div></div>
+<div class="box"><h2>Lärmschutz</h2><div class="zwei bild"><div><figure>[[FIG14]]</figure></div><div><p>Gegen Lärm hilft etwas an drei Stellen:</p><p><b>Quelle:</b> langsamer fahren, leiser Belag (je 3 dB)</p><p><b>Weg:</b> Wand (10 dB), Fenster gekippt (15 dB) oder geschlossen (30 dB)</p><p><b>Empfänger:</b> Ohrstöpsel (20 dB)</p><p>Am besten an der Quelle: Davon haben alle etwas.</p></div></div></div>
+</div>
+<div class="stapel">
+<div class="box"><h2>Der Weg durch das Ohr</h2><figure>[[FIG10]]</figure><table><tr><td class='b'>1</td><td class='l'>Ohrmuschel</td><td class='b'>4</td><td class='l'>Gehörknöchelchen</td></tr><tr><td class='b'>2</td><td class='l'>Gehörgang</td><td class='b'>5</td><td class='l'>Hörschnecke mit Haarzellen</td></tr><tr><td class='b'>3</td><td class='l'>Trommelfell</td><td class='b'>6</td><td class='l'>Hörnerv</td></tr></table><p>Hohe Töne werden am Anfang der Hörschnecke empfangen, tiefe am Ende.</p></div>
+<div class="box merk"><h2>Wie lange ist in Ordnung?</h2>[[FIG13]]<p>Für Kinder und Jugendliche: 40 h in der Woche bei 75 dB, <b>für je 3 dB mehr nur die halbe Zeit</b>. Zerstörte Haarzellen wachsen nicht nach.</p><p class="rechnung"><b>87 dB, jeden Tag 1 h:</b> vier Schritte zu 3 dB: 40 h → 20 h → 10 h → 5 h → 2,5 h. Gehört: 7 h. 7 : 2,5 = 2,8, also fast dreimal zu viel.</p></div>
+<div class="box optional"><h2>Richtungshören <span class="optional-marke">optional</span></h2><p>Das abgewandte Ohr hört den Schall etwas später.</p><p class="rechnung"><b>Genau von der Seite:</b> 21 cm Umweg, 34 cm in jeder ms: 21 : 34 ≈ 0,62 ms.</p></div>
+</div>
+</div>
+<p class="fuss">uplant · Physik Klasse 7 · Akustische Phänomene · Seite 2 von 2</p>
+</div>
+</body>
+</html>

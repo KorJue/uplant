@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wie wird Schall empfangen?</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 7</a><span class="sep">/</span>
+  <a href="index.html">Akustische Phänomene</a><span class="sep">/</span>
+  3. Wie wird Schall empfangen?
+</nav>
+<header class="page-header">
+  <h1>Wie wird Schall empfangen?</h1>
+  <p>Ein Selbstlernpfad: Wie dein Ohr aus Schwingungen Töne macht, was Hunde hören und du nicht, was Dezibel bedeuten und wie du dein Gehör schützt — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Der Schall ist angekommen. Was macht dein Ohr damit, und was kann ihm schaden? Auf dieser Seite geht es um den Empfänger: um dich. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>den Weg des Schalls vom <span class="term">Trommelfell</span> bis zum Gehirn beschreiben</li>
+      <li><span class="term">Hörbereiche</span> und Stimmbereiche von Menschen und Tieren vergleichen</li>
+      <li>den <span class="term">Schallpegel</span> in Dezibel deuten und mit Abstand und Anzahl der Quellen verändern</li>
+      <li>deine eigenen Hörgewohnheiten bewerten und sagen, wie lange welcher Schallpegel verträglich ist</li>
+      <li>Maßnahmen zum <span class="term">Lärmschutz</span> an Quelle, Weg und Empfänger vergleichen</li>
+      <li>erklären, wie man hört, woher der Schall kommt <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst Amplitude und Frequenz aus <a href="schallentstehung.html">Thema 1 „Wie entsteht Schall?“</a> und die Begriffe Träger und Reflexion aus <a href="schallausbreitung.html">Thema 2 „Wie breitet sich Schall aus?“</a>.</p>
+  </section>
+
+  <!-- 1. Der Weg des Schalls durch das Ohr -->
+  <section class="card" id="sec-ohr">
+    <h2>1. Der Weg des Schalls durch das Ohr</h2>
+    <p>Dein Ohr ist ein Empfänger für Schwingungen. Es fängt sie auf, verstärkt sie und macht daraus Signale für das Gehirn. Folge dem Schall Station für Station. Unten siehst du die <span class="term">Hörschnecke</span> ausgerollt: Sie ist etwa 35 mm lang. Wähle verschiedene Töne und beobachte, wo sie am stärksten schwingt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Station: <input type="range" id="oh-s" min="1" max="6" step="1" value="3" style="vertical-align:middle;width:12rem"> <span id="oh-s-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Frequenz des Tons: <input type="range" id="oh-f" min="0" max="9" step="1" value="3" style="vertical-align:middle;width:14rem"> <span id="oh-f-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="oh-mount"></div>
+      <div class="th-bilanz" id="oh-bilanz"></div>
+      <div id="oh-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Vom Schall zum Signal</span>
+      Der Schall bringt das <span class="term">Trommelfell</span> zum Schwingen. Drei winzige <span class="term">Gehörknöchelchen</span> geben die Schwingung an die Hörschnecke weiter. Dort sitzen feine <span class="term">Haarzellen</span>. Sie schwingen mit und erzeugen Signale, die der Hörnerv zum Gehirn leitet. Erst dort <strong>hörst</strong> du.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Ein Beispiel — wo sitzt welcher Ton?</span>
+      Ein Ton mit 8000 Hz bringt die Hörschnecke gleich am Anfang zum Schwingen, 7 mm hinter dem Eingang. Ein Ton mit 200 Hz läuft fast bis ans Ende, 30 mm weit. Zu jeder Stelle gehört eine Frequenz, ein wenig wie bei den Tasten eines Klaviers.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — das Ohr sendet nichts aus</span>
+      Man sagt „die Ohren spitzen“, als könnte man damit nach Geräuschen greifen. Das Ohr ist ein Empfänger: Es kann nur aufnehmen, was ankommt. Kommt kein Schall, schwingt nichts.
+    </div>
+    <div class="quiz" id="quiz-ohr"></div>
+  </section>
+
+  <!-- 2. Hörbereich und Stimmbereich -->
+  <section class="card" id="sec-bereiche">
+    <h2>2. Hörbereich und Stimmbereich</h2>
+    <p>Nicht jede Schwingung können wir hören. Der <span class="term">Hörbereich</span> reicht von der tiefsten bis zur höchsten Frequenz, die ein Lebewesen wahrnimmt. Der <span class="term">Stimmbereich</span> ist der Teil, den es mit seiner Stimme erzeugt. Auf der Leiter unten ist jeder große Strich zehnmal so viel wie der vorige. 1 kHz (Kilohertz) sind 1000 Hz. Schiebe die Frequenz hinauf: Wer hört noch mit?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Frequenz: <input type="range" id="be-f" min="0" max="17" step="1" value="7" style="vertical-align:middle;width:18rem"> <span id="be-f-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="be-mount"></div>
+      <div class="th-bilanz" id="be-bilanz"></div>
+      <div id="be-text" class="event-result"></div>
+      <p class="ak-knopfzeile"><button type="button" class="btn" id="be-hoeren">🔊 Ton anhören</button> <span id="be-hinweis">Der Ton ist absichtlich leise. Drehe nicht lauter, wenn du nichts hörst.</span></p>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Hörbereich des Menschen</span>
+      Junge Menschen hören Frequenzen von etwa <strong>20 Hz bis 20.000 Hz</strong> (20 kHz). Mit dem Alter geht das obere Ende verloren. Schall unter 20 Hz heißt <span class="term">Infraschall</span>, Schall über 20 kHz <span class="term">Ultraschall</span>. Beides gibt es wirklich, wir hören es nur nicht.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — wer hört die Hundepfeife?</span>
+      Eine Hundepfeife pfeift mit 25 kHz. Das sind 25 · 1000 = 25.000 Hz. Menschen hören höchstens bis 20.000 Hz, Hunde bis etwa 45.000 Hz. Der Hund hört die Pfeife, sein Mensch nicht.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — unhörbar heißt nicht ungefährlich oder leise</span>
+      Auch Ultraschall kann stark sein, man merkt es nur nicht. Umgekehrt ist ein Ton, den du nicht hörst, nicht „zu leise“: Er kann zu hoch oder zu tief sein. Lauter stellen hilft dann nicht.
+    </div>
+    <p class="hinweis-box">💡 Delfine und Fledermäuse rufen im Ultraschall und finden sich am Echo zurecht. Elefanten verständigen sich über Kilometer mit Infraschall, den wir nur als leises Zittern spüren.</p>
+    <div class="quiz" id="quiz-bereiche"></div>
+  </section>
+
+  <!-- 3. Der Schallpegel -->
+  <section class="card" id="sec-pegel">
+    <h2>3. Der Schallpegel</h2>
+    <p>Wie laut etwas ist, gibt man mit dem <span class="term">Schallpegel</span> an. Seine Einheit heißt Dezibel, kurz <strong>dB</strong>. 0 dB ist die Hörschwelle, leiser geht es für uns nicht, und bei 130 dB tut es weh. Messen kann man ihn mit einem Schallpegelmesser oder ungefähr mit einer Handy-App. Auf dem Gerät steht dB(A): Das A heißt, dass es Töne ungefähr so gewichtet wie unser Ohr. Stelle den Schallpegelmesser auf und verändere Abstand und Anzahl.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Schallquelle: <select id="pe-q"><option value="gespraech">jemand spricht</option><option value="fluestern">jemand flüstert</option><option value="sauger">ein Staubsauger</option><option value="saege">eine Motorsäge</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Abstand: <input type="range" id="pe-a" min="0" max="5" step="1" value="1" style="vertical-align:middle;width:12rem"> <span id="pe-a-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Anzahl gleicher Quellen: <input type="range" id="pe-n" min="0" max="4" step="1" value="0" style="vertical-align:middle;width:10rem"> <span id="pe-n-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="pe-mount"></div>
+      <div class="th-bilanz" id="pe-bilanz"></div>
+      <div id="pe-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Mit dem Schallpegel rechnen</span>
+      <ul><li><strong>Doppelter Abstand</strong>: 6 dB weniger (im Freien, bei einer kleinen Schallquelle)</li><li><strong>Doppelt so viele</strong> gleich laute Schallquellen: 3 dB mehr</li><li>10 dB mehr empfinden wir etwa als <strong>doppelt so laut</strong></li></ul>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Motorsäge im Wald</span>
+      In 1 m Abstand misst man 110 dB. Wie viel ist es in 8 m Abstand? Von 1 m auf 2 m, auf 4 m und auf 8 m wird der Abstand dreimal verdoppelt: 110 dB − 3 · 6 dB = 92 dB. Das ist immer noch sehr laut, deshalb trägt man Gehörschutz.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — 60 dB und 60 dB sind nicht 120 dB</span>
+      Zwei Menschen, die mit je 60 dB sprechen, ergeben 63 dB. Dezibel zählt man nicht zusammen wie Meter oder Kilogramm. 120 dB wären so laut wie ein Düsenflugzeug beim Start.
+    </div>
+    <div class="quiz" id="quiz-pegel"></div>
+  </section>
+
+  <!-- 4. Was deinem Gehör schadet -->
+  <section class="card" id="sec-schaeden">
+    <h2>4. Was deinem Gehör schadet</h2>
+    <p>Laute Musik über Kopfhörer, Konzerte, Werkzeuge: Zu viel Schall zerstört Haarzellen. Ob es zu viel ist, hängt vom Schallpegel <strong>und</strong> von der Dauer ab. Die Weltgesundheitsorganisation (WHO) empfiehlt Grenzen für eine Woche. Trage ein, wie laut und wie lange du Musik hörst.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Grenze für: <select id="sc-w"><option value="75">Kinder und Jugendliche (75 dB, 40 h in der Woche)</option><option value="80">Erwachsene (80 dB, 40 h in der Woche)</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Schallpegel am Ohr: <input type="range" id="sc-k" min="0" max="9" step="1" value="3" style="vertical-align:middle;width:14rem"> <span id="sc-k-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Jeden Tag: <input type="range" id="sc-h" min="0.5" max="6" step="0.5" value="1" style="vertical-align:middle;width:14rem"> <span id="sc-h-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="sc-mount"></div>
+      <div class="th-bilanz" id="sc-bilanz"></div>
+      <div id="sc-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">3 dB mehr, halb so lange</span>
+      Kinder und Jugendliche sollten höchstens <strong>40 Stunden in der Woche bei 75 dB</strong> hören. Für je <strong>3 dB mehr</strong> ist nur noch die <strong>halbe Zeit</strong> erlaubt: 20 h bei 78 dB, 10 h bei 81 dB … Zerstörte Haarzellen <strong>wachsen nicht nach</strong>. Der Schaden bleibt für immer.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — eine Stunde am Tag bei 87 dB</span>
+      Von 75 dB bis 87 dB sind es 12 dB, also vier Schritte zu 3 dB. Erlaubt sind 40 h → 20 h → 10 h → 5 h → 2,5 h in der Woche. Eine Stunde am Tag sind 7 h in der Woche: 7 : 2,5 = 2,8. Das ist fast dreimal so viel, wie das Gehör verträgt. Bei 81 dB wären 10 h erlaubt, und 7 h sind in Ordnung.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — es tut nicht weh und schadet trotzdem</span>
+      Schmerz kommt erst bei etwa 130 dB. Haarzellen gehen schon viel früher kaputt, langsam und unbemerkt. Warnzeichen sind ein Pfeifen im Ohr oder ein Gefühl wie Watte nach einem Konzert. Dann braucht das Gehör Ruhe. Ist es am nächsten Tag nicht weg, geh zum Arzt.
+    </div>
+    <p class="hinweis-box">💡 Bewerte deine eigenen Gewohnheiten: Viele Handys zeigen an, wie laut und wie lange du in der letzten Woche gehört hast. Kopfhörer, die Außengeräusche dämpfen, helfen, weil man sie dann leiser stellen kann.</p>
+    <div class="quiz" id="quiz-schaeden"></div>
+  </section>
+
+  <!-- 5. Lärm und Lärmschutz -->
+  <section class="card" id="sec-laerm">
+    <h2>5. Lärm und Lärmschutz</h2>
+    <p>Schall, der stört oder krank macht, heißt <span class="term">Lärm</span>. Gegen ihn kann man an drei Stellen etwas tun: an der <strong>Quelle</strong>, auf dem <strong>Weg</strong> und beim <strong>Empfänger</strong>. An einer Hauptstraße misst man vor dem Schlafzimmerfenster 70 dB. Zum Schlafen sollten es am Bett höchstens 30 dB sein. Schaffst du das? Mit welchen Maßnahmen?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>An der Quelle: <select id="la-q"><option value="0">nichts</option><option value="t">Tempo 30 statt 50</option><option value="b">leiser Straßenbelag</option><option value="tb">beides</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Auf dem Weg: <select id="la-w"><option value="0">nichts</option><option value="w">eine Lärmschutzwand</option></select></label>
+        <label>Fenster: <select id="la-f"><option value="k">gekippt</option><option value="z">geschlossen</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Beim Empfänger: <select id="la-e"><option value="0">nichts</option><option value="o">Ohrstöpsel</option></select></label>
+      </div>
+      <div class="th-wrap" id="la-mount"></div>
+      <div class="th-bilanz" id="la-bilanz"></div>
+      <div id="la-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Lärmschutz an drei Stellen</span>
+      <table class="ak-tabelle"><tr><th>Wo?</th><th>Beispiel</th><th>Wirkung (typisch)</th></tr><tr><td>Quelle</td><td>Tempo 30, leiser Belag</td><td>je 3 dB weniger</td></tr><tr><td>Weg</td><td>Lärmschutzwand</td><td>10 dB weniger</td></tr><tr><td>Weg</td><td>Fenster gekippt</td><td>15 dB weniger</td></tr><tr><td>Weg</td><td>Fenster geschlossen</td><td>30 dB weniger</td></tr><tr><td>Empfänger</td><td>Ohrstöpsel</td><td>20 dB weniger</td></tr></table>Am besten ist Lärm, der <strong>gar nicht erst entsteht</strong>: Davon haben alle etwas.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — Tempo 30, Wand und geschlossenes Fenster</span>
+      70 dB − 3 dB (Tempo 30) − 10 dB (Wand) − 30 dB (Fenster) = 27 dB. Das ist weniger als 30 dB, man kann schlafen. Mit gekipptem Fenster wären es 70 − 3 − 10 − 15 = 42 dB.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — 3 dB weniger sind nicht „fast nichts“</span>
+      3 dB weniger bedeuten so viel, als wäre nur noch die halbe Zahl gleich lauter Autos unterwegs. Und 10 dB weniger klingen nur noch halb so laut, nicht „um ein Siebtel leiser“.
+    </div>
+    <div class="quiz" id="quiz-laerm"></div>
+  </section>
+
+  <!-- 6. Woher kommt der Schall? (optional) -->
+  <section class="card optional-teil" id="sec-richtung">
+    <h2>6. Woher kommt der Schall? <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Ein Zusatz für Neugierige. Du kannst ihn überspringen und mit den Übungsaufgaben weitermachen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Mit geschlossenen Augen kannst du auf ein tickendes Handy zeigen. Dafür brauchst du zwei Ohren: Kommt der Schall von der Seite, erreicht er ein Ohr etwas früher. Drehe die Schallquelle um den Kopf. Der Umweg zum abgewandten Ohr ist gemessen.</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Richtung der Schallquelle: <input type="range" id="ri-w" min="-90" max="90" step="15" value="30" style="vertical-align:middle;width:18rem"> <span id="ri-w-anzeige" class="wert farbe-violett"></span></label>
+        </div>
+        <div class="th-wrap" id="ri-mount"></div>
+        <div class="th-bilanz" id="ri-bilanz"></div>
+        <div id="ri-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Richtungshören</span>
+        Der Schall braucht für 34 cm eine Millisekunde. Die Ohren sind etwa 21 cm voneinander entfernt, der Zeitunterschied ist höchstens rund 0,6 ms. Das Gehirn bemerkt ihn trotzdem und macht daraus eine Richtung.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — genau von der Seite</span>
+        Der Umweg zum abgewandten Ohr ist 21 cm. In jeder Millisekunde läuft der Schall 34 cm: 21 : 34 ≈ 0,62. Das zweite Ohr hört den Schall also etwa 0,62 ms später.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — vorn und hinten klingen gleich</span>
+        Ob das Handy vor oder hinter dir tickt, verrät der Zeitunterschied nicht: Beide Male ist er null. Dabei helfen die Form der Ohrmuscheln und kleine Kopfbewegungen.
+      </div>
+      <div class="quiz" id="quiz-richtung"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>7. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="schallentstehung.html#sec-amplitude">Thema 1 „Wie entsteht Schall?“</a> — große Amplitude heißt großer Schallpegel, große Frequenz heißt hoher Ton.</li>
+      <li><strong>Baut auf:</strong> <a href="schallausbreitung.html">Thema 2 „Wie breitet sich Schall aus?“</a> — der Weg zum Ohr, Reflexion und Absorption.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../optische-phaenomene/linsen.html">Bildentstehung durch Linsen</a> — wie dein Auge Licht empfängt.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-9/atombau-und-strahlung/atome-und-strahlung.html#sec-schaeden">Früh- und Spätschäden</a> in der Klasse 9 — auch bei Strahlung zählen Stärke und Dauer.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="../../klasse-10/sensoren/sinne.html">Erweiterung der menschlichen Sinne</a> in der Klasse 10 — Sensoren, die mehr wahrnehmen als wir.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>8. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für alle drei Seiten der Einheit. Zu dieser Seite gehören darin der Weg durch das Ohr, die Leiter der Hörbereiche, die Regeln für den Schallpegel, die verträgliche Hördauer und der Lärmschutz an drei Stellen. Das Richtungshören steht gestrichelt darin, es ist optional.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>9. Übungsaufgaben</h2>
+    <p>Acht Aufgaben auf vier Stufen, je zwei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-ohr">Ich kann den Weg des Schalls vom Trommelfell bis zum Gehirn beschreiben.</li>
+      <li data-abschnitt="sec-bereiche">Ich kann Hörbereiche und Stimmbereiche von Menschen und Tieren vergleichen.</li>
+      <li data-abschnitt="sec-pegel">Ich kann den Schallpegel in Dezibel deuten und mit Abstand und Anzahl der Quellen verändern.</li>
+      <li data-abschnitt="sec-schaeden">Ich kann meine eigenen Hörgewohnheiten bewerten und sagen, wie lange welcher Schallpegel verträglich ist.</li>
+      <li data-abschnitt="sec-laerm">Ich kann Maßnahmen zum Lärmschutz an Quelle, Weg und Empfänger vergleichen.</li>
+      <li data-abschnitt="sec-richtung">Ich kann erklären, wie man hört, woher der Schall kommt. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="schallwahrnehmung-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Akustische Phänomene</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="schallwahrnehmung.js?v=1"></script>
+</body>
+</html>
