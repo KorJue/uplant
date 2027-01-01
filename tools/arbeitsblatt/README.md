@@ -16,6 +16,7 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | `wt` | die zwei Physikseiten „Wärmetransporte und ihre Beeinflussung“ der Klasse 10 (`wt-arbeitsblaetter.py`, Bauplan wie `kf`) | `physik/klasse-10/waermetransporte/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `sk` | die zwei Physikseiten „Gesetzmäßigkeiten im elektrischen Stromkreis“ der Klasse 10 (`sk-arbeitsblaetter.py`, Bauplan wie `kf`) | `physik/klasse-10/stromkreis/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `eb` | die zwei Physikseiten „Energiebilanzen und Wirkungsgrade“ der Klasse 10 (`eb-arbeitsblaetter.py`, Bauplan wie `kf`) | `physik/klasse-10/energiebilanzen/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `sn` | die zwei Physikseiten „Sensoren im Alltag“ der Klasse 10 (`sn-arbeitsblaetter.py`, Bauplan wie `kf`) | `physik/klasse-10/sensoren/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `as` | die zwei Physikseiten „Atombau und ionisierende Strahlung“ der Klasse 9 (`as-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-9/atombau-und-strahlung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `st` | die acht Themen der Wahrscheinlichkeitsrechnung, MSS 13 (`st-arbeitsblaetter.py`, zwei Seiten, siehe unten) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 | `an` | die acht Lernpfade der Analysis, MSS 11 (`an-arbeitsblaetter.py`, zwei oder drei Seiten, Terme statt Tabellen, siehe unten) | `mathematik/mss11/01-analysis/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
@@ -171,6 +172,16 @@ steht daneben, was ein Kästchen bedeutet, denn die Figuren sind skaliert. Gepr�
 ```bash
 python3 eb-arbeitsblaetter.py        # → arbeitsblatt-eb<k>[-loesung].html, eb-blaetter.txt
 node blatt.js eb
+```
+
+Die Blätter zur Einheit **„Sensoren im Alltag“** der Klasse 10 (`sn-arbeitsblaetter.py`) folgen demselben Bauplan: das erste über zwei
+Seiten mit einer Lösungsseite, das zweite (neun Abschnitte) über drei mit zwei. Was aus einer Kurve, einem Pixelbild oder einer Punktwolke
+abgelesen wird, steht als Text in der Rechnung (`w(…, kurve="…")`), nicht als Zahl: Die Prüfung verlangt, dass jede Zahl dort auch im
+Aufgabentext steht. Geprüft von `tests/physik/test-sn-arbeitsblaetter.js`.
+
+```bash
+python3 sn-arbeitsblaetter.py        # → arbeitsblatt-sn<k>[-loesung].html, sn-blaetter.txt
+node blatt.js sn
 ```
 
 

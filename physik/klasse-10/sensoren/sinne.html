@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erweiterung der menschlichen Sinne</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Sensoren im Alltag</a><span class="sep">/</span>
+  1. Erweiterung der menschlichen Sinne
+</nav>
+<header class="page-header">
+  <h1>Erweiterung der menschlichen Sinne</h1>
+  <p>Ein Selbstlernpfad: Was Sinne und Sensoren wahrnehmen, wie aus Wärme und Licht eine Spannung wird, wie eine Schwelle eine Lampe schaltet und wie aus der Spannung eine Zahl entsteht — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben. Optional: wie eine Waage wiegt.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Ein Thermometer, ein Rauchmelder und ein Smartphone nehmen etwas wahr und reagieren darauf, wie du mit deinen Sinnen. Manches können sie besser als du. Wie fühlt ein Gerät? Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>an der <span class="term">Frequenz</span> ablesen, was Menschen, Tiere und Sensoren wahrnehmen</li>
+      <li>eine <span class="term">Signalkette</span> beschreiben und Signal, Sensor, Wandlung und Aktor erklären</li>
+      <li>mit der <span class="term">Kennlinie</span> eines Heißleiters eine Temperatur bestimmen</li>
+      <li>erklären, wie ein <span class="term">Spannungsteiler</span> aus einem Widerstand eine Spannung macht</li>
+      <li>erklären, wie ein Fotowiderstand mit einer <span class="term">Schwelle</span> eine Lampe schaltet</li>
+      <li>erklären, wie aus einer Spannung eine <span class="term">Zahl</span> wird und was Bits und Abtasten bedeuten</li>
+      <li>erklären, wie eine Waage mit einem <span class="term">Dehnungsmessstreifen</span> wiegt <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus der Klasse 10 den <a href="../stromkreis/groessen.html#sec-widerstand">Widerstand</a> R = U : I und die <a href="../stromkreis/schaltungen.html#sec-reihe">Reihenschaltung</a>, aus der Klasse 9 die <a href="../../klasse-9/spannung-und-induktion/induktion.html#sec-generator">Frequenz in Hertz</a>. Aus der Mathematik brauchst du <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html">Potenzen</a>.</p>
+  </section>
+
+  <!-- 1. Sinne und Sensoren -->
+  <section class="card" id="sec-sinne">
+    <h2>1. Was Sinne und Sensoren wahrnehmen</h2>
+    <p>Ein Ton ist eine Schwingung der Luft. Die <span class="term">Frequenz</span> f sagt, wie oft die Luft in jeder Sekunde hin- und herschwingt, gemessen in Hertz: 1 Hz ist eine Schwingung je Sekunde, 1 kHz = 1000 Hz. Die Dauer T einer einzigen Schwingung ist 1 : f. Dein Ohr hört nur einen Ausschnitt. Tiefere Töne heißen Infraschall, höhere Ultraschall. Auf der Leiter bedeutet jeder Strich zehnmal so viel wie der vorige. Schiebe die Frequenz von ganz tief nach ganz hoch: Wer nimmt sie wahr?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Frequenz: <input type="range" id="si-f" min="0" max="17" step="1" value="9" style="vertical-align:middle;width:18rem"> <span id="si-f-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="si-mount"></div>
+      <div class="th-bilanz" id="si-bilanz"></div>
+      <div id="si-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Sinne und Sensoren</span>
+      Ein <span class="term">Sensor</span> ist ein technisches Sinnesorgan: Er reagiert auf eine physikalische Größe und macht daraus ein elektrisches Signal. Für vieles gibt es Sensoren, aber keinen menschlichen Sinn.
+      <table class="sn-tabelle">
+        <tr><th>Größe</th><th>Sinn</th><th>Sensor</th></tr>
+        <tr><td>Licht</td><td>Auge</td><td>Fotowiderstand, Kamera</td></tr>
+        <tr><td>Schall</td><td>Ohr</td><td>Mikrofon</td></tr>
+        <tr><td>Temperatur</td><td>Haut</td><td>Heißleiter</td></tr>
+        <tr><td>Kraft</td><td>Haut, Muskeln</td><td>Dehnungsmessstreifen</td></tr>
+        <tr><td>Magnetfeld</td><td>keiner</td><td>Kompass im Smartphone</td></tr>
+        <tr><td>ionisierende Strahlung</td><td>keiner</td><td>Zählrohr</td></tr>
+      </table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Hundepfeife</span>
+      Eine Hundepfeife klingt mit 25 kHz = 25.000 Hz. Eine Schwingung dauert T = 1 : 25.000 Hz = 0,00004 s = 0,04 ms. Das liegt über 20.000 Hz, also hört Petra nichts. Ihr Hund hört bis etwa 45.000 Hz und kommt sofort.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Ultraschall ist nicht besonders laut</span>
+      „Ultra“ heißt hier „jenseits“: Die Frequenz liegt über der Grenze des Gehörs. Ob ein Ton laut oder leise ist, hängt davon ab, wie weit die Luft schwingt, nicht wie oft.
+    </div>
+    <div class="quiz" id="quiz-sinne"></div>
+  </section>
+
+  <!-- 2. Signalkette -->
+  <section class="card" id="sec-kette">
+    <h2>2. Vom Reiz zur Ausgabe: die Signalkette</h2>
+    <p>Eine Temperatur kann man nicht durch einen Draht schicken, eine Spannung schon. Deshalb wird in jedem dieser Geräte zuerst gewandelt: Der Sensor macht aus der Größe in der Umwelt ein <span class="term">Signal</span>, also etwas Messbares, das eine Information trägt. Danach wird das Signal übertragen, verarbeitet und am Ende ausgegeben. Was die Ausgabe in die Umwelt zurückbringt, heißt <span class="term">Aktor</span>: eine Lampe, ein Lautsprecher, ein Motor. Dein Körper arbeitet genauso. Wähle ein Gerät und geh die Kette Schritt für Schritt durch.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Gerät:
+          <select id="sk-g" class="eingabe" style="padding:0.4rem">
+            <option value="fieber" selected>Fieberthermometer</option>
+            <option value="licht">Lampe mit Dämmerungssensor</option>
+            <option value="parken">Einparkhilfe</option>
+            <option value="anruf">Telefongespräch</option>
+          </select>
+        </label>
+        <label>Station: <input type="range" id="sk-s" min="1" max="5" step="1" value="1" style="vertical-align:middle;width:11rem"> <span id="sk-s-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="sk-mount"></div>
+      <div class="th-bilanz" id="sk-bilanz"></div>
+      <div id="sk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Signalkette</span>
+      <div class="formula-block">Umwelt → Sensor → Übertragung → Verarbeitung → Ausgabe</div>
+      <span class="term">Wandlung</span> heißt: Eine Größe wird in eine andere überführt, und die Information bleibt erhalten. Aus „es wird wärmer“ wird „der Widerstand sinkt“, daraus „die Spannung steigt“, daraus eine größere Zahl. Ein Sensor wandelt zum elektrischen Signal hin, ein Aktor vom elektrischen Signal weg.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgegangen — die automatische Tür</span>
+      Umwelt: Johannes kommt näher und strahlt Wärme ab. Sensor: Ein Bewegungsmelder wandelt die Wärmestrahlung in eine kleine Spannung. Übertragung: Ein Kabel führt sie zur Steuerung. Verarbeitung: Die Steuerung vergleicht sie mit einem festen Wert. Ausgabe: Der Motor schiebt die Tür auf. Der Motor ist der Aktor.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — der Sensor entscheidet nichts</span>
+      „Der Sensor schaltet die Lampe ein“ sagt man oft. Der Sensor liefert aber nur das Signal. Entschieden wird in der Verarbeitung, geschaltet wird der Aktor. Wer einen Fehler sucht, muss die Kette Glied für Glied prüfen.
+    </div>
+    <div class="quiz" id="quiz-kette"></div>
+  </section>
+
+  <!-- 3. Heißleiter -->
+  <section class="card" id="sec-heissleiter">
+    <h2>3. Ein Widerstand, der Wärme fühlt</h2>
+    <p>Wie wandelt man eine Temperatur ϑ (Theta, in °C) in etwas Elektrisches? Man sucht ein Bauteil, dessen Widerstand R sich mit ϑ deutlich ändert. In einem Metall wie Platin stoßen die Elektronen bei Wärme häufiger an, der Widerstand steigt ein wenig. In einem <span class="term">Heißleiter</span> ist es umgekehrt und viel stärker: Er besteht aus einem Halbleiter. Darin sitzen die meisten Elektronen fest. Wärme löst immer mehr davon, und der Widerstand sinkt. Tauche beide Sensoren in Wasser und lies den Widerstand in Kiloohm ab (1 kΩ = 1000 Ω).</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Wasser: <input type="range" id="he-t" min="0" max="100" step="1" value="20" style="vertical-align:middle;width:16rem"> <span id="he-t-anzeige" class="wert farbe-orange"></span></label>
+        <label>Sensor:
+          <select id="he-s" class="eingabe" style="padding:0.4rem">
+            <option value="ntc" selected>Heißleiter</option>
+            <option value="platin">Platindraht</option>
+          </select>
+        </label>
+      </div>
+      <div class="th-wrap" id="he-mount"></div>
+      <div class="th-bilanz" id="he-bilanz"></div>
+      <div id="he-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Kennlinie</span>
+      Die <span class="term">Kennlinie</span> eines Sensors zeigt zu jedem Wert der gemessenen Größe den Wert des elektrischen Signals. Wer sie einmal aufgenommen hat (<span class="term">Kalibrieren</span>), kann sie rückwärts lesen: vom Widerstand zur Temperatur. Für den Heißleiter dieser Seite gilt:
+      <table class="sn-tabelle" id="he-tabelle">
+        <tr><th>ϑ in °C</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>80</td><td>100</td></tr>
+        <tr><th>R in kΩ</th><td>33,6</td><td>20,2</td><td>12,5</td><td>8,0</td><td>5,3</td><td>3,6</td><td>2,5</td><td>1,3</td><td>0,7</td></tr>
+      </table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Temperatur im Aquarium</span>
+      Am Heißleiter liegen 2 V, und es fließen 0,25 mA. Sein Widerstand ist R = U : I = 2 V : 0,00025 A = 8000 Ω = 8 kΩ. In der Tabelle steht 8,0 kΩ bei 30 °C. Das Wasser hat also 30 °C.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein Sensor misst seine eigene Temperatur</span>
+      Ein Heißleiter zeigt an, wie warm er selbst ist. Er muss erst so warm werden wie das Wasser, und das dauert. Fließt viel Strom durch ihn, heizt er sich außerdem selbst auf (P = R · I²) und zeigt zu viel an. Deshalb misst man mit sehr kleinen Strömen und wartet, bis sich die Anzeige nicht mehr ändert.
+    </div>
+    <div class="quiz" id="quiz-heissleiter"></div>
+  </section>
+
+  <!-- 4. Spannungsteiler -->
+  <section class="card" id="sec-teiler">
+    <h2>4. Aus Widerstand wird Spannung</h2>
+    <p>Ein Chip kann keinen Widerstand lesen, er misst Spannungen. Deshalb schaltet man den Heißleiter mit seinem Widerstand R<sub>S</sub> (S wie Sensor) in Reihe mit einem festen Widerstand R<sub>F</sub> und legt an beide zusammen eine feste Spannung U<sub>0</sub> = 5 V. Durch beide fließt derselbe Strom I, und die 5 V teilen sich im Verhältnis der Widerstände auf. Die Spannung am festen Widerstand ist das Ausgangssignal U<sub>A</sub>. Wird es wärmer, sinkt R<sub>S</sub>, und der feste Widerstand bekommt einen größeren Anteil: U<sub>A</sub> steigt.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Temperatur: <input type="range" id="te-t" min="0" max="100" step="1" value="20" style="vertical-align:middle;width:14rem"> <span id="te-t-anzeige" class="wert farbe-orange"></span></label>
+        <label>Fester Widerstand: <input type="range" id="te-r" min="0" max="5" step="1" value="3" style="vertical-align:middle;width:9rem"> <span id="te-r-anzeige" class="wert"></span></label>
+      </div>
+      <div class="th-wrap" id="te-mount"></div>
+      <div class="th-bilanz" id="te-bilanz"></div>
+      <div id="te-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Spannungsteiler</span>
+      <div class="formula-block">I = <span class="bruch"><span class="z">U<sub>0</sub></span><span class="n">R<sub>S</sub> + R<sub>F</sub></span></span> &nbsp;&nbsp;&nbsp; U<sub>A</sub> = R<sub>F</sub> · I = U<sub>0</sub> · <span class="bruch"><span class="z">R<sub>F</sub></span><span class="n">R<sub>S</sub> + R<sub>F</sub></span></span></div>
+      In einer Reihenschaltung bekommt jeder Widerstand den Anteil der Spannung, den er am Gesamtwiderstand hat. Zusammen sind es immer U<sub>0</sub>.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zehn Grad wärmer</span>
+      Mit R<sub>F</sub> = 10 kΩ und dem Heißleiter aus der Tabelle: Bei 20 °C ist R<sub>S</sub> = 12,5 kΩ, also U<sub>A</sub> = 5 V · 10 : 22,5 ≈ 2,22 V. Bei 30 °C ist R<sub>S</sub> = 8 kΩ, also U<sub>A</sub> = 5 V · 10 : 18 ≈ 2,78 V. Zehn Grad mehr machen 0,56 V aus, das kann ein Chip leicht messen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — größer ist nicht besser</span>
+      Ist R<sub>F</sub> viel kleiner als der Sensor, bleibt U<sub>A</sub> immer nahe 0. Ist R<sub>F</sub> viel größer, bleibt U<sub>A</sub> immer nahe 5 V. In beiden Fällen ändert sich das Signal kaum. Am meisten sieht man, wenn R<sub>F</sub> etwa so groß ist wie R<sub>S</sub> in der Mitte des Messbereichs.
+    </div>
+    <div class="quiz" id="quiz-teiler"></div>
+  </section>
+
+  <!-- 5. Licht und Schwelle -->
+  <section class="card" id="sec-schwelle">
+    <h2>5. Licht messen und im richtigen Moment schalten</h2>
+    <p>Eine Straßenlampe soll abends von allein angehen. Ihr Sensor ist ein <span class="term">Fotowiderstand</span>, ein Halbleiter wie der Heißleiter. Hier löst Licht die Elektronen: je heller, desto kleiner der Widerstand. Wie hell es ist, gibt man in Lux (lx) an. In einer Vollmondnacht sind es etwa 0,25 lx, unter einer Straßenlampe 10 lx, am Schreibtisch 500 lx, in der Sommersonne 100.000 lx. Der Fotowiderstand hier hat bei 10 lx 20 kΩ, und zehnmal so viel Licht verkleinert ihn auf ein Fünftel. Er liegt in Reihe mit einem festen Widerstand von 10 kΩ an 5 V, und gemessen wird die Spannung U am Fotowiderstand: Sie steigt, wenn es dunkel wird. Erreicht U die <span class="term">Schwelle</span> U<sub>ein</sub>, geht die Lampe an; sinkt U unter U<sub>aus</sub>, geht sie aus. Doch Wolken ziehen vorbei. Was passiert?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Uhrzeit: <input type="range" id="sw-t" min="0" max="100" step="1" value="100" style="vertical-align:middle;width:14rem"> <span id="sw-t-anzeige" class="wert"></span></label>
+        <label>Einschalten: <input type="range" id="sw-e" min="2" max="4.5" step="0.1" value="3.3" style="vertical-align:middle;width:9rem"> <span id="sw-e-anzeige" class="wert farbe-rot"></span></label>
+        <label>Ausschalten: <input type="range" id="sw-a" min="1" max="4.5" step="0.1" value="3.3" style="vertical-align:middle;width:9rem"> <span id="sw-a-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="sw-mount"></div>
+      <div class="th-bilanz" id="sw-bilanz"></div>
+      <div id="sw-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Schwelle</span>
+      Aus vielen möglichen Werten macht eine Schwelle zwei: an oder aus. Weil jedes Signal ein wenig schwankt, nimmt man zwei Schwellen mit einem Abstand dazwischen. Dann schaltet das Gerät nicht bei jeder kleinen Schwankung. So arbeiten auch Kühlschrank und Heizung.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — vom Mittag bis zur Dämmerung</span>
+      Bei 1000 lx ist das Licht zweimal zehnmal so stark wie bei 10 lx: R = 20 kΩ : 5 : 5 = 0,8 kΩ. Am Fotowiderstand liegen U = 5 V · 0,8 : 10,8 ≈ 0,37 V, die Lampe bleibt aus. Bei 10 lx ist R = 20 kΩ und U = 5 V · 20 : 30 ≈ 3,33 V. Das liegt über der Schwelle von 3,3 V: Die Lampe geht an.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — die Lampe darf ihren eigenen Sensor nicht blenden</span>
+      Scheint die Lampe auf den Fotowiderstand, wird es dort hell, und die Lampe geht aus. Dann ist es dunkel, und sie geht wieder an: Sie flackert ohne Ende. Was ein Gerät ausgibt, kann auf seinen Sensor zurückwirken. Deshalb sitzt der Sensor oben auf der Lampe und schaut in den Himmel.
+    </div>
+    <div class="quiz" id="quiz-schwelle"></div>
+  </section>
+
+  <!-- 6. Vom Messwert zur Zahl -->
+  <section class="card" id="sec-digital">
+    <h2>6. Vom Signal zur Zahl</h2>
+    <p>Eine Spannung kann jeden Wert annehmen, sie ist ein <span class="term">analoges</span> Signal. Ein Computer speichert nur Zahlen. Ein Wandler misst deshalb in festen Abständen nach (<span class="term">Abtasten</span>) und teilt den Messbereich in gleich breite Stufen. Gespeichert wird nur die Nummer der Stufe, geschrieben mit Nullen und Einsen. Eine solche Stelle heißt <span class="term">Bit</span>. Mit n Bit gibt es 2<sup>n</sup> verschiedene Nummern, denn jede Stelle verdoppelt die Zahl der Möglichkeiten. Das Bild zeigt 10 ms eines Tons an einem Wandler für 0 bis 4 V. Wie viele Bit und wie viele Messungen braucht man, damit die Treppe der Kurve folgt?</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Bits: <input type="range" id="di-n" min="1" max="8" step="1" value="3" style="vertical-align:middle;width:9rem"> <span id="di-n-anzeige" class="wert farbe-violett"></span></label>
+        <label>Abtasten: <input type="range" id="di-a" min="0" max="4" step="1" value="2" style="vertical-align:middle;width:9rem"> <span id="di-a-anzeige" class="wert"></span></label>
+        <label>Messwert: <input type="range" id="di-k" min="1" max="80" step="1" value="6" style="vertical-align:middle;width:10rem"> <span id="di-k-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="di-mount"></div>
+      <div class="th-bilanz" id="di-bilanz"></div>
+      <div id="di-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Analog und digital</span>
+      <div class="formula-block">Zahl der Stufen = 2<sup>n</sup> &nbsp;&nbsp;&nbsp; Breite einer Stufe = <span class="bruch"><span class="z">Messbereich</span><span class="n">2<sup>n</sup></span></span></div>
+      Die Datenmenge ist Messungen je Sekunde mal Bit je Messung. 8 Bit heißen 1 Byte. Musik auf einer CD: 44.100 Messungen je Sekunde mit je 16 Bit.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — das Thermometer am Chip</span>
+      Ein Chip hat 10 Bit für 0 bis 5 V: 2<sup>10</sup> = 1024 Stufen, jede 5 V : 1024 ≈ 0,00488 V = 4,88 mV breit. Bei 20 °C liefert der Spannungsteiler 2,22 V: 2,22 V : 5 V · 1024 ≈ 454,7, also die Nummer 454. Zwischen 20 °C und 30 °C ändert sich die Spannung um 560 mV, je Grad also um etwa 56 mV. Das sind mehr als 11 Stufen: Auch ein Zehntelgrad ist noch zu sehen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — viele Stellen sind noch nicht genau</span>
+      Mehr Bit machen die Stufen schmaler, aber nicht den Sensor besser. Ein Thermometer, das 21,37 °C anzeigt und dabei um 1 °C falsch liegt, hat zwei Stellen zu viel. Und wer zu selten abtastet, verpasst, was zwischen zwei Messungen geschieht.
+    </div>
+    <div class="quiz" id="quiz-digital"></div>
+  </section>
+
+  <!-- 7. Dehnungsmessstreifen (optional) -->
+  <section class="card optional-teil" id="sec-dehnung">
+    <h2>7. Wie eine Waage wiegt <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Ein Draht, der lang gezogen wird, leitet schlechter. Du kannst diesen Abschnitt überspringen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+    <p>Unter jeder Ecke einer Personenwaage liegt ein kleiner Metallbalken, der sich unter deinem Gewicht ein wenig biegt. Auf ihm klebt ein <span class="term">Dehnungsmessstreifen</span>, eine dünne Leiterbahn. Wird sie gedehnt, wird sie länger, und weil ihr Volumen gleich bleibt, auch dünner. Beides vergrößert den Widerstand. Mit der Länge l, dem Querschnitt A und dem spezifischen Widerstand ρ des Metalls gilt nämlich R = ρ · l : A. Der Streifen hier hat 120 Ω und wird bei 200 kg um ein Tausendstel länger. Die Zeichnung übertreibt die Dehnung 200-fach.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Masse auf der Waage: <input type="range" id="dm-m" min="0" max="200" step="10" value="60" style="vertical-align:middle;width:14rem"> <span id="dm-m-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="dm-mount"></div>
+      <div class="th-bilanz" id="dm-bilanz"></div>
+      <div id="dm-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Dehnen und Widerstand</span>
+      <div class="formula-block">k-mal so lang → ein k-tel so dick → k · k = k²-mal so großer Widerstand</div>
+      Für kleine Dehnungen heißt das: 0,1 % länger, etwa 0,2 % mehr Widerstand.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — 100 kg auf der Waage</span>
+      Bei 100 kg wird der Streifen auf das 1,0005-Fache gedehnt: R = 120 Ω · 1,0005² ≈ 120,12 Ω. Das sind nur 0,12 Ω mehr, ein Tausendstel. Ein Verstärker macht die kleine Änderung messbar.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — auch Wärme dehnt</span>
+      Erwärmt sich die Waage, ändert sich der Widerstand ebenfalls, und sie zeigt zu viel an. Deshalb klebt man einen zweiten Streifen daneben, der nicht gedehnt wird, und vergleicht beide.
+    </div>
+    <div class="quiz" id="quiz-dehnung"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../stromkreis/groessen.html#sec-widerstand">Widerstand und Kennlinien</a> aus der Klasse 10 — hier ändert er sich mit Temperatur und Licht.</li>
+      <li><strong>Baut auf:</strong> <a href="../stromkreis/schaltungen.html#sec-reihe">Reihenschaltung</a> — der Spannungsteiler ist eine Reihenschaltung, an der man eine Teilspannung abgreift.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-9/spannung-und-induktion/induktion.html#sec-generator">Frequenz und Periodendauer</a> aus der Klasse 9.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../klasse-8/thermische-ausdehnung/laengenausdehnung.html">Längenausdehnung</a> — auch ein Flüssigkeitsthermometer wandelt eine Temperatur, aber in eine Länge.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../klasse-9/atombau-und-strahlung/atome-und-strahlung.html#sec-nachweis">Das Zählrohr</a> — ein Sensor für etwas, das kein Sinn wahrnimmt.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html">Potenzen</a> — jedes Bit verdoppelt die Zahl der Stufen.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="anwendungen.html">Thema 2 „Sensoren und ihre Anwendungen“</a> — Smartphone, Wetterstation und Warngeräte.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Frequenz und Hörbereiche, Signalkette, Heißleiter, Spannungsteiler, Schwelle, Bits und Abtasten; Mikrofon, Touchscreen, Kamera, Beschleunigungssensor, Wetterstation, Abstand mit Ultraschall und Alarmschwellen — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Der optionale Abschnitt zur Waage steht gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-sinne">Ich kann an der Frequenz ablesen, was Menschen, Tiere und Sensoren wahrnehmen.</li>
+      <li data-abschnitt="sec-kette">Ich kann eine Signalkette beschreiben und Signal, Sensor, Wandlung und Aktor erklären.</li>
+      <li data-abschnitt="sec-heissleiter">Ich kann mit der Kennlinie eines Heißleiters eine Temperatur bestimmen.</li>
+      <li data-abschnitt="sec-teiler">Ich kann erklären, wie ein Spannungsteiler aus einem Widerstand eine Spannung macht.</li>
+      <li data-abschnitt="sec-schwelle">Ich kann erklären, wie ein Fotowiderstand mit einer Schwelle eine Lampe schaltet.</li>
+      <li data-abschnitt="sec-digital">Ich kann erklären, wie aus einer Spannung eine Zahl wird und was Bits und Abtasten bedeuten.</li>
+      <li data-abschnitt="sec-dehnung">Ich kann erklären, wie eine Waage mit einem Dehnungsmessstreifen wiegt. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="sinne-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Sensoren im Alltag</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="sinne.js?v=1"></script>
+</body>
+</html>

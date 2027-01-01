@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Formelsammlung — Sensoren im Alltag</title>
+<style>
+  @page { size: A4 landscape; margin: 5.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #1f2328;
+    font-size: 8.1px;
+    line-height: 1.33;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 {
+    font-size: 12.4px; margin: 0 0 1.4mm; padding-bottom: 0.8mm;
+    border-bottom: 1.6px solid #1d4ed8; color: #1d4ed8; letter-spacing: 0.01em;
+  }
+  h1.zweites { margin-top: 2.4mm; }
+  h1 .klein { font-size: 8.4px; font-weight: 400; color: #5b6570; float: right; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.1mm; align-items: start; }
+  .box {
+    border: 0.9px solid #c9d0d8; border-radius: 2mm; padding: 1.5mm 1.8mm;
+    background: #ffffff; break-inside: avoid;
+  }
+  .box.wide { grid-column: span 2; }
+  .box.full { grid-column: span 3; }
+  .box h2 {
+    font-size: 8.6px; margin: 0 0 1.1mm; color: #1d4ed8;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .box.warn { border-color: #e3b341; background: #fffaf0; }
+  .box.warn h2 { color: #8a5b0a; }
+  .box.merk { border-color: #7ec699; background: #f4fbf6; }
+  .box.merk h2 { color: #0f5132; }
+  /* Optionale Inhalte wie auf der Seite (assets/site.css): gestrichelt umrandet, mit der Marke
+     „optional“ in der Überschrift. Nichts sonst in der Formelsammlung baut darauf auf. */
+  .box.optional { border: 1.1px dashed #5f6b76; }
+  .optional-marke {
+    display: inline-block; margin-left: 1.2mm; padding: 0 1.3mm; border: 0.8px dashed #5f6b76;
+    border-radius: 3mm; color: #5f6b76; font-size: 6.2px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; vertical-align: 0.3px;
+  }
+  p { margin: 0 0 0.9mm; }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 0.9mm; padding-left: 3.4mm; }
+  li { margin-bottom: 0.4mm; }
+  .f { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 9.2px; }
+  .zentral { text-align: center; }
+  .gross { font-size: 10.4px; font-weight: 700; }
+  .al { color: #157347; font-weight: 700; }
+  .be { color: #b3650a; font-weight: 700; }
+  .ga { color: #b3261e; font-weight: 700; }
+  .kr { color: #1d4ed8; font-weight: 700; }
+  .ra { color: #6d28d9; font-weight: 700; }
+  table + p { margin-top: 0.8mm; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border: 0.7px solid #c9d0d8; padding: 0.5mm 0.6mm; text-align: center; }
+  th { background: #eef2f6; font-weight: 700; font-size: 7.4px; }
+  td { font-size: 7.6px; }
+  td.b { font-weight: 700; }
+  td.l { text-align: left; }
+  figure { margin: 0.8mm 0 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  .m70 { max-width: 70%; margin: 0.8mm auto 0; }
+  .m80 { max-width: 80%; margin: 0.8mm auto 0; }
+  .m88 { max-width: 88%; margin: 0.8mm auto 0; }
+  .m62 { max-width: 62%; margin: 0.8mm auto 0; }
+  .m72 { max-width: 72%; margin: 0.8mm auto 0; }
+  .m55 { max-width: 55%; margin: 0.8mm auto 0; }
+  .bu { font-size: 7.1px; color: #5b6570; text-align: center; margin-top: 0.5mm; }
+  .rechnung { background: #f4f6f8; border-radius: 1.2mm; padding: 1mm 1.2mm; margin: 0.8mm 0 0; }
+  .schritt { display: flex; gap: 1.2mm; margin-bottom: 0.5mm; }
+  .schritt b { flex: 0 0 3.6mm; color: #1d4ed8; }
+  .schritt:last-child { margin-bottom: 0; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; align-items: start; }
+  /* Zwei Spalten, die jede für sich gestapelt sind: So bleibt neben einem niedrigen Kasten kein Platz leer. */
+  .stapel { display: grid; gap: 2.1mm; align-items: start; }
+  .stapel.wide { grid-column: span 2; }
+  /* Bild links schmaler als der Text rechts: sonst bestimmt der Text die Höhe, und neben dem Bild bleibt Platz leer. */
+  .zwei.bild { grid-template-columns: 2fr 3fr; }
+  .bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 0.3mm; }
+  .bruch .z { border-bottom: 0.8px solid currentColor; padding: 0 0.6mm; }
+  .gh { color: #6d28d9; font-weight: 700; }
+  .fuss { margin-top: 1.4mm; font-size: 7.1px; color: #5b6570; text-align: center; }
+  table.regeln td.f { white-space: nowrap; width: 27%; }
+  .gr { text-transform: none; }
+  sub { font-size: 75%; }
+</style>
+</head>
+<body>
+
+<!-- ===================== Seite 1 ===================== -->
+<div class="page">
+  <h1>Sensoren im Alltag — Erweiterung der menschlichen Sinne<span class="klein">Physik · Klasse 10 · Thema 1</span></h1>
+  <div class="grid">
+
+    <div class="stapel wide">
+      <div class="box merk">
+        <h2>Frequenz und Hörbereiche</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG1]]</figure></div>
+          <div><p class="zentral f gross">f = <span class="bruch"><span class="z">1</span><span class="n">T</span></span></p><p>f ist die Frequenz in Hertz: 1 Hz ist eine Schwingung je Sekunde. T ist die Dauer einer Schwingung. Jeder Strich der Leiter ist zehnmal so viel wie der vorige. Die Bereiche sind gerundet.</p><p class="rechnung"><b>Hundepfeife, 25 kHz:</b> T = 1 : 25.000 Hz = 0,00004 s = 0,04 ms. Über 20.000 Hz: für Menschen nicht hörbar.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Signalkette</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG2]]</figure></div>
+          <div><p><b>Signal:</b> etwas Messbares, das eine Information trägt. <b>Wandlung:</b> Eine Größe wird in eine andere überführt, die Information bleibt. <b>Sensor:</b> wandelt eine Größe der Umwelt in ein elektrisches Signal. <b>Aktor:</b> wandelt zurück, zum Beispiel Lampe, Motor, Lautsprecher. Entschieden wird in der Verarbeitung, nicht im Sensor.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Heißleiter</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG3]]</figure></div>
+          <div><p>Halbleiter: Wärme löst Elektronen, der Widerstand <b>sinkt</b>. Bei Platin stoßen die Elektronen häufiger an, er <b>steigt</b>, nur 3,85 Ω je Grad bei 1000 Ω. Die Kennlinie liest man rückwärts: vom Widerstand zur Temperatur.</p><p class="rechnung"><b>2 V und 0,25 mA:</b> R = 2 V : 0,00025 A = 8000 Ω = 8 kΩ, also 30 °C.</p></div>
+        </div>
+        [[FIG4]]
+      </div>
+
+      <div class="box merk">
+        <h2>Spannungsteiler</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG5]]</figure></div>
+          <div><p class="zentral f gross">U<sub>A</sub> = U<sub>0</sub> · <span class="bruch"><span class="z">R<sub>F</sub></span><span class="n">R<sub>S</sub> + R<sub>F</sub></span></span></p><p>Jeder Widerstand bekommt den Anteil der Spannung, den er am Gesamtwiderstand hat. R<sub>S</sub> ist der Sensor, R<sub>F</sub> der feste Widerstand, U<sub>0</sub> = 5 V. Wähle R<sub>F</sub> etwa so groß wie R<sub>S</sub> in der Mitte des Messbereichs.</p><p class="rechnung"><b>R<sub>F</sub> = 10 kΩ:</b> bei 20 °C 5 V · 10 : 22,5 ≈ 2,22 V, bei 30 °C 5 V · 10 : 18 ≈ 2,78 V.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Bits und Abtasten</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG7]]</figure></div>
+          <div><p class="zentral f gross">Stufenbreite = <span class="bruch"><span class="z">Messbereich</span><span class="n">2<sup>n</sup></span></span></p><p>Abtasten: in festen Abständen messen. Jeder Messwert bekommt die Nummer seiner Stufe, geschrieben mit n Bit. Datenmenge = Messungen je Sekunde · Bit je Messung.</p><p class="rechnung"><b>10 Bit, 0 bis 5 V:</b> 5 V : 1024 ≈ 0,00488 V. 2,22 V : 5 V · 1024 ≈ 454,7, also Nummer 454. <b>CD, ein Kanal:</b> 44.100 · 16 Bit = 705.600 Bit je Sekunde, 705.600 : 8 = 88.200 Byte.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stapel">
+      <div class="box">
+        <h2>Größen und Einheiten</h2>
+        <ul><li><b>f</b> Frequenz in Hertz, 1 kHz = 1000 Hz</li><li><b>T</b> Dauer einer Schwingung in s</li><li><b><span class='gr'>ϑ</span></b> (Theta) Temperatur in °C</li><li><b>R</b> Widerstand in Ω, 1 kΩ = 1000 Ω</li><li><b>U</b> Spannung in V, <b>I</b> Stromstärke in A</li><li><b>lx</b> (Lux) Helligkeit: Straßenlampe 10, Sommersonne 100.000</li><li>1 Byte = 8 Bit</li></ul>
+      </div>
+
+      <div class="box merk">
+        <h2>Schwelle</h2>
+        <figure>[[FIG6]]</figure><p>Eine Schwelle macht aus vielen Werten zwei: an oder aus. Zwei Schwellen mit Abstand verhindern, dass das Gerät bei jeder kleinen Schwankung schaltet.</p><p class="rechnung"><b>Fotowiderstand</b> (20 kΩ bei 10 lx, je zehnmal heller ein Fünftel) in Reihe mit 10 kΩ an 5 V. Bei 1000 lx, zwei Zehnerschritte heller als 10 lx: R = 20 kΩ : 5 : 5 = 0,8 kΩ, U = 5 V · 0,8 : 10,8 ≈ 0,37 V. Bei 10 lx: U = 5 V · 20 : 30 ≈ 3,33 V.</p>
+      </div>
+
+      <div class="box">
+        <h2>Stufen eines Wandlers</h2>
+        [[FIG8]]<p>Jedes Bit mehr verdoppelt die Zahl der Stufen.</p>
+      </div>
+
+      <div class="box optional">
+        <h2>Dehnungsmessstreifen <span class="optional-marke">optional</span></h2>
+        <figure>[[FIG9]]</figure><p>k-mal so lang und ein k-tel so dick: k²-mal so großer Widerstand. Für kleine Dehnungen, um 0,1 % gedehnt: 0,2 % mehr Widerstand.</p><p class="rechnung"><b>120 Ω, 1,0005-mal so lang:</b> 120 Ω · 1,0005² ≈ 120,12 Ω.</p>
+      </div>
+
+      <div class="box warn">
+        <h2>Typische Fehler</h2>
+        <ul><li>Ultraschall ist hoch, nicht laut.</li><li>Ein Thermometer zeigt seine eigene Temperatur: warten.</li><li>Mehr Bit machen den Sensor nicht genauer.</li><li>mA vor dem Rechnen in A umwandeln.</li></ul>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Sensoren im Alltag · Seite 1 von 2</p>
+</div>
+
+<!-- ===================== Seite 2 ===================== -->
+<div class="page">
+  <h1>Sensoren im Alltag — Sensoren und ihre Anwendungen<span class="klein">Physik · Klasse 10 · Thema 2</span></h1>
+  <div class="grid">
+
+    <div class="stapel wide">
+      <div class="box merk">
+        <h2>Mikrofon</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG10]]</figure></div>
+          <div><p>Schall bewegt Membran und Spule am Magneten: Induktion. Die Spannung folgt der <b>Geschwindigkeit</b> der Membran. Am Umkehrpunkt ist sie null, in der Mitte am größten. Gleiche Frequenz wie der Ton; lauter heißt höhere Spannung. Umgekehrt betrieben ist es ein Lautsprecher.</p><p class="rechnung"><b>Alle 2,5 ms dasselbe:</b> f = 1 : 0,0025 s = 400 Hz.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Touchscreen</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG11]]</figure></div>
+          <div><p class="zentral f gross">x = <span class="bruch"><span class="z">Summe aus Ort · Signal</span><span class="n">Summe der Signale</span></span></p><p>Der leitende Finger ändert das elektrische Feld zwischen den Bahnen. Mehrere Bahnen spüren ihn, das gewichtete Mittel gibt den Ort. Unter der Schwelle: keine Berührung.</p><p class="rechnung">15 · 20 + 20 · 70 + 25 · 80 + 30 · 30 = 4600 und 4600 : 200 = 23, also x = 23 mm.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Kamera</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG12]]</figure></div>
+          <div><p class="zentral f gross">Elektronen = Elektronen je ms · Belichtungszeit</p><p>Im Silizium löst Licht Elektronen. Leer: Zahl 0, voll: 255 (8 Bit). Was voll ist, wird nicht mehr heller: Überbelichtung. Farben: rote, grüne und blaue Filter.</p><p class="rechnung"><b>Himmel, 16 ms:</b> 470 · 16 = 7520 Elektronen, 7520 : 10.000 · 255 ≈ 191,8, also Zahl 191. <b>Foto:</b> 4000 · 3000 · 3 Byte = 36.000.000 Byte = 36 MB.</p></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Lagesensor</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG13]]</figure></div>
+          <div><p class="zentral f gross">s = <span class="bruch"><span class="z">F</span><span class="n">D</span></span></p><p>Eine Masse an Federn; gemessen wird ihre Verschiebung s (hier 1 mg, 1 µm je µN). Ruhend zeigt sie, wo unten ist. Beim Abbremsen kommt F = m · a dazu. Im freien Fall zeigt sie null.</p><p class="rechnung"><b>Aufprall:</b> 1 mg · 300 m/s² = 300 µN, mit 10 µN/µm s = 300 µN : 10 µN/µm = 30 µm.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Abstand aus der Laufzeit</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG15]]</figure></div>
+          <div><p class="zentral f gross">s = <span class="bruch"><span class="z">v · t</span><span class="n">2</span></span></p><p>Geteilt durch 2, denn der Schall läuft hin und zurück. In Luft v = 343 m/s, in Wasser 1500 m/s, Licht 300.000 km/s.</p><p class="rechnung"><b>Echo nach 5 ms:</b> s = 343 m/s · 0,005 s : 2 ≈ 0,86 m. <b>Wand in 1,2 m:</b> t = 2 · 1,2 m : 343 m/s ≈ 0,007 s = 7 ms.</p></div>
+        </div>
+      </div>
+
+      <div class="box merk">
+        <h2>Zwei Fehler, eine Schwelle</h2>
+        <div class="zwei bild">
+          <div><figure>[[FIG16]]</figure></div>
+          <div><p><b>Fehlalarm:</b> Alarm ohne Gefahr. <b>Übersehen:</b> Gefahr ohne Alarm. Tiefere Schwelle: weniger übersehen, mehr Fehlalarme. Höhere Schwelle: umgekehrt.</p><p>Beide Fehler zugleich werden nur kleiner, wenn der Sensor besser unterscheidet, etwa weil er zwei Größen misst. Wo Leben in Gefahr ist, liegt die Schwelle tief.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stapel">
+      <div class="box">
+        <h2>Größen und Einheiten</h2>
+        <ul><li><b>x</b> Auslenkung oder Ort, 1 µm = 0,001 mm</li><li><b>v</b> Geschwindigkeit in m/s</li><li><b>F</b> Kraft in N, 1 µN = 0,000001 N</li><li><b>D</b> Federkonstante in N/m oder µN/µm</li><li><b>p</b> Luftdruck in Hektopascal (hPa)</li><li><b>t</b> Laufzeit, 1 ms = 0,001 s</li><li>1 Megapixel = 1.000.000 Pixel</li></ul>
+      </div>
+
+      <div class="box">
+        <h2>Vom Telefon zum Chip</h2>
+        [[FIG17]]<p>Eine gute Wandlung erhält die Form der Kurve: Tonhöhe, Lautstärke und Klang.</p>
+      </div>
+
+      <div class="box">
+        <h2>Wetterstation</h2>
+        [[FIG14]]<p><b>Kaltfront:</b> Die Temperatur stürzt, der Druck steigt wieder, es regnet, alles in etwa zwei Stunden. 1 mm Regen = 1 l auf jeden Quadratmeter.</p><p class="rechnung"><b>58 Kippungen der Wippe:</b> 58 · 0,1 mm = 5,8 mm; auf 120 m² 5,8 · 120 = 696 Liter. <b>Höhenmesser:</b> 8 m je hPa, also (1011 − 1002) · 8 m = 72 m, auch wenn nur das Wetter schuld ist.</p>
+      </div>
+
+      <div class="box">
+        <h2>Steckbrief eines Sensors</h2>
+        <ul><li>Welche Größe ändert sich in der Umwelt?</li><li>Welcher Sensor wandelt sie, und wie?</li><li>Wie wird das Signal übertragen?</li><li>Was rechnet oder vergleicht die Verarbeitung?</li><li>Was wird ausgegeben?</li></ul><p>Dazu: Was kann den Sensor täuschen? Zwei unabhängige Quellen nennen, mit Datum.</p>
+      </div>
+
+      <div class="box warn">
+        <h2>Typische Fehler</h2>
+        <ul><li>Weit ausgelenkt heißt nicht viel Spannung.</li><li>Der Touchscreen spürt keinen Druck.</li><li>Mehr Pixel retten kein überbelichtetes Bild.</li><li>Beim Echo das Halbieren nicht vergessen.</li><li>Kein Alarm heißt nicht: keine Gefahr.</li></ul>
+      </div>
+    </div>
+
+  </div>
+  <p class="fuss">uplant · Physik Klasse 10 · Sensoren im Alltag · Seite 2 von 2</p>
+</div>
+</body>
+</html>

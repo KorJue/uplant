@@ -37,7 +37,7 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 8 | Wärmetransporte | 8. Wärmetransporte und ihre Beeinflussung | 10 | `physik/klasse-10/waermetransporte/` |
 | TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | 10 | `physik/klasse-10/stromkreis/` |
 | TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | 10 | `physik/klasse-10/energiebilanzen/` |
-| TF 11 | Sensoren | 11. Sensoren im Alltag | 10 | — |
+| TF 11 | Sensoren | 11. Sensoren im Alltag | 10 | `physik/klasse-10/sensoren/` |
 | TF 12 | Experimentieren / praxisbezogene Anwendung | 12. Praxis und Forschung | 10 | — |
 
 TF 4 heißt im Lehrplan „Dynamische Phänomene — Bewegungsänderungen im Basiskonzept Wechselwirkung“. Die Hinweise für Lehrkräfte nennen
@@ -296,6 +296,13 @@ Grundwissen (426) · Überprüfe dich selbst (428) · Basiskonzepte (429)
    - Sicher ist sicher – Warnsensoren (444)
 
 Grundwissen (448) · Überprüfe dich selbst (450) · Basiskonzepte (451)
+
+> **Auf uplant:** die Einheit `physik/klasse-10/sensoren/` (Klasse 10) mit den zwei Kapiteln als Seiten. 1 Erweiterung der menschlichen
+> Sinne: Hörbereiche, Signalkette, Heißleiter, Spannungsteiler, Schwelle, vom Signal zur Zahl; optional der Dehnungsmessstreifen. 2 Sensoren
+> und ihre Anwendungen: Smartphone (Mikrofon, Touchscreen, Kamera, Lagesensor), Wetterstation, Warnsensoren (Einparkhilfe, Rauchmelder).
+>
+> **Zusätzlich** hat das zweite Kapitel, was der Lehrplan verlangt: die Entwicklung der Signalwandlung an einem Beispiel (vom ersten Telefon
+> zum Smartphone) und Sensoren vorstellen (Recherche und Präsentation).
 
 ## 12. Praxis und Forschung (S. 452) — TF 12, Klasse 10
 
