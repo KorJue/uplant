@@ -13,9 +13,9 @@
 // Kühlschrank und Wärmepumpe stehen im Buch in diesem Kapitel, hier auf Seite 2: Ohne Entropie bleibt offen, warum sie Antrieb brauchen.
 // Die Übungsaufgaben stehen in energietransport-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
-import { runde, bruch, diagramm, linienzug, punkt, pfeil, waermefarbe, KELVIN, G, LAMBDA, WKAP, strahlung } from "./gemeinsam.js?v=1";
-import { AUFGABEN } from "./energietransport-aufgaben.js?v=2";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
+import { runde, bruch, diagramm, linienzug, punkt, pfeil, waermefarbe, KELVIN, G, LAMBDA, WKAP, strahlung } from "./gemeinsam.js?v=2";
+import { AUFGABEN } from "./energietransport-aufgaben.js?v=3";
 
 const F = (x) => Number(x).toFixed(2);
 const grad = (x, st = 1) => `${num(x, st)} °C`;

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selbstständig experimentieren</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Praxis und Forschung</a><span class="sep">/</span>
+  2. Selbstständig experimentieren
+</nav>
+<header class="page-header">
+  <h1>Selbstständig experimentieren</h1>
+  <p>Ein Selbstlernpfad: Wie man einen fairen Versuch plant und was Feder, Auftrieb, Solarzelle und gemischtes Wasser über gutes Messen lehren. Mit einem Plan für dein eigenes Projekt, beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben. Optional: die Fallbeschleunigung mit dem Handy messen.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Jetzt wird geforscht. Jeder Abschnitt beginnt mit einer Frage und einer Vermutung, dann wird gemessen. Oft passt das Ergebnis nicht sofort, und genau dann wird es spannend: Woran liegt es, und wie wird der Versuch besser? Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>einen <span class="term">fairen Vergleich</span> planen, bei dem sich nur eine Größe ändert</li>
+      <li>das <span class="term">Hookesche Gesetz</span> prüfen und sagen, wo es nicht mehr gilt</li>
+      <li>herausfinden, wovon die <span class="term">Auftriebskraft</span> abhängt, und sie berechnen</li>
+      <li>mit einer <span class="term">Nullmessung</span> eine systematische Abweichung finden und abziehen</li>
+      <li>eine Vorhersage mit der Messung vergleichen und das <span class="term">Modell</span> verbessern</li>
+      <li>ein eigenes <span class="term">Projekt</span> planen und in Fachsprache darüber berichten</li>
+      <li>die <span class="term">Fallbeschleunigung</span> mit dem Handy messen <span class="optional-marke">optional</span></li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst das <a href="grundlagen.html">Thema 1 „Theoretische Grundlagen“</a>, aus der Klasse 8 die <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-gewichtskraft">Gewichtskraft</a> und das <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-kraft-messen">Messen von Kräften</a>, aus der Klasse 10 das <a href="../waermetransporte/energietransport.html#sec-mischen">Mischen von Wasser</a> und den <a href="../stromkreis/groessen.html#sec-leiter">Widerstand eines Drahts</a>.</p>
+  </section>
+
+  <!-- 1. Fairer Vergleich -->
+  <section class="card" id="sec-frage">
+    <h2>1. Eine Frage, ein fairer Versuch</h2>
+    <p>Hält ein Deckel den Tee warm? Um das herauszufinden, brauchst du zwei Becher. Sie müssen in allem gleich sein, nur der Deckel darf fehlen. Sonst weißt du nachher nicht, woran der Unterschied liegt. Das ist ein <span class="term">fairer Vergleich</span>. Wähle eine Frage und stelle beide Becher passend ein. Die Becher stehen 20 Minuten in einem Zimmer von 20 °C (gerechnet mit einem Modell).</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Frage: <select id="fr-f"><option value="deckel">Hält ein Deckel den Tee warm?</option><option value="menge">Kühlt wenig Tee schneller ab als viel?</option><option value="becher">Hält ein Thermobecher den Tee wärmer?</option><option value="start">Kühlt heißer Tee schneller ab als warmer?</option></select></label>
+      </div>
+      <div class="btn-row">
+        <span><strong>Becher A:</strong></span>
+        <label>Deckel <select id="fr-a-deckel"><option value="ja">ja</option><option value="nein">nein</option></select></label>
+        <label>Menge <select id="fr-a-menge"><option value="100">100 ml</option><option value="200" selected>200 ml</option><option value="300">300 ml</option></select></label>
+        <label>Sorte <select id="fr-a-becher"><option value="porzellan">Porzellan</option><option value="thermo">Thermobecher</option></select></label>
+        <label>am Anfang <select id="fr-a-start"><option value="80">80 °C</option><option value="60">60 °C</option></select></label>
+      </div>
+      <div class="btn-row">
+        <span><strong>Becher B:</strong></span>
+        <label>Deckel <select id="fr-b-deckel"><option value="ja">ja</option><option value="nein" selected>nein</option></select></label>
+        <label>Menge <select id="fr-b-menge"><option value="100" selected>100 ml</option><option value="200">200 ml</option><option value="300">300 ml</option></select></label>
+        <label>Sorte <select id="fr-b-becher"><option value="porzellan">Porzellan</option><option value="thermo">Thermobecher</option></select></label>
+        <label>am Anfang <select id="fr-b-start"><option value="80">80 °C</option><option value="60">60 °C</option></select></label>
+      </div>
+      <div class="th-wrap" id="fr-mount"></div>
+      <div class="th-bilanz" id="fr-bilanz"></div>
+      <div id="fr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Ändern, messen, gleich lassen</span>
+      Jeder Versuch hat drei Sorten von Größen:
+      <ul>
+        <li>Eine Größe <strong>änderst</strong> du. Nach ihr fragst du.</li>
+        <li>Eine Größe <strong>misst</strong> du. Sie gibt die Antwort.</li>
+        <li>Alle anderen lässt du <strong>gleich</strong>.</li>
+      </ul>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Ein Beispiel — vier Fragen, vier Versuche</span>
+      Mit Deckel, Menge, Sorte und Anfangstemperatur gibt es vier Größen, die man ändern kann. Wer alle auf einmal ändert, spart Zeit und erfährt nichts. Ein Ausgangsversuch und je ein Versuch, in dem nur eine Größe anders ist: Das sind 1 + 4 = 5 Becher, und sie beantworten alle vier Fragen.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — auch das Selbstverständliche zählt</span>
+      Steht ein Becher am offenen Fenster und der andere auf der Heizung, ist der Vergleich unfair, obwohl beide Becher gleich aussehen. Überlege vor dem Messen, was alles einen Einfluss haben könnte, und schreibe es auf.
+    </div>
+    <div class="quiz" id="quiz-frage"></div>
+  </section>
+
+  <!-- 2. Hookesches Gesetz -->
+  <section class="card" id="sec-hooke">
+    <h2>2. Wie weit gilt das Hookesche Gesetz?</h2>
+    <p>Hängt man Gewichtsstücke an eine Feder, wird sie länger. Die Vermutung: Doppelte Kraft F (in Newton, N), doppelte <span class="term">Verlängerung</span> s (in Zentimetern). Der Quotient F : s wäre dann immer gleich groß. Er heißt Federkonstante D und wird in N/cm angegeben. Belaste die Feder zuerst bis 6 N und entlaste sie wieder. Wiederhole das Ganze dann bis 9 N.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Größte Last: <select id="hk-m"><option value="6">6 N</option><option value="9">9 N</option></select></label>
+        <label>Richtung: <select id="hk-r"><option value="auf">belasten</option><option value="ab">danach entlasten</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Kraft: <input type="range" id="hk-i" min="0" max="9" step="1" value="3" style="vertical-align:middle;width:16rem"> <span id="hk-i-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="th-wrap" id="hk-mount"></div>
+      <div class="th-bilanz" id="hk-bilanz"></div>
+      <div id="hk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Hookesches Gesetz</span>
+      <div class="formula-block">F = D · s</div>
+      Die Kraft ist proportional zur Verlängerung. D heißt <span class="term">Federkonstante</span>. Das Gesetz gilt nur bis zur <span class="term">Elastizitätsgrenze</span>. Darüber dehnt sich die Feder stärker und bleibt nach dem Entlasten länger als vorher.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — die Feder aus dem Versuch</span>
+      Bei 6 N ist die Feder 12 cm länger: D = 6 N : 12 cm = 0,5 N/cm. Bei 9 N müssten es nach dem Gesetz 9 N : 0,5 N/cm = 18 cm sein. Gemessen werden 22,5 cm, also 4,5 cm mehr. Genau so viel zu lang bleibt die Feder, wenn man alles wieder abnimmt.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nicht über die Messwerte hinaus</span>
+      Wer nur bis 6 N misst, hält das Gesetz für immer gültig. Erst der Versuch bis 9 N zeigt die Grenze. Deshalb gehört zu jedem Gesetz die Angabe, in welchem Bereich es geprüft wurde. Ein Gummiband folgt ihm übrigens gar nicht.
+    </div>
+    <div class="quiz" id="quiz-hooke"></div>
+  </section>
+
+  <!-- 3. Auftrieb -->
+  <section class="card" id="sec-auftrieb">
+    <h2>3. Wovon hängt der Auftrieb ab?</h2>
+    <p>Im Schwimmbad fühlst du dich leichter: Das Wasser drückt dich nach oben. Diese Kraft heißt <span class="term">Auftriebskraft</span> F<sub>A</sub>. Man misst sie als Unterschied: Der Kraftmesser zeigt in Luft die Gewichtskraft F<sub>G</sub> des Körpers und in der Flüssigkeit weniger. Was vermutest du: Hängt die Auftriebskraft von der Masse des Körpers ab, von seinem Volumen, von der Flüssigkeit oder von der Tiefe? Das Wasser, das der Körper <span class="term">verdrängt</span>, läuft in den kleinen Becher. Die Dichte sagt, wie viel Gramm ein Kubikzentimeter wiegt (g/cm³). Alle Körper sind 5 cm hoch.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Körper: <select id="at-k"><option value="alu">Aluminium, 100 cm³</option><option value="eisen">Eisen, 100 cm³</option><option value="klein">Aluminium, 50 cm³</option></select></label>
+        <label>Flüssigkeit: <select id="at-f"><option value="wasser">Wasser (1 g/cm³)</option><option value="salz">Salzwasser (1,2 g/cm³)</option><option value="spiritus">Spiritus (0,8 g/cm³)</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Eintauchtiefe: <input type="range" id="at-t" min="0" max="10" step="0.5" value="2" style="vertical-align:middle;width:18rem"> <span id="at-t-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="at-mount"></div>
+      <div class="th-bilanz" id="at-bilanz"></div>
+      <div id="at-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Auftriebskraft</span>
+      <div class="formula-block">F<sub>A</sub> = Gewichtskraft der verdrängten Flüssigkeit = <span class="gr">ρ</span> · V · g</div>
+      ρ (Rho) ist die Dichte der <strong>Flüssigkeit</strong>, V das eingetauchte Volumen, g = 9,81 N/kg der Ortsfaktor. Warum? Denke dir an der Stelle des Körpers einfach Wasser. Es bleibt dort liegen, also trägt das Wasser ringsum genau seine Gewichtskraft. Das Wasser ringsum merkt nicht, ob dort Wasser oder Eisen ist: Es trägt immer gleich viel.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — ein Stein im Wasser</span>
+      Ein Stein hat 200 cm³ Volumen. Er verdrängt 200 g = 0,2 kg Wasser. Auftriebskraft: 0,2 kg · 9,81 N/kg = 1,962 N ≈ 1,96 N. In Luft zeigt der Kraftmesser 5,20 N, im Wasser also 5,20 N − 1,96 N = 3,24 N.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — schwer heißt nicht mehr Auftrieb</span>
+      Der Eisenblock ist fast dreimal so schwer wie der gleich große Aluminiumblock, aber beide haben denselben Auftrieb. Ob ein Körper schwimmt, entscheidet der Vergleich: Ist die Auftriebskraft beim ganz eingetauchten Körper größer als seine Gewichtskraft, steigt er auf. Dafür muss seine Dichte kleiner sein als die der Flüssigkeit.
+    </div>
+    <div class="quiz" id="quiz-auftrieb"></div>
+  </section>
+
+  <!-- 4. Solarzelle -->
+  <section class="card" id="sec-solar">
+    <h2>4. Die Solarzelle und das Streulicht</h2>
+    <p>Eine Solarzelle macht aus Licht elektrischen Strom. Wie viel, wenn sie schräg zum Licht steht? Dreht man sie, fängt sie nur noch einen schmaleren Streifen des Lichtbündels ein. Die Hypothese: halb so breiter Streifen, halb so viel Strom. Die Breite wird im Bild abgemessen, der Strom in Milliampere (mA) abgelesen. Drehe die Zelle. Passt die Hypothese? Wenn nicht: Im Raum ist es nicht ganz dunkel.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Drehung: <input type="range" id="so-w" min="0" max="90" step="10" value="30" style="vertical-align:middle;width:16rem"> <span id="so-w-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Raumlicht: <select id="so-l"><option value="an">ist an</option><option value="aus">ist aus</option></select></label>
+        <label>Streulicht abziehen: <select id="so-n"><option value="nein">nein</option><option value="ja">ja</option></select></label>
+      </div>
+      <div class="th-wrap" id="so-mount"></div>
+      <div class="th-bilanz" id="so-bilanz"></div>
+      <div id="so-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Nullmessung</span>
+      Miss einmal so, dass eigentlich null herauskommen müsste: Lampe aus, Waage leer, Draht ohne Spannung. Zeigt das Gerät trotzdem etwas an, steckt dieser Wert in <strong>jeder</strong> Messung. Man zieht ihn überall ab oder beseitigt die Ursache. Am besten beides: erst das Raumlicht ausschalten, dann noch einmal prüfen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — mit und ohne Streulicht</span>
+      Die Breite sinkt von 10 cm auf 5 cm. Angezeigt werden erst 132 mA, dann 72 mA. 72 ist nicht die Hälfte von 132, die Hypothese scheint falsch. Zieht man die 12 mA Streulicht ab, sind es 120 mA und 60 mA: genau die Hälfte.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nichts zurechtbiegen</span>
+      Abziehen darf man nur, was man gemessen hat. Die 12 mA stammen aus der Messung bei 90°, wo kein Licht der Lampe die Zelle trifft. Wer eine Zahl abzieht, nur damit das Ergebnis passt, betrügt sich selbst.
+    </div>
+    <div class="quiz" id="quiz-solar"></div>
+  </section>
+
+  <!-- 5. Mischen -->
+  <section class="card" id="sec-mischen">
+    <h2>5. Die Vorhersage stimmt nicht ganz</h2>
+    <p>Aus 200 g kaltem Wasser von 20 °C und heißem Wasser von 80 °C wird Mischwasser. Seine Temperatur kannst du vorhersagen: Was das heiße Wasser an Energie abgibt, nimmt das kalte auf. Das ist die grüne Kurve. Die Punkte sind Messwerte (Modell). Liegen sie auf der Kurve? Ändere erst nur die Menge, dann den Becher und die Vorhersage.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Heißes Wasser: <input type="range" id="mi-m" min="50" max="300" step="50" value="200" style="vertical-align:middle;width:16rem"> <span id="mi-m-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Becher: <select id="mi-b"><option value="glas">Becherglas</option><option value="styropor">Styroporbecher</option></select></label>
+        <label>Heißes Wasser vorher 3 min stehen lassen: <select id="mi-w"><option value="nein">nein</option><option value="ja">ja</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Vorhersage: <select id="mi-v"><option value="wasser">nur das Wasser zählt</option><option value="becher">der Becher zählt mit</option></select></label>
+      </div>
+      <div class="th-wrap" id="mi-mount"></div>
+      <div class="th-bilanz" id="mi-bilanz"></div>
+      <div id="mi-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Wenn Vorhersage und Messung nicht passen</span>
+      <div class="formula-block">Mischungstemperatur = <span class="bruch"><span class="z">m<sub>heiß</sub> · ϑ<sub>heiß</sub> + m<sub>kalt</sub> · ϑ<sub>kalt</sub></span><span class="n">m<sub>heiß</sub> + m<sub>kalt</sub></span></span></div>
+      m ist die Masse, ϑ (Theta) die Temperatur in °C. Liegen alle Messwerte auf derselben Seite der Vorhersage, gibt es einen Grund. Dann hast du zwei Möglichkeiten: den <strong>Aufbau</strong> verbessern (Styropor statt Glas, schneller umfüllen) oder das <strong>Modell</strong> verbessern (den Becher mitrechnen). Danach wird neu gemessen.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — das Becherglas mitrechnen</span>
+      200 g mit 80 °C und 200 g mit 20 °C geben (200 · 80 + 200 · 20) : 400 = 50 °C. Gemessen werden 47,3 °C. Das Becherglas nimmt so viel Energie auf wie 40 g Wasser, also rechnet man mit 240 g kaltem Wasser: (200 · 80 + 240 · 20) : 440 = 20.800 : 440 ≈ 47,3 °C. Das passt.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — abweichen heißt nicht scheitern</span>
+      Ein Versuch, der nicht das Erwartete zeigt, ist nicht misslungen. Hier verrät die Abweichung sogar etwas Neues: wie viel Energie der Becher aufnimmt. Viele Entdeckungen begannen mit einem Messwert, der nicht passte.
+    </div>
+    <div class="quiz" id="quiz-mischen"></div>
+  </section>
+
+  <!-- 6. Projekt -->
+  <section class="card" id="sec-projekt">
+    <h2>6. Dein eigenes Projekt</h2>
+    <p>Suche dir eine Frage aus. Überlege bei jedem Schritt erst selbst und schiebe dann weiter: Der Plan deckt einen Schritt nach dem anderen auf. Am Ende hast du alles beisammen, was in dein Protokoll gehört. Die Versuche kommen mit dem aus, was in der Physiksammlung oder zu Hause liegt. Mit Strom arbeitest du nur an Netzgeräten bis 24 V, nie an der Steckdose.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Projekt: <select id="pj-t"><option value="kabel">Kabel, die gut leiten</option><option value="stab">Metalle, die sich ausdehnen</option><option value="kegel">Papierkegel, die fallen</option><option value="daemmung">Hüllen, die warm halten</option><option value="ball">Bälle, die springen</option></select></label>
+        <label>Schritt: <input type="range" id="pj-s" min="1" max="6" step="1" value="1" style="vertical-align:middle;width:12rem"> <span id="pj-s-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="pj-mount"></div>
+      <div id="pj-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Aus Alltagssprache wird Fachsprache</span>
+      <table class="pf-tabelle">
+        <tr><th>So redet man</th><th>So schreibt man es ins Protokoll</th></tr>
+        <tr><td>Der Draht lässt viel durch.</td><td>Der Draht hat einen kleinen Widerstand.</td></tr>
+        <tr><td>Im Wasser ist der Stein leichter.</td><td>Im Wasser wirkt eine Auftriebskraft auf den Stein. Seine Masse bleibt gleich.</td></tr>
+        <tr><td>Der Becher lässt Kälte rein.</td><td>Durch die Becherwand geht Energie nach außen.</td></tr>
+        <tr><td>Die Feder ist ausgeleiert.</td><td>Die Feder wurde über die Elastizitätsgrenze gedehnt.</td></tr>
+        <tr><td>Es kommt ungefähr hin.</td><td>Der Unterschied ist kleiner als die Messunsicherheit.</td></tr>
+      </table>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Ein Beispiel — drei Sätze für den Vortrag</span>
+      „Wir haben gefragt, wovon die Fallgeschwindigkeit eines Papierkegels abhängt. Vermutet hatten wir: Doppelte Masse, doppelte Geschwindigkeit. Gemessen haben wir: Erst bei vierfacher Masse ist der Kegel doppelt so schnell.“ Frage, Vermutung, Ergebnis: Mehr braucht ein guter Anfang nicht.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — eine zu große Frage</span>
+      „Wie funktioniert Strom?“ kann kein Versuch beantworten. Mache die Frage so klein, dass eine Messreihe reicht: „Wie ändert sich der Widerstand, wenn der Draht doppelt so lang ist?“
+    </div>
+    <div class="quiz" id="quiz-projekt"></div>
+  </section>
+
+  <!-- 7. optional: Fallbeschleunigung mit dem Handy -->
+  <section class="card optional-teil" id="sec-handy">
+    <h2>7. Die Fallbeschleunigung mit dem Handy <span class="optional-marke">optional</span></h2>
+    <p class="optional-hinweis">Ein Zusatz für Neugierige: ein Versuch für zu Hause, bei dem das Handy seinen eigenen Messfehler verrät. Du kannst ihn überspringen und mit den Übungsaufgaben weitermachen — nichts Späteres baut darauf auf.</p>
+    <details class="optional-inhalt">
+      <summary><span class="auf">Abschnitt aufklappen</span><span class="zu">Abschnitt zuklappen</span></summary>
+      <p>Manche Apps haben eine Stoppuhr, die auf Geräusche hört: Beim ersten Knall startet sie, beim zweiten stoppt sie. Ein Luftballon hält eine Stahlkugel. Er wird zerstochen (erster Knall), die Kugel fällt und schlägt auf ein Blech (zweiter Knall). Aus der Fallhöhe h in Metern und der Zeit t in Sekunden folgt die <span class="term">Fallbeschleunigung</span> g in m/s², um die der Körper jede Sekunde schneller wird. Der Schall braucht aber auch Zeit bis zum Handy, er läuft 343 m in jeder Sekunde. Wohin legst du das Handy, dicht neben die Fallstrecke nach unten, nach oben oder in die Mitte?</p>
+      <div class="widget">
+        <div class="btn-row">
+          <label>Fallhöhe: <input type="range" id="ha-h" min="0.5" max="2.5" step="0.25" value="2" style="vertical-align:middle;width:16rem"> <span id="ha-h-anzeige" class="wert farbe-blau"></span></label>
+          <label>Das Handy liegt <select id="ha-o"><option value="unten">auf dem Boden</option><option value="oben">oben neben der Kugel</option><option value="mitte">auf halber Höhe</option></select></label>
+        </div>
+        <div class="th-wrap" id="ha-mount"></div>
+        <div class="th-bilanz" id="ha-bilanz"></div>
+        <div id="ha-text" class="event-result"></div>
+      </div>
+      <div class="wissen-box">
+        <span class="box-label">Fallbeschleunigung messen</span>
+        <div class="formula-block">h = <span class="bruch"><span class="z">1</span><span class="n">2</span></span> · g · t², also g = <span class="bruch"><span class="z">2 · h</span><span class="n">t²</span></span></div>
+        Eine systematische Abweichung lässt sich manchmal durch einen klugen Aufbau beseitigen: Auf halber Höhe ist der Weg des Schalls beide Male gleich lang.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — zwei Meter tief</span>
+        Die Kugel fällt 2 m tief, das Handy auf halber Höhe stoppt 0,639 s. g = 2 · 2 m : (0,639 s)² = 4 m : 0,408321 s² ≈ 9,80 m/s². Das liegt nur 0,01 m/s² neben dem Tabellenwert 9,81 m/s².
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — nicht das Handy fallen lassen</span>
+        Fallen soll die Kugel. Lege ein Blech auf ein Kissen oder in einen Karton, damit der Boden heil bleibt, und stich den Ballon von der Seite an. Trage dabei eine Schutzbrille.
+      </div>
+      <div class="quiz" id="quiz-handy"></div>
+    </details>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>8. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="grundlagen.html">Thema 1 „Theoretische Grundlagen“</a> — messen, auswerten, Hypothesen prüfen.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-kraft-messen">Kräfte messen</a> und <a href="../../klasse-8/dynamische-prozesse/kraefte.html#sec-gewichtskraft">Gewichtskraft</a> aus der Klasse 8 — für Feder und Auftrieb.</li>
+      <li><strong>Baut auf:</strong> <a href="../waermetransporte/energietransport.html#sec-mischen">Mischen von Wasser</a> — die Vorhersage kommt aus der Energiebilanz.</li>
+      <li><strong>Baut auf:</strong> <a href="../stromkreis/groessen.html#sec-leiter">Widerstand eines Drahts</a> — für das Projekt mit den Kabeln.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../klasse-9/kosmos-und-forschung/erde.html#sec-einstrahlung">Einstrahlung der Sonne</a> — auch der Boden fängt schräg weniger Licht ein als eine Solarzelle, die zur Sonne zeigt.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../energiebilanzen/energieformen.html#sec-spannenergie">Spannenergie</a> — sie gilt so weit wie das Hookesche Gesetz.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../klasse-8/dynamische-prozesse/koerper-in-bewegung.html#sec-beschleunigung">Gleichmäßig beschleunigte Bewegung</a> — der Fall der Kugel im optionalen Abschnitt.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>9. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Messbereiche, Vorsätze, Messabweichungen, Hypothese, Ausgleichsgerade, Zusammenhänge, Messrate und Protokoll; fairer Vergleich, Hookesches Gesetz, Auftrieb, Solarzelle, Mischen und Projektplan — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Der optionale Abschnitt zur Fallbeschleunigung steht gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>10. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-frage">Ich kann einen fairen Vergleich planen, bei dem sich nur eine Größe ändert.</li>
+      <li data-abschnitt="sec-hooke">Ich kann das Hookesche Gesetz prüfen und sagen, wo es nicht mehr gilt.</li>
+      <li data-abschnitt="sec-auftrieb">Ich kann herausfinden, wovon die Auftriebskraft abhängt, und sie berechnen.</li>
+      <li data-abschnitt="sec-solar">Ich kann mit einer Nullmessung eine systematische Abweichung finden und abziehen.</li>
+      <li data-abschnitt="sec-mischen">Ich kann eine Vorhersage mit der Messung vergleichen und das Modell verbessern.</li>
+      <li data-abschnitt="sec-projekt">Ich kann ein eigenes Projekt planen und in Fachsprache darüber berichten.</li>
+      <li data-abschnitt="sec-handy">Ich kann die Fallbeschleunigung mit dem Handy messen. <span class="optional-marke">optional</span></li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="experimentieren-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Praxis und Forschung</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="experimentieren.js?v=1"></script>
+</body>
+</html>

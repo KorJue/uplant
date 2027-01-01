@@ -2,7 +2,7 @@
 // Maßstab, Pfeile, Balken, Energiebänder, die wissenschaftliche Schreibweise und die Tabellenwerte. Eine Auswahl aus
 // klasse-9/kosmos-und-forschung/gemeinsam.js mit dem Präfix wt-. Gerechnet wird mit Reglerwerten, nie mit Bildschirmkoordinaten.
 
-import { svgEl, svgText, num } from "./seite.js?v=1";
+import { svgEl, svgText, num } from "./seite.js?v=2";
 
 export const runde = (x, st) => Math.round(x * 10 ** st) / 10 ** st;
 export const bruch = (z, n) => `<span class="bruch"><span class="z">${z}</span><span class="n">${n}</span></span>`;

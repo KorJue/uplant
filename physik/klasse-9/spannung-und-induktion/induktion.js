@@ -11,9 +11,9 @@
 // Verlauf wird gezeichnet und abgelesen. Kein Ohmsches Gesetz (TF 9).
 // Die Übungsaufgaben stehen in induktion-aufgaben.js.
 
-import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=2";
-import { bruch, diagramm, linienzug, kurvePunkte, punkt, pfeil } from "./gemeinsam.js?v=2";
-import { AUFGABEN } from "./induktion-aufgaben.js?v=2";
+import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=3";
+import { bruch, diagramm, linienzug, kurvePunkte, punkt, pfeil } from "./gemeinsam.js?v=3";
+import { AUFGABEN } from "./induktion-aufgaben.js?v=3";
 
 // Anzeige mit drei geltenden Ziffern (230 · 50 : 700 = 16,4; 0,1 · 50 : 700 = 0,00714) — die Stellenzahl, mit der die
 // Bilanz das Ergebnis zeigt.

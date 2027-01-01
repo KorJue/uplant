@@ -137,7 +137,7 @@ export function mountQuizze(quizze) {
 // Gefragt ist immer in der Einheit, die neben dem Feld oder in der Aufgabe steht.
 // Einheiten der Astronomie, die hinter einer Zahl stehen dürfen — auch „Lj“ und „Lichtjahre“, „Mio. km“ und „Millionen km“ (nach
 // dem Entfernen der Leerzeichen „Mio.km“).
-const EINHEIT = /^(?:mm|cm|m|km|AE|Lj|s|min|h|d|a|°|°C|K|kg|t|W|W\/m²|W\/m2|km\/s|km\/h|%|J)$|^(?:Grad|Tage|Stunden|Minuten|Sekunden|Jahre|Lichtjahre|Millionenkm|Mio\.?km|Millionent|Mio\.?t|MillionenJahre|Mio\.?Jahre|Mio\.?a|Milliardenkm|Mrd\.?km|MilliardenJahre|Mrd\.?a|Mrd\.?Jahre)$/;
+const EINHEIT = /^(?:mm|cm|m|km|AE|Lj|s|min|h|d|a|°|°C|K|kg|t|W|W\/m²|W\/m2|km\/s|km\/h|%|J)$|^(?:-?mal|Tausendkm|Grad|Tage|Stunden|Minuten|Sekunden|Jahre|Lichtjahre|Millionenkm|Mio\.?km|Millionent|Mio\.?t|MillionenJahre|Mio\.?Jahre|Mio\.?a|Milliardenkm|Mrd\.?km|MilliardenJahre|Mrd\.?a|Mrd\.?Jahre)$/;
 export function parseZahl(raw) {
   if (raw == null) return NaN;
   const s = String(raw).trim().replace(/\s/g, "").replace(/−/g, "-").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");

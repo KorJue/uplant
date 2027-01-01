@@ -17,6 +17,7 @@ gesetzt — keine Figur und keine Lösung darf etwas anderes behaupten als die R
 | `sk` | die zwei Physikseiten „Gesetzmäßigkeiten im elektrischen Stromkreis“ der Klasse 10 (`sk-arbeitsblaetter.py`, Bauplan wie `kf`) | `physik/klasse-10/stromkreis/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `eb` | die zwei Physikseiten „Energiebilanzen und Wirkungsgrade“ der Klasse 10 (`eb-arbeitsblaetter.py`, Bauplan wie `kf`) | `physik/klasse-10/energiebilanzen/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `sn` | die zwei Physikseiten „Sensoren im Alltag“ der Klasse 10 (`sn-arbeitsblaetter.py`, Bauplan wie `kf`) | `physik/klasse-10/sensoren/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
+| `pf` | die zwei Physikseiten „Praxis und Forschung“ der Klasse 10 (`pf-arbeitsblaetter.py`, Bauplan wie `kf`) | `physik/klasse-10/praxis-und-forschung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `as` | die zwei Physikseiten „Atombau und ionisierende Strahlung“ der Klasse 9 (`as-arbeitsblaetter.py`, Bauplan wie `ta`, siehe unten) | `physik/klasse-9/atombau-und-strahlung/<seite>-arbeitsblatt.pdf` und `<seite>-arbeitsblatt-loesung.pdf` |
 | `st` | die acht Themen der Wahrscheinlichkeitsrechnung, MSS 13 (`st-arbeitsblaetter.py`, zwei Seiten, siehe unten) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
 | `an` | die acht Lernpfade der Analysis, MSS 11 (`an-arbeitsblaetter.py`, zwei oder drei Seiten, Terme statt Tabellen, siehe unten) | `mathematik/mss11/01-analysis/<thema>/arbeitsblatt.pdf` und `arbeitsblatt-loesung.pdf` |
@@ -182,6 +183,15 @@ Aufgabentext steht. Geprüft von `tests/physik/test-sn-arbeitsblaetter.js`.
 ```bash
 python3 sn-arbeitsblaetter.py        # → arbeitsblatt-sn<k>[-loesung].html, sn-blaetter.txt
 node blatt.js sn
+```
+
+Die Blätter zur Einheit **„Praxis und Forschung“** der Klasse 10 (`pf-arbeitsblaetter.py`) haben beide drei Seiten und eine Lösungsseite.
+Messreihen stehen als Konstanten am Anfang des Abschnitts und speisen Tabelle, Figur und Lösung. Geprüft von
+`tests/physik/test-pf-arbeitsblaetter.js`.
+
+```bash
+python3 pf-arbeitsblaetter.py        # → arbeitsblatt-pf<k>[-loesung].html, pf-blaetter.txt
+node blatt.js pf
 ```
 
 

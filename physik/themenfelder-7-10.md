@@ -38,7 +38,7 @@ Projektinhabers, der Kapiteltitel der des Buchs.
 | TF 9 | Stromkreis | 9. Gesetzmäßigkeiten im elektrischen Stromkreis | 10 | `physik/klasse-10/stromkreis/` |
 | TF 10 | Energiebilanzen und Wirkungsgrade | 10. Energiebilanzen und Wirkungsgrade | 10 | `physik/klasse-10/energiebilanzen/` |
 | TF 11 | Sensoren | 11. Sensoren im Alltag | 10 | `physik/klasse-10/sensoren/` |
-| TF 12 | Experimentieren / praxisbezogene Anwendung | 12. Praxis und Forschung | 10 | — |
+| TF 12 | Experimentieren / praxisbezogene Anwendung | 12. Praxis und Forschung | 10 | `physik/klasse-10/praxis-und-forschung/` |
 
 TF 4 heißt im Lehrplan „Dynamische Phänomene — Bewegungsänderungen im Basiskonzept Wechselwirkung“. Die Hinweise für Lehrkräfte nennen
 jedes Themenfeld mit Titel, Untertitel und Seiten des Lehrplans; `tests/physik/test-lehrplan.js` vergleicht sie mit dem Auszug.
@@ -319,3 +319,11 @@ Grundwissen (448) · Überprüfe dich selbst (450) · Basiskonzepte (451)
    - Messwerte interpretieren / Präfixe und Exponentialschreibweise (465)
 
 (Weitere Einträge dieses Kapitels sind im Bildschirmfoto abgeschnitten.)
+
+> **Auf uplant:** die Einheit `physik/klasse-10/praxis-und-forschung/` (Klasse 10). 1 Theoretische Grundlagen: der Methodenteil in eigener
+> Reihenfolge — Strom und Spannung messen, Vorsätze und Zehnerpotenzen, Messabweichungen, Hypothese, Diagramm, Proportionalitäten,
+> Messwerterfassung mit dem Computer, Protokoll (am Ende, weil es alles davor zusammenfasst).
+>
+> **Nicht aus dem Verzeichnis** ist die zweite Seite „Selbstständig experimentieren“: Was im Buch auf den Methodenteil folgt, ist nicht
+> bekannt. Sie setzt die Kompetenzen und die Vorschläge des Lehrplans zu TF 12 um (fairer Vergleich, Hookesches Gesetz, Auftrieb,
+> Solarzelle, Mischungstemperatur, eigenes Projekt; optional Fallbeschleunigung mit dem Handy).

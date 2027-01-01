@@ -136,7 +136,7 @@ export function mountQuizze(quizze) {
 // dahinter darf stehen (auch „m/s2“ oder „ha“) — sie wird nicht umgerechnet:
 // Gefragt ist immer in der Einheit, die neben dem Feld oder in der Aufgabe steht.
 // Einheiten der Sensorseiten, die hinter einer Zahl stehen dürfen — auch ausgeschrieben.
-const EINHEIT = /^(?:V|mV|µV|A|mA|µA|Ω|kΩ|MΩ|Hz|kHz|MHz|s|ms|µs|ns|min|h|m|cm|mm|µm|nm|km|m\/s|mm\/s|km\/h|m\/s²|N|mN|µN|N\/m|N\/kg|mg|g|kg|°C|K|hPa|Pa|lx|l|Liter|m²|l\/m²|Bit|Byte|kB|MB|GB|MP|%)$|^(?:-?mal|Volt|Ampere|Ohm|Hertz|Kilohertz|Sekunden|Millisekunden|Meter|Newton|Grad|Lux|Stufen|Pixel|Bits|Elektronen|Prozent|Megapixel|Megabyte)$/;
+const EINHEIT = /^(?:V|mV|µV|A|mA|µA|Ω|kΩ|MΩ|Hz|kHz|MHz|s|ms|µs|ns|min|h|m|cm|mm|µm|nm|km|m\/s|mm\/s|km\/h|m\/s²|N|mN|µN|N\/m|N\/kg|mg|g|kg|°C|K|hPa|Pa|lx|l|Liter|m²|l\/m²|Bit|Byte|kB|MB|GB|MP|%)$|^(?:-?mal|Volt|Ampere|Ohm|Hertz|Kilohertz|Sekunden|Millisekunden|Meter|Newton|Grad|Lux|Stufen|Pixel|Bits|Elektronen|Prozent|Megapixel|Megabyte|Messwerte|Fehlalarme|(?:Kilobit|Kilobyte|Bit|kB)(?:je|pro|\/)s(?:ekunde)?)$/;
 export function parseZahl(raw) {
   if (raw == null) return NaN;
   const s = String(raw).trim().replace(/\s/g, "").replace(/−/g, "-").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");

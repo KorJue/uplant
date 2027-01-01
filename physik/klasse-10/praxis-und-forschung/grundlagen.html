@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theoretische Grundlagen</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../mathematik/aufgaben.css">
+<link rel="stylesheet" href="lernpfad.css">
+</head>
+<body>
+<nav class="breadcrumb">
+  <a href="../../../index.html">Start</a><span class="sep">/</span>
+  <a href="../../index.html">2 Physik</a><span class="sep">/</span>
+  <a href="../index.html">Klasse 10</a><span class="sep">/</span>
+  <a href="index.html">Praxis und Forschung</a><span class="sep">/</span>
+  1. Theoretische Grundlagen
+</nav>
+<header class="page-header">
+  <h1>Theoretische Grundlagen</h1>
+  <p>Ein Selbstlernpfad: Wie man richtig misst, wie genau ein Messwert ist, wie aus einer Vermutung ein Naturgesetz wird und wie man einen Versuch auswertet und aufschreibt — mit beweglichen Bildern, Kontrollfragen und zwölf Übungsaufgaben.</p>
+</header>
+
+<main class="menu-main">
+
+  <section class="card">
+    <h2>Worum geht es hier?</h2>
+    <p>Wer forscht, stellt Fragen an die Natur. Die Antwort sind Messwerte, und die muss man lesen können. Auf dieser Seite sammelst du das Handwerkszeug für eigene Versuche, meistens an einem ganz einfachen: einer Kugel, die an einem Faden schwingt. Am Ende kannst du:</p>
+    <ul class="lern-intro-list">
+      <li>Spannung und Stromstärke mit dem passenden <span class="term">Messbereich</span> messen und ablesen</li>
+      <li>sehr große und sehr kleine Werte mit <span class="term">Vorsätzen</span> und Zehnerpotenzen schreiben</li>
+      <li><span class="term">zufällige</span> und <span class="term">systematische Abweichungen</span> unterscheiden und angeben, wie genau ein Messwert ist</li>
+      <li>eine <span class="term">Hypothese</span> aufstellen, prüfen und sagen, wann sie widerlegt ist</li>
+      <li>Messwerte in ein Diagramm eintragen und eine <span class="term">Ausgleichsgerade</span> zeichnen</li>
+      <li>an Messwerten erkennen, ob zwei Größen <span class="term">proportional</span> sind oder anders zusammenhängen</li>
+      <li>entscheiden, wie oft ein <span class="term">Computer</span> messen muss</li>
+      <li>ein <span class="term">Protokoll</span> schreiben, mit dem andere den Versuch wiederholen können</li>
+    </ul>
+    <p class="hinweis-box">💡 Du brauchst aus der Klasse 10 den <a href="../stromkreis/groessen.html#sec-widerstand">Widerstand</a> R = U : I und das <a href="../sensoren/sinne.html#sec-digital">Abtasten</a>, aus der Klasse 8 <a href="../../klasse-8/dynamische-prozesse/koerper-in-bewegung.html#sec-messfehler">Mittelwert und Messunsicherheit</a>. Aus der Mathematik brauchst du <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/09-potenzen/index.html#sec-zehnerpotenzen">Zehnerpotenzen</a> und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html">proportionale Zuordnungen</a>.</p>
+  </section>
+
+  <!-- 1. Messen mit dem Zeigermessgerät -->
+  <section class="card" id="sec-messen">
+    <h2>1. Spannung und Stromstärke messen</h2>
+    <p>Ein Messgerät mit Zeiger hat eine Skala und mehrere <span class="term">Messbereiche</span>. Der Messbereich ist der größte Wert, den es anzeigen kann, und gehört immer zum letzten Strich rechts. Hier sind es 30 Striche, die <span class="term">Teilstriche</span>. Gemessen wird an einem Widerstand von 500 Ω: die Spannung U in Volt (V) oder die Stromstärke I in Milliampere (mA; 1000 mA = 1 A). Stelle den Messbereich so ein, dass du möglichst genau ablesen kannst.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Gemessen wird <select id="me-g"><option value="spannung">die Spannung</option><option value="strom">die Stromstärke</option></select></label>
+        <label>Messbereich: <select id="me-b"><option value="30">30</option><option value="15">15</option><option value="3">3</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Spannung der Quelle: <input type="range" id="me-u" min="0" max="12" step="0.1" value="7" style="vertical-align:middle;width:18rem"> <span id="me-u-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="me-mount"></div>
+      <div class="th-bilanz" id="me-bilanz"></div>
+      <div id="me-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">So misst man</span>
+      <ul>
+        <li>Der <span class="term">Strommesser</span> kommt <strong>in Reihe</strong> in den Stromkreis: Der Strom muss durch ihn hindurch.</li>
+        <li>Der <span class="term">Spannungsmesser</span> kommt <strong>parallel</strong> zum Bauteil: Er vergleicht die beiden Anschlüsse.</li>
+        <li>Mit dem größten Messbereich anfangen und herunterschalten, solange der Zeiger nicht an den Anschlag kommt.</li>
+        <li>Gerade von vorn auf den Zeiger sehen und auf einen halben Teilstrich genau ablesen.</li>
+      </ul>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zweimal dieselbe Spannung</span>
+      Im Messbereich 30 V ist ein Teilstrich 30 V : 30 = 1 V. Bei 7 V liest man (7 ± 0,5) V ab. 0,5 V von 7 V sind 0,5 : 7 ≈ 0,071, also rund 7 %. Im Messbereich 15 V ist ein Teilstrich nur 0,5 V: (7 ± 0,25) V, und 0,25 : 7 ≈ 0,036, also rund 4 %.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — Strommesser nie parallel anschließen</span>
+      Ein Strommesser hat fast keinen Widerstand, damit er den Strom nicht bremst. Schließt man ihn wie einen Spannungsmesser direkt an die Quelle an, ist das ein Kurzschluss: Die Stromstärke wird riesig, und das Gerät geht kaputt.
+    </div>
+    <div class="quiz" id="quiz-messen"></div>
+  </section>
+
+  <!-- 2. Vorsätze -->
+  <section class="card" id="sec-vorsaetze">
+    <h2>2. Große und kleine Zahlen schreiben</h2>
+    <p>Ein Haar ist 0,00007 m dick, ein großes Kraftwerk leistet 1.400.000.000 W. Solche Zahlen liest niemand gern. Ein <span class="term">Vorsatz</span> vor der Einheit spart die Nullen: k (Kilo) heißt tausendmal so viel, m (Milli) heißt ein Tausendstel. Jede Ziffer hat ihren festen Platz, und unter jedem Platz steht der Exponent seiner <span class="term">Zehnerpotenz</span>. Der Vorsatz sagt nur, hinter welchem Platz das Komma steht. Wähle eine Größe (m ist Meter, A Ampere, s Sekunde, Hz Hertz, W Watt) und schiebe den Vorsatz.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Größe: <select id="vs-g"><option value="haar">Dicke eines Haars</option><option value="strom">Strom durch einen Heißleiter</option><option value="schall">Zeit, in der Schall 1 m weit läuft</option><option value="sender">Frequenz eines Radiosenders</option><option value="kraftwerk">Leistung eines großen Kraftwerks</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Vorsatz: <input type="range" id="vs-p" min="-3" max="3" step="1" value="0" style="vertical-align:middle;width:16rem"> <span id="vs-p-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="th-wrap" id="vs-mount"></div>
+      <div class="th-bilanz" id="vs-bilanz"></div>
+      <div id="vs-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Die wichtigsten Vorsätze</span>
+      <table class="pf-tabelle">
+        <tr><th>Vorsatz</th><td>n (Nano)</td><td>µ (Mikro)</td><td>m (Milli)</td><td>k (Kilo)</td><td>M (Mega)</td><td>G (Giga)</td></tr>
+        <tr><th>Zehnerpotenz</th><td>10<sup>−9</sup></td><td>10<sup>−6</sup></td><td>10<sup>−3</sup></td><td>10<sup>3</sup></td><td>10<sup>6</sup></td><td>10<sup>9</sup></td></tr>
+      </table>
+      Von einem Vorsatz zum nächsten rückt das Komma um <strong>drei</strong> Stellen. Zum Rechnen schreibt man jede Zahl als a · 10<sup>n</sup> mit einer Ziffer vor dem Komma.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — so dünn ist ein Haar</span>
+      0,00007 m: Das Komma muss fünf Stellen nach rechts, bis es hinter der 7 steht. Also 7 · 10<sup>−5</sup> m. Der passende Vorsatz ist Mikro: Sechs Stellen nach rechts, das sind 70 µm.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — großes M und kleines m</span>
+      Zwischen Milli und Mega liegen neun Stellen: 1 MW sind eine Million Watt, 1 mW ist ein Tausendstel Watt. Und das m hat zwei Bedeutungen: Vor einer Einheit heißt es Milli, allein heißt es Meter. In „mm“ steht beides nebeneinander.
+    </div>
+    <div class="quiz" id="quiz-vorsaetze"></div>
+  </section>
+
+  <!-- 3. Messabweichungen -->
+  <section class="card" id="sec-abweichung">
+    <h2>3. Wie genau ist ein Messwert?</h2>
+    <p>Eine Kugel schwingt an einem 1 m langen Faden. Die Zeit für einmal hin und zurück heißt <span class="term">Schwingungsdauer</span> T. Caroline stoppt sie von Hand, und jedes Mal kommt etwas anderes heraus. Der <span class="term">Mittelwert</span> ist die Summe aller Messwerte geteilt durch ihre Anzahl, die <span class="term">Messunsicherheit</span> u ist die größte Abweichung eines Messwerts vom Mittelwert. In diesem Modell ist der wirkliche Wert bekannt und rot gestrichelt eingezeichnet. Im Labor kennt ihn niemand.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Anzahl: <input type="range" id="ab-n" min="1" max="30" step="1" value="5" style="vertical-align:middle;width:16rem"> <span id="ab-n-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Auf einmal gestoppt: <select id="ab-s"><option value="1">eine Schwingung</option><option value="10">zehn Schwingungen</option></select></label>
+        <label>Caroline <select id="ab-a"><option value="gut">stoppt mal zu früh, mal zu spät</option><option value="spaet">startet außerdem immer 0,2 s zu spät</option></select></label>
+      </div>
+      <div class="th-wrap" id="ab-mount"></div>
+      <div class="th-bilanz" id="ab-bilanz"></div>
+      <div id="ab-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Zwei Arten von Abweichungen</span>
+      <ul>
+        <li><span class="term">Zufällige Abweichungen</span> streuen nach beiden Seiten. Mehrmals messen und den Mittelwert bilden hilft.</li>
+        <li><span class="term">Systematische Abweichungen</span> gehen immer in dieselbe Richtung. Mehrmals messen hilft nicht. Man muss die Ursache finden: Nullpunkt prüfen, mit einem zweiten Gerät vergleichen.</li>
+      </ul>
+      Ein Ergebnis heißt immer: <strong>Mittelwert ± Messunsicherheit, mit Einheit</strong>. Beide haben gleich viele Stellen nach dem Komma.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — zehn Schwingungen auf einmal</span>
+      Petra stoppt zehn Schwingungen: 20,3 s. Von Hand liegt sie dabei bis zu 0,2 s daneben. Eine Schwingung dauert 20,3 s : 10 = 2,03 s, und die Abweichung verteilt sich auch auf zehn: 0,2 s : 10 = 0,02 s. Ergebnis: T = (2,03 ± 0,02) s. Wer nur eine Schwingung stoppt, weiß sie nur auf 0,2 s genau.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — viele Ziffern machen nicht genau</span>
+      Der Taschenrechner liefert 2,0336666667 s. Die Stoppuhr wurde aber von Hand gedrückt. Runde das Ergebnis auf die Stelle, auf der die Messunsicherheit steht: (2,03 ± 0,02) s, nicht (2,03367 ± 0,02) s.
+    </div>
+    <div class="quiz" id="quiz-abweichung"></div>
+  </section>
+
+  <!-- 4. Hypothese -->
+  <section class="card" id="sec-hypothese">
+    <h2>4. Von der Hypothese zum Naturgesetz</h2>
+    <p>Was bestimmt, wie lange eine Schwingung dauert: die Masse der Kugel, die Länge des Fadens oder wie weit man sie auslenkt? Eine begründete Vermutung heißt <span class="term">Hypothese</span>. Sie muss so gesagt sein, dass eine Messung sie <strong>widerlegen</strong> könnte. Wähle eine Hypothese und miss Punkt für Punkt. Die orangen Striche zeigen, wie genau jeder Messwert ist: ± 0,02 s (im Diagramm zur Länge sind sie kürzer als die Punkte). Geändert wird immer nur eine Größe, die anderen bleiben bei 100 g, 1 m und 10°.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Hypothese: <select id="hy-h"><option value="masse">Eine schwerere Kugel schwingt schneller.</option><option value="laenge">Ein längeres Pendel schwingt langsamer.</option><option value="winkel">Es ist egal, wie weit man auslenkt.</option></select></label>
+      </div>
+      <div class="btn-row">
+        <label>Gemessen: <input type="range" id="hy-n" min="1" max="5" step="1" value="2" style="vertical-align:middle;width:14rem"> <span id="hy-n-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="th-wrap" id="hy-mount"></div>
+      <div class="th-bilanz" id="hy-bilanz"></div>
+      <div id="hy-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Der Weg zum Gesetz</span>
+      Frage → Hypothese → Versuch → Auswertung. Passt das Ergebnis nicht, wird die Hypothese verworfen oder geändert. Passt es, prüft man weiter, auch mit anderen Geräten und in anderen Laboren. Was sich immer wieder bewährt, nennt man ein <span class="term">Naturgesetz</span>. Dazu gehört immer der <span class="term">Gültigkeitsbereich</span>: „Für kleine Auslenkungen hängt die Schwingungsdauer nur von der Länge ab.“
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — das Gesetz sagt etwas voraus</span>
+      Ein Pendel von 0,25 m braucht 1,01 s, eines von 1 m braucht 2,01 s: viermal so lang, doppelt so lange. Also sollte ein Pendel von 4 m wieder doppelt so lange brauchen: 2 · 2,01 s = 4,02 s. Das kann man im Treppenhaus nachmessen. Stimmt die Vorhersage nicht, ist das Gesetz widerlegt.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — nicht jeder Satz ist eine Hypothese</span>
+      „Pendel sind schön“ und „Irgendetwas beeinflusst das Pendel“ kann keine Messung widerlegen. „Eine doppelt so schwere Kugel braucht halb so lange“ schon: Der Satz sagt genau, was man messen müsste. Dass er falsch ist, macht ihn nicht zu einer schlechten Hypothese.
+    </div>
+    <div class="quiz" id="quiz-hypothese"></div>
+  </section>
+
+  <!-- 5. Diagramme -->
+  <section class="card" id="sec-diagramm">
+    <h2>5. Diagramme und Ausgleichsgerade</h2>
+    <p>Thomas stellt an einem Draht nacheinander 1 V bis 6 V ein und misst die Stromstärke. Die Punkte liegen nicht genau auf einer Geraden, denn jeder Messwert weicht etwas ab. Statt sie im Zickzack zu verbinden, zieht man eine <span class="term">Ausgleichsgerade</span>: Sie geht so durch die Punkte, dass die Abstände zusammen möglichst klein sind. Ihre <span class="term">Steigung</span> sagt, um wie viel Milliampere die Stromstärke je Volt wächst (mA/V). Suche die beste Gerade und lies dann den blauen Punkt bei 4 V neu ab.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Steigung: <input type="range" id="dg-m" min="10" max="30" step="1" value="14" style="vertical-align:middle;width:14rem"> <span id="dg-m-anzeige" class="wert farbe-gruen"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Höhe bei 0 V: <input type="range" id="dg-b" min="-20" max="20" step="2" value="10" style="vertical-align:middle;width:14rem"> <span id="dg-b-anzeige" class="wert farbe-gruen"></span></label>
+        <label>Der Wert bei 4 V: <select id="dg-p"><option value="erste">erste Messung</option><option value="nach">noch einmal gemessen</option></select></label>
+      </div>
+      <div class="th-wrap" id="dg-mount"></div>
+      <div class="th-bilanz" id="dg-bilanz"></div>
+      <div id="dg-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Ein gutes Diagramm</span>
+      <ul>
+        <li>Nach rechts kommt, was man einstellt. Nach oben kommt, was man misst.</li>
+        <li>An beide Achsen gehören Größe und Einheit und eine gleichmäßige Einteilung.</li>
+        <li>Messwerte sind Punkte. Die Ausgleichsgerade oder Ausgleichskurve läuft glatt dazwischen hindurch.</li>
+        <li>Steigung = <span class="bruch"><span class="z">Unterschied nach oben</span><span class="n">Unterschied nach rechts</span></span>, abgelesen an zwei weit entfernten Punkten der <strong>Geraden</strong></li>
+      </ul>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — vom Diagramm zum Widerstand</span>
+      Die Ausgleichsgerade geht durch den Ursprung und durch 5 V und 100 mA. Steigung: 100 mA : 5 V = 20 mA/V. Bei 1 V fließen also 20 mA = 0,02 A, und der Widerstand ist R = 1 V : 0,02 A = 50 Ω. Bei 9 V wären es 9 · 20 mA = 180 mA — falls der Draht dabei nicht heiß wird.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — ein Ausreißer wird nicht wegradiert</span>
+      Ein Messpunkt, der weit neben allen anderen liegt, heißt <span class="term">Ausreißer</span>. Er kann ein Ablesefehler sein, aber auch eine Entdeckung. Also: noch einmal messen und beides ins Protokoll schreiben.
+    </div>
+    <div class="quiz" id="quiz-diagramm"></div>
+  </section>
+
+  <!-- 6. Proportionalitäten -->
+  <section class="card" id="sec-proportional">
+    <h2>6. Zusammenhänge erkennen</h2>
+    <p>Vier Messreihen, vier Fragen: Wie hängt die zweite Größe von der ersten ab? Zwei Größen sind <span class="term">proportional</span>, wenn zum Doppelten der einen das Doppelte der anderen gehört. Dann liegen die Punkte auf einer Geraden <strong>durch den Ursprung</strong>. Es gibt einen Trick für krumme Kurven: Trage nicht x nach rechts auf, sondern 1 : x oder x². Wird daraus eine Ursprungsgerade, hast du den Zusammenhang gefunden. In den Messreihen ist t eine Zeit in Sekunden, s ein Weg in Metern, V ein Volumen in Millilitern, p ein Druck in bar, l die Länge und T die Schwingungsdauer des Pendels.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Messreihe: <select id="pr-d"><option value="rad">Radfahrer</option><option value="gas">Luft in der Spritze</option><option value="fall">fallender Stein</option><option value="pendel">Pendel</option></select></label>
+        <label>Nach rechts: <select id="pr-x"><option value="0">x</option><option value="1">1 : x</option><option value="2">x²</option></select></label>
+      </div>
+      <div class="th-wrap" id="pr-mount"></div>
+      <div class="th-bilanz" id="pr-bilanz"></div>
+      <div id="pr-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">So findest du den Zusammenhang</span>
+      <table class="pf-tabelle">
+        <tr><th>Gleich bleibt</th><th>Zusammenhang</th><th>x doppelt</th></tr>
+        <tr><td>y : x</td><td>y ist proportional zu x</td><td>y doppelt</td></tr>
+        <tr><td>y · x</td><td>y ist antiproportional zu x</td><td>y halb</td></tr>
+        <tr><td>y : x²</td><td>y ist proportional zu x²</td><td>y viermal so groß</td></tr>
+      </table>
+      „Gleich“ heißt hier: gleich im Rahmen der Messunsicherheit.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — der fallende Stein</span>
+      Nach 0,2 s sind es 0,20 m, nach 0,4 s 0,78 m. Doppelte Zeit, aber 0,78 : 0,20 = 3,9-mal so weit: nicht proportional. Mit dem Quadrat klappt es: 0,20 : 0,2² = 0,20 : 0,04 = 5,0 und 0,78 : 0,4² = 0,78 : 0,16 ≈ 4,9. In 1 s fällt der Stein also etwa 4,9 m tief.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — „je mehr, desto mehr“ reicht nicht</span>
+      Beim Stein, beim Radfahrer und beim Pendel gilt „je mehr, desto mehr“. Proportional ist nur der Weg des Radfahrers zur Zeit. Prüfe immer nach, ob wirklich zum Doppelten das Doppelte gehört.
+    </div>
+    <div class="quiz" id="quiz-proportional"></div>
+  </section>
+
+  <!-- 7. Messen mit dem Computer -->
+  <section class="card" id="sec-computer">
+    <h2>7. Messen mit dem Computer</h2>
+    <p>Ein Ball trifft auf eine Kraftmessplatte. Der Stoß dauert nur 10 ms, das sind 0,01 s. Kein Mensch kann so schnell ablesen, ein Sensor am Computer schon: Er nimmt in gleichen Abständen Messwerte auf. Die <span class="term">Messrate</span> sagt, wie viele Messwerte er in jeder Sekunde aufnimmt. Die graue Kurve zeigt die Kraft F in Newton (N), wie sie wirklich verläuft (ein Modell), die orangen Punkte sind die Messwerte. Ändere die Messrate und verschiebe die Messpunkte.</p>
+    <div class="widget">
+      <div class="btn-row">
+        <label>Messrate: <input type="range" id="co-r" min="0" max="6" step="1" value="1" style="vertical-align:middle;width:16rem"> <span id="co-r-anzeige" class="wert farbe-blau"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Messpunkte verschieben um <input type="range" id="co-v" min="0" max="19" step="1" value="0" style="vertical-align:middle;width:16rem"> <span id="co-v-anzeige" class="wert farbe-orange"></span></label>
+      </div>
+      <div class="th-wrap" id="co-mount"></div>
+      <div class="th-bilanz" id="co-bilanz"></div>
+      <div id="co-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Die passende Messrate</span>
+      Der Abstand zweier Messwerte ist 1 s geteilt durch die Messrate. Er muss viel kürzer sein als der Vorgang, damit in ihn viele Messwerte fallen. Schnelle Vorgänge wie ein Stoß brauchen tausend Messwerte je Sekunde, langsame wie das Abkühlen von Tee kommen mit einem je Minute aus. Zu viele Messwerte schaden nicht, füllen aber den Speicher.
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Durchgerechnet — genug Werte für einen Stoß?</span>
+      Der Stoß dauert 10 ms = 0,01 s und soll aus mindestens 20 Messwerten bestehen. Nötig sind 20 : 0,01 s = 2000 Messwerte je Sekunde. Mit 100 je Sekunde wäre es nur 100 · 0,01 = 1 Messwert.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — auch der Computer misst nicht fehlerfrei</span>
+      Ein Sensor mit falschem Nullpunkt liefert tausend falsche Werte statt einem. Auch hier gilt: vor der Messung den Nullpunkt prüfen und mit einem bekannten Wert vergleichen, zum Beispiel mit einem Gewichtsstück.
+    </div>
+    <div class="quiz" id="quiz-computer"></div>
+  </section>
+
+  <!-- 8. Protokoll -->
+  <section class="card" id="sec-protokoll">
+    <h2>8. Das Protokoll</h2>
+    <p>Ein Versuch zählt erst, wenn andere ihn wiederholen können. Dafür schreibt man ein <span class="term">Protokoll</span>, immer mit denselben sieben Teilen. Johannes hat seine Sätze zum Fadenpendel durcheinandergebracht. Ordne jeden Satz dem richtigen Teil zu: Grün heißt richtig, Rot heißt falsch.</p>
+    <div class="widget">
+      <ol class="pf-saetze">
+        <li><span id="pk-satz-1">„Mittelwerte: 2,01 s, 2,00 s und 2,02 s. Die Unterschiede sind nicht größer als 0,02 s.“</span><br><select id="pk-1" aria-labelledby="pk-satz-1"><option value="0">wähle …</option><option value="1">Frage und Hypothese</option><option value="2">Material und Aufbau</option><option value="3">Durchführung</option><option value="4">Messwerte</option><option value="5">Auswertung</option><option value="6">Fehlerbetrachtung</option><option value="7">Ergebnis</option></select></li>
+        <li><span id="pk-satz-2">„Faden 1,00 m, Stoppuhr, Kugeln mit 50 g, 100 g und 200 g“</span><br><select id="pk-2" aria-labelledby="pk-satz-2"><option value="0">wähle …</option><option value="1">Frage und Hypothese</option><option value="2">Material und Aufbau</option><option value="3">Durchführung</option><option value="4">Messwerte</option><option value="5">Auswertung</option><option value="6">Fehlerbetrachtung</option><option value="7">Ergebnis</option></select></li>
+        <li><span id="pk-satz-3">„Die Masse hat keinen messbaren Einfluss. Die Vermutung ist widerlegt.“</span><br><select id="pk-3" aria-labelledby="pk-satz-3"><option value="0">wähle …</option><option value="1">Frage und Hypothese</option><option value="2">Material und Aufbau</option><option value="3">Durchführung</option><option value="4">Messwerte</option><option value="5">Auswertung</option><option value="6">Fehlerbetrachtung</option><option value="7">Ergebnis</option></select></li>
+        <li><span id="pk-satz-4">„Wir vermuten: Eine schwerere Kugel schwingt schneller.“</span><br><select id="pk-4" aria-labelledby="pk-satz-4"><option value="0">wähle …</option><option value="1">Frage und Hypothese</option><option value="2">Material und Aufbau</option><option value="3">Durchführung</option><option value="4">Messwerte</option><option value="5">Auswertung</option><option value="6">Fehlerbetrachtung</option><option value="7">Ergebnis</option></select></li>
+        <li><span id="pk-satz-5">„100 g: 20,0 s; 20,1 s; 19,9 s; 20,1 s; 19,9 s“</span><br><select id="pk-5" aria-labelledby="pk-satz-5"><option value="0">wähle …</option><option value="1">Frage und Hypothese</option><option value="2">Material und Aufbau</option><option value="3">Durchführung</option><option value="4">Messwerte</option><option value="5">Auswertung</option><option value="6">Fehlerbetrachtung</option><option value="7">Ergebnis</option></select></li>
+        <li><span id="pk-satz-6">„Beim Stoppen von Hand weichen wir bis zu 0,2 s ab.“</span><br><select id="pk-6" aria-labelledby="pk-satz-6"><option value="0">wähle …</option><option value="1">Frage und Hypothese</option><option value="2">Material und Aufbau</option><option value="3">Durchführung</option><option value="4">Messwerte</option><option value="5">Auswertung</option><option value="6">Fehlerbetrachtung</option><option value="7">Ergebnis</option></select></li>
+        <li><span id="pk-satz-7">„Wir lenken 10° aus und stoppen je Kugel fünfmal zehn Schwingungen.“</span><br><select id="pk-7" aria-labelledby="pk-satz-7"><option value="0">wähle …</option><option value="1">Frage und Hypothese</option><option value="2">Material und Aufbau</option><option value="3">Durchführung</option><option value="4">Messwerte</option><option value="5">Auswertung</option><option value="6">Fehlerbetrachtung</option><option value="7">Ergebnis</option></select></li>
+        <li><span id="pk-satz-8">„Hängt die Schwingungsdauer von der Masse ab?“</span><br><select id="pk-8" aria-labelledby="pk-satz-8"><option value="0">wähle …</option><option value="1">Frage und Hypothese</option><option value="2">Material und Aufbau</option><option value="3">Durchführung</option><option value="4">Messwerte</option><option value="5">Auswertung</option><option value="6">Fehlerbetrachtung</option><option value="7">Ergebnis</option></select></li>
+      </ol>
+      <div class="th-wrap" id="pk-mount"></div>
+      <div class="th-bilanz" id="pk-bilanz"></div>
+      <div id="pk-text" class="event-result"></div>
+    </div>
+    <div class="wissen-box">
+      <span class="box-label">Die sieben Teile</span>
+      <ol>
+        <li><strong>Frage und Hypothese:</strong> Was will ich wissen, und was vermute ich?</li>
+        <li><strong>Material und Aufbau:</strong> Womit? Mit beschrifteter Skizze.</li>
+        <li><strong>Durchführung:</strong> Was mache ich, was ändere ich, was bleibt gleich?</li>
+        <li><strong>Messwerte:</strong> Tabelle mit Größen und Einheiten, nichts weglassen.</li>
+        <li><strong>Auswertung:</strong> Mittelwerte, Diagramm, Rechnung.</li>
+        <li><strong>Fehlerbetrachtung:</strong> Wie genau ist es, und was hat gestört?</li>
+        <li><strong>Ergebnis:</strong> Antwort auf die Frage, auch wenn die Hypothese falsch war.</li>
+      </ol>
+    </div>
+    <div class="beispiel-box">
+      <span class="box-label">Ein Beispiel — so wird ein Satz brauchbar</span>
+      „Wir haben das Pendel schwingen lassen und gestoppt.“ Das kann niemand wiederholen. Besser: „Wir lenken die Kugel (100 g) am 1,00 m langen Faden um 10° aus, lassen los und stoppen zehn Schwingungen. Das wiederholen wir fünfmal.“ Jetzt stehen alle Werte da, von denen das Ergebnis abhängen kann.
+    </div>
+    <div class="achtung-box">
+      <span class="box-label">Achtung — erst aufschreiben, dann erklären</span>
+      „Die Kugel wurde durch die Luft gebremst“ ist schon eine Erklärung. Beobachtet wurde: „Nach 50 Schwingungen lenkt die Kugel nur noch 6° aus.“ Halte beides getrennt. Eine Erklärung kann sich als falsch herausstellen, die Beobachtung bleibt.
+    </div>
+    <div class="quiz" id="quiz-protokoll"></div>
+  </section>
+
+  <section class="card" id="sec-vernetzung">
+    <h2>9. Zusammenhänge</h2>
+    <ul class="vernetzung-liste">
+      <li><strong>Baut auf:</strong> <a href="../../klasse-8/dynamische-prozesse/koerper-in-bewegung.html#sec-messfehler">Mittelwert und Messunsicherheit</a> aus der Klasse 8 — hier kommt die systematische Abweichung mit eigenem Versuch dazu.</li>
+      <li><strong>Baut auf:</strong> <a href="../../klasse-9/kosmos-und-forschung/universum.html#sec-erkenntnis">Der Weg der Erkenntnis</a> aus der Klasse 9 — so fand man den Neptun.</li>
+      <li><strong>Baut auf:</strong> <a href="../stromkreis/groessen.html#sec-widerstand">Widerstand und Kennlinien</a> — die Ausgleichsgerade liefert den Widerstand.</li>
+      <li><strong>Baut auf:</strong> <a href="../sensoren/sinne.html#sec-digital">Vom Signal zur Zahl</a> — der Computer tastet ab.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../klasse-8/thermische-ausdehnung/gasgesetze.html">Gasgesetze</a> — Druck mal Volumen bleibt gleich.</li>
+      <li><strong>Gleiche Struktur:</strong> <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/05-lineare-funktionen/index.html">Lineare Funktionen</a> — Steigung und Achsenabschnitt der Ausgleichsgeraden.</li>
+      <li><strong>Führt weiter zu:</strong> <a href="experimentieren.html">Thema 2 „Selbstständig experimentieren“</a> — eigene Fragen mit Versuchen beantworten.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec-formelsammlung">
+    <h2>10. Formelsammlung</h2>
+    <p>Die Formelsammlung gilt für beide Seiten der Einheit, in ihrer Reihenfolge: Messbereiche, Vorsätze, Messabweichungen, Hypothese, Ausgleichsgerade, Zusammenhänge, Messrate und Protokoll; fairer Vergleich, Hookesches Gesetz, Auftrieb, Solarzelle, Mischen und Projektplan — mit gerechneten Bildern und Tabellen, auf zwei Seiten zum Ausdrucken. Der optionale Abschnitt zur Fallbeschleunigung steht gestrichelt darin.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="formelsammlung.pdf" download>📄 Formelsammlung als PDF herunterladen (DIN A4, Querformat)</a>
+    </div>
+  </section>
+
+  <!-- Übungsaufgaben -->
+  <section class="card" id="sec-uebungen">
+    <h2>11. Übungsaufgaben</h2>
+    <p>Zwölf Aufgaben auf vier Stufen, je drei auf jeder. Alle löst du <strong>hier auf der Seite</strong>; mit dem Würfel-Knopf stellst du dieselbe Aufgabe jederzeit mit neuen Zahlen neu. Tipps gibt es auf Knopfdruck, nach dem Prüfen steht die Musterlösung darunter.</p>
+    <p class="progress-note">Gib Zahlen mit Komma ein, zum Beispiel 0,35. Eine Einheit dahinter darf stehen; gerechnet wird in der Einheit, die in der Aufgabe genannt ist.</p>
+    <div id="exercises-mount"></div>
+  </section>
+
+  <!-- Selbsteinschätzung: nach den Übungsaufgaben, damit sie Kontrollfragen und Aufgaben mit auswerten kann -->
+  <section class="card" id="sec-selbsteinschaetzung">
+    <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
+    <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
+    <ul class="se-liste" id="se-liste">
+      <li data-abschnitt="sec-messen">Ich kann Spannung und Stromstärke mit dem passenden Messbereich messen und ablesen.</li>
+      <li data-abschnitt="sec-vorsaetze">Ich kann sehr große und sehr kleine Werte mit Vorsätzen und Zehnerpotenzen schreiben.</li>
+      <li data-abschnitt="sec-abweichung">Ich kann zufällige und systematische Abweichungen unterscheiden und angeben, wie genau ein Messwert ist.</li>
+      <li data-abschnitt="sec-hypothese">Ich kann eine Hypothese aufstellen, prüfen und sagen, wann sie widerlegt ist.</li>
+      <li data-abschnitt="sec-diagramm">Ich kann Messwerte in ein Diagramm eintragen und eine Ausgleichsgerade zeichnen.</li>
+      <li data-abschnitt="sec-proportional">Ich kann an Messwerten erkennen, ob zwei Größen proportional sind oder anders zusammenhängen.</li>
+      <li data-abschnitt="sec-computer">Ich kann entscheiden, wie oft ein Computer messen muss.</li>
+      <li data-abschnitt="sec-protokoll">Ich kann ein Protokoll schreiben, mit dem andere den Versuch wiederholen können.</li>
+    </ul>
+    <div class="se-auswertung event-result" id="se-auswertung" aria-live="polite"></div>
+  </section>
+
+  <!-- Nur mit dem Code für alle Bereiche: wird von assets/lehrkraft.js nachgeladen. -->
+  <section class="card" data-lehrkraft="grundlagen-lehrkraefte.html" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html">Zurück zu Praxis und Forschung</a></p>
+  <p><a href="../../../haftungsausschluss.html">Haftungsausschluss</a></p>
+</footer>
+
+<script src="../../../assets/lehrkraft.js"></script>
+<script src="../../../assets/selbsteinschaetzung.js"></script>
+<script type="module" src="grundlagen.js?v=1"></script>
+</body>
+</html>
