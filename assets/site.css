@@ -386,3 +386,51 @@ section[data-lehrkraft] { border-left: 4px solid #d97706; }
 .schwierigkeit-tab-panel .aufgabe-box.leistungskurs-aufgabe { border: 2px solid var(--lk-rand); border-left-width: 6px; border-radius: 10px; padding: 1rem 1.1rem; margin: 0.6rem 0; }
 .leistungskurs-aufgabe .leistungskurs-hinweis { margin: 0 0 0.5rem; }
 .aufgabe-box h3 .kurs-marke { margin-left: 0.4rem; }
+
+/* Erst vermuten, dann messen, dann auswerten (assets/vermutung.js, Vorgabe des Projektinhabers): eine Frage mit drei bis vier
+   Vermutungen über dem Experiment, Protokoll und Auswertung darunter, der Merksatz eingeklappt, bis eine Vermutung gestützt ist.
+   Petrol, weil alle anderen Farben schon etwas bedeuten; „widerlegt“ ist orange und nie rot, denn es ist kein Fehler. */
+:root { --vm: #0e7490; --vm-grund: #e6f5f8; --vm-gut: #157347; --vm-nein: #9a4a00; }
+:root[data-theme="dark"] { --vm: #67d3e6; --vm-grund: #12303a; --vm-gut: #6fd68f; --vm-nein: #ffbf6e; }
+.vermutung,
+.vermutung-protokoll { border: 1px solid var(--vm); border-left-width: 5px; border-radius: 10px; background: var(--vm-grund); padding: 0.9rem 1.1rem; margin: 1rem 0; }
+.vm-schritt { margin: 0 0 0.4rem; color: var(--vm); font-weight: 700; font-size: 0.92rem; }
+.vm-nr { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; margin-right: 0.25rem; border-radius: 50%; background: var(--vm); color: var(--card-bg); font-size: 0.85rem; }
+.vm-frage { margin: 0 0 0.6rem; font-weight: 700; }
+.vm-wahlen { display: flex; flex-direction: column; gap: 0.45rem; }
+.vm-wahl { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card-bg); cursor: pointer; }
+.vm-wahl:hover { border-color: var(--vm); }
+.vm-wahl.an { border-color: var(--vm); box-shadow: 0 0 0 1px var(--vm) inset; }
+.vm-wahl input { accent-color: var(--vm); }
+.vm-text { flex: 1 1 auto; }
+.vm-marke { border: 1px solid currentColor; border-radius: 999px; padding: 0 0.55rem; font-size: 0.78rem; font-weight: 700; }
+.vm-marke.gestuetzt { color: var(--vm-gut); }
+.vm-marke.widerlegt { color: var(--vm-nein); }
+.vm-vorhersage { margin: 0.7rem 0 0; }
+.vm-hinweis { margin: 0.7rem 0 0.5rem; color: var(--muted); font-size: 0.93rem; }
+.widget.vm-gesperrt { opacity: 0.45; }
+.vm-auftrag { margin: 0 0 0.3rem; }
+.vm-tafel { overflow-x: auto; margin: 0.6rem 0; }
+.vm-tabelle { border-collapse: collapse; background: var(--card-bg); font-size: 0.93rem; }
+.vm-tabelle th,
+.vm-tabelle td { border: 1px solid var(--border); padding: 0.25rem 0.7rem; text-align: center; }
+.vm-tabelle tr.beleg td { box-shadow: 0 0 0 1px var(--vm) inset; font-weight: 700; }
+.vm-meldung { margin: 0.5rem 0 0; }
+.vm-meldung:empty { display: none; }
+.vm-urteil { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--vm); }
+.vm-urteil > p { margin: 0 0 0.4rem; }
+.vm-knopf.an { border-color: var(--vm); box-shadow: 0 0 0 1px var(--vm) inset; font-weight: 700; }
+.vm-befund { margin-top: 0.7rem; padding: 0.7rem 0.9rem; border-radius: 8px; border-left: 4px solid var(--vm-gut); background: var(--card-bg); }
+.vm-befund.widerlegt { border-left-color: var(--vm-nein); }
+.vm-befund p { margin: 0 0 0.45rem; }
+.vm-befund .vm-schluss { margin: 0.6rem 0 0; }
+.vm-befund.gestuetzt .vm-fazit strong { color: var(--vm-gut); }
+.vm-befund.widerlegt .vm-fazit strong { color: var(--vm-nein); }
+.vermutung-ergebnis { margin: 1rem 0; }
+.vermutung-ergebnis > summary { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; list-style: none; padding: 0.35rem 0.9rem; border: 1px solid var(--vm); border-radius: 8px; background: var(--bg); color: var(--vm); font-weight: 600; }
+.vermutung-ergebnis > summary::-webkit-details-marker { display: none; }
+.vermutung-ergebnis > summary::before { content: "▸"; }
+.vermutung-ergebnis[open] > summary::before { content: "▾"; }
+.vermutung-ergebnis > summary .zu,
+.vermutung-ergebnis[open] > summary .auf { display: none; }
+.vermutung-ergebnis[open] > summary .zu { display: inline; }

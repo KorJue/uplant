@@ -82,9 +82,9 @@ def paare(spalte):
 
 
 # Protokoll „Gummiband“: die fünf Teile in ihrer Reihenfolge; auf dem Blatt stehen die Sätze gemischt (MISCHUNG).
-PROTOKOLL = (("Frage", "Klingt ein Gummiband höher, wenn man es stärker spannt?"), ("Material und Skizze", "Gummiband, Schuhkarton, Lineal"),
+PROTOKOLL = (("Frage und Vermutung", "Klingt ein Gummiband höher, wenn man es stärker spannt? Ich vermute: ja."), ("Material und Skizze", "Gummiband, Schuhkarton, Lineal"),
              ("Durchführung", "Ich spanne das Band über den Karton und zupfe. Dann ziehe ich es 3 cm weiter und zupfe wieder."),
-             ("Beobachtung und Messwerte", "Nach dem Spannen war der Ton höher."), ("Auswertung", "Je stärker das Band gespannt ist, desto höher klingt es."))
+             ("Beobachtung und Messwerte", "Nach dem Spannen war der Ton höher."), ("Auswertung", "Die Vermutung ist gestützt: Je stärker das Band gespannt ist, desto höher klingt es."))
 MISCHUNG = (2, 0, 4, 1, 3)                        # Platz auf dem Blatt → Teil; aufeinanderfolgende Teile stehen nie nebeneinander
 
 AMPL, T_BILD = 0.3, 4                             # Amplitude in mm, Dauer einer Schwingung in ms
@@ -158,9 +158,10 @@ def blatt1():
                     teil("a", "Was schwingt bei einer Gitarre, bei einem Lautsprecher und bei einer Trommel?") + linien(2)
                     + teil("b", f"In der Zeitlupe schwingt ein Lineal in {ZEITLUPE_MS} ms genau {ZEITLUPE_N}-mal hin und her. Wie lange dauert eine Schwingung? Wie viele Schwingungen sind es in 1 s (1000 ms)?") + linien(2) + teil("c", l1.blatt()))
           + aufgabe(2, "Ein Versuch mit dem Lineal", "sec-versuch",
-                    '<div class="neben"><div style="flex: 1 1 0">' + t2 + '</div><div style="flex: 1 1 0">' + teil("a", "Welche Messungen darfst du vergleichen, um zu erfahren, ob der Überstand die Tonhöhe ändert?") + linien(1)
-                    + teil("b", "Simone vergleicht A mit D. Warum ist das kein fairer Versuch?") + linien(3) + "</div></div>"
-                    + teil("c", "Die Sätze eines anderen Protokolls stehen durcheinander. Schreibe dahinter: " + auswahl([PROTOKOLL[g][0] for g in MISCHUNG]) + ".") + t2p + teil("d", l2.blatt()))
+                    '<div class="neben"><div style="flex: 1 1 0">' + t2 + '</div><div style="flex: 1 1 0">' + teil("a", "Michael vermutet: „Je weiter das Lineal übersteht, desto höher klingt es.“ Welche Messungen prüfen das? Ist die Vermutung gestützt oder widerlegt?") + linien(2)
+                    + teil("b", "Simone vergleicht A mit D. Warum ist das kein fairer Versuch?") + linien(2) + "</div></div>"
+                    + teil("c", "Petra vermutet: „Je weiter man es herunterdrückt, desto höher klingt es.“ Was sagen A und C dazu?") + linien(1)
+                    + teil("d", "Die Sätze eines anderen Protokolls stehen durcheinander. Schreibe dahinter: " + auswahl([PROTOKOLL[g][0] for g in MISCHUNG]) + ".") + t2p + teil("e", l2.blatt()))
           + aufgabe(3, "Ein Schwingungsbild lesen", "sec-amplitude",
                     '<div class="neben"><div>' + teil("a", "Lies in Abb. 1 die Amplitude ab. Wie viele Millimeter liegen zwischen dem höchsten und dem tiefsten Punkt?") + linien(2)
                     + teil("b", "Zeichne dieselbe Stimmgabel ein, wenn sie doppelt so weit ausschlägt. Die Schwingungen dauern gleich lang.")
@@ -195,8 +196,8 @@ def blatt1():
     l_ = (f"<h1>Lösungen – {titel}</h1>"
           + f"<h2>Aufgabe 1</h2><p><b>a)</b> Bei der Gitarre die Saite, beim Lautsprecher die Membran, bei der Trommel das Fell. <b>b)</b> {ZEITLUPE_MS} ms : {ZEITLUPE_N} = " + w(ZEITLUPE_MS / ZEITLUPE_N, de(ZEITLUPE_MS / ZEITLUPE_N), "dauer", ms=ZEITLUPE_MS, n=ZEITLUPE_N)
           + f" ms. In 1 s: 1000 : {de(ZEITLUPE_MS / ZEITLUPE_N)} = " + w(1000 * ZEITLUPE_N / ZEITLUPE_MS, de(1000 * ZEITLUPE_N / ZEITLUPE_MS), "je_sekunde", ms=ZEITLUPE_MS, n=ZEITLUPE_N) + f" Schwingungen. <b>c)</b> {l1.loesung()}.</p>"
-          + "<h2>Aufgabe 2</h2><p><b>a)</b> " + f'<span data-paare="ueberstand">{"; ".join(paare(1))}</span>' + ": Nur der Überstand ist verschieden. Das kurze Stück schwingt viermal so oft und klingt höher. <b>b)</b> Überstand und Herunterdrücken sind beide verschieden. Man wüsste nicht, woran es liegt. "
-          + "<b>c)</b> " + ", ".join(f'Satz <span data-teil="{PROTOKOLL[g][0]}">{i + 1}</span>: {PROTOKOLL[g][0]}' for i, g in enumerate(MISCHUNG)) + f". <b>d)</b> {l2.loesung()}.</p>"
+          + "<h2>Aufgabe 2</h2><p><b>a)</b> " + f'<span data-paare="ueberstand">{"; ".join(paare(1))}</span>' + ": Nur der Überstand ist verschieden. Das kurze Stück schwingt viermal so oft und klingt höher. Michaels Vermutung ist widerlegt. <b>b)</b> Überstand und Herunterdrücken sind beide verschieden. Man wüsste nicht, woran es liegt. "
+          + "<b>c)</b> Nur das Herunterdrücken ist verschieden, und beide Male sind es 20 Schwingungen in 1 s: widerlegt. Der Ton ist nur lauter (Abschnitt 2). <b>d)</b> " + ", ".join(f'Satz <span data-teil="{PROTOKOLL[g][0]}">{i + 1}</span>: {PROTOKOLL[g][0]}' for i, g in enumerate(MISCHUNG)) + f". <b>e)</b> {l2.loesung()}.</p>"
           + '<h2>Aufgabe 3</h2><div class="neben"><div><p><b>a)</b> ' + w(AMPL, de(AMPL, 1), "amplitude", bild="Abb. 1") + " mm; dazwischen 2 · 0,3 mm = " + w(2 * AMPL, de(2 * AMPL, 1), "spanne", bild="Abb. 1") + " mm. <b>b)</b> siehe rechts (orange): höchster Punkt bei 0,6 mm, an denselben Stellen durch null. "
           + f"<b>c)</b> Er ist lauter. Die Tonhöhe ist dieselbe, denn die Schwingungen dauern gleich lang. <b>d)</b> {l3.loesung()}.</p></div>" + '<div style="flex: 0 0 62mm">' + figur(abb_bild(True, 0.6), "orange: doppelte Amplitude") + "</div></div>"
           + f"<h2>Aufgabe 4</h2><p><b>a)</b></p>{t4l}<p><b>b)</b> " + '<span data-reihe="1">' + ", ".join(reihe) + "</span>. <b>c)</b> Eine Schwingung dauert " + w(T_BILD, str(T_BILD), "dauer_bild", bild="Abb. 1") + " ms, die Frequenz ist 1000 : 4 = " + w(1000 / T_BILD, de(1000 / T_BILD), "frequenz_bild", bild="Abb. 1") + f" Hz. <b>d)</b> {l4.loesung()}.</p>"
@@ -234,6 +235,7 @@ def abb_teilchen(skala=1.0):
     return svg(173, 42, t, skala, data_abb="teilchen")
 
 
+SCHLAG = 170                                      # m: Entfernung beim lauten und beim leisen Schlag, 0,5 s
 GEWITTER = (3, 9, 1.5)                            # Sekunden zwischen Blitz und Donner
 
 
@@ -270,14 +272,15 @@ def blatt2():
     t4 = '<table data-tabelle="stoffe"><tr><th>Der Schall läuft …</th><th>Weg</th><th>Schallgeschwindigkeit</th><th style="width: 26%">Zeit</th></tr>' + "".join(f'<tr><td>{wo}</td><td class="mitte">{s} m</td><td class="mitte">{v} m/s</td><td class="leer"></td></tr>' for wo, v, s in WEGE) + "</table>"
     t6 = f'<table data-tabelle="reflexion">{gegeben("nach so vielen Reflexionen", [0, 1, 2, 3])}<tr><th>Teile Schall, die noch da sind</th><td class="mitte">100</td>' + '<td class="leer" style="width: 17%"></td>' * 3 + "</tr></table>"
     s1 = (f"<h1>{titel}</h1>" + begriffe_kasten(begriffe, alle)
-          + aufgabe(1, "Sender, Träger, Empfänger", "sec-traeger", teil("a", "Ergänze die Tabelle.") + t1 + teil("b", "Zwei Astronautinnen stehen auf dem Mond, dort gibt es keine Luft. Warum können sie sich nur über Funk unterhalten?") + linien(3) + teil("c", l1.blatt()))
+          + aufgabe(1, "Sender, Träger, Empfänger", "sec-traeger", teil("a", "Ergänze die Tabelle.") + t1 + teil("b", "Zwei Astronautinnen stehen auf dem Mond, dort gibt es keine Luft. Warum können sie sich nur über Funk unterhalten?") + linien(2) + teil("c", l1.blatt()))
           + aufgabe(2, "Teilchen geben den Schall weiter", "sec-teilchen",
                     figur(abb_teilchen(1.0), "Abb. 1: Luftteilchen vor einer Lautsprechermembran", True)
                     + teil("a", "Kreise in Abb. 1 die Verdichtungen ein. Bei wie vielen Zentimetern liegen die beiden, die von der Membran am weitesten entfernt sind?") + linien(1)
                     + teil("b", f"Alle {TAKT} ms schickt die Membran eine neue Verdichtung los. Wie viele Zentimeter rückt eine Verdichtung also in 1 ms vor?") + linien(3) + teil("c", l2.blatt()))
           + aufgabe(3, "Blitz und Donner", "sec-geschwindigkeit",
                     '<div class="neben"><div>' + teil("a", f"Zwischen Blitz und Donner vergeht die angegebene Zeit. Wie weit ist das Gewitter weg? (Schallgeschwindigkeit {V_LUFT} m/s)") + t3
-                    + teil("b", "Zeichne in Abb. 2 ein, wie weit der Schall nach 0 s bis 6 s gekommen ist, höchstens bis 2000 m. Nach welcher Zeit hat er 1000 m geschafft?") + linien(2) + teil("c", l3.blatt()) + '</div><div style="flex: 0 0 86mm">' + figur(abb_weg(skala=1.0), "Abb. 2: Schall in Luft") + "</div></div>"))
+                    + teil("b", "Zeichne in Abb. 2 ein, wie weit der Schall nach 0 s bis 6 s gekommen ist, höchstens bis 2000 m. Nach welcher Zeit hat er 1000 m geschafft?") + linien(1)
+                    + teil("c", f"Caroline vermutet: „Einen lauten Schlag hört man früher als einen leisen.“ In {SCHLAG} m Entfernung stoppt sie beim lauten und beim leisen Schlag {de(SCHLAG / V_LUFT, 1)} s. Gestützt oder widerlegt? Begründe.") + linien(2) + teil("d", l3.blatt()) + '</div><div style="flex: 0 0 86mm">' + figur(abb_weg(skala=1.0), "Abb. 2: Schall in Luft") + "</div></div>"))
     merke = ('<div class="merke"><p><b>Merke:</b> Schallgeschwindigkeit = Weg : Zeit. Luft 340 m/s, Wasser 1500 m/s, Eisen 5200 m/s. Beim Echo ist die Entfernung nur der halbe Weg. '
              "</p></div>")
     s2 = (aufgabe(4, "Wie lange braucht der Schall?", "sec-stoffe",
@@ -307,7 +310,7 @@ def blatt2():
           + "<h2>Aufgabe 2</h2><p><b>a)</b> Bei etwa " + w(BERGE[1], str(BERGE[1]), "berg", bild="Abb. 1", nr="2") + " cm und " + w(BERGE[0], str(BERGE[0]), "berg", bild="Abb. 1", nr="1") + " cm. Eine dritte verlässt gerade die Membran. <b>b)</b> In 2 ms rückt eine Verdichtung bis zur nächsten vor: 140 cm − 72 cm = 68 cm. In 1 ms sind es 68 cm : 2 = "
           + w(34, "34", "vorruecken", bild="Abb. 1", takt=TAKT) + f" cm (33 cm bis 35 cm sind auch richtig). <b>c)</b> {l2.loesung()}.</p>"
           + '<h2>Aufgabe 3</h2><div class="neben"><div><p><b>a)</b> ' + "; ".join(f"{de(x, 1)} s · 340 m/s = {w(x * V_LUFT, de(x * V_LUFT), 'gewitter', t=x, v=V_LUFT)} m" for x in GEWITTER) + ". <b>b)</b> siehe rechts. Nach etwa " + w(1000 / V_LUFT, de(1000 / V_LUFT, 1), "zeit", s=1000, v=V_LUFT)
-          + f" s, denn 1000 : 340 ≈ 2,9. <b>c)</b> {l3.loesung()}.</p></div>" + '<div style="flex: 0 0 56mm">' + figur(abb_weg(True, 0.64), "Gerade durch den Ursprung") + "</div></div>"
+          + f" s, denn 1000 : 340 ≈ 2,9. <b>c)</b> Widerlegt: Nur die Lautstärke ist verschieden, die Zeit ist gleich. 170 m : 340 m/s = " + w(SCHLAG / V_LUFT, de(SCHLAG / V_LUFT, 1), "zeit", s=SCHLAG, v=V_LUFT) + f" s gilt für jeden Schlag (Abschnitt 3). <b>d)</b> {l3.loesung()}.</p></div>" + '<div style="flex: 0 0 56mm">' + figur(abb_weg(True, 0.64), "Gerade durch den Ursprung") + "</div></div>"
           + "<h2>Aufgabe 4</h2><p><b>a)</b> " + "; ".join(f"{wo}: {s} : {v} = {w(s / v, de(s / v, 2), 'zeit', s=s, v=v)} s" for wo, v, s in WEGE) + f". <b>b)</b> Durch die Schiene 0,5 s, durch die Luft 2600 : 340 ≈ {w(luft, de(luft, 2), 'zeit', s=2600, v=V_LUFT)} s. Dazwischen liegen etwa 7,65 s − 0,5 s = "
           + w(7.15, "7,15", "pause", s=2600) + f" s. <b>c)</b> {l4.loesung()}.</p>"
           + "<h2>Aufgabe 5</h2><p><b>a)</b> 1500 m/s · 1,2 s = 1800 m hin und zurück, also " + w(900, "900", "echo", t=LOT[0], stoff="Wasser") + " m tief. <b>b)</b> 1500 m/s · 0,4 s = 600 m, also " + w(300, "300", "echo", t=LOT[1], stoff="Wasser") + " m tief. <b>c)</b> 340 m/s · 1,5 s = 510 m, also " + w(255, "255", "echo", t=FELS, stoff="Luft")
@@ -394,8 +397,9 @@ def blatt3():
                     + teil("b", "Wo in der Hörschnecke werden hohe Töne empfangen, wo tiefe?") + linien(1) + teil("c", l1.blatt()))
           + aufgabe(2, "Wer hört was?", "sec-bereiche",
                     figur(abb_leiter(1.0), "Abb. 2: Hörbereiche", True) + teil("a", "Rechne in Kilohertz um und lies in Abb. 2 ab, wer den Ton hört.") + t2
-                    + teil("b", "Petra baut einen Apparat gegen Katzen im Blumenbeet. Die Menschen sollen nichts hören. Nenne eine passende Frequenz und begründe.") + linien(2) + teil("c", l2.blatt()))
-          + aufgabe(3, "Der Rasenmäher", "sec-pegel", '<div class="neben"><div style="flex: 1.1 1 0">' + teil("a", "Ergänze die Schallpegel.") + t3 + '</div><div style="flex: 1 1 0">' + teil("b", "Zwei Rasenmäher laufen 4 m von dir entfernt. Wie groß ist der Schallpegel bei dir?") + linien(2) + teil("c", l3.blatt()) + "</div></div>"))
+                    + teil("b", "Petra will Katzen mit einem Ton aus dem Beet vertreiben, den Menschen nicht hören. Nenne eine Frequenz und begründe.") + linien(2) + teil("c", l2.blatt()))
+          + aufgabe(3, "Der Rasenmäher", "sec-pegel", '<div class="neben"><div style="flex: 1.1 1 0">' + teil("a", "Ergänze die Schallpegel.") + t3 + '</div><div style="flex: 1 1 0">' + teil("b", "Zwei Rasenmäher laufen 4 m von dir entfernt. Wie groß ist der Schallpegel bei dir?") + linien(1)
+                    + teil("c", "Johannes vermutet: „Doppelter Abstand, halber Schallpegel.“ Prüfe das mit deiner Tabelle. Gestützt oder widerlegt?") + linien(2) + "</div></div>" + teil("d", l3.blatt())))
     merke = ('<div class="merke"><p><b>Merke:</b> Doppelter Abstand: 6 dB weniger. Doppelt so viele gleiche Schallquellen: 3 dB mehr. Kinder und Jugendliche: höchstens 40 h in der Woche bei 75 dB, für je 3 dB mehr nur die halbe Zeit.</p></div>')
     s2 = (aufgabe(4, "Wie viel Musik ist zu viel?", "sec-schaeden", teil("a", "Ergänze die Tabelle. Trage in der letzten Zeile ein, wie laut und wie lange du selbst Musik hörst. Viele Handys zeigen den Schallpegel an.") + t4
                     + teil("b", "Was rätst du Simone: leiser oder kürzer? Rechne mit 81 dB nach.") + linien(3) + teil("c", l4.blatt()))
@@ -421,7 +425,7 @@ def blatt3():
     l_ = (f"<h1>Lösungen – {titel}</h1>"
           + "<h2>Aufgabe 1</h2><p><b>a)</b> " + ", ".join(f'{i + 1} <span data-station="{i + 1}">{n}</span>' for i, n in enumerate(STATIONEN)) + f". <b>b)</b> Hohe Töne gleich am Eingang der Hörschnecke, tiefe weit innen. <b>c)</b> {l1.loesung()}.</p>"
           + f"<h2>Aufgabe 2</h2><p><b>a)</b></p>{t2l}<p><b>b)</b> Zum Beispiel 30 kHz: Das liegt über 20 kHz, dem oberen Ende des Menschen, und unter 65 kHz, dem oberen Ende der Katze. Richtig ist alles zwischen 20 kHz und 65 kHz. Auch Hunde hören es bis 45 kHz. <b>c)</b> {l2.loesung()}.</p>"
-          + f"<h2>Aufgabe 3</h2><p><b>a)</b></p>{t3l}<p><b>b)</b> Abstand zweimal verdoppelt, Anzahl einmal: 88 dB − 2 · 6 dB + 3 dB = " + w(79, "79", "pegel_beides", L=PEGEL_1M, d=4, z="Zwei Rasenmäher") + f" dB. <b>c)</b> {l3.loesung()}.</p>"
+          + f"<h2>Aufgabe 3</h2><p><b>a)</b></p>{t3l}<p><b>b)</b> Abstand zweimal verdoppelt, Anzahl einmal: 88 dB − 2 · 6 dB + 3 dB = " + w(79, "79", "pegel_beides", L=PEGEL_1M, d=4, z="Zwei Rasenmäher") + f" dB. <b>c)</b> Widerlegt: Die Hälfte von 88 dB wären 44 dB, in 2 m Abstand sind es aber 82 dB. Bei jeder Verdopplung sind es 6 dB weniger (Abschnitt 3). <b>d)</b> {l3.loesung()}.</p>"
           + f"<h2>Aufgabe 4</h2><p><b>a)</b> 84 dB sind drei Schritte zu 3 dB über 75 dB: 40 h → 20 h → 10 h → 5 h. 90 dB sind fünf Schritte, 78 dB ist einer.</p>{t4l}<p>Bei dir selbst: Rechne genauso. Liegt deine Zeit unter der erlaubten, ist es in Ordnung. <b>b)</b> Leiser hilft am meisten: Bei 81 dB sind " + w(10, "10", "erlaubt", db=81)
           + f" h erlaubt, und ihre 7 h passen. Nur kürzer ginge auch, dann aber höchstens 75 min : 7 ≈ " + w(75 / 7, de(75 / 7, 1), "minuten", db=90) + f" min am Tag. <b>c)</b> {l4.loesung()}.</p>"
           + "<h2>Aufgabe 5</h2><p><b>a)</b> " + "; ".join(f'{n}: <span data-wo="{n}">{wo}</span>' for n, wo, _ in MITTEL) + f". <b>b)</b> Zum Beispiel Tempo 30, Lärmschutzwand und geschlossenes Fenster: 72 dB − 3 dB − 10 dB − 30 dB = {w(bett, de(bett), 'laerm', L=STRASSE, ab=[3, 10, 30])} dB. Ohne Wand reicht es nicht: 72 dB − 3 dB − 3 dB − 30 dB = "

@@ -91,9 +91,11 @@ async function geschwindigkeit(page) {
   const warm = (await textVon(page, "#sec-geschwindigkeit .hinweis-box")).match(/(\d+) m\/s bei 0 °C und (\d+) m\/s bei 20 °C/);
   pruefe(!!warm && nahe(z(warm[1]), 20.05 * Math.sqrt(273.15), 1) && nahe(z(warm[2]), 20.05 * Math.sqrt(293.15), 1), "Schallgeschwindigkeit: der Hinweis zur Temperatur stimmt nicht");
   for (const s of [102, 170, 238, 306, 340]) for (const t of [0, 0.1, 0.3, 0.5, 0.7, 0.9, 1, 1.1]) {
-    await stelle(page, "ge-s", s); await stelle(page, "ge-t", t);
-    const wo = `Startklappe ${s} m, ${t} s`, r = await rollen(page, "#ge-mount"), m = (await lies(page, "#ge-mount")).marken, X = (px) => m[0].wert + ((px - m[0].x) * (m[m.length - 1].wert - m[0].wert)) / (m[m.length - 1].x - m[0].x);
+    const klein = (s / 34 + t * 10) % 2 < 1, sanft = s % 68 === 0;
+    await stelle(page, "ge-s", s); await stelle(page, "ge-t", t); await waehle(page, "ge-h", klein ? 2 : 1); await waehle(page, "ge-l", sanft ? 1 : 2);
+    const wo = `Startklappe ${s} m, ${t} s, ${klein ? "klein" : "groß"}, ${sanft ? "sanft" : "kräftig"}`, r = await rollen(page, "#ge-mount"), m = (await lies(page, "#ge-mount")).marken, X = (px) => m[0].wert + ((px - m[0].x) * (m[m.length - 1].wert - m[0].wert)) / (m[m.length - 1].x - m[0].x);
     const weg = t * LUFT, da = weg >= s - 1e-9, h = paare(r.hoerer[0].z);
+    const kl = paare(r.klappe[0].z); pruefe(nahe(kl[1][0] - kl[0][0], klein ? 12 : 24, 0.01), `${wo}: die Klappe ist ${kl[1][0] - kl[0][0]} lang gezeichnet`);
     pruefe(nahe(X((h[0][0] + h[2][0]) / 2), s, 0.5), `${wo}: Johannes steht bei ${X((h[0][0] + h[2][0]) / 2).toFixed(0)} m`);
     if (t === 0) pruefe(!r.front, `${wo}: es ist schon eine Schallfront da`);
     else { const q = r.front[0].z; pruefe(nahe(r.front[0]["data-wert"], Math.min(weg, 380), 0.06) && nahe(q[2] / 1.5, Math.min(weg, 380), 0.05), `${wo}: die Schallfront ist ${(q[2] / 1.5).toFixed(1)} m weit statt ${weg.toFixed(1)} m`); }

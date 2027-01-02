@@ -16,7 +16,7 @@ nach, bevor er etwas erfindet:
 | Körper (Klasse 8, fünf Seiten, Raumpunkte, Schrägbild, Netze, Zylinder) | `mathematik/klasse-8/koerper/` |
 | Normalverteilung (MSS 13, nach Bigalke/Köhler, Standardisieren als durchgehende Bewegung, Φ-Tabelle, Anwendung Schritt für Schritt mit beiden Wegen der Flächenberechnung) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/06-normalverteilung/` |
 | Schätzen von Wahrscheinlichkeiten und Testen von Hypothesen (MSS 13, Themen 7 und 8, beurteilende Statistik; Grund- und Leistungskurs auf einer Seite, Leistungskursabschnitte eingeklappt — ebenso je ein LK-Abschnitt in den Themen 1–6; σ-Umgebungen, σ : n, Konfidenzellipse, Simulation der Überdeckung; Alternativtest, Fehler abwägen, ein- und zweiseitiger Signifikanztest, Güte, Näherung mit Φ) | `mathematik/mss13/01-wahrscheinlichkeitsrechnung/07-schaetzen-von-wahrscheinlichkeiten/`, `08-testen-von-hypothesen/` |
-| Akustische Phänomene (Physik, Klasse 7, TF 1, drei Seiten: fünf Schallquellen in Zeitlupe, Lineal über der Tischkante mit fairem Vergleich und Protokoll, Stimmgabel, die ihr Schwingungsbild auf eine berußte Scheibe schreibt, Frequenz zum Abzählen, Saite mit Steg, vier Schwingungsbilder mit einer verschobenen Kopie, die sich deckt oder nicht; Wecker unter der Glasglocke, Luftteilchen mit wandernden Verdichtungen, Schallfront auf dem Schulhof, Wettlauf durch Luft, Wasser und Eisen, Echo, 100 Teile Schall an Wand, Teppich und Schaumstoff; Weg durch das Ohr mit dem Ort in der Hörschnecke, Hörbereiche auf einer Zehnerleiter, Schallpegel mit −6 dB und +3 dB, erlaubte Hördauer, Lärmschutz an Quelle, Weg und Empfänger mit 32 Kombinationen; optional Panflöte und Stimme, Resonanz und Richtungshören) | `physik/klasse-7/akustische-phaenomene/` |
+| Akustische Phänomene (Physik, Klasse 7, TF 1, Vorbild für „Erst vermuten, dann messen“, drei Seiten: fünf Schallquellen in Zeitlupe, Lineal über der Tischkante mit fairem Vergleich und Protokoll, Stimmgabel, die ihr Schwingungsbild auf eine berußte Scheibe schreibt, Frequenz zum Abzählen, Saite mit Steg, vier Schwingungsbilder mit einer verschobenen Kopie, die sich deckt oder nicht; Wecker unter der Glasglocke, Luftteilchen mit wandernden Verdichtungen, Schallfront auf dem Schulhof, Wettlauf durch Luft, Wasser und Eisen, Echo, 100 Teile Schall an Wand, Teppich und Schaumstoff; Weg durch das Ohr mit dem Ort in der Hörschnecke, Hörbereiche auf einer Zehnerleiter, Schallpegel mit −6 dB und +3 dB, erlaubte Hördauer, Lärmschutz an Quelle, Weg und Empfänger mit 32 Kombinationen; optional Panflöte und Stimme, Resonanz und Richtungshören) | `physik/klasse-7/akustische-phaenomene/` |
 | Optische Phänomene an Grenzflächen (Physik, Klasse 7, TF 2, drei Seiten: Lampe, Buch und Auge mit einer Pappe dazwischen, Randstrahlen hinter einer Blende, Kern- und Halbschatten zweier Lampen, Lichtblitz um die Erde, zum Mond und zur Sonne, 100 Teile Licht an fünf Flächen mit Thermometer, Reflektor aus zwei Spiegeln, Spiegelbild von oben, Brechung mit Messpunkten und Kurve, Glasfaser mit Totalreflexion; Lochkamera mit unscharfer Mattscheibe, Sammellinse und Brennpunkt, Bildkonstruktion Strahl für Strahl, Augenmodell in Millimetern, das scharf stellt, Brille, Lupe über das Bild auf der Netzhaut; Prisma mit Blende, zweitem Prisma und Sammellinse, Gegenstände, Filter und Scheinwerfer aus drei Lichtanteilen, Zapfensignale für reines und gemischtes Gelb; optional Fernrohr und Himmelsblau) | `physik/klasse-7/optische-phaenomene/` |
 | Thermische Ausdehnung (Physik, Klasse 8, TF 3, drei Seiten: Längenausdehnung aus der Messreihe mit Fuge und Bimetall, Gasgesetze mit absolutem Nullpunkt und Kelvin-Skala aus der Geraden von Gay-Lussac bis zur allgemeinen Gasgleichung in zwei Schritten, Aggregatzustände mit Teilchenmodell, dem Nullpunkt als Stillstand der Teilchen, den Grenzen des Modells an Wasser und Gummi und optionaler Energiemulde) | `physik/klasse-8/thermische-ausdehnung/` |
 | Dynamische Prozesse (Physik, Klasse 8, TF 4, Basiskonzept Wechselwirkung, drei Seiten: Körper in Bewegung mit Messreihe, Δt → 0 am Tacho, Pfeilen im Kästchenfeld und dem Weg als Dreiecksfläche; Wie Kräfte wirken mit dem Ball im Bus aus zwei Sichten, Federkraftmesser, F = m · a, Reibung, Gewichtskraft auf vier Himmelskörpern, Kräfteparallelogramm, zwei Skatern und einer Stahlscheibe, die im Magnetfeld abgelenkt wird; Werkzeuge erleichtern die Arbeit mit gleich großen Kraft-Weg-Rechtecken für Rampe, Hebel und Flaschenzug und einer Kiste, an der sich Kraft und Energie unterscheiden; optional Videoanalyse und Anhalteweg) | `physik/klasse-8/dynamische-prozesse/` |
@@ -89,6 +89,9 @@ den letzten Seiten“ heißt: alles davon. Fehlt ein Punkt, ist die Seite nicht 
   Achsen: ϑ (Theta), m/s, Q, kJ … (Vorgabe des Projektinhabers). Die Bilanz eines Widgets steht im Quelltext
   vor dem Merkkasten darunter; wer die Größe erst dort erklärt, ist zu spät. Die Physikprüfungen verlangen das
   über `groessen` in `pruefeGeruest()`.
+* **Erst vermuten, dann messen** (Vorgabe des Projektinhabers, vorerst nur Physik; gebaut in TF 1, die übrigen Einheiten folgen, wenn er es
+  wünscht): An zwei bis drei Stellen je Seite, an denen eine echte Fehlvorstellung kippen kann, wählt man zuerst eine Vermutung und prüft sie
+  dann im beweglichen Bild; der Merksatz steht im Aufklappteil darunter (§ 4, „Erst vermuten, dann messen“).
 * **Optionale Inhalte** gestrichelt, Überschrift sichtbar, der Rest eingeklappt — auf der Seite, in der
   Formelsammlung und auf dem Arbeitsblatt gleich (§ 4, „Optionale Inhalte“).
 * **Grund- und Leistungskurs auf einer Seite** (alle Themen der MSS 13, in der MSS 11 die Themen 2.2, 3.2 und 4.2): Was nur der Leistungskurs braucht, steht in
@@ -491,6 +494,45 @@ Leistungskurs“ nicht wie „optional für alle“ aussieht. Gemeinsam in `asse
   an Sätzen und Aufgaben, kein Vorgriff, eine LK-Aufgabe je Reiter). `oeffneOptionale()` klappt auch Leistungskurs-Teile
   auf.
 
+### Erst vermuten, dann messen
+
+Wo ein Abschnitt eine Frage hat, die man im beweglichen Bild durch Messen entscheiden kann, geht er den Weg über eine Vermutung
+(Hypothese), Vorgabe des Projektinhabers **für die Physik**; die Mathematik folgt erst auf seinen Wunsch. Gebaut wird er mit
+`mountVermutung()` aus `assets/vermutung.js` (Vertrag im Kopf der Datei, Aussehen in `assets/site.css`, petrol); Vorbild ist
+`physik/klasse-7/akustische-phaenomene/`. Die Reihenfolge ist fest:
+
+```html
+<p>… Frage und Aufbau, ohne das Ergebnis …</p>
+<div class="vermutung" id="vm-saite"></div>                         <!-- 1 Erst vermuten -->
+<div class="widget"> … </div>                                       <!-- gesperrt, bis eine Vermutung gewählt ist -->
+<div class="vermutung-protokoll" id="vm-saite-protokoll" hidden></div>   <!-- 2 Messen und notieren, 3 Auswerten -->
+<details class="vermutung-ergebnis">
+  <summary><span class="auf">Ergebnis ansehen</span><span class="zu">Ergebnis zuklappen</span></summary>
+  … Merksatz, Beispiel, Achtung, „🔬 Prüfe es wirklich nach.“ …
+</details>
+<div class="quiz" id="quiz-…"></div>
+```
+
+* **Höchstens drei je Seite**, und nur, wo eine echte Fehlvorstellung kippen kann. Nicht bei Festlegungen (Einheiten, Begriffe),
+  Sicherheitsregeln und reinem Rechnen — dort gibt es nichts zu vermuten.
+* **Drei oder vier Vermutungen, jede durch eine Messung zu widerlegen**, darunter die typischen Fehlvorstellungen und mindestens eine, die sich
+  stützen lässt. Zu jeder gehört eine Vorhersage („Wenn das stimmt, …“). Sätze wie „Es hängt davon ab“ taugen nicht.
+* **Das Urteil kommt aus den notierten Messwerten**, nie aus einer Liste der richtigen Vermutungen (§ 1). Ausgewertet wird erst, wenn genug
+  faire Messungen dastehen, in denen nur die Größe der Vermutung verschieden ist. Wo zwei Messwerte auch zufällig passen können (Flüstern in
+  8 m und 16 m: 12 dB und 6 dB), verlangt `noetig: 3` eine dritte. Zuerst urteilt die Schülerin selbst, dann stellt die Seite Vorhersage und
+  Messwerte nebeneinander. Gestützt ist nicht bewiesen; die Seite sagt das dazu.
+* **Kein Verrat vorher:** Überschrift, Einleitung, Ziel und Bild nennen das Ergebnis nicht. Was das Bild sonst schon zeigt (Kurve, Schallgeschwindigkeit,
+  Rechenregel), erscheint erst, wenn `frei()` gilt. Die Regler stehen am Anfang nicht schon auf dem Vergleich, der alles entscheidet. Lässt sich
+  eine typische Vermutung im Bild nicht prüfen, bekommt das Bild die Einstellung dazu (Zupfstärke, Größe der Klappe) — auch wenn sie nichts
+  ändert, denn genau das soll man messen.
+* **Widerlegt ist kein Fehler:** kein Rot, kein ✗, keine Klassen der Kontrollfragen; die Selbsteinschätzung zählt Vermutungen nicht mit.
+* **Nachschlagen geht immer:** „Ohne Vermutung weiter“ und „Ergebnis ansehen“ öffnen den Merksatz und geben das Bild frei. Kontrollfrage und
+  Aufgaben verlangen keine Vermutung.
+* **Hinweise für Lehrkräfte** nennen „Vermutungen in den Abschnitten …“, und was das Bild am Bildschirm nicht leistet: Es rechnet mit Modellwerten und
+  ersetzt den Versuch nicht. Auf dem **Arbeitsblatt** prüft eine Teilaufgabe je Blatt eine Vermutung an Messwerten („gestützt oder widerlegt?“).
+* Geprüft von `tests/test-vermutungen.js`: Es findet die Seiten selbst, verlangt aber für jede `id` einen Eintrag in `PLAN` mit eigenen Formeln.
+  Fachliche Prüfungen klappen den Teil mit `oeffneOptionale()` auf.
+
 Eingebunden werden `assets/theme.js` (vor allem anderen, gegen Aufblitzen im
 Dunkelmodus), `assets/site.css`, `mathematik/aufgaben.css`, die eigene
 `lernpfad.css` und am Ende `<script type="module" src="lernpfad.js?v=N">`.
@@ -885,7 +927,8 @@ Winkelfunktion (die Kurve heißt Schwingungsbild, nicht Sinus), kein Logarithmus
 gleich laute Quellen +3 dB“, „je 3 dB mehr die halbe Zeit“; die Hörbereiche auf einer Zehnerleiter), keine Wurzel an der Saite (viermal so viel
 Spannkraft, doppelte Frequenz), nicht „Wellenlänge“. Die Wertepaare sind deshalb glatt: Saite 6000 : Länge in cm, Lineal 8000 : Überstand². **Es ist
 die erste Physikeinheit:** Protokoll und fairer Vergleich stehen im ersten Versuch und kehren in den Aufgaben wieder; jede Zeitlupe nennt
-ihren Faktor. **Gerundete Richtwerte nach Quellen** (in den Kommentaren): Hörbereiche, Absorptionsgrade der ASR A3.7, erlaubte Hördauer nach
+ihren Faktor. **Sieben Abschnitte gehen den Weg über eine Vermutung** (§ 4, „Erst vermuten, dann messen“; Thema 1: 2 und 5, Thema 2: 1, 3 und 4,
+Thema 3: 3 und 5); Abschnitt 2 von Thema 1 führt Vermutung, fairen Vergleich und Protokoll ein. **Gerundete Richtwerte nach Quellen** (in den Kommentaren): Hörbereiche, Absorptionsgrade der ASR A3.7, erlaubte Hördauer nach
 WHO und ITU (Kinder 75 dB für 40 h in der Woche); die Prüfung rechnet sie mit Greenwood-Formel, 20,05 · √T und Zehnerlogarithmus nach.
 Eigene Dateien: `seite.js`, `gemeinsam.js` (`V`, `spiele()` für die Töne zum Anhören, `zufall()`), `lernpfad.css` (Präfix `ak-`), Formelsammlung `ak`,
 Arbeitsblätter `ak`. Die Prüfungen stehen in `tests/physik/test-schallentstehung.js`, `test-schallausbreitung.js`, `test-schallwahrnehmung.js`

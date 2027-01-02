@@ -3,11 +3,15 @@
 // Vom Ohr (1) über das, was Menschen und Tiere hören (2), zum Schallpegel (3), zur verträglichen Hördauer (4) und zum Lärmschutz an drei
 // Stellen (5). Das Richtungshören (6) ist optional.
 //
+// Zwei Abschnitte gehen den Weg über eine Vermutung (assets/vermutung.js): der Schallpegel (3) und der Lärmschutz (5). Beim Messen zeigt der
+// Schallpegelmesser nur seinen Wert; die Rechnung mit 6 dB und 3 dB kommt dazu, wenn das Ergebnis offen ist.
+//
 // Kein Vorgriff: Dezibel ohne Logarithmus, als Skala mit drei Regeln (±3 dB, ±6 dB, 10 dB). Die Leiter der Frequenzen heißt nirgends
 // logarithmisch. Der Umweg beim Richtungshören ist gemessen (keine Winkelfunktionen).
 
 import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
 import { diagramm, punkt, pfeil, spiele } from "./gemeinsam.js?v=1";
+import { mountVermutung, liste } from "../../../assets/vermutung.js?v=1";
 import { AUFGABEN } from "./schallwahrnehmung-aufgaben.js?v=1";
 
 const F2 = (x) => Number(x).toFixed(2);
@@ -98,6 +102,7 @@ function renderBereiche() {
 
 const PEGEL = { fluestern: [30, "Flüstern"], gespraech: [60, "Gespräch"], sauger: [70, "Staubsauger"], saege: [110, "Motorsäge"] };       // dB in 1 m Abstand, gerundet
 const MARKEN = [[0, "Hörschwelle"], [15, "raschelnde Blätter"], [40, "ruhige Bibliothek"], [85, "ab hier Gehörschutz am Arbeitsplatz"], [130, "Schmerzgrenze"]];
+let vmPegel = null;
 function renderPegel() {
   const q = wahl("pe-q"), [L1, name] = PEGEL[q], a = reglerZahl("pe-a"), n = reglerZahl("pe-n"), d = 2 ** a, z = 2 ** n, L = L1 - 6 * a + 3 * n;
   setzeText("pe-a-anzeige", `${d} m`); setzeText("pe-n-anzeige", String(z));
@@ -118,9 +123,27 @@ function renderPegel() {
   for (const [w, t] of MARKEN) { const [zeile1, zeile2] = t.length > 24 ? ["ab hier Gehörschutz", "am Arbeitsplatz"] : [t]; text(svg, 462, Y(w) + 4, zeile1, "ak-klein dunkel", "start"); if (zeile2) text(svg, 462, Y(w) + 17, zeile2, "ak-klein dunkel", "start"); }
   text(svg, 443, 16, "Schallpegel in dB", "ak-achsentext");
   zeige("pe-mount", svg);
-  setzeHtml("pe-bilanz", `In 1 m Abstand, eine Quelle: ${L1} dB<br>Abstand ${a ? `${mal(a)} verdoppelt: −${6 * a} dB` : "nicht verändert"}, Anzahl ${n ? `${mal(n)} verdoppelt: +${3 * n} dB` : "nicht verändert"}<br>${L1} dB${a ? ` − ${a} · 6 dB` : ""}${n ? ` + ${n} · 3 dB` : ""} = <span class="wa">${L} dB</span>`);
+  if (vmPegel === null || !vmPegel.frei()) setzeHtml("pe-bilanz", `${name}, ${z} ${z === 1 ? "Quelle" : "Quellen"}, ${d} m Abstand: <span class="wa">${L} dB</span>`);
+  else setzeHtml("pe-bilanz", `In 1 m Abstand, eine Quelle: ${L1} dB<br>Abstand ${a ? `${mal(a)} verdoppelt: −${6 * a} dB` : "nicht verändert"}, Anzahl ${n ? `${mal(n)} verdoppelt: +${3 * n} dB` : "nicht verändert"}<br>${L1} dB${a ? ` − ${a} · 6 dB` : ""}${n ? ` + ${n} · 3 dB` : ""} = <span class="wa">${L} dB</span>`);
   setzeText("pe-text", L === 0 ? "0 dB: gerade noch zu hören, und nur, wenn alles andere still ist." : L < 40 ? "Sehr leise. In einem Klassenzimmer ginge das unter." : L < 65 ? "So laut wie ein normales Gespräch oder etwas leiser." : L < 85 ? "Laut: Zum Unterhalten muss man die Stimme heben." : "Sehr laut: Auf Dauer nimmt das Gehör Schaden. Im Beruf ist hier Gehörschutz Pflicht.");
 }
+// „Jedes Mal gleich viel“: von Verdopplung zu Verdopplung derselbe Unterschied, auch wenn eine Stufe übersprungen ist.
+const gleicheStufen = (g) => (r) => { const je = (a, b) => (b.L - a.L) / (b[g] - a[g]); return r.slice(1).every((m, i) => je(r[i], m) === je(r[0], r[1])); };
+vmPegel = mountVermutung("vm-pegel", {
+  frage: "Du verdoppelst den Abstand oder die Zahl der Quellen. Was macht der Schallpegel?",
+  auftrag: "Stelle den Schallpegelmesser auf und schreibe jede Messung ins Protokoll.",
+  groessen: { q: { name: "die Art der Quelle", spalte: "Quelle", zeige: (m) => PEGEL[m.q][1] }, a: { name: "der Abstand", spalte: "Abstand", zeige: (m) => `${2 ** m.a} m` }, n: { name: "die Zahl der Quellen", spalte: "Anzahl", zeige: (m) => String(2 ** m.n) } },
+  werte: { L: { name: "Schallpegel", spalte: "Schallpegel", zeige: (m) => `${m.L} dB` } },
+  messen: () => { const q = wahl("pe-q"), a = reglerZahl("pe-a"), n = reglerZahl("pe-n"); return { q, a, n, L: PEGEL[q][0] - 6 * a + 3 * n }; },
+  // Drei Messungen: Bei sehr kleinen Werten verdoppelt oder halbiert sich die Anzeige einmal zufällig (Flüstern, 8 m und 16 m: 12 dB und 6 dB).
+  vermutungen: [
+    { text: "Doppelt so viele Quellen: doppelt so viele Dezibel.", vorhersage: "wird aus 60 dB bei doppelt so vielen Quellen 120 dB.", groesse: "n", misst: "L", noetig: 3, stimmt: (a, b) => b.L === a.L * 2 ** (b.n - a.n) },
+    { text: "Doppelt so viele Quellen: jedes Mal gleich viele Dezibel mehr.", vorhersage: "steigt die Anzeige bei jeder Verdopplung um denselben Betrag.", groesse: "n", misst: "L", noetig: 3, reihe: (r) => r[1].L > r[0].L && gleicheStufen("n")(r) },
+    { text: "Doppelter Abstand: halb so viele Dezibel.", vorhersage: "werden aus 60 dB beim doppelten Abstand 30 dB.", groesse: "a", misst: "L", noetig: 3, stimmt: (a, b) => a.L === b.L * 2 ** (b.a - a.a) },
+    { text: "Doppelter Abstand: jedes Mal gleich viele Dezibel weniger.", vorhersage: "sinkt die Anzeige bei jeder Verdopplung um denselben Betrag.", groesse: "a", misst: "L", noetig: 3, reihe: (r) => r[1].L < r[0].L && gleicheStufen("a")(r) },
+  ],
+  beiAenderung: () => renderPegel(),
+});
 
 // ================= 4. Verträgliche Hördauer =================
 
@@ -173,6 +196,32 @@ function renderLaerm() {
   setzeHtml("la-bilanz", `70 dB${teile.map(([t, a]) => ` − ${a} dB (${t})`).join("")} = <span class="${P[4] <= 30 ? "wa" : "wg"}">${P[4]} dB</span> im Ohr<br>Am Bett sind es ${P[3]} dB, das Ziel sind höchstens 30 dB.`);
   setzeText("la-text", P[3] <= 30 ? (f === "k" ? "Geschafft." : "Geschafft, auch ohne Ohrstöpsel. Aber das Fenster muss zu bleiben.") : P[4] <= 30 ? "Mit Ohrstöpseln kannst du schlafen. Laut ist es trotzdem, auch für alle anderen im Haus." : "Noch zu laut zum Schlafen. Probiere eine weitere Maßnahme, am besten an der Quelle oder auf dem Weg.");
 }
+// Einzelmaßnahmen an Quelle und Weg; Ohrstöpsel ändern am Bett nichts und zählen hier nicht mit.
+const EINZELN = [["q", "t", "Tempo 30"], ["q", "b", "der leise Belag"], ["w", "w", "die Lärmschutzwand"], ["f", "z", "das geschlossene Fenster"]];
+const nurDas = (m, [g, v]) => m[g] === v && Object.entries({ q: "0", w: "0", f: "k" }).every(([k, ohne]) => k === g || m[k] === ohne);
+const ALLEIN = (i) => (messungen) => {
+  const nr = messungen.findIndex((m) => nurDas(m, EINZELN[i]));
+  return nr < 0 ? { fehlt: `Stelle oben nur diese eine Maßnahme ein: ${EINZELN[i][2]}. An Quelle und Weg bleibt sonst alles wie am Anfang.` }
+    : { gestuetzt: messungen[nr].bett <= 30, belege: [nr], satz: `In Messung ${nr + 1} wirkt nur ${EINZELN[i][2]}. Am Bett sind es ${messungen[nr].bett} dB, erlaubt sind höchstens 30 dB.` };
+};
+const KEINE = (messungen) => {
+  const nr = EINZELN.map((e) => messungen.findIndex((m) => nurDas(m, e))), offen = EINZELN.filter((_, i) => nr[i] < 0).map((e) => e[2]);
+  return offen.length ? { fehlt: `Prüfe jede Maßnahme einzeln. Es fehlt noch: ${liste(offen)}.` }
+    : { gestuetzt: nr.every((i) => messungen[i].bett > 30), belege: nr, satz: `Einzeln bringen es ${liste(EINZELN.map((e, i) => `${e[2]} auf ${messungen[nr[i]].bett} dB`))}. Erlaubt sind am Bett höchstens 30 dB.`, fazit: "Du hast jede einzelne Maßnahme geprüft. Für diese Straße und dieses Fenster gilt es also. Welche zwei reichen zusammen?" };
+};
+mountVermutung("vm-laerm", {
+  frage: "Reicht eine einzige Maßnahme, damit man am Bett höchstens 30 dB misst?",
+  auftrag: "Stelle Maßnahmen ein und schreibe auf, was man am Bett misst.",
+  groessen: { q: { name: "die Maßnahme an der Quelle", spalte: "Quelle", zeige: (m) => ({ 0: "nichts", t: "Tempo 30", b: "leiser Belag", tb: "beides" })[m.q] }, w: { name: "die Wand", spalte: "Wand", zeige: (m) => (m.w === "w" ? "ja" : "nein") }, f: { name: "das Fenster", spalte: "Fenster", zeige: (m) => (m.f === "z" ? "geschlossen" : "gekippt") } },
+  werte: { bett: { name: "Am Bett", spalte: "am Bett", zeige: (m) => `${m.bett} dB` } },
+  messen: () => { const q = wahl("la-q"), w = wahl("la-w"), f = wahl("la-f"); return { q, w, f, bett: 70 - LAERM.q[q] - LAERM.w[w] - LAERM.f[f] }; },
+  vermutungen: [
+    { text: "Ja, Tempo 30 auf der Straße reicht.", vorhersage: "misst man am Bett höchstens 30 dB, wenn nur Tempo 30 gilt.", pruefe: ALLEIN(0) },
+    { text: "Ja, eine Lärmschutzwand reicht.", vorhersage: "misst man am Bett höchstens 30 dB, wenn nur die Wand dasteht.", pruefe: ALLEIN(2) },
+    { text: "Ja, es reicht, das Fenster zu schließen.", vorhersage: "misst man am Bett höchstens 30 dB, wenn nur das Fenster zu ist.", pruefe: ALLEIN(3) },
+    { text: "Nein, keine Maßnahme an Quelle oder Weg reicht allein.", vorhersage: "bleiben es am Bett bei jeder einzelnen Maßnahme mehr als 30 dB.", pruefe: KEINE },
+  ],
+});
 
 // ================= 6. Richtungshören (optional) =================
 

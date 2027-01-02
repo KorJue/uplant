@@ -157,8 +157,11 @@ const pruefeOptionalerTeil = (page, sel) => pruefeAufklappTeil(page, sel, "optio
 const pruefeLeistungskursTeil = (page, sel) => pruefeAufklappTeil(page, sel, "leistungskurs");
 
 // Klappt alle optionalen und Leistungskurs-Teile auf — für Prüfungen, die an ihren Inhalt müssen (Kontrast,
-// Notation).
+// Notation). Ebenso die Ergebnisse hinter einer Vermutung (assets/vermutung.js); das gibt dort auch das Experiment frei. Gezählt werden
+// nur die optionalen und die Leistungskurs-Teile. Ob der Weg über die Vermutung selbst stimmt, prüft tests/test-vermutungen.js.
 async function oeffneOptionale(page) {
+  await page.evaluate(() => document.querySelectorAll("details.vermutung-ergebnis").forEach((x) => { x.open = true; }));
+  await page.waitForFunction(() => !document.querySelector(".vm-gesperrt, .vm-ohne"));     // „toggle“ kommt erst nach dem Aufklappen
   return page.evaluate(() => {
     const d = [...document.querySelectorAll("details.optional-inhalt, details.leistungskurs-inhalt")];
     d.forEach((x) => { x.open = true; });

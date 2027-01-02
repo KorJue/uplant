@@ -429,11 +429,15 @@ function welt(achsen) {
         const ad = [v[0], v[3]];
         pruefe(ad[0][1] !== ad[1][1] && ad[0][2] !== ad[1][2], `${wo}: A und D unterscheiden sich nicht in beiden Größen`);
         // Protokoll: Jeder Satz bekommt seinen Teil, keine zwei aufeinanderfolgenden Teile stehen nebeneinander.
-        const teile = [["Frage", /\?$/], ["Material und Skizze", /Gummiband, Schuhkarton/], ["Durchführung", /^Ich spanne/], ["Beobachtung und Messwerte", /^Nach dem Spannen war/], ["Auswertung", /^Je stärker/]];
+        const teile = [["Frage und Vermutung", /\? Ich vermute: ja\.$/], ["Material und Skizze", /Gummiband, Schuhkarton/], ["Durchführung", /^Ich spanne/], ["Beobachtung und Messwerte", /^Nach dem Spannen war/], ["Auswertung", /^Die Vermutung ist gestützt: Je stärker/]];
         const saetze = tabelle(1, /^[1-5]$/).filter((z) => z.length > 1).map((z) => [z[0], teile.findIndex(([, re]) => re.test(z[1]))]);
         pruefe(saetze.length === 5 && new Set(saetze.map((x) => x[1])).size === 5 && !saetze.some((x) => x[1] < 0), `${wo}: die fünf Sätze des Protokolls fehlen (${JSON.stringify(saetze)})`);
         pruefe(saetze.every(([n, g], i) => Number(n) !== g + 1 && (!i || Math.abs(g - saetze[i - 1][1]) !== 1)), `${wo}: die Sätze stehen schon (teilweise) in der Reihenfolge des Protokolls`);
         for (const [n, g] of saetze.filter((x) => x[1] >= 0)) pruefe((merkmal("teil").find((m) => m.teil === teile[g][0]) || {}).text === n, `${wo}: Satz ${n} gehört zu „${teile[g][0]}“, das Lösungsblatt sagt etwas anderes`);
+        // Zwei Vermutungen an der Tabelle prüfen: länger → höher (A, B) und weiter heruntergedrückt → höher (A, C).
+        const sagt = (a, b, sp) => (Math.sign(zahlAus(b[3]) - zahlAus(a[3])) === Math.sign(zahlAus(b[sp]) - zahlAus(a[sp])) ? "gestützt" : "widerlegt"), zwei = glatt(L.loesungsteile[2]), auf = glatt(A.text);
+        pruefe(/Michael vermutet: „Je weiter das Lineal übersteht, desto höher klingt es\.“/.test(auf) && zwei.includes(`Michaels Vermutung ist ${sagt(v[0], v[1], 1)}.`), `${wo}: A und B sagen „${sagt(v[0], v[1], 1)}“, die Lösung etwas anderes`);
+        pruefe(/Petra vermutet: „Je weiter man es herunterdrückt, desto höher klingt es\.“ Was sagen A und C dazu\?/.test(auf) && v[0][1] === v[2][1] && v[0][2] !== v[2][2] && zwei.includes(`beide Male sind es ${v[0][3]} Schwingungen in 1 s: ${sagt(v[0], v[2], 2)}.`), `${wo}: A und C sagen „${sagt(v[0], v[2], 2)}“, die Lösung etwas anderes`);
         // Töne: nach der Frequenz geordnet, die aus der Tabelle folgt.
         const toene = tabelle(3, /Saite$|Mücke|Hummel|Trillerpfeife/).map((z) => [z[0], zahlAus(z[1]) / zahlAus(z[2].replace(" s", ""))]).sort((a, b) => a[1] - b[1]);
         pruefe(toene.length === 4 && toene.map((x) => x[0]).join(", ") === (merkmal("reihe")[0] || {}).text, `${wo}: vom tiefsten zum höchsten ist ${toene.map((x) => x.join(" ")).join(", ")}`);
@@ -465,12 +469,18 @@ function welt(achsen) {
         pruefe(!A.abb.weg.kurven.length && g.length === 2 && nahe(g[0][0], 0, 0.02) && nahe(g[0][1], 0, 5) && nahe(g[1][1] / g[1][0], 340, 1.5) && nahe(g[1][1], 2000, 5), `${wo}: die Gerade im Weg-Zeit-Diagramm stimmt nicht, oder sie steht schon auf dem Arbeitsblatt`);
         pruefe(ab.length === 3 && nahe(ab[0][1], 1000, 5) && nahe(ab[1][0], 1000 / 340, 0.02) && nahe(ab[1][1], 1000, 5) && nahe(ab[2][0], ab[1][0], 0.02) && nahe(ab[2][1], 0, 5), `${wo}: die Ableselinien für 1000 m stimmen nicht`);
         pruefe(reihe(2, "Zeit in s").every((t, i) => (werteVon("gewitter")[i] || { gegeben: {} }).gegeben.t === t), `${wo}: die Entfernungen gehören nicht zu den Zeiten der Tabelle`);
+        // Vermutung „laut kommt früher an“: gleiche Zeit für beide, und sie passt zu Weg und Schallgeschwindigkeit.
+        const sl = glatt(A.text).match(/Caroline vermutet: „Einen lauten Schlag hört man früher als einen leisen\.“ In (\d+) m Entfernung stoppt sie beim lauten und beim leisen Schlag ([\d,]+) s\./);
+        pruefe(!!sl && nahe(zahlAus(sl[1]) / 340, zahlAus(sl[2]), 1e-9) && /c\) Widerlegt: Nur die Lautstärke ist verschieden, die Zeit ist gleich\./.test(glatt(L.loesungsteile[3])), `${wo}: die Vermutung zur Lautstärke passt nicht zu Messwert oder Lösung`);
         const st = tabelle(3, /unter Wasser|in der Luft|in einer Eisenschiene/).map((z) => zahlAus(z[2].replace(" m/s", "")));
         pruefe(JSON.stringify(st) === "[1500,340,5200]", `${wo}: die Schallgeschwindigkeiten ${st.join(", ")} sind nicht die der Seite`);
         pruefe(/näher als 17 m/.test(L.loesungsteile[5]) && nahe(340 * 0.1 / 2, 17, 1e-9), `${wo}: ab wann man ein Echo hört, steht nicht in der Lösung`);
         pruefe(reihe(5, "nach so vielen Reflexionen").join() === "0,1,2,3", `${wo}: die Tabelle der Reflexionen fehlt`);
       }
       if (seite === "schallwahrnehmung") {
+        // Vermutung „doppelter Abstand, halber Schallpegel“, geprüft an der Tabelle mit dem Rasenmäher.
+        const eins = zahlAus((tabelle(2, /^ein Rasenmäher/)[0] || [])[1].replace(" dB", "")), vm = glatt(L.loesungsteile[3]).match(/c\) Widerlegt: Die Hälfte von (\d+) dB wären (\d+) dB, in 2 m Abstand sind es aber (\d+) dB\. Bei jeder Verdopplung sind es (\d+) dB weniger/);
+        pruefe(!!vm && zahlAus(vm[1]) === eins && zahlAus(vm[2]) === eins / 2 && zahlAus(vm[3]) === Math.round(eins - 20 * Math.log10(2)) && zahlAus(vm[4]) === Math.round(20 * Math.log10(2)) && /Johannes vermutet: „Doppelter Abstand, halber Schallpegel\.“/.test(glatt(A.text)), `${wo}: die Vermutung zum Schallpegel passt nicht zu Tabelle oder Lösung (${vm && vm[0]}, Tabelle ${eins})`);
         // Ohr: Jede Nummer steht ihrem Teil am nächsten, und das Lösungsblatt nennt die Stationen in der Reihenfolge des Schalls.
         const o = A.abb.ohr, ab = (s, t) => Math.hypot(Math.max(t.x0 - s.x, 0, s.x - t.x1), Math.max(t.y0 - s.y, 0, s.y - t.y1));
         pruefe(o.ohr.length === 6 && o.stationen.length === 6, `${wo}: im Ohr fehlen Teile oder Nummern`);
