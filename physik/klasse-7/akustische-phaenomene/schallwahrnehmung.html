@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Wie wird Schall empfangen?</h1>
-  <p>Ein Selbstlernpfad: Wie dein Ohr aus Schwingungen Töne macht, was Hunde hören und du nicht, was Dezibel bedeuten und wie du dein Gehör schützt — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben.</p>
+  <p>Ein Selbstlernpfad: Wie dein Ohr aus Schwingungen Töne macht, was Hunde hören und du nicht, was Dezibel bedeuten und wie du dein Gehör schützt — mit Vermutungen, die du im Experiment prüfst, beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben.</p>
 </header>
 
 <main class="menu-main">
@@ -100,13 +100,14 @@
   <!-- 3. Der Schallpegel -->
   <section class="card" id="sec-pegel">
     <h2>3. Der Schallpegel</h2>
-    <p>Wie laut etwas ist, gibt man mit dem <span class="term">Schallpegel</span> an. Seine Einheit heißt Dezibel, kurz <strong>dB</strong>. 0 dB ist die Hörschwelle, leiser geht es für uns nicht, und bei 130 dB tut es weh. Messen kann man ihn mit einem Schallpegelmesser oder ungefähr mit einer Handy-App. Auf dem Gerät steht dB(A): Das A heißt, dass es Töne ungefähr so gewichtet wie unser Ohr. Stelle den Schallpegelmesser auf und verändere Abstand und Anzahl.</p>
+    <p>Wie laut etwas ist, gibt man mit dem <span class="term">Schallpegel</span> an. Seine Einheit heißt Dezibel, kurz <strong>dB</strong>. 0 dB ist die Hörschwelle, leiser geht es für uns nicht, und bei 130 dB tut es weh. Messen kann man ihn mit einem Schallpegelmesser oder ungefähr mit einer Handy-App. Auf dem Gerät steht dB(A): Das A heißt, dass es Töne ungefähr so gewichtet wie unser Ohr. Im Experiment kannst du den Abstand und die Zahl der Quellen Schritt für Schritt verdoppeln.</p>
+    <div class="vermutung" id="vm-pegel"></div>
     <div class="widget">
       <div class="btn-row">
         <label>Schallquelle: <select id="pe-q"><option value="gespraech">jemand spricht</option><option value="fluestern">jemand flüstert</option><option value="sauger">ein Staubsauger</option><option value="saege">eine Motorsäge</option></select></label>
       </div>
       <div class="btn-row">
-        <label>Abstand: <input type="range" id="pe-a" min="0" max="5" step="1" value="1" style="vertical-align:middle;width:12rem"> <span id="pe-a-anzeige" class="wert farbe-violett"></span></label>
+        <label>Abstand: <input type="range" id="pe-a" min="0" max="5" step="1" value="0" style="vertical-align:middle;width:12rem"> <span id="pe-a-anzeige" class="wert farbe-violett"></span></label>
       </div>
       <div class="btn-row">
         <label>Anzahl gleicher Quellen: <input type="range" id="pe-n" min="0" max="4" step="1" value="0" style="vertical-align:middle;width:10rem"> <span id="pe-n-anzeige" class="wert farbe-orange"></span></label>
@@ -115,18 +116,23 @@
       <div class="th-bilanz" id="pe-bilanz"></div>
       <div id="pe-text" class="event-result"></div>
     </div>
-    <div class="wissen-box">
-      <span class="box-label">Mit dem Schallpegel rechnen</span>
-      <ul><li><strong>Doppelter Abstand</strong>: 6 dB weniger (im Freien, bei einer kleinen Schallquelle)</li><li><strong>Doppelt so viele</strong> gleich laute Schallquellen: 3 dB mehr</li><li>10 dB mehr empfinden wir etwa als <strong>doppelt so laut</strong></li></ul>
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — die Motorsäge im Wald</span>
-      In 1 m Abstand misst man 110 dB. Wie viel ist es in 8 m Abstand? Von 1 m auf 2 m, auf 4 m und auf 8 m wird der Abstand dreimal verdoppelt: 110 dB − 3 · 6 dB = 92 dB. Das ist immer noch sehr laut, deshalb trägt man Gehörschutz.
-    </div>
-    <div class="achtung-box">
-      <span class="box-label">Achtung — 60 dB und 60 dB sind nicht 120 dB</span>
-      Zwei Menschen, die mit je 60 dB sprechen, ergeben 63 dB. Dezibel zählt man nicht zusammen wie Meter oder Kilogramm. 120 dB wären so laut wie ein Düsenflugzeug beim Start.
-    </div>
+    <div class="vermutung-protokoll" id="vm-pegel-protokoll" hidden></div>
+    <details class="vermutung-ergebnis">
+      <summary><span class="auf">Ergebnis ansehen</span><span class="zu">Ergebnis zuklappen</span></summary>
+      <div class="wissen-box">
+        <span class="box-label">Mit dem Schallpegel rechnen</span>
+        <ul><li><strong>Doppelter Abstand</strong>: 6 dB weniger (im Freien, bei einer kleinen Schallquelle)</li><li><strong>Doppelt so viele</strong> gleich laute Schallquellen: 3 dB mehr</li><li>10 dB mehr empfinden wir etwa als <strong>doppelt so laut</strong></li></ul>
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — die Motorsäge im Wald</span>
+        In 1 m Abstand misst man 110 dB. Wie viel ist es in 8 m Abstand? Von 1 m auf 2 m, auf 4 m und auf 8 m wird der Abstand dreimal verdoppelt: 110 dB − 3 · 6 dB = 92 dB. Das ist immer noch sehr laut, deshalb trägt man Gehörschutz.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — 60 dB und 60 dB sind nicht 120 dB</span>
+        Zwei Menschen, die mit je 60 dB sprechen, ergeben 63 dB. Dezibel zählt man nicht zusammen wie Meter oder Kilogramm. 120 dB wären so laut wie ein Düsenflugzeug beim Start.
+      </div>
+      <p class="hinweis-box">🔬 <strong>Prüfe es wirklich nach.</strong> Nimm eine App für den Schallpegel und ein Radio, das gleichmäßig rauscht. Miss im Freien in 1 m, 2 m und 4 m Abstand. In einem Zimmer kommt der Schall auch von den Wänden, dort wird es mit dem Abstand weniger leise.</p>
+    </details>
     <div class="quiz" id="quiz-pegel"></div>
   </section>
 
@@ -167,7 +173,8 @@
   <!-- 5. Lärm und Lärmschutz -->
   <section class="card" id="sec-laerm">
     <h2>5. Lärm und Lärmschutz</h2>
-    <p>Schall, der stört oder krank macht, heißt <span class="term">Lärm</span>. Gegen ihn kann man an drei Stellen etwas tun: an der <strong>Quelle</strong>, auf dem <strong>Weg</strong> und beim <strong>Empfänger</strong>. An einer Hauptstraße misst man vor dem Schlafzimmerfenster 70 dB. Zum Schlafen sollten es am Bett höchstens 30 dB sein. Schaffst du das? Mit welchen Maßnahmen?</p>
+    <p>Schall, der stört oder krank macht, heißt <span class="term">Lärm</span>. Gegen ihn kann man an drei Stellen etwas tun: an der <strong>Quelle</strong>, auf dem <strong>Weg</strong> und beim <strong>Empfänger</strong>. An einer Hauptstraße misst man vor dem Schlafzimmerfenster 70 dB. Zum Schlafen sollten es am Bett höchstens 30 dB sein. Am Anfang ist das Fenster gekippt, und niemand tut etwas gegen den Lärm.</p>
+    <div class="vermutung" id="vm-laerm"></div>
     <div class="widget">
       <div class="btn-row">
         <label>An der Quelle: <select id="la-q"><option value="0">nichts</option><option value="t">Tempo 30 statt 50</option><option value="b">leiser Straßenbelag</option><option value="tb">beides</option></select></label>
@@ -183,18 +190,23 @@
       <div class="th-bilanz" id="la-bilanz"></div>
       <div id="la-text" class="event-result"></div>
     </div>
-    <div class="wissen-box">
-      <span class="box-label">Lärmschutz an drei Stellen</span>
-      <table class="ak-tabelle"><tr><th>Wo?</th><th>Beispiel</th><th>Wirkung (typisch)</th></tr><tr><td>Quelle</td><td>Tempo 30, leiser Belag</td><td>je 3 dB weniger</td></tr><tr><td>Weg</td><td>Lärmschutzwand</td><td>10 dB weniger</td></tr><tr><td>Weg</td><td>Fenster gekippt</td><td>15 dB weniger</td></tr><tr><td>Weg</td><td>Fenster geschlossen</td><td>30 dB weniger</td></tr><tr><td>Empfänger</td><td>Ohrstöpsel</td><td>20 dB weniger</td></tr></table>Am besten ist Lärm, der <strong>gar nicht erst entsteht</strong>: Davon haben alle etwas.
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — Tempo 30, Wand und geschlossenes Fenster</span>
-      70 dB − 3 dB (Tempo 30) − 10 dB (Wand) − 30 dB (Fenster) = 27 dB. Das ist weniger als 30 dB, man kann schlafen. Mit gekipptem Fenster wären es 70 − 3 − 10 − 15 = 42 dB.
-    </div>
-    <div class="achtung-box">
-      <span class="box-label">Achtung — 3 dB weniger sind nicht „fast nichts“</span>
-      3 dB weniger bedeuten so viel, als wäre nur noch die halbe Zahl gleich lauter Autos unterwegs. Und 10 dB weniger klingen nur noch halb so laut, nicht „um ein Siebtel leiser“.
-    </div>
+    <div class="vermutung-protokoll" id="vm-laerm-protokoll" hidden></div>
+    <details class="vermutung-ergebnis">
+      <summary><span class="auf">Ergebnis ansehen</span><span class="zu">Ergebnis zuklappen</span></summary>
+      <div class="wissen-box">
+        <span class="box-label">Lärmschutz an drei Stellen</span>
+        <table class="ak-tabelle"><tr><th>Wo?</th><th>Beispiel</th><th>Wirkung (typisch)</th></tr><tr><td>Quelle</td><td>Tempo 30, leiser Belag</td><td>je 3 dB weniger</td></tr><tr><td>Weg</td><td>Lärmschutzwand</td><td>10 dB weniger</td></tr><tr><td>Weg</td><td>Fenster gekippt</td><td>15 dB weniger</td></tr><tr><td>Weg</td><td>Fenster geschlossen</td><td>30 dB weniger</td></tr><tr><td>Empfänger</td><td>Ohrstöpsel</td><td>20 dB weniger</td></tr></table>Am besten ist Lärm, der <strong>gar nicht erst entsteht</strong>: Davon haben alle etwas.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — Tempo 30, Wand und geschlossenes Fenster</span>
+        70 dB − 3 dB (Tempo 30) − 10 dB (Wand) − 30 dB (Fenster) = 27 dB. Das ist weniger als 30 dB, man kann schlafen. Mit gekipptem Fenster wären es 70 − 3 − 10 − 15 = 42 dB.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — 3 dB weniger sind nicht „fast nichts“</span>
+        3 dB weniger bedeuten so viel, als wäre nur noch die halbe Zahl gleich lauter Autos unterwegs. Und 10 dB weniger klingen nur noch halb so laut, nicht „um ein Siebtel leiser“.
+      </div>
+      <p class="hinweis-box">🔬 <strong>Prüfe es wirklich nach.</strong> Miss mit einer Schallpegel-App an einer befahrenen Straße: am offenen, am gekippten und am geschlossenen Fenster. Die Werte auf dieser Seite sind typische Werte, deine hängen von Straße und Fenster ab.</p>
+    </details>
     <div class="quiz" id="quiz-laerm"></div>
   </section>
 
@@ -282,6 +294,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="schallwahrnehmung.js?v=1"></script>
+<script type="module" src="schallwahrnehmung.js?v=2"></script>
 </body>
 </html>

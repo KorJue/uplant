@@ -78,10 +78,9 @@ async function schwingung(page) {
 
 async function versuch(page) {
   const M = [[16, 10], [10, 10], [16, 20], [6, 5], [20, 20], [10, 5]];
-  for (const frage of ["ton", "laut"]) for (const [i, m1] of M.entries()) for (const m2 of [M[(i + 1) % 6], M[(i + 2) % 6], m1]) {
-    await waehle(page, "vs-f", frage);
+  for (const [i, m1] of M.entries()) for (const m2 of [M[(i + 1) % 6], M[(i + 2) % 6], m1]) {
     await stelle(page, "vs-l1", m1[0]); await waehle(page, "vs-a1", m1[1]); await stelle(page, "vs-l2", m2[0]); await waehle(page, "vs-a2", m2[1]);
-    const wo = `Versuch ${frage}: ${m1} gegen ${m2}`, r = await rollen(page, "#vs-mount");
+    const wo = `Versuch: ${m1} gegen ${m2}`, r = await rollen(page, "#vs-mount");
     for (const [k, [l, a]] of [m1, m2].entries()) {
       const u = r.ueberstand[k], li = paare(r.lineal[k].z), cm = (u.x2 - u.x1) / l, ende = li[li.length - 1], kante = li.find((p) => nahe(p[0], u.x1, 0.5));
       pruefe(nahe(cm, 15, 0.01) && u["data-wert"] === l && !!kante && nahe(ende[0], u.x2, 0.5), `${wo}: Messung ${k + 1} ragt ${((ende[0] - u.x1) / 15).toFixed(2)} cm über die Kante statt ${l} cm`);
@@ -92,10 +91,8 @@ async function versuch(page) {
     pruefe(nahe(0.16154 * 0.001 * Math.sqrt(200e9 / 7850) * 1e4, 8000, 200), "Versuch: die Zahl 8000 passt nicht zu einem Stahllineal von 1 mm Dicke");
     for (const [k, [l, a]] of [m1, m2].entries()) enthaelt(b, `Messung ${k + 1} ${l} cm ${a} mm ${de(8000 / l / l, 0)} ${{ 5: "leise", 10: "mittel", 20: "laut" }[a]}`, wo);
     enthaelt(b, `Verändert: ${dl && da ? "der Überstand und wie weit heruntergedrückt wird" : dl ? "der Überstand" : da ? "wie weit heruntergedrückt wird" : "nichts"}`, wo);
-    const kurz = m1[0] < m2[0] ? 1 : 2, tief = m1[1] > m2[1] ? 1 : 2;
     pruefe(dl && da ? /^Kein fairer Vergleich/.test(t) : !dl && !da ? /^Zweimal dieselbe Messung/.test(t)
-      : frage === "ton" ? (dl ? t.includes(`beantwortet deine Frage: Messung ${kurz} hat den kürzeren Überstand`) : /^Fairer Vergleich: Die Zahl der Schwingungen ist gleich geblieben/.test(t))
-        : da ? t.includes(`beantwortet deine Frage: In Messung ${tief} ist die Spitze weiter ausgelenkt`) : /aber für eine andere Frage/.test(t), `${wo}: „${t}“`);
+      : t === `Fairer Vergleich: Nur ${dl ? "der Überstand" : "das Herunterdrücken"} ist verschieden. Vergleiche die Schwingungen in einer Sekunde und die Lautstärke.`, `${wo}: „${t}“`);
   }
 }
 
@@ -155,9 +152,10 @@ async function frequenz(page) {
 const mersenne = (l, F, d) => Math.sqrt(F / (7850 * Math.PI * (d / 2) ** 2)) / (2 * l);
 const saitenton = (l, w, dick) => (100 * mersenne(l, w, dick)) / mersenne(60, 1, 1);
 async function saite(page) {
-  for (const w of [1, 4]) for (const dick of [1, 2]) for (const l of [60, 55, 45, 40, 30, 25, 20]) {
+  for (const w of [1, 4]) for (const dick of [1, 2]) for (const [i, l] of [60, 55, 45, 40, 30, 25, 20].entries()) {
+    const kraeftig = (i + w + dick) % 2 === 0; await waehle(page, "sa-z", kraeftig ? 2 : 1);
     await waehle(page, "sa-w", w); await waehle(page, "sa-d", dick); await stelle(page, "sa-l", l);
-    const wo = `Saite ${l} cm, ${w} Gewichte, Dicke ${dick}`, s = await lies(page, "#sa-mount"), we = welt(s), r = await rollen(page, "#sa-mount"), f = saitenton(l, w, dick);
+    const wo = `Saite ${l} cm, ${w} Gewichte, Dicke ${dick}, ${kraeftig ? "kräftig" : "sanft"}`, s = await lies(page, "#sa-mount"), we = welt(s), r = await rollen(page, "#sa-mount"), f = saitenton(l, w, dick);
     const P = [...pkt(s, we, "messwert"), ...pkt(s, we, "jetzt")].sort((a, b) => a[0] - b[0]);
     pruefe(P.length === 9 && P.every(([x, y], i) => nahe(x, 20 + 5 * i, 0.05) && nahe(y, saitenton(20 + 5 * i, w, dick), 1.5)), `${wo}: die Punkte des Diagramms stimmen nicht (${P.map((p) => p.map((x) => x.toFixed(0)).join("|")).join(" ")})`);
     const j = pkt(s, we, "jetzt"); pruefe(j.length === 1 && nahe(j[0][0], l, 0.05), `${wo}: hervorgehoben ist nicht ${l} cm`);
@@ -165,10 +163,12 @@ async function saite(page) {
     const lin = await page.evaluate(() => [...document.querySelectorAll("#sa-mount line[data-lineal]")].map((e) => [Number(e.dataset.lineal), Number(e.getAttribute("x1"))]));
     const C = (px) => lin[0][0] + ((px - lin[0][1]) * (lin[6][0] - lin[0][0])) / (lin[6][1] - lin[0][1]), bogen = r.saite.map((e) => paare(e.z));
     pruefe(lin.length === 7 && bogen.length === 2 && bogen.every((q) => nahe(C(q[0][0]), 0, 0.05) && nahe(C(q[30][0]), l, 0.05)), `${wo}: im Bild schwingen nicht ${l} cm`);
+    pruefe(nahe(bogen[0][15][1] - bogen[1][15][1], kraeftig ? 28 : 14, 0.1) || nahe(bogen[1][15][1] - bogen[0][15][1], kraeftig ? 28 : 14, 0.1), `${wo}: kräftig gezupft muss die Saite doppelt so weit schwingen wie sanft (${bogen.map((q) => q[15][1]).join(", ")})`);
     if (l < 60) { const st = paare(r.steg[0].z); pruefe(nahe(C(st[1][0]), l, 0.05) && nahe(st[1][1], bogen[0][30][1], 0.05), `${wo}: der Steg steht nicht am Ende des schwingenden Teils`); } else pruefe(!r.steg, `${wo}: bei der ganzen Saite steht ein Steg`);
     const b = await textVon(page, "#sa-bilanz"), t = await textVon(page, "#sa-text");
-    const [a, c, d, e] = zahlen(b, /Länge (\d+) cm, Frequenz f [=≈] ([\d,]+) Hz Länge mal Frequenz: \d+ · ([\d,]+) [=≈] ([\d.]+)/, wo);
+    const [a, c, d, e] = zahlen(b, /Länge (\d+) cm, Frequenz f [=≈] ([\d,]+) Hz, (?:lauter|leiser) Ton Länge mal Frequenz: \d+ · ([\d,]+) [=≈] ([\d.]+)/, wo);
     pruefe(a === l && nahe(c, f, 0.051) && d === c && nahe(e, 60 * saitenton(60, w, dick), 1e-6), `${wo}: „${b}“`);
+    enthaelt(b, kraeftig ? "lauter Ton" : "leiser Ton", wo); pruefe(/lauter, aber nicht höher/.test(t) === kraeftig, `${wo}: „${t}“`);
     if (l < 60) enthaelt(b, `60 · ${de(saitenton(60, w, dick))} = ${de(60 * saitenton(60, w, dick))}`, wo);
     pruefe(l === 60 ? /^Die ganze Saite/.test(t) : l === 30 ? /doppelt so oft: eine Oktave höher/.test(t) : l === 20 ? /dreimal so oft/.test(t) : /^Kürzer/.test(t), `${wo}: „${t}“`);
     const faktor = saitenton(60, w, dick) / 100;
@@ -217,9 +217,9 @@ async function panfloete(page) {
 
 async function beispiele(page) {
   let k = await kasten(page, "sec-schwingung"); enthaelt(k, `1000 : 50 = ${de(1000 / 50)} Schwingungen`, "Beispiel Lineal");
-  k = await kasten(page, "sec-versuch"); pruefe(nahe(8000 / 400, 20, 1e-9) && nahe(8000 / 100, 80, 1e-9) && /Bei 20 cm sind es 20 Schwingungen in einer Sekunde, der Ton ist sehr tief\. Bei 10 cm sind es 80/.test(k) && /Frage:.*Material:.*Durchführung:.*Beobachtung:.*Auswertung:/.test(k), `Beispiel Protokoll: „${k}“`);
+  k = await kasten(page, "sec-versuch"); pruefe(nahe(8000 / 400, 20, 1e-9) && nahe(8000 / 100, 80, 1e-9) && /Bei 20 cm sind es 20 Schwingungen in einer Sekunde, der Ton ist sehr tief\. Bei 10 cm sind es 80/.test(k) && /Frage:.*Ich vermute: Je kürzer.*Material:.*Durchführung:.*Beobachtung:.*Auswertung:/.test(k), `Beispiel Protokoll: „${k}“`);
   const teile = await page.evaluate(() => [...document.querySelectorAll("#sec-versuch .wissen-box li")].map((e) => e.textContent.split(":")[0].trim()));
-  pruefe(JSON.stringify(teile) === JSON.stringify(["Frage", "Material und Skizze", "Durchführung", "Beobachtung und Messwerte", "Auswertung"]), `Protokoll: die Teile sind ${teile.join(", ")}`);
+  pruefe(JSON.stringify(teile) === JSON.stringify(["Frage und Vermutung", "Material und Skizze", "Durchführung", "Beobachtung und Messwerte", "Auswertung"]), `Protokoll: die Teile sind ${teile.join(", ")}`);
   k = await kasten(page, "sec-amplitude"); enthaelt(k, `2 · 0,4 mm = ${de(0.8)} mm`, "Beispiel Amplitude");
   k = await kasten(page, "sec-frequenz"); for (const x of [`2200 : 5 = ${de(2200 / 5)} Hz`, `1000 ms : 440 ≈ ${de(1000 / 440)} ms`]) enthaelt(k, x, "Beispiel Kammerton");
   k = await kasten(page, "sec-saite"); for (const x of ["60 · 100 = 6000", `6000 : 150 = ${de(40)}`, "40 · 150 = 6000", `um ${de(60 - 40)} cm`]) enthaelt(k, x, "Beispiel Saite"); pruefe(nahe(saitenton(40, 1, 1), 150, 1e-9), "Beispiel Saite: 40 cm klingen nicht mit 150 Hz");

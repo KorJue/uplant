@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Wie entsteht Schall?</h1>
-  <p>Ein Selbstlernpfad: Warum ein Lineal summt, was laut und leise, hoch und tief unterscheidet und woran man einen Ton von einem Geräusch erkennt — mit beweglichen Bildern, Tönen zum Anhören, Kontrollfragen und acht Übungsaufgaben.</p>
+  <p>Ein Selbstlernpfad: Warum ein Lineal summt, was laut und leise, hoch und tief unterscheidet und woran man einen Ton von einem Geräusch erkennt — mit Vermutungen, die du im Experiment prüfst, beweglichen Bildern, Tönen zum Anhören, Kontrollfragen und acht Übungsaufgaben.</p>
 </header>
 
 <main class="menu-main">
@@ -29,7 +29,7 @@
     <p>Schall umgibt dich überall: Stimmen, Musik, Regen, der Gong in der Schule. Woher kommt er? Auf dieser Seite machst du sichtbar, was dein Auge nicht sieht. Am Ende kannst du:</p>
     <ul class="lern-intro-list">
       <li>erklären, dass Schall durch <span class="term">Schwingungen</span> entsteht</li>
-      <li>einen Versuch planen, bei dem du nur eine Größe änderst, und ein <span class="term">Protokoll</span> schreiben</li>
+      <li>eine <span class="term">Vermutung</span> mit einem Versuch prüfen, bei dem du nur eine Größe änderst, und ein <span class="term">Protokoll</span> schreiben</li>
       <li>ein <span class="term">Schwingungsbild</span> lesen und aus der <span class="term">Amplitude</span> auf die Lautstärke schließen</li>
       <li>die <span class="term">Frequenz</span> berechnen und mit ihr die Tonhöhe vergleichen</li>
       <li>vorhersagen, wie eine kürzere, straffere oder dickere Saite klingt</li>
@@ -70,33 +70,41 @@
     <div class="quiz" id="quiz-schwingung"></div>
   </section>
 
-  <!-- 2. Ein Versuch und sein Protokoll -->
+  <!-- 2. Vermutung, Versuch und Protokoll -->
   <section class="card" id="sec-versuch">
-    <h2>2. Ein Versuch und sein Protokoll</h2>
-    <p>Wovon hängt es ab, ob das Lineal hoch oder tief klingt, laut oder leise? Das findet man mit einem Versuch heraus. Zwei Dinge kannst du verändern: den <span class="term">Überstand</span>, also wie viele Zentimeter über die Tischkante ragen, und wie weit du die Spitze herunterdrückst. Ein Zeitlupenvideo zählt die Schwingungen in einer Sekunde. Wähle zuerst deine Frage. Stelle dann zwei Messungen so ein, dass sie die Frage beantworten.</p>
+    <h2>2. Vermutung, Versuch und Protokoll</h2>
+    <p>Wovon hängt es ab, ob das Lineal hoch oder tief klingt, laut oder leise? Das findet man mit einem Versuch heraus. Zwei Dinge kannst du verändern: den <span class="term">Überstand</span>, also wie viele Zentimeter über die Tischkante ragen, und wie weit du die Spitze herunterdrückst. Ein Zeitlupenvideo zählt die Schwingungen in einer Sekunde. Je mehr es sind, desto höher klingt das Lineal.</p>
+    <p>Vor dem Messen steht eine <span class="term">Vermutung</span>, in der Forschung sagt man <span class="term">Hypothese</span>. Sie muss so klar sein, dass ein Versuch sie <strong>widerlegen</strong> könnte. Wähle deine Vermutung und stelle dann zwei Messungen so ein, dass sie etwas darüber aussagen.</p>
+    <div class="vermutung" id="vm-versuch"></div>
     <div class="widget">
       <div class="btn-row">
-        <label>Frage: <select id="vs-f"><option value="ton">Wovon hängt ab, wie hoch das Lineal klingt?</option><option value="laut">Wovon hängt ab, wie laut das Lineal klingt?</option></select></label>
-      </div>
-      <div class="btn-row">
         <label>Messung 1, Überstand: <input type="range" id="vs-l1" min="6" max="20" step="2" value="16" style="vertical-align:middle;width:9rem"> <span id="vs-l1-anzeige" class="wert farbe-blau"></span></label>
-        <label>heruntergedrückt: <select id="vs-a1"><option value="5">5 mm</option><option value="10">10 mm</option><option value="20">20 mm</option></select></label>
+        <label>heruntergedrückt: <select id="vs-a1"><option value="5">5 mm</option><option value="10" selected>10 mm</option><option value="20">20 mm</option></select></label>
       </div>
       <div class="btn-row">
-        <label>Messung 2, Überstand: <input type="range" id="vs-l2" min="6" max="20" step="2" value="10" style="vertical-align:middle;width:9rem"> <span id="vs-l2-anzeige" class="wert farbe-orange"></span></label>
-        <label>heruntergedrückt: <select id="vs-a2"><option value="5">5 mm</option><option value="10">10 mm</option><option value="20">20 mm</option></select></label>
+        <label>Messung 2, Überstand: <input type="range" id="vs-l2" min="6" max="20" step="2" value="16" style="vertical-align:middle;width:9rem"> <span id="vs-l2-anzeige" class="wert farbe-orange"></span></label>
+        <label>heruntergedrückt: <select id="vs-a2"><option value="5">5 mm</option><option value="10" selected>10 mm</option><option value="20">20 mm</option></select></label>
       </div>
       <div class="th-wrap" id="vs-mount"></div>
       <div class="th-bilanz" id="vs-bilanz"></div>
       <div id="vs-text" class="event-result"></div>
     </div>
+    <div class="vermutung-protokoll" id="vm-versuch-protokoll" hidden></div>
+    <details class="vermutung-ergebnis">
+      <summary><span class="auf">Ergebnis ansehen</span><span class="zu">Ergebnis zuklappen</span></summary>
+      <div class="wissen-box">
+        <span class="box-label">Was am Lineal herauskommt</span>
+        Je <strong>kürzer</strong> der Überstand, desto schneller schwingt das Lineal und desto <strong>höher</strong> klingt es. Je <strong>weiter</strong> man es herunterdrückt, desto <strong>lauter</strong> ist der Ton. Die Zahl der Schwingungen bleibt dabei gleich.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Ein Beispiel für ein Protokoll</span>
+        <strong>Frage:</strong> Wovon hängt ab, wie hoch das Lineal klingt? Ich vermute: Je kürzer der Überstand, desto höher der Ton.<br><strong>Material:</strong> Stahllineal, Tisch, Handy mit Zeitlupe<br><strong>Durchführung:</strong> Ich lasse das Lineal 20 cm über die Tischkante ragen, drücke die Spitze 10 mm herunter und lasse los. Dann wiederhole ich das mit 10 cm.<br><strong>Beobachtung:</strong> Bei 20 cm sind es 20 Schwingungen in einer Sekunde, der Ton ist sehr tief. Bei 10 cm sind es 80, der Ton ist höher.<br><strong>Auswertung:</strong> Die Messwerte stützen meine Vermutung: Je kürzer das schwingende Stück, desto schneller schwingt es und desto höher klingt es.
+      </div>
+      <p class="hinweis-box">🔬 <strong>Prüfe es wirklich nach.</strong> Die Zahlen auf dieser Seite sind für ein Stahllineal berechnet. Nimm dein eigenes Lineal und die Zeitlupe eines Handys und miss selbst. Deine Zahlen werden andere sein, das Ergebnis dasselbe.</p>
+    </details>
     <div class="wissen-box">
       <span class="box-label">Ein guter Versuch</span>
-      Verändere immer nur <strong>eine</strong> Größe und lasse alles andere gleich. Nur dann weißt du, woran es lag. Ins <span class="term">Protokoll</span> gehören fünf Teile in dieser Reihenfolge:<ol><li><strong>Frage</strong>: Was will ich wissen?</li><li><strong>Material</strong> und Skizze: Was brauche ich?</li><li><strong>Durchführung</strong>: Was tue ich?</li><li><strong>Beobachtung</strong> und Messwerte: Was sehe, höre und messe ich?</li><li><strong>Auswertung</strong>: Was ist die Antwort auf meine Frage?</li></ol>
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Ein Beispiel für ein Protokoll</span>
-      <strong>Frage:</strong> Wovon hängt ab, wie hoch das Lineal klingt?<br><strong>Material:</strong> Stahllineal, Tisch, Handy mit Zeitlupe<br><strong>Durchführung:</strong> Ich lasse das Lineal 20 cm über die Tischkante ragen, drücke die Spitze 10 mm herunter und lasse los. Dann wiederhole ich das mit 10 cm.<br><strong>Beobachtung:</strong> Bei 20 cm sind es 20 Schwingungen in einer Sekunde, der Ton ist sehr tief. Bei 10 cm sind es 80, der Ton ist höher.<br><strong>Auswertung:</strong> Je kürzer das schwingende Stück, desto schneller schwingt es und desto höher klingt es.
+      Verändere immer nur <strong>eine</strong> Größe und lasse alles andere gleich. Nur dann weißt du, woran es lag. Ins <span class="term">Protokoll</span> gehören fünf Teile in dieser Reihenfolge:<ol><li><strong>Frage</strong> und Vermutung: Was will ich wissen, und was vermute ich?</li><li><strong>Material</strong> und Skizze: Was brauche ich?</li><li><strong>Durchführung</strong>: Was tue ich?</li><li><strong>Beobachtung</strong> und Messwerte: Was sehe, höre und messe ich?</li><li><strong>Auswertung</strong>: Was ist die Antwort auf meine Frage?</li></ol>
     </div>
     <div class="achtung-box">
       <span class="box-label">Achtung — beobachten und erklären sind zweierlei</span>
@@ -170,7 +178,8 @@
   <!-- 5. Hohe und tiefe Töne auf einer Saite -->
   <section class="card" id="sec-saite">
     <h2>5. Hohe und tiefe Töne auf einer Saite</h2>
-    <p>Ein Monochord ist ein Holzkasten mit einer einzigen Saite. Ein Steg teilt ab, wie viel von ihr schwingt. Die ganze Saite ist 60 cm lang und schwingt mit 100 Hz. Verschiebe den Steg und miss die Frequenz. Danach spanne die Saite stärker, mit vier statt einem Gewichtsstück, oder nimm eine doppelt so dicke.</p>
+    <p>Ein Monochord ist ein Holzkasten mit einer einzigen Saite. Ein Steg teilt ab, wie viel von ihr schwingt. Die ganze Saite ist 60 cm lang und schwingt mit 100 Hz. Du kannst den Steg verschieben, die Saite mit vier statt einem Gewichtsstück stärker spannen, eine doppelt so dicke nehmen und sie sanft oder kräftig zupfen.</p>
+    <div class="vermutung" id="vm-saite"></div>
     <div class="widget">
       <div class="btn-row">
         <label>Schwingender Teil der Saite: <input type="range" id="sa-l" min="20" max="60" step="5" value="60" style="vertical-align:middle;width:16rem"> <span id="sa-l-anzeige" class="wert farbe-violett"></span></label>
@@ -178,25 +187,31 @@
       <div class="btn-row">
         <label>Gespannt mit: <select id="sa-w"><option value="1">einem Gewichtsstück</option><option value="4">vier Gewichtsstücken</option></select></label>
         <label>Saite: <select id="sa-d"><option value="1">dünn</option><option value="2">doppelt so dick</option></select></label>
+        <label>Gezupft: <select id="sa-z"><option value="1">sanft</option><option value="2">kräftig</option></select></label>
       </div>
       <div class="th-wrap" id="sa-mount"></div>
       <div class="th-bilanz" id="sa-bilanz"></div>
       <div id="sa-text" class="event-result"></div>
       <p class="ak-knopfzeile"><button type="button" class="btn" id="sa-hoeren">🔊 Saite anhören</button></p>
     </div>
-    <div class="wissen-box">
-      <span class="box-label">Töne auf Saiten</span>
-      Eine Saite klingt <strong>höher</strong>, wenn sie <strong>kürzer</strong>, <strong>stärker gespannt</strong> oder <strong>dünner</strong> ist. Für die Länge gilt genau: halbe Länge, doppelte Frequenz; ein Drittel der Länge, dreifache Frequenz. Länge und Frequenz sind <span class="term">antiproportional</span>: Länge mal Frequenz ergibt immer dasselbe.
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — welche Länge gibt 150 Hz?</span>
-      60 cm schwingen mit 100 Hz, das Produkt ist 60 · 100 = 6000. Für 150 Hz muss die Länge 6000 : 150 = 40 sein, also 40 cm. Probe: 40 · 150 = 6000. Man schiebt den Steg also um 20 cm.
-    </div>
-    <div class="achtung-box">
-      <span class="box-label">Achtung — lauter zupfen macht den Ton nicht höher</span>
-      Wer eine Saite stärker zupft, vergrößert die Amplitude: Der Ton wird lauter, bleibt aber derselbe. Für einen anderen Ton muss man Länge, Spannung oder Dicke ändern.
-    </div>
-    <p class="hinweis-box">💡 Ein Ton mit doppelter Frequenz klingt dem ersten sehr ähnlich. Musiker nennen den Abstand eine Oktave. Auf der Gitarre drückt man dafür die Saite genau in der Mitte, am zwölften Bund.</p>
+    <div class="vermutung-protokoll" id="vm-saite-protokoll" hidden></div>
+    <details class="vermutung-ergebnis">
+      <summary><span class="auf">Ergebnis ansehen</span><span class="zu">Ergebnis zuklappen</span></summary>
+      <div class="wissen-box">
+        <span class="box-label">Töne auf Saiten</span>
+        Eine Saite klingt <strong>höher</strong>, wenn sie <strong>kürzer</strong>, <strong>stärker gespannt</strong> oder <strong>dünner</strong> ist. Für die Länge gilt genau: halbe Länge, doppelte Frequenz; ein Drittel der Länge, dreifache Frequenz. Länge und Frequenz sind <span class="term">antiproportional</span>: Länge mal Frequenz ergibt immer dasselbe.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — welche Länge gibt 150 Hz?</span>
+        60 cm schwingen mit 100 Hz, das Produkt ist 60 · 100 = 6000. Für 150 Hz muss die Länge 6000 : 150 = 40 sein, also 40 cm. Probe: 40 · 150 = 6000. Man schiebt den Steg also um 20 cm.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — lauter zupfen macht den Ton nicht höher</span>
+        Wer eine Saite stärker zupft, vergrößert die Amplitude: Der Ton wird lauter, bleibt aber derselbe. Für einen anderen Ton muss man Länge, Spannung oder Dicke ändern.
+      </div>
+      <p class="hinweis-box">💡 Ein Ton mit doppelter Frequenz klingt dem ersten sehr ähnlich. Musiker nennen den Abstand eine Oktave. Auf der Gitarre drückt man dafür die Saite genau in der Mitte, am zwölften Bund.</p>
+      <p class="hinweis-box">🔬 <strong>Prüfe es wirklich nach.</strong> Auch hier sind die Werte berechnet. Spanne ein Gummiband über eine offene Schachtel, teile es mit dem Finger ab und zupfe. Oder frage jemanden mit einer Gitarre. Eine Stimm-App zeigt dir die Frequenz.</p>
+    </details>
     <div class="quiz" id="quiz-saite"></div>
   </section>
 
@@ -296,7 +311,7 @@
     <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
     <ul class="se-liste" id="se-liste">
       <li data-abschnitt="sec-schwingung">Ich kann erklären, dass Schall durch Schwingungen entsteht.</li>
-      <li data-abschnitt="sec-versuch">Ich kann einen Versuch planen, bei dem ich nur eine Größe ändere, und ein Protokoll schreiben.</li>
+      <li data-abschnitt="sec-versuch">Ich kann eine Vermutung mit einem Versuch prüfen, bei dem ich nur eine Größe ändere, und ein Protokoll schreiben.</li>
       <li data-abschnitt="sec-amplitude">Ich kann ein Schwingungsbild lesen und aus der Amplitude auf die Lautstärke schließen.</li>
       <li data-abschnitt="sec-frequenz">Ich kann die Frequenz berechnen und mit ihr die Tonhöhe vergleichen.</li>
       <li data-abschnitt="sec-saite">Ich kann vorhersagen, wie eine kürzere, straffere oder dickere Saite klingt.</li>
@@ -317,6 +332,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="schallentstehung.js?v=1"></script>
+<script type="module" src="schallentstehung.js?v=2"></script>
 </body>
 </html>

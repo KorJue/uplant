@@ -19,7 +19,7 @@
 </nav>
 <header class="page-header">
   <h1>Wie breitet sich Schall aus?</h1>
-  <p>Ein Selbstlernpfad: Was zwischen Schallquelle und Ohr geschieht, wie schnell der Schall ist, wie man mit ihm Entfernungen misst und warum ein Teppich den Hall schluckt — mit beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben.</p>
+  <p>Ein Selbstlernpfad: Was zwischen Schallquelle und Ohr geschieht, wie schnell der Schall ist, wie man mit ihm Entfernungen misst und warum ein Teppich den Hall schluckt — mit Vermutungen, die du im Experiment prüfst, beweglichen Bildern, Kontrollfragen und acht Übungsaufgaben.</p>
 </header>
 
 <main class="menu-main">
@@ -28,7 +28,7 @@
     <h2>Worum geht es hier?</h2>
     <p>Eine Schallquelle schwingt, und am anderen Ende des Raums hörst du sie. Was ist unterwegs geschehen? Auf dieser Seite verfolgst du den Schall auf seinem Weg. Am Ende kannst du:</p>
     <ul class="lern-intro-list">
-      <li><span class="term">Sender</span>, <span class="term">Schallträger</span> und <span class="term">Empfänger</span> benennen und sagen, warum es im Weltall still ist</li>
+      <li><span class="term">Sender</span>, <span class="term">Schallträger</span> und <span class="term">Empfänger</span> benennen und sagen, wo es keinen Schall geben kann</li>
       <li>mit Teilchen erklären, wie Luft den Schall weitergibt</li>
       <li>mit der <span class="term">Schallgeschwindigkeit</span> Entfernungen berechnen, zum Beispiel bei einem Gewitter</li>
       <li>Zeiten für den Weg durch Luft, Wasser und Eisen vergleichen</li>
@@ -39,10 +39,11 @@
     <p class="hinweis-box">💡 Du brauchst Schwingung, Amplitude und Frequenz aus <a href="schallentstehung.html">Thema 1 „Wie entsteht Schall?“</a> und <a href="../../../mathematik/grundwissen-5-10/04-gleichungen-zuordnungen-funktionen/01-zuordnungen/index.html">proportionale Zuordnungen</a> aus der Mathematik.</p>
   </section>
 
-  <!-- 1. Schall braucht einen Träger -->
+  <!-- 1. Der Wecker ohne Luft -->
   <section class="card" id="sec-traeger">
-    <h2>1. Schall braucht einen Träger</h2>
-    <p>Ein Wecker klingelt unter einer Glasglocke. Eine Pumpe saugt nach und nach die Luft heraus. Ein Mikrofon innen neben dem Wecker misst, wie stark der Schall noch ist. Die Glocke steht auf einer weichen Unterlage, damit der Schall nicht durch den Tisch entkommt. Pumpe die Luft ab. Was ändert sich am Hören, was am Sehen?</p>
+    <h2>1. Der Wecker ohne Luft</h2>
+    <p>Ein Wecker klingelt unter einer Glasglocke. Eine Pumpe saugt nach und nach die Luft heraus. Ein Mikrofon innen neben dem Wecker misst, wie stark der Schall noch ist. Die Glocke steht auf einer weichen Unterlage, damit der Schall nicht durch den Tisch entkommt.</p>
+    <div class="vermutung" id="vm-traeger"></div>
     <div class="widget">
       <div class="btn-row">
         <label>Luft in der Glocke: <input type="range" id="tr-l" min="0" max="100" step="10" value="100" style="vertical-align:middle;width:18rem"> <span id="tr-l-anzeige" class="wert farbe-blau"></span></label>
@@ -51,18 +52,23 @@
       <div class="th-bilanz" id="tr-bilanz"></div>
       <div id="tr-text" class="event-result"></div>
     </div>
-    <div class="wissen-box">
-      <span class="box-label">Sender, Träger, Empfänger</span>
-      Schall breitet sich nur aus, wo ein <strong>Stoff</strong> ist, der ihn weitergibt: Luft, Wasser, Holz, Eisen … Dieser Stoff heißt <span class="term">Schallträger</span>. Im luftleeren Raum gibt es keinen Schall. Mit dem Schall gelangt eine Nachricht vom <span class="term">Sender</span> über den Träger zum <span class="term">Empfänger</span>: vom Wecker durch die Luft zu deinem Ohr.
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Ein Beispiel — das Schnurtelefon</span>
-      Zwei Becher sind mit einer straffen Schnur verbunden. Simone spricht in den einen, Michael hört am anderen. Sender ist Simones Stimme, Träger ist die Schnur, Empfänger ist Michaels Ohr. Hängt die Schnur durch, kommt nichts mehr an: Sie kann die Schwingung nur straff weitergeben.
-    </div>
-    <div class="achtung-box">
-      <span class="box-label">Achtung — im Weltall kracht nichts</span>
-      In vielen Filmen hört man Raumschiffe explodieren. Zwischen den Planeten ist aber fast nichts, was Schall tragen könnte. Man sähe die Explosion und hörte nichts. Licht braucht nämlich keinen Träger, sonst sähen wir die Sonne nicht.
-    </div>
+    <div class="vermutung-protokoll" id="vm-traeger-protokoll" hidden></div>
+    <details class="vermutung-ergebnis">
+      <summary><span class="auf">Ergebnis ansehen</span><span class="zu">Ergebnis zuklappen</span></summary>
+      <div class="wissen-box">
+        <span class="box-label">Sender, Träger, Empfänger</span>
+        Schall breitet sich nur aus, wo ein <strong>Stoff</strong> ist, der ihn weitergibt: Luft, Wasser, Holz, Eisen … Dieser Stoff heißt <span class="term">Schallträger</span>. Im luftleeren Raum gibt es keinen Schall. Mit dem Schall gelangt eine Nachricht vom <span class="term">Sender</span> über den Träger zum <span class="term">Empfänger</span>: vom Wecker durch die Luft zu deinem Ohr.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Ein Beispiel — das Schnurtelefon</span>
+        Zwei Becher sind mit einer straffen Schnur verbunden. Simone spricht in den einen, Michael hört am anderen. Sender ist Simones Stimme, Träger ist die Schnur, Empfänger ist Michaels Ohr. Hängt die Schnur durch, kommt nichts mehr an: Sie kann die Schwingung nur straff weitergeben.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — im Weltall kracht nichts</span>
+        In vielen Filmen hört man Raumschiffe explodieren. Zwischen den Planeten ist aber fast nichts, was Schall tragen könnte. Man sähe die Explosion und hörte nichts. Licht braucht nämlich keinen Träger, sonst sähen wir die Sonne nicht.
+      </div>
+      <p class="hinweis-box">🔬 <strong>Prüfe es wirklich nach.</strong> Eine Glasglocke mit Pumpe steht in vielen Physiksammlungen. Ganz still wird es dort nicht, denn ein Rest Luft bleibt immer, und auch die Unterlage leitet etwas Schall. Hier ist beides weggelassen.</p>
+    </details>
     <div class="quiz" id="quiz-traeger"></div>
   </section>
 
@@ -97,10 +103,15 @@
   <!-- 3. Die Schallgeschwindigkeit -->
   <section class="card" id="sec-geschwindigkeit">
     <h2>3. Die Schallgeschwindigkeit</h2>
-    <p>Petra schlägt auf dem Sportplatz eine Startklappe zusammen. Johannes steht weit weg. Er sieht die Klappe sofort zuschlagen, hört sie aber erst später. Mit der Stoppuhr misst er die Zeit dazwischen. Wähle die Entfernung und schiebe die Zeit, bis der Schall bei ihm ist.</p>
+    <p>Petra schlägt auf dem Sportplatz eine Startklappe zusammen. Johannes steht weit weg. Er sieht die Klappe sofort zuschlagen, hört sie aber erst später. Mit der Stoppuhr misst er die Zeit dazwischen. Petra hat eine große Klappe, die tief klingt, und eine kleine, die hoch klingt. Sie kann kräftig oder sanft zuschlagen. Schiebe die Zeit, bis der Schall bei Johannes ist. Dann steht die Messung fest.</p>
+    <div class="vermutung" id="vm-geschwindigkeit"></div>
     <div class="widget">
       <div class="btn-row">
         <label>Entfernung: <input type="range" id="ge-s" min="102" max="340" step="34" value="238" style="vertical-align:middle;width:14rem"> <span id="ge-s-anzeige" class="wert farbe-violett"></span></label>
+      </div>
+      <div class="btn-row">
+        <label>Klappe: <select id="ge-h"><option value="1">groß, klingt tief</option><option value="2">klein, klingt hoch</option></select></label>
+        <label>Schlag: <select id="ge-l"><option value="2">kräftig</option><option value="1">sanft</option></select></label>
       </div>
       <div class="btn-row">
         <label>Zeit seit dem Zuschlagen: <input type="range" id="ge-t" min="0" max="1.1" step="0.05" value="0.4" style="vertical-align:middle;width:18rem"> <span id="ge-t-anzeige" class="wert farbe-blau"></span></label>
@@ -109,46 +120,57 @@
       <div class="th-bilanz" id="ge-bilanz"></div>
       <div id="ge-text" class="event-result"></div>
     </div>
-    <div class="wissen-box">
-      <span class="box-label">Schallgeschwindigkeit</span>
-      <div class="formula-block">Schallgeschwindigkeit = <span class="bruch"><span class="z">Weg</span><span class="n">Zeit</span></span></div>In Luft legt der Schall in jeder Sekunde etwa <strong>340 Meter</strong> zurück. Seine Geschwindigkeit ist 340 Meter pro Sekunde, kurz <strong>340 m/s</strong>. Wie laut oder wie hoch er ist, spielt dabei keine Rolle.
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — wie weit ist das Gewitter weg?</span>
-      Blitz und Donner entstehen gleichzeitig. Zwischen beiden zählst du 6 s. Der Donner hat also 6 s · 340 m/s = 2040 m zurückgelegt. Als Faustregel reicht: Sekunden durch 3 teilen, das gibt Kilometer. 6 : 3 = 2, also etwa 2 km.
-    </div>
-    <div class="achtung-box">
-      <span class="box-label">Achtung — das Gewitter ist nicht 340 m weit weg</span>
-      Die 340 m gehören zu <strong>einer</strong> Sekunde. Für 6 Sekunden nimmst du mal, nicht geteilt. Und zähle richtig: Sage „einundzwanzig, zweiundzwanzig …“, dann dauert jede Zahl etwa eine Sekunde.
-    </div>
-    <p class="hinweis-box">💡 In warmer Luft ist der Schall etwas schneller: 331 m/s bei 0 °C und 343 m/s bei 20 °C. Wir rechnen mit dem runden Wert 340 m/s.</p>
+    <div class="vermutung-protokoll" id="vm-geschwindigkeit-protokoll" hidden></div>
+    <details class="vermutung-ergebnis">
+      <summary><span class="auf">Ergebnis ansehen</span><span class="zu">Ergebnis zuklappen</span></summary>
+      <div class="wissen-box">
+        <span class="box-label">Schallgeschwindigkeit</span>
+        <div class="formula-block">Schallgeschwindigkeit = <span class="bruch"><span class="z">Weg</span><span class="n">Zeit</span></span></div>In Luft legt der Schall in jeder Sekunde etwa <strong>340 Meter</strong> zurück. Seine Geschwindigkeit ist 340 Meter pro Sekunde, kurz <strong>340 m/s</strong>. Wie laut oder wie hoch er ist, spielt dabei keine Rolle.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — wie weit ist das Gewitter weg?</span>
+        Blitz und Donner entstehen gleichzeitig. Zwischen beiden zählst du 6 s. Der Donner hat also 6 s · 340 m/s = 2040 m zurückgelegt. Als Faustregel reicht: Sekunden durch 3 teilen, das gibt Kilometer. 6 : 3 = 2, also etwa 2 km.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — das Gewitter ist nicht 340 m weit weg</span>
+        Die 340 m gehören zu <strong>einer</strong> Sekunde. Für 6 Sekunden nimmst du mal, nicht geteilt. Und zähle richtig: Sage „einundzwanzig, zweiundzwanzig …“, dann dauert jede Zahl etwa eine Sekunde.
+      </div>
+      <p class="hinweis-box">💡 In warmer Luft ist der Schall etwas schneller: 331 m/s bei 0 °C und 343 m/s bei 20 °C. Wir rechnen mit dem runden Wert 340 m/s.</p>
+      <p class="hinweis-box">🔬 <strong>Prüfe es wirklich nach.</strong> Zwei Leute, eine Klappe aus zwei Brettern, ein Maßband und eine Stoppuhr genügen. Wer von Hand stoppt, liegt leicht 0,2 s daneben. Miss deshalb mehrmals und nimm den Mittelwert.</p>
+    </details>
     <div class="quiz" id="quiz-geschwindigkeit"></div>
   </section>
 
   <!-- 4. Ein Wettlauf durch Luft, Wasser und Eisen -->
   <section class="card" id="sec-stoffe">
     <h2>4. Ein Wettlauf durch Luft, Wasser und Eisen</h2>
-    <p>Wale verständigen sich über viele Kilometer, und wer das Ohr an ein Geländer legt, hört ein Klopfen am anderen Ende deutlich. Wie schnell ist der Schall in anderen Stoffen? Starte einen Wettlauf über 1000 m.</p>
+    <p>Wale verständigen sich über viele Kilometer, und wer das Ohr an ein Geländer legt, hört ein Klopfen am anderen Ende deutlich. Ist der Schall dort anders unterwegs als in der Luft? Starte einen Wettlauf über 1000 m.</p>
+    <div class="vermutung" id="vm-stoffe"></div>
     <div class="widget">
       <div class="btn-row">
-        <label>Zeit seit dem Start: <input type="range" id="st-t" min="0" max="3" step="0.05" value="0.15" style="vertical-align:middle;width:20rem"> <span id="st-t-anzeige" class="wert farbe-blau"></span></label>
+        <label>Zeit seit dem Start: <input type="range" id="st-t" min="0" max="3" step="0.05" value="0" style="vertical-align:middle;width:20rem"> <span id="st-t-anzeige" class="wert farbe-blau"></span></label>
       </div>
       <div class="th-wrap" id="st-mount"></div>
       <div class="th-bilanz" id="st-bilanz"></div>
       <div id="st-text" class="event-result"></div>
     </div>
-    <div class="wissen-box">
-      <span class="box-label">Schallgeschwindigkeit in verschiedenen Stoffen</span>
-      <table class="ak-tabelle"><tr><th>Stoff</th><th>Schallgeschwindigkeit</th><th>Zeit für 1000 m</th></tr><tr><td>Luft</td><td>340 m/s</td><td>2,94 s</td></tr><tr><td>Wasser</td><td>1500 m/s</td><td>0,67 s</td></tr><tr><td>Eisen</td><td>5200 m/s</td><td>0,19 s</td></tr></table>In Flüssigkeiten ist der Schall schneller als in Gasen, in den meisten festen Stoffen noch schneller. Dort hängen die Teilchen fest aneinander und geben einen Stoß sofort weiter.
-    </div>
-    <div class="beispiel-box">
-      <span class="box-label">Durchgerechnet — das Bahngleis</span>
-      Ein Hammer schlägt auf ein 1040 m langes Stück Bahngleis. Durch das Eisen braucht der Schall 1040 : 5200 = 0,2 s, durch die Luft 1040 : 340 ≈ 3,06 s. Am anderen Ende hört man den Schlag deshalb zweimal, im Abstand von etwa 2,86 s.
-    </div>
-    <div class="achtung-box">
-      <span class="box-label">Achtung — schwerer heißt nicht schneller</span>
-      Blei ist schwerer als Eisen, trotzdem ist der Schall darin langsamer. Entscheidend ist vor allem, wie fest die Teilchen zusammenhalten. Und: Lege nie dein Ohr auf ein Bahngleis, das ist lebensgefährlich.
-    </div>
+    <div class="vermutung-protokoll" id="vm-stoffe-protokoll" hidden></div>
+    <details class="vermutung-ergebnis">
+      <summary><span class="auf">Ergebnis ansehen</span><span class="zu">Ergebnis zuklappen</span></summary>
+      <div class="wissen-box">
+        <span class="box-label">Schallgeschwindigkeit in verschiedenen Stoffen</span>
+        <table class="ak-tabelle"><tr><th>Stoff</th><th>Schallgeschwindigkeit</th><th>Zeit für 1000 m</th></tr><tr><td>Luft</td><td>340 m/s</td><td>2,94 s</td></tr><tr><td>Wasser</td><td>1500 m/s</td><td>0,67 s</td></tr><tr><td>Eisen</td><td>5200 m/s</td><td>0,19 s</td></tr></table>In Flüssigkeiten ist der Schall schneller als in Gasen, in den meisten festen Stoffen noch schneller. Dort hängen die Teilchen fest aneinander und geben einen Stoß sofort weiter.
+      </div>
+      <div class="beispiel-box">
+        <span class="box-label">Durchgerechnet — das Bahngleis</span>
+        Ein Hammer schlägt auf ein 1040 m langes Stück Bahngleis. Durch das Eisen braucht der Schall 1040 : 5200 = 0,2 s, durch die Luft 1040 : 340 ≈ 3,06 s. Am anderen Ende hört man den Schlag deshalb zweimal, im Abstand von etwa 2,86 s.
+      </div>
+      <div class="achtung-box">
+        <span class="box-label">Achtung — schwerer heißt nicht schneller</span>
+        Blei ist schwerer als Eisen, trotzdem ist der Schall darin langsamer. Entscheidend ist vor allem, wie fest die Teilchen zusammenhalten. Und: Lege nie dein Ohr auf ein Bahngleis, das ist lebensgefährlich.
+      </div>
+      <p class="hinweis-box">🔬 <strong>Prüfe es wirklich nach.</strong> Lege das Ohr an ein langes Geländer, während jemand am anderen Ende leicht dagegen klopft. Oft hörst du den Schlag zweimal kurz nacheinander.</p>
+    </details>
     <div class="quiz" id="quiz-stoffe"></div>
   </section>
 
@@ -280,7 +302,7 @@
     <h2>Wie sicher bist du? — Selbsteinschätzung</h2>
     <p>Das sind die Ziele dieser Seite. Kreuze ehrlich an, wie sicher du dich bei jedem Punkt fühlst. Daneben steht, wie deine Kontrollfragen und Übungsaufgaben dazu ausgefallen sind. Die Auswertung darunter nennt, was du wiederholen solltest — auch Grundlagen aus früheren Themen. Alles bleibt nur in diesem Browser gespeichert.</p>
     <ul class="se-liste" id="se-liste">
-      <li data-abschnitt="sec-traeger">Ich kann Sender, Schallträger und Empfänger benennen und sagen, warum es im Weltall still ist.</li>
+      <li data-abschnitt="sec-traeger">Ich kann Sender, Schallträger und Empfänger benennen und sagen, wo es keinen Schall geben kann.</li>
       <li data-abschnitt="sec-teilchen">Ich kann mit Teilchen erklären, wie Luft den Schall weitergibt.</li>
       <li data-abschnitt="sec-geschwindigkeit">Ich kann mit der Schallgeschwindigkeit Entfernungen berechnen, zum Beispiel bei einem Gewitter.</li>
       <li data-abschnitt="sec-stoffe">Ich kann Zeiten für den Weg durch Luft, Wasser und Eisen vergleichen.</li>
@@ -302,6 +324,6 @@
 
 <script src="../../../assets/lehrkraft.js"></script>
 <script src="../../../assets/selbsteinschaetzung.js"></script>
-<script type="module" src="schallausbreitung.js?v=1"></script>
+<script type="module" src="schallausbreitung.js?v=2"></script>
 </body>
 </html>

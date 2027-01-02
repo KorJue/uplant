@@ -3,10 +3,14 @@
 // Der Weg des Schalls: Er braucht einen Stoff (1), dessen Teilchen den Stoß weitergeben (2), das dauert (3), in jedem Stoff anders lang (4);
 // an Flächen kommt er zurück (5) oder wird verschluckt (6). Die Resonanz (7) ist optional.
 //
+// Drei Abschnitte gehen den Weg über eine Vermutung (assets/vermutung.js): die Glasglocke (1), die Startklappe (3) und der Wettlauf (4).
+// Dort zeigen die Widgets beim Messen nur, was zu sehen und abzulesen ist; Regel und Rechnung kommen dazu, wenn das Ergebnis offen ist.
+//
 // Gerechnet wird mit V aus gemeinsam.js: 340, 1500 und 5200 m/s. Die Zeiten sind so gewählt, dass die Zahlen glatt sind: 34 m Weg je 0,1 s.
 
 import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
 import { runde, diagramm, linienzug, kurvePunkte, punkt, pfeil, kasten, zufall, V } from "./gemeinsam.js?v=1";
+import { mountVermutung, liste } from "../../../assets/vermutung.js?v=1";
 import { AUFGABEN } from "./schallausbreitung-aufgaben.js?v=1";
 
 const F2 = (x) => Number(x).toFixed(2);
@@ -25,10 +29,11 @@ function figur(svg, x, y, klasse = "ak-figur", attr = {}) {           // Strichm
 // ================= 1. Wecker unter der Glasglocke =================
 
 const LUFT = (() => { const r = zufall(5); return Array.from({ length: 60 }, () => [r(), r()]); })();
+let vmTraeger = null;
 function renderTraeger() {
-  const l = reglerZahl("tr-l");
+  const l = reglerZahl("tr-l"), alles = vmTraeger !== null && vmTraeger.frei();
   setzeText("tr-l-anzeige", `${l} %`);
-  const svg = flaeche(640, 300, "Wecker unter einer Glasglocke, aus der die Luft gepumpt wird");
+  const svg = flaeche(640, alles ? 300 : 254, "Wecker unter einer Glasglocke, aus der die Luft gepumpt wird");
   svg.appendChild(svgEl("rect", { x: 40, y: 210, width: 330, height: 14, class: "ak-holz" }));
   svg.appendChild(svgEl("path", { d: "M 70 210 L 70 110 Q 70 30 205 30 Q 340 30 340 110 L 340 210 Z", class: "ak-platte" }));
   const n = (LUFT.length * l) / 100;
@@ -49,15 +54,31 @@ function renderTraeger() {
   svg.appendChild(svgEl("rect", { x: 440, y: F2(210 - 1.5 * l), width: 40, height: F2(1.5 * l), class: "ak-balken blau", "data-rolle": "pegel" }));
   for (const w of [0, 50, 100]) { svg.appendChild(svgEl("line", { x1: 480, x2: 488, y1: 210 - 1.5 * w, y2: 210 - 1.5 * w, class: "ak-achse", "data-wert": String(w) })); text(svg, 493, 214 - 1.5 * w, `${w} %`, "ak-achsentext", "start"); }
   text(svg, 460, 42, "Amplitude am Mikrofon", "ak-text");
-  // Sender – Träger – Empfänger
+  // Sender – Träger – Empfänger: erst mit dem Ergebnis, sonst stünde die Antwort schon im Bild.
+  if (alles) {
   kasten(svg, 120, 258, 150, 34, "orange", [["Sender: Wecker", "ak-orange-text"]]);
   kasten(svg, 320, 258, 170, 34, l ? "blau" : "rot", [[l ? "Träger: Luft" : "kein Träger", l ? "ak-blau-text" : "ak-rot-text"]], { "data-rolle": "traeger" });
   kasten(svg, 530, 258, 180, 34, l ? "gruen" : "", [["Empfänger: Mikrofon", l ? "ak-gruen-text" : "ak-text"]]);
   pfeil(svg, 198, 275, 232, 275, l ? "blau" : "grau"); pfeil(svg, 408, 275, 437, 275, l ? "blau" : "grau");
+  }
   zeige("tr-mount", svg);
   setzeHtml("tr-bilanz", `Luft in der Glocke: <span class="wc">${l} %</span><br>Das Mikrofon misst <span class="wa">${l} %</span> der Amplitude vom Anfang.<br>Den Wecker sieht man unverändert gut.`);
+  if (!alles) { setzeText("tr-text", "Lies ab, was das Mikrofon misst, und sieh auch auf den Wecker."); return; }
   setzeText("tr-text", l === 100 ? "Die Glocke ist voller Luft: Der Wecker ist laut zu hören." : l === 0 ? "Keine Luft, kein Schall: Der Klöppel schlägt weiter, man sieht es, aber es ist still." : l <= 30 ? "Nur noch wenige Teilchen können die Schwingung weitergeben. Der Wecker ist kaum noch zu hören." : "Mit weniger Luft wird der Wecker leiser. Zu sehen ist er so gut wie vorher.");
 }
+vmTraeger = mountVermutung("vm-traeger", {
+  frage: "Die Luft wird abgepumpt. Was geschieht mit dem Klingeln?",
+  auftrag: "Pumpe Luft ab und schreibe mehrere Messungen ins Protokoll.",
+  groessen: { l: { name: "die Luftmenge", spalte: "Luft in der Glocke", zeige: (m) => `${m.l} %` } },
+  werte: { p: { name: "Amplitude am Mikrofon", spalte: "Amplitude am Mikrofon", zeige: (m) => `${m.p} %` } },
+  messen: () => { const l = reglerZahl("tr-l"); return { l, p: l }; },
+  vermutungen: [
+    { text: "Es bleibt gleich laut, denn der Wecker klingelt ja genauso weiter.", vorhersage: "misst das Mikrofon bei jeder Luftmenge dieselbe Amplitude.", groesse: "l", misst: "p", noetig: 3, stimmt: (a, b) => a.p === b.p },
+    { text: "Je weniger Luft da ist, desto leiser wird es.", vorhersage: "wird die Amplitude mit jedem Abpumpen kleiner.", groesse: "l", misst: "p", noetig: 3, stimmt: (a, b) => a.p < b.p },
+    { text: "Je weniger Luft da ist, desto lauter wird es, denn nichts bremst den Schall mehr.", vorhersage: "wird die Amplitude mit jedem Abpumpen größer.", groesse: "l", misst: "p", noetig: 3, stimmt: (a, b) => a.p > b.p },
+  ],
+  beiAenderung: () => renderTraeger(),
+});
 
 // ================= 2. Teilchen geben den Stoß weiter =================
 
@@ -91,7 +112,10 @@ function renderTeilchen() {
 
 // ================= 3. Startklappe =================
 
+const TON = ["", "groß, tief", "klein, hoch"], SCHLAG = ["", "sanft", "kräftig"];
+let vmTempo = null;
 function renderGeschwindigkeit() {
+  const hoch = Number(wahl("ge-h")) === 2, kraeftig = Number(wahl("ge-l")) === 2, alles = vmTempo !== null && vmTempo.frei();
   const s = reglerZahl("ge-s"), t = reglerZahl("ge-t"), da = s / V.luft, weg = Math.min(V.luft * t, 380), svg = flaeche(640, 230, "Startklappe auf dem Sportplatz");
   setzeText("ge-s-anzeige", `${s} m`); setzeText("ge-t-anzeige", `${num(t, 2)} s`);
   const px = 1.5, x0 = 50, y = 150, X = (m) => x0 + m * px, an = V.luft * t >= s - 1e-9;
@@ -100,15 +124,42 @@ function renderGeschwindigkeit() {
   text(svg, X(350), y + 46, "Weg in m", "ak-achsentext", "end");
   figur(svg, x0, y); figur(svg, X(s), y, "ak-figur", { "data-rolle": "hoerer" });
   text(svg, x0, y - 60, "Petra", "ak-text"); text(svg, X(s), y - (an ? 82 : 60), an ? "Johannes hört es!" : "Johannes", an ? "ak-gruen-text" : "ak-text", X(s) > 540 ? "end" : "middle");
-  svg.appendChild(svgEl("path", { d: `M ${x0 + 10} ${y - 24} L ${x0 + 26} ${y - 30} M ${x0 + 10} ${y - 24} L ${x0 + 26} ${y - 27}`, class: "ak-schwinger duenn" }));
-  if (t > 0) { for (const zurueck of [0, 8, 16]) if (weg * px > 14 + zurueck) bogen(svg, x0, y - 26, weg * px - zurueck, Math.min(40, 2600 / (weg * px)), "ak-front", zurueck ? { "stroke-opacity": zurueck === 8 ? 0.5 : 0.25 } : { "data-rolle": "front", "data-wert": String(runde(weg, 1)) }); }
+  const lang = hoch ? 12 : 24;                                // die Klappe: zwei Bretter mit einem Gelenk
+  svg.appendChild(svgEl("path", { d: `M ${x0 + 10} ${y - 24} L ${x0 + 10 + lang} ${F2(y - 24 - 0.4 * lang)} M ${x0 + 10} ${y - 24} L ${x0 + 10 + lang} ${F2(y - 24 - 0.2 * lang)}`, class: "ak-schwinger duenn", "data-rolle": "klappe" }));
+  const dick = kraeftig ? {} : { "stroke-width": 1.2 };      // sanfter Schlag: dünnere Front, gleich weit
+  if (t > 0) { for (const zurueck of [0, 8, 16]) if (weg * px > 14 + zurueck) bogen(svg, x0, y - 26, weg * px - zurueck, Math.min(40, 2600 / (weg * px)), "ak-front", zurueck ? { ...dick, "stroke-opacity": zurueck === 8 ? 0.5 : 0.25 } : { ...dick, "data-rolle": "front", "data-wert": String(runde(weg, 1)) }); }
   zeige("ge-mount", svg);
+  if (!alles) {
+    setzeHtml("ge-bilanz", `Nach ${num(t, 2)} s ist der Schall <span class="wc">${num(V.luft * t, 1)} m</span> weit gekommen.<br>${an ? `Johannes steht ${s} m entfernt und hört den Schlag nach <span class="wa">${num(da, 1)} s</span>.` : `Bis zu Johannes fehlen noch ${num(s - V.luft * t, 1)} m.`}`);
+    setzeText("ge-text", t === 0 ? "Die Klappe schlägt zu. Johannes sieht es sofort und startet die Stoppuhr." : an ? "Der Schall ist da, Johannes stoppt die Uhr. Notiere die Messung." : "Der Schall ist noch unterwegs. Johannes sieht die geschlossene Klappe, hört aber noch nichts.");
+    return;
+  }
   setzeHtml("ge-bilanz", `Nach ${num(t, 2)} s ist der Schall ${num(t, 2)} s · 340 m/s = <span class="wc">${num(V.luft * t, 1)} m</span> weit gekommen.<br>${an ? `Johannes steht ${s} m entfernt und hört den Schlag nach ${num(da, 1)} s: Weg : Zeit = ${s} m : ${num(da, 1)} s = <span class="wa">340 m/s</span>` : `Bis zu Johannes fehlen noch ${num(s - V.luft * t, 1)} m.`}`);
   setzeText("ge-text", t === 0 ? "Die Klappe schlägt zu. Johannes sieht es sofort und startet die Stoppuhr." : an ? "Der Schall ist da, Johannes stoppt die Uhr. Ändere die Entfernung: Weg durch Zeit ergibt immer dasselbe." : "Der Schall ist noch unterwegs. Johannes sieht die geschlossene Klappe, hört aber noch nichts.");
 }
+vmTempo = mountVermutung("vm-geschwindigkeit", {
+  frage: "Kommt jeder Schall gleich schnell an?",
+  auftrag: "Stelle Entfernung, Klappe und Schlag ein und schiebe die Zeit, bis Johannes den Schlag hört. Dann notiere.",
+  groessen: { s: { name: "die Entfernung", spalte: "Entfernung", zeige: (m) => `${m.s} m` }, h: { name: "die Klappe", spalte: "Klappe", zeige: (m) => TON[m.h] }, l: { name: "der Schlag", spalte: "Schlag", zeige: (m) => SCHLAG[m.l] } },
+  werte: { zeit: { name: "Gestoppte Zeit", spalte: "Zeit bis zum Hören", zeige: (m) => `${num(m.zeit, 1)} s` }, jeS: { name: "Weg durch Zeit", spalte: "Weg : Zeit", zeige: (m) => `${num(m.jeS, 0)} m in 1 s` } },
+  messen: () => {
+    const s = reglerZahl("ge-s");
+    if (V.luft * reglerZahl("ge-t") < s - 1e-9) return { fehlt: "Johannes hat noch nichts gehört. Schiebe die Zeit weiter, bis der Schall bei ihm ist." };
+    const zeit = runde(s / V.luft, 1);                       // alle Entfernungen sind Vielfache von 34 m: Die Zeit ist auf 0,1 s genau
+    return { s, h: Number(wahl("ge-h")), l: Number(wahl("ge-l")), zeit, jeS: runde(s / zeit, 0) };
+  },
+  vermutungen: [
+    { text: "Ein lauter Schlag ist schneller da als ein leiser.", vorhersage: "stoppt Johannes beim kräftigen Schlag eine kürzere Zeit als beim sanften.", groesse: "l", misst: "zeit", stimmt: (a, b) => b.zeit < a.zeit },
+    { text: "Hohe Töne sind schneller da als tiefe.", vorhersage: "stoppt Johannes bei der kleinen Klappe eine kürzere Zeit als bei der großen.", groesse: "h", misst: "zeit", stimmt: (a, b) => b.zeit < a.zeit },
+    { text: "Auf einem langen Weg wird der Schall immer langsamer.", vorhersage: "legt er bei größerer Entfernung im Mittel weniger Meter in einer Sekunde zurück.", groesse: "s", misst: "jeS", noetig: 3, stimmt: (a, b) => b.jeS < a.jeS },
+    { text: "Der Schall legt in jeder Sekunde gleich viele Meter zurück, egal wie weit es ist.", vorhersage: "ergibt Weg durch Zeit bei jeder Entfernung dasselbe.", groesse: "s", misst: "jeS", noetig: 3, stimmt: (a, b) => b.jeS === a.jeS },
+  ],
+  beiAenderung: () => renderGeschwindigkeit(),
+});
 
 // ================= 4. Wettlauf =================
 
+let vmStoffe = null;
 const BAHNEN = [["eisen", "Eisen", "eisen"], ["wasser", "Wasser", "wasser"], ["luft", "Luft", ""]];
 function renderStoffe() {
   const t = reglerZahl("st-t"), ziel = 1000, svg = flaeche(640, 270, "Schall läuft 1000 m weit durch Eisen, Wasser und Luft"), x0 = 90, px = 0.48;
@@ -123,11 +174,35 @@ function renderStoffe() {
   for (let m = 0; m <= 1000; m += 200) { svg.appendChild(svgEl("line", { x1: F2(x0 + m * px), x2: F2(x0 + m * px), y1: 212, y2: 218, class: "ak-achse", "data-wert-x": String(m) })); text(svg, x0 + m * px, 232, String(m), "ak-achsentext"); }
   text(svg, x0 + 1000 * px, 250, "Weg in m", "ak-achsentext", "end");
   zeige("st-mount", svg);
-  const zeile = ([id, name]) => `${name}: ${V[id] * t >= ziel ? `<span class="wa">im Ziel</span> nach 1000 m : ${V[id]} m/s ${gl(ziel / V[id], 2)} s` : `${num(t, 2)} s · ${V[id]} m/s = <span class="wc">${num(V[id] * t, 1)} m</span>`}`;
+  const alles = vmStoffe !== null && vmStoffe.frei();       // ohne Ergebnis nur Ort und Zeit, keine Geschwindigkeiten
+  const zeile = ([id, name]) => !alles ? (V[id] * t >= ziel ? `${name}: <span class="wa">im Ziel</span> nach ${num(ziel / V[id], 2)} s` : `${name}: <span class="wc">${num(V[id] * t, 0)} m</span> weit`) : `${name}: ${V[id] * t >= ziel ? `<span class="wa">im Ziel</span> nach 1000 m : ${V[id]} m/s ${gl(ziel / V[id], 2)} s` : `${num(t, 2)} s · ${V[id]} m/s = <span class="wc">${num(V[id] * t, 1)} m</span>`}`;
   setzeHtml("st-bilanz", BAHNEN.map(zeile).join("<br>"));
   const n = BAHNEN.filter(([id]) => V[id] * t >= ziel).length;
   setzeText("st-text", t === 0 ? "Alle drei starten gleichzeitig." : n === 0 ? "Im Eisen ist der Schall schon weit voraus." : n === 1 ? "Durch das Eisen ist der Schall im Ziel. In der Luft hat er gerade erst angefangen." : n === 2 ? "Eisen und Wasser sind im Ziel. In der Luft ist der Schall noch unterwegs." : "Jetzt ist auch der Schall in der Luft angekommen, rund fünfzehnmal so spät wie im Eisen.");
 }
+const NAMEN = { eisen: "Eisen", wasser: "Wasser", luft: "Luft" };
+const zuerst = (stoff) => (messungen) => {
+  const fehlt = Object.keys(NAMEN).filter((id) => !messungen.some((m) => m.stoff === id));
+  if (fehlt.length) return { fehlt: `Noch nicht im Ziel: ${liste(fehlt.map((id) => NAMEN[id]))}. Schiebe die Zeit weiter und notiere noch einmal.` };
+  const folge = messungen.map((m, i) => [m, i]).sort((a, b) => a[0].zeit - b[0].zeit);
+  return { gestuetzt: folge[0][0].stoff === stoff, belege: folge.map(([, i]) => i), satz: `Für 1000 m braucht der Schall ${liste(folge.map(([m]) => `durch ${NAMEN[m.stoff]} ${num(m.zeit, 2)} s`))}.`, fazit: "Für diese drei Stoffe ist die Frage beantwortet. Ob es in anderen noch schneller geht, weißt du damit nicht." };
+};
+vmStoffe = mountVermutung("vm-stoffe", {
+  frage: "In welchem Stoff ist der Schall zuerst im Ziel?",
+  auftrag: "Schiebe die Zeit weiter. Der Knopf schreibt alle Stoffe ins Protokoll, in denen der Schall schon angekommen ist.",
+  groessen: { stoff: { name: "der Stoff", spalte: "Stoff", zeige: (m) => NAMEN[m.stoff] } },
+  werte: { zeit: { name: "Zeit für 1000 m", spalte: "Zeit für 1000 m", zeige: (m) => `${num(m.zeit, 2)} s` } },
+  messen: () => {
+    const t = reglerZahl("st-t"), da = BAHNEN.filter(([id]) => V[id] * t >= 1000).map(([stoff]) => ({ stoff, zeit: runde(1000 / V[stoff], 2) }));
+    return da.length ? da : { fehlt: "Der Schall ist noch nirgends im Ziel. Schiebe die Zeit weiter." };
+  },
+  vermutungen: [
+    { text: "In der Luft, denn dort ist ihm am wenigsten im Weg.", vorhersage: "hat die Luft die kürzeste Zeit.", pruefe: zuerst("luft") },
+    { text: "Im Wasser, denn Wale hören sich über viele Kilometer.", vorhersage: "hat das Wasser die kürzeste Zeit.", pruefe: zuerst("wasser") },
+    { text: "Im Eisen, denn dort halten die Teilchen am festesten zusammen.", vorhersage: "hat das Eisen die kürzeste Zeit.", pruefe: zuerst("eisen") },
+  ],
+  beiAenderung: () => renderStoffe(),
+});
 
 // ================= 5. Echo =================
 
@@ -250,7 +325,7 @@ mountQuizze({
 const an = (ids, zeichne) => { for (const id of ids) for (const art of ["input", "change"]) document.getElementById(id).addEventListener(art, zeichne); zeichne(); };
 an(["tr-l"], renderTraeger);
 an(["te-t"], renderTeilchen);
-an(["ge-s", "ge-t"], renderGeschwindigkeit);
+an(["ge-s", "ge-t", "ge-h", "ge-l"], renderGeschwindigkeit);
 an(["st-t"], renderStoffe);
 an(["ec-w", "ec-d", "ec-t"], renderEcho);
 an(["ab-m", "ab-n"], renderAbsorption);

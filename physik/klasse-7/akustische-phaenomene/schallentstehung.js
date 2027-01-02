@@ -3,12 +3,16 @@
 // Roter Faden ist das Hin und Her: erst am Gegenstand in Zeitlupe (1), dann als Versuch mit Protokoll (2), dann als Schwingungsbild, an dem
 // man Amplitude (3) und Frequenz (4) abliest, auf der Saite (5) und im Vergleich von Ton, Klang, Geräusch und Knall (6).
 //
+// Zwei Abschnitte gehen den Weg über eine Vermutung (assets/vermutung.js): der Versuch mit dem Lineal (2) und die Saite (5). Dort zeigen
+// die Widgets beim Messen nur, was eingestellt und notiert ist; der allgemeine Satz steht im Ergebnis.
+//
 // Kein Vorgriff: Das Wort Frequenz kommt erst in Abschnitt 4, die Abschnitte davor zählen „Schwingungen in einer Sekunde“. Die Kurven heißen
 // nirgends Sinus (Klasse 10). Modellwerte: Stahllineal, 1 mm dick, 8000 : Überstand² Schwingungen je Sekunde (Überstand in cm); Saite 60 cm
 // mit 100 Hz.
 
 import { svgEl, svgText, flaeche, zeige, num, zeichen, reglerZahl, setzeText, setzeHtml, wahl, mountQuizze, mountUebungsaufgaben } from "./seite.js?v=1";
 import { runde, diagramm, linienzug, kurvePunkte, punkt, zufall, spiele } from "./gemeinsam.js?v=1";
+import { mountVermutung } from "../../../assets/vermutung.js?v=1";
 import { AUFGABEN } from "./schallentstehung-aufgaben.js?v=1";
 
 const F2 = (x) => Number(x).toFixed(2);
@@ -72,9 +76,10 @@ function renderSchwingung() {
 
 const jeSekunde = (l) => 8000 / (l * l);                     // Stahllineal, 1 mm dick: l Überstand in cm
 const LAUT = { 5: "leise", 10: "mittel", 20: "laut" };
+const versuche = () => [1, 2].map((i) => { const l = reglerZahl(`vs-l${i}`); return { l, a: Number(wahl(`vs-a${i}`)), n: jeSekunde(l) }; });
 function renderVersuch() {
-  const f = wahl("vs-f"), M = [1, 2].map((i) => ({ l: reglerZahl(`vs-l${i}`), a: Number(wahl(`vs-a${i}`)) }));
-  M.forEach((m, i) => { m.n = jeSekunde(m.l); setzeText(`vs-l${i + 1}-anzeige`, `${m.l} cm`); });
+  const M = versuche();
+  M.forEach((m, i) => setzeText(`vs-l${i + 1}-anzeige`, `${m.l} cm`));
   const svg = flaeche(640, 260, "Zwei Lineale an der Tischkante");
   M.forEach((m, i) => {
     const my = 62 + i * 126, cm = 15, x0 = 210, kl = i ? "orange" : "blau", dy = (m.a / 10) * cm;     // maßstäblich: 1 cm sind 15 Bildpunkte
@@ -91,14 +96,24 @@ function renderVersuch() {
   zeige("vs-mount", svg);
   const [p, r] = M, dl = p.l !== r.l, da = p.a !== r.a;
   setzeHtml("vs-bilanz", `<table class="ak-tabelle"><tr><th></th><th>Überstand</th><th>heruntergedrückt</th><th>Schwingungen in 1 s</th><th>Lautstärke</th></tr>${M.map((m, i) => `<tr><th>Messung ${i + 1}</th><td>${m.l} cm</td><td>${m.a} mm</td><td>${num(m.n, 0)}</td><td>${LAUT[m.a]}</td></tr>`).join("")}</table>Verändert: ${[dl ? "der Überstand" : "", da ? "wie weit heruntergedrückt wird" : ""].filter(Boolean).join(" <strong>und</strong> ") || "nichts"}`);
-  const hoch = p.n > r.n ? "Messung 1" : "Messung 2", lauter = p.a > r.a ? "Messung 1" : "Messung 2";
   setzeText("vs-text", dl && da ? "Kein fairer Vergleich: Du hast zwei Dinge auf einmal geändert. Jetzt weißt du nicht, welches davon den Unterschied macht."
-    : !dl && !da ? "Zweimal dieselbe Messung. Das ist nützlich, um zu prüfen, ob wieder dasselbe herauskommt. Deine Frage beantwortet es nicht."
-      : f === "ton" ? (dl ? `Fairer Vergleich, und er beantwortet deine Frage: ${hoch} hat den kürzeren Überstand, schwingt schneller und klingt höher.`
-        : "Fairer Vergleich: Die Zahl der Schwingungen ist gleich geblieben. Die Tonhöhe hängt also nicht davon ab, wie weit du herunterdrückst. Wovon dann? Ändere etwas anderes.")
-        : (da ? `Fairer Vergleich, und er beantwortet deine Frage: In ${lauter} ist die Spitze weiter ausgelenkt, der Ton ist lauter. Die Tonhöhe bleibt gleich.`
-          : "Fairer Vergleich, aber für eine andere Frage: Du hast den Überstand geändert, und die Tonhöhe ist anders. Für die Lautstärke ändere, wie weit du herunterdrückst."));
+    : !dl && !da ? "Zweimal dieselbe Messung. Das ist nützlich, um zu prüfen, ob wieder dasselbe herauskommt. Mehr erfährst du daraus nicht: Ändere bei einer der beiden etwas."
+      : `Fairer Vergleich: Nur ${dl ? "der Überstand" : "das Herunterdrücken"} ist verschieden. Vergleiche die Schwingungen in einer Sekunde und die Lautstärke.`);
 }
+
+mountVermutung("vm-versuch", {
+  frage: "Was macht den Ton des Lineals höher, was macht ihn lauter?",
+  auftrag: "Stelle oben beide Messungen ein. Der Knopf schreibt sie zusammen ins Protokoll.",
+  groessen: { l: { name: "der Überstand", spalte: "Überstand", zeige: (m) => `${m.l} cm` }, a: { name: "das Herunterdrücken", spalte: "heruntergedrückt", zeige: (m) => `${m.a} mm` } },
+  werte: { n: { name: "Schwingungen in einer Sekunde", spalte: "Schwingungen in 1 s", zeige: (m) => num(m.n, 0) }, laut: { name: "Lautstärke", spalte: "Lautstärke", zeige: (m) => LAUT[m.a] } },
+  messen: () => versuche().map((m) => ({ ...m, laut: m.a })),
+  vermutungen: [
+    { text: "Je weiter ich das Lineal herunterdrücke, desto höher klingt es.", vorhersage: "schwingt es öfter in einer Sekunde, wenn du nur weiter herunterdrückst.", groesse: "a", misst: "n", stimmt: (a, b) => b.n > a.n },
+    { text: "Je weiter das Lineal übersteht, desto höher klingt es.", vorhersage: "schwingt das längere Stück öfter in einer Sekunde als das kürzere.", groesse: "l", misst: "n", stimmt: (a, b) => b.n > a.n },
+    { text: "Je kürzer das Lineal übersteht, desto höher klingt es.", vorhersage: "schwingt das kürzere Stück öfter in einer Sekunde als das längere.", groesse: "l", misst: "n", stimmt: (a, b) => b.n < a.n },
+    { text: "Je weiter ich das Lineal herunterdrücke, desto lauter klingt es.", vorhersage: "ist der Ton lauter, wenn du nur weiter herunterdrückst.", groesse: "a", misst: "laut", stimmt: (a, b) => b.laut > a.laut },
+  ],
+});
 
 // ================= 3. Schwingungsbild =================
 
@@ -161,24 +176,46 @@ function renderFrequenz() {
 // ================= 5. Monochord =================
 
 const saite = (l, w, d) => ((6000 / l) * Math.sqrt(w)) / d;   // viermal so stark gespannt: doppelte Frequenz; doppelt so dick: halbe
+const ZUPF = ["", "sanft", "kräftig"], saiteJetzt = () => { const l = reglerZahl("sa-l"), w = Number(wahl("sa-w")), d = Number(wahl("sa-d")); return { l, w, d, z: Number(wahl("sa-z")), f: saite(l, w, d) }; };
+let vmSaite = null;                                         // bis das Ergebnis offen war, zeigt das Diagramm nur notierte Messungen
 function renderSaite() {
-  const l = reglerZahl("sa-l"), w = Number(wahl("sa-w")), dick = Number(wahl("sa-d")), f = saite(l, w, dick), voll = saite(60, w, dick);
+  const { l, w, d: dick, z: zupf, f } = saiteJetzt(), voll = saite(60, w, dick), alles = vmSaite !== null && vmSaite.frei(), notiert = vmSaite ? vmSaite.messungen().filter((m) => m.w === w && m.d === dick).map((m) => m.l) : [];
   setzeText("sa-l-anzeige", `${l} cm`);
   const svg = flaeche(640, 400, "Monochord und Diagramm der Frequenz über der Länge"), cm = 8.5, x0 = 60, y = 62;
   svg.appendChild(svgEl("rect", { x: 40, y: y + 28, width: 560, height: 30, rx: 4, class: "ak-holz" }));
   for (const x of [x0, x0 + 60 * cm]) svg.appendChild(svgEl("path", { d: `M ${F2(x - 7)} ${y + 28} L ${F2(x)} ${y} L ${F2(x + 7)} ${y + 28} Z`, class: "ak-holz" }));
   if (l < 60) svg.appendChild(svgEl("line", { x1: F2(x0 + l * cm), x2: F2(x0 + 60 * cm), y1: y, y2: y, class: "ak-seil" }));
   const bogen = (a) => linie(Array.from({ length: 31 }, (_, i) => [x0 + (l * cm * i) / 30, y - a * Math.sin((Math.PI * i) / 30)]));
-  for (const a of [14, -14]) svg.appendChild(svgEl("path", { d: bogen(a), class: "ak-schwinger duenn", style: `stroke-width:${dick === 2 ? 4 : 2}`, "data-rolle": "saite" }));
+  for (const a of zupf === 2 ? [14, -14] : [7, -7]) svg.appendChild(svgEl("path", { d: bogen(a), class: "ak-schwinger duenn", style: `stroke-width:${dick === 2 ? 4 : 2}`, "data-rolle": "saite" }));
   if (l < 60) svg.appendChild(svgEl("path", { d: `M ${F2(x0 + l * cm - 7)} ${y + 28} L ${F2(x0 + l * cm)} ${y} L ${F2(x0 + l * cm + 7)} ${y + 28} Z`, class: "ak-kasten violett", "data-rolle": "steg" }));
   for (let c = 0; c <= 60; c += 10) { svg.appendChild(svgEl("line", { x1: F2(x0 + c * cm), x2: F2(x0 + c * cm), y1: y + 28, y2: y + 36, class: "ak-achse", "data-lineal": String(c) })); svg.appendChild(svgText(x0 + c * cm, y + 50, `${c} cm`, { class: "ak-klein dunkel" })); }
   svg.appendChild(svgText(x0 + (l * cm) / 2, 30, `${l} cm schwingen`, { class: "ak-violett-text" }));
   const d = diagramm(svg, { name: "saite", x0: 60, y0: 150, b: 510, h: 200, xmin: 0, xmax: 60, ymin: 0, ymax: 700, xSchritt: 10, ySchritt: 100, xName: "Länge in cm", yName: "Frequenz in Hz" });
-  for (let x = 20; x <= 60; x += 5) punkt(d, x, saite(x, w, dick), x === l ? "ak-punkt orange" : "ak-punkt blau", { r: x === l ? 7 : 4, "data-rolle": x === l ? "jetzt" : "messwert" });
+  for (let x = 20; x <= 60; x += 5) if (alles || x === l || notiert.includes(x)) punkt(d, x, saite(x, w, dick), x === l ? "ak-punkt orange" : "ak-punkt blau", { r: x === l ? 7 : 4, "data-rolle": x === l ? "jetzt" : "messwert" });
   zeige("sa-mount", svg);
-  setzeHtml("sa-bilanz", `Länge <span class="wr">${l} cm</span>, Frequenz f ${zeichen(f, 1)} <span class="wa">${num(f, 1)} Hz</span><br>Länge mal Frequenz: ${zeichen(f, 1) === "=" ? `${l} · ${num(f, 1)} = ${num(l * f, 0)}` : `${l} · ${num(f, 1)} ≈ ${num(l * f, 0)}`}${l === 60 ? "" : `, genau wie bei der ganzen Saite: 60 · ${num(voll, 0)} = ${num(60 * voll, 0)}`}`);
-  setzeText("sa-text", `${l === 60 ? "Die ganze Saite schwingt: der tiefste Ton dieser Saite." : l === 30 ? "Die halbe Länge schwingt doppelt so oft: eine Oktave höher." : l === 20 ? "Ein Drittel der Länge schwingt dreimal so oft." : `Kürzer als die ganze Saite, also höher.`} ${w === 4 && dick === 2 ? "Stärker gespannt und dicker: Hier heben sich beide Änderungen gerade auf." : w === 4 ? "Viermal so stark gespannt: Alle Frequenzen sind doppelt so groß." : dick === 2 ? "Doppelt so dick: Alle Frequenzen sind halb so groß." : ""}`.trim());
+  const kopf = `Länge <span class="wr">${l} cm</span>, Frequenz f ${zeichen(f, 1)} <span class="wa">${num(f, 1)} Hz</span>, ${zupf === 2 ? "lauter" : "leiser"} Ton`;
+  if (!alles) {
+    setzeHtml("sa-bilanz", kopf);
+    setzeText("sa-text", "Notiere die Messung, ändere eine Größe und miss wieder. Im Diagramm erscheinen die Längen, die du schon gemessen hast.");
+    return;
+  }
+  setzeHtml("sa-bilanz", `${kopf}<br>Länge mal Frequenz: ${zeichen(f, 1) === "=" ? `${l} · ${num(f, 1)} = ${num(l * f, 0)}` : `${l} · ${num(f, 1)} ≈ ${num(l * f, 0)}`}${l === 60 ? "" : `, genau wie bei der ganzen Saite: 60 · ${num(voll, 0)} = ${num(60 * voll, 0)}`}`);
+  setzeText("sa-text", `${l === 60 ? "Die ganze Saite schwingt: der tiefste Ton dieser Saite." : l === 30 ? "Die halbe Länge schwingt doppelt so oft: eine Oktave höher." : l === 20 ? "Ein Drittel der Länge schwingt dreimal so oft." : `Kürzer als die ganze Saite, also höher.`} ${w === 4 && dick === 2 ? "Stärker gespannt und dicker: Hier heben sich beide Änderungen gerade auf." : w === 4 ? "Viermal so stark gespannt: Alle Frequenzen sind doppelt so groß." : dick === 2 ? "Doppelt so dick: Alle Frequenzen sind halb so groß." : ""} ${zupf === 2 ? "Kräftig gezupft klingt sie lauter, aber nicht höher." : ""}`.replace(/\s+/g, " ").trim());
 }
+vmSaite = mountVermutung("vm-saite", {
+  frage: "Was macht den Ton einer Saite höher?",
+  auftrag: "Stelle die Saite oben ein und schreibe jede Messung ins Protokoll.",
+  groessen: { l: { name: "die Länge", spalte: "Länge", zeige: (m) => `${m.l} cm` }, w: { name: "die Spannung", spalte: "gespannt mit", zeige: (m) => `${m.w}\u00a0${m.w === 1 ? "Gewichtsstück" : "Gewichtsstücken"}` }, d: { name: "die Dicke", spalte: "Saite", zeige: (m) => (m.d === 1 ? "dünn" : "doppelt so dick") }, z: { name: "das Zupfen", spalte: "gezupft", zeige: (m) => ZUPF[m.z] } },
+  werte: { f: { name: "Frequenz", spalte: "Frequenz", zeige: (m) => `${num(m.f, 1)} Hz` } },
+  messen: saiteJetzt,
+  vermutungen: [
+    { text: "Je kräftiger ich zupfe, desto höher ist der Ton.", vorhersage: "ist die Frequenz bei kräftigem Zupfen größer als bei sanftem.", groesse: "z", misst: "f", stimmt: (a, b) => b.f > a.f },
+    { text: "Je kürzer der schwingende Teil ist, desto höher ist der Ton.", vorhersage: "steigt die Frequenz jedes Mal, wenn du nur die Saite verkürzt.", groesse: "l", misst: "f", noetig: 3, stimmt: (a, b) => b.f < a.f },
+    { text: "Eine dickere Saite klingt höher als eine dünne.", vorhersage: "hat die dicke Saite die größere Frequenz.", groesse: "d", misst: "f", stimmt: (a, b) => b.f > a.f },
+    { text: "Je stärker die Saite gespannt ist, desto höher ist der Ton.", vorhersage: "ist die Frequenz mit vier Gewichtsstücken größer als mit einem.", groesse: "w", misst: "f", stimmt: (a, b) => b.f > a.f },
+  ],
+  beiAenderung: () => renderSaite(),
+});
 
 // ================= 6. Ton, Klang, Geräusch, Knall =================
 
@@ -277,16 +314,16 @@ mountQuizze({
 
 const an = (ids, zeichne) => { for (const id of ids) for (const art of ["input", "change"]) document.getElementById(id).addEventListener(art, zeichne); zeichne(); };
 an(["sw-q", "sw-t"], renderSchwingung);
-an(["vs-f", "vs-l1", "vs-a1", "vs-l2", "vs-a2"], renderVersuch);
+an(["vs-l1", "vs-a1", "vs-l2", "vs-a2"], renderVersuch);
 an(["am-t", "am-a"], renderAmplitude);
 an(["fq-f", "fq-a"], renderFrequenz);
-an(["sa-l", "sa-w", "sa-d"], renderSaite);
+an(["sa-l", "sa-w", "sa-d", "sa-z"], renderSaite);
 an(["kl-q", "kl-s"], renderKlang);
 an(["pf-r"], renderPanfloete);
 const hoere = (id, was) => document.getElementById(id).addEventListener("click", was);
 hoere("fq-hoeren", () => spiele([[reglerZahl("fq-f"), 1]], 0.2 * reglerZahl("fq-a")));
 // Eine gezupfte Saite hat Obertöne: So klingt sie nicht wie eine Stimmgabel.
-hoere("sa-hoeren", () => { const f = saite(reglerZahl("sa-l"), Number(wahl("sa-w")), Number(wahl("sa-d"))); spiele([[f, 1], [2 * f, 0.5], [3 * f, 0.3], [4 * f, 0.15]], 0.7); });
+hoere("sa-hoeren", () => { const f = saite(reglerZahl("sa-l"), Number(wahl("sa-w")), Number(wahl("sa-d"))); spiele([[f, 1], [2 * f, 0.5], [3 * f, 0.3], [4 * f, 0.15]], wahl("sa-z") === "2" ? 0.9 : 0.35); });
 hoere("kl-hoeren", () => { const S = SCHALL[wahl("kl-q")]; if (S.hoeren) spiele(S.hoeren, 0.6); else setzeText("kl-text", "Das spielt der Browser nicht. Raschle selbst mit Papier oder klatsche in die Hände und vergleiche mit dem Schwingungsbild."); });
 hoere("pf-hoeren", () => spiele([[8500 / ROHRE[reglerZahl("pf-r") - 1], 1]], 0.5));
 mountUebungsaufgaben(document.getElementById("exercises-mount"), AUFGABEN);
