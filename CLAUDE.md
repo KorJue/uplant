@@ -521,6 +521,8 @@ Wo ein Abschnitt eine Frage hat, die man im beweglichen Bild durch Messen entsch
   faire Messungen dastehen, in denen nur die Größe der Vermutung verschieden ist. Wo zwei Messwerte auch zufällig passen können (Flüstern in
   8 m und 16 m: 12 dB und 6 dB), verlangt `noetig: 3` eine dritte. Zuerst urteilt die Schülerin selbst, dann stellt die Seite Vorhersage und
   Messwerte nebeneinander. Gestützt ist nicht bewiesen; die Seite sagt das dazu.
+* **Die Überschrift nennt die Sache, nicht die Methode** (Vorgabe des Projektinhabers): „Das Lineal: Was macht den Ton höher, was lauter?“ statt
+  „Vermutung, Versuch und Protokoll“. Ziel und Ich-kann-Satz nennen die Sache ebenfalls.
 * **Kein Verrat vorher:** Überschrift, Einleitung, Ziel und Bild nennen das Ergebnis nicht. Was das Bild sonst schon zeigt (Kurve, Schallgeschwindigkeit,
   Rechenregel), erscheint erst, wenn `frei()` gilt. Die Regler stehen am Anfang nicht schon auf dem Vergleich, der alles entscheidet. Lässt sich
   eine typische Vermutung im Bild nicht prüfen, bekommt das Bild die Einstellung dazu (Zupfstärke, Größe der Klappe) — auch wenn sie nichts
@@ -919,7 +921,7 @@ aufeinanderfolgende Teile nie nebeneinander. Eigene Dateien wie bei den Sensoren
 `tests/physik/test-grundlagen-messen.js`, `test-experimentieren.js` und `test-pf-arbeitsblaetter.js`.
 
 Die erste Einheit der **Klasse 7**, **Akustische Phänomene** (`physik/klasse-7/akustische-phaenomene/`, TF 1, Kapitel 1 des Verzeichnisses,
-Bereich `physik-klasse-7`), hat drei Seiten nach den drei Kapiteln des Buchs: 1 Wie entsteht Schall? (Schwingung, Versuch und Protokoll,
+Bereich `physik-klasse-7`), hat drei Seiten nach den drei Kapiteln des Buchs: 1 Wie entsteht Schall? (Schwingung, das Lineal mit Versuch und Protokoll,
 Schwingungsbild und Amplitude, Frequenz, Saite, Ton – Klang – Geräusch – Knall; optional Stimme und Instrumente), 2 Wie breitet sich Schall
 aus? (Träger, Teilchen, Schallgeschwindigkeit, drei Stoffe, Echo, Reflexion und Absorption; optional Resonanz), 3 Wie wird Schall empfangen?
 (Ohr, Hörbereiche, Schallpegel, Hörschäden, Lärmschutz; optional Richtungshören). **Die Mathematik der Klasse 7 setzt die Grenze:** keine
